@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795937480;
-	b=M72HKvV6itwihetLOfqnszSho1o3rP3henfrHf3mBZxfsIiZUpY9f/OQkDxj3cTZekOg
-	 y+wfdqzCZK5IZS02Ck2h5zRR2RWrdv7Ff/KA+0si5xRI+UL3bH1yhOdMoXFooo57KgR5T
-	 lKjGaNxo1xlt0RIaktmQapsSnQd67vetAmHNBSweHwwe33H5aR6ZnESme2w24/bDaYKhA
-	 8N2dV9PW03hiwcLzyWL7GVVR3PmDu5Zo74hwUy9Q3584EMXHdcJj1XNWxf0WS2z/x8QZv
-	 lqB0OPI8toz+jCugO2AADjQoJ9dm+9PonHoL0PZIYjmiHOBKoZgTqAqxP7tAfSY5A6Q==
+	t=1795937494;
+	b=TTNxifa+b9FByKHo7m1V1ZEm7z9jfBNRRu/jkX52uHHjnvm0WFNr+mSpfn8dhZTU9KmY
+	 6XFazUUyEMAqcFpffB3X2RuhMlzWTO7WLx9CM5g88ThiQ/JFSXtlSHVYgBbdwN8NfxO1F
+	 cnidPVwirRscf9map3e+TBvP92RRmnqkdgmFTCSy5JM/FJV1hvb/olDd9VtktoLPHJA0Q
+	 HYkCYSv/rnxbzqy3xe/wrcg00t3uVlZzCVsTbpVWvZ75QV9NAJ499WZPOjNUxyrVWOr3i
+	 Pnts30DiLzdK+NwYpSGxZ3e7wI0Rf6CxuK09UQYbsiAlFnnutLpC68ORhQyUY8nIPdQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795937480;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795937494;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=db7GIFRQeQ382RLlFp+wsrlsbwrctsi8R1Fo53YnggA=;
-	b=RUYPAKu+IQGxnSIaV9c1XG03we5hWgMICbMhUIMUWr/3rcSLkJVqG0z94F6/WUnF49Qb
-	 ZnWgHhR63ydYmI7M0gLEWD0IjHnJ3Yyoiid3tZ0vdlFSYPHiQnPwaFproX+TK+9V4Agph
-	 noWRq+Czg1Od1OKk88Xiwhb/3Fhc8EN8JSudEouP7ICIebtpKr5eKIWxXbYaVIDVtGllT
-	 TEOakJExB72wqmAFdsoZ5fS6oV6+aSlZbVdMd6pTuxlhKeiweQfkPcRQF5FCApvRA7yWQ
-	 rVTU8C17HnHupN0xlRbmyPuG9eCmXGjX5Zjn3iH/bljgn6uxliLi7xvzmma1JS797Cg==
+	bh=WKDag+nmCHxjS5rIUZIVSEOP09+/pUgvlWFVOHi7vYo=;
+	b=J9ITI6/XLJ/6YFVzhDEeWj4889M77IL2SoZ40hH+LTI+fK6Ilf8eHiQoJK0hRI4g0tYV
+	 sxRsEqUAsubaoQwb3Uibz0ByWGEi+FHcP7pZO84gcDbKqeow7e5+b1tm45vjbsqjidw49
+	 pSE6JU9uV1vUEauX7NvB0eCyJMqkFZabcrgCF+WKzEtFqRxNYjDgEYtEeWwnemxU5g3Cd
+	 Ktu4PgOh0xk29fOugua4wtpIO+tTXLxIVm0ioGPztC34SBnOgQcTBsgzae+Oy97Gpm8tF
+	 MufLbi8ur2+WhE320kcgFJcfEUGXLg+s9LtFfu2YzhV4HDCfx3/kBc6WSz30tctKehQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QgT+1G1Z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NLVAolno;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0872F606A31C;
-	Sun, 29 Nov 2026 07:31:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85EDA606A681;
+	Sun, 29 Nov 2026 07:31:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QgT+1G1Z
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NLVAolno
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795937479;
-	b=IDYxiElS0mDY8wys/iJofEhJE+tjrGmOzi/czXZxEObH9kkF2cjpQiMpUm4vO3AeWEs0
-	 nrufK7BwKYMoMbspn/QmkT6VgfC06pm01ZWv/YDO49mEIMFArwtoX62BzcE0LeEIC5xiZ
-	 RqTT6bAMue9gi26u8KLK/SrO2E6T4PRdSX3YtFOBnGR5dPsIN0DmF4N69XZsP++Fg7g/s
-	 l/pMDZ2ka6SwregM5FEqpamrRc6EVOeMO/m8mQVPA1KioEn/OdzKaLbmcqJI0DKzF8yaA
-	 w6E6T89mEPo1gJ6ktmtOfjJwaQz7rm9IBdzaujoOsMviVVwdQs9U4h365MAFvwQPOLw==
+	t=1795937494;
+	b=0gWcACrj19loq0R3hfqkjZhhLuWbYc45iFu5+nlk+9Nt1njkWcE68ypL5nKgq3ZCK0P0
+	 8jKWBaWuwNA2cWCROjA0MFKpILjfDqzjXz0etvZ6iPfAfYEQx0+fbgtEp7g0N7jHPYG3w
+	 DmB7sW7iIlyKXdFZZXcFU+xCK0YAHTbv833lwQNBf0MNJUBiiaAdU3R724SzdurfkzoQw
+	 UHd/C0ebRNfRLu6fhbD36VfDyVwIUmmx2w4UoOpoJIPswaSuIGdGhKrCWPJKDLUNzndaT
+	 qoIhj1t/1V323r7buu7Nj2okbHZX0olekumUEt/FFg2vziYyyH2tNlCqiAfDDTqPS2Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795937479;
+	c=relaxed/relaxed; t=1795937494;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=db7GIFRQeQ382RLlFp+wsrlsbwrctsi8R1Fo53YnggA=;
-	b=IwAJ/sOv3/3OM5g2lztKZWeZucD0d+7vU7/3p/5Ows62MAflpdNtHDjOybZbaDHWtuM+
-	 5ZN3ErGx8IsdheDMu3rdMoqT3QDs2jx+kJ03C7amfhlgFx+11chnnPazD5/yXZ+UkHKsi
-	 TpC7E7AcF3XeaJbI1K8sU49WCKOsRkcmPlUC6S8zwEZNekFcTabD/Cdy8qGC2m7X4/klr
-	 P0gJqY6qOKEvgCclBCpgkRlcS3eLsXar+krCMQskKNAy03/11Ib9snNSvgWYYXjyWcqJr
-	 Hy85/m7D2ZoCBidrYGPGtiTTbQ6KTYBUXOG++U92HpEfpF5XUbhcJb7zQtOs3w6T3eQ==
+	bh=WKDag+nmCHxjS5rIUZIVSEOP09+/pUgvlWFVOHi7vYo=;
+	b=ggi4VtEgv2ecqcfFd/LYFN21jOww1/F/Pg6L3lwcuUbY6GBu8OM2XBnBsF+ZaW4ecTX8
+	 wJr8ezonhS97e2Yp+GcHTXNCZ8KuLDU/q1gjhTBY2d0OkTV/1tJtm/NlfKQ3NE9c/8PeP
+	 iK1nV7ijwKC91jjn9hDcYJN+82DQSdxRbBYe/PAxG0zQOQqAE9WQldYP4Gin1Vtn1KmQw
+	 znYdvumSsG4KaoOcMvfj2S3THI/8C+kqPp3bYRAa94zkVbbX8DHjFWKftIaxqRZfkqvoD
+	 oDuPYDm6jAT0Y22mQYuoYe4ocSlpbRNTfPk92qoGDs7mdG6ZMtM/dD9+/Q7nlCp8C5Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9C8BD1F0089B;
-	Sun, 29 Nov 2026 07:31:15 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 167011F00923;
+	Sun, 29 Nov 2026 07:31:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795937479;
-	bh=db7GIFRQeQ382RLlFp+wsrlsbwrctsi8R1Fo53YnggA=;
+	s=k20260515; t=1795937494;
+	bh=WKDag+nmCHxjS5rIUZIVSEOP09+/pUgvlWFVOHi7vYo=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=QgT+1G1ZqbegXQhiNEsA3BJN45fuI8L3A6qqpZfCyCYub6GdjWJ7hn7465bboXkV6
-	 e/nBvuUC3n9fGhPpSsWGHNZjN2g2LImpczLsg5IdXY/RD46ZTT0NcpQTEM+x5K6kiF
-	 5bQcwO2e/IyfiDlsfXMzr0NyjvCpFZGTPDq3NnyRjur1rBpyFrJwUt3B7o+U2kF0TY
-	 FMKGqBx/76GlcpNJWplQY9eUkWCKLP/dh/X24RRTTpXNujgfmd1AnAkznb9iUoHSNx
-	 KOYbCmGQHspgK7WBoYh6zVIQFDXtDy1ANMAuMWQbWTltm/M555go0Fj4H3DBPMf0LA
-	 7vK64nbipuRDw==
+	b=NLVAolnoR/PETuPhghXpYP0GhgciwgcQ49L6IO3TaFpHRjl2vOROZElTSXZWMai8T
+	 s8kJ7aFCFBzoHc+7xr9GWSIGvWB81ZdYqzmPNz1Zz7OfqHOWPCllQ1f2bdvN7bPPnL
+	 S4GMoDSA4UxFRVRJbQRerO9e906QUhMfsUA3w50rlH7DvhKUUigIwlJIwBa85DjvnR
+	 kYZHwEZp3eHWOFTjf/Ot2S6dWR3OFsKMQgC5ZLTvmJFk6pPxPcX1aIww6YZJYvO4dC
+	 iLNT2JgSvSNP0EiBm8ktMA40MIXNVIin5iKxC7UXr3UeajMsedbZEoJHBf4P59Tktu
+	 fqUIj6vimQGzw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 29D224E388;
-	Sun, 29 Nov 2026 07:31:15 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 97D494E3CE;
+	Sun, 29 Nov 2026 07:31:27 +0000 (UTC)
 From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Sun, 29 Nov 2026 11:31:13 +0400
-Subject: [PATCH] thermal/drivers/imx8mm: Keep the clock on until the zones
- are unregistered
+Date: Sun, 29 Nov 2026 11:31:23 +0400
+Subject: [PATCH] ASoC: imx-pcm-rpmsg: Destroy the workqueue after the
+ component is gone
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -84,26 +84,27 @@ List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261129-s2p-d97-v1-1-c47a189e6e64@mbzuai.ac.ae>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBCF4avIrDXRIaSuIhbVDsYC6SAScXfF8
- kv+9y4QCkwCdXJBoIOFlzlCpwm40c4DKfbRgBmWWqNRgqvyplLWVZgba6nwBLFeA/V8fk9N+1v
- 2biK3vXO47wdh4z0dawAAAA==
-X-Change-ID: 20261129-s2p-d97-ac7239aae4de
-To: "Rafael J. Wysocki" <rafael@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Frank Li <Frank.Li@nxp.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Anson Huang <Anson.Huang@nxp.com>
-Cc: linux-pm@vger.kernel.org, imx@lists.linux.dev, 
+Message-Id: <20261129-s2p-d102-v1-1-3e8ad20db1b9@mbzuai.ac.ae>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXM0QpAQBCF4VfRXNsyQ1u8ilywOxgXaAcpeXeLy
+ 6/+cy5QDsIKVXJB4ENUljkC0wTc2M4DG/HRQBlZRCqN0mo8ZmRyKrHIHTvqLcR8DdzL+V3VzW/
+ du4nd9u7hvh8f85QybAAAAA==
+X-Change-ID: 20261129-s2p-d102-329143cec2f6
+To: Shengjiu Wang <shengjiu.wang@gmail.com>, Xiubo Li <Xiubo.Lee@gmail.com>, 
+ Fabio Estevam <festevam@gmail.com>, Nicolin Chen <nicoleotsuka@gmail.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>
+Cc: Shengjiu Wang <shengjiu.wang@nxp.com>, linux-sound@vger.kernel.org, 
+ linuxppc-dev@lists.ozlabs.org, imx@lists.linux.dev, 
  linux-arm-kernel@lists.infradead.org, 
  Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795937473; l=3030;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795937484; l=3503;
  i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=KMNAou5k3LyDCWhxjkTSbKxr+eotD9mG4etxL2ju1wc=;
- b=xyrBSyJVjh4pnEylevSl1fBx/bXZGjtZOc2FT+LusuYRaTODZX6C0bJLXSqDlMcyjZn8064qR
- +KBHjbMaJg9BZ4fAfn/dWtFNwHWkMYG9jhQdQCXfkoRKr9VeauvnN10
+ bh=t9WKqhqtxAjT1D9micbQtDx7yLuoTVRocuvK8Sc7Wjo=;
+ b=Z7iMnnpL1xG1hVJj/EHDckCRk3zJnI4xl1gVl4lDKXeB5P0BBUQnt+f1oLttJhgVGWG3jndMA
+ QyFekvvk7nPBXaSha7DI1fvBrqB6oHy/zcOhTjzGTKZj7PHgsVZL1GV
 X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
  pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
 X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
@@ -114,91 +115,101 @@ Content-Transfer-Encoding: 7bit
 
 From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-The thermal zones are registered with devm_thermal_of_zone_register(),
-but the TMU clock is enabled by hand and disabled in remove(). devres
-unregisters the zones only after remove() has returned, so in that
-window the polling work or a sysfs read of the temperature can still
-call tmu_get_temp() and read TRITSR with the clock gated. The same
-happens on the probe error path after the zones are registered.
+The component is registered with devm_snd_soc_register_component(), but
+the workqueue used to send messages to the remote core is destroyed by
+hand in remove(). devres unregisters the component only after remove()
+has returned, which unbinds the card and closes any stream that is
+still open. Stopping and freeing that stream goes through
+imx_rpmsg_insert_workqueue() and imx_rpmsg_pcm_hw_free(), which call
+queue_work() and flush_workqueue() on the workqueue that was already
+destroyed.
 
-Get the clock with devm_clk_get_enabled(). It is acquired before the
-zones, so devres disables it after they are gone, and the manual
-disables in remove() and on the error path can go.
+Allocate the workqueue with devm_alloc_ordered_workqueue() before the
+component is registered, so devres destroys it after the component is
+gone, and drop remove() and the error path that are no longer needed.
 
-Fixes: 5eed800a6811 ("thermal: imx8mm: Add support for i.MX8MM thermal monitoring unit")
+Fixes: 3c00eceb2a53 ("ASoC: imx-pcm-rpmsg: Add platform driver for audio base on rpmsg")
 Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 ---
 Found by checks derived from the spec2patch kernel API specifications,
 with the help of an AI coding assistant (Claude); I reviewed the
 analysis and the fix.
 ---
- drivers/thermal/imx8mm_thermal.c | 17 +++--------------
- 1 file changed, 3 insertions(+), 14 deletions(-)
+ sound/soc/fsl/imx-pcm-rpmsg.c | 36 +++++++++---------------------------
+ 1 file changed, 9 insertions(+), 27 deletions(-)
 
-diff --git a/drivers/thermal/imx8mm_thermal.c b/drivers/thermal/imx8mm_thermal.c
-index 8cf9d554a218..a2fed7076b4a 100644
---- a/drivers/thermal/imx8mm_thermal.c
-+++ b/drivers/thermal/imx8mm_thermal.c
-@@ -310,17 +310,11 @@ static int imx8mm_tmu_probe(struct platform_device *pdev)
- 	if (IS_ERR(tmu->base))
- 		return PTR_ERR(tmu->base);
+diff --git a/sound/soc/fsl/imx-pcm-rpmsg.c b/sound/soc/fsl/imx-pcm-rpmsg.c
+index 6852f49a18ad..266ce3b3d333 100644
+--- a/sound/soc/fsl/imx-pcm-rpmsg.c
++++ b/sound/soc/fsl/imx-pcm-rpmsg.c
+@@ -696,7 +696,7 @@ static void imx_rpmsg_pcm_work(struct work_struct *work)
+ static int imx_rpmsg_pcm_probe(struct platform_device *pdev)
+ {
+ 	struct rpmsg_info *info;
+-	int ret, i;
++	int i;
  
--	tmu->clk = devm_clk_get(&pdev->dev, NULL);
-+	tmu->clk = devm_clk_get_enabled(&pdev->dev, NULL);
- 	if (IS_ERR(tmu->clk))
- 		return dev_err_probe(&pdev->dev, PTR_ERR(tmu->clk),
- 				     "failed to get tmu clock\n");
+ 	info = devm_kzalloc_obj(&pdev->dev, *info);
+ 	if (!info)
+@@ -707,10 +707,11 @@ static int imx_rpmsg_pcm_probe(struct platform_device *pdev)
+ 	info->rpdev = container_of(pdev->dev.parent, struct rpmsg_device, dev);
+ 	info->dev = &pdev->dev;
+ 	/* Setup work queue */
+-	info->rpmsg_wq = alloc_ordered_workqueue(info->rpdev->id.name,
+-						 WQ_HIGHPRI |
+-						 WQ_UNBOUND |
+-						 WQ_FREEZABLE);
++	info->rpmsg_wq = devm_alloc_ordered_workqueue(&pdev->dev,
++						      info->rpdev->id.name,
++						      WQ_HIGHPRI |
++						      WQ_UNBOUND |
++						      WQ_FREEZABLE);
+ 	if (!info->rpmsg_wq) {
+ 		dev_err(&pdev->dev, "workqueue create failed\n");
+ 		return -ENOMEM;
+@@ -740,27 +741,9 @@ static int imx_rpmsg_pcm_probe(struct platform_device *pdev)
+ 	spin_lock_init(&info->lock[RX]);
+ 	spin_lock_init(&info->wq_lock);
  
--	ret = clk_prepare_enable(tmu->clk);
--	if (ret) {
--		dev_err(&pdev->dev, "failed to enable tmu clock: %d\n", ret);
--		return ret;
--	}
+-	ret = devm_snd_soc_register_component(&pdev->dev,
+-					      &imx_rpmsg_soc_component,
+-					      NULL, 0);
+-	if (ret)
+-		goto fail;
 -
- 	/* disable the monitor during initialization */
- 	imx8mm_tmu_enable(tmu, false);
- 
-@@ -335,7 +329,7 @@ static int imx8mm_tmu_probe(struct platform_device *pdev)
- 			dev_err(&pdev->dev,
- 				"failed to register thermal zone sensor[%d]: %d\n",
- 				i, ret);
--			goto disable_clk;
-+			return ret;
- 		}
- 		tmu->sensors[i].hw_id = i;
- 
-@@ -346,7 +340,7 @@ static int imx8mm_tmu_probe(struct platform_device *pdev)
- 
- 	ret = imx8mm_tmu_probe_set_calib(pdev, tmu);
- 	if (ret)
--		goto disable_clk;
-+		return ret;
- 
- 	/* enable all the probes for V2 TMU */
- 	if (tmu->socdata->version == TMU_VER2)
-@@ -356,10 +350,6 @@ static int imx8mm_tmu_probe(struct platform_device *pdev)
- 	imx8mm_tmu_enable(tmu, true);
- 
- 	return 0;
+-	return 0;
 -
--disable_clk:
--	clk_disable_unprepare(tmu->clk);
+-fail:
+-	if (info->rpmsg_wq)
+-		destroy_workqueue(info->rpmsg_wq);
+-
 -	return ret;
+-}
+-
+-static void imx_rpmsg_pcm_remove(struct platform_device *pdev)
+-{
+-	struct rpmsg_info *info = platform_get_drvdata(pdev);
+-
+-	if (info->rpmsg_wq)
+-		destroy_workqueue(info->rpmsg_wq);
++	return devm_snd_soc_register_component(&pdev->dev,
++					       &imx_rpmsg_soc_component,
++					       NULL, 0);
  }
  
- static void imx8mm_tmu_remove(struct platform_device *pdev)
-@@ -369,7 +359,6 @@ static void imx8mm_tmu_remove(struct platform_device *pdev)
- 	/* disable TMU */
- 	imx8mm_tmu_enable(tmu, false);
+ static int imx_rpmsg_pcm_runtime_resume(struct device *dev)
+@@ -832,7 +815,6 @@ MODULE_DEVICE_TABLE(platform, imx_rpmsg_pcm_id_table);
  
--	clk_disable_unprepare(tmu->clk);
- 	platform_set_drvdata(pdev, NULL);
- }
- 
+ static struct platform_driver imx_pcm_rpmsg_driver = {
+ 	.probe  = imx_rpmsg_pcm_probe,
+-	.remove = imx_rpmsg_pcm_remove,
+ 	.id_table = imx_rpmsg_pcm_id_table,
+ 	.driver = {
+ 		.name = IMX_PCM_DRV_NAME,
 
 ---
 base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
-change-id: 20261129-s2p-d97-ac7239aae4de
+change-id: 20261129-s2p-d102-329143cec2f6
 
 Best regards,
 --  
