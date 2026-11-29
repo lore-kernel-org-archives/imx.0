@@ -1,56 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795937852;
-	b=EIcg77xdkkehO8RnRyzUt16nLZImn+yg2kVGURyj4+R3pLRiHXH9ajRfDbvN1U5CNvgo
-	 7pu6nctfyp8S7e96KkFpdg0aUrylD3lNybjj+jiylrRZkkbafI7Lh7bC5GwoIxa0W9/vM
-	 NP1lqWx/sNWHJQpZmOq59eh6q3UctVv7mq9SxPURxY6PNwfSchGCyC7OzNMJFEyN+MZBk
-	 NfTwf/ZKV0+UH8ByRHr+mFeOn6LuXuq26KBbUPM/CvfMjoHjQlJMY+TS5Fukslv4zUu4G
-	 MsB4boCYEaq6bqG7R8QUYrEuHg1+8+5EunYy5zh91GtYREAZaH9HuhtC57K3GW2FutA==
+	t=1795959828;
+	b=Z6KsRyyMZVwQi6ubg/pM33qUW6i5UYaG87wGYzD6SusBl4Bn8nlNwwlLNtzG/K5tCTPC
+	 f/UH+vYV3vBssv9B9nOWy6+47Hi07ejSguT4c+baUnTEEoT3dU4qSa3EbRNq2pymBFhpE
+	 rzHF13w8SLEjUV3Fk1xa54rza4hl1gEK4W52c/9eEaAEXKpSIaF/Jk7lOjSlzIzUyxdPN
+	 WVw6GLVE7YV8eBc130RqoN1s43kVwxt7wOtWEG/vLsO9YGiwctwQ2l4GWJRQHf9Jkj/cg
+	 uLbX1Na5i9IlvK0hgOyfH7s1aUC92+3qkcRmW5726/KrTL+GI5PyM2ArEbgMm5A6iuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795937852;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=CxzfO0gjZ+TT8VKKZDReq4/eu6lqI1viLko3EFi2dQM=;
-	b=vXZYlTPOMKAtayt7Lr0dkUEnfsMZ8hGAzcK5BYgAKnmvjbawmdN4dW90X5zcwI4mpbk+
-	 F5Qje8LSZGmA/SNmA9KwbRXVrwxxgNUtGond6+V6JykIXwhJYKHYUeETI4Xt9jeOo8QyG
-	 m5S3hv5kHk8SWiW6cV+/KvyYc7E8ResDBNENLDq9TYycmOuywhJsY1/bcTmXZ8T2dFyr8
-	 HsF2rsqtnL316u5JyGp7QfPyB3NwtmWV8pFP69swQZbf/IWhGNMyXrfRcFQvIKKPTiM8M
-	 +XhpIK7QVeZg2aW1e9j41L3RHtJ5gbiyUWEoju7svr1X2n7/nFBhqBHPQncgtMZQKUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795959828;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=+CyVXCN04ryZx5wWnI72AH5B/0w8MjRG6OOicgHXUPM=;
+	b=JeHoxP4FsHy3shcctKZdI7ko+vK2jGN9n1M7BJhk9kOV7iSYAMeJlc6vk1XT8ome6pIE
+	 PHlNFPkzkMoFENGWTiASZ24N9G0hNxYCms194+2JSSb5WryCu+wdNp7vO2PB7evWLh7ma
+	 8OrCxXoQGTjQfGUzzwRNR97RuZ4b+qB+9mSMukFFjhbzGpI3KN+ffplPr2Fz8xonsbfmM
+	 hkvfaKbHLCPG/AJaNzfkDxGOimle/S9ndCcZgRpl2QTwMVLnVmFb0Yk0iMO5cbp+N5jFu
+	 sCQ7TKiTLMik8TkM2HxlmXEOqU1aL96cjx4rUJv2x24qxSqzIdPKet2DXEDH+FOkX5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BrPw5BQm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Eye48woA;
+	arc=none smtp.remote-ip=162.62.57.210
+Received: from out162-62-57-210.mail.qq.com (out162-62-57-210.mail.qq.com [162.62.57.210])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91CBF606A339;
-	Sun, 29 Nov 2026 07:37:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35C27606A323
+	for <imx@lists.linux.dev>; Sun, 29 Nov 2026 13:43:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35C27606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BrPw5BQm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F198D1F00897;
-	Sun, 29 Nov 2026 07:37:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795937852;
-	bh=CxzfO0gjZ+TT8VKKZDReq4/eu6lqI1viLko3EFi2dQM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BrPw5BQmATlYSzVh52jDRopY0DKNeupVDtm6mXRx2rLjnU+CTVEOujq/eaQ38GpUa
-	 ZpitCCYeBQgCTGQBWpzEfN+bWXMKFOPt3n4ankdyYDp6l4e94tGAz5vjx3zPZ5Qn8J
-	 0SHKAbC9f9QDuXF/KoK26GH2PI+RLW/TNi0C19/itK/yao0G57lcI02l6Wi1AOgZlW
-	 nnv91eYvvP8VmboaVzSEgmlm2j4lMAY8XhXbzN4GVGMhwpz+lL07wF94ng9MKtdhn4
-	 cYloRIbcWwVDuU82l2PXSow9X8ai0ODCVMN7tBkX8vej7Q1wbOLZuyUubVaIRb1Z7X
-	 pYxG6aITgHmRg==
-Message-ID: <sashiko-outbox-239393@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ASoC: imx-pcm-rpmsg: Destroy the workqueue after the
- component is gone
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Arina Kharlamova" <arina.kharlamova@mbzuai.ac.ae>
-Cc: linux-sound@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261129-s2p-d102-v1-1-3e8ad20db1b9@mbzuai.ac.ae>
-References: <20261129-s2p-d102-v1-1-3e8ad20db1b9@mbzuai.ac.ae>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 07:37:31 +0000
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Eye48woA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1795959822; bh=+CyVXCN04ryZx5wWnI72AH5B/0w8MjRG6OOicgHXUPM=;
+	h=From:To:Cc:Subject:Date;
+	b=Eye48woAwTosaPws5ffuft1Tkbjv6qtEj+5hoO/E9VOHCmPOPmaBNN8PE110dN7iD
+	 xESM/RKZgAFtgbPXGZ/+eTuAiB8iYStTQpnqIYEJ7RVOxwVKXhmJUYB9h6Bfuk7mS7
+	 e+yDhdolJFgQGy/15MHs22GGjjvFi+ox7nQGG2QA=
+Received: from ws006419.mbzu.ae ([5.195.0.150])
+	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
+	id AE63B8B0; Sun, 29 Nov 2026 21:43:38 +0800
+X-QQ-mid: xmsmtpt1795959818tl8n2scr1
+Message-ID: <tencent_E83A64A52E8D1310A0E3AF63A564FD441106@qq.com>
+X-QQ-XMAILINFO: OPDQNGCUQ3qLoiyE+TQo2PJHSGSykrbGf0nXLsCuhrhulyu4WEDZTuVhdZiVUh
+	 wm7/VaK0+TwK4/8XkJxAKwn+NhJLukW6/7h2pLD4OOLVNGBuZt+1h5RiVzwDXi5pcXewOCcJb8Lo
+	 GHI9IUbdToFMh6UlzypaNgg6A3r3ypPzgcYIj900PfJ3BfDdzMXeHxMasGSuxzmgTeESBouoeuhP
+	 acwAGK+jWeQXEg2kds2MPI+uriEZnhZbjsCGx3FARx2oCVO1tbgfDcfHYHsn1if1gmF+qN/nnSX5
+	 xoBXzGyNOv/zb2I4it/+5dXiWUg79BiKTalshUELhsAwcH6j5QAWVcCStjHEfb4o3k4uyRNZVV0w
+	 UoiZa3EgZ+V4UJEP/5sT7rfa2QljvgnNwr2M3Yd+q+rR1Q+p2zW5TtW8iGGaiVPkN9vRMQaBvmtM
+	 v095o8hwDCorx9Cu6TKdX4JW62lHSygMrHsECkqit48hiJ29lw7Qm41Yrazej6byPPVAstnKNxew
+	 leQpJZPuvDAL0lJVRwGvaOrq8U5gXSJrK8ffVc9d7F+nF1dBd71PWlXywiQZpG+o0uFi9x3ywOxH
+	 WgHCR6PfL7c/3kBDQMe7koVI2yDEXM6bmj9vPFL388hqlXMK4xfYGBdDMN+2MK3LdFKUROSeJ5Re
+	 UP+5+WXp0dM5seHFAU8AMypPMR8jdDAQGh7zavREXOnYgq1HuzG0KmaNx9fJe/xfd20vibKIB9Vr
+	 grqKzllILtMndhZhPbwyYlw10HZmq16a12fSXYRaWfAI8yUzE67jTMyMPW+YJC1OPliFleAH7l7k
+	 m4hLnUEVY3w4RmGdmuncwq4NERrAlpB9AByMu2wgGOxJ3JevQr41t6XbIMKXiM7XOEcvA/WWGpTt
+	 gIx4LDly3/QYYKep8H+PLwSnA2ojzylyVoGRfTAtqyuBDZ16r19IBHkajW/0Q2yvHE6Ksn9nD/rD
+	 ixfBc0/4CeYj3Fx7sLsCHEMfy1SQSDGQh4FTaxRL0zmgu7zbGpPmnY/oq7ojltFbUkl3t5z0BU9D
+	 mhmGu7/6gyMFSuBd42
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+From: Jiawen Liu <1298662399@qq.com>
+To: Olivia Mackall <olivia@selenic.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	linux-crypto@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] hwrng: imx-rngc - fix runtime PM setup failure
+Date: Sun, 29 Nov 2026 17:43:37 +0400
+X-OQ-MSGID: <20261129134337.1503782-1-1298662399@qq.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -59,90 +82,53 @@ List-Subscribe: <mailto:imx+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found no new issues
-in this patch, but noticed 1 related pre-existing issue it does not
-introduce:
-- [Critical] ASoC: fsl_rpmsg: non-sync timer_delete() in
-  imx_rpmsg_pcm_close() [1]
---
+devm_pm_runtime_enable() can fail after it has rolled runtime PM back to
+the disabled state. imx_rngc_probe() ignored that error and continued to
+register an RNG whose init callback requires a successful runtime resume.
 
-commit d5d77f25c6ce2edfdba6c5018de29919ea8a86b3
-Author: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Hold a temporary runtime PM reference while setting up managed runtime
+PM. On failure, drop the reference and unwind the manually enabled clock
+before returning. If hwrng registration fails, use pm_runtime_put() so
+the managed PM teardown suspends the device and releases the clock
+exactly once. Release the reference after successful registration.
 
-ASoC: imx-pcm-rpmsg: Destroy the workqueue after the component is gone
+Fixes: 7a96a64e8689 ("hwrng: imx-rngc - add runtime pm")
+Signed-off-by: Jiawen Liu <1298662399@qq.com>
+---
+ drivers/char/hw_random/imx-rngc.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-This commit switches the rpmsg workqueue allocation in imx_rpmsg_pcm_probe()
-to devm_alloc_ordered_workqueue() so that devres destroys the workqueue
-after unregistering the ASoC component, and removes the manual cleanup in
-imx_rpmsg_pcm_remove() and the probe error path.
+diff --git a/drivers/char/hw_random/imx-rngc.c b/drivers/char/hw_random/imx-rngc.c
+index 8dfd7821225c1..948f3ef9e8d69 100644
+--- a/drivers/char/hw_random/imx-rngc.c
++++ b/drivers/char/hw_random/imx-rngc.c
+@@ -312,13 +312,21 @@ static int __init imx_rngc_probe(struct platform_device *pdev)
+ 	pm_runtime_set_autosuspend_delay(&pdev->dev, RNGC_PM_TIMEOUT);
+ 	pm_runtime_use_autosuspend(&pdev->dev);
+ 	pm_runtime_set_active(&pdev->dev);
+-	devm_pm_runtime_enable(&pdev->dev);
++	pm_runtime_get_noresume(&pdev->dev);
++	ret = devm_pm_runtime_enable(&pdev->dev);
++	if (ret) {
++		pm_runtime_put_noidle(&pdev->dev);
++		clk_disable_unprepare(rngc->clk);
++		return dev_err_probe(&pdev->dev, ret,
++				     "Failed to enable runtime PM\n");
++	}
+ 
+ 	ret = devm_hwrng_register(&pdev->dev, &rngc->rng);
+ 	if (ret) {
+-		clk_disable_unprepare(rngc->clk);
++		pm_runtime_put(&pdev->dev);
+ 		return dev_err_probe(&pdev->dev, ret, "hwrng registration failed\n");
+ 	}
++	pm_runtime_put(&pdev->dev);
+ 
+ 	dev_info(&pdev->dev,
+ 		"Freescale RNG%c registered (HW revision %d.%02d)\n",
+-- 
+2.34.1
 
-> diff --git a/sound/soc/fsl/imx-pcm-rpmsg.c b/sound/soc/fsl/imx-pcm-rpmsg.c
-> index 6852f49a18adc..266ce3b3d3335 100644
-> --- a/sound/soc/fsl/imx-pcm-rpmsg.c
-> +++ b/sound/soc/fsl/imx-pcm-rpmsg.c
-> @@ -696,7 +696,7 @@ static void imx_rpmsg_pcm_work(struct work_struct *wo=
-rk)
->  static int imx_rpmsg_pcm_probe(struct platform_device *pdev)
->  {
->  	struct rpmsg_info *info;
-> -	int ret, i;
-> +	int i;
-> =20
->  	info =3D devm_kzalloc_obj(&pdev->dev, *info);
->  	if (!info)
-> @@ -707,10 +707,11 @@ static int imx_rpmsg_pcm_probe(struct platform_devi=
-ce *pdev)
->  	info->rpdev =3D container_of(pdev->dev.parent, struct rpmsg_device, dev=
-);
->  	info->dev =3D &pdev->dev;
->  	/* Setup work queue */
-> -	info->rpmsg_wq =3D alloc_ordered_workqueue(info->rpdev->id.name,
-> -						 WQ_HIGHPRI |
-> -						 WQ_UNBOUND |
-> -						 WQ_FREEZABLE);
-> +	info->rpmsg_wq =3D devm_alloc_ordered_workqueue(&pdev->dev,
-> +						      info->rpdev->id.name,
-> +						      WQ_HIGHPRI |
-> +						      WQ_UNBOUND |
-> +						      WQ_FREEZABLE);
-
-[Severity: Critical]
-This problem wasn't introduced by this patch, but can
-imx_rpmsg_timer_callback() race with stream teardown in
-imx_rpmsg_pcm_close() [1] and queue work onto info->rpmsg_wq after
-the workqueue has been flushed?
-
-sound/soc/fsl/imx-pcm-rpmsg.c:imx_rpmsg_pcm_close() {
-	...
-	info->send_message(msg, info);
-
-	timer_delete(&info->stream_timer[substream->stream].timer);
-	...
-}
-
-Because timer_delete() does not wait for a concurrently running timer
-callback to finish, imx_rpmsg_timer_callback() on another CPU can enqueue
-new PERIOD_DONE work via imx_rpmsg_insert_workqueue() after
-flush_workqueue(info->rpmsg_wq) and after the TX_CLOSE or RX_CLOSE command
-has been sent:
-
-CPU0                                CPU1
-imx_rpmsg_pcm_hw_free()
-  flush_workqueue(info->rpmsg_wq)
-                                    imx_rpmsg_timer_callback()
-                                      imx_rpmsg_insert_workqueue()
-imx_rpmsg_pcm_close()
-  info->send_message(msg, info)
-  timer_delete(...)
-
-If the queued work runs after the stream resources or workqueue are torn
-down, this causes a use-after-free.  Using timer_delete_sync() before
-flushing the workqueue and sending the close message would prevent this
-race.
-
-[1] https://sashiko.dev/#/bug/linux-df8136ab-43bf-42a8-9969-f817dabe9dcb
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129-s2p-d102-v=
-1-1-3e8ad20db1b9@mbzuai.ac.ae?part=3D1
