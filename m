@@ -1,96 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795980543;
-	b=lVft4B80HNulr38L/qPzmdnDn4FylPfwoI9PW/TcnMUJ/SRtwWNJW0chJHLXXSKZodiC
-	 6muwNvzCPUncYdfuh2kUFhZfGs2CxfpExvm81EjRGYLrvbRpRqsDHPb67U6v4Y2ETp7V1
-	 TwyE5i1gZFCZgFrcpOg7Gq4WSc5pUEMHqtpRIKhEP/JkCHVSWHBgaXoc98NzQjxNHgdjH
-	 /+QKH8XOlGIl/dhLRLKrzg8cVRw+Ao4Z79oYmpQ9FfsEryiC328Lnjr9zXvyDn50Xp12s
-	 TPreJL6U1d1mLaxlDhiNTBAAoe63UIcMhhFSGXRz0ktU7aHf2anj/rLw18fnq/vCXJg==
+	t=1795980610;
+	b=JvpFT5y95ft9dUZTAPLQQdJoWqyg10j9NRTVyxwKoVaz9JF2DaA2xkJStIbcFWoOpeQh
+	 6onrfrWzSAmgkTrypvPjMKvtWSyNT+flb8pGlP1CdQLG9oAg1c/Swm5Qoh9XvPLhCCs76
+	 amAKuYk9rpYwL35e90evMYe4c3ntptgcPeuPn0GGu3JXeqC6tR7uerZuV6GYoQwtK9K5j
+	 MkYvHE+p97OBOotfVTGwdROYPeh4yET2rK5Ho4TMrxmZwLNNz4POf71rr9eRO9bgO/uNT
+	 2AToIgasxziZzaH+a2Giyuuqp5YF5G7FmmCq3+rB36M2Fgp0iclSJNF+uorwB2DpNdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795980543;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795980610;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=yuFYLNKTLeUjLdH8i7GFwI3EBuwiBqwaiH0Gd/8yz24=;
-	b=uvMzVM0XTRvoW0Os9G35b0Z0VTvW5XUtzW2x2KdLjZJp0d32Ozb6zRAhpYmOK73U9GrG
-	 cpmPqemP9+8aDWcdeP9/rbLfNfHrmSFTdy+BVUnBtC+NYPwPXKik4BJg3uSUrys9N8hoY
-	 oBV9QeQssjktcuT2ccGi0dGHvUgidQrxZHKMVz/o1ibiqegSOO5BDNEBLA43dEj6P5cKE
-	 T7d+vkTos2vIrSmun7qWY4Hww6jChSgQU8C6P7PGquIRsfeDEBKRmlY2saX/qSkZc8wmg
-	 1g8yUys+6TrrScntcFEN+smjm97M5vegr+IxWi61PPMaKj4fhJw/XMdLEAxLzcWWQnQ==
+	bh=+0Kmg8TaQ8aA/3jgyhSjPwBjMgNEGbZ4N4qDrkKLScg=;
+	b=TjpgowXP/hhY8igGSMr/D85ysehVDEdSxXjl/AFnwvjym6YCl/zlNVBnr8fuqZPJb+bT
+	 DBDfOHYSqJm0wF3KV4ZC3V5PXkYpP6ncc6ZiYSs5qkp/2S1JJCTWATUnDpEi1148mG4Kf
+	 /jRoftsUUr3jFr5zLgjVBxee9GLCXBPLj7YUmwN8eUa1Qu9RiKhZ5UF4VSCS0FaXF5Lxs
+	 shQo9FPNkfGnPXVsNIQCmrdVEinXgVRyME0X5FUv0OX+f93ope8xDXNxcw8KY2J4gwaWr
+	 soeKGIlcmOU67KKR0ytUiXScjlVlkxqzoNZer0KXJxAKaeNRVMw4sRkBXzirhxHOgdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JNIIMOYB;
-	arc=none smtp.remote-ip=209.85.208.182
-Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com [209.85.208.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B57ro9V+;
+	arc=none smtp.remote-ip=209.85.208.179
+Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE070606A323
-	for <imx@lists.linux.dev>; Sun, 29 Nov 2026 19:29:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE070606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA4C9606A31C
+	for <imx@lists.linux.dev>; Sun, 29 Nov 2026 19:30:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA4C9606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JNIIMOYB
-Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3ae1fd4252fso95592751fa.0
-        for <imx@lists.linux.dev>; Sun, 29 Nov 2026 11:29:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B57ro9V+
+Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3ae0a5c1715so93491361fa.1
+        for <imx@lists.linux.dev>; Sun, 29 Nov 2026 11:30:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795980541; x=1796585341; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1795980608; x=1796585408; darn=lists.linux.dev;
         h=mime-version:content-transfer-encoding:content-type:message-id:date
          :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=yuFYLNKTLeUjLdH8i7GFwI3EBuwiBqwaiH0Gd/8yz24=;
-        b=JNIIMOYBAg6/sZt32i+OVQOD9bJGzZYjUbQspajQttShfKuEKCsWBpYUzZlUzF91lv
-         pkUjsHqgpMqT3HgoE5VKTpoQ3XfVqVFBhrnzZKSqwtZWGHxH+RvjWIwZnTf8qc4oE+2/
-         ARrm5QXydEUzXR8A148nv1VqhhCl3OeoyUwO2V809OM003qmwuwaa4FJACOjwOJBznsf
-         KqwTYaXkaQrBSSi8rli0DV2WTSV8KlX3cLCT4TTwLjJKlqdTn5fN/23Z8bAZQxOUzO8K
-         DCz5r+xBNHGHBUfm9w2zmq9oXnAt1F9kAe2OGsdHt6qoqR++8vNXWD1RqAb/v0Ff4g7e
-         zZzA==
+        bh=+0Kmg8TaQ8aA/3jgyhSjPwBjMgNEGbZ4N4qDrkKLScg=;
+        b=B57ro9V+h09dDWhotmFxf+QoztmnehLVaS0rgHUbvjETlsyN/amuJXrk672N6uSu/N
+         n/CO7cIh3uoCBlbhyCezebLWnRg43VVXmSPETuJyhr3d+2f6PS6nkO/aYUurZ7c+lFTa
+         dctaVoI0Q6wuR+1gXBt2CI7u+rh3ldOBywV6f5wlhcmcFAsJ8TjHgiC0mOrb6c4orZOa
+         ufgbU1NpK8oSatG5qGMGadEJwxiLUqcOawrSLucdDMfsBp+iOsnit6gIdkfRH8w3wz7y
+         Hd81uzBR3U3OdLCW3Y+hUac5h2YIJbNXEHxbZHUTPCh67bVQnd3Uw3wJQN9diHT7aqDb
+         C6Tw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795980541; x=1796585341;
+        d=1e100.net; s=20260707; t=1795980608; x=1796585408;
         h=mime-version:content-transfer-encoding:content-type:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=yuFYLNKTLeUjLdH8i7GFwI3EBuwiBqwaiH0Gd/8yz24=;
-        b=H4pITrmm6/fnSNhN2LL9ZHyEc9tsPZjU7hALU6T+xtQ9Oe4xU/6fuFK4HIgKyDuR9V
-         0sUFMj1QBvtmsQfjdXkOtOP/Sw8GNENhEGKFIZ2Q0+ZvNsvjYEBW6gtSuSPCw5/XaIw6
-         hjxLBxB2NSQ4LTvFcpLMR+EVmGkgUtjy+V2u2nExHZXtL85QhSHUbBYkpG4fkmutAY/N
-         7MF81GSGbPXesltphgviRc4gPSRbeU2zQJDaqYgpsiFNO7XLthViqldUSqiSz2Jp+X9N
-         lzs5bCYyocv66SiDjEQn7kXFflUUx+OGZBQ5J5ByR9LIrFNJa8XGxu/+RJPRYbdvu7YK
-         siig==
-X-Forwarded-Encrypted: i=1; AL+hErFa4iEsiPlHTuHrEpsNwRFk4Q9jKFpnPbhikP3yuGOHoBMF1FEBBi/eSjdFFK/vNAnahQc=@lists.linux.dev
-X-Gm-Message-State: APuU4Z/ululhLnuI0zSq0aI/txI0Mnj37I++YR8fY2xhMyz4u4sdy6dn
-	hhdzPNOg4Q7+CiKFrXw1bs0907Iv/k0019IXuN/Sr9rPJzN+AsoPmC8y
-X-Gm-Gg: AZFdTZdLmTnNlcuxmbSvWR1p7SIPeMpEHD+GiYmW0rdfsi06UdqRZfPCPp71qcLx46U
-	vL9UIduJ9o7SXhr1C1yHZdkxNLi6hXo2+hu1UaBnmGLeiKYP3VKgaEg7lorCqCyid2RKdV0C1C4
-	jp2b0OLRRamVXP1KJNkd44Jq53sRoB5/qaG4o/PmrKpwDwh2KOATet+/OdOscsXsVI931jTkZO7
-	lZGCTWfs4C5H0MZdWzBJor0q0skU5wfsLTqa3JuGnuuQiOeK9EKBQPu1BkH4SQS1F6xu2rpBCG5
-	Q79pBN49WHJzHxAR5A+XlNrhKqL0Bw1kbcGkZl0ywKPwaZnszXxkJxsw/dCxGr/5JFLI8MHhr8s
-	aHw6dizhAj0atrLqxhavkoH98usIyPHy/scN3+/IjBqolSdET0n7YkRDrT3x5o1nd2lDPFZZ8y9
-	b4I0PvW32J1Bx8Qv0FfTmIcoRyBL0rVwiuvHUeHPV7F5qBz9+lSekN0lyCKmjO8lLu9/nozPFWH
-	5jvDxBJZuSNVMNc3oE7cFrd3r1bZLWmcgqzANmhmBioGiSnS+7vD//O5wGAe84uctt737v2zTy1
-	UH2ZQyG7wvA/1InELuS9cr6t8fQ3pA==
-X-Received: by 2002:a05:6512:6682:10b0:5c1:c3b6:49ca with SMTP id 2adb3069b0e04-5c1c3b64b13mr5757806e87.42.1795980540642;
-        Sun, 29 Nov 2026 11:29:00 -0800 (PST)
+        bh=+0Kmg8TaQ8aA/3jgyhSjPwBjMgNEGbZ4N4qDrkKLScg=;
+        b=H713YfCnBsW5kzuuB73X8p4hPD+yNCzZD1x2z0rxErKWpfeV3fylXT53+zmSKrddmY
+         H8lteAe3BKVqPu2tAKSpNI0LKT835v/yEKxGSj8RSXBw5mMKwrhgR5xOFb1YuTwIrE2z
+         zT7EQgBgWOxqaE4gMEy0hcoBfju+c6jygmCy12vCZrNa1HF6dgAqU0XWnhh0Ic+g7N1e
+         8H5rN7m5CWasjJxRklfOXeZ6hhP0wXBV6DIxNmil+yVUch+5V1kRUktIFk8Yu0Gk7hpq
+         sg0+h5Oj+12Va9BQu0eNEJ3EBpYMMTJ1WJiinsqXkuUZN1Ey0zU2ynf7t0Jy/AzcO5+i
+         9jMg==
+X-Forwarded-Encrypted: i=1; AL+hErFMQDWvui80H8TwHKBFYL3o8jgzTJX9fLlMa0h3GPxxoiQJmXx7+ANkSpr5qxe0sLuV8jQ=@lists.linux.dev
+X-Gm-Message-State: APuU4Z/zpOdmKkbfvZYy5yO0UFp4/WbclWCMK1yuN3rtKKoblhIndzeS
+	dbvZ3nvXUOxqlfA/bkVD9Mq8rrmfDzH7uP/JPIszKdD9rMeduigTd2wf
+X-Gm-Gg: AZFdTZfT9YpcI4Pap65/1pqMxLS5N+x7TSMcLmtHqLE8i+9Rimm1NJMThnU8gXH0Bg8
+	p76WovhVUDrWwkxMe0ZHNg+P2InNeb1rzbXmvvN/lPr0hnyyQOV/jipoc5x10Me+jSZrrpmlk41
+	shj2O6/mReOdOFYm4BIXxnqXXm/Dznl6rHyZu7mxrnm4/gHODmkufOzN6vcZageBVL+/g/Xmou7
+	z44k4rA7lGbSVRuyY0QuzBA/SRcVUzlJw1h5t9Kbny6kykSrdN871SzDUe9iKkSmzUKJbpJTN+X
+	RFR4V1hpc15CyuoKj1UFUsLaQL1Z2KQ3nzTQpKbZ5M9fST1DzyIZAKo3yLGLiYOYLwzlxyW54Nj
+	3UMze73laFmZL+kvYOo2ys15oS1mEYItZE/Py+wgGFCQS0ysK46ejQrHgzJjQVqcIW5TWZ9F9/o
+	cWnsUp1n0aP7QPBkXWEebcYOzRiHQkZB4SaD4cvu+xA14uKGk9E75j4134piWosvP7MUItFy7ed
+	rXt+IKd32ExtD6ENLjQW2PE5WaQwBU4VR2bU1mUNXuEkyL46V10e/Hmzvjv8cev2wR4HKp5OKpL
+	LZaDVcOiITIJejr1mBDsEovkD/vK5w==
+X-Received: by 2002:a05:6512:10c7:b0:5bf:ec95:41c7 with SMTP id 2adb3069b0e04-5c1bc6f6aa8mr7707361e87.1.1795980607851;
+        Sun, 29 Nov 2026 11:30:07 -0800 (PST)
 Received: from [127.0.1.1] ([5.195.0.150])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd043420sm7561895e87.57.2026.11.29.11.28.57
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd043420sm7561895e87.57.2026.11.29.11.30.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 11:29:00 -0800 (PST)
+        Sun, 29 Nov 2026 11:30:06 -0800 (PST)
 From: Jiawen Liu <liu1298662399@gmail.com>
-To: Russell King <linux@armlinux.org.uk>, Frank Li <Frank.Li@nxp.com>,
- Sascha Hauer <s.hauer@pengutronix.de>, Abel Vesa <abelvesa@kernel.org>,
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>
+To: Marek Vasut <marex@denx.de>, Stefan Agner <stefan@agner.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>
 Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
- Fabio Estevam <festevam@gmail.com>, Peng Fan <peng.fan@nxp.com>,
- linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev,
- linux-clk@vger.kernel.org
-Subject: 
- [PATCH] clk: imx: Check the i.MX51 IIM clock before reading the revision
+ Fabio Estevam <festevam@gmail.com>, dri-devel@lists.freedesktop.org,
+ imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+Subject: [PATCH] drm/lcdif: Skip register access after a failed runtime resume
 Date: Sun, 29 Nov 2026 19:25:33 +0000
-Message-ID: <179598033589.2.9243721461155150068.pattern-ext-063.5@gmail.com>
+Message-ID: <179598033666.2.3849271342627054474.pattern-ext-068.7@gmail.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: imx@lists.linux.dev
@@ -103,151 +102,130 @@ List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-During i.MX51 device-tree boot, mx51_clocks_init() enables the IIM
-clock to read the silicon revision. If IIM gate registration fails,
-clk_prepare() dereferences the error pointer and can fault during boot.
-If preparing or enabling a valid clock fails, the code still reads the
-IIM register and releases a clock reference it never acquired.
+On i.MX93, a MediaMix power-on timeout can fail the LCDIF runtime
+resume before the power domain ungates the clocks and releases reset.
+lcdif_crtc_atomic_enable() ignores the error and writes LCDIF registers
+while the device is still suspended. DRM has already installed the active
+CRTC state, so plane update and flush can also reach the registers.
 
-Check the clock handle and cache the revision only after a successful
-enable. Release the clock after the read. On clock failure, leave the
-revision unknown and continue CCM and UART initialization. Make the late
-NEON fixup use the cached revision and disable NEON when the revision
-is unknown.
+Use pm_runtime_resume_and_get() and return on failure before programming
+the controller. Track successful enablement to guard plane and flush
+register access and to pair hardware teardown and the runtime PM put
+with a successful enable. Send pending events immediately when scanout
+is unavailable so the commit can complete.
 
-Verification included source and
-ARM object inspection, targeted ARM builds with CONFIG_NEON enabled
-and disabled, git diff --check, and checkpatch. Runtime and hardware
-reproduction were not performed.
+Source review traced the PM, DRM
+commit, and teardown paths. Both LCDIF objects compiled on ARM64 with
+PM enabled and disabled. git diff --check and checkpatch.pl passed.
+Runtime and hardware reproduction was not performed.
 
-Fixes: b8d4176fa59e ("ARM i.MX5: implement clocks using common clock framework")
+Fixes: 9db35bb349a0 ("drm: lcdif: Add support for i.MX8MP LCDIF variant")
 Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 ---
- arch/arm/mach-imx/cpu-imx5.c | 41 ++++++++++++++++++++++++++----------
- drivers/clk/imx/clk-imx5.c   |  3 +--
- include/soc/imx/revision.h   |  3 +++
- 3 files changed, 34 insertions(+), 13 deletions(-)
+ drivers/gpu/drm/mxsfb/lcdif_drv.h |  1 +
+ drivers/gpu/drm/mxsfb/lcdif_kms.c | 33 ++++++++++++++++++++++---------
+ 2 files changed, 25 insertions(+), 9 deletions(-)
 
-diff --git a/arch/arm/mach-imx/cpu-imx5.c b/arch/arm/mach-imx/cpu-imx5.c
-index a67c89bf155dd..a7c48e3e4e7f2 100644
---- a/arch/arm/mach-imx/cpu-imx5.c
-+++ b/arch/arm/mach-imx/cpu-imx5.c
-@@ -5,6 +5,8 @@
-  * This file contains the CPU initialization code.
-  */
+diff --git a/drivers/gpu/drm/mxsfb/lcdif_drv.h b/drivers/gpu/drm/mxsfb/lcdif_drv.h
+index 61483a4e058dd..35dcbb5f56728 100644
+--- a/drivers/gpu/drm/mxsfb/lcdif_drv.h
++++ b/drivers/gpu/drm/mxsfb/lcdif_drv.h
+@@ -29,6 +29,7 @@ struct lcdif_drm_private {
+ 		/* i.MXRT does support overlay planes, add them here. */
+ 	} planes;
+ 	struct drm_crtc			crtc;
++	bool				enabled;	/* controller on, RPM reference held */
+ };
  
-+#include <linux/clk.h>
-+#include <linux/err.h>
- #include <linux/types.h>
- #include <linux/kernel.h>
- #include <linux/init.h>
-@@ -16,7 +18,8 @@
- #include "hardware.h"
- #include "common.h"
+ static inline struct lcdif_drm_private *
+diff --git a/drivers/gpu/drm/mxsfb/lcdif_kms.c b/drivers/gpu/drm/mxsfb/lcdif_kms.c
+index c67f58a408d0d..9e957e87035cd 100644
+--- a/drivers/gpu/drm/mxsfb/lcdif_kms.c
++++ b/drivers/gpu/drm/mxsfb/lcdif_kms.c
+@@ -519,9 +519,11 @@ static void lcdif_crtc_atomic_flush(struct drm_crtc *crtc,
+ 	struct drm_pending_vblank_event *event;
+ 	u32 reg;
  
--static int mx5_cpu_rev = -1;
-+static int mx51_cpu_rev = IMX_CHIP_REVISION_UNKNOWN;
-+static int mx53_cpu_rev = -1;
+-	reg = readl(lcdif->base + LCDC_V8_CTRLDESCL0_5);
+-	reg |= CTRLDESCL0_5_SHADOW_LOAD_EN;
+-	writel(reg, lcdif->base + LCDC_V8_CTRLDESCL0_5);
++	if (lcdif->enabled) {
++		reg = readl(lcdif->base + LCDC_V8_CTRLDESCL0_5);
++		reg |= CTRLDESCL0_5_SHADOW_LOAD_EN;
++		writel(reg, lcdif->base + LCDC_V8_CTRLDESCL0_5);
++	}
  
- #define IIM_SREV 0x24
+ 	event = crtc->state->event;
+ 	crtc->state->event = NULL;
+@@ -530,7 +532,7 @@ static void lcdif_crtc_atomic_flush(struct drm_crtc *crtc,
+ 		return;
  
-@@ -58,13 +61,27 @@ static int get_mx51_srev(void)
-  */
- int mx51_revision(void)
- {
--	if (mx5_cpu_rev == -1)
--		mx5_cpu_rev = get_mx51_srev();
--
--	return mx5_cpu_rev;
-+	return mx51_cpu_rev;
- }
- EXPORT_SYMBOL(mx51_revision);
- 
-+void __init mx51_revision_init(struct clk *iim_clk)
-+{
+ 	spin_lock_irq(&crtc->dev->event_lock);
+-	if (drm_crtc_vblank_get(crtc) == 0)
++	if (lcdif->enabled && drm_crtc_vblank_get(crtc) == 0)
+ 		drm_crtc_arm_vblank_event(crtc, event);
+ 	else
+ 		drm_crtc_send_vblank_event(crtc, event);
+@@ -547,10 +549,15 @@ static void lcdif_crtc_atomic_enable(struct drm_crtc *crtc,
+ 	struct drm_display_mode *m = &lcdif->crtc.state->adjusted_mode;
+ 	struct drm_device *drm = lcdif->drm;
+ 	dma_addr_t paddr;
 +	int ret;
-+
-+	if (IS_ERR(iim_clk))
-+		return;
-+
-+	ret = clk_prepare_enable(iim_clk);
-+	if (ret) {
-+		pr_err("i.MX51: failed to enable IIM clock: %d\n", ret);
+ 
+ 	clk_set_rate(lcdif->clk, m->clock * 1000);
+ 
+-	pm_runtime_get_sync(drm->dev);
++	ret = pm_runtime_resume_and_get(drm->dev);
++	if (ret < 0) {
++		drm_err(drm, "Failed to resume LCDIF: %d\n", ret);
 +		return;
 +	}
-+
-+	mx51_cpu_rev = get_mx51_srev();
-+	clk_disable_unprepare(iim_clk);
-+}
-+
- #ifdef CONFIG_NEON
  
- /*
-@@ -74,10 +91,12 @@ EXPORT_SYMBOL(mx51_revision);
-  */
- int __init mx51_neon_fixup(void)
- {
--	if (mx51_revision() < IMX_CHIP_REVISION_3_0 &&
--			(elf_hwcap & HWCAP_NEON)) {
-+	int rev = mx51_revision();
-+
-+	if ((rev == IMX_CHIP_REVISION_UNKNOWN || rev < IMX_CHIP_REVISION_3_0) &&
-+	    (elf_hwcap & HWCAP_NEON)) {
- 		elf_hwcap &= ~HWCAP_NEON;
--		pr_info("Turning off NEON support, detected broken NEON implementation\n");
-+		pr_info("Turning off NEON support on i.MX51\n");
+ 	lcdif_crtc_mode_set_nofb(new_cstate, new_pstate);
+ 
+@@ -565,6 +572,7 @@ static void lcdif_crtc_atomic_enable(struct drm_crtc *crtc,
+ 	lcdif_enable_controller(lcdif);
+ 
+ 	drm_crtc_vblank_on(crtc);
++	lcdif->enabled = true;
+ }
+ 
+ static void lcdif_crtc_atomic_disable(struct drm_crtc *crtc,
+@@ -574,9 +582,10 @@ static void lcdif_crtc_atomic_disable(struct drm_crtc *crtc,
+ 	struct drm_device *drm = lcdif->drm;
+ 	struct drm_pending_vblank_event *event;
+ 
+-	drm_crtc_vblank_off(crtc);
+-
+-	lcdif_disable_controller(lcdif);
++	if (lcdif->enabled) {
++		drm_crtc_vblank_off(crtc);
++		lcdif_disable_controller(lcdif);
++	}
+ 
+ 	spin_lock_irq(&drm->event_lock);
+ 	event = crtc->state->event;
+@@ -586,7 +595,10 @@ static void lcdif_crtc_atomic_disable(struct drm_crtc *crtc,
  	}
- 	return 0;
+ 	spin_unlock_irq(&drm->event_lock);
+ 
+-	pm_runtime_put_sync(drm->dev);
++	if (lcdif->enabled) {
++		lcdif->enabled = false;
++		pm_runtime_put_sync(drm->dev);
++	}
  }
-@@ -106,10 +125,10 @@ static int get_mx53_srev(void)
-  */
- int mx53_revision(void)
- {
--	if (mx5_cpu_rev == -1)
--		mx5_cpu_rev = get_mx53_srev();
-+	if (mx53_cpu_rev == -1)
-+		mx53_cpu_rev = get_mx53_srev();
  
--	return mx5_cpu_rev;
-+	return mx53_cpu_rev;
- }
- EXPORT_SYMBOL(mx53_revision);
+ static void lcdif_crtc_atomic_destroy_state(struct drm_crtc *crtc,
+@@ -697,6 +709,9 @@ static void lcdif_plane_primary_atomic_update(struct drm_plane *plane,
+ 									    plane);
+ 	dma_addr_t paddr;
  
-diff --git a/drivers/clk/imx/clk-imx5.c b/drivers/clk/imx/clk-imx5.c
-index 9c5f489b3975d..fa7c4d698bd30 100644
---- a/drivers/clk/imx/clk-imx5.c
-+++ b/drivers/clk/imx/clk-imx5.c
-@@ -445,9 +445,8 @@ static void __init mx51_clocks_init(struct device_node *np)
- 	clk_set_rate(clk[IMX5_CLK_ESDHC_A_PODF], 166250000);
- 	clk_set_rate(clk[IMX5_CLK_ESDHC_B_PODF], 166250000);
- 
--	clk_prepare_enable(clk[IMX5_CLK_IIM_GATE]);
-+	mx51_revision_init(clk[IMX5_CLK_IIM_GATE]);
- 	imx_print_silicon_rev("i.MX51", mx51_revision());
--	clk_disable_unprepare(clk[IMX5_CLK_IIM_GATE]);
- 
- 	/*
- 	 * Reference Manual says: Functionality of CCDR[18] and CLPCR[23] is no
-diff --git a/include/soc/imx/revision.h b/include/soc/imx/revision.h
-index b122d2fc88812..d92a8f0bbaecf 100644
---- a/include/soc/imx/revision.h
-+++ b/include/soc/imx/revision.h
-@@ -6,6 +6,8 @@
- #ifndef __SOC_IMX_REVISION_H__
- #define __SOC_IMX_REVISION_H__
- 
-+struct clk;
++	if (!lcdif->enabled)
++		return;
 +
- #define IMX_CHIP_REVISION_1_0		0x10
- #define IMX_CHIP_REVISION_1_1		0x11
- #define IMX_CHIP_REVISION_1_2		0x12
-@@ -27,6 +29,7 @@ int mx27_revision(void);
- int mx31_revision(void);
- int mx35_revision(void);
- int mx51_revision(void);
-+void mx51_revision_init(struct clk *iim_clk);
- int mx53_revision(void);
- 
- unsigned int imx_get_soc_revision(void);
+ 	paddr = drm_fb_dma_get_gem_addr(new_pstate->fb, new_pstate, 0);
+ 	if (paddr) {
+ 		writel(lower_32_bits(paddr),
 -- 
 2.34.1
