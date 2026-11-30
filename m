@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=161.97.139.27
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796065807;
-	b=YiWzUOR9rB6Xf9dHQclBhI7xkkX/i8PMxIvOENzeiYnabgzzWExO5YGTQwbdD1agVZac
-	 srhRCxTZSZCyses34ViIBGCaRUeQmm1mwpVHYnHVySvPDGc9mHsVWP+C3CPgjzxQgTu/k
-	 TlRhj0ESzroFw32KSn4t9D5BnNc00N/cB9+LBPrQCKy9Rb+gPyeCvcqOdw9PYJaf44ZUK
-	 gfLTua1zd+0cyNM0WYvIUsA6cWC6SJneB6uXgB2p30h9pOhYnbky+B3A3+1uIeSI9QC3q
-	 CcWSC3vUuyQNu9pLfS+NxgS+i3m3hQpRsONUyCsiETUKqLHTDYLXUCjHkhSrYZDtILA==
+	t=1796066168;
+	b=KaAFIeVaMLhE2F9/alyd8NtwIPCiJg/dTHSQev9x/JpyEYF1xDC7T1IrK6zVpSUZb4bo
+	 7ZZqp9JWj9HYuFfCccF23wwzFe1FSimuUcqr/D+qT5H4SnVkw8QsIZluJhKFguxxbu3lI
+	 RG9Iat5QMXrryT9wd9cG9y0pPnRkpX/3N5/Lhfpzu+rgJMhJtk0ln5Aj7mag1ayB42Snj
+	 MXEVEUJCiGEEc4sRmSNFL22vG3WWL4H9hC/vpDlBiWmono0m8BB85BqYDw0el7ytqJQGv
+	 ZdYstqoTBW7cQEHPTzal6XRdkJgh8R2F1NFrRjY1GozhtflYmRwXMLD/46Ed1SoXN3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796065807;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=uZEk0F3W1xs36PeUe+Eg/I+tB2jW5kRot58KtaVO5Pk=;
-	b=MPxFECT2e4t1ntWzut7pcbqJp1gh9wO+JmSreSiwkN8reZJvPkkrf0xoQLCzUTGfXFA6
-	 8zoAjXbUsyAgOT53deCkuECT5hYep1OM1Qmp8W7E08iquLtvQqBEWDFOWWUkIIvQpBLBD
-	 TdStizpT6DNSnk5ShszyguDmv+SkFLnsOPDNuMrvvU+/xr4PNOBvYemCBj9sgDkbQM6/n
-	 6CLSr3djg/xTJVrQawvAAk3Pfq2VmDBvAJe+wuAVKlUsjGH5gZFmrsDVZhUUqhdTYj1ke
-	 +78Dv3s6PbtDqSj2SdhWVI4U+mp62mUDJBvtCM3EFgq6mYNtetcYELJ9Jd+TaoLmaCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796066168;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=XA0tFUCFLAz6lQqMDyGWiYgotJOChCe5d+kLzpnta74=;
+	b=WcIDdbiDVxd3CLrzhcXyGULDeSmdI6NstH5lj/M/6I1NV2kePwB3gFbkco3kj+H54G3h
+	 y2YYJbJbjZcu6gtMLiTHRwo7YdtORhwwSS/nMps1IDHdleY/MqT901RLzp/dLYt3aC0xt
+	 x6OOZlEeiwzmdN8dCmaF57dk2GwhfChGGBvhL7QWkgQuB6KBE0Kv7Rq7gr6RyaU8I0o+I
+	 bkTIyDMl/wsDr9uZh7qSENcj0HHvsiLmnT8HvEN8P1OAwW/Tv5eDKZDq3kQCI4XSP/8rm
+	 lg1YamVX/SUQPG8RQVGf/eHL2WwwXsCUQto7405/0S5XQ4vsyH0ZJ/qTly4F8Ab0WHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=j9YVmiPj;
-	arc=none smtp.remote-ip=161.97.139.27
-Received: from mail2.andi.de1.cc (vmd64148.contaboserver.net [161.97.139.27])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BnEzx0fX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59BF6606A320
-	for <imx@lists.linux.dev>; Mon, 30 Nov 2026 19:10:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59BF6606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 123D3606A31C;
+	Mon, 30 Nov 2026 19:16:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=j9YVmiPj
-Received: from mail.andi.de1.cc ([2a02:c205:3004:2154::1])
-	by mail2.andi.de1.cc with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <andreas@kemnade.info>)
-	id 1xY6lC-0000000440H-3nw0
-	for imx@lists.linux.dev;
-	Mon, 30 Nov 2026 20:09:58 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=uZEk0F3W1xs36PeUe+Eg/I+tB2jW5kRot58KtaVO5Pk=; t=1796065798; x=1797275398; 
-	b=j9YVmiPjSiljX2BkoCqNTzqmyGdt0Us+ptEJFoP0MkCRZ+g8rt/crFNhOj8C2vyvTQPh1Nwfmef
-	OWGB7NFTusIKNMjO3VWzUBA8b2EiKQ6+m6MC8ua4VqnzKKKt+0zBkFQSupQe/blwpkwz4k79NqzoP
-	ufsJHBmJrvwfYgzzHKBtX1HbbVLy7E1GAyLvFR/ibodQF7adMLmnTKM7gRNbQeiddi+gCNKLylvu6
-	O3/PRqiWi9IjxkvwYufNzIvlVJw3oUerruS2jgNRqKgO6U8w+sKkU2UaWY4tNpIx8NabRMGcRrHyS
-	NvBZuwgCqwNQDtLOQeku0Tcecke7+xtEWDDg==;
-From: Andreas Kemnade <andreas@kemnade.info>
-Date: Mon, 30 Nov 2026 20:08:09 +0100
-Subject: [PATCH 3/4] ARM: dts: imx: Add backlight for Kobo Clara 2e
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BnEzx0fX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 251BB1F00898;
+	Mon, 30 Nov 2026 19:16:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796066167;
+	bh=XA0tFUCFLAz6lQqMDyGWiYgotJOChCe5d+kLzpnta74=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=BnEzx0fXSc9ySM02VGnJZOKj59NQzBzF6S4nnsn+MlDjHw937CSEJq2O9foS2n6Qv
+	 tqrvc+h8/QLRP22Dpx4qV11Q/tBkChkxHgSZxCrnV4csV+x7uws+sVcGt+6s0n/Csh
+	 Gq5jk+KvUOZuMK8sTTgp8csorDaIDtnjQ75dDc/pmFy+sjHk8jsncpQvgqkmPobPvH
+	 99PCRaHaKpHRT3BihB9hrMHoJX8U7/BispiUo6/aD2IejikIoylA/7Dp1q8+R8KiRZ
+	 baB8CeYXo/q1mbkTAcjOa1T4GBWDz7DNb9kCRAEj7ijxs1EbrxvbgcZqZ9akftmaBp
+	 fjnQvz+qMZUYg==
+Message-ID: <sashiko-outbox-241903@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/4] dt-bindings: leds: backlight: Add Awinic AW99703
+ backlight
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Andreas Kemnade" <andreas@kemnade.info>
+Cc: dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org, devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org, lee@kernel.org
+In-Reply-To: <20261130-bl-aw99703-upstr-v1-1-986a15505ad7@kemnade.info>
+References: <20261130-bl-aw99703-upstr-v1-0-986a15505ad7@kemnade.info>
+ <20261130-bl-aw99703-upstr-v1-1-986a15505ad7@kemnade.info>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 19:16:06 +0000
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -60,111 +60,55 @@ List-Subscribe: <mailto:imx+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-bl-aw99703-upstr-v1-3-986a15505ad7@kemnade.info>
-References: <20261130-bl-aw99703-upstr-v1-0-986a15505ad7@kemnade.info>
-In-Reply-To: <20261130-bl-aw99703-upstr-v1-0-986a15505ad7@kemnade.info>
-To: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>, 
- Jingoo Han <jingoohan1@gmail.com>, Pavel Machek <pavel@kernel.org>, 
- Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Helge Deller <deller@gmx.de>, 
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Russell King <linux@armlinux.org.uk>
-Cc: dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-fbdev@vger.kernel.org, imx@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, 
- Andreas Kemnade <andreas@kemnade.info>
-X-Mailer: b4 0.17-dev-1b309
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1979; i=andreas@kemnade.info;
- h=from:subject:message-id; bh=J2eTPek+XZSVt5xH6C0Fpkf2b7GTYSl6MLt4R1eLb4U=;
- b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrDcm0SYbwfRIwgm/1QjKkE8yEg7MV02QqGyVUC
- 5dIw8Vha6eJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCaw3JtAAKCRCEYUX6QCjc
- 8SkYD/4vC14FnBJl4DdNs+Lq1HvwTfiEKcbPuUYFDhcxQvCIT2I8ogYB7FS2qPZjKfeQ5MEZJHc
- 9/c1Ur4VhttEgzREFEDMlo+J/jFbN6TyvsdUGH7Y7o1p9LAG/qMnE9pdlo/QId+oK2aMKgMsN4R
- L8yGboTvkkAuw9YIfERWjcbFrO5kwhOxNdXi9dAdoAIeO1B49VU0nrMJVOAMfm0Trc0bCh3HFYP
- A9U8z76YaXp53k2ZFVz4EJZekmBSJEdDgu149jjPpb+N99RMH2X9LCNDZGV4Cd6MK6J01oe6olc
- SJgCtwKUdYBa+GyN2EIs68IJk+EfPASzMWNOa4Kek+NiZde6xlVJw7iwqGqAt51g2P/Cmi4lehg
- EYiyvzmX2emsjuW62XyqSwPZJRXn74AnCdirJmqJxRSpXPM1DYb4rVg4jeNmJvahd+cQJNKxBxX
- kIVSikbp1ZdRFo8gHukJEwR7VkR1VnRm3M5TqcWe0bRZioR6RCA2Fa7mJs7SKdwEX0QkjBWpIGf
- mAPV9fZP23xTq8i9UUGtRFClTkmWnyGLuhdqQOVm0Q/e4q7JStjKEuKQatf37AxGCJs0cID/2Sp
- GrUUpAIM4HFxg7F0MtvaGzwFxFcMqki5a9fZ0r6aweChSKaftonKPWptxpUu6boppSzRX+3/P1t
- IQRwVr3EHw2/D8Q==
-X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
- fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
 
-Describe the backlights for Kobo Clara 2e. The device has two backlights
-with different color temperature.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] dt-bindings: leds: backlight: aw99703: invalid default for
+  awinic,ovp-microvolt
+- [Medium] dt-bindings: leds: backlight: aw99703: typo 34000000 in
+  awinic,ocp-microamp enum
+--
 
-Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
----
- .../dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi   | 34 ++++++++++++++++++++--
- 1 file changed, 32 insertions(+), 2 deletions(-)
+commit 58bb4029f54ecea50b107838df2d9b077b16d4f3
+Author: Andreas Kemnade <andreas@kemnade.info>
 
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi b/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi
-index 6f2deb366e029..6b60c94e21579 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi
-+++ b/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi
-@@ -53,6 +53,14 @@ memory@80000000 {
- 		reg = <0x80000000 0x20000000>;
- 	};
- 
-+	reg_bl: regulator-backlight {
-+		compatible = "regulator-fixed";
-+		regulator-name = "bl_power";
-+		gpio = <&gpio5 13 GPIO_ACTIVE_HIGH>;
-+		startup-delay-us = <20000>;
-+		enable-active-high;
-+	};
-+
- 	reg_wifi: regulator-wifi {
- 		compatible = "regulator-fixed";
- 		regulator-name = "SD3_SPWR";
-@@ -80,7 +88,18 @@ &i2c1 {
- 	clock-frequency = <100000>;
- 	status = "okay";
- 
--	/* backlight aw99703 at 0x36 */
-+	backlight@36 {
-+		compatible = "awinic,aw99703";
-+		reg = <0x36>;
-+		vin-supply = <&reg_bl>;
-+		enable-gpios = <&gpio2 10 GPIO_ACTIVE_HIGH>;
-+		label = "cold";
-+
-+		awinic,ovp-microvolt = <24000000>;
-+		awinic,ocp-microamp = <900000>;
-+		awinic,channel-mask = <1>;
-+		awinic,inductor-nanohenry = <10000>;
-+	};
- };
- 
- &i2c2 {
-@@ -90,7 +109,18 @@ &i2c2 {
- 	clock-frequency = <100000>;
- 	status = "okay";
- 
--	/* backlight aw99703 at 0x36 */
-+	backlight@36 {
-+		compatible = "awinic,aw99703";
-+		reg = <0x36>;
-+		vin-supply = <&reg_bl>;
-+		enable-gpios = <&gpio2 10 GPIO_ACTIVE_HIGH>;
-+		label = "warm";
-+
-+		awinic,ovp-microvolt = <24000000>;
-+		awinic,ocp-microamp = <900000>;
-+		awinic,channel-mask = <1>;
-+		awinic,inductor-nanohenry = <10000>;
-+	};
- 
- 	touchscreen@38 {
- 		compatible = "focaltech,ft5426";
+dt-bindings: leds: backlight: Add Awinic AW99703 backlight
 
--- 
-2.47.3
+This commit adds the Device Tree binding schema for the Awinic AW99703
+3-channel WLED backlight driver.
 
+> diff --git a/Documentation/devicetree/bindings/leds/backlight/awinic,aw99=
+703.yaml b/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.=
+yaml
+> new file mode 100644
+> index 0000000000000..74214a1760622
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml
+> @@ -0,0 +1,96 @@
+
+[ ... ]
+
+> +  awinic,ovp-microvolt:
+> +    enum: [ 17500000, 24000000, 31000000, 38000000, 41500000 ]
+> +    default: 38000
+
+[Severity: Medium]
+Should the default for awinic,ovp-microvolt be 38000000 instead of 38000?
+38000 is not in the enum list and causes dt_binding_check to fail.  This
+vendor property is also missing a description field.
+
+> +
+> +  awinic,ocp-microamp:
+> +    enum: [ 900000, 1800000, 2700000, 34000000 ]
+> +    default: 2700000
+
+[Severity: Medium]
+Should the fourth enum value for awinic,ocp-microamp be 3400000 (3.4 A)
+instead of 34000000 (34 A)?  The driver expects 3400000, so a board DT
+using 3.4 A will either fail dtbs_check with 3400000 or fail to probe
+with -EINVAL if set to 34000000.  This vendor property is also missing a
+description field.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-bl-aw99703=
+-upstr-v1-0-986a15505ad7@kemnade.info?part=3D1
