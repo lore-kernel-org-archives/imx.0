@@ -1,94 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.71
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796052755;
-	b=aEJ7wuyrovHBrJcLAJHcOg3BdymFhbcrDiByRsjXV7/YxhSNfUVpNyk1gTrFgF3Uu/yJ
-	 DZY6HwRuq3oRMCMWuJKadZKiNXfgtFR3nVppSS1uiAP0kRYPvJ5Vc8bahCnLldcKQAIfV
-	 FpW9GxbTCThmg9NGXH66EYujb/OEt1aVlt5Ko/OjYiahJhfsnGfhszzMZ6La/YE25vuhj
-	 nu7Q3Ug0ekV31ChkbtXhtoGRM7UgjJKjhd0wRWwpFi+YfeZPfX3NvVe6UVN+DSBhhqrbG
-	 bbvQ9kLjivCPeFHuKfcBbXBoGSlaKMh87XHnFZEswCmlDUVC3aspOeRaijZLuseWw3Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796052755;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=OxpOKKfnrk1cwicA6tk5QljYzhffhP8qqz6hVvVmUg4=;
-	b=NDCPeAhTu7aQ2PK9qALLEFoO+gKFbTbr+P482dCqfzF9hqojtZ8XrVb8bUD/7F3zD1WA
-	 cnjlsWsjdJz559QfSbgcsfXHO025C56df6bNVYUBxnq8QqGfJQeavBZjViIQqOY9B+LaN
-	 wK7FSQ681UBLwxTkdUf98ctqPEnGTR+LRNCgyIRmk6FqnKIZqMzlUOJhfU3bsl6ktE0r2
-	 miTBQ5svBSa/k2V09WOGqUN/STY7w0gN9iY3ujMbcSoEMovo6AbhsTW9lpxQyWsRVCDoj
-	 gm8V+6yUuyrCYBTHbCskE5Vtg+W0x94FYS6Ic1hvp0B7lpzbykENP7eVg27bnHnelYQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=xmUxA3D7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.71
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011071.outbound.protection.outlook.com [52.101.65.71])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796052763;
+	b=wbvXEPHlCGXaPNArO2Oz1j4mmX4MpX8JxPEvN0bN9WrGmQ9c7PHluprIDbL6GcVPG+Z9
+	 YTmd3EgE+eg3VRXIJcryZTmbCCBt3nsKSaPToVPermR2+FHMhxGhu+DPC916vW9wNJEQ+
+	 J0BDB6gpmPVUE6yej6H8mVx3wvWBF/kAgSDqCxqZZMzp52jNwIPeyimCMJnk9BNI9EoOR
+	 2YTjZqJBk0umj7QV7U5xdV2YlKU/uIpTky9UpdXJbXSLB7M3WOyJnK9t39tjVcDZ0ENFf
+	 9FjFWUOaF09oHFB9oSR4togYAspwTLL12R0LoU/2ujqhKdITeK6F9/BxERvUKXQHKKQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052763;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=Vk2im9/rATrDoe+oSwxIQzpVvXpsCVMH1E2gxq32DtI=;
+	b=ar0/8eb7m6vGHkkwROdDB2V/2uCRYr+nSg7IGOReOaF56dJn4vE+GZou9D+ClM3j0xU6
+	 iGydM44BSCgorY2zXkJwDE5kZS30ajXwk/yed/aXGiK1ywDJxQj0Qbe2zE1rdZX59SkMf
+	 hdgB119exN572XJCfGFKKphBayDoU4ooLwwJiiP2W+BkaaoAjojKU+iDbVjoE78ggvyTl
+	 G1ba45ioFqaIyz1BD4DGAn0iUKHn9TPuEDrzDTgUORs6jzpxcmhjW0V4dOH869OwSMG99
+	 K2a6I+von8Xhm42konpUudtqkNeZlQRRzUThsOrpSxVG4uP8rlm90tE1S2YaBcSGKwQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=ZJtjhAMj;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 027E8606A31C
-	for <imx@lists.linux.dev>; Mon, 30 Nov 2026 15:32:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 027E8606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52145606A339
+	for <imx@lists.linux.dev>; Mon, 30 Nov 2026 15:32:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52145606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=xmUxA3D7
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=eLJClZFLrF0TR3lvWhSWU+57mB1/NW5go4WuNwLBqIugiM8Qb/W3FxD+sLzu0gFhxG1e5BQsTTJBeeotYychrnveR/txyu50aQaV5X6BislWbXCVbveWhFDPQDOxMnaSmvwxXkw0fVViFKnpu3Jdmpv3UpYX41s+wCx0KrI13bhOvZkNZIMTdz2IvL+Xxval3Tvq8h9ZFzXfUts3OhjRvYtCoxRfzAHXEg2t6ApemvoVUhxzbrp3R2r2PoFcRMhzZQBlww2Kk1gNT3Kisi2c/mudu5v7bnse8bxpl0Nn/M/+ZPlw8iYIBEPzNw3HSIodvj61ngLcfS1tR8ePUEbwsw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=OxpOKKfnrk1cwicA6tk5QljYzhffhP8qqz6hVvVmUg4=;
- b=E5EhBNlAEiFOnxa1sRAxPeXthkpk02ElB6jZ4UdcDSqXUDv2xbGV7WzUBI/zjSgFunlMtmOv4FbG7lmzjOTr7KjMbDcXRRSq+Tm/OoKpZiOxzQbHZD0uJ2oKOETAHHgWzNbG8TarKN+uIgSYsuJdPaJC7Ouvog09KJOHwDTD6plRW5rAtpWMAyyELZXMuPZMS27oES7oEpSqj2lU8p3yaBmxZUdOvqc3CQUnp48cVeHIdWDW2e2lQBag4j2mjZhMqWIRUhY5zGxQ7SvSuqenEpMg4kRSSkLyn02ZeFPL/LE4YupaPLfdihAEai8Hg/wySpQwjqui15wi9mq8AfaJrA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=OxpOKKfnrk1cwicA6tk5QljYzhffhP8qqz6hVvVmUg4=;
- b=xmUxA3D7NbBofdwl5ebzLgJxne9ZSccWwpmRd0UW0KnXk29qBQ5/9KW0G+Lq/1apl8FPhw62ms/VzNXJ62+HZ3EoP34Z+fMj62vauWZhO2OojmaHD2Wr32MOyTaWAssK0f6uQh1afaxEUJC6CBIfUA3tcUE2ZrZXDhOCb4pMnmRnXNef0H9Vi/z67GSEVbisx0Z4PxNL39iiHH3Ut/qqeDmOotGiiryQ3BR1rLXXnqpJceVrc39eYCUKj2mgzs4RtozXhOcjE809+m3utFoEiO0RY2IHXcwppvMnmw6C56dISzYQZHsNmaHMDsX3GZMZssHoxapeo5dItng4gU7lrA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from AMBPR04MB12445.eurprd04.prod.outlook.com
- (2603:10a6:20b:75e::21) by DB9PR04MB9353.eurprd04.prod.outlook.com
- (2603:10a6:10:36d::10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 15:32:31 +0000
-Received: from AMBPR04MB12445.eurprd04.prod.outlook.com
- ([fe80::ba23:1fa4:ce58:ff06]) by AMBPR04MB12445.eurprd04.prod.outlook.com
- ([fe80::ba23:1fa4:ce58:ff06%3]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 15:32:31 +0000
-Date: Mon, 30 Nov 2026 09:32:24 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Pengpeng Hou <hppiscas@163.com>
-Cc: abelvesa@kernel.org, peng.fan@nxp.com, sboyd@kernel.org,
-	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, Frank.Li@nxp.com,
-	s.hauer@pengutronix.de, kernel@pengutronix.de, festevam@gmail.com,
-	linux-clk@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] clk: imx8ulp: select REGMAP_MMIO
-Message-ID: <aw2XCMRUjQ5rFX4G@SMW015318>
-References: <20261130130348.78719-1-hppiscas@163.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130130348.78719-1-hppiscas@163.com>
-X-ClientProxiedBy: CPBP307CA0013.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:380:2::17) To AMBPR04MB12445.eurprd04.prod.outlook.com
- (2603:10a6:20b:75e::21)
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=ZJtjhAMj
+Received: from killaraus.ideasonboard.com (p773008-ipoe.ipoe.ocn.ne.jp [153.242.130.7])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id E0D7A4B0;
+	Mon, 30 Nov 2026 16:30:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796052601;
+	bh=KGz/hsFqtS7vjLTNx3y87emkiVvYNer2mJzt6axhG1g=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=ZJtjhAMj7erWctF55cW2J5oa/PaG+XuKLWRvKkTuoamKl0bL+Jil6pEtSaSfwTvJF
+	 R2vRT9ArpaeVIgIrQoDAsBoeaBQFqNps2oKTHw4gfOu49cWwvJ6Wt3/3zm7NZaymfR
+	 28W3SIhEoQam8HBRgGpWKZwQOVzfJz6QNCqiFGJ0=
+Date: Tue, 1 Dec 2026 00:32:34 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
+Cc: Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	linux-media@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v5 10/11] media: imx8-isi: Add i.MX952 ISI support
+Message-ID: <20261130153234.GD57763@killaraus.ideasonboard.com>
+References: <20261116-isi_imx952-v5-0-46de1d24efd4@oss.nxp.com>
+ <20261116-isi_imx952-v5-10-46de1d24efd4@oss.nxp.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -98,99 +69,91 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AMBPR04MB12445:EE_|DB9PR04MB9353:EE_
-X-MS-Office365-Filtering-Correlation-Id: e1674a38-0f1c-43b1-a2bf-08df4ef72644
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|19092799006|1800799024|366016|7416014|376014|261009223027099003|22082099003|18002099003|10067099003|56012099006|11063799006|261102123227099003|261026121527099003|261026140227099003|261022105027099003|261021121427099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info:
-	MH5WXXsaDaBgbB45DFV83LQBGL4gBZLg9C5b3PY46XJKUSP2VpvMuVrkEAMFV1w8suZgPGH42vf5vo1ZDdEsvOSBgY+2bi+0TFFNks4sBQLgntzLs+R6rHudYfhYctooWb1zRNejM9DdcRBywhV71bYB8kenjLmEAMAUDak5G/5eLz5zIKmH8TfVVpZTb7VufHHGZq/1EmgKjFYFOgdecor0WWDoDjtM7qKMtBXhWFZpchevzUt45cI61/klzScjMBtAh/l/7gEvhKdPrKUSEN15mu2G0BOoty+mJOgtzmWrJPqWdmLy6LyUKsgerB1jwpVTwxfd7c4WypbjGNuH3SKE+fmq/jHyDzqS2XF//reB0N/OkhORt4BXk69QU9V4q2x54pu/lUz77v529et65qDkwQ5JeNnHVqAp5geB/R0DdC1dYdkH8PsvsghjjP3t4TBcWyasci77OlzNohSrwRrjlCXVLylNFOD8uhXEuNM3vW9gkPPBX8qmKqI4PEUcd3oVkad7rZnIbnRmR5p4I2oa/ZzRKue/6wkPfsp+4XK86QHb9VbkRSwrIn1L+45rVAeIhQoeuyZl4twybIpTL+KkSLQNNMAKZX4H384iJko5OCKduHycM9ueTJh/Ejjuo5OzvyWZoVS5cipmal8byan8/EbjQpFRvtU45Ahs2So=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AMBPR04MB12445.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(19092799006)(1800799024)(366016)(7416014)(376014)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(11063799006)(261102123227099003)(261026121527099003)(261026140227099003)(261022105027099003)(261021121427099003)(261028144727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?CXTmei2XxdOSkYivlvs2boKZ7iM34w3jRGdixYHX9nGsTat2CJsVspsKIyEz?=
- =?us-ascii?Q?TkqXMAWmLag9sw0l48tFqghEpnDfRJguLizJwTROJz61uPZ+uMwQEz56NoZl?=
- =?us-ascii?Q?AA6aDb1ApZnrmohROdYN7jfqVGXO6KjoZpDfLOUIkQPf5KgPyCScAw+bAAhJ?=
- =?us-ascii?Q?1Kv7sOML9BY+xN00a79IxR3LyPyXAFVT6GAjlc32F0cw5IJ61yZVua2U5kiv?=
- =?us-ascii?Q?SFvmic7REdntOvBZnammndq1eVJTy6C65op7Z2H1U+l/5YinV9Fs/+s0xz/c?=
- =?us-ascii?Q?bgwq4/Rz++dbFdOSrOO0qrXfK0TU49Phi87v/kz5ZpAe5QeFSPMUGuiVafex?=
- =?us-ascii?Q?jkJ6cOyEfmmnwF2u1Vef93JiUcjJNJUbk/fPRwyCP6a+4WPI/750iXX9Jbiu?=
- =?us-ascii?Q?T3inRMoiHPpBcECsEkxanM6rF0PSc0KWFd1vj643op2rTSyAr/rVdgEhddPO?=
- =?us-ascii?Q?J5vyLvgIuwyTn+rUDmNSyH256nwDWi3fTF/n3MsW5J9zrJjSuztWeu/5bpPS?=
- =?us-ascii?Q?K+pcg33ZftSHKVo8OM4laTIaVFE/fRZp/CbgXJ26Y8uPp1C/DyDL8Fz2XfSs?=
- =?us-ascii?Q?Ydrrb41xKSOcw8oiJlzIChqgTyDLOF0rBZDOL8/LHrgEIZKFNNuJX3B1vLOf?=
- =?us-ascii?Q?rVVjAxYZuEFjip9Kj0yusViBCaf5YU5cH3lEKVbxMtbC5vFDylps3mxurph3?=
- =?us-ascii?Q?B969M2w//xugIrlCVfwHFGW5XH1cl1pKpi8Ol2M7mozOIfW0rrT7oBtBtUhW?=
- =?us-ascii?Q?S9XawbiAa5Bi7vYM5F2k6R6CeTKxtcl0SOwboJotlsS1QL96+rzdmntYJl5a?=
- =?us-ascii?Q?8ajVms4wUKJU0ZuwtjzqPC0gk3H14io+K+bcIM1cqBAm1+SdKWNrDHkuOGdS?=
- =?us-ascii?Q?B/XD1yKtsKxLsoEkA650b+98qopNlcv0HDT1jbDzeYJSJ7mz0xtzEc56U9RK?=
- =?us-ascii?Q?7EPBJhRUYOmtZ/yuOkjqsC+zzoIbXjCnSHup9ARO+Cx9KJC8jhNfmuhsn6GM?=
- =?us-ascii?Q?b78DoAs7jAiHjedwWB+L/Bb4UR1V7fgNsXffUpgfREBZpb4qWclgTcVCURn4?=
- =?us-ascii?Q?B881DxaCPhC+xHQzECTtaV85fiUkjhIGH7Nxa9oJO6lpprto+OJLiD4x9guO?=
- =?us-ascii?Q?i+wN9Gu65ZD2fCUhnWoecIPxGSW7L8W33fDtbVJpY8sFbgGO94awK8ch7FI9?=
- =?us-ascii?Q?SkydiDh1k0FICo3KzDHDN3hlPU84j6zuvonuftfxKtPSzCKczWL50VlQFoBC?=
- =?us-ascii?Q?wtGT4R4AbNfLOH36XYbQaw+Hkb65GXXU8mzi42K/a6MWi8oFePeHDyqPaYRW?=
- =?us-ascii?Q?4lcMxQZD6N9PsCK4wuCbdJ+We74rekbGO6xpUnmGr/wjUWGg5ZssFQd7OHlZ?=
- =?us-ascii?Q?yDytShiVrM6KzUY3QAg30sh2ZauRkKxe0M+BKvkdbZC+r26/ORKKYehKmcJT?=
- =?us-ascii?Q?OL+ExScKgqgnlFhV3hTsY8hyUzwonOjT5iAf+D1T4Kxw1U9KOSgeYey2ol/a?=
- =?us-ascii?Q?Qzd4R5ebH31DziMNuPjxf00R27RI6Q5My47TEgU3JUybxJP4xvACC7IpJFIh?=
- =?us-ascii?Q?VuX4uKbaYXY/9xMb4i7wHiUJM3xDwneyABxJBZyUy39/QbxG/NQnqFYfTDV9?=
- =?us-ascii?Q?DYmRs1dIJIir2mz0fYMKQXz0lAUaYl+QVEJuXn1uHoes4g229O1BiOlaE8mO?=
- =?us-ascii?Q?zy8J9AvgMWa2Q+WKPK2QzwXMxxZQwC5z8yqj+mGPeYq951YLRkgg/OwIkaat?=
- =?us-ascii?Q?iKzH9rqaY+r7+e+h8ETvDulLIVKiWq60wr/z4Wnvsbur+DOUe4h+?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e1674a38-0f1c-43b1-a2bf-08df4ef72644
-X-MS-Exchange-CrossTenant-AuthSource: AMBPR04MB12445.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 15:32:31.8067
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: FsfX35J2IwloazobS7zQ3eGqxyr8+iIcm1kpEkbicPe/Hcd50OFlf7LrHCz4eKgnv3xhw4XqSXe1j5HU/1lj9olmgqkLALq5N/hxU8r+PAnALuOykwaNNErPTBgxivE6
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR04MB9353
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261116-isi_imx952-v5-10-46de1d24efd4@oss.nxp.com>
 
-On Mon, Nov 30, 2026 at 09:03:48PM +0800, Pengpeng Hou wrote:
-> [You don't often get email from hppiscas@163.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
->
-> clk-imx8ulp-sim-lpav.c initializes an MMIO regmap using
-> devm_regmap_init_mmio(), but CLK_IMX8ULP does not select
-> REGMAP_MMIO. The driver can therefore be enabled without the
-> required register-transport implementation and fail to build.
->
-> Select REGMAP_MMIO so the backend is enabled at the linkage level
-> required by this consumer, rather than relying on another driver to
-> pull it in.
->
-> The issue was found by our static-analysis tool and manually reviewed.
->
-> Fixes: fdc1dc7dd53b ("clk: imx: add driver for imx8ulp's sim lpav")
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+On Mon, Nov 16, 2026 at 11:28:28AM +0800, Guoniu Zhou wrote:
+> The i.MX952 ISI is reused from the i.MX95 ISI with a minor silicon
+> revision. It can process up to 8 image sources simultaneously and
+> obtain image data from up to 4 pixel link sources.
+> 
+> Reviewed-by: Frank Li <Frank.Li@nxp.com>
+> Signed-off-by: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
 > ---
-> AI assistance: gpt 5 (patch preparation and review).
+> Changes in v3:
+> - Extend mask globally instead of per-platform (Laurent)
+> - Add Reviewed-by tag from Frank
+> ---
+>  drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c | 13 +++++++++++++
+>  drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h |  1 +
+>  drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h |  2 +-
+>  3 files changed, 15 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c
+> index f2a8eb82fbfd..bedf8515b1e7 100644
+> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c
+> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c
+> @@ -384,6 +384,18 @@ static const struct mxc_isi_plat_data mxc_imx95_data = {
+>  	.has_36bit_dma		= true,
+>  };
+>  
+> +static const struct mxc_isi_plat_data mxc_imx952_data = {
+> +	.model			= MXC_ISI_IMX952,
+> +	.num_ports		= 4,
+> +	.num_channels		= 8,
+> +	.num_vc			= 8,
+> +	.reg_offset		= 0x10000,
+> +	.ier_reg		= &mxc_imx8_isi_ier_v2,
+> +	.set_thd		= &mxc_imx8_isi_thd_v1,
+> +	.buf_active_reverse	= true,
+> +	.has_36bit_dma		= true,
+> +};
+> +
+>  /* -----------------------------------------------------------------------------
+>   * Power management
+>   */
+> @@ -574,6 +586,7 @@ static const struct of_device_id mxc_isi_of_match[] = {
+>  	{ .compatible = "fsl,imx91-isi", .data = &mxc_imx91_data },
+>  	{ .compatible = "fsl,imx93-isi", .data = &mxc_imx93_data },
+>  	{ .compatible = "fsl,imx95-isi", .data = &mxc_imx95_data },
+> +	{ .compatible = "fsl,imx952-isi", .data = &mxc_imx952_data },
+>  	{ /* sentinel */ },
+>  };
+>  MODULE_DEVICE_TABLE(of, mxc_isi_of_match);
+> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
+> index ba0d6df98fd4..64e6961a4ea4 100644
+> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
+> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
+> @@ -164,6 +164,7 @@ enum model {
+>  	MXC_ISI_IMX91,
+>  	MXC_ISI_IMX93,
+>  	MXC_ISI_IMX95,
+> +	MXC_ISI_IMX952,
+>  };
+>  
+>  struct mxc_isi_plat_data {
+> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h b/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
+> index b83a25a58ebe..d2b8a26b7c21 100644
+> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
+> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
+> @@ -23,7 +23,7 @@
+>  #define CHNL_CTRL_RAW_IN_MSB_ALIGN				BIT(22)	/* i.MX{91,93,95} */
+>  /*
+>   * CHNL_CTRL_BLANK_PXL: i.MX8{QM,QXP} only
+> - * CHNL_CTRL_VC_ID_1, CHNL_CTRL_VC_ID_1_MASK: i.MX95 only
+> + * CHNL_CTRL_VC_ID_1, CHNL_CTRL_VC_ID_1_MASK: i.MX{95,952} only
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+You should also update the comments for CHNL_CTRL_RAW_IN_MSB_ALIGN and
+CHNL_IMG_CTRL_FORMAT_RAW14. With that,
 
->
->  drivers/clk/imx/Kconfig | 1 +
->  1 file changed, 1 insertion(+)
->
-> diff --git a/drivers/clk/imx/Kconfig b/drivers/clk/imx/Kconfig
-> index b292e7c..c27e0cb 100644
-> --- a/drivers/clk/imx/Kconfig
-> +++ b/drivers/clk/imx/Kconfig
-> @@ -106,6 +106,7 @@ config CLK_IMX8ULP
->         depends on ARCH_MXC || COMPILE_TEST
->         select MXC_CLK
->         select AUXILIARY_BUS
-> +       select REGMAP_MMIO
->         help
->             Build the driver for i.MX8ULP CCM Clock Driver
->
->
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
->
->
+Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+
+>   */
+>  #define CHNL_CTRL_BLANK_PXL(n)					FIELD_PREP(GENMASK(23, 16), (n))
+>  #define CHNL_CTRL_VC_ID_1(n)					FIELD_PREP(BIT(16), (n))
+
+-- 
+Regards,
+
+Laurent Pinchart
