@@ -1,101 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795995785;
-	b=XaVdXwwDH0ExcTEyNQm2WtJSLFYMyHS/bdyaifxVdXAnPildiG20YFw1ojXLj9oitsNl
-	 DrMvJZfs2GHWiiK6YKF+R0ag+HQjEEkRKvvE1jogD9SbnJeBZCggn1SVNSxFvRuposX6K
-	 nH0Q4bX1dOEt1UYbL3P/7Gpzl6h/H6ayJcoVIsQ3i6YhTLlxorluxaWfHr6rxcP2IwoO3
-	 6jBqz7pw8HY9Rq+EYLSVO9WGE0jAP3i8z6QSQMKtaODhvqzGwOZa4Gr+WQzL1plkwzMT7
-	 iZSato6XUdcOLXagGsSo3yftC+6gbqfx+kcaCxIlHMRgFmz2PyJT6/WqV4TNhxoaLZQ==
+	t=1795998351;
+	b=a5sHZxXfOZdpbM7+sUJ90VjEAvtKz5fYGBdpMfP8d2ecvZaq47tkw3WzejcUXCI5uHp8
+	 yu25xTxPMy/LbG+2gBux/MJKqCbmY5k6qQ7kP8dFfOvFrsLVrcSHpva+h5oTXVl6pEHf6
+	 Wyrotl4ZSe6LDyJFYklBn5JZvTUsMpL99eJ7fkQHVcrmPoKPjOvYHtH6vARQr48YS3K4X
+	 RSDhLbhvH71DjFWTSpc1Fd2rvJQkTnEM5Z7xJiRjSu/AVlZfnmdGo4IXPT2ZwH+P4ywiq
+	 y8j838ZoJr5NgUfywcI82jbidIYyC+xJa9GC39VDiTXIvVXBc7cORsDKEB6Gtg0uc3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795995785;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=76M6XthHXWLp7J3iZOe8U5GTVDSzZ+2tPfq+hEyB3Ow=;
-	b=xDSnP5tl7B/X26KutzqY4zBhFTMU94iro2QDTcsL24NAsuSCUyYnOuuX82skl9sFUMKO
-	 J2XYNwUoxTbBD7fc6JflFlXxkI0o3QwE3gHTmlE/1YC6hEQZ47HteL4eFQEVl8KRPKWjI
-	 W8CIxRMRPLQ2uHvEXS9fMFXsVchvA07NCKnVWyMRIl+L+eTXTE3S5PV6xrbGl2heIxZXx
-	 DdsS3WsTqxD4NjkHhjRYWTdlFFD7H453Kqv43w6xmTRgau1sAc5pBnhC0Ru92Q/7hyosX
-	 jCX8WF32Mkkb/zFdgjg0ATaN2qZUKTs7wwYeJRh1U/Qhtk4PS+D7BXblSLjfrFqTP6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795998351;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=JEXrh9i9wspnESxWO7FBtapSviXWA3K0n1kTgB7m7uI=;
+	b=qV5zshduSVmmjWESTED5FvZjlNLsk1RgCLy4NFPWu5hR4X+IqKErflO4fFXFsLJClKVj
+	 3bfuq7rSnsiETYtdlT6lqEJoS4aQOsIHCbeYh/wRZS8WXfbl9KjRXQWg3TwR93cOLwhaO
+	 a/lYhh12DHOn4tPIhx9mlbgIELWa3KL4jUog0eV6aAYdC3/ELnH4Q97iHGrANTvwNGu5c
+	 70FL1smUftJArfQ0F/O2Js2y8CvMryv+neO9cn30l95G6Im4TmFJdpqLFkkCyTc2jJmFN
+	 05/Yyjl0oNOgfCAkL3AbhRfsO0EV2YoKu6HOubidAOc3sYx7YbveOD34OqkSDyPB+Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NbzrQ5UD;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IQASPm7U;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67F39606A32E
-	for <imx@lists.linux.dev>; Sun, 29 Nov 2026 23:43:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67F39606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6247606A31C
+	for <imx@lists.linux.dev>; Mon, 30 Nov 2026 00:25:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NbzrQ5UD
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a2153c8525so79649635e9.3
-        for <imx@lists.linux.dev>; Sun, 29 Nov 2026 15:43:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795995784; x=1796600584; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=76M6XthHXWLp7J3iZOe8U5GTVDSzZ+2tPfq+hEyB3Ow=;
-        b=NbzrQ5UDutaJedoJ8IBr3uXcKFxthMbYHkiHjSCs2YOF4cwvmzeJil7srD3uR/GCAi
-         jpJLoSm4YmgV5LBsmfRYE//V9cnhJY6iCY0TlzAkizKkfkCnoy5rQwbWeQ93pHluybqV
-         CJkehAH89RrBWLLZnDhTaYCsnoRigg+/q4r2QDkttlvVRS1UgLQJbIbJL525O5gk2oQ0
-         sGtjofF5hGqGvvBagL1w7ZD2Vq5YBWXTwS06B7NZ2RP5kVTMy7wJK6KKtvajZFDSGkXv
-         jzt6HAXcoKngY4WX79kMCQuNw8+ai2UDySESvAsB3CqqoZEHDGYoCXcg+rouOeeyHJhI
-         Q/Yw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795995784; x=1796600584;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=76M6XthHXWLp7J3iZOe8U5GTVDSzZ+2tPfq+hEyB3Ow=;
-        b=AX4XyNxzp4l9jxWtodeZMHbKLzaWsLD20apC8EYAurTlGHxY7q1jYWPLuamSiq1YKz
-         ST/UPSPLwiqV3hyw8jwe+6lwtcfu0w3v6X9f0xUC1Xb2fBJKcxX95VKPz9MnoE6ybS3L
-         nsCYkNS16VDLLhSJ0tGNFvGsSB98TRJVxO0Rx1p8JFeRecM9JvHUfsaKjVm+JOwRmFS8
-         Cj/e7BrZjadX7htkq5qKu4uFJJpV2pBQ1IWL8jVgcMFf5T1a0GA41ohIRKlNNyCURxYi
-         JBRnkKf1/Y0JFEmFhi9VTtza1ezzToVbrN9i4/kaar0Tnr5MvT4D7Dt9n8Zfco22KVkd
-         xLSg==
-X-Forwarded-Encrypted: i=1; AL+hErFNr8rBLFzrlLAdPGaJykFRivY6hTnniv4D46HCAtDAZRmxeo49zRECswkFzOK4vZ9YCtQ=@lists.linux.dev
-X-Gm-Message-State: APuU4Z+hCfuKu/bpHpmzvC9u2bkJrqFgqdNwZOXU11mtMPcwqyJyd0sl
-	M9Flqv9J3KDPFg0qQjWHxgEuY6jSIl9WBB5WSzu1qfe7zunmMYxAN3TmKpI11WALXuI=
-X-Gm-Gg: AZFdTZc7gIvyFPATWYibWKL1eDJb6DKCwjF/+KZzoBjg45YPGtCaIgxkDwZfdkscQMs
-	8A4PMv+yN6XZbrgwDkl1oJNbrwT5Fo894pzgVqi4nDcalfSiQP/CvzRQFmz+28rK8O3rjhZaUrq
-	KJRfnPU5gXnAuka3fJrtvUyko54hU8lcf0ZURkaoQQ3iOWD3mzVatD2H4SN9lCE6bZ8yJTR45k1
-	WC+L354lEKF0pIeIIDNvsRqAP+Xhvh8Y9ORv6N8ESQBOVM0ddZ++6jmOLLQElaQ6JXeRhzQzh7V
-	SgCXnJczKHgFCRcNZdJBosoHgikMpNPpmKqv7cojD5F681ZqrEWexdR1Z3aE8wuuOVaWab3aF9O
-	lXRLVr7tt8oKgkn7ncpi/k/vv4fJvrROgE4M24VeiqCjcuMueYgf4oB/5Dvg0wf9O6MPwa53M2X
-	Rir/KjSzckyaLNMW0FOpKwzcoC5CsH8YVGzd7mqpyaW0Vbp8jSipfECPxoUNsqzpfDqBOd2ZRF/
-	4rJZ/s/I4BEn1KE1pPWAKsS/PE/IzkPl3zZInU76ecieWUA5PxhTGx+ANNAn2pdahz7f+K+gAdE
-	kEzsKt4etNXt5FBuNTdL
-X-Received: by 2002:a05:600d:6512:20b0:4bb:be79:27 with SMTP id 5b1f17b1804b1-4bbbe79013bmr68792465e9.29.1795995783790;
-        Sun, 29 Nov 2026 15:43:03 -0800 (PST)
-Received: from debian ([185.57.100.179])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb9066f6e6sm446591005e9.3.2026.11.29.15.43.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 15:43:03 -0800 (PST)
-From: Pablo Mazzini <pmazzini@gmail.com>
-To: Mark Brown <broonie@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>
-Cc: Pablo Mazzini <pmazzini@gmail.com>,
-	Alistair Francis <alistair@alistair23.me>,
-	Andreas Kemnade <andreas@kemnade.info>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v6 2/2] ARM: imx_v6_v7_defconfig: drop the SY7636A MFD option
-Date: Sun, 29 Nov 2026 23:42:07 +0000
-Message-ID: <20261129234207.138115-3-pmazzini@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261129234207.138115-1-pmazzini@gmail.com>
-References: <20261129234207.138115-1-pmazzini@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IQASPm7U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C73A1F00927
+	for <imx@lists.linux.dev>; Mon, 30 Nov 2026 00:25:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795998351;
+	bh=JEXrh9i9wspnESxWO7FBtapSviXWA3K0n1kTgB7m7uI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=IQASPm7UkJhgY+CRmsEUBiNsMH6ugvTFYOLT8uX2U1kQljjMbxpzQzVOX9DPBVR79
+	 MK0OFyXYC6Bs4Q1cTbB/AQGwdCobiJQpTFYlyO2mIzV7aZUxSjOtZawWLcwyEd5xBk
+	 LFeawWPeHEaihxGbYDoFrseb8cCLkv2yYP+eFKexehHw9kKvqheIvVjzYlFnaOQGtR
+	 zH9rFsE9AujuzzS2pK7Xy/P+NdSQ5hm4axjLUxFI3ygqPLGY+CLDYUj75uDsWHuXBd
+	 p4x7ncMuFkl+NYrfu1SkiI3Zbh5riyWY8xkEhrsbp3DS39J+/qn01siB76RiorjmuE
+	 KCZ/++J5KPjvA==
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c1479a959aso7615916e87.2
+        for <imx@lists.linux.dev>; Sun, 29 Nov 2026 16:25:51 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErH2waatgEv6sYVEeenRDHgwp4ApWOGMlPzLUPTBz0GrsT+9rDMnjfFhpYb7mqOyawPEY+8=@lists.linux.dev
+X-Gm-Message-State: APuU4Z+Q3JmZeuDaAUZWHorLw4UZj3wRWhoa6/6u9d50SqQ99vsMnd5X
+	iE7Zuj86OH38lZ6PjmbcK++gp61hzLEZaccD9iLQ+xpliG+3r1m6MLBQM9nxl/yC0R19RkyvHwD
+	gGKXI8lERjvNy+LWcMXyUKGCYA7tViNU=
+X-Received: by 2002:ac2:4f0e:0:b0:5c3:282d:4ee9 with SMTP id
+ 2adb3069b0e04-5c3282d4f55mr5429579e87.48.1795998349836; Sun, 29 Nov 2026
+ 16:25:49 -0800 (PST)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -105,27 +59,67 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261114-irqchip-cleanup-api-v1-1-4a9d598b0bdb@nxp.com>
+In-Reply-To: <20261114-irqchip-cleanup-api-v1-1-4a9d598b0bdb@nxp.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Mon, 30 Nov 2026 01:25:36 +0100
+X-Gmail-Original-Message-ID: <CAD++jLmT-D8gbeJM+w+s6=MYuYnHN1pF7t0Osbwn4nxM_Y1CBQ@mail.gmail.com>
+X-Gm-Features: Aa3M54ozV4kMo1J7VtYrlzDggA1CUr1VdoqjrnoVzCJUDm0WakBPQGzWS0HfFNw
+Message-ID: <CAD++jLmT-D8gbeJM+w+s6=MYuYnHN1pF7t0Osbwn4nxM_Y1CBQ@mail.gmail.com>
+Subject: Re: [PATCH] irqchip: Convert chained handlers to guard_chained_irq()
+To: Peng Fan <peng.fan@linux.dev>
+Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+	Krzysztof Kozlowski <krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, 
+	Alim Akhtar <alim.akhtar@samsung.com>, Andrew Lunn <andrew@lunn.ch>, 
+	Gregory Clement <gregory.clement@bootlin.com>, 
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, Ryan Chen <ryan_chen@aspeedtech.com>, 
+	Benjamin Herrenschmidt <benh@kernel.crashing.org>, Joel Stanley <joel@jms.id.au>, 
+	Andrew Jeffery <andrew@codeconstruct.com.au>, Billy Tsai <billy_tsai@aspeedtech.com>, 
+	Tan Siewert <tan.siewert@9elements.com>, Eddie James <eajames@linux.ibm.com>, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, Ray Jui <rjui@broadcom.com>, 
+	Scott Branden <sbranden@broadcom.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Caleb James DeLisle <cjd@cjdns.fr>, 
+	Marc Zyngier <maz@kernel.org>, Miodrag Dinic <miodrag.dinic@mips.com>, Frank Li <Frank.Li@nxp.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>, Herve Codina <herve.codina@bootlin.com>, 
+	Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, 
+	Jiaxun Yang <jiaxun.yang@flygoat.com>, Vladimir Zapolskiy <vz@mleia.com>, 
+	Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>, Anup Patel <anup@brainfault.org>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Samuel Holland <samuel.holland@sifive.com>, 
+	Qin Jian <qinjian@cqplus1.com>, Changhuang Liang <changhuang.liang@starfivetech.com>, 
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, Nishanth Menon <nm@ti.com>, 
+	Tero Kristo <kristo@kernel.org>, Santosh Shilimkar <ssantosh@kernel.org>, 
+	Michal Simek <michal.simek@amd.com>, Anirudha Sarangi <anirudha.sarangi@amd.com>, 
+	Tushar Nimkar <tushar.nimkar@amd.com>, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+	linux-i2c@vger.kernel.org, openbmc@lists.ozlabs.org, 
+	linux-aspeed@lists.ozlabs.org, linux-rpi-kernel@lists.infradead.org, 
+	linux-mips@vger.kernel.org, imx@lists.linux.dev, loongarch@lists.linux.dev, 
+	linux-riscv@lists.infradead.org, linux-stm32@st-md-mailman.stormreply.com, 
+	linux-sunxi@lists.linux.dev, git@amd.com, linux-arm-msm@vger.kernel.org, 
+	Peng Fan <peng.fan@nxp.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The SY7636A is no longer bound through an MFD.
+On Sat, Nov 14, 2026 at 4:06=E2=80=AFPM Peng Fan <peng.fan@linux.dev> wrote=
+:
 
-Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
----
- arch/arm/configs/imx_v6_v7_defconfig | 1 -
- 1 file changed, 1 deletion(-)
+> From: Peng Fan <peng.fan@nxp.com>
+>
+> Use the scope-based guard_chained_irq() helper in all chained handlers
+> under drivers/irqchip/ so that chained_irq_exit() is always invoked when
+> the handler returns. Handlers that duplicated the exit call on an error
+> path or jumped to a common exit label simply return now and rely on the
+> guard.
+>
+> No functional changes.
+>
+> Signed-off-by: Peng Fan <peng.fan@nxp.com>
 
-diff --git a/arch/arm/configs/imx_v6_v7_defconfig b/arch/arm/configs/imx_v6_v7_defconfig
-index ed588add8d31..f02b5605e533 100644
---- a/arch/arm/configs/imx_v6_v7_defconfig
-+++ b/arch/arm/configs/imx_v6_v7_defconfig
-@@ -239,7 +239,6 @@ CONFIG_MFD_DA9062=y
- CONFIG_MFD_DA9063=y
- CONFIG_MFD_MC13XXX_SPI=y
- CONFIG_MFD_MC13XXX_I2C=y
--CONFIG_MFD_SY7636A=y
- CONFIG_MFD_RN5T618=y
- CONFIG_MFD_STMPE=y
- CONFIG_MFD_ROHM_BD71828=y
--- 
-2.52.1
+Nice.
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
+Yours,
+Linus Walleij
