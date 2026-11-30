@@ -1,79 +1,81 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796063417;
-	b=Ocqpt8wfgSRy6TFYzEcuqPMX6cbD9AF3j0naiQceG3bhcWVPl0KKOb2H3y1MimVH0N/3
-	 ni8RbenyRioTgm2kyIOSrmcZYPttAsHi6PICh61JFUgqNoaYeTSn4BffnuoHdyJfvAsZN
-	 ABLWMWj1OxaP+Kz8oBD12Z3YWKm2D1oh+oPwGIKm4pRL3/GZ/2EZGPnLGRp+CuaXSERFT
-	 5zZVgZyPiLIP5NZDRlUmoZcSOwuND5gW5REEKTmGf7OcL9dTm35BHpVYfxHsU+szjDSu7
-	 W3dxsFMPjAmRG8kp9Bzt4Wz1GIJnj/nLeN4Cv2BCa1/nZ3Tnbd0EcAR3IDDFtqtJcCQ==
+	t=1796063435;
+	b=O8DWvmn/5N53zbdU9dETH17SY1RFNTHwnLW1A8qJWQbN6R/E6L/XpKstcLHYfApkYAHR
+	 D48mnT/CHlnMtLKWGo+QAxhrhpV//O3J4jkM/+5bsMF3xyJTjyQme3El/Jh4FWxwLd8lQ
+	 QmIXd/krPr8n9Y/l9zpqSZPKxbc3vyec3X4+njWWgk9sUgIaOewJZD4lQUskT9niUtx3w
+	 GNWLl6v2GonajiKyakn1cdlxNiIIAXdU/q2uwVQ9ma1VHtp+9qeZXZRbiDNUfc4z2s9hF
+	 xSAcgiDe40yrXB0yXZ48+GjuWngD9hDYjnLtP5BcEwXZnmn0HATA4Kg89i7zSRyiBfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796063417;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796063435;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=7KhJEYJQWh+Blt/zORXBzFBA3/u6ldAgvffxPYdJx9I=;
-	b=LpxUwgA093t2EgaZyxoE7a/bQc5oeexEqmE6EkSAeu4Ue1qyTZdBw1TkRKKRxuyiFxBh
-	 5Hcs9BRlv/YMLSHGYZfUmzZ7XTW9Lei9ISruZD6UOZ0tMKFomlFui77FURkMIs4yfh/Y7
-	 A/fAqi7X955epMDZQGORoOttfx1cTmOlLEn1eAVRwcjCBnZRvLPaCuHGgqB104eiMdr1X
-	 kT6D/cZs5DscbJGOt0kNrmI3YRgDjjOflQZAahivRFcwVqJn8SDnvecp6soroqqXlcw3n
-	 VMiVn0VZP9ib5I8xIxJ1euZ5dA5vhyBwMMXY2H2i66hrl72vxXCA6+7ML+rYLflkbhA==
+	bh=y30x6b8KMDTofCF/cJKClDKNoGN7octOqm32JLM25Hc=;
+	b=k72m9DuLxL3GO9tC8aavlGKgNlijc5zJszwvsU9BV2ODZfHlYHNc7qNhcwgEuPIaG+YD
+	 RzX1RLY4YXL9NMoNVMoyKv7aTnE4QtuSkT7n6g9wPBKsRFegtRLjCA3ysafxxHgiNL7Qv
+	 SuW+Nyg2/77nJMUEl1boWDbMB0sAsEp+OIHNXevlxsbzTzEyVHQ0jkwX1SInb33aON97n
+	 u1+mBkr3Xw+/IgqHPl0IgnDjdHf4eaxZesuktmrRefSjN5vhWgtjaV5B0WzrZfNNQfTV6
+	 4Nt2KT2XiQLb5x1x5i/iOX0fNY6idP0XO/vONXHuLrvJ/IM4zxym9MpYl29Hs2CsMng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=hw1AEpuP;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=X8HpqyGH;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64AD2606A32C
-	for <imx@lists.linux.dev>; Mon, 30 Nov 2026 18:30:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64AD2606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EB96606A6BB
+	for <imx@lists.linux.dev>; Mon, 30 Nov 2026 18:30:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EB96606A6BB
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=hw1AEpuP
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=X8HpqyGH
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796063414;
-	bh=95LKLnFpsjyodJ/4SWKGKC2UGYvg9mbmoqM8Er7qhm0=;
+	s=mail; t=1796063433;
+	bh=95BM9BMUFqHRUER81wT5jxZ80zFQbpw4B2ou+FuKekw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=hw1AEpuPC+Gh8794UYMcmGNc2HD9r63a6DAfQn4OAPgJ4WiJMG9uoqX4d2iHF1L6H
-	 tRtFclmaDnAeVqBCPW1u511IfaOxW3JVuGjGp12g9V8zZXM9JhYeV0fKW5TWXHaAbp
-	 KU9V107DjYUOPLCfpu7YmGxKdSE+E3hRDUUX/A7hIf2aFFcLIP369O/nnTgVu0BzOY
-	 rf//QIfgLjIUKh+kfbb3VkOKJlYlMciHYiyAhgJYjN9sDF+yLC91f9pdDz1NIoOz96
-	 SjEqz3lOcbRihke3o43EHVNsAsh8ordIxTRrQveQZlnqF4FMKKw9E1cexGDtIWxjbp
-	 nFmZ09stIL5rw==
+	b=X8HpqyGHkpGy+jlK9y7oxVkdE3WtKYKbCfhLIinWiEoT6YLP/NkpJ2399XXRl7AAx
+	 QwkPPRTbUBamO4K6DKWmkk6Q4ZN9Jyl0Jyhp1WkONDQmPRzKb98eINRgQ+Gd+qIG7t
+	 00XFudq3eQEITZa7tmjAxr9+il6FYIknXSuD2dhf7iAh0IHUl/qL5a79A7HkuLUnXZ
+	 DBucTNOy47TNU+Pug9QRk5Fr/2k9n8K+rKKIaF6FgCTKWTQvO0MdC6sbMEfWfZwBzY
+	 NUrxp5qGeVcsk84/IjF07ch6ZXcUMvMGepNLbae8Br1HmbOtLYEcN1C0iEWiUXWUcQ
+	 4zkZ1TEZZzERg==
 Received: from nicolas-x1.lan (unknown [100.64.0.214])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 3AC1F17E0648;
-	Mon, 30 Nov 2026 19:30:12 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id C082117E0E34;
+	Mon, 30 Nov 2026 19:30:30 +0100 (CET)
 From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: Benjamin Gaignard <benjamin.gaignard@collabora.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
-	Adam Ford <aford173@gmail.com>,
-	Arun Iyengar <aiyengar1990@gmail.com>
+To: p.zabel@pengutronix.de,
+	mchehab@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	Frank.Li@nxp.com,
+	s.hauer@pengutronix.de,
+	kernel@pengutronix.de,
+	festevam@gmail.com,
+	conor@kernel.org,
+	Benjamin Gaignard <benjamin.gaignard@collabora.com>
 Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
 	linux-media@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
+	devicetree@vger.kernel.org,
 	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] media: verisilicon: Limit the i.MX8MM G1 decoder to 1920 pixel wide pictures
-Date: Mon, 30 Nov 2026 13:29:23 -0500
-Message-ID: <179606297692.348956.2683847817212449638.b4-ty@collabora.com>
+	linux-kernel@vger.kernel.org,
+	kernel@collabora.com
+Subject: Re: [PATCH v6 0/3] media: verisilicon: remove unused variant and code clean up
+Date: Mon, 30 Nov 2026 13:29:30 -0500
+Message-ID: <179606297689.348956.13164210369115973770.b4-ty@collabora.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261119-hantro-imx8mm-vp8-v1-1-835dd9b5382c@gmail.com>
-References: <20261119-hantro-imx8mm-vp8-v1-1-835dd9b5382c@gmail.com>
+In-Reply-To: <20260930151241.58233-1-benjamin.gaignard@collabora.com>
+References: <20260930151241.58233-1-benjamin.gaignard@collabora.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -87,22 +89,25 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Thu, 19 Nov 2026 10:07:58 +0000, Arun Iyengar wrote:
-> The i.MX8MM G1 uses the i.MX8MQ format table, which allows H.264, VP8
-> and NV12 up to 3840x2160. The i.MX 8M Mini data sheet rates the decoder
-> at 1080p60, and NXP's hantro_v4l2 driver offers a decoder of that size
-> 1920 pixels wide and up to 4096 high.
+On Wed, 30 Sep 2026 17:12:38 +0200, Benjamin Gaignard wrote:
+> "nxp,imx8mq-vpu" variant has been tagged as deprecated since 4 years
+> now. This series remove it and make some context's fields useless so
+> remove them too.
 > 
-> Give it its own table with these formats limited to 1920 pixels wide.
-> Heights are kept so that portrait pictures such as 1080x1920 are still
-> accepted, as in NXP's driver.
+> changes in v6:
+> - rework patch 1 commit message
+> - remove pw-bot tag from commit messsage 2
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] media: verisilicon: Limit the i.MX8MM G1 decoder to 1920 pixel wide pictures
-      commit: 99a9689763b372522ff39a5284c64995ea92408a
+[1/3] media: verisilicon: Remove deprecated nxp,imx8mp-vpu variant
+      commit: c2860fc0edcd999990564464b518fbada705967d
+[2/3] media: dt-bindings: media: nxp, imx8mq-vpu: Remove nxp,imx8mq-vpu
+      commit: bc38ad1e92786ca21bb26d6d774521184881dc05
+[3/3] media: verisilicon: Remove useless internal fields
+      commit: de3be265186f52f0e3abd8de87b579fa4286731c
 
 Best regards,
 -- 
