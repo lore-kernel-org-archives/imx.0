@@ -1,66 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796051903;
-	b=ns9jd27bd4vqNZxKCz/ciAyT1vZPIW/5I6GSUTEmXzcjPjnMBYlCGBPmWAD7uLE0g07A
-	 gdZVEF8mMQT4Us/pO+vSiCWhhAew42zKVEwuVvlBpMwr1X7ycZF6Jym+B0xYmcyZ/S3ae
-	 asw4J9aar4TZoeKHozkg+vHENuZQnQkVaP18+B1MKLSYOYwPNeO7N6ia2aPqJYf2sw6Nt
-	 d5EOd0SjauXuoyk+/Du3U5FrR/KJmzvRFw+HAQPrkh+1l8tJN5tM5DhQuq62Nc/DV2p8V
-	 gVDYoWptaZHMxSJXCkWLAV4gPS9FdP8G2+XMsfE3Jn/svAL0mLD/4MlCRa40tOH3IQw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796051903;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=tpYTWpDP6zcwowd1LbDVaML0L1UAsNMI9QHatv5W+9o=;
-	b=1SiSVgB0QTRKIzLhqXrhGIbzgf5x9yqpajurrzncoF4DCcqjF9nOVRsOWh2T/vnB2mdj
-	 dvYMLrlsVes56OKVNpLNZ7rbpmJM84tpM9moNSqnuBQbcr7mgc21fESkmAzZ7Qjp6gdbn
-	 11Ph+xSpDbzPRHvWXdBOq1t1FvfRlNb3XpmTPxYCtNv0XmQORaqnWLvoBzCucpDubUCc2
-	 jBWeb5iflLHpdEnZnL34sR128EpQYDSRo00K9YqYjtMpnj+HNaXToWfwulZKLGmsCNhZ+
-	 rA89VRhd8xa8LMufTYwd1+xt6oOFITVkuj72/vmK7ypN/X1bKiW5KMiF1hWy7+y1lSA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=cJisKegd;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.22
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796052702;
+	b=pLi108CKrH0e7esM0QOGYmVj5p70OPFK66fKAXmwNPO4goyY9/ebfsmo0FJ1nIwo49Fw
+	 zfEkJmRGcWwW+PQaoDljlzinbAc04FNalG5V3YNShkY6jmig9qtUHD1QxT1zaX62+IguC
+	 86xecbJeZPuNS6rRWdjzEJcV8n73qAWza7ryz2NHuHLXzMH95qQ/mNgGFMtTf7R691uj5
+	 iMSPVbLZFci8NL4TqteCMAzF/1boGMzLZVqmIrx2xx9lLDZ+/AQque4DDgFYk5YX6pWmG
+	 B5a9MvLVWSO0MJd7s9ggkOK/hfHaSfU+J6JmVuXkMNqhoNOLoYKrWK0V0N9aIMJnsVw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052702;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=UUgmUCn5swDzfVAGoTIAWy919qH5ed8D11znJNnx8j8=;
+	b=li3TjBlUEjBpUOhXezKwN53DDzMLgyf2lC9hPDEPn8FFdDjQ1ca3xE1H8QsFsCBmGJNq
+	 Wkf2jL+c/GWdD4aaTkVdcT7P6mVtzfwHfr6ey+Nt956eqaM4brGLvyQoYk5VFlC0vHK4Q
+	 lRJcn8VeCXX5wo1XOaRA/dIaPQHVzbrkxZyfomMhrJ5dLF5U5U532BG8TpzsFnKQuCDCv
+	 Px9gLNYqHx3mQaRWW0NtSUlrbl20cONAzRbKx3qJpcsKE4pc71T1raYSiCWpyzg+8IecF
+	 SZcjsHHJP1dwLBqYNq+Pu5Vw5WuldbPfeN4WXbHlCHexR5uHUF822l0fbdon4TuENJw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=wSJwp4vp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.22
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013022.outbound.protection.outlook.com [40.107.162.22])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 825F8606A331
-	for <imx@lists.linux.dev>; Mon, 30 Nov 2026 15:18:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 825F8606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07723606A31C
+	for <imx@lists.linux.dev>; Mon, 30 Nov 2026 15:31:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07723606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=cJisKegd
-Received: from killaraus.ideasonboard.com (p773008-ipoe.ipoe.ocn.ne.jp [153.242.130.7])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 8E1644B0;
-	Mon, 30 Nov 2026 16:15:42 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796051743;
-	bh=x8kqgRzVQU9imMra4KDpoApzuQqJXKgwqF6O0hwOpqs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=cJisKegdlHmCf+hmRvSV98TKkAzh6hdceTnfNyOBbS9GoMcsuq+lJtl59r+u9wOSL
-	 m0IDrreBIniA0RzoNAWep6YYeGyTIH31+O1KFLLyTnis3JDX2bTndvGyoG06r8iEz1
-	 xaN1OOS3xPzipOOfCv2zPIm0NQhDV1cnAdn7KXWs=
-Date: Tue, 1 Dec 2026 00:18:16 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
-Cc: Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	linux-media@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v5 08/11] media: imx8-isi: Exclude RAW10/12/14 output
- formats on i.MX95
-Message-ID: <20261130151816.GA70809@killaraus.ideasonboard.com>
-References: <20261116-isi_imx952-v5-0-46de1d24efd4@oss.nxp.com>
- <20261116-isi_imx952-v5-8-46de1d24efd4@oss.nxp.com>
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=wSJwp4vp
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=DfR6POIeGPq2WeZPKP5inMylfApAjKDWcLlKYi5DfHLikMyQn5p9+RV+dHT8mgdh+3ih4YcbgkzwGj9sehicsqanlxzG3xMZHomzmTMxu2b9lYbRLzi3CexphGCDGWV2h97e9+/JnUU05/E2/jjkgZIfYxMlq5ncHtpkKAzBo/XdHfcEAOgoN/AY60WORFlU8exTbOtPAOsnt5qIw8xnSJNZa/Fyalsux97wmxzeSYGlQab7eNlcTk8fv3NToyWKjgfNhR8iV/5YPTRlrLVYHTWiM3keV3VMWI1L60AJBsLm348ZdEUNrHQIhRav54yFipi2JHgqOC2Ouy58Ps7Scw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=UUgmUCn5swDzfVAGoTIAWy919qH5ed8D11znJNnx8j8=;
+ b=rP/zeXyXueKv9DKLheeieaV8li1XTPt8yt1e7CDBWRL9KKJka+mr3liud0g1o4+BRnEx3cSaXGXuewgwba3vKydFxa6YpRUQYVazRhOkkcCb/hayM26bnJvLtNp+HqSJcKG5wqedLuBH/MuyHf3S5tZzl52DfBQy5QQAYJBNd+eELAtf+SMQKHn1GKMQT+bYSA0ZASKl+F5O6mX0Z13EZtvX5ppegIYPAXxSl7N+rkt4iMGinJSpuZlbkcbfW6PkGZYiC07iHz5g3gFQskZNa9AB0vZnSObjpjHROoCcCrRPg/e9Guu22ImZhBe2gmkmwfqM9fg1jxoImrGYXIu29A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=UUgmUCn5swDzfVAGoTIAWy919qH5ed8D11znJNnx8j8=;
+ b=wSJwp4vppSxhB8EWp7C577iX2z2BacRHWsfxh9n4fy7acVXCUFT3Jsbbg7VuYsaJl44hIWYw5CsTCEP9FDIgqykuVeqftjg3P7NAFkgZGMAlRRpp45H1WC9R9+Zg6hRsq+sXZm0vFq5KMkmGqkIPOtZEARVH56gRuUOVYffrK+bvIdIH7mDsA+/1jSRVrkcCeYFflWP76A3h4ZqqQgygwa4rvEi7f0gv+ZCqfFXwtnWVruyTSfsDQSlngxOuNaYL0U0Xfawf80wpFp8C+VdeRSdcG0nIwcW9053uklJ+pHA259XE6LMfAc8nNp/8S7o+CjQDKaQDy6kUqo0BNeGfVg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from AMBPR04MB12445.eurprd04.prod.outlook.com
+ (2603:10a6:20b:75e::21) by GVXPR04MB12291.eurprd04.prod.outlook.com
+ (2603:10a6:150:31a::19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 15:31:37 +0000
+Received: from AMBPR04MB12445.eurprd04.prod.outlook.com
+ ([fe80::ba23:1fa4:ce58:ff06]) by AMBPR04MB12445.eurprd04.prod.outlook.com
+ ([fe80::ba23:1fa4:ce58:ff06%3]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 15:31:37 +0000
+Date: Mon, 30 Nov 2026 09:31:31 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Pengpeng Hou <hppiscas@163.com>
+Cc: p.zabel@pengutronix.de, Frank.Li@nxp.com, s.hauer@pengutronix.de,
+	kernel@pengutronix.de, festevam@gmail.com,
+	linux-kernel@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH] reset: imx8mp-audiomix: select REGMAP_MMIO
+Message-ID: <aw2W0xoKmCyzOeRc@SMW015318>
+References: <20261130131906.82444-1-hppiscas@163.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130131906.82444-1-hppiscas@163.com>
+X-ClientProxiedBy: CPAP307CA0007.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:380:3::12) To AMBPR04MB12445.eurprd04.prod.outlook.com
+ (2603:10a6:20b:75e::21)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -70,205 +97,100 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261116-isi_imx952-v5-8-46de1d24efd4@oss.nxp.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: AMBPR04MB12445:EE_|GVXPR04MB12291:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7399d1ec-fabc-4709-d705-08df4ef7060a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|19092799006|366016|23010399003|1800799024|11063799006|261009223027099003|22082099003|18002099003|10067099003|56012099006|261102123227099003|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info:
+	r7ASyxgnL2C+3bGMGaT9e+qKOTUNhaGoqTEwScTbd/6+Fz29kw021JdPeOENdl2E9GOR9uatKQYdU3jf4Znpo4g5lOnUosRucpCP87SyTl/CRnxlaFqW1W+8zR0gglDm6M6jL6kqDsQi2JMSs4dZaagM2kOmQh7W6qzBHe9T+PqCnXgb4Dp6tkqJgWovLpZ5OgnQEmFzPL8OTQbEl7bVrKiBAIOBRhnOpga4SZA8xQlbMDQ4sklk8h1naYJ9uLgJftaAQd09SQPVjWZiRND66WUIdnKB14d8YYVYoKIYaIEtbcUi6BWtZQQOtrKfCswtkJBNFGRsOs+jTIUcwQ8GH0v3Muk5L7sNj4HWd+I/yrcp0kpbLlgBziFBemiAZG4GSfCbX9Lg9Iyly75UfwlV1rySimMGb+9BRiWNnSmAIViKZ9YdMIlYC4Enhw2AK0LYqQ9/VEsltxDzCzvnj6JlpHXdiFPscCN69jilVYFNQkMwUTLJrG+wvWZb8qa05chOdS03oQHZdyLYookLdU1y1Cdc49JGHR3Mff7Qejzpi34iSwt8/nAjJ8vWSTLW9432odPVPNyQhABYvCdXgxKnW2AXQyT4oU9zk2H0QaALdBC8wXGIWHq6uSNp18QAgjQbzgGd4tUAokvXZtTa5Uw3YOcmoqXot+dF1hE5OHrjnUs=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AMBPR04MB12445.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(19092799006)(366016)(23010399003)(1800799024)(11063799006)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261021121427099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?msuGFAq7We8zIC2x8nxGFSdyVEDaFTuKEjbs1Lea0R6OL5pboA+Q+UQU2psf?=
+ =?us-ascii?Q?L5n8HMFsebsaZRlvKsMuSPlyFKX4MVLO58Tkx8sFRbDh5HNxribKZw2hUOmo?=
+ =?us-ascii?Q?cwU6doyZLguUDt8JOXzyoapzGFxX2bjY5tQgAvrWqLZy4NNHpNvX1LmlrnOu?=
+ =?us-ascii?Q?z+hYlb9aSLu9llmyQXkVeieo/UjlmLmhb6MKgr/DofDYzRBWAfr7oxlQJwFs?=
+ =?us-ascii?Q?RAaY+51kcO11VM2Y+hClLzJ3BaAn+r8JXFFeg5e1BHXfSJsON/9VcgPn5fnQ?=
+ =?us-ascii?Q?GmPRoOXqqhY7V35DSiOG4USvQuc6ehBjot20akQzt6d6I2JGErXJ70TL3Ugi?=
+ =?us-ascii?Q?Rjao0GyBk+hOpmZHOCPN4PMZp1X1eIkxDA80YO74ax89xmifocPEmzqA6pvb?=
+ =?us-ascii?Q?jfwFgo8JqhDvLxZmNtZ/vZpKdUhncjRzsaGURKh/FzzQckZe1pUmsD56ImLo?=
+ =?us-ascii?Q?tycYZO4q1dd/76PR9bqZo+Rs9zpgIgnJePLKRA81L5zysZM11JnWAV/mx4/1?=
+ =?us-ascii?Q?koB16bMY8QpNAeXb6FyIQoFzfzOqrv1int5NMrNzOvrOTSidGJcsP5Iow/M2?=
+ =?us-ascii?Q?+0MFtPX8S6ik6lN0Hew00Q0nlby3wu+4vlwQ0veXfHk92Uv0cJPt8nl6CSnm?=
+ =?us-ascii?Q?m6ryeF+tptSkj5aO95KP3ovS42EB/BpOL8i33p7P3vG8SKN8XvmR8K3dGsZw?=
+ =?us-ascii?Q?YL2IbFXqvTA01AsXkdpCx6rCz5VV/1v+0x+YcwBoKUzhiLUoaZ5bzAxIIblp?=
+ =?us-ascii?Q?SNusWmJXFetfd1RE4muL1uVPmHYXwYBdsDQv7xU0TOpodbkx2FfzBblrpbno?=
+ =?us-ascii?Q?QuwdUGAM3cCbUnRyirHRWk3ylkLs/Un2bQHcBs9v8p6t0ApcffaryhCl4WkX?=
+ =?us-ascii?Q?8HN1prebla0139+r0jp/o/EID6RpsE8AG+bg7XziO8Y7VFpul77fg51X3KmM?=
+ =?us-ascii?Q?HqZHO9mNdaoWJcNmSSQqlZAmQYAJFbAyV0a5Lx5XGZZ1X9GFvnWEZNBwilBZ?=
+ =?us-ascii?Q?L1meehFbKv2glUYosnW21uPzlMMN4/5so5bGiBjXgQSN3FUdSXreg8ypyhgb?=
+ =?us-ascii?Q?FLZlqpe6B6aJ+EzMIRl8zcObkgXgaT+Jt0+vWVmExGtkY1BclgKrryw8DQGR?=
+ =?us-ascii?Q?2yjFot0T4nrodohHk2DrDNFvxeKoXpIWjVvNacJO6xmNxaUY/Ht+saIP5Ydq?=
+ =?us-ascii?Q?d6oecSxUtjUlEUM+/J42ktjfCUx95D6bl72/vbNkGi5qh1x1peL7FvrLD9lv?=
+ =?us-ascii?Q?8LFU2qeLBbsRSS0OS0lAHnloXJ8dScht62qT2VQbmwWyu/30VHk5y4X0RIru?=
+ =?us-ascii?Q?HFenZLSVfwUgrwA1ft8iXeWNqEuq1fcXBpcoWpp/hk91t/1xJKbZ17QCHxVG?=
+ =?us-ascii?Q?Imz0m7jWY+8AXzgn6RrCfklVWCa2Tra/n7hv6tIimOne7i4BZJcogrj1Bz6G?=
+ =?us-ascii?Q?h79QUM0ALM7NFn0KGt8h+l8hMzuAklLqa3TBlvmxPgWjv0aMdmDdsYVFLTih?=
+ =?us-ascii?Q?GD3tM9Qfd5WG/g+6KUlwVjScGfBKFl+5sx8cIPrQmJXjWDKHCrkWbQ0e+HmS?=
+ =?us-ascii?Q?EKWyo4aAkW9mjb4wuWRRDk12HIH/SfZTu1NphCL2SDtrRnuMbQnvVuMleUI2?=
+ =?us-ascii?Q?XnfjkVEujRCoN6rwheDPWUXVYmIV5s5wBEXE++zK5l4PQwvJt4S7AmFZ0Zd6?=
+ =?us-ascii?Q?srPa6p7BH0Q4BMh1SaiXw1euZ/LolGJOqOju+YzoRFQbgOqd7L/w4N275sq4?=
+ =?us-ascii?Q?yfrv3AeBQI8g7v2TPP3Qcc7YLZ2amL8uOGLGWOcpvy5No1c0xagx?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7399d1ec-fabc-4709-d705-08df4ef7060a
+X-MS-Exchange-CrossTenant-AuthSource: AMBPR04MB12445.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 15:31:37.7478
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: TtwkXrh7FQyDFiNHP04Mx5EIwCHDGhh/2Yv2UuCgZrFD9SS0rfL2scQURhGhlmU0FsiZEsXUsgT8l5HQZPIHw998jeTYXoTwy2+OL1IlbL14IVlYhJgMIZ4m8WS3v7+T
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR04MB12291
 
-On Mon, Nov 16, 2026 at 11:28:26AM +0800, Guoniu Zhou wrote:
-> On i.MX95, the CSI formatter provides MSB-aligned RAW data to the ISI
-> via the Pixel Link. The RAW16 passthrough that older platforms use to
-> produce LSB-aligned output now passes through MSB-aligned data instead,
-> so it no longer produces correct V4L2-compatible output. Exclude
-> RAW10/12/14 from format enumeration on i.MX95.
-
-The important part is that the hardware is not able to shift the data
-right, unlike on the i.MX952. Please explain clearly here that producing
-the V4L2 RAW 10/12/14 formats is not possible.
-
-> Signed-off-by: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
+On Mon, Nov 30, 2026 at 09:19:06PM +0800, Pengpeng Hou wrote:
+> [You don't often get email from hppiscas@163.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+>
+> reset-imx8mp-audiomix.c initializes an MMIO regmap using
+> devm_regmap_init_mmio(), but RESET_IMX8MP_AUDIOMIX does not select
+> REGMAP_MMIO. The driver can therefore be enabled without the
+> required register-transport implementation and fail to build.
+>
+> Select REGMAP_MMIO so the backend is enabled at the linkage level
+> required by this consumer, rather than relying on another driver to
+> pull it in.
+>
+> The issue was found by our static-analysis tool and manually reviewed.
+>
+> Fixes: 6d6818abec26 ("reset: imx8mp-audiomix: Switch to using regmap API")
+> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 > ---
-> Changes in v4:
-> - New patch
-> ---
->  .../media/platform/nxp/imx8-isi/imx8-isi-core.h    |  6 ++--
->  drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c |  2 +-
->  .../media/platform/nxp/imx8-isi/imx8-isi-regs.h    | 10 +++---
->  .../media/platform/nxp/imx8-isi/imx8-isi-video.c   | 38 ++++++++++++++++++----
->  4 files changed, 42 insertions(+), 14 deletions(-)
-> 
-> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
-> index a30633a7e2e9..ba0d6df98fd4 100644
-> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
-> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
-> @@ -320,9 +320,11 @@ mxc_isi_bus_format_by_code(u32 code, unsigned int pad);
->  const struct mxc_isi_bus_format_info *
->  mxc_isi_bus_format_by_index(unsigned int index, unsigned int pad);
->  const struct mxc_isi_format_info *
-> -mxc_isi_format_by_fourcc(u32 fourcc, enum mxc_isi_video_type type);
-> +mxc_isi_format_by_fourcc(const struct mxc_isi_plat_data *pdata, u32 fourcc,
 
-Let's pass the mxc_isi_pipe pointer to this function, to match
-mxc_isi_format_try().
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-> +			 enum mxc_isi_video_type type);
->  const struct mxc_isi_format_info *
-> -mxc_isi_format_enum(const struct v4l2_fmtdesc *f, enum mxc_isi_video_type type);
-> +mxc_isi_format_enum(const struct mxc_isi_plat_data *pdata,
 
-Same here.
-
-> +		    const struct v4l2_fmtdesc *f, enum mxc_isi_video_type type);
->  const struct mxc_isi_format_info *
->  mxc_isi_format_try(struct mxc_isi_pipe *pipe, struct v4l2_pix_format_mplane *pix,
->  		   enum mxc_isi_video_type type);
-> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
-> index 1178947bb548..1ad0fd1af3b1 100644
-> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
-> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
-> @@ -492,7 +492,7 @@ static int mxc_isi_m2m_enum_fmt_vid(struct file *file, void *fh,
->  		MXC_ISI_VIDEO_M2M_OUT : MXC_ISI_VIDEO_M2M_CAP;
->  	const struct mxc_isi_format_info *info;
->  
-> -	info = mxc_isi_format_enum(f, type);
-> +	info = mxc_isi_format_enum(NULL, f, type);
-
-I'd rather not allow passing NULL to mxc_isi_format_enum() (and down to
-mxc_isi_format_is_raw_unsupported()), as that's fragile. You can access
-the pipe pointer here from struct file.
-
-If the goal is to not disallow raw formats in M2M mode on i.MX95, using
-NULL as a magic value is even worse. The code should be explicit.
-
->  	if (!info)
->  		return -EINVAL;
->  
-> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h b/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
-> index 35438abf3172..b83a25a58ebe 100644
-> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
-> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
-> @@ -425,11 +425,11 @@
->  #define CHNL_IN_BUF_XTND_ADDR					0x00b8
->  
->  /*
-> - * The ISI shifts the 10-bit and 12-bit RAW formats left by 6 and 4 bits when
-> - * using CHNL_IMG_CTRL_FORMAT_RAW10 or CHNL_IMG_CTRL_FORMAT_RAW12 respectively,
-> - * to align the bits to the left and pad with zeros in the LSBs. The
-> - * corresponding V4L2 formats are however right-aligned, so
-> - * CHNL_IMG_CTRL_FORMAT_RAW16 must be used to avoid the left shift.
-> + * The ISI shifts the 10/12/14-bit RAW formats left to MSB-align the output.
-> + * On platforms where the Pixel Link provides LSB-aligned data, the RAW16
-> + * passthrough must be used instead to preserve LSB alignment. On platforms
-> + * where the Pixel Link provides MSB-aligned data (i.MX95), these formats
-> + * cannot produce correct V4L2-compatible output and must be excluded.
->   */
->  static inline bool isi_out_raw_shifted(u32 format)
->  {
-> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-> index ca8fe8782af8..708aa4c775c7 100644
-> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-> @@ -458,14 +458,32 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
->  	}
->  };
->  
-> +/*
-> + * On i.MX95, the Pixel Link provides MSB-aligned RAW data, so neither the
-> + * RAW16 passthrough nor the native RAW10/12/14 output formats can produce
-> + * correct V4L2-compatible LSB-aligned output. Exclude these formats.
-> + */
-> +static bool
-> +mxc_isi_format_is_raw_unsupported(const struct mxc_isi_plat_data *pdata,
-> +				  const struct mxc_isi_format_info *fmt)
-
-As explained in the review of a previous patch, the function naming
-makes the code harder to understand.
-
-> +{
-> +	return pdata && pdata->model == MXC_ISI_IMX95 &&
-> +	       isi_out_raw_shifted(fmt->isi_out_format);
-> +}
-> +
->  const struct mxc_isi_format_info *
-> -mxc_isi_format_by_fourcc(u32 fourcc, enum mxc_isi_video_type type)
-> +mxc_isi_format_by_fourcc(const struct mxc_isi_plat_data *pdata, u32 fourcc,
-> +			 enum mxc_isi_video_type type)
->  {
->  	unsigned int i;
->  
->  	for (i = 0; i < ARRAY_SIZE(mxc_isi_formats); i++) {
->  		const struct mxc_isi_format_info *fmt = &mxc_isi_formats[i];
->  
-> +		/* Skip formats unsupported by the platform. */
-> +		if (mxc_isi_format_is_raw_unsupported(pdata, fmt))
-> +			continue;
-> +
->  		if (fmt->fourcc == fourcc && fmt->type & type)
->  			return fmt;
->  	}
-> @@ -474,7 +492,8 @@ mxc_isi_format_by_fourcc(u32 fourcc, enum mxc_isi_video_type type)
->  }
->  
->  const struct mxc_isi_format_info *
-> -mxc_isi_format_enum(const struct v4l2_fmtdesc *f, enum mxc_isi_video_type type)
-> +mxc_isi_format_enum(const struct mxc_isi_plat_data *pdata,
-> +		    const struct v4l2_fmtdesc *f, enum mxc_isi_video_type type)
->  {
->  	unsigned int index = f->index;
->  	unsigned int i;
-> @@ -482,6 +501,10 @@ mxc_isi_format_enum(const struct v4l2_fmtdesc *f, enum mxc_isi_video_type type)
->  	for (i = 0; i < ARRAY_SIZE(mxc_isi_formats); i++) {
->  		const struct mxc_isi_format_info *fmt = &mxc_isi_formats[i];
->  
-> +		/* Skip formats unsupported by the platform. */
-> +		if (mxc_isi_format_is_raw_unsupported(pdata, fmt))
-> +			continue;
-> +
->  		if (f->mbus_code && fmt->mbus_code != f->mbus_code)
->  			continue;
->  
-> @@ -509,7 +532,7 @@ mxc_isi_format_try(struct mxc_isi_pipe *pipe, struct v4l2_pix_format_mplane *pix
->  		  ? MXC_ISI_MAX_WIDTH_UNCHAINED
->  		  : MXC_ISI_MAX_WIDTH_CHAINED;
->  
-> -	fmt = mxc_isi_format_by_fourcc(pix->pixelformat, type);
-> +	fmt = mxc_isi_format_by_fourcc(pipe->isi->pdata, pix->pixelformat, type);
->  	if (!fmt)
->  		fmt = &mxc_isi_formats[0];
->  
-> @@ -803,7 +826,8 @@ static int mxc_isi_video_validate_format(struct mxc_isi_video *video)
->  
->  	state = v4l2_subdev_lock_and_get_active_state(sd);
->  
-> -	info = mxc_isi_format_by_fourcc(video->pix.pixelformat,
-> +	info = mxc_isi_format_by_fourcc(video->pipe->isi->pdata,
-> +					video->pix.pixelformat,
->  					MXC_ISI_VIDEO_CAP);
->  	format = v4l2_subdev_state_get_format(state, MXC_ISI_PIPE_PAD_SOURCE);
->  
-> @@ -1222,9 +1246,10 @@ static int mxc_isi_video_querycap(struct file *file, void *priv,
->  static int mxc_isi_video_enum_fmt(struct file *file, void *priv,
->  				  struct v4l2_fmtdesc *f)
->  {
-> +	struct mxc_isi_video *video = video_drvdata(file);
->  	const struct mxc_isi_format_info *fmt;
->  
-> -	fmt = mxc_isi_format_enum(f, MXC_ISI_VIDEO_CAP);
-> +	fmt = mxc_isi_format_enum(video->pipe->isi->pdata, f, MXC_ISI_VIDEO_CAP);
->  	if (!fmt)
->  		return -EINVAL;
->  
-> @@ -1281,7 +1306,8 @@ static int mxc_isi_video_enum_framesizes(struct file *file, void *priv,
->  	if (fsize->index)
->  		return -EINVAL;
->  
-> -	info = mxc_isi_format_by_fourcc(fsize->pixel_format, MXC_ISI_VIDEO_CAP);
-> +	info = mxc_isi_format_by_fourcc(video->pipe->isi->pdata,
-> +					fsize->pixel_format, MXC_ISI_VIDEO_CAP);
->  	if (!info)
->  		return -EINVAL;
->  
-
--- 
-Regards,
-
-Laurent Pinchart
+> AI assistance: gpt 5 (patch preparation and review).
+>
+>  drivers/reset/Kconfig | 1 +
+>  1 file changed, 1 insertion(+)
+>
+> diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
+> index eda9c69..1fe8bde 100644
+> --- a/drivers/reset/Kconfig
+> +++ b/drivers/reset/Kconfig
+> @@ -156,6 +156,7 @@ config RESET_IMX8MP_AUDIOMIX
+>         depends on ARCH_MXC || COMPILE_TEST
+>         select AUXILIARY_BUS
+>         default CLK_IMX8MP
+> +       select REGMAP_MMIO
+>         help
+>           This enables the reset controller driver for i.MX8MP AudioMix
+>
+>
+> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+>
+>
