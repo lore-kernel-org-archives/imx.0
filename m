@@ -1,70 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796039354;
-	b=M/d0fmtco/ZpXbt7cqW4pPgSDtdgRCfkYVPLg4wplBWXpJY0DnYnnvDv6tN9eJI0arXh
-	 XXpQ0LWK4Ebh2OeFNqVJLkDC8lXQTHgjELChO4qW9MvXLVFg0RPOXkYIllfjD3aeJDeko
-	 c73qpCROJKX1zzxO2BhfStLfSiYaY1tDBBr1Rm3lipLNsXAPVL60C3ZwNaJbcBhA93yxI
-	 ieRopRSwYLhKT2nBkkaBP08fQqsjxYML+q1ItNlkFYqNec44LStbUy5Z103LnAhSdS+QR
-	 EsJm7cne/5YQffLjcfOv0IrU0eYGSbdbMPnvNCXqZ0V5MKdJ1Wxcsq26OIM8PhTCNsQ==
+	t=1796040600;
+	b=qB6TcbTpbSC7WGF1HJbFhaG8PdgbHcdFJ06TSBUjM5EmUzDZUI1I/CjxsK6dv2n7FqTj
+	 KI3jfMoSCnDiAF6IHAzBjtfNoxAAgXKDxwoU+SJBBMZT5wcSgLPls3aubdZLgFL+EGchD
+	 hDcg9PS8B8kN3sJxU5HGs/Qdnj6aH0no2L4kbnBbvrnQglFmxdYqSByr7h1MoSCEJEiYI
+	 gmwKOms8rnU01ssCeHKg5wqej0CF321Nao3K5h682rA0bCFBhvXmk5XZJiwm2jvYyT/Lx
+	 i1RUs5Ez6ygq3tfAyxkp4+fXvhD4VaMwgnWblSBwG4C5M5OUzBdAO/ryvNGRU2Vd5pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796039354;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796040600;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=rKbtopcZJcfWibw3RCuaCkroKrVVN0N2ymOKMgQk4Ns=;
-	b=eS5WsvLqnKR/2//exjWkZhVwCagpHYU3ezAJMQMidlT7RGDBgwaraR/FMLIA/7is44U8
-	 tnYn07/H9+9KJDivRc6E81hSzVby8aCK7MQBSIMo+zPMWd8D7z+RLoZrINucp30Y9Atn7
-	 /ahGhpORoaP8ztcnZBTmUcA17FeXWKQW4gJ9B1/a291mY+Bhn1a1MmnoCo3sjxHCbuZ4W
-	 jCLziDVgVGy0QG16//ko2fg22dbZSDOUnP+JiyrWGHXuAsZtmqNgCcOpI4qaPFpNqyex1
-	 QLXRCJARRgiM3A7IzegYaoJiailtRIiPPkhr0829hNMkAslmwKrv1hnFM5zDiFGtDrA==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=LMKkb39Jb9Vr3E5i/VAaZc2yO3gcI/rXXsWoRU12EA4=;
+	b=r1rNRUlAEScrDoZQAofwQ0nJBBAYXfWUzEhDQwPzN05IE6LChMOribGX/ERyWNXv9oS7
+	 4E31ZnGTMgf75cI0q5amnmoxGNuFBoMEdbylazhCekCgXO8Sp/jse5SbKExdyYIDE97GB
+	 /9CdvE/ki36LFtrI+4P/HB7onvQSVRjG+BjzycMcXGln3dE6xJ7LHt8QZTDNu+UlSb1Xr
+	 /HWW+MYN0O5940EsJ7gh/kYDQu+lRlEXWCFXO0m3nhNiTtBja8ttx2exqmKmJxptbyEvc
+	 kW+VcSgPRWhsR7x/LbRo6hWD8g+GCbVt4ieFDFH1TEpE5wN5cl7A+ykUMXoDSUBHxKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k+mQ2JGi;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=U7O8qSQp;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B95B606A320
-	for <imx@lists.linux.dev>; Mon, 30 Nov 2026 11:49:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B95B606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8D05606A325
+	for <imx@lists.linux.dev>; Mon, 30 Nov 2026 12:09:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8D05606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k+mQ2JGi
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=U7O8qSQp
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796039353; x=1827575353;
+  t=1796040600; x=1827576600;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=rKbtopcZJcfWibw3RCuaCkroKrVVN0N2ymOKMgQk4Ns=;
-  b=k+mQ2JGiSdUKxrp+Od2SgASZdMz/tDpT9eaNdPubjK0D7g8tSljCMR8T
-   s2mtm6HGdyp8Tb1R24lo2Q434jV0IlLrZZtCg4ATkrpSZsrZseA9pxS5m
-   FkWhFTtwayJQ7Vup3YS8EXzS1MQRfe2VK858l2TJ+kRwLN4AqQsZ+buFR
-   R3wVBKk8JutOi9f/LaBO1Z6+s1U3u/Rt7NpJoB7b6ClmaRapZQYSVcXAK
-   WG4mogvYdwqcteP1Dd72jSM+2+kQD44dWUUmvHlizpbP+SRAdX0LSXU1A
-   R1y5ALxzeLWmpStAAa3NGPS2hFdxYjZaZ7S+09gWffxvac3E9EzBWYa8n
-   A==;
-X-CSE-ConnectionGUID: 1yFBz6IOQ7WWU4OcibB+CQ==
-X-CSE-MsgGUID: FdBl5ub5RkWiy3sHSUMhig==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4756585"
+  bh=LMKkb39Jb9Vr3E5i/VAaZc2yO3gcI/rXXsWoRU12EA4=;
+  b=U7O8qSQpefv76MJCzThOpvW+a0T+AbP6K0GoMXsEknvkSfuVQh4aioFR
+   jwwfxLBO9yF8yaH6JMQJUJVfGzkNNoV4Tn/FggFYHTkyTVdhKBOUYndXW
+   nWCnmoVEyKYowrRQypV7E4HIVAC9GzxdhHyh4WNLATXAJem9d4EM/JCax
+   oP8bIvnlcLRb/TAEKqHtfLSzyioyQMzJe2lxb+12GRWBCL7DKRuJKJWI/
+   pVvgk9LHD+Dnr/tDrh30iDshOwPZGdtpMlIuyNaa04nAljHsrBPcoMH4f
+   8GNLoUgzFVBhDgNk2HqkD7VUWiLpJldGvXi91BLV4dVL6cCO1Yb+zdn0B
+   Q==;
+X-CSE-ConnectionGUID: 7GONRCCdRuWg+OhMNzcCXA==
+X-CSE-MsgGUID: Jn5sRkVqQdea8zkYqWYMJg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4717279"
 X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4756585"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 03:49:12 -0800
-X-CSE-ConnectionGUID: jlx96aE1TASh/fX57yrgoA==
-X-CSE-MsgGUID: 86t5mIpKRWOGOQPAsV/XUw==
+   d="scan'208";a="4717279"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 04:09:58 -0800
+X-CSE-ConnectionGUID: Np57e2jgT+yN6W4MKZGYmg==
+X-CSE-MsgGUID: 5Yb2aGFBSj2w5a3ubHcTmw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="12788305"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa004.jf.intel.com with ESMTP; 30 Nov 2026 03:49:05 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id 5D77E98; Mon, 30 Nov 2026 12:49:04 +0100 (CET)
-Date: Mon, 30 Nov 2026 12:49:04 +0100
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
+   d="scan'208";a="12916365"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.117])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 04:09:50 -0800
+Date: Mon, 30 Nov 2026 14:09:48 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 To: Peng Fan <peng.fan@linux.dev>
 Cc: Codrin Ciubotariu <codrin.ciubotariu@microchip.com>,
 	Andi Shyti <andi.shyti@kernel.org>,
@@ -73,7 +71,6 @@ Cc: Codrin Ciubotariu <codrin.ciubotariu@microchip.com>,
 	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
 	Bartosz Golaszewski <brgl@kernel.org>,
 	Mika Westerberg <westeri@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
 	Oleksij Rempel <o.rempel@pengutronix.de>,
 	Pengutronix Kernel Team <kernel@pengutronix.de>,
 	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
@@ -96,7 +93,7 @@ Cc: Codrin Ciubotariu <codrin.ciubotariu@microchip.com>,
 	linux-renesas-soc@vger.kernel.org, Peng Fan <peng.fan@nxp.com>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Subject: Re: [PATCH v2] i2c: Convert to subsys_platform_driver()
-Message-ID: <20261130114904.GJ953667@black.igk.intel.com>
+Message-ID: <aw1njOD_dy9RH0XC@ashevche-desk.local>
 References: <20261130-i2c-subsys-v2-1-54bc7dcd0bee@nxp.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
@@ -107,35 +104,43 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 In-Reply-To: <20261130-i2c-subsys-v2-1-54bc7dcd0bee@nxp.com>
-
-Hi,
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
 On Mon, Nov 30, 2026 at 04:08:08PM +0800, Peng Fan wrote:
-> From: Peng Fan <peng.fan@nxp.com>
 > 
 > Replace the open-coded subsys_initcall()/module_exit() platform driver
 > registration with subsys_platform_driver().
 > 
 > No functional change.
-> 
-> Reviewed-by: Krzysztof Kozlowski <krzk@kernel.org>
-> Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> Reviewed-by: Vladimir Zapolskiy <vz@mleia.com> # I2C PNX
-> Signed-off-by: Peng Fan <peng.fan@nxp.com>
-> ---
-> Changes in v2:
-> - Collects R-b
-> - Drop empty line, add back some comments, move subsys_platform_driver
->   above "MODULE_X" macros for some drivers. (Wolfram Sang)
-> - Link to v1: https://lore.kernel.org/all/20261104113316.1634141-1-peng.fan@oss.nxp.com/
-> ---
->  drivers/i2c/busses/i2c-at91-core.c          | 14 +-------------
->  drivers/i2c/busses/i2c-davinci.c            | 13 +------------
->  drivers/i2c/busses/i2c-designware-platdrv.c | 13 +------------
 
-For i2c-dw,
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 
-Acked-by: Mika Westerberg (Intel) <westeri@kernel.org>
+...
+
+>  };
+> -
+
+Not sure above removal of this blank line (since we have a comment),
+but it's not a big deal either.
+
+>  /* I2C may be needed to bring up other drivers */
+> +subsys_platform_driver(davinci_i2c_driver);
+
+...
+
+
+> +++ b/drivers/i2c/busses/i2c-omap.c
+
+> +++ b/drivers/i2c/busses/i2c-pnx.c
+
+Ditto.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
