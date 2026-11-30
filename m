@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796004712;
-	b=R4/DJhRqnmQvunIxdxr4ivGElkPPrb+5hzMil2U3rB4D8aDf7Ht6gI2kXF68rJa+DV2b
-	 MLUeEiim2b1SYgib5GjOKJqDKSGpvdYVk7T9tD+nWuyt/NmKJa1L43JJRB6X8nIa4j3xS
-	 dGQCXudKJRjKqVIOFd7miupIRp0A7Rz3dPYbmpG+eJHHjDd7Zc6a03+yItaZgjpdUAO7V
-	 oYP/pFi3zstM52uvXN7izvblCPIRa4Ak8G1guRFaiQgq205bi8snF8uVyq2pm7zKBAtZg
-	 sM4argyIFGCpRz384FYyKxK2jUiwPfMR/vIdULHb9Vfg1/1APrZk+W5RM48P71JYBzg==
+	b=l4oYlBUbT4rq9xZhXCXwz6TPLlFn30wGMMlIDGnn8Gr9+1d4n/y7KxxcF6sPboTPtwbY
+	 PnnD5gYsdqm6P6v9R7jXJ5s9cNf9KsADHOQOfFB2AoWIUtWx6LrIz5yGthe3QUH9y/ii+
+	 FTs0JUMUNtezqMDZcWBx9jfrNHZA+sGQEm2XwkJQvk2U2LGX5ZvMmDj4sXlCy9Y+S8Oq5
+	 dbRuhhBQAKIgGvwZCQeAoQFRa1ackqniCzX/eR3m3j7XB4sBXOzwDHOs6BNb9t+zr5uRP
+	 qGF9BH0CJrwJhM8C+UlVC30+cuYo1V8A63TlkqeGmqJ9LW+uUZJgqOFauxkAyabItXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796004712;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=npIUxjq1jUWwONZ2IWbIAM5DTw7cwqbCk+mqGoTy5Gw=;
-	b=ZURYSck3eQSJ3NcIoGRLP28RiOVFvIVJ4sU+BnCcy0n73DJ4BEB4izqwkfbzWue+zZCF
-	 LvFL+DlcOqtOlR+OWNXCMoUsuCyHzLckBvXAE8q4JoJ048OgxgemVhEtGv03RNaty8pKU
-	 AnarLAKtbxycDGZ9u1hS5O40OoldgtopUHGr1XReXCFvRCozVDG0J8jt1MQ8+8+7N19gv
-	 Yak6FklVVdK4JwDjsy4tVKAexc/GquDrCG0xO8PNVtnoNt82nXzUIkPWKG0vs2cU29cUI
-	 GSTRrudeBYK0j0Xt9jUWBZ1FGn17Dncz/CXiJGAHzbUli/kq0D7dYhsiNo2wlzMh37Q==
+	bh=AcwekO3bLFcZveHs2o4mdLDlmxSHAff3KNkq5yrvr1U=;
+	b=ZaPtoXbbNPse+NVG4/5kme86+9jb3+s4fvkFRDV689y8905MlqMGat/8HvSre4waje2V
+	 KJR1YagiStPYalJDdkItRuR6zyvHrTDGFX+Vq0aDUcRbNxKSu0fke884i1fqCPBxqHwuI
+	 11x8OtrFHYVt6WUhQIyBMIciC8qpKWZX72nTiem3SaaTgKpHsIDzgnEQ0IfDxqwrlZyuX
+	 JxTiJkl75CCXoZvibXYPmKRN8tu82RjqR/ZMxoa0FsiqKaahOdV60QoDCoxuVvPvEV5Zd
+	 h7nT7ngWcJaUCg6umQzRMqf4iEp0CIDiWHHtYCGYOky3S9d4jWvPPW3dZE6eYtYIw4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOkMdy0W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJkj9rol;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9633C606A336;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1AF5606A684;
 	Mon, 30 Nov 2026 02:11:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOkMdy0W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62F461F00919;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJkj9rol
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9946E1F00923;
 	Mon, 30 Nov 2026 02:11:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796004712;
-	bh=npIUxjq1jUWwONZ2IWbIAM5DTw7cwqbCk+mqGoTy5Gw=;
+	bh=AcwekO3bLFcZveHs2o4mdLDlmxSHAff3KNkq5yrvr1U=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=cOkMdy0WgOHEa2q9Dtd0gTjYrbJ/s7AYJJ0VqL7Td1MwXO72jw5elPcZJ5zEin7Af
-	 hx3N7bi/UrqNEMAlzvA8QvLfkCH8GfRY+9dPcJ3aCdECmUgwJ3o3oFY7Ne3AEOLppX
-	 JSD6rB5EmNt0Uzb55D9vO86fJnsM3LjrMDUEOfnesm20+rH7NKtLSNGqoIrdL/pNBw
-	 k8qfTO7E9lYDfLGIqM90GtbftGhkm0b3E9vtmkpCr9oDfTxGBMf1cTMjg70wbIPTyf
-	 eP3aJts3f+TxPCo4tSlO//KEa8wlerLdFqJxI5M5sPeVVHpfxEx1CbvqWD/Br1HgaK
-	 oH1UWJMivdNIw==
+	b=WJkj9rol2PJttyRFsAuCvxQ3oSuMEqZEUNs71sGhyncQNhhnH+zQHOU358R0xwuDK
+	 2IgMV4uGdBAF/FEcvNGH9it1x0E98sqsbeF3MGGTCe2ny31AxEYDq3R+9cmUTTISpO
+	 dgpEwE65cwU4qqeo3r2RJ7q3Hmcz/EWq3TiEFUeqYgwaU+oqtwwTcT+lrNWpbdEKNV
+	 XpmvV8Gzva5iZ55aS8GRsljzv8SEcg+MgcPfD2H60ZdghJ4wAxFC3Qt28FHa4jBf7X
+	 E7Yry13ML4EyWs1dirnHP//Li01wYN3dPz3yoVjzC/PjXGeWToibZZBYjn1Yp/dMTY
+	 UwF6SCU52S86Q==
 Date: Mon, 30 Nov 2026 03:11:49 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Jiawen Liu <liu1298662399@gmail.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
-	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
-	Pengutronix Kernel Team <kernel@pengutronix.de>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	linux-clk@vger.kernel.org, Fabio Estevam <festevam@gmail.com>, 
-	Brian Masney <bmasney+clk@redhat.com>, Peng Fan <peng.fan@nxp.com>, 
-	linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev
-Subject: Re: [PATCH] clk: imx5: Check the IIM clock before reading the i.MX53
- revision
-Message-ID: <20261130-screeching-unbiased-earthworm-d758d5@quoll>
-References: <179598034195.2.4863762640537317638.pattern-ext-124.21@gmail.com>
+Cc: Brian Masney <bmasney+clk@redhat.com>, Abel Vesa <abelvesa@kernel.org>, 
+	Fabio Estevam <festevam@gmail.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+	Frank Li <Frank.Li@nxp.com>, linux-arm-kernel@lists.infradead.org, 
+	Stephen Boyd <sboyd@kernel.org>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Pengutronix Kernel Team <kernel@pengutronix.de>, linux-clk@vger.kernel.org, imx@lists.linux.dev, 
+	Peng Fan <peng.fan@nxp.com>
+Subject: Re: [PATCH] clk: imx31: Skip EMI enable if clock registration fails
+Message-ID: <20261130-helpful-amazing-groundhog-ddaefd@quoll>
+References: <179598034123.2.11447790855133926836.pattern-ext-122.19@gmail.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -63,32 +62,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <179598034195.2.4863762640537317638.pattern-ext-124.21@gmail.com>
+In-Reply-To: <179598034123.2.11447790855133926836.pattern-ext-122.19@gmail.com>
 
 
 On Sun, 29 Nov 2026 19:25:33 +0000, Jiawen Liu wrote:
-> During i.MX53 device-tree boot, mx53_clocks_init() reads the silicon
-> revision from the IIM after calling clk_prepare_enable(). The IIM gate
-> registration can return an error pointer that clk_prepare() dereferences.
-> If a valid clock fails to prepare or enable, the callback still reads
-> the IIM without acquiring its clock and then attempts an unmatched
-> disable and unprepare.
+> EMI gate registration can return an error pointer during early i.MX31
+> device-tree clock initialization. imx_check_clocks() logs the failure,
+> then _mx31_clocks_init() passes the error pointer to clk_prepare_enable().
+> clk_prepare() dereferences the pointer, which can fault before the
+> clock provider is published.
 > 
-> Use the existing registration diagnostic and skip the revision read
-> when the IIM gate failed to register. Log prepare or enable failures,
-> and read the revision and release the clock only after a successful
-> acquisition. Continue USB and UART clock setup in all cases.
+> Check the EMI slot with IS_ERR() before enabling it. Keep the
+> registration error in the onecell table for provider lookups and retain
+> the boot-time enable reference when registration succeeds.
 > 
-> Verified the control flow by source
-> inspection, cross-built clk-imx5.o with ARM imx_v6_v7_defconfig, and ran
-> git diff --check and checkpatch. No runtime or hardware reproduction
-> was performed.
+> Statically traced both registration
+> paths and built clk-imx31.o with LLVM 19 using ARM imx_v6_v7_defconfig
+> with SMP disabled and i.MX31 enabled. git diff --check and checkpatch
+> passed. No runtime or hardware reproduction was performed.
 > 
-> Fixes: b8d4176fa59e ("ARM i.MX5: implement clocks using common clock framework")
+> Fixes: 95878cbed895 ("ARM i.MX31: implement clocks using common clock framework")
 > Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 > ---
->  drivers/clk/imx/clk-imx5.c | 15 ++++++++++++---
->  1 file changed, 12 insertions(+), 3 deletions(-)
+>  drivers/clk/imx/clk-imx31.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
 > 
 
 You sent multiple independent patches, to multiple independent
