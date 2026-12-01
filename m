@@ -1,96 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796104947;
-	b=W8BFAgrpalXAhHA3y2F2SULa97zLaPGHXPDtP0qQMKXT+HheulIR7nhWg2GuLze8YCC+
-	 2KQON6yP1DDquUTzPzLHo8kubK4GxYFUH8XO2eG/c1ei+zfHoSn+6MvuXIrHvxPHVYMUs
-	 nLckz8+tolcEylzZkgoyS5aYwgDEm2RinG4Vl1qWyrFLBQDiaqmcBpbA4b+HjZHyebSY1
-	 l9/Utz/C/3d5w2W/Vhsh1RimRYvBOqlSXO97AAbmr1xiRB5XxwSfju89se6+J5tuwQhSc
-	 CLVzG1W2TEZhpFa8OWnZKOM4KtkSdSqndDTABZYSMJSRZQnMQEeAmG9he4a+gvx/Amw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796104947;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=4y6dq2ktUT0heC95bNIh1g121lnFb9KQx4Uw84/0tz8=;
-	b=Vkep2RaGItxq2ln5VON4nTzbOVbJSrIrqDr1yb9Yks6ipoTegdvmfSwLgMANkEDSA5W4
-	 DgtnGf/Hi0Y6bv7On9CMuNqISwXL+lXJpKPiov+Pmiwr2rGx5g7Sc3Qe8tg9oBXOOvT7C
-	 gTFjJi6trAZf5ib3VmOLPDIJIvVgD4XKvEAsidJvVXhMrduZdCnElabmdU2tafmXLi75A
-	 R2Dx8KnJMc5FFz+t5MpUdZtUPwYm9zi41QNwZMtHEOYg10shHSzBt3bQZmKXdGMX6K2P1
-	 YEQ8EGnAbM0i1p2Llr19B+8q/SV8iCs+GaePhYQGloi3zyJVjXo8vpz2Qzlh79QnELA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=d1LtBcPQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.13
-Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010013.outbound.protection.outlook.com [52.101.69.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796106919;
+	b=PXe1L3XY4euaaqi9U+0GqZx3l5wRVyhVDtM2kDPcIM5Q0ZyLDZfFYXK6Z2Wd+y5wVZj4
+	 0jC46WZi6mKMkVZvHZjkWoeZrTlMpq5aAbB66lqiPD/jobjmnn7bbDvXoKY7gaq5J78P1
+	 paV4dfCh0Ev/Ks38RyQ0T5Hvjmm64VDTwGeJBHT+F3iWpyufbEoaq4KuWXA/f6Zz9xxg6
+	 LaFKUbaCR/xwQbgW1NPhsqr9j1FnjwR/XrCJ8cf/OpJ1so0ebRH/3nJuprcTbZ6Ud6wlQ
+	 4o8TWDyJoAmo3j91r53FG4pxD22qt96CL6ZvGbKZv/BG3lEq5gAoyfHpxkVjMyaZwzg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796106919;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=hJi9Sb5oH82OEUjh6gwTdFfjgZSCD9AtxPlp6Q3QneM=;
+	b=ihPCTRDOLLs8Pz3P1NAVDAjhL67vqBHMmo3LApo1pywK5mQQYUPUTzpigropnMRnQdvc
+	 KFBEp+gHM5C8PNF41bS4MP+YHuxKerxvrjcOHk09qSNmzUusRrJ0J/i0sL14XbRfJndg1
+	 61Teh4cZSlaF8lPiSMeDmEybUnsE2ET4lEz7GJQLiicCfh06SPP19dYY3F8LihCe3gnIh
+	 6aT7b4IkeZ2HXsbWwpCuz0zRMyG5f5jadrf910Wq09IOBpnBwyh/x62VZN9aZkuoealF5
+	 Kzy64Xl/vvyc3/s2BOB4YuhMfsCrYR0UH8W8N5H+IcmEOxu1gbV2+xwxahkrJVD0Smw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=H0WTznD9;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F681606A31A
-	for <imx@lists.linux.dev>; Tue,  1 Dec 2026 06:02:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F681606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 673C1606A325;
+	Tue,  1 Dec 2026 06:35:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 673C1606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=d1LtBcPQ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KT9zBaBdCXU/Z6TJCrkEf4Prlg+QlPtoKdyqVIJLigrVHs7NSjw3VltGi+XVg6AoUzOnAnDqNPpW5D2XRRinCVuNjpK8eZKbnor8q71IKMVQuqhz4ZTT8uMgO8lrV11VI1BfSl4Pvy+BVJ1bslTNxWLctzCYVQPG6q+2znMSO+nvyXuaD2BH8adxD2qFu3d2hI66qRPdeOg/B5rvw7FUgjyM1ic8YwPNgza6rIgLLBFLfO1FKktI36T628jYGVh6gw+bjl5qEsYP3gKHDUiPE1s2U8JRC4HpEDRtFFL77yustefuqBTrxa32/fpD+e1GX0m8RDUG2FieSe55l4EcFA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4y6dq2ktUT0heC95bNIh1g121lnFb9KQx4Uw84/0tz8=;
- b=NGRdhc2cn7MNXTqywfReys/GrJqBlBLP2r1LNVdTaet6WCjRLki6qzvdYad+XzDUay4fQS0bVeINoJ6xlggDpBRsVbudDN7kRQSf1/HbUSvZYjavjGy+/mP4dKcWYzqzH7Raz2gV8TW9ehs/tsOSU0WCUOabsLat4/VuYk1HYI3EsgVkg7li8JZmhYeaJrPAV/zcYzQhkuWFXU670FynjKKpl6ir+zhTOQBr8X/whAQFsBxn9hoFtlcuwzY0/67l0d5HIUuaeOZfoKE7UgAzL/lo8bx5iHjqQdGGevI8wRsNpPAUEwPenEgyn8dlj9b+HCAezt9aYs/LeSsosMtpZA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4y6dq2ktUT0heC95bNIh1g121lnFb9KQx4Uw84/0tz8=;
- b=d1LtBcPQAB3omKcat2809BNr9t4K3Z3a+t3A3qJKTK/19KnDju0iBG/NnYJCImOodVlpKXGUYS5wsZKErkrHscs5RdlBDkJbTCm9GW5Q9XFik+bHemo3ezXpS1UF+8UJn5MFsQScs0xxNyYJRU749UfGaUOEF6ku1H+jTexGSkfggE3XGNjvEIhdVs9bcNsu0/qBu8M9ceNyqq/dP3rVCA9VjN3l0YTRHXHJ1h/tDxIai28upNeBd3gpipWwPyZUIN0saSmB0PtLGOGBstwrQ2CqclykyNuY3+vnhqaKrwi7FeyOttEO6ZjcSFlT0QU5V9GBL2vdy4uCPO7+7ptTmA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from PAXPR04MB9422.eurprd04.prod.outlook.com (2603:10a6:102:2b4::21)
- by MI9PR04MB524225.eurprd04.prod.outlook.com (2603:10a6:290:c0::24) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 06:02:23 +0000
-Received: from PAXPR04MB9422.eurprd04.prod.outlook.com
- ([fe80::54e:28bf:aa85:d25d]) by PAXPR04MB9422.eurprd04.prod.outlook.com
- ([fe80::54e:28bf:aa85:d25d%3]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
- 06:02:22 +0000
-From: Xu Yang <xu.yang_2@oss.nxp.com>
-To: Frank.li@nxp.com,
-	will@kernel.org,
-	mark.rutland@arm.com
-Cc: s.hauer@pengutronix.de,
-	kernel@pengutronix.de,
-	festevam@gmail.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	imx@lists.linux.dev
-Subject: [PATCH] perf: imx9_perf: correct event IDs for counters 9 and 10
-Date: Tue,  1 Dec 2026 14:07:23 +0800
-Message-Id: <20261201060723.1610435-1-xu.yang_2@oss.nxp.com>
-X-Mailer: git-send-email 2.34.1
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SI2PR02CA0016.apcprd02.prod.outlook.com
- (2603:1096:4:194::9) To PAXPR04MB9422.eurprd04.prod.outlook.com
- (2603:10a6:102:2b4::21)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=H0WTznD9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796106919; x=1827642919;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=hJi9Sb5oH82OEUjh6gwTdFfjgZSCD9AtxPlp6Q3QneM=;
+  b=H0WTznD9uEJWjaTa7TDeN7VDHv6l12/HxGHiyD9deBIGw5fra0Ai6jTy
+   IyTrzP8KKaY2GJilGVewJ8i9uosyTHh9jnaWTFCXr7I2qDg5j9hdEILkC
+   +NYr724zaBEeX0osKmy82JkdtH3PvuG7cv1DhlQPIAPuf8079gKoeMfES
+   NftYwpB0wyxBvVo1XejlfLZ23G902dsiK14h+oITbra8LfXSQ28dX+UHg
+   W8YJnQcmvber79bBldgwrAAt2xNOt1+BB8jJv54zGPB1Z/8VuLEa+2Z5+
+   RINmwftid92ImMNkhfaTcKzTio+9mjOEP9tbi85GUXUwnodlExAUaYnJe
+   Q==;
+X-CSE-ConnectionGUID: x0fM7rQzSXGzTkeVyUseog==
+X-CSE-MsgGUID: JIwS+U6lSpG0MmnfO41p+A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4820937"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4820937"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 22:35:18 -0800
+X-CSE-ConnectionGUID: NmFI3Q1bSoOfRuN+9kCadQ==
+X-CSE-MsgGUID: zAFnsaZ4QZaGVC3QR3cHvA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="13449089"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by fmviesa008.fm.intel.com with ESMTP; 30 Nov 2026 22:35:12 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xYHSH-00000001cHd-0TUh;
+	Tue, 01 Dec 2026 06:35:09 +0000
+Date: Tue, 1 Dec 2026 14:35:06 +0800
+From: kernel test robot <lkp@intel.com>
+To: Andreas Kemnade <andreas@kemnade.info>, Lee Jones <lee@kernel.org>,
+	Daniel Thompson <danielt@kernel.org>,
+	Jingoo Han <jingoohan1@gmail.com>, Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Helge Deller <deller@gmx.de>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Russell King <linux@armlinux.org.uk>
+Cc: oe-kbuild-all@lists.linux.dev, dri-devel@lists.freedesktop.org,
+	linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-fbdev@vger.kernel.org,
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	Andreas Kemnade <andreas@kemnade.info>
+Subject: Re: [PATCH 2/4] video: backlight: Add Awinic AW99703
+Message-ID: <20261201142448.WLRU9hnS-lkp@intel.com>
+References: <20261130-bl-aw99703-upstr-v1-2-986a15505ad7@kemnade.info>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -100,101 +95,85 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PAXPR04MB9422:EE_|MI9PR04MB524225:EE_
-X-MS-Office365-Filtering-Correlation-Id: 31bf1f89-e174-499f-abbf-08df4f70aa4f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|23010399003|19092799006|376014|10067099003|56012099006|261026140227099003|261028144727099003|261021121427099003|261021123027099003|261022105027099003|261102123227099003|261009223027099003|18002099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	P3ZIYZFIznn12to5ZfpbFNn6iXLiMEgc7ETXekyfjcwTwgxjEg22xBqdDbJtpNnBUS7jkiYT/aeDBKU3+zufgsqB27MmhMcdAz2LCZhTqf4KyTsIxdu63fv96QzMUPA9Hd/bUwcoya6v+Jf9dAkTlePZtYjDc/3pAtpWBl9xAlGPKh/+4QKC9Rz9418FUXX2R/FVyZJ/auHvJN4mN2u8F/IFriLxct1A/wBMvzQmXRijG67wi9Xditz3S5nhJEVnX1oCDKH55UtOMPcVCPcAB6cfBhV6C4BbVr41vmJgT4mCPo9RsSx3YcnNfXejLpAd99QwgMEd4uLoHgN38LTYoy2JpMJGPvmwpqqvildVQd/eWzdHnqbn86D4o1M9PybF6w/49iYC9YM5O0iTyHiggYM6soPXQY1Ex6x3NS7ohzMZPLHYPBHlKMEPgtxrpFxEvlcCV4fMZd3DKQljbwPHkblins54WfWKZ8yC0cG1b0hTtwBYqSigiB0+HEIM6PfeM606lSqPtEL5ZkEcJh/t7808/iwA+iyLZ8lKcC21dlKj2aLwCESjI2O7qCHuoO2NDWLOB2YI3hZNn1GFjziQ3a5EOToKGLnpdsoZzNm7CT23urCSxVMnTvaf/s13rzi4ryOivg2l6z6MZ0XxCkt9Bw7Vd4XfWXyacN0la+FzpUs=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PAXPR04MB9422.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(19092799006)(376014)(10067099003)(56012099006)(261026140227099003)(261028144727099003)(261021121427099003)(261021123027099003)(261022105027099003)(261102123227099003)(261009223027099003)(18002099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?jBkqo3USfu4IoYmDJMdzno3VTgbj/Zhbr5OZ9bT7lCGP7EtRljOX7BccFQrL?=
- =?us-ascii?Q?eIvqqXyP111+QBbr+Kv9ZA4/Uh2mgHBSyGc4fDctU3OxbggIVO7bv04QQ0R4?=
- =?us-ascii?Q?J8ZButO3fgtkVR9V8okgfCh5NaCYiLNcabHBZPtjpqIB5/DntgA4IF88AQna?=
- =?us-ascii?Q?PSMz5MIJllw4K1xDnDdePfxxYWWRhuIO4O5GGOxwcvMN+MS9O6gJU9KjVbLa?=
- =?us-ascii?Q?YYE+Sb1ZpPvtfR2ZRVIblhN160jKOG3x5DAFGGxX6uCOF2iCuxMTfQJ8fntM?=
- =?us-ascii?Q?XakJDeZWQYRVrfjJ1MniisCoZqKGiXNKmHuJZOkaQ9hSSy0Rhdu4pV/h2Drj?=
- =?us-ascii?Q?+Fh7Je0NdlWsVL9uKmNPi8xBwj0/tl3LEN9KnwDe58SMRgZ8NykynqFUCU+r?=
- =?us-ascii?Q?WjWFCjl6Hl27OBg8b31GKq5qm16O99Ny2ZinfbN1QJK0R+HWy5kaQjhaaxDV?=
- =?us-ascii?Q?spFEIZlhU6M/DtfslJOuVLzgxriihFDkArcrTXpuAbAenWYU/oBkCUcjncI5?=
- =?us-ascii?Q?8bLuRJenyawJyIUpezIsJmk+hTPvd93FtZxZDgU71npBIuQo9U2m5voVcB64?=
- =?us-ascii?Q?c+giH2B8L20gSWrW5TJpaL/GZG0CIUxBqNBjMj6cry/vGdY5/NBIYVu8IWFp?=
- =?us-ascii?Q?zs6ZV8NIpyKZ/8E2hTylolwzRXisUkQfj/FaJPQ3BQ+ERjsEFJ437k+Jj/Fk?=
- =?us-ascii?Q?hgAfMt3A4oCJrunICFco5n6Wq+u6H1DmKCTeTNdkejJWj38xycTqBa12t/Xv?=
- =?us-ascii?Q?mSa5UKgifV2FCQ8RzXpBbn0GyTdIAmH/zc6j1URWGO9Dau9est4ytB2MfrZf?=
- =?us-ascii?Q?ftUZwjDwiP+Vqpw/B8ZiKNzq1TjTP+gJ+j44rzIr3iGy9jMysLwWqHZ8T+YK?=
- =?us-ascii?Q?ZBpTetNzGbelKWNP9i0rRoR94tr4BYm2/fROp2tMmskje1O4+ZKFvjCATdzt?=
- =?us-ascii?Q?5N+htV4TZ6965zOyScbNFCKr9nb0VT8yQZCujIt4QDx3RbnPP+K8SZf0lc6z?=
- =?us-ascii?Q?psxtaISSUg0A6B3PT9RZbScEyvWprlH20eqrAaSSqplaIFbudeyXIDDIY3jL?=
- =?us-ascii?Q?bkaet0iDh26dSpyCTzZrStT1YdAkke1s7TJy1cxcifp1ey9pRGs16wj+nrjo?=
- =?us-ascii?Q?oXu2V9lvl8OyitCpxnVNa59PhKaV0Ds6H3SZoKvpkT9FMoM+q+xTCBDvGRVD?=
- =?us-ascii?Q?zoCf/yVvIeoUfJuVqSZSsFwx/pzn5ok9vGCg+rdQeLx99AmQyHEYnLcTdIM4?=
- =?us-ascii?Q?S3IHKGRPuBXGKk/6u1pDdFzz21dJq30nzYHpDWeXye28OuKjRJnbKfge/qrG?=
- =?us-ascii?Q?xkxlnNMNGOBJm3v1CnfLB0u9Ie3Adl5wZtwAx5pxfI/1WcJRaFVZLWTYNfds?=
- =?us-ascii?Q?njEL5dgKZKhf4+LfuoPj/EdAuxARmdiOiyy3/mNM63l9/nNQtrtjPKsnN0tQ?=
- =?us-ascii?Q?xqz6sec6eczHy5LNqVCivchcx5EmM6iorRuWxsa4uvE53SCu1zV5bLaQfdCG?=
- =?us-ascii?Q?EUs3za86hI3pBORaalaEfAzSBqWxI3d6/QD9xWz4ogzd9OHYhoGRXxG4nZEy?=
- =?us-ascii?Q?ZxUV/EFdiZivHp/W5BfbRY/p/hCCAUP1M2/jXfSQKamEvfjOZWl11um4CQ5A?=
- =?us-ascii?Q?Jxyb5ohUbDb/exujIprmf8bg/9XUqCpad/9fhtGCH+ZrnVTt66Mx9oKAwxc0?=
- =?us-ascii?Q?lCMuZ1aXMKSrHmQ2RutdbHsu0PQm50eV9yfZGV0LpKe/YU2Vdw4g9K+zmRdp?=
- =?us-ascii?Q?J6zMpP0tk3wK7Dt+asHuDTinQ1V5CgoNNmV8VRbPUbFF/byPq+1J?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 31bf1f89-e174-499f-abbf-08df4f70aa4f
-X-MS-Exchange-CrossTenant-AuthSource: PAXPR04MB9422.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 06:02:22.7816
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: H4y1IYSY6vEz+ogY8uRJqgs7JUJK2zG4zNIq6rKAyl8RBWFmwCagy/6cYm6Jkn2EQLPS8XcL/Zx6f9OJY3xLmvxNOO124arzcLZ10HVgBCKR3ruo7K/HcVNXqF5JuFEd
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MI9PR04MB524225
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130-bl-aw99703-upstr-v1-2-986a15505ad7@kemnade.info>
 
-From: Xu Yang <xu.yang_2@nxp.com>
+Hi Andreas,
 
-The event IDs of several events for counters 9 and 10 were derived from
-an earlier RM revision that contained incorrect values.
+kernel test robot noticed the following build warnings:
 
-Update the driver to use the corrected event IDs from the latest RM.
+[auto build test WARNING on b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f]
 
- - eddrtq_pmon_ld_wrq1
- - eddrtq_pmon_3_4_full
- - eddrtq_pmon_misc_mrk
- - eddrtq_pmon_ld_rdq0
+url:    https://github.com/intel-lab-lkp/linux/commits/Andreas-Kemnade/dt-bindings-leds-backlight-Add-Awinic-AW99703-backlight/20261130-200807
+base:   b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+patch link:    https://lore.kernel.org/r/20261130-bl-aw99703-upstr-v1-2-986a15505ad7%40kemnade.info
+patch subject: [PATCH 2/4] video: backlight: Add Awinic AW99703
+config: sparc-randconfig-1000-20261201 (https://download.01.org/0day-ci/archive/20261201/20261201142448.WLRU9hnS-lkp@intel.com/config)
+compiler: sparc-linux-gcc (GCC) 8.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261201/20261201142448.WLRU9hnS-lkp@intel.com/reproduce)
 
-Fixes: 55691f99d417 ("drivers/perf: imx_ddr: Add support for NXP i.MX9 SoC DDRC PMU driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Xu Yang <xu.yang_2@nxp.com>
----
- drivers/perf/fsl_imx9_ddr_perf.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261201142448.WLRU9hnS-lkp@intel.com/
 
-diff --git a/drivers/perf/fsl_imx9_ddr_perf.c b/drivers/perf/fsl_imx9_ddr_perf.c
-index a3d9287fc774..fae0e5ca24fa 100644
---- a/drivers/perf/fsl_imx9_ddr_perf.c
-+++ b/drivers/perf/fsl_imx9_ddr_perf.c
-@@ -313,12 +313,12 @@ static struct attribute *ddr_perf_events_attrs[] = {
- 	IMX9_DDR_PMU_EVENT_ATTR(eddrtq_pmon_1_4_full, ID(8, 65)),
- 
- 	/* counter9 specific events */
--	IMX9_DDR_PMU_EVENT_ATTR(eddrtq_pmon_ld_wrq1, ID(9, 65)),
--	IMX9_DDR_PMU_EVENT_ATTR(eddrtq_pmon_3_4_full, ID(9, 66)),
-+	IMX9_DDR_PMU_EVENT_ATTR(eddrtq_pmon_ld_wrq1, ID(9, 64)),
-+	IMX9_DDR_PMU_EVENT_ATTR(eddrtq_pmon_3_4_full, ID(9, 65)),
- 
- 	/* counter10 specific events */
--	IMX9_DDR_PMU_EVENT_ATTR(eddrtq_pmon_misc_mrk, ID(10, 65)),
--	IMX9_DDR_PMU_EVENT_ATTR(eddrtq_pmon_ld_rdq0, ID(10, 66)),
-+	IMX9_DDR_PMU_EVENT_ATTR(eddrtq_pmon_misc_mrk, ID(10, 64)),
-+	IMX9_DDR_PMU_EVENT_ATTR(eddrtq_pmon_ld_rdq0, ID(10, 65)),
- 	NULL,
- };
- 
+All warnings (new ones prefixed by >>):
+
+>> drivers/video/backlight/aw99703.c:419:12: warning: 'aw99703_runtime_resume' defined but not used [-Wunused-function]
+    static int aw99703_runtime_resume(struct device *dev)
+               ^~~~~~~~~~~~~~~~~~~~~~
+>> drivers/video/backlight/aw99703.c:399:12: warning: 'aw99703_runtime_suspend' defined but not used [-Wunused-function]
+    static int aw99703_runtime_suspend(struct device *dev)
+               ^~~~~~~~~~~~~~~~~~~~~~~
+
+
+vim +/aw99703_runtime_resume +419 drivers/video/backlight/aw99703.c
+
+   398	
+ > 399	static int aw99703_runtime_suspend(struct device *dev)
+   400	{
+   401		struct aw99703_data *drvdata = dev_get_drvdata(dev);
+   402		int ret;
+   403	
+   404		aw99703_set_work_mode(drvdata, 0);
+   405	
+   406		ret = gpiod_set_value_cansleep(drvdata->hwen_gpio, 0);
+   407		if (ret < 0)
+   408			return ret;
+   409	
+   410		ret = regulator_disable(drvdata->vin);
+   411		if (ret < 0) {
+   412			ret = gpiod_set_value_cansleep(drvdata->hwen_gpio, 1);
+   413			return ret;
+   414		}
+   415	
+   416		return 0;
+   417	}
+   418	
+ > 419	static int aw99703_runtime_resume(struct device *dev)
+   420	{
+   421		struct aw99703_data *drvdata = dev_get_drvdata(dev);
+   422		int ret;
+   423	
+   424		ret = regulator_enable(drvdata->vin);
+   425		if (ret < 0)
+   426			return ret;
+   427	
+   428		ret = gpiod_set_value_cansleep(drvdata->hwen_gpio, 1);
+   429		if (ret < 0) {
+   430			ret = regulator_disable(drvdata->vin);
+   431			return ret;
+   432		}
+   433	
+   434		usleep_range(250, 1000);
+   435	
+   436		aw99703_backlight_init(drvdata);
+   437		aw99703_set_brightness(drvdata, drvdata->brightness);
+   438		return 0;
+   439	}
+   440	
+
 -- 
-2.34.1
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
