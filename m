@@ -1,56 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796153545;
-	b=BVEH8xBG4vY1ox9juHhMpmCOVVDhcHd5ff0RkPmonfSMqJXKpyPqYFQBS7BZZKVNuGnu
-	 piea2kKKgwnvvbRmcuQ+90Qm5EVQbKFHsu8UhVUVXexGP++h/aBQZMevHP1Sv9hrDQ+aG
-	 OPIEO22/usT59cuf2ekxokS3xVfmwBglIQ1lg2hmBWNwf5GacgIwCixAOjknKz9SthIrP
-	 fKUcuzATdiZvRwTS1ylXot1vrtFD8bXrDLUXkiTpHfkXp4Z4KDTnvLPqG1izokFoybiRH
-	 dtaIUVkAjYJdfxwMry7L1bHIQesLpZTB+ok3ZhimSYhGjekTrKQolXvWwPR92eFBAOQ==
+	t=1796158429;
+	b=PuElIwq8OZpJz2O+qkKPJdQ62Tdv7y1OCgQcLxhYZAOZUp4VPk3kPyjaCT19Pts2AgxI
+	 qz026Ns4G/jBikYGSnlsGHYnYS/TTA/RO/WMgA03llYt6vLiwIY1d5V+jYavXrTxA2wQU
+	 5MOxXjqO5A0c0RQzgpA15nEjxOPZhJ3PxpSeYAQkMP5DLdwoMVWpm5EtuQ4hF4SWVIbZy
+	 PM+az26t2MS1K0XQKzvqHBJrNy7CLmFtg84yyMdv+v15W5CnKSre+6lLxOJtVM860Z7Hw
+	 g/VqZCG8g9ufTyKxeqTHZJV/MbzrVgyjQiPB1pk9Dal3qxlJvcdxaexFLbDHzCs2BRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796153545;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=k3fuk4/kRyC+Czoywb7ScoFxBIlmuevri1PYxm8JY34=;
-	b=YMv5etvk89P6s7UtY3Qo6vWjscec8zA11S3UvXlqJLV2Fqu8dkwMKQUCcxjkyyv403p8
-	 wK9U+x3yPTZcCvhKHR04Fd294T8KyJgOEe+mz6MGAFF0iaaGgrjyyu/xIe+Y6/T1moml0
-	 Vp1+IIYt2MvsvlOLtGzGhTewwzgakLXj5A+Dx/0wbI9k2DXLYHdWIcIilRVfYOxUZjZ6z
-	 upK9ays4R4Vlvzms1sT/VwoLqVgQcFmluAhjHGKzYURnalWPB/0URwX7hnYJCgFP75vxb
-	 t+a+fEpA6Aj4LF2HXiNN3DDypW/ksljv9WAxFvuvi2lhN9hZlDfsVh9s9iZRwuC+1vQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796158429;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=TCwAzLmBHBkPS/9Ye+3Kbfqzu0FLQ04+ileEGo+bEmE=;
+	b=apo4NHbi5L9frpCEu85pUH+kevvTZlQn53SlTzGPGB9BNwRk4KOFEnQ9ZYVpUfi6xQVN
+	 Qixv+Kluv7VzvDP2wF214+vcRabkV0NzgAjjIWUhjywXyRZdVzHDsGU0Ot5bSKKQGBY9L
+	 6QoquP0meZq7Rj+V9V7g5ZNXpedOOIQg8InfXi0dd1isxgCgRS9/2Px9Oc/5cJxsNuZTS
+	 H8ajOteK8BNtUqTwCrNW0yTpf+2Yn/UPzocmQLRvse3LaMrlbu4z4BQvoI2mEuFwLmW3Q
+	 e66h1NZ+xlIdjAXTEmMZgFhnQDRuhwdiGsrZ1EQkZZn7uG4HLCLEbMblcrvQlHaAG9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HGTyjwcx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=evaXUYa+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A6CC606A31A;
-	Tue,  1 Dec 2026 19:32:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E676606A31A;
+	Tue,  1 Dec 2026 20:53:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HGTyjwcx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C8D91F00897;
-	Tue,  1 Dec 2026 19:32:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=evaXUYa+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E36E1F00893;
+	Tue,  1 Dec 2026 20:53:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796153545;
-	bh=k3fuk4/kRyC+Czoywb7ScoFxBIlmuevri1PYxm8JY34=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HGTyjwcxYAfwGx6UOeiI5P20Dhj7y3jknhrlO7ypLmnfAwfcpcDzEr6fNcpeNZ580
-	 eEslRzgfcLu1NvbOGeJ1PI5hBd/RqKaMQtCjtNxIXKGrYiErULngKQqts/oKeLyYhZ
-	 Du3PglcSZOdUNTf7me29qar5ZxKezzUcS3X3jjCNfVC9oX0j01CJFUvtLo+bwPKvlD
-	 /9BYCdtqIEIgLVpIuZURL8yuEqlgm+v5/68xrfgNbRCDMi7CfYuMdsLQqPN2Mziqi0
-	 nMh4Hbaa3gEWW5RMG+Gcm0A0H7Kd9+cxz7Bc0SjNv6ldRC6e2O3naX5Aw/Lx94vmUs
-	 /QeNmN+O6ueAw==
-Message-ID: <sashiko-outbox-244081@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/6] ASoC: mxs-saif: Use devm helpers to register mclk
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Arina Kharlamova" <arina.kharlamova@mbzuai.ac.ae>
-Cc: linux-sound@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261201-s2p-asoc-misc-v1-4-eda774714731@mbzuai.ac.ae>
-References: <20261201-s2p-asoc-misc-v1-0-eda774714731@mbzuai.ac.ae>
- <20261201-s2p-asoc-misc-v1-4-eda774714731@mbzuai.ac.ae>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 19:32:24 +0000
+	s=k20260515; t=1796158428;
+	bh=TCwAzLmBHBkPS/9Ye+3Kbfqzu0FLQ04+ileEGo+bEmE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=evaXUYa+5OVlr/Bj+RRd96urXr/oBydqepm41r8XBi0B9T7KUvm4yCZ1N17uFHOKQ
+	 U/4V4ckTw0lwvZsSQtBWX6sTVD67gKvZ6wCG/2qNcyd3If5N73+y0l0JjAHm5pBREY
+	 V+xscRVCz5GfF/x2BamQWyifqnZKozEZ62wz5aOfmp00Ye8TbFEHnsc7QXJHu4Eyg2
+	 WWSpaV/ozb7xrUq83eCSLFrE5CxeNQNJCXI/EkfKdKbtumORfa/9GwYN3jmmgIrIMY
+	 9W/s2NasN5f4zjMYXbYQO7uy+FQOCRn1GFMaf2QxlwrYJS0tu92lZ4DI4k0aO5ktLq
+	 IWvjAE7paC4gA==
+Date: Tue, 1 Dec 2026 14:53:42 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Joy Zou <joy.zou@oss.nxp.com>
+Cc: imx@lists.linux.dev, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Fabio Estevam <festevam@gmail.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>, Jacky Bai <ping.bai@nxp.com>,
+	Frank Li <Frank.Li@nxp.com>, Conor Dooley <conor+dt@kernel.org>,
+	Ye Li <ye.li@nxp.com>, Peng Fan <peng.fan@nxp.com>,
+	linux-arm-kernel@lists.infradead.org,
+	Shawn Guo <shawnguo@kernel.org>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Pengutronix Kernel Team <kernel@pengutronix.de>
+Subject: Re: [PATCH v2 1/3] dt-bindings: arm: fsl: add i.MX937 FRDM board
+Message-ID: <179615842234.3869171.12917778925433950083.robh@kernel.org>
+References: <20261120-b4-imx937-frdm-v2-0-5e27ceec02df@oss.nxp.com>
+ <20261120-b4-imx937-frdm-v2-1-5e27ceec02df@oss.nxp.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -59,41 +63,30 @@ List-Subscribe: <mailto:imx+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261120-b4-imx937-frdm-v2-1-5e27ceec02df@oss.nxp.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] ASoC: mxs-saif: missing Signed-off-by trailer above ---
-  separator
---
 
-commit 5021fc1fda76b542f9e9ddbe9928d5a2500e70f7
-Author: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+On Fri, 20 Nov 2026 19:09:48 +0800, Joy Zou wrote:
+> Add DT compatible string for NXP i.MX937 FRDM board.
+> 
+> Most software on the i.MX937 is compatible with the i.MX952
+> including SCMI and pinctrl.
+> 
+> Add the fsl,imx952-frdm compatible string to reuse the existing
+> support and avoid code duplication.
+> 
+> Signed-off-by: Joy Zou <joy.zou@oss.nxp.com>
+> ---
+> Changes in v2:
+> 1. add description explaining why the i.MX952 compatible string is included.
+> 2. remove document for imx952-frdm compatible string.
+> ---
+>  Documentation/devicetree/bindings/arm/fsl.yaml | 7 +++++++
+>  1 file changed, 7 insertions(+)
+> 
 
-> ASoC: mxs-saif: Use devm helpers to register mclk
->
-> mxs_saif_mclk_init() registers the "mxs_saif_mclk" divider and an OF
-> clock provider for it, and nothing unregisters them. The divider uses
-> saif->base + SAIF_CTRL as its register and saif->base is mapped with
-> devm_platform_ioremap_resource(). When probe fails later, for example
-> with -EPROBE_DEFER from the DMA PCM registration, or the driver is
-> unbound, the clock stays registered and points into a mapping that is
-> gone.
->
-> On the next probe clk_register_divider() returns -EEXIST, which
-> mxs_saif_mclk_init() treats as success, so the clock keeps the old
-> register address.
->
-> Register the divider with devm_clk_hw_register_divider() and the
-> provider with devm_of_clk_add_hw_provider(). Both are then removed
-> before the register mapping when the driver is unbound or probe fails.
->
-> Fixes: 7c9e6150f2e7 ("ASoC: mxs: register saif mclk to clock framework")
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
-[Severity: High]
-The Signed-off-by trailer was placed below the first "---" separator line
-in the patch, so git am strips it from the commit message.  It should be
-moved above the "---" separator right after the Fixes trailer.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-s2p-asoc-m=
-isc-v1-0-eda774714731@mbzuai.ac.ae?part=3D4
