@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796120533;
-	b=235xKxnptl0X88C42a4zYCXbYVSu78QXEE9FthrlytbikiTOhpFO/8KDk+GqQopLO/3C
-	 N/S38pr3gSX60/mq/0jNJAtVFeX/kcEfc+3OjZqke0shmZQjjc5bljJaEb7jjqUWkuD4m
-	 F214hnk0cuxQxmN03SH4H1Xj4jgVnpQB9ZhH/nfomJ76+NGuV00o+iwpnIrq50cCNMOqG
-	 15+vTGpgA3NF22dkhMIgEGFHtwEwTSZe55xCKIdNzinZm5cEQng4F2+o0WO+gi48lFdAE
-	 RlgCN6G7p+smbz703AxKiv/CSz72/uwOW1snUqQ0o8JfmDmaQZqf/BBXLSUcBxLWvVQ==
+	t=1796120641;
+	b=Ou/4yBrxojCFo/0RfuntF6wIM8cFWm0ew1obvHXDTNTtRM6Uvd0aSRHuBOmVz8o68K5j
+	 QRNFgR9scG9ZY0H0iQv2k+oGuyeu2PGWfA+0MXctfGzC14cmF+1x/DfAtrLKQmdrIm9e7
+	 DwjROsci04R2381bw8xoVLjadHmvUjRYhe4+r+6dkc9XFEN3Q+lBbUAQAJS7knMTSRqBz
+	 awoV5M7YTMK2k8t+IQ3lPdrfe3kY5PvjDkzLKTDNCK/xAovrGtywxLAt7jVFvl/BoZQNH
+	 oqtZw8vcZZKNUHObxLA2uKL5YlABch0f1qBgTsa9N/xstFnO68JIAVLsNm5vNFxp7Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796120533;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796120641;
 	h=Received:DKIM-Signature:Message-ID:Date:From:To:Subject:In-Reply-To:
 	 References:Cc:Content-Transfer-Encoding;
-	bh=2/pX7N8yjnsYlCsbPPkoS6b0YaJIWA0/pKQtUfRL9PQ=;
-	b=kRNwFX1jWTNwWh2xG7DrL6yw+4ac3sENBM4eZ04Q9eir7XHqd256qKMskOfSg0eAQye4
-	 4h2M4dStXTrB3DIOcYYZoDXiZ1u+qxNIhidWQeOKxjZsB1C1VnvnzUT6G/ciVawcGmxNu
-	 ad6PbNk3VSg1zffKMFNSDFOtN8uWADw397XU8kCg7lONkG37oFaPPYO8ULLIMshuKhZqu
-	 ZdydT733553G6Z35NcNCovYZU0zLaRToGkLbKoxZxqJRF4LDA14uzSj8UPnDpcg6Z5fvo
-	 Ku8ht80hR55XpXMlQNje1K9be2V2pQEeNVftJNmWdOZg5fH9GIBczeM5HoE3+qburig==
+	bh=txPs4jkcYOWtGvJFLmAScozHHTtE8xuM2UqmYCNI/l0=;
+	b=MrpJTSAJe87wuEx2anrSyGb0OraHU1uZT1aM4fX/8yyjuioRuoZ3CxlGiUDvSB2PlWVO
+	 paSJCPRa68pr/2hC9IYcaDSLlPn8NbhDwtOWNrwG8AlmqTnoFiKSbTPbNT7Upc34pk5+Q
+	 qWi4PN3mjvYLFpMloEmD7hIJDGrrSHBLPHzWshN9G+tmrdHXcvEz9+AsL9lW5QPPyBt2W
+	 uPEyF8GRnTxrrfAfp2B2it/2UEaumoXn8beNibZbgVMQXBSFpRgICpSp1kQedV+MWtUEF
+	 P905WJGVe8M4PpCihI9H2drIpGo+TuiLpUrUMCkFObdeByv4lfl2E09ks2jsfgYL1hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DUUuBAWn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9U8jja0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E967606A31A;
-	Tue,  1 Dec 2026 10:22:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E829606A320;
+	Tue,  1 Dec 2026 10:24:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DUUuBAWn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 092E81F000C1;
-	Tue,  1 Dec 2026 10:22:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9U8jja0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C3C61F00893;
+	Tue,  1 Dec 2026 10:24:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796120532;
-	bh=2/pX7N8yjnsYlCsbPPkoS6b0YaJIWA0/pKQtUfRL9PQ=;
+	s=k20260515; t=1796120641;
+	bh=txPs4jkcYOWtGvJFLmAScozHHTtE8xuM2UqmYCNI/l0=;
 	h=Date:From:To:Subject:In-Reply-To:References:Cc;
-	b=DUUuBAWnBBAEbc3P92XEjt9qbHgoRSeVsxAvDQDzmn8ed34K9IYxJCXEtT3/x8STf
-	 kKBiHAqklaEPCJjOEZoh+rCnPppGPXKKnedD72ceCnVV3Sh8SqsEsXgEmX3U7JgWkw
-	 EBZFwomU2WrUl7XEp178R0aGF19btea6FbRrC6jqVJpGqjPvMd03iKtJ+JY1YMtckS
-	 t+Xd2yeGmQuKmx9nPbsOJS4m0hnU7XTG4CDqLGNv3Z9r+YeiahsHQtoNsaEcqc7vim
-	 tsXncBWnpf1vcykLIlXN+Z3UX2TyjxQ83fvVLJ48pDYeN0kbwjkhWDtJHjFG1irv6C
-	 WlZOiU8HbPd1w==
-Message-ID: <73ba1765e6ce9e1160959d88b12a7dd1@kernel.org>
-Date: Tue, 01 Dec 2026 10:22:09 +0000
+	b=l9U8jja0ymKxpDuisIhzwUATE/P78HbqjjLMivOyl+wBYg93M206aR1PH8nyRskVN
+	 a+91tq7KK3nrIV3X173Di+Ekl+CD9igHuZYcnXdtsKT6s94Rg1ytsDTlj5iLWqThqX
+	 rs1+IdL7JYZ2nsLEHdRy483NfDmjeyERX1LjcbfvYsAmOZs1VJNpSxk5Fq6cZfmEIU
+	 EI8wmi0rPj12Ng3y1ANpF60s/FLJ8ZG9fePTIPVYrtVtAWkPF9ToLCUqvsxQjhevIR
+	 tKUouMncdrZVUbUh2Agna6rV5zwV8LgEPb1cNEFQNAKymjN+VjkFrKSQNmJGna6j96
+	 5Rj5Lcd32SzGw==
+Message-ID: <5b6e8e55b61644fef9a9fe972b06415e@kernel.org>
+Date: Tue, 01 Dec 2026 10:23:58 +0000
 From: "Maxime Ripard" <mripard@kernel.org>
 To: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-Subject: Re: [PATCH v4 04/32] drm/display: hdmi-cec-notifier-helper: add
- non-drmm API variant
-In-Reply-To: <20261125-drm-bridge-hotplug-v4-4-822722850492@bootlin.com>
-References: <20261125-drm-bridge-hotplug-v4-4-822722850492@bootlin.com>
+Subject: Re: [PATCH v4 14/32] drm/bridge: ti-sn65dsi86: protect device
+ resources on unplug
+In-Reply-To: <20261125-drm-bridge-hotplug-v4-14-822722850492@bootlin.com>
+References: <20261125-drm-bridge-hotplug-v4-14-822722850492@bootlin.com>
 Cc: dri-devel@lists.freedesktop.org, imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, "Andrzej
  Hajda" <andrzej.hajda@intel.com>, "David Airlie" <airlied@gmail.com>, "Dmitry
  Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>, "Douglas Anderson" <dianders@chromium.org>, "Fabio
@@ -71,12 +71,12 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 
-On Wed, 25 Nov 2026 18:50:17 +0100, Luca Ceresoli wrote:
-> For bridge hotplug drmm allocations are not suitable because a connector
-> may have to be added and removed multiple times in the lifetime of a card.
+On Wed, 25 Nov 2026 18:50:27 +0100, Luca Ceresoli wrote:
+> To support hot-unplug of this bridge we need to protect access to device
+> resources in case device removal happens concurrently to other code.
 >=20
-> In preparation to support hotpluggable HDMI bridges (and the
-> drm_bridge_connector) add a non-drmm variant of the CEC notifier
+> Some care is needed for the case when drm_bridge_unplug() happens before
+> ti_sn_bridge_atomic_post_disable(), so the latter cannot release supplier
 >=20
 > [ ... ]
 
