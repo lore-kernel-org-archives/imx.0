@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796121096;
-	b=me9AYnFgvjpfGI0p86QnRmHOObeLp5vh9jwHu3OsPPcvsx+rFUf4RxftJyk9Hpl4NiJc
-	 rXc9kTXuPKajDxmhplsy6T9mPwC9Yc0OxW+Q3dOSY9617T9nSytQWiBWaZlBN+vmkqMAQ
-	 UrvwYMipUK7KuGisPOQyNllV0Jp+GiE72oy5/pAtitDHei1BS7rBdGpZUS1Ex9SqoYjEk
-	 Dqn2elXkbH/QTDNayAtBct4/j+ARig/0QCUqNhSSFu/z5LBs62TxdxnsHb/aUPvjionbm
-	 o/Hlkl408LcZS+AMKcnYKC3VK/KWPPSSILQvmUH243wpCctEx75KG4HBuqfJBfjG6xg==
+	t=1796121137;
+	b=qXWEs1P15qClq8vLOQxVAOhhyC3v3T3mcDhsz22kd6wr1Fnw2H9iOIHeN61U2TeFBJ8u
+	 wji41qmGV+CrOHBJDP3Jq698F3QhnaIOPAQ3zZtRuEWFPTFPQoRd8Fs4+gv6hVnkZIWux
+	 xCt8WYIW/8Zv3rg/hLZt6g8H0rdyaFVJD+/78FkB6mDhtydXi8ayoP23aHNOGHnM4nouT
+	 sjQ4PuWuG1kNMSmaOsxUGN7kHtSiOnoCwdwQI2zWNeKtI++6jOswGMMR1GUeWJRmEWwQV
+	 o0bqSICoM3MDjcYjlkzyp/WqrOhns8wUdvkhCLH/NqYBEzugUYl1NGg8apAGBPz+3Mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796121096;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796121137;
 	h=Received:DKIM-Signature:Message-ID:Date:From:To:Subject:In-Reply-To:
 	 References:Cc:Content-Transfer-Encoding;
-	bh=OcvSMej0laeGBPR556Sjry0P4BbB4U/liiFaKBXbPx8=;
-	b=C+P93ayaRXFIeBwr1XjTWm+4pNlVdqQz+1aop57qUgUWVoG2IPp/hXqnk5hJ50NxXGbW
-	 hGTy8+W1x1Tv/g1QFRRYiRmXOnScUtTAgGMr1Lm2joEqDvJq7AZrEwX4aNFfMYSVg9C6J
-	 On3XQKdtjCdDRNHEd6CSThiNM6+OYQGunWgnw2272SEDzBpptS32L2VP29VcDy9K1j4R/
-	 kNJoCMOZm4WBDCTyP0hArW6IKhIG4tvwoICNnQIvgvlmT8ELxGgIVirdDCOTZ6B6zrrdN
-	 SFdTXwGm+4b/9UYehK9NrfF5RbF8jqEAe3RAhlWJgJVaOtbJAq3whqvcUeQrcN2B8eA==
+	bh=Hs63th6Fi/0CHvS+nxagY2ru+A5aPGGuIZbCdVCX/2w=;
+	b=xfWHBmbvpU2qRSSHCAYZ0gKrJodJ79E3bOPty7chHWk56cYaatJ0K/8SpcOcQ7kOUVcY
+	 NFNi/CkHEsmlBmwKe3Gy3VLzCmN1JD5pVztcE8v91wrMt2PyuW5uqdaWfOLguClplhdn6
+	 7WTCniMt28asKW3oYl3cuhLc//EqKfjy808oe99RfHR6qdpEYYqOkXwNnWGuDqXiaiAz4
+	 l36iWqJ7Gms0axkHpJEqA8IarfOThcSYEM5UJOkXQJSNBL7dEtsBDu4alX6+akCvhTH2D
+	 VQ4sGNKOXFuprDVexMXPHtBzsWlJeDB3RAVsuJ+fXBLdL+RQJxjLeQqamnwnXwQCllQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mPFUwb/0";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jik8IOtg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D214F606A31A;
-	Tue,  1 Dec 2026 10:31:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26E30606A32D;
+	Tue,  1 Dec 2026 10:32:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mPFUwb/0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DB991F00935;
-	Tue,  1 Dec 2026 10:31:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jik8IOtg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31FAA1F00893;
+	Tue,  1 Dec 2026 10:32:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796121096;
-	bh=OcvSMej0laeGBPR556Sjry0P4BbB4U/liiFaKBXbPx8=;
+	s=k20260515; t=1796121136;
+	bh=Hs63th6Fi/0CHvS+nxagY2ru+A5aPGGuIZbCdVCX/2w=;
 	h=Date:From:To:Subject:In-Reply-To:References:Cc;
-	b=mPFUwb/0+xkfkB9i0pjy+hv7DvpUd1Kas5CVp9KLh+zwmVZiRosKQfbeOQrIWeUG+
-	 pXVjyJaR1X7xFnECge3fNxcY70gxvGaR9VgZqhJk9UmXv3K2jty7aoE2Z+Wz3Uotym
-	 W8RTZ3Xm5uN/EpZ5qBlwo1+N60Ws12J/90KH6l2BXIU409Xua/40aP+rTa9bRLVrMC
-	 QWOr3B/sYuLzGH25M/DkmxsOIk1z+dypsP2ANLaO0WNtSw3yiLmz/eH6SVikjhI7rM
-	 YiHTHRnmfVX8FXqyEz4cvWNoGzReujTwg+c/IxBGsz5XOwxrXm71ca05aivapTBg92
-	 DgNumJPdPSWEw==
-Message-ID: <41b142a15402d3a4a46039ea99db27e0@kernel.org>
-Date: Tue, 01 Dec 2026 10:31:34 +0000
+	b=jik8IOtgTAqqOHy9PiWfndR8zNh7wAHOVIAk+PxVQz75h1gBnGHHw9W9ZKMTJ/ubv
+	 SSJpNHkUUI1LhLASaS3X5czkx0hDJ0EKrpnF9HRHqSu1yqUj5cOKefmAdpKzFrBmVq
+	 U5tBuSUeGGqM/WmwNDkgQQg3q+tHH/nLiPelhG1Co+Ul0YAD5l2lVDlNHFCyWqHlHf
+	 uSpHqqXWeexVQ7ocZhLdSlpv9NdB1fnOAQDNjzi7bnW5APJsQSQ4uJMXVEZ4ggMKGf
+	 Ud+0ZFLZ3+3g3OaDKYjU380epQuzVP2g+rdt/hWr0+HyCaZY2soV4TeGugrPfECQvL
+	 4JjSU+vZeQbeA==
+Message-ID: <7aba37598d4850a088d008768f78ae46@kernel.org>
+Date: Tue, 01 Dec 2026 10:32:14 +0000
 From: "Maxime Ripard" <mripard@kernel.org>
 To: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-Subject: Re: [PATCH v4 13/32] drm/bridge: initialize chain_node list head on
- detach and attach errors
-In-Reply-To: <20261125-drm-bridge-hotplug-v4-13-822722850492@bootlin.com>
-References: <20261125-drm-bridge-hotplug-v4-13-822722850492@bootlin.com>
+Subject: Re: [PATCH v4 16/32] drm/probe-helper: add per-connector polling
+ enable/disable
+In-Reply-To: <20261125-drm-bridge-hotplug-v4-16-822722850492@bootlin.com>
+References: <20261125-drm-bridge-hotplug-v4-16-822722850492@bootlin.com>
 Cc: dri-devel@lists.freedesktop.org, imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, "Andrzej
  Hajda" <andrzej.hajda@intel.com>, "David Airlie" <airlied@gmail.com>, "Dmitry
  Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>, "Douglas Anderson" <dianders@chromium.org>, "Fabio
@@ -71,14 +71,13 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 
-On Wed, 25 Nov 2026 18:50:26 +0100, Luca Ceresoli wrote:
-> When a bridge is detached it is removed from the encoder bridge_chain lis=
-t,
-> but the bridge::chain_node list head is not cleared. This is going to be
-> problematic with the upcoming hotplug bridge support because if a bridge =
-is
-> detached from the encoder chain but not yet removed, when later detaching
-> it the encoder code may think it is still attached, thus trying to detach
+On Wed, 25 Nov 2026 18:50:29 +0100, Luca Ceresoli wrote:
+> With the upcoming DRM bridge hotplug support, drm_connectors will be added
+> and removed at any time after initial card probing.
+>=20
+> This means the existing calls to drm_kms_helper_poll_init() at probe time
+> will not enable HPD on connectors added later on (and potentially not sta=
+rt
 >=20
 > [ ... ]
 
