@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796121137;
-	b=qXWEs1P15qClq8vLOQxVAOhhyC3v3T3mcDhsz22kd6wr1Fnw2H9iOIHeN61U2TeFBJ8u
-	 wji41qmGV+CrOHBJDP3Jq698F3QhnaIOPAQ3zZtRuEWFPTFPQoRd8Fs4+gv6hVnkZIWux
-	 xCt8WYIW/8Zv3rg/hLZt6g8H0rdyaFVJD+/78FkB6mDhtydXi8ayoP23aHNOGHnM4nouT
-	 sjQ4PuWuG1kNMSmaOsxUGN7kHtSiOnoCwdwQI2zWNeKtI++6jOswGMMR1GUeWJRmEWwQV
-	 o0bqSICoM3MDjcYjlkzyp/WqrOhns8wUdvkhCLH/NqYBEzugUYl1NGg8apAGBPz+3Mg==
+	t=1796121388;
+	b=A4PkkdLhvFWhVWRNXxrxhVS5C7PG71woUfsNauXU3sTaMqFUcpCgt5L03shT9XFxdddb
+	 9uGm6AlKpv2buNqXO+A+dl7HsluQ1K+GSpYYfYVPN6hIZVPbM+cH8s22wpC3Fl3ZrL+wq
+	 3uFfwhD5rz1O8qC2CIpHVs0N+p2d+ywX3ACSgUtp93Xfusum8t+drWcu4o94Vc8Dh8PKE
+	 ezDbt7WPF1FYglC9aEnitffwZ3n7e2uzeC3aP/grkTzpsADfncCcHZrSH6GUhoC+6lJrf
+	 rf0/oiDXQKZEdfT/kwDLOU2Q+bNzDwoQhDSiqP8k7w3iAdlAob3HK9FbGiCF0HJunJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796121137;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796121388;
 	h=Received:DKIM-Signature:Message-ID:Date:From:To:Subject:In-Reply-To:
 	 References:Cc:Content-Transfer-Encoding;
-	bh=Hs63th6Fi/0CHvS+nxagY2ru+A5aPGGuIZbCdVCX/2w=;
-	b=xfWHBmbvpU2qRSSHCAYZ0gKrJodJ79E3bOPty7chHWk56cYaatJ0K/8SpcOcQ7kOUVcY
-	 NFNi/CkHEsmlBmwKe3Gy3VLzCmN1JD5pVztcE8v91wrMt2PyuW5uqdaWfOLguClplhdn6
-	 7WTCniMt28asKW3oYl3cuhLc//EqKfjy808oe99RfHR6qdpEYYqOkXwNnWGuDqXiaiAz4
-	 l36iWqJ7Gms0axkHpJEqA8IarfOThcSYEM5UJOkXQJSNBL7dEtsBDu4alX6+akCvhTH2D
-	 VQ4sGNKOXFuprDVexMXPHtBzsWlJeDB3RAVsuJ+fXBLdL+RQJxjLeQqamnwnXwQCllQ==
+	bh=1pSjYuln1m2mkMJ+qgcV2iu9xInONXdMhXkbifzqy8c=;
+	b=3hrZgI1MXVhiPXhbo2c4XXCNfaCTVOaQethrQ99gg4qZputamvbhFm5pC9YPIxxR4adl
+	 HP3PyUCgLDXnnyaYX5eIGqoRINsE9n9Abz4j6gl053U2PwFB2+s7tf4d+VNsmn+nJLiRe
+	 3WNCkBoTmJvggCamAT9ofcIgx7aR0CfrCYqwot8GVJTx61sTBsKnzS8jHPLMjnBUkF8CO
+	 cVlG4sDP9k0h8YRXSKgtENgumjBllhbxwELlD5ovW6XZvtXI/HKe6aXrCaeiljVqjMGqO
+	 5FSFTdrOWaT2jLyO4EjP3+pBEpusPbShofaGVZ2paO52jyCHBmme1dO7gbFzEhREjkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jik8IOtg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L2mZUOdt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26E30606A32D;
-	Tue,  1 Dec 2026 10:32:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17AB2606A329;
+	Tue,  1 Dec 2026 10:36:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jik8IOtg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31FAA1F00893;
-	Tue,  1 Dec 2026 10:32:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L2mZUOdt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23D451F000C1;
+	Tue,  1 Dec 2026 10:36:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796121136;
-	bh=Hs63th6Fi/0CHvS+nxagY2ru+A5aPGGuIZbCdVCX/2w=;
+	s=k20260515; t=1796121387;
+	bh=1pSjYuln1m2mkMJ+qgcV2iu9xInONXdMhXkbifzqy8c=;
 	h=Date:From:To:Subject:In-Reply-To:References:Cc;
-	b=jik8IOtgTAqqOHy9PiWfndR8zNh7wAHOVIAk+PxVQz75h1gBnGHHw9W9ZKMTJ/ubv
-	 SSJpNHkUUI1LhLASaS3X5czkx0hDJ0EKrpnF9HRHqSu1yqUj5cOKefmAdpKzFrBmVq
-	 U5tBuSUeGGqM/WmwNDkgQQg3q+tHH/nLiPelhG1Co+Ul0YAD5l2lVDlNHFCyWqHlHf
-	 uSpHqqXWeexVQ7ocZhLdSlpv9NdB1fnOAQDNjzi7bnW5APJsQSQ4uJMXVEZ4ggMKGf
-	 Ud+0ZFLZ3+3g3OaDKYjU380epQuzVP2g+rdt/hWr0+HyCaZY2soV4TeGugrPfECQvL
-	 4JjSU+vZeQbeA==
-Message-ID: <7aba37598d4850a088d008768f78ae46@kernel.org>
-Date: Tue, 01 Dec 2026 10:32:14 +0000
+	b=L2mZUOdttVRMjd9q+iqdxzIcur38EF8PqNmN35foRIdeKUPmnza+UppXW8nXLViBg
+	 OW7GUGQJNPpTdhBmEHqpxMMZPH1UE3qZcWjBNAwDVavD876qznGEMyutaoqbvOkFIL
+	 JFEvOUsEDPPrCFjuSgkDKf81f/2OVLk4tKv+XY5+vGo5FkYmxR7bvg39MFyW2Natck
+	 DhO5wNzx3Vxg6BPCDvuDWtD9eNAyt1/P0FnugzuGnmy/x24ogeA0l+/XpjwDvU2Ff5
+	 J77ukDlLP7c1LY7X5KaPd83a6uLo7vtm4bjbxL8O9zo6Xme40qn4uAktj631BHpDD2
+	 /wPflsq4djFMg==
+Message-ID: <343d26981df9cfb3ef4926acf389c70e@kernel.org>
+Date: Tue, 01 Dec 2026 10:36:24 +0000
 From: "Maxime Ripard" <mripard@kernel.org>
 To: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-Subject: Re: [PATCH v4 16/32] drm/probe-helper: add per-connector polling
- enable/disable
-In-Reply-To: <20261125-drm-bridge-hotplug-v4-16-822722850492@bootlin.com>
-References: <20261125-drm-bridge-hotplug-v4-16-822722850492@bootlin.com>
+Subject: Re: [PATCH v4 21/32] drm/panel: implement .get_next_bridge
+In-Reply-To: <20261125-drm-bridge-hotplug-v4-21-822722850492@bootlin.com>
+References: <20261125-drm-bridge-hotplug-v4-21-822722850492@bootlin.com>
 Cc: dri-devel@lists.freedesktop.org, imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, "Andrzej
  Hajda" <andrzej.hajda@intel.com>, "David Airlie" <airlied@gmail.com>, "Dmitry
  Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>, "Douglas Anderson" <dianders@chromium.org>, "Fabio
@@ -71,15 +70,11 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 
-On Wed, 25 Nov 2026 18:50:29 +0100, Luca Ceresoli wrote:
-> With the upcoming DRM bridge hotplug support, drm_connectors will be added
-> and removed at any time after initial card probing.
+On Wed, 25 Nov 2026 18:50:34 +0100, Luca Ceresoli wrote:
+> This bridge never has a next bridge. Add get_next_callback func to expose
+> this.
 >=20
-> This means the existing calls to drm_kms_helper_poll_init() at probe time
-> will not enable HPD on connectors added later on (and potentially not sta=
-rt
->=20
-> [ ... ]
+> Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 
 Acked-by: Maxime Ripard <mripard@kernel.org>
 
