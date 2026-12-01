@@ -1,66 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796138669;
-	b=HP43YeP3Fk9cC/wjUtQcj/vw0EX1SzVbLRxazGsCBdjLlPeXm1QrT6d9oKN/sHHPvreU
-	 OleNun/BQjMc334XVBPkuKBxDUY6Enntp3yJfv5FZzwXyMDPsAIw8UxyeVUL+aK46T8m5
-	 E1EcjrbpI5hQAn/2Ans0MOOe6gDWYF+HC+XR/NhRB9dapZYZLMDLU1i/CDyuKz/O1q777
-	 9F/qRE9V0yOyVDxkrs/F3VlGGpAzygkAlxvVV/+VF99SOYujro7qybdMTmk9LcTaJ12SV
-	 VeywI7mT2Vl3Sx6+o3R0k+kypkYL+C1NuzpVw4ctlmYKrt9AGTXIPtnFOmmaPMYJXEA==
+	t=1796138836;
+	b=4Ln0H3wCdXOPINdOCy2xrvVZLD9tj7b10UUBS5YfV+F73PMKm4w1c6Ml6k7Pw8C1XeUU
+	 1hdP49r5DMFa/vmY/E/4oxBDz5E8OjtIXmaHjxi8GaYjgftLv5U8TEC/niDsAGAmFtum5
+	 s2DjYkXPqAYsU8wN/SVxZBFwO0iWnOD7c1eVEPRHr5GdwsENhWl5uKO0iwNK3eaf7EcEA
+	 GoyhEM29BD1sqX+Aeq5abHBXN+voSfHqSuoJqLZeRa7+8e7z4Vo3T2mQKCvrEZFY5bssD
+	 8tFrVXB4K9/VCZQcBkXGMQfj8xgl0Y2DZlPMHXeITZiFX4j70og2oxPqLtu6nCTSrpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796138669;
-	h=Received:DKIM-Signature:Message-ID:Date:From:To:Subject:In-Reply-To:
-	 References:Cc:Content-Transfer-Encoding;
-	bh=A+fouN+FHirPfyMrqTTIlukNNg1m3Ghlh9esiRb/pH0=;
-	b=VeHll0sFJfnZptgvWOENG6EMzQmrszGd9FkTGrE2VzubFjdM5v/rdfmHOBqCiWSNhhtr
-	 V95fzF8dyJg9DCZ3rasfqFzalPbXsa9erRiZJDqK4O+G5QXA2EZ7+C/aKcqSqLWFiAQGK
-	 9+PN3aAp/zVoNeiIlODLMO7BHorjj5uZt+mwiFdIy9eWT53wTwC27nz91C6bCMATyjEzb
-	 YJS8akGCw3u/pFNb2PhaOqqI1bdWDDegMhjcWmYzwctEu7cA2bCdFovc4rAtgiJ2vYj6x
-	 pCbXjwn4B/UZtmFIeT5HPVNhkULPfEsRncXRDdkIANkjJic6Qze+5SOKJix+YypCqHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796138836;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=2gc65WUI+J4GPwBDVsuMYrj1XeBzX/tkXQGnRTQqJqM=;
+	b=FthsWguRP2Mrryjx9xw5On1ln6asKXwPQXWkxGfc2LM6uNHrLsYU5ao3nH9JaLKEPFes
+	 NkFYabBzfQ7OA4Kx8bc+oAiySRA7hPHSeaNnk9XU9W0rXQ56qR0Hr9udCpbDJu13KUVE8
+	 yrL8ydnX5qg93QCBCV96yMGjYkInE9OCkmxLcKj+DwMMmUkh6rCyAtNtIeicH60LGufDj
+	 c8a71H+cfUdNff7y8C0jHFSpA891sbg5WKTUgphuIFcm94880L3MvLm64371zxh8aaqgT
+	 LAqJQy6exGE8WPFKFTxsWNXBwtbZZxKRdxScQKgtrw0dRQQaWUesTXJEznsyvbuTQzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PX+US10u;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EKxeWwpd;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E508606A31A;
-	Tue,  1 Dec 2026 15:24:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CDB1606A330;
+	Tue,  1 Dec 2026 15:27:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CDB1606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PX+US10u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6721E1F00899;
-	Tue,  1 Dec 2026 15:24:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796138668;
-	bh=A+fouN+FHirPfyMrqTTIlukNNg1m3Ghlh9esiRb/pH0=;
-	h=Date:From:To:Subject:In-Reply-To:References:Cc;
-	b=PX+US10udgsBS5Jh2S7Ck/RghUfGWzE2xgHkIYoL8Vm50nue3bxnB3QGONBjDsoMc
-	 cixbsu1GvzGwf39MV8UWvt/N4rHiHNVY+EVZNdRmP27h75RyOQgCtdIvkzJu7DaA7d
-	 MU2BHZFRMz6Acx1+ZBt31/z0ljts1gP+zzXSnzja43Uc4NeMs67OVjGngCBoxApHHl
-	 1nON5MC2eGmWk6AUfjmX25K5X8I8eEunHv8kfxgE/NE8kR2dz1eMYky39ZjYODxcGN
-	 M7OB4a6zP5WNqZr6DXbP1tLzWFk9vVLMFEGwlgsX2rUAmPALa5MteF6RmTHrXjgVzK
-	 Lk5sx2q0SOLYg==
-Message-ID: <e060b62979964ff9432a75c2daf1172f@kernel.org>
-Date: Tue, 01 Dec 2026 15:24:26 +0000
-From: "Maxime Ripard" <mripard@kernel.org>
-To: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-Subject: Re: [PATCH v4 29/32] drm/bridge: clear bridge->encoder on detach
-In-Reply-To: <20261125-drm-bridge-hotplug-v4-29-822722850492@bootlin.com>
-References: <20261125-drm-bridge-hotplug-v4-29-822722850492@bootlin.com>
-Cc: dri-devel@lists.freedesktop.org, imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, "Andrzej
- Hajda" <andrzej.hajda@intel.com>, "David Airlie" <airlied@gmail.com>, "Dmitry
- Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>, "Douglas Anderson" <dianders@chromium.org>, "Fabio
- Estevam" <festevam@gmail.com>, "Frank Li" <Frank.Li@nxp.com>, "Hui Pu" <Hui.Pu@gehealthcare.com>, "Ian
- Ray" <ian.ray@gehealthcare.com>, "Inki Dae" <inki.dae@samsung.com>, "Jagan
- Teki" <jagan@amarulasolutions.com>, "Javier Martinez Canillas" <javierm@redhat.com>, "Jernej
- Skrabec" <jernej.skrabec@gmail.com>, "Jessica Zhang" <jesszhan0024@gmail.com>, "Jonas
- Karlman" <jonas@kwiboo.se>, "Laurent Pinchart" <Laurent.pinchart@ideasonboard.com>, "Maarten
- Lankhorst" <maarten.lankhorst@linux.intel.com>, "Marek Szyprowski" <m.szyprowski@samsung.com>, "Marek
- Vasut" <marex@denx.de>, "Maxime Ripard" <mripard@kernel.org>, "Neil
- Armstrong" <neil.armstrong@linaro.org>, "Pengutronix Kernel Team" <kernel@pengutronix.de>, "Robert
- Foss" <rfoss@kernel.org>, "Sascha Hauer" <s.hauer@pengutronix.de>, "Simona
- Vetter" <simona@ffwll.ch>, "Stefan Agner" <stefan@agner.ch>, "Thomas
- Petazzoni" <thomas.petazzoni@bootlin.com>, "Thomas Zimmermann" <tzimmermann@suse.de>
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EKxeWwpd
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=2g
+	c65WUI+J4GPwBDVsuMYrj1XeBzX/tkXQGnRTQqJqM=; b=EKxeWwpdgCXtrRfd/w
+	f0o56q847VL9fo/Pfp7I8k0SUAjMerRTNYb4mv7VyzRYnYnHDoCdMLDVduA18avm
+	5kJ1ThR6k0Pgn4gdXYByzRb+VIBxsw8TuAA/2NlMEOMM7654D+1VkAhYIV1n7NWA
+	PdVgCkc3dlSqoohKXwgrcO3w4=
+Received: from Ubuntu26.04LTS (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD310w65w5rvGObMQ--.18896S2;
+	Tue, 01 Dec 2026 23:26:50 +0800 (CST)
+From: Jiaqi Shi <shijiaqi_develop@163.com>
+To: linux-media@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-staging@lists.linux.dev
+Cc: slongerbeam@gmail.com,
+	p.zabel@pengutronix.de,
+	mchehab@kernel.org,
+	gregkh@linuxfoundation.org,
+	Frank.Li@nxp.com,
+	kernel@pengutronix.de,
+	festevam@gmail.com,
+	Jiaqi Shi <shijiaqi_develop@163.com>
+Subject: [PATCH v8 0/2] media: imx: staging cleanup and remove frame interval monitor
+Date: Tue,  1 Dec 2026 23:26:45 +0800
+Message-ID: <20261201152647.847238-1-shijiaqi_develop@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -69,17 +66,70 @@ List-Subscribe: <mailto:imx+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD310w65w5rvGObMQ--.18896S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxAF4rZw45Ww13CFWDWr47XFb_yoW5XryDpF
+	4fK3sxA348JrsxZrnrJ3W7JF98Z3WrCFZ7K3srX34rWFyrZasrJr18ta48tr98JryfZ3y3
+	ZF1YgrWUWayjyFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piX_-PUUUUU=
+X-CM-SenderInfo: xvklyxpdtlsvxhyhz0rs6rljoofrz/xtbC7xtmuWsO5zsJTwAA3U
 
-On Wed, 25 Nov 2026 18:50:42 +0100, Luca Ceresoli wrote:
-> Attaching a bridge to an encoder rightfully sets bridge->encoder to point
-> to the encoder. It also sets it to NULL in the error management path.
->=20
-> However drm_bridge_detach() does not set bridge->encoder to NULL.
->=20
->=20
-> [ ... ]
+Changes in v8:
+- Rebase onto the linux-media media-committers next branch. v7 was
+  generated against Linus' master, which has diverged from the media
+  tree (e.g. devm_kzalloc_obj vs devm_kzalloc), so the CI could not
+  apply it. The patches now apply cleanly on top of media-committers
+  next.
+- Follow-up on the FIM removal: with FIM and the CSI core ops gone, the
+  CSI subdev no longer registers any control or event, so drop the empty
+  ctrl_hdlr, its init/free, and V4L2_SUBDEV_FL_HAS_EVENTS.
 
-Acked-by: Maxime Ripard <mripard@kernel.org>
+Patch 1 removes legacy control inheritance and source-dependent format
+handling from the capture video nodes. legacy_api is intentionally left
+enabled: the remaining legacy-only ioctls (STD, frame-interval) are
+outside the TODO scope, and the MC path does not yet implement
+g_selection or SOURCE_CHANGE, so switching would silently drop them.
 
-Thanks!
-Maxime
+Patch 2 removes the i.MX-private frame interval monitor, as the media
+maintainer did not want it exported to v4l2-core and considers it
+dubious; it is disabled by default, undocumented for real use, and has
+no standard equivalent.
+
+Validation:
+- builds on media-committers next; applies cleanly with git am
+- checkpatch.pl --strict is clean
+- i.MX register-level and hardware DMA paths remain untested
+
+Jiaqi Shi (2):
+  media: imx: remove legacy video node control and format handling
+  media: imx: remove frame interval monitor
+
+ Documentation/admin-guide/media/imx.rst       |  31 +-
+ .../userspace-api/media/drivers/imx-uapi.rst  | 125 -----
+ .../userspace-api/media/drivers/index.rst     |   1 -
+ MAINTAINERS                                   |   2 -
+ drivers/staging/media/imx/Makefile            |   2 +-
+ drivers/staging/media/imx/TODO                |  13 -
+ drivers/staging/media/imx/imx-ic-prp.c        |   1 -
+ drivers/staging/media/imx/imx-ic-prpencvf.c   |  11 +-
+ drivers/staging/media/imx/imx-media-capture.c | 418 ++++++-----------
+ drivers/staging/media/imx/imx-media-csi.c     |  84 +---
+ .../staging/media/imx/imx-media-dev-common.c  | 113 +----
+ drivers/staging/media/imx/imx-media-dev.c     |   1 -
+ drivers/staging/media/imx/imx-media-fim.c     | 430 ------------------
+ drivers/staging/media/imx/imx-media-utils.c   |   9 +-
+ drivers/staging/media/imx/imx-media-vdic.c    |   1 -
+ drivers/staging/media/imx/imx-media.h         |  21 +-
+ include/linux/imx-media.h                     |  25 -
+ include/media/imx.h                           |  11 -
+ 18 files changed, 182 insertions(+), 1117 deletions(-)
+ delete mode 100644 Documentation/userspace-api/media/drivers/imx-uapi.rst
+ delete mode 100644 drivers/staging/media/imx/TODO
+ delete mode 100644 drivers/staging/media/imx/imx-media-fim.c
+ delete mode 100644 include/linux/imx-media.h
+ delete mode 100644 include/media/imx.h
+
+-- 
+2.53.0
+
