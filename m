@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.70
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.63
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796143238;
-	b=b4GrPGF3VNvI8kH4ZbKU396HF3bBxubFle8Jf8e77RA3WJGscwNBWvxtl6oOBzHZi0N2
-	 xpqzmVWyY939IMettS64rRQzw2voUhbc2/ePxuE4bcv4vhMA88B8VKEEdfvX5RA0HmmcP
-	 l7sNsNJ1nHBsdp6/tHsVptLd+0GbOusET5yXZFl1NGdeRa/8pAgbNic6IpBvaeh2kDNDQ
-	 xX3L3XLw3aDQSQEjTRoBE6nMlp/W1xpqYGusZ/+qwQ1MKYlnzZ47b0Axwuf5zSukeMgdb
-	 Q5UHiq5SAsFOn5ehmwD8DAg0YtxYrkCDzNRDxfdP5wnyscSPnTh6VuEbIqxWf0hbNJw==
+	t=1796143303;
+	b=s1PzxnYUVeESVpbWeuj+zMbJydfyRcretQmF0ND04cSo1L0btrSDD1q49O1Wt3vTjunu
+	 X1BCH6wb2hl5z8SGrGd1MikfPGEu0RDsUnW9LKeWkDGzhqRpSP2ajG+0/CQHWYAalsTmD
+	 a+klGHZPEtftj1eEKQCcGkx3fhI7oZm3JBNYKSIzsayHamXQDv0B1mFxlUEB6wRQxBJBS
+	 lz07Wr1OytluOgRSD3AHoI3cPFRpXFr0Q6fnCrEKjffo/SpfvH99PsMC73ULlWNgCNb21
+	 4M47W9Zy0NUiL3R6gb9B58Xxb6QD5sW1pg1d+IlEFsPUMmZ9QaqTiOiEvyI2v19LtgA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796143238;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796143303;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
@@ -24,94 +24,74 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=lKInoQceAh2Nz1KQwQYFw/KwIp+8BOY+17XPrZxQKw8=;
-	b=L5pawsUv0IUfG3v4rn1AJdapQJ86EQ/8uncvhuquO6g9rSs8HfOUKLG13BG6W1qdLcRt
-	 r5Gp2UjhGkvhyXS7+RrbWsRYfkS+jPBsJtyL9HMjG/i6X72ZPXeTHIQoLkiGNxu1gcOVK
-	 MYtcAxa5B2ULUd6pWXDEQcS4sUW2uQLAQc6fJMzw+fbLydpRdWV1HeboDY2luSF2eKFlv
-	 jm7Qh6Q8az6k9DdZO2PPH2FrWe+1N3ykMFKdjjaQxSUMuNLoOsncZuww2Zc4ZEoG/Px87
-	 hBTTq8BA0+Ehghokd/syqC6sAO0UAUBcx2OyQdw1nAW0idNZRuQIxaeAcwVlFgKGaQA==
+	bh=r+y5pXIWPjuIuzuJ8lW9Vl/CgLotIL5dea7IaVli8cQ=;
+	b=nzpmX9xzqGo4+dBZqmln/F8pt2OOHvwCwFPnkegaenp1b4GlsGvjM/HbgXlUZe+aWLEl
+	 vMkbb2C+QvrhPLkdmO32WErumfw9qGJLVGWcYkei2aG3ClToCDa5KOKM9JaU6fk1dyBQS
+	 TnBnvwfpF6Af/UCPLIkyGMcniPTodjyccf4q2RUCiYOhY3vxFf3C3GMrBGU2o+5YlURob
+	 PP9Mz0DXbplpCPyrSdBGihwOk3QszsNMFthubs5jJ6mEop0cm+YuWeoeoyPZGJ3O3GJ/I
+	 /iOsi1tPSqZj7XeK0NJkYnIm/j/5xyldTrrQ/bYB/dCNFvzmKTy/ARlMA++TEIYF2Gg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.nxp.com;
 	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b="Yz/Ws7Yq";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.70
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013070.outbound.protection.outlook.com [52.101.83.70])
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=GgYecY02;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.63
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013063.outbound.protection.outlook.com [52.101.72.63])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CA06606A320
-	for <imx@lists.linux.dev>; Tue,  1 Dec 2026 16:40:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CA06606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 782F3606A320;
+	Tue,  1 Dec 2026 16:41:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 782F3606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Yz/Ws7Yq
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=GgYecY02
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=eItLWzikG6zSzbg3dACZcByl9BBNDRS/iK3ctgEQ4OoucLu6MZI/PAOHdMtfg5NTnOD+FVJU7pQW5+K8ZEmj4Km5Iv0gsZHK88x7oYaf11wRBMYFZc9Nh685sbCUAHHYuyjklTNRMWu0fw45j37yiclKYzWRTrQYY4MTt0cnc5i2LIxNMmQJP5CNRGPW+9KAuhc59b0qWqPdENGVDRFH/eHCNihvx6vNxLME7ogY5HWly59RCIBO0iqm5vlAGrYItq2IxAWH95H1zwse+bbCGk8fMcm9XE7bIFPBSoe3pHg1RVNHaigP9Rp8CdtmDBkCpKPPRpgeJeydmg88qowAWQ==
+ b=X9/z7eRcl7A2EdMtmy8jHnjMliTPAxbSyYF/LY9owsyuLpOwvzYLvEFFKTi/N+Gojs5ArohsfejmCuG3m+bPKAVQ0bXPaayk+eC5xuvuZ79hNO0p6faN4mSe0NvnAGsxTPQKAErNIaWxENoINssqxZXLIoCE1mcOPHLzH+HmxhcRL8uBPHok6uwwyJUlt+zsDPKE2v6Znl24CHuZxTaHs9EgGS/SfDgGSBr390lIO42lf1GUQyjTURtKJ5/9FwHB+XYfX7W1AAhBLaHFeKaZORpeE2Mtb8bAcU+QMsoM13gp7LjZptM5D3HVY1fW94D38ZA18BVp0hY7YHeZltaqjw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=lKInoQceAh2Nz1KQwQYFw/KwIp+8BOY+17XPrZxQKw8=;
- b=h9CYzs/SMuyTz9I23gGV7TC0MLIdeWuBFr7N82tfcDvgUdNoDjS3LGP6LYfX+UwRlr8md28c/b3z6vHlzcJgQN+mDUw8c9Ux4argZfsIJ5YVZxrWSQwiw+BXFfUSl/bp4kAf+YLaxhKeXI2nD/yH0HCuihQrat7yZIcCD7zg9RHiMm65oDojLza2II3bNjKXN8PtJ/8KE/DwYZeEaRwZuMsTRnFCOmajpO8MwXpLATe1KarHWez3tnnVtZ6sOBmcTdsQdOzp2TGm6Ttkbi6ir+ZKq5TwCRPsAljLnhidTIkb4ZQiVk+L+fDvJBk2rY5SwcbJ8TFTHrPHXcs8jPfCvA==
+ bh=r+y5pXIWPjuIuzuJ8lW9Vl/CgLotIL5dea7IaVli8cQ=;
+ b=AbPxqYtYWjPoCgtAnGbdQ+MWLDgEgnZAxEOvlDnr8x3spq4T1HWFF+gA5xIMWIOhu/5Ebg0XwfAQR0I3qOqSDyUudmYXndv2ViFpMCEFcIWLMdAKY3BGUOXxT0iRgP2nTRVPURtFiQ733M6y0qUTM08NbIObih4sRTfdPVWJ6do0R1eTw0WqF1qTM9FxShfFtvHx8VMcG0zg6D2GEh5fy+aP91Scjpd9ECtod2JWjyDZtv/kaaZ5lnqxmyFu9ZdZNUZ6qAm59g3P2feZBR9YPDPHXTcrjO3vvPoLsjgEd8hK5j/VTbebFgFzdy7ax5KKjuqKqKVbG1BuOIF9YwWlmQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=lKInoQceAh2Nz1KQwQYFw/KwIp+8BOY+17XPrZxQKw8=;
- b=Yz/Ws7Yq5yhCBl0siTfNKjiRLKPLqY5SuG+dl6fTnoKS0kcG4Lh+H9AcC2jsepHNleBsKyMrY27u0ExqiChYL/EBR4yvy+y+mDed4DfIFP/uoADo9zyIXTkmXJpN7ZMP4Xrdi6HUCzVG19Cql3yL1BoINHiqhzn8jzSbxSMHrRTz3rAQrURvkOoMX5X7posuYOZ2L/F+w8/9z5/y8hLv7sLPFKcBJfboDeHcuzGqroDjznWQu8Xk7NVMH+CqnQ7f1kNEwWMWRkz9/z7mTMkLjBK8YCH8NPUOHgMY/mj9uxmjFXpJyX7sAS4Xz2xbV6BqU6qLjF2XTQl/I62fA6m79Q==
+ bh=r+y5pXIWPjuIuzuJ8lW9Vl/CgLotIL5dea7IaVli8cQ=;
+ b=GgYecY02hKYod6SQU/nnzIGStH/y2W7JZlHNgjj4ndzhrQydXkwcISx9GeraBI28FiOYJKdA1LorgnsEJj2vtbxttwlPGPQppPqiLty7Pft7iZUbphZ0/bsDWwfL8RhNyl0mCDSlGg5DwSf6vZF6j7mGfwAuPjvPr+7kGgYAqj1m+TppjUcSdro+EOt2KNK+P5XCBRZ+zyboljkWec8xrNMrNmT4ISzB7EkEDtkbraOqdO+vs8cRily/CVxYvT1kEKGz7QPa6NszIM7TD9C24AjyjUxH5QjogOE5wd8ovEHyz/m/PwJwOp6HjnaNibOWF4Ax/IV2aY11CZlsLB5xig==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
  by AS1PR04MB9455.eurprd04.prod.outlook.com (2603:10a6:20b:4d8::8) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
- 2026 16:40:32 +0000
+ 2026 16:41:39 +0000
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
- 16:40:31 +0000
-Date: Tue, 1 Dec 2026 10:40:18 -0600
+ 16:41:39 +0000
+Date: Tue, 1 Dec 2026 10:41:31 -0600
 From: Frank Li <Frank.li@oss.nxp.com>
-To: cleverline1mc@gmail.com
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Richard Genoud <richard.genoud@bootlin.com>,
-	Radu Pirea <radu_nicolae.pirea@upb.ro>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
-	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Markus Probst <markus.probst@posteo.de>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	Michal Simek <michal.simek@amd.com>,
-	Fugang Duan <fugang.duan@nxp.com>,
-	Hugo Villeneuve <hvilleneuve@dimonoff.com>,
-	Le Ray <erwan.leray@foss.st.com>,
-	Lino Sanfilippo <LinoSanfilippo@gmx.de>,
-	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-spi@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev,
-	linux-stm32@st-md-mailman.stormreply.com,
-	Matous Hybl <hyblmatous@gmail.com>,
-	Miroslav Ondra <ondra@faster.cz>
-Subject: Re: [PATCH v2] dt-bindings: serial: Move rs485.yaml reference to
- serial.yaml
-Message-ID: <aw74coFR_UPvmElv@SMW015318>
-References: <20261201-pl011-rs485-v2-1-35dd1fdf6d97@gmail.com>
+To: Max Merchel <max.merchel@ew.tq-group.com>
+Cc: sashiko-reviews@lists.linux.dev, devicetree@vger.kernel.org,
+	imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org,
+	Frank.Li@kernel.org, linux@ew.tq-group.com
+Subject: Re: [PATCH] ARM: dts: imx6qdl-mba6: Add EEPROM nvmem cell for all
+ board information
+Message-ID: <aw74u8_vMqPZyQnC@SMW015318>
+References: <20261119102531.2995127-1-Max.Merchel@ew.tq-group.com>
+ <sashiko-outbox-222965@kernel.org>
+ <327196f2-9063-4164-a556-3093a649b5e0@ew.tq-group.com>
+ <awSrS1rX359EgDZu@lizhi-Precision-Tower-5810>
+ <dda9054b-95c5-4979-a6f2-8b4df6bcef5d@ew.tq-group.com>
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261201-pl011-rs485-v2-1-35dd1fdf6d97@gmail.com>
-X-ClientProxiedBy: PH8PR21CA0013.namprd21.prod.outlook.com
- (2603:10b6:510:2ce::22) To MI3PR04MB12438.eurprd04.prod.outlook.com
+In-Reply-To: <dda9054b-95c5-4979-a6f2-8b4df6bcef5d@ew.tq-group.com>
+X-ClientProxiedBy: PH1PEPF000132FF.namprd07.prod.outlook.com
+ (2603:10b6:518:1::10) To MI3PR04MB12438.eurprd04.prod.outlook.com
  (2603:10a6:290:76::14)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
@@ -124,257 +104,141 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AS1PR04MB9455:EE_
-X-MS-Office365-Filtering-Correlation-Id: 51573776-1ee7-4fb0-d02e-08df4fc9d038
+X-MS-Office365-Filtering-Correlation-Id: d9ca64ef-24ef-4f0e-33a5-08df4fc9f8d9
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|366016|7416014|376014|1800799024|23010399003|6133799003|22082099003|18002099003|3023799007|11063799006|260925021911599003|5023799004|56012099006|10067099003|260925021311599003|260925022911599003|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261021121427099003|261021123027099003|261009223027099003|261102123227099003|261022075727099003;
+	BCL:0;ARA:13230040|19092799006|366016|376014|1800799024|23010399003|4143699003|6133799003|22082099003|18002099003|11063799006|56012099006|10067099003|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261021121427099003|261009223027099003|261102123227099003|261022075727099003;
 X-Microsoft-Antispam-Message-Info:
-	ibFLZYvJQ1GMRomLpll7ifHhZQd0y5/Okm3dP2qz/NA8BwQCjupfxTUfXwVNqVQBEQr5vB/LGBw3Keok5HqqwkzohM8xu4KT9zjcbi2jKIIBf6AdTIym2e6q30HPwc8X5YQ1dereUlOCgLMCHxH7ga4Md4nWRUu6zECytfQJUZTK1z/qfk+kMdJ8s3/IBrfr/mnuUTYLctqGmVPikEabbyVhKYnPMw+y6JCqHSpRTBl6qriKLlOZdAmznbuWplnGu12/935M/TGgWAsoHjUQa8KVzMA7abJE6GvvVTJjjnZWI+dYVTniXbWgxQivJVFLUU7RJuZ8nRVFOx0KrB29/2qeFLQs+4tQrjUyvd2QpapOzHu37n2fE28ZPfySQSj5JmBfIxvWeoSk4MBivsY3AlbsofLSDAh5ioG4aDPlg7kMBBhM2mPqv+Sb99540TSg5dSUb1eVoMFTVEdC7qlGbwoKj4K8gnuUY+uF9lMMVumShGgFZ22sN8bfc5Ek0piERQqwyNzDGa/1JTom04BgRpXQU4yFFBBT709sgmCA5pkE2HYWO90RMvBXvL3oe0c7aRSwjWjtgnXZXg11osbW+l2mwBikw44QZvPhHo4gy7Y=
+	NFAg1tm/DLIrqlnZ/jhsNFGK3/gcVkWGK0MrUcqF+3ow1DgWo2K7ZAKT55KXPr6e4VtaR8oQuYIaGA89IMR0dRULOyHJgjNYdif3NQR1RDz7HQsOxsA8Rh+S7wvQy/Qjvc/iDszBIhdW6UP43T2PsGUCAhFeSCBh4cASKpVWpqxiSeOQmKX21tn4EDh1UXtMsTnz172T4W7eCHtfetfvXaF0KPFlZC0NrEhSoBnEwHcAMtRaZct0p5IIdbXqmSbNmLT84z7ayowXqRYsPiJ4jvN/9bSi3XogP5MztJIMAC0UBX/JMDPxBf8aU9or7AtWidlsPtuRlMQfHbSFVz3LayQTiI+/rMj8JicxWh9hoEs7Pfadrn/jbUrU2u7H5A86sBAjfASHKhnLNHmFR4JqcichazIrcLKJVypl7ob01ME82h13jm7X/5orhLXSuFSVuuH0+YyxLuSr1v+8A26SHHHddRxSkqKQq3BY5gJg/1vwqCIJXY5K/4g/eB35VcQp4UebH0Eb6khbLoN78E1q9yljSIqduFaKrgGVwTconeZvedbOA1ejD7cls7UzrcYjCXXYbpQypboLPoQo/JaIVkw3uzfR7xV1sowXtaJNhY+zXeGxmrd+SOcKpg3ArwI2vD4ITnlinpbvxTTivKncAVIlnqhWLbu13CPtlIKy97E=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(7416014)(376014)(1800799024)(23010399003)(6133799003)(22082099003)(18002099003)(3023799007)(11063799006)(260925021911599003)(5023799004)(56012099006)(10067099003)(260925021311599003)(260925022911599003)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261009223027099003)(261102123227099003)(261022075727099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(376014)(1800799024)(23010399003)(4143699003)(6133799003)(22082099003)(18002099003)(11063799006)(56012099006)(10067099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261021121427099003)(261009223027099003)(261102123227099003)(261022075727099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?YUhGNTI2aDk0a2ovSER6WWFHZjVJZUdVbG51MzhyRlZqK09DMEhmaEE5aU16?=
- =?utf-8?B?RVBtMUdtMGJ2YlVob0ZVR0c3eE5Hc1lSZTlyd1RGQjlsUmpSbW5sbExWbklp?=
- =?utf-8?B?ZjBCWkMwdXdMc3V5U1FCWkloeGNZcmY4VXRsZEFSQWtRYk01aUhJWEV2MlI5?=
- =?utf-8?B?d0txUUxncGVqb3JKR1pPZzBvbWtldGNva1Jia1JpUW5PaTgyUDJKSkZOVHVN?=
- =?utf-8?B?SlY2ci9ML04wcnp2ZWtIUk1xU2RXd1NxVy8wRW41ZTY3cU5Zb0pmcmgxWjEx?=
- =?utf-8?B?Y3ZOZVdTMjlVOUJpT2dwaEtiTDRnOXRJWGdXeHFDdU0xYlJHR0MwSnhRMnh5?=
- =?utf-8?B?SE1rQWRmTFlvVHh6WXp2Vk1KaXRlMFAyRlcwSmtRcFJ2Q1UwRWVOVGdqZWNt?=
- =?utf-8?B?cFVXVEhpNmtGWlVLZzJGcGE0eEs0UWNHQ0dITUZ4QVNYQkwycVRwK3JQYmkw?=
- =?utf-8?B?dytEaFlrN1RyUUJxOWlpK0lJRTNDeUplSTNFaDRXckFRajJOaUU1S01kYmdJ?=
- =?utf-8?B?QzBlNFVKemZyY1MzZnNhQTI2QmZSa29RZzhvVEVjV2k5TW1IS05GcVpVaDds?=
- =?utf-8?B?VzdBYnc3a2c1RDJiOXV6R1hGV2FjRGxFTjJPaUtCMDdNZTJMSTFkZm54Nm1w?=
- =?utf-8?B?dkFUK1dnWHZsY1hnV2ZYZWJYMUFPN3NoS3h0ZVJ2aDVKdkN2dFJaK01FUzVo?=
- =?utf-8?B?cHg0WXIwOVFpTVZlRlhCb0E5V1BnOWRqYTJFdHBPL0VtbC8xTjR1TjF3ZUV5?=
- =?utf-8?B?Y1d0V2FRWG54ZWJUVDNGZlVqNjhSaUZzV0s2SVlLbUxoQWRxVWtyakN2M01R?=
- =?utf-8?B?L0EwYW5qdWZCaW5GVHRuTjQ4Y2JBc0EwV3grc1VvNS9Sb2xSVnNWWXRLWWxR?=
- =?utf-8?B?czJndFJSVHdlK0VuK0l0d255Nk0zVGl6RThVMEZnQTBtb1ZDTWdMZHU0Wkdq?=
- =?utf-8?B?SmpDTGhlWjNvQWZVcGFnaVlFYkZjOC9qelVMb0NOdkNCTllHVFRWZFZMOXJX?=
- =?utf-8?B?cnF4OUw2citHOWQyVzlEYmRJL2JOVDRlQjBjeWs3Sm1EZ1hBSkNuOUhZWGZh?=
- =?utf-8?B?WHlwTGdYZitsanFDbnJEYzVoYWpKalFzY3dqOEZhV25xeVIvdEc5bFp6NFYy?=
- =?utf-8?B?MDRrL3RlOTI2YXJmdGZtajM5b1BzazhKMFFpTmw4bGUwWkVzQURMSk5CL3dL?=
- =?utf-8?B?QUcrTkRMUUNqdXRjN2lJVDBPSlQ2UEJaaHNBTDQ1ZmJPTndNd3JPcTRBNFdj?=
- =?utf-8?B?c000TUU1bFFuSFpRYkZtV0dUdTc2M0pOalhaSTEyTW5xU290Z0E2bVBVNXpJ?=
- =?utf-8?B?V3BuOUgzMHpvRDZmMUJEdCsxYUNQMTlWZGJsVWpGUXBNZWZNTGFXRUpNbWhQ?=
- =?utf-8?B?N1kydkJnMWpBa2FmbDluNit4RzRjT2ZsbnllSk9sNVNYemdqVjBCajQ0cWZ5?=
- =?utf-8?B?T2EwMXhxWkc4YmkwVUV2YW5WdFlJbk5KQWRDMXcyWEpOQmZLcFhnSnpzYkpS?=
- =?utf-8?B?dGs0ZVExN2lyOGFQZGw2Wm9uRXZoTWdyQUduZ0NRcUlVMDM4dnNUY1VqbG9p?=
- =?utf-8?B?dTIzWlVOZTAxa2E3RkhXa28zQXFBU1Rxc0poRXdSS1VOa3R4WHcxUkQ2cXRO?=
- =?utf-8?B?ZzBSWEN6MnBHWHZPWHJET3hPTlZ2cW1BR2E5NXpXTVRmdHNveG91VzZVRnlD?=
- =?utf-8?B?TVJlM1dVemdPdThFTXp2L3lvSG43Q3p6VEVFcnVPaDdxZFNQMjNjWjFGTkxF?=
- =?utf-8?B?TVVXYkNrMThvVWJvV1lia0F3a1gvU2ljd3ZJQlN0eThYdHVkS3ZKYmp4REZE?=
- =?utf-8?B?enowbDRRYmVDQ2k2Y2liOVk5ejE0eFBBd3FjQmtnYW13d3BabURSV2U1K3FU?=
- =?utf-8?B?bXdEMG5uM2JHbVR5L1VOSmR1VmZzYVI1WnlzalNlMGd0YUpheERzN1VpOWVR?=
- =?utf-8?B?M0JNdzVyc1NqcWxEUUR6OFNidTN5L1pFVVhjbWZxMnl4WDdkQ09GQ0dWclhn?=
- =?utf-8?B?M0Z3V2pXZTQ2RHgyTnFGblROYUNhNUdsd3hTUXZ5MjI0WmpJSG53VUlMRDNK?=
- =?utf-8?B?aTc2QVdRSkZXVFN0bm9XNXlLbGRuSkg5QnRrVHlGNjZSNDlndzRYZWxCM1Fv?=
- =?utf-8?B?V1dhcFRJNUtHYmVjU3BJWDlTUzVEMEM2S29jcDBPbmYwaGE3YjE3OUhnZSsr?=
- =?utf-8?B?b3FzdTlGRTM5WWhUQ1lXcjArR0ZBSXRmNzN1eVNvaXN2ZkVkUTVVV29JV25P?=
- =?utf-8?B?RE1rNXJvOGRwbXBzUUVtSnlwRHZUcy8vcDREZHRHUkd5OS9IMGlrcWhIOXI0?=
- =?utf-8?B?aFo1dTRUbm02WTRjSmh0R2hGMWVXcGJrWFk4aU5malBnUFZ2M2RLeE1XckJP?=
- =?utf-8?Q?I9812+pv1fLajiVamsKED7J+80etsdTuPEqca?=
+	=?utf-8?B?YzJlM1Y2SXNLWXJsbkRKV0tnQjBOWEdCRkJuTWFOM01ORWh3bnhSR1VwclJZ?=
+ =?utf-8?B?T2NPcE5rMkVZNDJDQnFmcmkrV0tDMzhOa3pyZlVqRW1mVUtJNDkyRU0zTUVR?=
+ =?utf-8?B?cDQ2NVFyeFBzZ05NWWJrSUU5UUFFcTcrbkFFLzRXTEErVFlTVW1PQXJwc2k5?=
+ =?utf-8?B?aWhwaEtjWCtKczhPQUR0RDZ0VjBxajZpaXZMWmhvbGptcDJ6a0d5WUEzK2k4?=
+ =?utf-8?B?RVRDeW5qakVXNCtNc2UwQjdzZ2ZpYzZ3M3FhQXI1MUVzYk1IdVJta0hjWENM?=
+ =?utf-8?B?aUxOa3VvZ2VtQ1NtUERHeXdJVTV6ejc0eW1mNFlTanh3WGUyRUNrSWhxWVJF?=
+ =?utf-8?B?c2RXbThnQkg3bDB4OEM4d1FxaG5CQ0wxN3U4bkxpRHBFSTI2YmF1ZUx6Z25M?=
+ =?utf-8?B?QkNmbEx5L0YvY3Jub2xvLzRrb1RCd2hyR3Z1MXo1MWxpSVd0c2VXbmJHUktv?=
+ =?utf-8?B?NW9CeEtaUGNHaldDbDIxT3pBOWVkeDA3QzhFa0F5VlFwQmpMUGVYMG5TY0hQ?=
+ =?utf-8?B?ME9XQVgwRlJsdkp3Kyt4cHdLWGYrQXJZbFdqV3c3YWxQQTNJUUhkUFVtM01Z?=
+ =?utf-8?B?dnM4VXZVRFhUUUYza3FNZGdUbC90WXVPSUZXeXVGamdlQTI0TDFuMjlWUnlp?=
+ =?utf-8?B?VHhrclBpaVZGTmVxZVJncm9ON1NyemVtdzRzdlFRaWNKVUxFRG9WYjJ0ZndL?=
+ =?utf-8?B?ZDVSZDFtSjlwUWhHUmcwNGhVNEJhVnMxSHBZeHg2Q2VFVENsNDhpUG9ieXdl?=
+ =?utf-8?B?NWxLdWdPVGJHeHd2OVdUT2JzNEhKZjNRaW1zd3RjcE1EYVFKb2lIYWRpWmIx?=
+ =?utf-8?B?OXljc3NyN3JudnQ1VlV1ZlhKZ3ZZS2VCSWRibU9oUXpOUTFRM0lPa0I2eXZu?=
+ =?utf-8?B?NGZqN3FGK1Fvdk5qWldrMXRsL3RtbndMZndZZ3lWbE1SYVczTU9od1djeFV5?=
+ =?utf-8?B?WHQ2OGgreWxGcWVXNkJTSUhUa3ZEL3lyZzdNMXVKOVF5bU9JaXZacTJUNk5M?=
+ =?utf-8?B?ckoxVy8zdVV2UlAramtXZDRGbGg1RHVZaEdBZEw2UGRwVXpLek4xVnFlRXlG?=
+ =?utf-8?B?alhBa2RVeEMwbnZ2cXM2SlhLVU9Ea1FCUE5lbmVLaVFjWm5LeXBxK0xkSTZs?=
+ =?utf-8?B?SFFHWjNVRVg2dWdrMGM4Q3RzZkRCMThPTXlqeTlzbzY5aXcrYzdPSE0xQmZY?=
+ =?utf-8?B?QmlNaC9xMTRTb3ovWTNQZVdJVjJiQjdmUkpkZUtmNzdkUEc1M1R1dnhmR0JV?=
+ =?utf-8?B?V0RYN2N3RGhpTUVjMHBIUXFCdXk0cEcxU2x4OHVHNnVMdjQ4R0RESHloRzdo?=
+ =?utf-8?B?aGRuWmlUVm9WR0Yxa3c1aDdLVEduL01HaVJsNFcwK1dWOWQ0Z1gwNXRZS0xt?=
+ =?utf-8?B?TXR3Yk5tSk1OREZuRW1GRXR4R2F1UHYzV21Bc1M1dE1pYnJjeFR4bTRJdDlU?=
+ =?utf-8?B?emVpWkErdFBMYlg2c0xPOG1WRTUrWXBKU091aTgyeUI1SzlVNXhoZEJsRklM?=
+ =?utf-8?B?bWIrMG9ZSE9KNVY5Um15dDI4YkRDVGc0UGdlRnJ1WWVQRWdLK3NiNmZpcHBr?=
+ =?utf-8?B?SkhBcVRNTkMycWFtMmpMMDRrS2t6eDlBSlRRdFZNaGlvMnM0QVd4cHJIclZD?=
+ =?utf-8?B?dlBYOERKVmtiSTZuMnN3RHd2ZDBXMnpmbjVaNlVsNUdSWC9VTmVrSExhUVFm?=
+ =?utf-8?B?bElWK3MwMzRycUFyREdTbnFyR2M4c0RIbHEyajUxZ2lVOU9PUkg4NHFXUW1t?=
+ =?utf-8?B?SlJJQ295ZDBCQXhKaDUvaWthTEF3M2J1cThSOU1rRFZUaWU3bTdjejU3aEM1?=
+ =?utf-8?B?c1RaNjZ2RW5SV3dSVTJKdHE1aFNUcEVudjJva3VzY1VBbzYwVU1EWWRqckk1?=
+ =?utf-8?B?TkZGeEh3OWhUa2hmbkp5ZitqNzV1UlRtVERpYkdQTzRMb3V2Y0tiRTU2eTlM?=
+ =?utf-8?B?eXlVKzZUaCtWYVo0UDlwV3QyZ2QvWEVvcG1rcDFsMjU4K3F4WWJ1eldHVUVp?=
+ =?utf-8?B?V2xkUElBaW5FaTNFaHJ1Sm5wMHh4aVY4c2s4N0V1eDVndDk5aXNiSEk1U3Z2?=
+ =?utf-8?B?Uk42U2svS2dQZk8yOERHbXMwWDRnMWc0U0V3T0F1K3FJZnV3dHB2dHlBZzl3?=
+ =?utf-8?B?cEZvYnpSdmJPMXl4a3FNWHZyRHdYNEZVK3NkZmdsamNGSTRMZXJUVDRuWWFL?=
+ =?utf-8?B?TWFBNm5DRFRVQ3lRb1poTXNSV1VqUDFyVjRSUG9TeE5vcHdjdm9FaFY0bkw5?=
+ =?utf-8?B?Uy9pZDhkaFhDcXBkZTFHSkJJWHFrWlNFL20zdDFRS3NScy94SlJpUXdOVTU2?=
+ =?utf-8?B?UmY0ZmVvb09BVjBiQ3VGKzFZdzlUOEx4Zk11RjM2dnlreDlEc2l2MnNqS3Np?=
+ =?utf-8?Q?Vqm2kkV8+hdwn3E6WBUSu/3FnqcfaTwVzjKCp?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 51573776-1ee7-4fb0-d02e-08df4fc9d038
+X-MS-Exchange-CrossTenant-Network-Message-Id: d9ca64ef-24ef-4f0e-33a5-08df4fc9f8d9
 X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 16:40:31.2517
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 16:41:39.4038
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: XQh11nIY6rrZLCqnAWdSKNp+4G1G75hr/X6dOhBBav3tZAaii8JtKtbPXPkdvqXgn6XEpSFq9R5QJXK0srBDmC5egEN7z17irG0XGtxMnb8GX9Sb5YimPysNVGsf+zYu
+X-MS-Exchange-CrossTenant-UserPrincipalName: fqdvQMGAKzqyCTWgQvBLdhOYmT7xfwqs+NXRuMy9NgJNGcu6riV2wPFmipMyghCmmwASBL7nBAD3deJ+XiRvuzI78hFPHbJH/o3jHF3jbUMofR26fZdEhtPzKi+8WyNR
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS1PR04MB9455
 
-On Tue, Dec 01, 2026 at 08:32:29AM +0100, Kryštof Černý via B4 Relay wrote:
-> From: Kryštof Černý <cleverline1mc@gmail.com>
+On Tue, Dec 01, 2026 at 08:22:14AM +0100, Max Merchel wrote:
 >
-> RS-485 support is not specific to a particular UART. The rs485.yaml
-> properties describe the transceiver attached to the UART and how it is
-> wired, so a UART binding should not need to opt in to them, whether its
-> driver supports RS-485 or not.
->
-> Reference rs485.yaml from serial.yaml and drop the now redundant
-> references from the bindings that included it next to serial.yaml.
-> UART bindings that reference only serial.yaml, such as arm,pl011, now
-> accept the RS-485 properties; dtbs_check rejected
-> linux,rs485-enabled-at-boot-time on the PL011 UARTs of a BCM2711 board
-> used for RS-485.
->
-> Signed-off-by: Kryštof Černý <cleverline1mc@gmail.com>
-> ---
+> On 11/23/26 22:08, Frank Li wrote:
+> > On Thu, Nov 19, 2026 at 01:13:05PM +0100, Max Merchel wrote:
+> > > On 11/19/26 11:37, sashiko-bot@kernel.org wrote:
+> > > > Thank you for your contribution! Sashiko AI review found 1 potential
+> > > > issue to consider:
+> > > > - [Low] ARM: dts: imx6qdl-mba6: duplicate @20 unit-address in
+> > > >     nvmem-layout
+> > > > --
+> > > >
+> > > > commit b5a0ac272fe3356ca3f0ff5cbf739f7f5d760dab
+> > > > Author: Max Merchel <Max.Merchel@ew.tq-group.com>
+> > > >
+> > > > ARM: dts: imx6qdl-mba6: Add EEPROM nvmem cell for all board information
+> > > >
+> > > > This commit adds an EEPROM fixed-layout nvmem cell at offset 0x20 covering
+> > > > board information on MBa6a and MBa6b carrier boards.
+> > > >
+> > > > > diff --git a/arch/arm/boot/dts/nxp/imx/imx6qdl-mba6a.dtsi b/arch/arm/boot/dts/nxp/imx/imx6qdl-mba6a.dtsi
+> > > > > index aca320ee8f476..9b199b277c220 100644
+> > > > > --- a/arch/arm/boot/dts/nxp/imx/imx6qdl-mba6a.dtsi
+> > > > > +++ b/arch/arm/boot/dts/nxp/imx/imx6qdl-mba6a.dtsi
+> > > > > @@ -29,6 +29,10 @@ nvmem-layout {
+> > > > >    			#address-cells = <1>;
+> > > > >    			#size-cells = <1>;
+> > > > > +			board_info: board-info@20 {
+> > > > > +				reg = <0x20 0x60>;
+> > > > > +			};
+> > > > > +
+> > > > >    			mba_mac_address: mac-address@20 {
+> > > > >    				reg = <0x20 0x6>;
+> > > > >    			};
+> > > > > diff --git a/arch/arm/boot/dts/nxp/imx/imx6qdl-mba6b.dtsi b/arch/arm/boot/dts/nxp/imx/imx6qdl-mba6b.dtsi
+> > > > > index c7bbd6195fef1..517913abbc66d 100644
+> > > > > --- a/arch/arm/boot/dts/nxp/imx/imx6qdl-mba6b.dtsi
+> > > > > +++ b/arch/arm/boot/dts/nxp/imx/imx6qdl-mba6b.dtsi
+> > > > > @@ -39,6 +39,10 @@ nvmem-layout {
+> > > > >    			#address-cells = <1>;
+> > > > >    			#size-cells = <1>;
+> > > > > +			board_info: board-info@20 {
+> > > > > +				reg = <0x20 0x60>;
+> > > > > +			};
+> > > > > +
+> > > > >    			mba_mac_address: mac-address@20 {
+> > > > >    				reg = <0x20 0x6>;
+> > > > >    			};
+> > > > [Severity: Low]
+> > > > Does adding board-info@20 alongside mac-address@20 under the same
+> > > > nvmem-layout parent in both dtsi files cause duplicate unit-address dtc
+> > > > warnings?
+> > > >
+> > > > Because both enabled sibling nodes share the @20 unit-address and overlap
+> > > > at offset 0x20, building the MBa6x DTBs with W=1 or W=2 triggers
+> > > > unique_unit_address_if_enabled and unique_unit_address warnings.  Could the
+> > > > fields be defined as non-overlapping cells at their respective offsets, or
+> > > > exposed through a dedicated nvmem layout?
+> > > >
+> > > Hello,
+> > >
+> > > the MAC address is the first part of the TQ-EEPROM structure for
+> > > module/board data (MAC, serial number, type).
+> > >
+> > > The function “nvmem_get_mac_address” in “net/ethernet/eth.c” retrieves an
+> > > nvmem cell containing the MAC address and compares its length to ETH_ALEN.
+> > Can you create patch to >= ETH_ALEN? Adding new warning is not good. and it
+> > also doesn't make sense to use overlap range.
+> >
+> > Frank
+> We have discussed this internally. In our view, weakening the length check
+> in "net/ethernet/eth.c" is the wrong approach.
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Does net-dev maintainer think so?
 
-> dtbs_check rejects RS-485 properties such as
-> linux,rs485-enabled-at-boot-time on PL011 UARTs, although the driver
-> supports RS-485. As Rob suggested on v1, the properties are not specific
-> to a UART, so reference rs485.yaml from serial.yaml instead of from the
-> individual bindings. Thanks for the suggestion.
->
-> An AI assistant (Claude) helped write the commit message and this
-> cover letter, following the commit-message, find-fixes and stable-tag
-> skills from Sasha Levin's agents branch
-> (git://git.kernel.org/pub/scm/linux/kernel/git/sashal/linux.git agents,
-> d8d07dd58c62).
-> ---
-> Changes in v2:
-> - Reference rs485.yaml from serial.yaml instead of pl011.yaml and drop
->   the now redundant references from the other serial bindings (Rob)
-> - v1 subject was "dt-bindings: serial: pl011: Reference rs485.yaml"
-> - Drop the Fixes tag
-> - Link to v1: https://patch.msgid.link/20261121-pl011-rs485-v1-1-0d18008f4a12@gmail.com
-> ---
->  Documentation/devicetree/bindings/serial/8250_omap.yaml        | 1 -
->  Documentation/devicetree/bindings/serial/atmel,at91-usart.yaml | 1 -
->  Documentation/devicetree/bindings/serial/cdns,uart.yaml        | 1 -
->  Documentation/devicetree/bindings/serial/fsl-imx-uart.yaml     | 1 -
->  Documentation/devicetree/bindings/serial/fsl-lpuart.yaml       | 1 -
->  Documentation/devicetree/bindings/serial/maxim,max310x.yaml    | 2 --
->  Documentation/devicetree/bindings/serial/nxp,sc16is7xx.yaml    | 1 -
->  Documentation/devicetree/bindings/serial/serial.yaml           | 2 ++
->  Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml | 1 -
->  Documentation/devicetree/bindings/serial/st,stm32-uart.yaml    | 1 -
->  10 files changed, 2 insertions(+), 10 deletions(-)
->
-> diff --git a/Documentation/devicetree/bindings/serial/8250_omap.yaml b/Documentation/devicetree/bindings/serial/8250_omap.yaml
-> index aabacca2b2fa6..b3c1596873349 100644
-> --- a/Documentation/devicetree/bindings/serial/8250_omap.yaml
-> +++ b/Documentation/devicetree/bindings/serial/8250_omap.yaml
-> @@ -11,7 +11,6 @@ maintainers:
->
->  allOf:
->    - $ref: /schemas/serial/serial.yaml#
-> -  - $ref: /schemas/serial/rs485.yaml#
->
->  properties:
->    compatible:
-> diff --git a/Documentation/devicetree/bindings/serial/atmel,at91-usart.yaml b/Documentation/devicetree/bindings/serial/atmel,at91-usart.yaml
-> index 375cd50bc5cca..efc9cfc586ae0 100644
-> --- a/Documentation/devicetree/bindings/serial/atmel,at91-usart.yaml
-> +++ b/Documentation/devicetree/bindings/serial/atmel,at91-usart.yaml
-> @@ -127,7 +127,6 @@ allOf:
->      else:
->        allOf:
->          - $ref: /schemas/serial/serial.yaml#
-> -        - $ref: /schemas/serial/rs485.yaml#
->
->  unevaluatedProperties: false
->
-> diff --git a/Documentation/devicetree/bindings/serial/cdns,uart.yaml b/Documentation/devicetree/bindings/serial/cdns,uart.yaml
-> index 11292de42c67b..3c90c71fdb26f 100644
-> --- a/Documentation/devicetree/bindings/serial/cdns,uart.yaml
-> +++ b/Documentation/devicetree/bindings/serial/cdns,uart.yaml
-> @@ -60,7 +60,6 @@ required:
->
->  allOf:
->    - $ref: serial.yaml#
-> -  - $ref: rs485.yaml#
->    - if:
->        properties:
->          compatible:
-> diff --git a/Documentation/devicetree/bindings/serial/fsl-imx-uart.yaml b/Documentation/devicetree/bindings/serial/fsl-imx-uart.yaml
-> index 9c6dc16f88a6f..3d66fd55f645a 100644
-> --- a/Documentation/devicetree/bindings/serial/fsl-imx-uart.yaml
-> +++ b/Documentation/devicetree/bindings/serial/fsl-imx-uart.yaml
-> @@ -112,7 +112,6 @@ required:
->
->  allOf:
->    - $ref: serial.yaml#
-> -  - $ref: rs485.yaml#
->
->    - if:
->        properties:
-> diff --git a/Documentation/devicetree/bindings/serial/fsl-lpuart.yaml b/Documentation/devicetree/bindings/serial/fsl-lpuart.yaml
-> index c42261b5a80a8..6e1cd91ddd015 100644
-> --- a/Documentation/devicetree/bindings/serial/fsl-lpuart.yaml
-> +++ b/Documentation/devicetree/bindings/serial/fsl-lpuart.yaml
-> @@ -10,7 +10,6 @@ maintainers:
->    - Fugang Duan <fugang.duan@nxp.com>
->
->  allOf:
-> -  - $ref: rs485.yaml#
->    - $ref: serial.yaml#
->
->  properties:
-> diff --git a/Documentation/devicetree/bindings/serial/maxim,max310x.yaml b/Documentation/devicetree/bindings/serial/maxim,max310x.yaml
-> index e598dda4d13f5..efa7127c6e73b 100644
-> --- a/Documentation/devicetree/bindings/serial/maxim,max310x.yaml
-> +++ b/Documentation/devicetree/bindings/serial/maxim,max310x.yaml
-> @@ -67,7 +67,6 @@ allOf:
->      then:
->        allOf:
->          - $ref: /schemas/serial/serial.yaml#
-> -        - $ref: /schemas/serial/rs485.yaml#
->
->    - if:
->        properties:
-> @@ -88,7 +87,6 @@ allOf:
->            description: A single UART channel of the chip.
->            allOf:
->              - $ref: /schemas/serial/serial.yaml#
-> -            - $ref: /schemas/serial/rs485.yaml#
->            properties:
->              reg:
->                description: UART channel number on the chip.
-> diff --git a/Documentation/devicetree/bindings/serial/nxp,sc16is7xx.yaml b/Documentation/devicetree/bindings/serial/nxp,sc16is7xx.yaml
-> index ab39b95dae402..880f7adefd1aa 100644
-> --- a/Documentation/devicetree/bindings/serial/nxp,sc16is7xx.yaml
-> +++ b/Documentation/devicetree/bindings/serial/nxp,sc16is7xx.yaml
-> @@ -82,7 +82,6 @@ required:
->  allOf:
->    - $ref: /schemas/spi/spi-peripheral-props.yaml#
->    - $ref: /schemas/serial/serial.yaml#
-> -  - $ref: /schemas/serial/rs485.yaml#
->
->  oneOf:
->    - required:
-> diff --git a/Documentation/devicetree/bindings/serial/serial.yaml b/Documentation/devicetree/bindings/serial/serial.yaml
-> index 96eb1de8771e9..ca62b3a606ed3 100644
-> --- a/Documentation/devicetree/bindings/serial/serial.yaml
-> +++ b/Documentation/devicetree/bindings/serial/serial.yaml
-> @@ -19,6 +19,8 @@ description:
->    where N is the port number (non-negative decimal integer) as printed on the
->    label next to the physical port.
->
-> +$ref: rs485.yaml#
-> +
->  properties:
->    $nodename:
->      pattern: "^serial(@.*)?$"
-> diff --git a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-> index e2ca126d58ba8..f669262f81521 100644
-> --- a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-> +++ b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-> @@ -11,7 +11,6 @@ maintainers:
->
->  allOf:
->    - $ref: serial.yaml#
-> -  - $ref: rs485.yaml#
->
->    - if:
->        properties:
-> diff --git a/Documentation/devicetree/bindings/serial/st,stm32-uart.yaml b/Documentation/devicetree/bindings/serial/st,stm32-uart.yaml
-> index 2ed526139269c..6f5598d139c77 100644
-> --- a/Documentation/devicetree/bindings/serial/st,stm32-uart.yaml
-> +++ b/Documentation/devicetree/bindings/serial/st,stm32-uart.yaml
-> @@ -78,7 +78,6 @@ properties:
->      maxItems: 2
->
->  allOf:
-> -  - $ref: rs485.yaml#
->    - $ref: serial.yaml#
->    - if:
->        required:
->
-> ---
-> base-commit: 909ef7a9a30fa139e69e555e3606680f5cca7726
-> change-id: 20261121-pl011-rs485-6e5113a8faad
->
-> Best regards,
-> --
-> Kryštof Černý <cleverline1mc@gmail.com>
->
->
->
+Frank
