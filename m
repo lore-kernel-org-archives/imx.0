@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796120641;
-	b=Ou/4yBrxojCFo/0RfuntF6wIM8cFWm0ew1obvHXDTNTtRM6Uvd0aSRHuBOmVz8o68K5j
-	 QRNFgR9scG9ZY0H0iQv2k+oGuyeu2PGWfA+0MXctfGzC14cmF+1x/DfAtrLKQmdrIm9e7
-	 DwjROsci04R2381bw8xoVLjadHmvUjRYhe4+r+6dkc9XFEN3Q+lBbUAQAJS7knMTSRqBz
-	 awoV5M7YTMK2k8t+IQ3lPdrfe3kY5PvjDkzLKTDNCK/xAovrGtywxLAt7jVFvl/BoZQNH
-	 oqtZw8vcZZKNUHObxLA2uKL5YlABch0f1qBgTsa9N/xstFnO68JIAVLsNm5vNFxp7Tg==
+	t=1796121041;
+	b=p+XuykAllAjh+Cxx1A2XSWAnZnbyDdYCPjJXkwLPggXfp6Aa7eHy1gNcT607+mepKM+2
+	 oiwuxd3cQ0ArYifnwzJyeOK/JZJVIAgNf2vVIsu/ntBg3XKmmbpprP7MRBlWbf4blhy9F
+	 24DWTY42puvvrLVNdo7UxAV0zcp2JNc3POyFwkIDLKLtAsYLTBS8aDdRExAlsGtm4OJOh
+	 ZEF2+fFOyCgSMbaFnebxSm1AwJ012rkL7Z1sN4Tld6AsRogHvu4tbtqs50CRkjIDxnRXq
+	 +1Cdq+JuRYK7fMhXkQkRzviuG/T2lhTo1K0bAat0Wwo3r/sOg5m/PULL7N1o5G6tY8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796120641;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796121041;
 	h=Received:DKIM-Signature:Message-ID:Date:From:To:Subject:In-Reply-To:
 	 References:Cc:Content-Transfer-Encoding;
-	bh=txPs4jkcYOWtGvJFLmAScozHHTtE8xuM2UqmYCNI/l0=;
-	b=MrpJTSAJe87wuEx2anrSyGb0OraHU1uZT1aM4fX/8yyjuioRuoZ3CxlGiUDvSB2PlWVO
-	 paSJCPRa68pr/2hC9IYcaDSLlPn8NbhDwtOWNrwG8AlmqTnoFiKSbTPbNT7Upc34pk5+Q
-	 qWi4PN3mjvYLFpMloEmD7hIJDGrrSHBLPHzWshN9G+tmrdHXcvEz9+AsL9lW5QPPyBt2W
-	 uPEyF8GRnTxrrfAfp2B2it/2UEaumoXn8beNibZbgVMQXBSFpRgICpSp1kQedV+MWtUEF
-	 P905WJGVe8M4PpCihI9H2drIpGo+TuiLpUrUMCkFObdeByv4lfl2E09ks2jsfgYL1hw==
+	bh=H5UyT9sGoK/Eh6JLRnbKpqkY58YoVV2EsD7OP0mJF4I=;
+	b=AxHG1cKQRZPrWIt3SaBCjzp0QEanHs2qfeVVfxOu74ouMqOrvlA/1JzfLqFE9G0t7t2C
+	 JXuRvWcCItetucP7yCXiSFA030SpJItYCyusl5mcvAIonBXIT7Pr+KRom3XoC04obT/27
+	 8Mxo+s+YKt2VHUBgXUN0ETpwCY+/awtLNk42ozQbW7L/5T2xi26ERydI2r2aTEjXGKdIp
+	 xkQg9sV5KzXv92DKrdYjt7HtS3yuhS8wbiCCeBwsuf0GURzzXH5EiXDCRejO0EyDojRJP
+	 NPsEVMrS9OY5cQrVzoBtipm4C2fWpqQWQJ9BiTlF6tzcCSiV2TjBEj76Fkf0Zio5bzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9U8jja0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q0EDtDP3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E829606A320;
-	Tue,  1 Dec 2026 10:24:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF236606A320;
+	Tue,  1 Dec 2026 10:30:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9U8jja0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C3C61F00893;
-	Tue,  1 Dec 2026 10:24:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q0EDtDP3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED0BC1F00893;
+	Tue,  1 Dec 2026 10:30:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796120641;
-	bh=txPs4jkcYOWtGvJFLmAScozHHTtE8xuM2UqmYCNI/l0=;
+	s=k20260515; t=1796121041;
+	bh=H5UyT9sGoK/Eh6JLRnbKpqkY58YoVV2EsD7OP0mJF4I=;
 	h=Date:From:To:Subject:In-Reply-To:References:Cc;
-	b=l9U8jja0ymKxpDuisIhzwUATE/P78HbqjjLMivOyl+wBYg93M206aR1PH8nyRskVN
-	 a+91tq7KK3nrIV3X173Di+Ekl+CD9igHuZYcnXdtsKT6s94Rg1ytsDTlj5iLWqThqX
-	 rs1+IdL7JYZ2nsLEHdRy483NfDmjeyERX1LjcbfvYsAmOZs1VJNpSxk5Fq6cZfmEIU
-	 EI8wmi0rPj12Ng3y1ANpF60s/FLJ8ZG9fePTIPVYrtVtAWkPF9ToLCUqvsxQjhevIR
-	 tKUouMncdrZVUbUh2Agna6rV5zwV8LgEPb1cNEFQNAKymjN+VjkFrKSQNmJGna6j96
-	 5Rj5Lcd32SzGw==
-Message-ID: <5b6e8e55b61644fef9a9fe972b06415e@kernel.org>
-Date: Tue, 01 Dec 2026 10:23:58 +0000
+	b=Q0EDtDP3gxD4XTy9bmHcaEFyplYiiT7CF/PoKJNL2EF02HOhW1BMblsHXnVqEmwZI
+	 pMAlUXl5C1Nr1NjRv5eer6w0ViZxx/np0K8hKlsFA3mtyly4o994Yztmu1Rh5yBSPK
+	 jkCjc1YJuedWb3kGG18ipD+sBGm9MnSJWjWybwyyCSmvp0Z8SrHkZwSysisBcvDMua
+	 Be7572AMkiiY81GqBSQ1+KYEVp6nvtiHu2qrWD+VnGa9dF3fEsVtue0V7EiNJPKEwU
+	 SsxBfEaYJWBTNQ7Vh3NLPi9KChVD40s9TRZY66cFLT711flldT9OPj0R8SwTopEUJf
+	 ud8ZKANOM1Q5A==
+Message-ID: <436ee5cc06367a432aec060163516d1e@kernel.org>
+Date: Tue, 01 Dec 2026 10:30:38 +0000
 From: "Maxime Ripard" <mripard@kernel.org>
 To: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-Subject: Re: [PATCH v4 14/32] drm/bridge: ti-sn65dsi86: protect device
- resources on unplug
-In-Reply-To: <20261125-drm-bridge-hotplug-v4-14-822722850492@bootlin.com>
-References: <20261125-drm-bridge-hotplug-v4-14-822722850492@bootlin.com>
+Subject: Re: [PATCH v4 08/32] drm/display: bridge-connector: hoist error
+ management to common code
+In-Reply-To: <20261125-drm-bridge-hotplug-v4-8-822722850492@bootlin.com>
+References: <20261125-drm-bridge-hotplug-v4-8-822722850492@bootlin.com>
 Cc: dri-devel@lists.freedesktop.org, imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, "Andrzej
  Hajda" <andrzej.hajda@intel.com>, "David Airlie" <airlied@gmail.com>, "Dmitry
  Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>, "Douglas Anderson" <dianders@chromium.org>, "Fabio
@@ -61,7 +61,7 @@ Cc: dri-devel@lists.freedesktop.org, imx@lists.linux.dev, linux-arm-kernel@lists
  Foss" <rfoss@kernel.org>, "Sascha Hauer" <s.hauer@pengutronix.de>, "Simona
  Vetter" <simona@ffwll.ch>, "Stefan Agner" <stefan@agner.ch>, "Thomas
  Petazzoni" <thomas.petazzoni@bootlin.com>, "Thomas Zimmermann" <tzimmermann@suse.de>
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -71,14 +71,11 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 
-On Wed, 25 Nov 2026 18:50:27 +0100, Luca Ceresoli wrote:
-> To support hot-unplug of this bridge we need to protect access to device
-> resources in case device removal happens concurrently to other code.
->=20
-> Some care is needed for the case when drm_bridge_unplug() happens before
-> ti_sn_bridge_atomic_post_disable(), so the latter cannot release supplier
->=20
-> [ ... ]
+On Wed, 25 Nov 2026 18:50:21 +0100, Luca Ceresoli wrote:
+> In prepataion to add more error management code common to the HDMI and
+> non-HDMI branches, move error management to be common to both cases.
+> 
+> Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 
 Acked-by: Maxime Ripard <mripard@kernel.org>
 
