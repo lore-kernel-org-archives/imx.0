@@ -1,96 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213187;
-	b=DrWf8iMgnVF+6SGkx+OCtMtw9n11a8TYGcPBGhOvsTbIT1tqAaHrCkckq1JMwhCPWkUr
-	 0nnB9JzMC3OqYbBQPDE+lC5ViELvAA5M+mVRpzS/gFnKU5fxkE0Cep1it4szq9/9hC52q
-	 JAln2uSnu1UFs5e3RWWj2tGi6sCHUw7QThI2DY8DxOeSbYbosyTJoKSK9OiqY7K2e2D3w
-	 lx0Tlx4jWCWolc9fVIyZhq3vpClG6aqVtHDwiaQ7bB/iPyNqkl9GyP6vpYFWA/JsXasT6
-	 DzBR93FbQ8HzL5xQ/WgLqwmnQgej0w1uti0npGkxySCgF/mJzQQG4+mJnFM8UYuaz2A==
+	t=1796213354;
+	b=2hFWjKqWq1VDDuYUKtryolM+hl5m75kGLdLRitbDipparwbbiYUZattMF+UOoQZ4Bp40
+	 HfzWoxuNu/LWotopFfBd4GITeMmh485szVlTFtbwphFHNhP/7zi/entgsrV9hToCWPT3l
+	 pTgxeuRhy5Z/XPV7K5G5W41fTTwPtMIshLa2j+tojo3g+08ZRkDM2x52RvsHPl3FCrsih
+	 b4Ttw0ih0rqh2Gig7NXq9f75rURGET+GX0ZJGCxTzgXgu1TyUwwGNfiWtHNAhVGvKI0di
+	 iFD1D5ylhWhMq8ttLWAE6b5N/4XHHknjvt8xePPnL+TVp9Xn5lYo/Juq09O3qRxaQnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213187;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=Ao2xVS3ur3mCwTkavXXyz/+1/qPySnjrq8ZgI/L+G3g=;
-	b=Q1/A9qtITM8iMDkHT7uKNsj4E68BlqK8Uj8no4IDcF6jXeJ95wQhpvJQSP163m0vDJRK
-	 KYEa5w78x/AkSAflwNPSlq3KC0luTQBTCMameIyqhXPf6C2bmL05PJt9uPn9srCcLDKVS
-	 WqgmvPX9YHWctdvaxrGvdijAXiOzXwwAPugmf7XAKLbfDoYndWgB4FLNvL4ZwT4hC6ZBR
-	 HORMds1/LQdLYftXHcKoY/xnPJh6fFrGOxH8AAczcvH+QWTEU/norwCDV9dzqVUn4kF9T
-	 leta5Kj7vOu7i5DjGmuTJoKTJ91mK/BkhaJaYzMdfyFrZKwM7ekIPylEavHQkqdgiaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213354;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=cmey/v9f87MlyCYszzshKkGR1apDg2INI2bVktJJuuc=;
+	b=oetxIo8CYIA++SrRNsbCIZN4MFO525GSpHycHgWzDj10QOVOX/odRWiIA37TPptEP3Pe
+	 bouPBToB9J1JJk98AgudGY9KsqtVECsZpWS6f2OJX+LT3a+uHx/r+62EPLoRntK9oINhf
+	 ZdM01zTbmXmfUVo0V4+hwQ12feQXGo48/9epKIubcors5B4INNv2zr57cXoUcJjghg6XO
+	 7lvzGk6p3vH8hpJ0UhR53ikeaIUzNR8uKPmH+mxybsBFWMHZRSYjb0cTLtzn70ZU+kUha
+	 s9/KtIXFzuN4dgEM6c+kI7Y2/cBc6y4clTyIjXO3L0uutpVC3lTYo2w55M4EBanB9+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="Uq9Sy6/x";
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F94WYKmK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7529E606A32F
-	for <imx@lists.linux.dev>; Wed,  2 Dec 2026 12:06:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7529E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64FD4606A336;
+	Wed,  2 Dec 2026 12:09:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Uq9Sy6/x
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id E7C6CC2AC48;
-	Wed,  2 Dec 2026 12:06:34 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id B0A4D6075F;
-	Wed,  2 Dec 2026 12:06:23 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 977F411EA0F0C;
-	Wed, 02 Dec 2026 13:05:59 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796213176; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=Ao2xVS3ur3mCwTkavXXyz/+1/qPySnjrq8ZgI/L+G3g=;
-	b=Uq9Sy6/xxagTmrxtXuvPfAaka8IUPUAuIjDHWeO77Qit1tfDXvBQ/rNlJxBZNgpN5SSx+u
-	rgLqnRJoNWOKrb8WlJWfUmAspEELhnGKqpkurASwKNtIi0FLLas+TOFqxsfqAdtmedw4eS
-	Cen/0OC0jVkjOwaTLzTMO9dayVIzyLccfQt9MTFOI9yBMLDjJmxpgT1UwlJI0ainFfUkAn
-	/E4jG9Fp3UuwgW925KVZxGGPNVgoPlL0CO0GZELJ9MJcuiSd1f55mp8886BjhiLm0TzZ1l
-	K38yTY5kIYB6KIy8/BsJRgXkzGtpIgvbsDnaoK+WMWCg0BGt0FgupmluS264Ng==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Bough Chen <haibo.chen@oss.nxp.com>
-Cc: sashiko-reviews@lists.linux.dev,  Mark Brown <broonie@kernel.org>,
-  Liang Yang <liang.yang@amlogic.com>,  Feng Chen <feng.chen@amlogic.com>,
-  Xianwei Zhao <xianwei.zhao@amlogic.com>,  Han Xu <han.xu@nxp.com>,  Conor
- Dooley <conor.dooley@microchip.com>,  Valentina Fernandez
- <valentina.fernandezalanis@microchip.com>,  Daire McNamara
- <daire.mcnamara@microchip.com>,  Haibo Chen <haibo.chen@nxp.com>,  Jyan
- Chou <jyanchou@realtek.com>,  Yu-Chun Lin <eleanor.lin@realtek.com>,
-  Maxime Coquelin <mcoquelin.stm32@gmail.com>,  Alexandre Torgue
- <alexandre.torgue@foss.st.com>,  Pratyush Yadav <pratyush@kernel.org>,
-  Michael Walle <mwalle@kernel.org>,  Takahiro Kuwano
- <takahiro.kuwano@infineon.com>,  Richard Weinberger <richard@nod.at>,
-  Vignesh Raghavendra <vigneshr@ti.com>,  Tudor Ambarus
- <tudor.ambarus@linaro.org>,  Steven Rostedt <rostedt@goodmis.org>,  Masami
- Hiramatsu <mhiramat@kernel.org>,  Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>,  Nicolas Ferre
- <nicolas.ferre@microchip.com>,  Alexandre Belloni
- <alexandre.belloni@bootlin.com>,  Claudiu Beznea
- <claudiu.beznea@tuxon.dev>,  Matthias Brugger <matthias.bgg@gmail.com>,
-  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-  Yogesh Gaur <yogeshgaur.83@gmail.com>,  Chris Packham
- <chris.packham@alliedtelesis.co.nz>,  Jonathan =?utf-8?Q?Neusch=C3=A4fer?=
- <j.neuschaefer@gmx.net>,  Michal Simek <michal.simek@amd.com>,  Thomas
- Petazzoni <thomas.petazzoni@bootlin.com>,  Alvin Zhou
- <alvinzhou@mxic.com.tw>,  Cheng Ming Lin <chengminglin@mxic.com.tw>,
-  linux-amlogic@lists.infradead.org,  imx@lists.linux.dev,
-  linux-stm32@st-md-mailman.stormreply.com,  linux-mtd@lists.infradead.org,
-  linux-trace-kernel@vger.kernel.org,  Frank.Li@kernel.org,
-  neil.armstrong@linaro.org
-Subject: Re: [PATCH RFC v2 22/35] spi: nxp-xspi: Reject mixed DTR modes
-In-Reply-To: <20261130132047.igchvhjuku6hp3bq@shlinux89> (Bough Chen's message
-	of "Mon, 30 Nov 2026 21:20:47 +0800")
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
-	<20261127-macronix-upstreaming-spi-mem-cycles-v2-22-5c93f5e5d630@bootlin.com>
-	<sashiko-outbox-237651@kernel.org>
-	<20261130132047.igchvhjuku6hp3bq@shlinux89>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Wed, 02 Dec 2026 13:05:58 +0100
-Message-ID: <87jylrnazd.fsf@bootlin.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F94WYKmK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 669BC1F0089F;
+	Wed,  2 Dec 2026 12:09:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796213353;
+	bh=cmey/v9f87MlyCYszzshKkGR1apDg2INI2bVktJJuuc=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=F94WYKmKo/rLeFLjJw8RDSG6mRcKZB1UUN9JnfbnCN8jHsDqoZA0sRjk/5IVYySqY
+	 Pk+II3UzlJsSA7yxxXZqPdqYgBfCxb8DZDg63oZBsn3covzp0dLEGK9ZuzcI0WX3cE
+	 t1qGeVB54Numn1kpuwrSe5K2sdX0GjfS4xB/ShNDk9yskCIn+wU5gE0F3+vH2Agf8S
+	 Vu2Q2sKaSSPx/F4OSleNf6LCrNABxFkF/4y6Kw6d0TL/CWHIAgyWg/95hC40AiOlGR
+	 2Ce89BeRnu7iLDSOsLIK3XY8EHbK16QsOnHcpL0QUIcTLFdyPSvm7dCZMlmceL6Air
+	 xQZRaFCrfTqrA==
+From: Mattijs Korpershoek <mkorpershoek@kernel.org>
+To: Xu Yang <xu.yang_2@nxp.com>, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, Frank.Li@nxp.com, s.hauer@pengutronix.de,
+ kernel@pengutronix.de, festevam@gmail.com
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ jun.li@nxp.com
+Subject: Re: [PATCH v2 2/6] arm64: dts: imx8mp: switch usb controller to
+ flattened model
+In-Reply-To: <20260427082728.3641872-2-xu.yang_2@nxp.com>
+References: <20260427082728.3641872-1-xu.yang_2@nxp.com>
+ <20260427082728.3641872-2-xu.yang_2@nxp.com>
+Date: Wed, 02 Dec 2026 13:09:11 +0100
+Message-ID: <xhkdbcxrj51g8.fsf@mkorpers-koolstof.csb>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -100,88 +62,105 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain
 
-On 30/11/2026 at 21:20:47 +08, Bough Chen <haibo.chen@oss.nxp.com> wrote:
+Hi Xu,
 
-> On Fri, Nov 27, 2026 at 02:58:51PM +0000, sashiko-bot@kernel.org wrote:
->> Thank you for your contribution! Sashiko AI review found 1 potential
->> issue to consider:
->> - [Medium] spi: nxp-xspi: inconsistent DTR detection in
->>   nxp_xspi_supports_op()
->> --
->>=20
->> commit ce8d7a3ff5fbe9ec51a6d3a172d4b7891aaf62c1
->> Author: Miquel Raynal <miquel.raynal@bootlin.com>
->>=20
->> spi: nxp-xspi: Reject mixed DTR modes
->>=20
->> This commit updates nxp_xspi_supports_op() to reject SPI memory operatio=
-ns
->> that mix DTR and SDR phases.
->>=20
->> > diff --git a/drivers/spi/spi-nxp-xspi.c b/drivers/spi/spi-nxp-xspi.c
->> > index ccd00c744d186..f2a847b5fd27d 100644
->> > --- a/drivers/spi/spi-nxp-xspi.c
->> > +++ b/drivers/spi/spi-nxp-xspi.c
->> > @@ -385,8 +385,18 @@ static bool nxp_xspi_supports_op(struct spi_mem *=
-mem,
->> >  				 const struct spi_mem_op *op)
->> >  {
->> >  	struct nxp_xspi *xspi =3D spi_controller_get_devdata(mem->spi->contr=
-oller);
->> > +	bool all_true, all_false;
->> >  	int ret;
->> >=20=20
->> > +	all_true =3D op->cmd.dtr &&
->> > +		   (!op->addr.nbytes || op->addr.dtr) &&
->> > +		   (!op->data.nbytes || op->data.dtr);
->> > +
->> > +	all_false =3D !op->cmd.dtr && !op->addr.dtr && !op->data.dtr;
->> > +
->> > +	if (!all_true && !all_false)
->> > +		return false;
->>=20
->> [Severity: Medium]
->> Does this DTR check match how nxp_xspi_select_mem() detects DTR operatio=
-ns
->> and how the dummy phase is validated?
->>=20
->> In nxp_xspi_select_mem(), op_is_dtr requires dtr to be set on all four
->> phases unconditionally:
->>=20
->> drivers/spi/spi-nxp-xspi.c:nxp_xspi_select_mem() {
->>     ...
->> 	/* xspi only support one DTR mode: 8D-8D-8D */
->> 	bool op_is_dtr =3D op->cmd.dtr && op->addr.dtr && op->dummy.dtr && op->=
-data.dtr;
->>     ...
->> }
->>=20
->> Standard Octal DTR templates that omit an address, dummy, or data phase
->> (such as SPINAND_PROG_LOAD_8D_8D_8D_OP or SPINAND_WR_EN_8D_0_0_OP) leave
->> dtr as false on the unused phase via SPI_MEM_OP_NO_DUMMY,
->> SPI_MEM_OP_NO_ADDR, or SPI_MEM_OP_NO_DATA.  Those operations pass
->> all_true here, and nxp_xspi_prepare_lut() emits DDR LUT instructions for
->> the active phases, but nxp_xspi_select_mem() evaluates op_is_dtr as false
->> and calls nxp_xspi_disable_ddr().
+Thank you for the patch.
+
+On Mon, Apr 27, 2026 at 16:27, Xu Yang <xu.yang_2@nxp.com> wrote:
+
+> Switch to use flattened model for all USB controllers. To enable USB
+> controllers with restricted DMA access range to work correctly, add a
+> simple-bus to constrain the DMA address.
 >
-> This is a really good catch. I double check the spi nor, for spi nor WR_E=
-N,
-> it is 8D-0D-0D-0D, add.dtr, dummy.dtr and data.dtr are all true.
-> xspi and fspi do not run any OCT DTR spi-nand before, so the bool op_is_d=
-tr
-> maybe not correct.
-> Can we just change the spi nand to align with spi nor?
+> Note:
+>   This changes the USB controller compatible string from "fsl,imx8mp-dwc3"
+>   to "nxp,imx8mp-dwc3". This requires a kernel with CONFIG_USB_DWC3_IMX
+>   enabled; otherwise, the new DTB will not be compatible with older one.
+>   See commit 76fc9452a6bf ("usb: dwc3: introduce flatten model driver of
+>   i.MX Soc")
+>
+> Signed-off-by: Xu Yang <xu.yang_2@nxp.com>
 
-While I agree there is a problem, I don't really like this proposal. If
-there is (for exemple) no address phase, I do not expect any settings to
-be set for this phase. Forcing DTR=3Dtrue there seems the wrong way to
-tackle the problem. Either the driver shall be fixed (for not evaluating
-op_is_dtr as false) or supports_op() shall return false in some well
-crafted conditions.
+I've tested this on linux-next (next-20261130).
+I've applied patch 1/6 and 2/6.
 
-Thanks,
-Miqu=C3=A8l
+On my toradex Verdin iMX8M Plus
+(freescale/imx8mp-verdin-nonwifi-ivy.dtb), I can list usb devices:
+
+[root@localhost ~]# uname -a
+Linux localhost 7.4.0-rc5-next-20261130+ #1 SMP PREEMPT_RT Wed Dec  2 10:42:27 CET 2026 aarch64 GNU/Linux
+
+[root@localhost ~]# lsusb
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 001 Device 002: ID 04b4:6502 Cypress Semiconductor Corp. CY4609
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 002 Device 002: ID 04b4:6500 Cypress Semiconductor Corp.
+
+We can see that the new flatten driver is used:
+[root@localhost ~]# lsmod   | grep dwc3
+dwc3_imx               20480  1
+dwc3                  221184  1 dwc3_imx
+udc_core               90112  1 dwc3
+
+So:
+Tested-by: Mattijs Korpershoek <mkorpershoek@kernel.org>
+
+Some review questions below:
+
+>
+> ---
+> Changes in v2:
+>  - add note in the commit message
+> ---
+>  arch/arm64/boot/dts/freescale/imx8mp.dtsi | 113 ++++++++++------------
+>  1 file changed, 52 insertions(+), 61 deletions(-)
+>
+> diff --git a/arch/arm64/boot/dts/freescale/imx8mp.dtsi b/arch/arm64/boot/dts/freescale/imx8mp.dtsi
+> index cc0246a9c003..8b3aab14ccf1 100644
+> --- a/arch/arm64/boot/dts/freescale/imx8mp.dtsi
+> +++ b/arch/arm64/boot/dts/freescale/imx8mp.dtsi
+> @@ -2229,67 +2229,6 @@ hdmi_tx_phy: phy@32fdff00 {
+>  			};
+>  		};
+>  
+
+[...]
+
+> -				phy-names = "usb2-phy", "usb3-phy";
+> -				snps,gfladj-refclk-lpm-sel-quirk;
+> -				snps,parkmode-disable-ss-quirk;
+> -			};
+> -		};
+> -
+>  		pcie0: pcie: pcie@33800000 {
+>  			compatible = "fsl,imx8mp-pcie";
+>  			reg = <0x33800000 0x400000>, <0x1ff00000 0x80000>;
+> @@ -2390,6 +2329,58 @@ gpu2d: gpu@38008000 {
+>  			power-domains = <&pgc_gpu2d>;
+>  		};
+>  
+> +		bus@38100000 {
+
+Why do we need an unit address here (the @38100000 part)?
+For the imx95 equivalent, we don't have this (it's hsio-bus instead)
+
+Looking at the commit history, adding the unit seems to add a warning
+and it was explicitely fixed by Frank via
+commit f49ad4b40070 ("arm64: dts: imx95: rename bus@4c100000 to hsio-bus")
+
+Can we do the same here?
+
+With that fixed:
+
+Reviewed-by: Mattijs Korpershoek <mkorpershoek@kernel.org>
+
+> +			compatible = "simple-bus";
+> +			#address-cells = <1>;
+> +			#size-cells = <1>;
+> +			dma-ranges = <0x40000000 0x40000000 0xc0000000>;
+> +			ranges;
+> +
+
+[...]
