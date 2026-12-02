@@ -1,58 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.38.245.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213354;
-	b=2hFWjKqWq1VDDuYUKtryolM+hl5m75kGLdLRitbDipparwbbiYUZattMF+UOoQZ4Bp40
-	 HfzWoxuNu/LWotopFfBd4GITeMmh485szVlTFtbwphFHNhP/7zi/entgsrV9hToCWPT3l
-	 pTgxeuRhy5Z/XPV7K5G5W41fTTwPtMIshLa2j+tojo3g+08ZRkDM2x52RvsHPl3FCrsih
-	 b4Ttw0ih0rqh2Gig7NXq9f75rURGET+GX0ZJGCxTzgXgu1TyUwwGNfiWtHNAhVGvKI0di
-	 iFD1D5ylhWhMq8ttLWAE6b5N/4XHHknjvt8xePPnL+TVp9Xn5lYo/Juq09O3qRxaQnQ==
+	t=1796213564;
+	b=IQBg0oO8U0nJw60GIh59ESqV2h5HQV4X1IpfhAZFWNT35BnBOf355aCmz/AaMrRnk1ar
+	 lW5O9S+R/GMoBOWfa2Ti7rZ88w7wH8AmaJ+DG190NRk8mSXLP5HTcGdNnh0CF6gOn1olt
+	 Kk4NYYm7ZytAcYu3+aoFFARja2CwUS4Z6bH9FmlhzJqYLSOlKIM6KqFdsnwPUkTmglpVU
+	 sjj+pIsmsvL+FHguO0a887/Rln9wWjWWKvE3L17AdVZPKbNWmF3S4Ai0WFaSBFEGMlHAQ
+	 o+JX8mUmCemGuYWi9LW/mMGXlo0CyJ+crUcVUAogg6i1SGAuWC2sLjnFy9kGqM8bMWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213354;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=cmey/v9f87MlyCYszzshKkGR1apDg2INI2bVktJJuuc=;
-	b=oetxIo8CYIA++SrRNsbCIZN4MFO525GSpHycHgWzDj10QOVOX/odRWiIA37TPptEP3Pe
-	 bouPBToB9J1JJk98AgudGY9KsqtVECsZpWS6f2OJX+LT3a+uHx/r+62EPLoRntK9oINhf
-	 ZdM01zTbmXmfUVo0V4+hwQ12feQXGo48/9epKIubcors5B4INNv2zr57cXoUcJjghg6XO
-	 7lvzGk6p3vH8hpJ0UhR53ikeaIUzNR8uKPmH+mxybsBFWMHZRSYjb0cTLtzn70ZU+kUha
-	 s9/KtIXFzuN4dgEM6c+kI7Y2/cBc6y4clTyIjXO3L0uutpVC3lTYo2w55M4EBanB9+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213564;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=LQQZh/mJAQUUYD57TWmcE2TxeovinXrq15Xl7L1sucY=;
+	b=QXZgGHVSEUvw3KF+BUcmmzLqkcVoWhhmhDXV+e3rsg/FnnDqb/XruL55jVtWfgtOTTCE
+	 uqxI/6KxyOLt8XgGHcmL8XLz2RaILEaFFLVOKvZFOFV8RaOk3VeiXI0oJLaD9KVIfwLmR
+	 Nxbz3aW26Yttgq5H4JDeJDi8NcH9qfYOP7xi9i/9A9Go5rl5NKifWGv/PojjtVJOU9I9g
+	 +8uTghGxgaUWJIqd04Xgx+VKXeGbftShAVS6JMVSVjT8+OsYDTr0XWsqIJqzqgNV2hckc
+	 wQ9T84o3PnwejNipuAzGrz+gKD6sMe3AK+paDtJYqi2Uhj4Zg7vtJoMhJybwF9Mjsjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F94WYKmK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=kernel-space.org;
+	spf=pass smtp.mailfrom=kernel-space.org;
+	dkim=pass header.d=kernel-space.org header.i=@kernel-space.org header.a=rsa-sha256 header.s=s1 header.b=ztDw1vej;
+	arc=none smtp.remote-ip=46.38.245.6
+Received: from mail.kernel-space.org (v2202511311555398556.powersrv.de [46.38.245.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64FD4606A336;
-	Wed,  2 Dec 2026 12:09:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA2AC606A332
+	for <imx@lists.linux.dev>; Wed,  2 Dec 2026 12:12:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA2AC606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernel-space.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel-space.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F94WYKmK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 669BC1F0089F;
-	Wed,  2 Dec 2026 12:09:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796213353;
-	bh=cmey/v9f87MlyCYszzshKkGR1apDg2INI2bVktJJuuc=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=F94WYKmKo/rLeFLjJw8RDSG6mRcKZB1UUN9JnfbnCN8jHsDqoZA0sRjk/5IVYySqY
-	 Pk+II3UzlJsSA7yxxXZqPdqYgBfCxb8DZDg63oZBsn3covzp0dLEGK9ZuzcI0WX3cE
-	 t1qGeVB54Numn1kpuwrSe5K2sdX0GjfS4xB/ShNDk9yskCIn+wU5gE0F3+vH2Agf8S
-	 Vu2Q2sKaSSPx/F4OSleNf6LCrNABxFkF/4y6Kw6d0TL/CWHIAgyWg/95hC40AiOlGR
-	 2Ce89BeRnu7iLDSOsLIK3XY8EHbK16QsOnHcpL0QUIcTLFdyPSvm7dCZMlmceL6Air
-	 xQZRaFCrfTqrA==
-From: Mattijs Korpershoek <mkorpershoek@kernel.org>
-To: Xu Yang <xu.yang_2@nxp.com>, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, Frank.Li@nxp.com, s.hauer@pengutronix.de,
- kernel@pengutronix.de, festevam@gmail.com
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- jun.li@nxp.com
-Subject: Re: [PATCH v2 2/6] arm64: dts: imx8mp: switch usb controller to
- flattened model
-In-Reply-To: <20260427082728.3641872-2-xu.yang_2@nxp.com>
-References: <20260427082728.3641872-1-xu.yang_2@nxp.com>
- <20260427082728.3641872-2-xu.yang_2@nxp.com>
-Date: Wed, 02 Dec 2026 13:09:11 +0100
-Message-ID: <xhkdbcxrj51g8.fsf@mkorpers-koolstof.csb>
+	dkim=pass (1024-bit key) header.d=kernel-space.org header.i=@kernel-space.org header.a=rsa-sha256 header.s=s1 header.b=ztDw1vej
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel-space.org;
+	s=s1; t=1796213556;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=LQQZh/mJAQUUYD57TWmcE2TxeovinXrq15Xl7L1sucY=;
+	b=ztDw1vejnWij8JMVZPwLvVuM7/5IKFKSoQN7H2SfLnig6AxaRwWD2Stwbj/HGa5nv1/Xpf
+	xELMYGFPgm6Ywd7UpYOr2uCYHS1YFXBPySZ9hLaiZMWTxuigT2IJ6Sm2QGqqd9GP9mXGOr
+	/cckX1AzU74cXQgcXPXncG7rzRCbrYI=
+Received: from [192.168.0.2] (host93-7-32-195.dimensionesrl.eu [195.32.7.93])
+	by oreshnik (OpenSMTPD) with ESMTPSA id c9d4205a (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Wed, 2 Dec 2026 12:12:36 +0000 (UTC)
+Message-ID: <ca3eb21f-8074-40fe-a1a9-0269ab60ad9b@kernel-space.org>
+Date: Wed, 2 Dec 2026 13:12:35 +0100
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -62,105 +57,79 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 00/10] m68k: mcf54415: fix ColdFire edma-related issues
+To: Jean-Michel Hautbois <jeanmichel.hautbois@yoseli.org>,
+ Greg Ungerer <gerg@linux-m68k.org>, Frank Li <Frank.Li@nxp.com>
+Cc: Geert Uytterhoeven <geert@linux-m68k.org>,
+ Greg Ungerer <gerg@linux-m68k.org>, Vinod Koul <vkoul@kernel.org>,
+ Frank Li <Frank.Li@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+ linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org,
+ dmaengine@vger.kernel.org, imx@lists.linux.dev
+References: <20261201-wip-ks-stmark2-dma-fix-v1-0-99748ff19937@kernel-space.org>
+ <20261202092645.2315294-1-jeanmichel.hautbois@yoseli.org>
+Content-Language: en-US, it
+From: Angelo Dureghello <angelo@kernel-space.org>
+In-Reply-To: <20261202092645.2315294-1-jeanmichel.hautbois@yoseli.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Xu,
+Hi Jean-Michel,
 
-Thank you for the patch.
+regarding dma pool, i contacted you 2 times, personally (june 2026) and on
+the m68k list, with no answers, was not clear if you wanted to go on with
+this. I was anyway blocked so had someway to go on to fix edma and dspi,
+depending on global pool.
 
-On Mon, Apr 27, 2026 at 16:27, Xu Yang <xu.yang_2@nxp.com> wrote:
+Just to be clear, DMA pool and all that is in this patchset is
+written from scratch, not looking on your job at all.
+I did it from scratch to understand this global pool area and being able to
+fix edma, i can keep it locally.
 
-> Switch to use flattened model for all USB controllers. To enable USB
-> controllers with restricted DMA access range to work correctly, add a
-> simple-bus to constrain the DMA address.
->
-> Note:
->   This changes the USB controller compatible string from "fsl,imx8mp-dwc3"
->   to "nxp,imx8mp-dwc3". This requires a kernel with CONFIG_USB_DWC3_IMX
->   enabled; otherwise, the new DTB will not be compatible with older one.
->   See commit 76fc9452a6bf ("usb: dwc3: introduce flatten model driver of
->   i.MX Soc")
->
-> Signed-off-by: Xu Yang <xu.yang_2@nxp.com>
+About edma, i missed there was something ongoiung on edma too from your
+side, sorry for that.
 
-I've tested this on linux-next (next-20261130).
-I've applied patch 1/6 and 2/6.
+I have no much time now a day except late evening for some development
+so cannot guarantee any collaboration. Also losing some enthusiasm to be
+honest.
 
-On my toradex Verdin iMX8M Plus
-(freescale/imx8mp-verdin-nonwifi-ivy.dtb), I can list usb devices:
+@Frank Li,
+edma driver is actually broken due mainly to the issue i pointed in patch 
+10/10. Please have a look, an endian swap was missing there. 
+Please disregard all the rest since there are some overlappings with Jean
+patches that i missed.
+You can keep patch 10/10 if you want.
 
-[root@localhost ~]# uname -a
-Linux localhost 7.4.0-rc5-next-20261130+ #1 SMP PREEMPT_RT Wed Dec  2 10:42:27 CET 2026 aarch64 GNU/Linux
+To Greg: please disregard the patchset fully, don't want to overlap on any
+Jean-Micheal job. Just know that your readX/writeX is ok for me, fix you
+did on dspi and edma are working,
+but the fix in 10/10 is needed in edma, unless i missed any recent fix
+(not rebased from some days). 
 
-[root@localhost ~]# lsusb
-Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
-Bus 001 Device 002: ID 04b4:6502 Cypress Semiconductor Corp. CY4609
-Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
-Bus 002 Device 002: ID 04b4:6500 Cypress Semiconductor Corp.
+Regards,
+angelo 
 
-We can see that the new flatten driver is used:
-[root@localhost ~]# lsmod   | grep dwc3
-dwc3_imx               20480  1
-dwc3                  221184  1 dwc3_imx
-udc_core               90112  1 dwc3
 
-So:
-Tested-by: Mattijs Korpershoek <mkorpershoek@kernel.org>
+On 12/2/26 10:26, Jean-Michel Hautbois wrote:
+> Hi Angelo,
+> 
+> Thanks for picking this up, and sorry for leaving your September question on my global pool thread[1] unanswered.
+> 
+> Part of this series overlaps with work I posted earlier, so here are the links for reviewers.
+> 
+> Patches 1 to 4 follow what Christoph suggested on that thread: DMA_GLOBAL_POOL filled with dma_init_global_coherent(), rather than arch dma_map_ops. The ACR window that keeps the pool out of the cache is the part I never got right, and I am glad to see it.
+> 
+> Patches 8 and 9 fix the same bugs as 3/5 and 4/5 of my dmaengine v3[2], which Frank reviewed in June. I never sent the v4, my fault again.
+> 
+> On patch 9, one detail differs. The loop still clears the error with EDMA_CERR_CERR(ch), which masks with GENMASK(4, 0). EDMA_CERR takes a 6-bit channel number (MCF54418RM, Table 19-13), so for channels 32 to 63 the write clears the flag of channel (ch & 31) and leaves the real one set. My 4/5 used EDMA_MASK_CH(ch) for that reason.
+> 
+> How would you like to proceed? I can rebase my 3/5 and 4/5 on top of Greg's readX()/writeX() patch and send them as v4, or you can carry them in your series with their tags, whichever is simpler for you and Vinod.
+> 
+> [1] https://lore.kernel.org/all/20250121-coldfire-global-pool-v1-0-382a7235c2aa@yoseli.org
+> [2] https://lore.kernel.org/all/20260625-b4-edma-dmaengine-v3-0-44be00ace37d@yoseli.org
+> 
+> Thanks,
+> JM
 
-Some review questions below:
+-- Angelo
 
->
-> ---
-> Changes in v2:
->  - add note in the commit message
-> ---
->  arch/arm64/boot/dts/freescale/imx8mp.dtsi | 113 ++++++++++------------
->  1 file changed, 52 insertions(+), 61 deletions(-)
->
-> diff --git a/arch/arm64/boot/dts/freescale/imx8mp.dtsi b/arch/arm64/boot/dts/freescale/imx8mp.dtsi
-> index cc0246a9c003..8b3aab14ccf1 100644
-> --- a/arch/arm64/boot/dts/freescale/imx8mp.dtsi
-> +++ b/arch/arm64/boot/dts/freescale/imx8mp.dtsi
-> @@ -2229,67 +2229,6 @@ hdmi_tx_phy: phy@32fdff00 {
->  			};
->  		};
->  
-
-[...]
-
-> -				phy-names = "usb2-phy", "usb3-phy";
-> -				snps,gfladj-refclk-lpm-sel-quirk;
-> -				snps,parkmode-disable-ss-quirk;
-> -			};
-> -		};
-> -
->  		pcie0: pcie: pcie@33800000 {
->  			compatible = "fsl,imx8mp-pcie";
->  			reg = <0x33800000 0x400000>, <0x1ff00000 0x80000>;
-> @@ -2390,6 +2329,58 @@ gpu2d: gpu@38008000 {
->  			power-domains = <&pgc_gpu2d>;
->  		};
->  
-> +		bus@38100000 {
-
-Why do we need an unit address here (the @38100000 part)?
-For the imx95 equivalent, we don't have this (it's hsio-bus instead)
-
-Looking at the commit history, adding the unit seems to add a warning
-and it was explicitely fixed by Frank via
-commit f49ad4b40070 ("arm64: dts: imx95: rename bus@4c100000 to hsio-bus")
-
-Can we do the same here?
-
-With that fixed:
-
-Reviewed-by: Mattijs Korpershoek <mkorpershoek@kernel.org>
-
-> +			compatible = "simple-bus";
-> +			#address-cells = <1>;
-> +			#size-cells = <1>;
-> +			dma-ranges = <0x40000000 0x40000000 0xc0000000>;
-> +			ranges;
-> +
-
-[...]
