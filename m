@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796218645;
-	b=l0bLPKZ2yIVa5YRO0bUMSqP7v347iuJSrdzHViaC9KnkaHg+tB9Mctw7E+S7u5v+QEvO
-	 hV/uEqAsDmlTpKPv/sLHvx/uLQAb9YlEAvK7XvL1oqq6GJX710XJPXV3sAk5QW1j1wue1
-	 bRPD2aROI1wVnWTFvZWC3mtFRgdYAjOINnRc6u6GrYgQsj5ygA+uyHRvrzQHgsT9btK4Z
-	 7nhuxDQyG9KJMCkQ1j3Ci9F5s7qqE6m5O1prpiVhgaWVIgFLyF6wj22FqlfHFRPT4sIof
-	 7Izp8dy14UjRfE6hJzM05W4ADVuLJUkzignNCNHaCxf7fSIBnCToVKPcJ43DgfV+qSA==
+	t=1796218835;
+	b=FJF4fCRKcXzePQUP7EMIY9RYS4DuwYqg683ETDTr15S0ycCwG7OlrgncdVWLuwa8YoGJ
+	 pQIifUdCzzt3RvU/wTndeV/psNnjA35dBH9TTJVRQtJgpRz2RaaBgOyfrT6DHVAb1eAwq
+	 OS2/0SK8UTkCW4SkEcTPaQOs5oye8eedd3X0nD+gUbKupzNzZPZbQKSC6zdsHtxdIqBQH
+	 amqkn+t3cZzuOrukcQnbaKR/wTFyjIQRsaVbGx3Fo+onc9Xbuphe9+HT4G3O9LnuRKed2
+	 2NdtUTIOVc69QJo71uu89IzuJhfaZr8+W9vSqFLQW7Qz0F+A/0JnSbKb6RAbJYJAWwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796218645;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796218835;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=EvIjr6vahRL72AQX+UgWLoJrInuhptLphCUP9yvH+iw=;
-	b=kHPqw2991uos4zLC9BZbC4dZo2c06QPQKlPo+6wkDxaRtap7nwk1ga89qaJLGPpqIlbl
-	 15G5w6sr0yEpcqvnDbHWKwc2Va8DXsBlzUxKhKXAxIsMGLB2dRTkq33J7nsFNcnoNew2Z
-	 namFAbPLE6KRT223WhOz7Usk3T8X/tIVQEIQuDTLiPMhdJByocIkpr7u9YGKxcUeO9xmx
-	 cQ/Rlbn56sqqP7zZBRUsix/FA5Ajrj4AANQYYPhHux6STC2U2LFKaktXC3QkdlVdK6kp6
-	 Bn+mQNAkebhS8MmabcI022jsHtGXaGqV9KrY9aUQ05XkQjL7bQEAuWXsR0qMJL+Ki3w==
+	bh=Am36MSsX8gMNybremiGsYc5XyBpRlEg1TDPMD6eq+QI=;
+	b=hOsjexN6MAkwVdwlNAHYRQ6kZtdfCzmSdY+OKpbHnXtaU788xRGjSxVf8Ht009xHUfss
+	 ibxzKtShRSJNvLD6FKx0umcpra+xIep6YjLWaP4/MBCtIFXiwTXDNNxUKfqP6fK/qgped
+	 ybPmzsEKwz5u4VAzuGtPsGWfA6eA0zPYbjjuo76N+7xe/WZ86U7vVnabSuLoBRADtbGGD
+	 +SVRvTGYXmLxKFQmlkYwic3DFcQwHTO4DVQqB8oHruD5G3MYoysdpMi6ih5RJoKEw5BVF
+	 EvWIfOrSnu66Sl+S0Ie1Frx1Oiu6x5+0WXNe/SR9YkFqnKb4EgT/uOIQfeuqeizcGjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QNj0h5DQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dqYOXsfy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E134606A31A
-	for <imx@lists.linux.dev>; Wed,  2 Dec 2026 13:37:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCD41606A31A
+	for <imx@lists.linux.dev>; Wed,  2 Dec 2026 13:40:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QNj0h5DQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 305BB1F00896;
-	Wed,  2 Dec 2026 13:37:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dqYOXsfy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 153251F0089A;
+	Wed,  2 Dec 2026 13:40:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796218645;
-	bh=EvIjr6vahRL72AQX+UgWLoJrInuhptLphCUP9yvH+iw=;
+	s=k20260515; t=1796218835;
+	bh=Am36MSsX8gMNybremiGsYc5XyBpRlEg1TDPMD6eq+QI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QNj0h5DQ4Fs4SZARLbLBhNule9kl+OGP5yXqDA4IxOJGFSzrKKxOVEvurSVLCmcSm
-	 tFvlT5C69bBfd+15wg9CqX2CCUDAfCaOxvfTAIETw6Z6AQBxJLkh4XNNun9LWDJHdt
-	 OCNEca7TS45v4z9v/EZoxlALVU84/5iU/wjK/4j5X0n/+e5TsLSNShcOP/b/ENVt1K
-	 S7cA/fKDv5p8GW6HsoGHF2eVC4IoSd7v9WLMRwwB6rdLpSPPXt2XUw9X48BivOdyX9
-	 Gn+k1SN9NEVB0kzH+cPax36b3jnLKlqxXJevPPCcCuXgxfgg4RRsdJ15ntxt4hzSi1
-	 Z6rJycO/npdyA==
-Date: Wed, 2 Dec 2026 14:37:20 +0100
+	b=dqYOXsfyCF8BBiDCgO8HtnTfP03Gbe7+/ILN+t/4CB14T2Ghx93/qbPsE2gtXuKQL
+	 WcYmuwGlz9LW1NGJuABOEPM4YmIOf74pELpjLM0NDCS83JT0Tf+3PW7e97oyD2ZALn
+	 imrX+QxQMdtAk3qXHjE6WekvZ4BogtPdHvL7cpwDHHgFTjQ6Zj4TKcufnCgTEAeWlq
+	 cNuBGbjPGjzvty8ccX3UlyWAAGwhxq9C5PRE8oKAi6ogftHunWgKo/Kmr768/Bcdeg
+	 Mx4PaDA4L71snKFKh4MWDRamJ7O58JaJJWWjM86VhgyUsuBg9gjIbyavZv73+HplKx
+	 Ay8Jf66xSd9BQ==
+Date: Wed, 2 Dec 2026 14:40:30 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Frank.Li@oss.nxp.com
 Cc: soc@kernel.org, Frank.Li@nxp.com, kernel@pengutronix.de, 
 	imx@lists.linux.dev, jaidevshastri@vt.edu, ustc.gu@gmail.com, vulab@iscas.ac.cn
 Subject: Re: [GIT PULL] drivers: imx: updates for v7.5
-Message-ID: <20261202-inescapable-lean-toucanet-e0c190@quoll>
+Message-ID: <20261202-slim-skink-of-support-a21fa2@quoll>
 References: <20261125171832.3067690-1-Frank.Li@oss.nxp.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
@@ -74,11 +74,18 @@ On Wed, Nov 25, 2026 at 12:18:29PM -0500, Frank.Li@oss.nxp.com wrote:
 > for you to fetch changes up to 398d92968e2c35be7788df3885ab6bd885b0b6ab:
 > 
 >   soc: imx8m: unregister the soc and cpufreq devices if action setup fails (2026-11-19 16:19:04 -0500)
->
+> 
+> ----------------------------------------------------------------
+> drivers: imx: updates for v7.5
+> 
+> Fixes:
+> - soc: imx8m: unregister the soc and cpufreq devices if action setup fails
+> - soc: imx8m: fix clock reference leak in imx8m_soc_prepare()
+> - firmware: imx: sm: publish the protocol handle after the ops pointer
+> - firmware: imx: scu: publish the SCU IPC handles with release semantics
+> 
 
-You have a conflict here and Mark did notify you on that. Be sure you
-don't miss any emails from him and paste in commit msg the correct
-resolution.
+Thanks, applied
 
 Best regards,
 Krzysztof
