@@ -1,73 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796226433;
-	b=0FJx3U8m/LVLbOhIXDT2ZaWN3VQL8RdpfIHDyYCB2m3aDU7VNHMBnzrCcCFYcoaunOrz
-	 GYC3afRKNi2bBeoQ7uoyvrVuKQU21TDl9e9zsilpFC4o5bD5Cqy9bNc8FvFLHe7M5jiPd
-	 oyiFFu8CgPwH6kRx14v1LUA2bH9aEttqAOMMCW8UaL+aQ7Y3qUnCHMnW1LtCM0fGRi0pD
-	 o0Mw+X7zhPtPmgy+FV0Ug7g4OMQfXUUnw0pGHKlqyz1Me7sGsom6qs/6V5Tw8NFPXq66C
-	 vI9f8ysf4KPoXTEoiN+/15mXkBomdvg6HuW24qBMHXzn+9Zt/UwFXR1WxFlNsE08b6Q==
+	t=1796226882;
+	b=fwBwoloVBO3wLZ9OHKFd8FIuhyoHvpdgk5R5U932rTHM06fyny5zKknmBFGTCa/6giHG
+	 vq34o4jSEQ5Jnu0d4RDXpztbmwOSRXZ0WOBUV3+LvK9O1H9mREKfDSS0gCdm/4gRdmdfa
+	 zITceUotZxWObh4E8kYo7iZcI4mPZjNJAlnl0WRQe+OpSU4IQ9ZArFAA6xgiP67pVLTdH
+	 7Hi4jmlFWqJxTWETuLJOwpNBL+v6drnJhVOO6aROM57JoWJEK9LN98T4wbTTFoIj0BGP5
+	 Tq80Pl9kJarHycuFFcIQd5zKC5lsMK4KkhKQ9AwiUO2yUal4uQ+wBuMtohbWlML0G6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796226433;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=RWr55VI1izHLpz8WxT8Wx2UgBULvi9wDfK2FK81Iby4=;
-	b=wwBASrniBW6zM/0jMbs+n8aEyKoRQDqajSsYZ42CEFBFyUgIVVUM0K4vN818XzgIq5Xq
-	 SRzoxOApoC9528SqPIVnlVNCsSnZ7mWhk3q4cD9ZtTr+OViKP7gFzx2VVFRj5Dua0Ig1/
-	 EQyKHzMZKTVRZFlIVz3xBPSYcgxAz799todUI8KhsY1ula4BVYBcwDwMSDF1xhY4Rp7zF
-	 jQIy7MGbQ4XP7fmbd7hOivDsJQE9uznFxNNI7ghY7M4zGQRdyf9TZ8lCQws8JsUOzqLsk
-	 OYR/yZp73JM00RG8nkCLX6JyBccsyfaXEZs32W3gUdRMnjU1e58B7BZOhJfbLVasK7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796226882;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=iN/MSzvHVOlL4wzZnMdHRhiKpz8bw4hKxL3dwXs66Bk=;
+	b=DuMtG93KhWfO1aVeI6drR2lkMZxqpl9iATipU/7uHr2Ns3T5r7fmukuLXzmsIK1Z/EnR
+	 s7EtOJw6e5P6OQSw4nfi1IayCzTNzNTpIWPXpACGKC5EFvhZShnVRDJMr1/UWt6dSbWy3
+	 brLC7XrWSSzAIrdPCl6okJsSQART4W5sPiS7w7fdUke98wxDwHCb4QMF2LzzOX1NNoHPm
+	 8mrwIm3QL997Z7BTmuGNlizIJ918lfdDjgbpVLPr3oaHt4AafYfNWHF7gaIbd8KmCfwST
+	 CZTLY0ZSJ7zLkhOhjjCRcxfroNQoI6BRYwHer0NdE+NaW3SyR2up8WgdS4hi1IAsBrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="G2Q/vyGs";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amarulasolutions.com;
+	spf=pass smtp.mailfrom=amarulasolutions.com;
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=U3S665Ob;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DF85606A31A
-	for <imx@lists.linux.dev>; Wed,  2 Dec 2026 15:47:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55712606A685
+	for <imx@lists.linux.dev>; Wed,  2 Dec 2026 15:54:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55712606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G2Q/vyGs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 999591F00897
-	for <imx@lists.linux.dev>; Wed,  2 Dec 2026 15:47:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796226432;
-	bh=RWr55VI1izHLpz8WxT8Wx2UgBULvi9wDfK2FK81Iby4=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=G2Q/vyGs3Io23AAeWwobsZRNWcjiJkGdbn94niHEIMDc5wJCFvFBsjwhOrzhM3amT
-	 TPCxgxw5u59EGLA7Tj+zit/uhwjA4QkVslhbULe0gj2CQgqDRQNa7inEdHtdT5S1tg
-	 6379gC8MkCbAP3dUhu5tLw8Bn3YXANxNzaLBt+3gSUr/0IiWTYsFq/OL3Yc1NENBQw
-	 etGvEzjpmesGeE8oozq/+1EdW2ZhYTHe7u1lsiJVaUVOOizb7BLjmGuDNf8Z9nMC0w
-	 VJPWLnvAqNj/cRv+eumjt93kVdbsr/Gc7NsLuCsRuFWBnXFKs3LVEq9y1CsrDSyu2j
-	 20yjzitkT8ibw==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id EF43A198003A;
-	Wed,  2 Dec 2026 10:47:10 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Wed, 02 Dec 2026 10:47:10 -0500
-X-ME-Sender: <xms:fT0QawaQMKyic2qrwD-Y-eMplvwA2jXW3U_S4k7IFS4MPW5nm1yUmA>
-    <xme:fT0Qa2OKKcc_gzq7vR3jXG2TSNzJc3ecfHD3PYldwrZure9K6mMwQFKTMddciAIWe
-    6OKvz0S7HNlDxcHEXNSIh-jVTG8e_UPKM3CUDCHihG8UaK9NGvFE-hr>
-X-ME-Proxy-Cause: dmFkZTEQFsbdtzEOmHtMwTvE8bnS9yPk1SIBi64KvglDOAOMksbMTmCM0+v2oc/g2d+Mk0
-    RRBmmo2u1AG1X72/610EVoRso84dHh3m2KyyDVm73F0r3DCU3rDwwkd4Tbrr0++QTBds+V
-    qyNQcz+ZcNOJV4AWRn1AwEcMxlXR9g1zLklUql2MMFUMCnIyT0SAESa6uS1EMVdfFHeZVI
-    8zf8A4HTYg/CIgbqcI6WDPs/piZtjHvRUnJu7HcE0X/Bxk/3ZSohX/Zn9xK3cR64Aoi5z5
-    xIcTNyZU/NSkT6Lj4APpc7RGqu2EmeuMUfH5rzQ2eAKLtLSW2PpOPTctYaUhW3Vg8CYiO+
-    emL/HpldcB9T12ButyrJj7w6xl9MBv3H/ZMJtFhvFe9AInbdmfVgIO56D7C9ii3KBTPcEB
-    OcPfC9TLU8MKURn2s2thkNlyjTWF07Op/PAXUkCr1L1QIoJrE5EpwSbogEKtMvRDO13sda
-    AaRYwP5ZYNjuWzcWGYumcJZ8O7xYPGSlsGnAsAa/Li8p7XXqeHiZ2AWqHTyE7NwNQ7mK2t
-    24K5uuZr3cK6TYLF8f9XVo3PPf8yxAdd/ZTTr+MbiiiSN+QFwLviMphrcbyUalLt0t6vsQ
-    WQ4XM2Wh31uuLpdueblZ6M88ExnvJMBwV7K3lHn0q4Nw5ze54gm2jPGLzXVg
-X-ME-Proxy: <xmx:fj0Qa7AoewH0HwE-SXZSQCavYcrj5KAoGYEXZHONfbCS4eoovdhRiA>
-    <xmx:fj0Qa8_A1LhHhI07oorJ94LdqJV-O-hS1m_F3wCMmWfFywaiwa2XMQ>
-    <xmx:fj0Qa6Elj6AmsvRob7kwjMYP2IIMJA-NlHjrAUAKvGWioXxJpONeaw>
-    <xmx:fj0QayOSWmKjQQgOItUmzrLM1UetwsmY3HSyCbVGDQfxy2tnQydPeA>
-    <xmx:fj0Qa8c9MvXhh_icobHx5rbekdaICaJxpHBAYiPLkY-c8Z8EIVyfcfUx>
-Feedback-ID: i36794607:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id DACCE32A0099; Wed,  2 Dec 2026 10:47:09 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=U3S665Ob
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-491971ac844so11540496f8f.2
+        for <imx@lists.linux.dev>; Wed, 02 Dec 2026 07:54:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amarulasolutions.com; s=google; t=1796226881; x=1796831681; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iN/MSzvHVOlL4wzZnMdHRhiKpz8bw4hKxL3dwXs66Bk=;
+        b=U3S665OblpBsiEEol65123KGN9vQywV7Xyr71AP+zt2Ti1HmZSR9L2ucSxORPZ+VeL
+         cRyDfzr0NHA7VvTw18mY8KU8lloqwMiUrAtizC48Dje7hlldmYK+PtL8a89HqSTSrlZc
+         FH3M6FL8AP3cZN7a0KP1bC9H0XcDQKuQ2azrY=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796226881; x=1796831681;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iN/MSzvHVOlL4wzZnMdHRhiKpz8bw4hKxL3dwXs66Bk=;
+        b=vG0aKxjMnHtq6hubn2kZhq8TcxhqDy3IMHflQ9falmN2n0No4Lq7ouqSkraM6MPKSz
+         FqM7rl5V0l1oPfpoN7eWgqzPwKc+SmrkU1qBjdQnjpP3wPWfcjLCKUhS054iFb/VTQU9
+         eR8lpn/TAcVITN33RwAP6QxaGX4jQ/6UjW7hUHhO/dQAsy9egzRBSBlsUUa3qAasz0w7
+         cx2pdHeKVVtJ1BITjFDMHXmelwBnma3ffy7fQpcspPj0CRExEL2sFky3UZw3oLAi80NC
+         IIO1UG2fHO40ZvHFgG1Pa2OM34377INH7SEgijuSkt3vs9s6lKwUy0mTPebD9Hg4zoac
+         NWEw==
+X-Forwarded-Encrypted: i=1; AL+hErEspV59f68kpBCJYFuqPd+WBZDRLyC/ZmCN0T1V8EsDcvrLjct0B+F9+hCbUdgC3CaOPC0=@lists.linux.dev
+X-Gm-Message-State: APuU4Z8XOU/He7bBFFHW0+RS+X5kVov4XfMl2DoSxX487G/kY3JAUz7+
+	PApPTrmJWJlCLmHFfPyqdL/5jTzlWEeo7jQb2jAXI/LbrKdW5jEm+OjRs7Hee4XuOYA=
+X-Gm-Gg: AZFdTZcBrPTQCwUHy4hIJXI/h7+UqIj+6CJurbq4dWbu7p/oaGtsgw038jRT/1UoCU/
+	a1HJdELAyq4JAKyZFVwBwWh5et/7SxTqPKMJ0h49jwJTAQBFn3TyfRYEpoApYxos70ap6qoQUQd
+	4UvJTUec8NmMddzS5tDWSOKZ0p6cIX975Ws9/wwx7QVib2V9u63xtfuKyUAAxSmWsTKTwlHe+Sr
+	lCxBD9LHMRRArPLqcCBRGKjOtYzQAfLrptFoKB98H5w4RAp+VFzDhUudRRGopFGljo84dRitDR+
+	C8FS+nGjt7vJePZTzK/7Z7kMkuiRqbpcOmL+VFDHVCJDv6cCUmqZSr/Orn99DxYyB6PJ2IZhaJl
+	m9PjW6Vj08trpmgGlhigVzR/vhU+9ecGq6NLGB5g+N2P8IrYuHEa4JrpspVYCgOvYrgBG2IDVf4
+	eQyr9Zu049+WsfXe2iIsrQsKgH2oH+tlOG0OokJJdqaF+FD/GBdGsPRA32zV8LbwN0rpEyEPzN+
+	x6vhA7s7vOpwMIYtIbAMKnokisEqMv8cowA5SyN2uqZXc7nIEi7Q12sgasaLZSlTBgHtacjM+Ua
+	N7ohQNHs0NX728f4fw+C9qSUx2my8JMMEW2s3haZd243XUVg85G/YjfZwurh21mUQEuMZBvzzk6
+	Sgr+fc1XyY4vqve45chFE
+X-Received: by 2002:a05:6000:29d3:b0:4a2:6542:989a with SMTP id ffacd0b85a97d-4abb4b85a5cmr49520363f8f.52.1796226880643;
+        Wed, 02 Dec 2026 07:54:40 -0800 (PST)
+Received: from localhost.localdomain ([2001:b07:6474:ebbf:6962:3ebc:7df:e6bf])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c340df4sm88736914f8f.55.2026.12.02.07.54.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 07:54:40 -0800 (PST)
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+To: Sudeep Holla <sudeep.holla@kernel.org>,
+	Cristian Marussi <cristian.marussi@arm.com>
+Cc: Peng Fan <peng.fan@nxp.com>,
+	linux-amarula@amarulasolutions.com,
+	linux-kernel@vger.kernel.org,
+	michael@amarulasolutions.com,
+	arm-scmi@vger.kernel.org,
+	imx@lists.linux.dev,
+	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+	stable@vger.kernel.org,
+	Sashiko <sashiko-bot@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Sebin Francis <sebin.francis@ti.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	linux-clk@vger.kernel.org
+Subject: [RESEND PATCH v15 1/2] clk: scmi: fix SSC spread conversion
+Date: Wed,  2 Dec 2026 16:54:26 +0100
+Message-ID: <20261202155430.918884-2-dario.binacchi@amarulasolutions.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261202155430.918884-1-dario.binacchi@amarulasolutions.com>
+References: <20261202155430.918884-1-dario.binacchi@amarulasolutions.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -77,39 +108,65 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AB9Ldk-cy9c7
-Date: Wed, 02 Dec 2026 16:46:49 +0100
-From: "Arnd Bergmann" <arnd@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: imx@lists.linux.dev, "Frank Li" <Frank.Li@kernel.org>,
- "Ulf Hansson" <ulfh@kernel.org>
-Message-Id: <d3c87d3b-3b1e-49fb-9da8-b39508c3949c@app.fastmail.com>
-In-Reply-To: <sashiko-outbox-246105@kernel.org>
-References: <20261202152437.664948-1-arnd@kernel.org>
- <20261202152437.664948-2-arnd@kernel.org> <sashiko-outbox-246105@kernel.org>
-Subject: Re: [PATCH 2/2] mmc: convert sg_miter user to SG_MITER_LOCAL
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 2, 2026, at 16:30, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] mmc: mxcmmc: operator precedence bug in
->   mxcmci_transfer_data() flags
-> --
->
->
-> [Severity: Medium]
-> Does the flags expression here need parentheses around the ternary
-> operator?  Because '|' has higher precedence than '?:', the condition is
-> evaluated as (SG_MITER_LOCAL | (data->flags & MMC_DATA_READ)), which is
-> always true and passes only SG_MITER_TO_SG to sg_miter_start() (dropping
-> SG_MITER_LOCAL and using SG_MITER_TO_SG even on PIO writes).
+The spread_bp field of struct clk_spread_spectrum holds the modulation
+depth in permyriad (1/100 of a percent), as documented in
+clk-provider.h and in the assigned-clock-sscs binding, while the i.MX
+SCMI OEM extension expects a value in tenths of a percent, as pointed
+out by Peng Fan.
 
-Hi Ulf,
+The conversion divides spread_bp by 10000 instead of 10, as reported by
+Sashiko, so any valid configuration is truncated to 0 and the hardware
+is silently programmed with no spread at all.
 
-I've fixed it up locally. Will send a fixed v2 after you've had a chance
-to look at v1. Feel free to apply patch 1/2, which addressed another
-bug found by Sashiko in the earlier patch.
+Divide by 10 and fix the comment accordingly.
 
-    Arnd
+Fixes: 77369b1e6a37 ("clk: scmi: Add i.MX95 OEM extension support for SCMI clock driver")
+Cc: stable@vger.kernel.org
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/r/20260901155657.6A5981F00A3A@smtp.kernel.org
+Reported-by: Peng Fan <peng.fan@nxp.com>
+Closes: https://lore.kernel.org/r/ZR6PR04MB375776A27E98F140534E8F7FE488B62@ZR6PR04MB375776.eurprd04.prod.outlook.com
+Reviewed-by: Peng Fan <peng.fan@nxp.com>
+Reviewed-by: Cristian Marussi <cristian.marussi@arm.com>
+Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+
+---
+
+Changes in v15:
+ - Add Cc to stable.
+
+Changes in v14:
+ - Add Reviewed-by of Peng Fan
+
+Changes in v13:
+ - Divide spread_bp by 10 instead of 100 as requested by Peng Fan.
+ - Rename the patch title and reword the description accordingly.
+ - Add the Reported-by/Closes tags for Sashiko and Peng Fan.
+
+ drivers/clk/clk-scmi-oem.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/clk/clk-scmi-oem.c b/drivers/clk/clk-scmi-oem.c
+index be11d359b4ec..c1ebbdc6bbc5 100644
+--- a/drivers/clk/clk-scmi-oem.c
++++ b/drivers/clk/clk-scmi-oem.c
+@@ -39,12 +39,12 @@ scmi_clk_imx_set_spread_spectrum(struct clk_hw *hw,
+ 	u32 val;
+ 
+ 	/*
+-	 * extConfigValue[7:0]   - spread percentage (%)
++	 * extConfigValue[7:0]   - spread percentage in tenths of a percent
+ 	 * extConfigValue[23:8]  - Modulation Frequency
+ 	 * extConfigValue[24]    - Enable/Disable
+ 	 * extConfigValue[31:25] - Reserved
+ 	 */
+-	val = FIELD_PREP(SCMI_CLOCK_IMX_SS_PERCENTAGE_MASK, ss_conf->spread_bp / 10000);
++	val = FIELD_PREP(SCMI_CLOCK_IMX_SS_PERCENTAGE_MASK, ss_conf->spread_bp / 10);
+ 	val |= FIELD_PREP(SCMI_CLOCK_IMX_SS_MOD_FREQ_MASK, ss_conf->modfreq_hz);
+ 	if (ss_conf->method != CLK_SPREAD_NO)
+ 		val |= SCMI_CLOCK_IMX_SS_ENABLE_MASK;
+-- 
+2.43.0
+
