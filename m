@@ -1,58 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.183.193
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796215979;
-	b=I6oZMK8cLZa71rM3tKTY63fPFujMa21akEqaTj+l4nw4LBKKvfaL0wX/OCq1WKepJaWh
-	 R4PvSyO0zdHSgWhXqaMWR2lbzd5+XwZzyICkkxd74s5feLPC2+w6OF0P9uhOJN62xiNph
-	 edquYcx3AexeZtX+Dx6L7yybZZf0brwyVurWd2/ml5Lg0AAPdlu0re7JFIr10FMF0CN/v
-	 +1aB20whHGDXQqXJoCgq5wMBT73CyfKinx1arZeSnjTxPWgc5GOMvj4QHQrLGGj3M343M
-	 cDtEMPTeGRX1Pa9GUqp1BbL4kmHRpOEvDh0u1NIoUQTcXc/UZ2DNpsiiMctfEGChlig==
+	t=1796215997;
+	b=g46sUfF9aV4ZsRqbjzmNOWRIYg2kxZU+8ZMCOD6tCNQRJcuekCSe/o4hw4Cb6n7Mcb3S
+	 fUCg0905MSo0VUDhf1nTjuO5HzCAJsulESgRhXzgdC17huCXWnl5qA9NMb8VfuSpOjG3R
+	 mM0Vq8RrNZnwNVPKY2SMjz/knSZnAu6UUI+NEP3CoPWS1YIyq4qBXg8a+u+2mmq5yT/Ns
+	 FbxEHmio0qsr8jAB7zUJKR+RYIrV+NnpbXCa3nFw+fF9H91et89y3GcaqiF02b89Ipf28
+	 SfQ1NBoTSQ5N+xqWSdPPq+hU2UpX4liLc485kTZPTsHn34CkTjXZjCJx8du5v0hbJQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796215979;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=VMP1zjOwJQvla3goUt/ib6mD/YUyNRn1B/vhyI1rnyo=;
-	b=RdxyAkX6/ppS7IEyZSuqJkyqaOiLTxQSIPMINrJgU1PM3wf4V/kd6eYw55mt2ExowjyT
-	 10M18VchCWPkSYWrY/MoA3y/5yMKx0iZyaxKPXxIcIcBLGqI061cSBKD93hrYv/+8EQsd
-	 lOiJNpGkLjqpukWquFAJ8VGFdyN6MVjWrIIJofMpSwuTv6G7BQoLeQlNp6nZPEQZGhkCh
-	 dTlEKVgbd3fmzUnf/IYcTuQz75cEKlYgD3A9pC4pkBlFldzNqNwb9GQbv4NAYiOJJSTGx
-	 NDeorx3hRncIWjPpOCSE61MKkosMB/AaZeCAB3+f+G3K3CEocqoeCH97POmaiKF3X6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796215997;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-GND-Sasl:X-GND-Score:
+	 X-GND-Cause:X-GND-State;
+	bh=OKY1rhat340XSHakQuHsxZjGof2tKyFV88rYG10YJPc=;
+	b=DvxHtt8us11kMaxmslkMw7ppcjmfzo/e9kptdGlGQlwxUxdElJlm0AziAeR+JScRUw/0
+	 HofTYcjdCbQQimjOd7ptdxvjyNSLb2mcmChzA1VqpdiJUJ+PEclpBYrFTwLOOBokT4U/+
+	 Qp7pyQNaK0SJgy+2PMTrK0AjnKS4AKwJ3rDEnMy/EgSMvhmvaZCGfTxv61nMDfJmoZK5R
+	 bJenx6i3CuoX6f6msY5nEUIwm+cDqEcVVbCxhkZO7LJtPAaEtlt72OY71X63liwJb/Jga
+	 hzsKamCvjO/UMpGvpMxJxjadDmfCJIclXUMCKanv//thbDbWdCi6RN1nm5ewfDcC/bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=UNM8D2Bq;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dmarc=pass header.from=yoseli.org;
+	spf=pass smtp.mailfrom=yoseli.org;
+	dkim=pass header.d=yoseli.org header.i=@yoseli.org header.a=rsa-sha256 header.s=gm1 header.b=dZ3ywlFV;
+	arc=none smtp.remote-ip=217.70.183.193
+Received: from relay1-d.mail.gandi.net (relay1-d.mail.gandi.net [217.70.183.193])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 281C5606A333
-	for <imx@lists.linux.dev>; Wed,  2 Dec 2026 12:52:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 281C5606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D5B2606A31A
+	for <imx@lists.linux.dev>; Wed,  2 Dec 2026 12:53:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D5B2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yoseli.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yoseli.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=UNM8D2Bq
-Received: from user.localdomain (unknown [223.80.110.101])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 56d68c4a9;
-	Wed, 2 Dec 2026 20:52:47 +0800 (GMT+08:00)
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-To: linusw@kernel.org,
-	brgl@kernel.org,
-	frank.li@nxp.com,
-	s.hauer@pengutronix.de
-Cc: kernel@pengutronix.de,
-	festevam@gmail.com,
-	shawn.guo@linaro.org,
-	grant.likely@secretlab.ca,
-	arnd@arndb.de,
-	linux-gpio@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH] gpio: mxs: Fix potential stale handler on probe failure
-Date: Wed,  2 Dec 2026 20:52:46 +0800
-Message-Id: <20261202125246.182994-1-202300460064@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=yoseli.org header.i=@yoseli.org header.a=rsa-sha256 header.s=gm1 header.b=dZ3ywlFV
+Received: by mail.gandi.net (Postfix) with ESMTPSA id 2053D3EC10;
+	Wed,  2 Dec 2026 12:53:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yoseli.org; s=gm1;
+	t=1796215988;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OKY1rhat340XSHakQuHsxZjGof2tKyFV88rYG10YJPc=;
+	b=dZ3ywlFVEy3BuYmE6gPOQSDoHkGQKTwbtJEr1Rgh87sfOKULELMajRSRrsYyj5nNz4WR8y
+	QAPDRwPL8Ckk0mBRzmcy8YBd/AZVo6N34kvMO1yBK7VXVFKNqy8bttXkpSOyorlu2WV5un
+	i4XGjtP664BKKdez9WcKsYEsGsMBUFPXpnK16xdhMiHPLdQS7JZgrTf7sdurtK9xGwf6j+
+	27f7bThErpw2NwH5ttXRRK/EOmfTKYcrGAVsN2D33xtbsGLdp/rrlktAG9lnBbXt776fwV
+	w1mmykWaNI82higqAtmsmOgiELu8oXMaVaNbuNMsErXoUfYXZrvjXDU6/WZCSA==
+Message-ID: <be143500-bc4a-4d51-b3d5-aba0e2d9196d@yoseli.org>
+Date: Wed, 2 Dec 2026 13:53:06 +0100
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -62,57 +59,98 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 00/10] m68k: mcf54415: fix ColdFire edma-related issues
+To: Angelo Dureghello <angelo@kernel-space.org>,
+ Greg Ungerer <gerg@linux-m68k.org>, Frank Li <Frank.Li@nxp.com>
+Cc: Geert Uytterhoeven <geert@linux-m68k.org>, Vinod Koul <vkoul@kernel.org>,
+ Frank Li <Frank.Li@kernel.org>, linux-m68k@lists.linux-m68k.org,
+ linux-kernel@vger.kernel.org, dmaengine@vger.kernel.org, imx@lists.linux.dev
+References: <20261201-wip-ks-stmark2-dma-fix-v1-0-99748ff19937@kernel-space.org>
+ <20261202092645.2315294-1-jeanmichel.hautbois@yoseli.org>
+ <ca3eb21f-8074-40fe-a1a9-0269ab60ad9b@kernel-space.org>
+From: Jean-Michel Hautbois <jeanmichel.hautbois@yoseli.org>
+Content-Language: fr-FR, en-US, en-GB
+In-Reply-To: <ca3eb21f-8074-40fe-a1a9-0269ab60ad9b@kernel-space.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa236d08f5f03a2kunm5977d17a4c675c
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDQx1LVkIZSEJOGkhCTkhIT1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
-	NDTFVKS0tVS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=UNM8D2BqRwp8DhbSqIqsY5RdaJXjmQFGppEx7NeIDOqcBsN/sDLKMTIhvIDjIkZg1sY2r6uitLSt9iy0SCN38AzSoP2NTjsNJIbtoj44ksR652RNMi8TWalQEEMe9JXeOE5iFgOlslXmfzFxZ6Zu7s6D5wAPr46Quc00J2kU6Lo=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=VMP1zjOwJQvla3goUt/ib6mD/YUyNRn1B/vhyI1rnyo=;
-	h=date:mime-version:subject:message-id:from;
+X-GND-Sasl: jeanmichel.hautbois@yoseli.org
+X-GND-Score: -100
+X-GND-Cause: dmFkZTFPPVYVD+BwFUpsrvYH338QIOCSM1XLbqdudO86j4R8z/PNJqlGS12rapWsMMxVUMkJe5t9sXSzUu8ZZ26tSeYo3ILj5iFBu3VgO8xBH+SVvfir5SbbX/euOR4OLVICeGhwkqQQrsoXXiwfTeftVcXeWIsyV9BBMhWrkpwEvVEkRfJUYkv2qeNI95qwlEdA1jPz2MI0PIoi94ssxscMhgEhuOPIM09k/7L60Cd6Ud+yLZA/kbfsYfhqoEIILWbFcVEPipu61f1LRPYTXqDihIVZ5+ygVR+2m16rZaxvpcY9ihUN97memKBiRlrRzq1K1sofpP8ygPabBWS7h+JgYWIPlbNFXpUNffhkAjYfsO90F507k+tc0+MUXbf5lzcdn+k4BVwDWHUKIf4lxmOQ7KdA3+7fz9idfR+cI/Lq7ptZH+lFIxGRnOCXGtRSWreJgYUZL7G1EtbMabG+82ixVfsrr5iTc4CU+NXDqiMmxfl57IAwHbq/bX33IUNIaDRSq+pgBjpZ1oaN22JakUraiSDoZticBpdoUqs+UMP8lz+HCTzKLEmJOex31cE3MpD03NYp8T6cTEAAzFOnHbxpnN08tq3MaJZQ3jY93QBidqWvd9rU6tUqBunnfxJaM82VMx/6CwKXt9NzK/Erx8Aht/dCP53r6PkwNQWiHdrkOE2mPA
+X-GND-State: clean
 
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+Hi Angelo,
 
-The chained handler is installed before GPIO initialization and
-registration can fail. Those failures release the port without clearing
-the handler, leaving its handler data pointing to freed memory.
+Le 02/12/2026 à 13:12, Angelo Dureghello a écrit :
+> Hi Jean-Michel,
+> 
+> regarding dma pool, i contacted you 2 times, personally (june 2026) and on
+> the m68k list, with no answers, was not clear if you wanted to go on with
+> this. I was anyway blocked so had someway to go on to fix edma and dspi,
+> depending on global pool.
 
-Install the handler after the last fallible initialization step.
+You are right, and I owe you a proper apology. You asked twice and I 
+never answered. I simply did not have the time, which does not excuse 
+leaving you without a word.
 
-Fixes: 8d7cf8370d5f ("gpio/mxs: Change gpio-mxs into an upstanding gpio driver")
-Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
----
- drivers/gpio/gpio-mxs.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> 
+> Just to be clear, DMA pool and all that is in this patchset is
+> written from scratch, not looking on your job at all.
+> I did it from scratch to understand this global pool area and being able to
+> fix edma, i can keep it locally.
 
-diff --git a/drivers/gpio/gpio-mxs.c b/drivers/gpio/gpio-mxs.c
-index 09e16ce6a9fa..70039181da15 100644
---- a/drivers/gpio/gpio-mxs.c
-+++ b/drivers/gpio/gpio-mxs.c
-@@ -317,10 +317,6 @@ static int mxs_gpio_probe(struct platform_device *pdev)
- 	if (err < 0)
- 		goto out_irqdomain_remove;
- 
--	/* setup one handler for each entry */
--	irq_set_chained_handler_and_data(port->irq, mxs_gpio_irq_handler,
--					 port);
--
- 	config = (struct gpio_generic_chip_config) {
- 		.dev = &pdev->dev,
- 		.sz = 4,
-@@ -342,6 +338,10 @@ static int mxs_gpio_probe(struct platform_device *pdev)
- 	if (err)
- 		goto out_irqdomain_remove;
- 
-+	/* setup one handler for each entry */
-+	irq_set_chained_handler_and_data(port->irq, mxs_gpio_irq_handler,
-+					 port);
-+
- 	return 0;
- 
- out_irqdomain_remove:
+I never doubted it, and I am sorry my previous mail read as a claim on 
+your work. The links were only there for the history. Your ACR window is 
+precisely the piece my attempt was missing.
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+<snip>
+
+
+> To Greg: please disregard the patchset fully, don't want to overlap on any
+> Jean-Micheal job. Just know that your readX/writeX is ok for me, fix you
+> did on dspi and edma are working,
+> but the fix in 10/10 is needed in edma, unless i missed any recent fix
+> (not rebased from some days).
+
+
+Please don't withdraw it on my account. You have the hardware, and DMA 
+on ColdFire stays broken upstream until something like your series goes in.
+
+Greg, I would rather see Angelo's series move forward than mine.
+
+For patches 8 and 9, keep them with EDMA_MASK_CH() in 9. I will drop my 
+v3 so that reviewers only have one version to look at, and once your 
+series is in, I will rebase what is left of it on top.
+
+Thanks for all the work on ColdFire,
+JM
+
+
+> Regards,
+> angelo
+> 
+> 
+> On 12/2/26 10:26, Jean-Michel Hautbois wrote:
+>> Hi Angelo,
+>>
+>> Thanks for picking this up, and sorry for leaving your September question on my global pool thread[1] unanswered.
+>>
+>> Part of this series overlaps with work I posted earlier, so here are the links for reviewers.
+>>
+>> Patches 1 to 4 follow what Christoph suggested on that thread: DMA_GLOBAL_POOL filled with dma_init_global_coherent(), rather than arch dma_map_ops. The ACR window that keeps the pool out of the cache is the part I never got right, and I am glad to see it.
+>>
+>> Patches 8 and 9 fix the same bugs as 3/5 and 4/5 of my dmaengine v3[2], which Frank reviewed in June. I never sent the v4, my fault again.
+>>
+>> On patch 9, one detail differs. The loop still clears the error with EDMA_CERR_CERR(ch), which masks with GENMASK(4, 0). EDMA_CERR takes a 6-bit channel number (MCF54418RM, Table 19-13), so for channels 32 to 63 the write clears the flag of channel (ch & 31) and leaves the real one set. My 4/5 used EDMA_MASK_CH(ch) for that reason.
+>>
+>> How would you like to proceed? I can rebase my 3/5 and 4/5 on top of Greg's readX()/writeX() patch and send them as v4, or you can carry them in your series with their tags, whichever is simpler for you and Vinod.
+>>
+>> [1] https://lore.kernel.org/all/20250121-coldfire-global-pool-v1-0-382a7235c2aa@yoseli.org
+>> [2] https://lore.kernel.org/all/20260625-b4-edma-dmaengine-v3-0-44be00ace37d@yoseli.org
+>>
+>> Thanks,
+>> JM
+> 
+> -- Angelo
+> 
+
