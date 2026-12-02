@@ -1,99 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796226880;
-	b=36KI4RqYe9u6JBwhUohzTXDHP0YXeA3bim0EZCrO3Yaet+Sd//HDpoLLh2kXrpxJ2i7h
-	 gb02FGODLJd0dtg1zJeBzHT9tnwcwmTqo57VS2Xa4yPSM37O9zpdtQmnFBWgC3yIlABJn
-	 0m3uZe0pMcxGM4wGC5r3hhqtjbfSaqtBy1UJwx2EmnLvyTiYyEZ0y0q9OGKgKxRKehj5X
-	 WLxmWO1xa6JUalVMXroKrcMidG7xnEEmaMMTZ08emOCvlCpkeJF0jWryVC7/74d5okcON
-	 BKzP8WROCUXmAxsuewIaqob9s1OHkM+Mj7l+KBbV15zEsZyzJ958lVBIFpNL780IJFg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796226880;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=slsn2q6C5Lvn6AXsu5nCK4r/jzEIKhy5LpuFNBh0Ycw=;
-	b=x6+1uhKBzg1FCe9+6xlQ2lipamJcc6/Ew/cg6tZggYljc7VeDS/g5qE3FqAWYeRAzp8j
-	 /FvWdX1e6KFEIPWrU+jELT+uwZAyadFr+d3YQB74jB0xKd80T1vFkY/apQlaUX/YqFeD8
-	 sT71NFv8dlALgBHUyIEThrFljt4WFijm6lpxYAo2sE8x0MeoP0IxY14VdXtT04w4O2oCA
-	 595qVuSTmGgzXI0L8sOg7nSQJunvpXzepMzJ0HMzDqeoyYmHQR325i6EFs8ozTdKWZFG5
-	 xCXbkoaF6Ac3BaEZWlu34ckSex8YYi694t0qcH6aGKLAteLTDhwx3CxKpn+qJhJVH4Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amarulasolutions.com;
-	spf=pass smtp.mailfrom=amarulasolutions.com;
-	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=m+5U+yf5;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=52.101.69.16
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796229553;
+	b=aR4yD85RM5jn6BFh4IJzplNqRSw3ERhXPC20SdeiFDFdl20vSgx0WCvD4QoSWjWGkDke
+	 XkK3K+kXrNnjYd5MauFw6xTp07prKxNm2Fg0iSuPEgb9wQiEUoZEkW6JGq8BcBe55GpmU
+	 jF4gy8qDerOUv3QtJSbUwUlbUi/YDqA1MVgIWA6toyA8jDvT3d8mAHgwkps97G/gMl2eP
+	 gqPF7xKSMUnj33F4DqfCVqaiNJPlcEVI2ldVnm4ICB+ZR6Wb/Q6uUaAxa4SVAPKzAoAgT
+	 BEyaN8aFE8lcD6+NUbFfXAIPMgyzpolnZGPv3JAp4mB75MVOGXD+U5Xu/cHR5l66ycw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229553;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=mwoMKG7rDIjijwLYyg6as3fJITlCQS938rxPdMIDaa4=;
+	b=5mXNu6578N/nxQ70ggNaANQNvnfMjar2HfJXyroKoxiS3D3vucp4KVT3y547ai5JBZeP
+	 PxdNKXVInZCv84oTHS6fmN68BcgilRVxdOI3xw1GeYqjURUdQtiFyAOIeq8UyZfySNKNh
+	 I9JktoOiJxFpDC9t1qVkRzTSa/j1eXy9nOncNHtd0oYlkFGk9Z1qOk7Lc72xMDDTmPirl
+	 Ctdvo9bUwCYAq7XDTQg2qUAG7Z+TrjTYQq1FjIYPgWofZPr5xa6hVkPv73x33e2fW63N/
+	 UkdWirhp2a5wrXE+1L93jAkOgFDj4B4HvYvZjrERVxiMi1xoPd5r7aYenbhaRIAq8rQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=nNowLZjl;
+	arc=fail smtp.remote-ip=52.101.69.16
+Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010016.outbound.protection.outlook.com [52.101.69.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 894F4606A329
-	for <imx@lists.linux.dev>; Wed,  2 Dec 2026 15:54:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 894F4606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7198C606A31A
+	for <imx@lists.linux.dev>; Wed,  2 Dec 2026 16:39:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7198C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=m+5U+yf5
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so11875940f8f.1
-        for <imx@lists.linux.dev>; Wed, 02 Dec 2026 07:54:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amarulasolutions.com; s=google; t=1796226879; x=1796831679; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=slsn2q6C5Lvn6AXsu5nCK4r/jzEIKhy5LpuFNBh0Ycw=;
-        b=m+5U+yf5odm5lUUrmAtZIel4IO9mEqO+dPePAITo82sK52u3G/U5UUQFnILFVE/qlI
-         FuGY3zWi1XRgWtjTWBP5C36+JMM7cXs8ghOeHv0wL/4V36GeTmyPvx0+Y2TqhwyTltPe
-         OwHCfUrmopYLQBLqEf/qv60PIIHMB5fyr4K7A=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796226879; x=1796831679;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=slsn2q6C5Lvn6AXsu5nCK4r/jzEIKhy5LpuFNBh0Ycw=;
-        b=zdnolzU6qhVRcedthLkfjUIUtoxGCRnaQ7vc4zzE/7GDNTsieX+Oxa47jjp4F/fAOy
-         Uv6PkF3I7naqdelGCP2vrL85isVFc0W9Uevxj8oHUshFevvtDBAKHKvKQ+y9c3GjIiP+
-         brjW03yTpxagTF8YMvjUQ8T6HDo46c5l+RjfO5dokJOOGWdQICzH2MJu+e259WR5ldlm
-         pX9bkI2ROlz9sPuRJ3FJZPYiLQf1YNjENjvsrUtGWrErOjY+3RADILp4+DdeE1KOcr04
-         z3M4jla30V0YJCDdm0Oz1oS3gXRf+3pimIz5Sj9+b+HjmTmBUay1PDROd8Y9tg7WkuvK
-         qZkA==
-X-Forwarded-Encrypted: i=1; AL+hErFjF1p5syTfdQoo/NCOW+4q3kLgOn+Ni7Ba1QbAim4kdqi1VYJ4U3sSoKR0Qo+yPE0pQMA=@lists.linux.dev
-X-Gm-Message-State: APuU4Z9MXvuPneaJRrY41I9eqrlzj6DbSV6Qd30OowZoAL4oMD0+xSaB
-	u7U9M79AHQEaU/OWopUmZRet03p2AhoKEGEeGBVg/q7f7P9gXM8IziDERVrDd8x1MMM=
-X-Gm-Gg: AZFdTZdtcquVFhzvpdp07VXmqA7lpRmUhT6A9C41hk6Lde7AJBgbDeyjtYrkRphx5oa
-	ATlyCLUY+lhd6UlxKDMr771wvSCqazrALT+RioB0Ju+lSy3Y2rgJK3CbBuT83MHPRoUDbzJr+5U
-	j+Q7Xj5C4y6+5fxTiwNBO7Qx27P3I9d9rgDWfX9nAbK77HB56Ix6FZYyT87Hp8vDfpV6nRc+6vM
-	Gl9T4k4GIYYLQIiZDaIJBvwT0PfRLNL2UsFPvVrCgtL60NGiwyry2DGv5pD9up+ug2xeI4jr4ck
-	38pp1e+uDXUJu86zLom+SbB4NTwktL1Vy4EFzUOjS/azdkDipzDVn6i8G6rV2Kn9obma7FNVyq7
-	V84PCVug4GrOsHIP82ukK00SjRIqFe3U/fXAJVru0Z8b3qiZ2vxGfJ2rsz2DY6fZzqHdsXqGSvW
-	8l1UIb/oBtKX/LRS4ZelML88kDkVUSWYXQODHAR8D6cDoXnTmlQsNPFh6aMC/o/7oKUunC+Q8Wc
-	Pkpxrb2kZNLHTj9vIDWlzmbG9WcsP3pawxltg5VmAjaa2QZ901YMhToS5LSEZTzlhTnT1NNGSKe
-	Z4h9jJ+KVLy87zNHGegXBf+i3vOy/FTCim60rzblVt3JQSiie1zf+a2y9mOS5EhfFOQHo9tERHf
-	nijf3yk9Xl8GWnm/rUn0G
-X-Received: by 2002:a05:6000:29d3:b0:4a5:4367:dc84 with SMTP id ffacd0b85a97d-4abb400bcd6mr52826395f8f.18.1796226878775;
-        Wed, 02 Dec 2026 07:54:38 -0800 (PST)
-Received: from localhost.localdomain ([2001:b07:6474:ebbf:6962:3ebc:7df:e6bf])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c340df4sm88736914f8f.55.2026.12.02.07.54.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 07:54:38 -0800 (PST)
-From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-To: Sudeep Holla <sudeep.holla@kernel.org>,
-	Cristian Marussi <cristian.marussi@arm.com>
-Cc: Peng Fan <peng.fan@nxp.com>,
-	linux-amarula@amarulasolutions.com,
-	linux-kernel@vger.kernel.org,
-	michael@amarulasolutions.com,
-	arm-scmi@vger.kernel.org,
-	imx@lists.linux.dev,
-	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Sebin Francis <sebin.francis@ti.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	linux-clk@vger.kernel.org
-Subject: [RESEND PATCH v15 0/2] clk: scmi: fix the i.MX OEM spread spectrum configuration
-Date: Wed,  2 Dec 2026 16:54:25 +0100
-Message-ID: <20261202155430.918884-1-dario.binacchi@amarulasolutions.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=nNowLZjl
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Z9xTfm6GEQA6kuBbe1LLcLTWmPLAoWRhJSAPhLOBbJhsK1WP+66EbAGk4ve1mthqWyafsPqRNmbe/LnPWuYgIxnxZhR6/oeGksC2/KjlTvdm+fBTLRTJtgcY/PsmSwp4i9zIK7f0IBzVYvaOrDVZA/pRxriuMipOjup/orjnbwn3QpHnNUSj8MrNY0dl3VVE7iK0DhnYl+jC7zY08kO7bsdbVz/JBS4YyciJTBgscntnLTttDNO9fjIvhzGWWcpzi2CBN6A/tYpY3E+v69ZFm4ocjI8kH1sa1UXEG1ZE0J2h54vd5OQl7pGfN4wDGoy2/loW6gs+8l5Id3h1klsRVA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=mwoMKG7rDIjijwLYyg6as3fJITlCQS938rxPdMIDaa4=;
+ b=be2KrLv0III3vwTPwF1FLqkKoIIPdYjDw6VVjWmMtZkAokOsnlxjlLN4wA8+wYdJlG4jl3llUtoiS/xsxZe23m1Jh+FxmwlndWSqR9Pp/tYzzI0/5A58QAGUTEz+NR9BN99QbQyaUVyYJznD6GP9L03WfFkHnfsQ7tuYHjT3R8NSjWHwIWeiS26ib08kOmdswX990BTMC6jGFn7wmtIPckegL4DlboaUK4sk3eRFQ9Law9eAVo13avEViaTclgzD1jIudIng81pit1UD6AL32aB2JlDTQnxQVBCmLfVIIvAqxbf2zQtImYrqYVdJiooTyo+FyCI9OovgLspoHBTsSQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=mwoMKG7rDIjijwLYyg6as3fJITlCQS938rxPdMIDaa4=;
+ b=nNowLZjlCY1QocVqw3cxov27OdztckdwhXmlmxfPOSFe/y309uBS22M3lOjdM2iZrcoA7CdiKXCAD6RoHnh9Du6hExS5p7qpWicnBlBrUcxMxOsynBxn50oyEO1zGOFDLXOkWdiL3l/b8DtrgBbZg0SlQmQ0XoGwnOsE/IZomhldcvnEnsDJySwFuvjvV4NQafR+p9YgXtgNkBY8ECqokS9/6FU3Uwas8UOmRdBlr/u55PWdQkzYSGpKeBvlS1dEwadBU/sPyb8fb3b8WYk3JYdTusGUa8splOhc4jRlQ/wyKmhFoPWER5o+m+nnt+WAY7Yjn0Huc5clKiuAJqkUXg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by GV4PR04MB407964.eurprd04.prod.outlook.com (2603:10a6:150:418::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 16:39:09 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 16:39:09 +0000
+Date: Wed, 2 Dec 2026 10:39:01 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Ioana Ciornei <ioana.ciornei@nxp.com>
+Cc: Sascha Hauer <s.hauer@pengutronix.de>, imx@lists.linux.dev,
+	Frank Li <Frank.Li@nxp.com>, kernel@pengutronix.de,
+	Fabio Estevam <festevam@gmail.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Alexander Stein <alexander.stein@ew.tq-group.com>,
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+	Vladimir Oltean <vladimir.oltean@nxp.com>
+Subject: Re: (subset) [PATCH 0/5] ARM/arm64: dts: layerscape: describe the
+ DCFG_DCSR region in the guts node
+Message-ID: <axBJpScYsyU025Iy@SMW015318>
+References: <20261126150632.1560355-1-ioana.ciornei@nxp.com>
+ <179614690048.3036901.9644747364774654511.b4-ty@b4>
+ <u7vt2kjj7iwgfgrdfhisdt2jd45jbbdbzqxc4fmn7bamhtxdoe@2cb6643kance>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <u7vt2kjj7iwgfgrdfhisdt2jd45jbbdbzqxc4fmn7bamhtxdoe@2cb6643kance>
+X-ClientProxiedBy: CPAP307CA0009.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:380:3::15) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -103,135 +104,102 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|GV4PR04MB407964:EE_
+X-MS-Office365-Filtering-Correlation-Id: ce2a2f32-6d7f-475d-7069-08df5092c9a6
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|376014|7416014|1800799024|366016|23010399003|11063799006|4143699003|261009223027099003|22082099003|18002099003|3023799007|56012099006|10067099003|261022105027099003|261028144727099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info:
+	wBpzGa1VtqaUWlI+Qrk/PnDeOLXJ5A395BqKs6cGK/ts2JWlej0FVGAhQAAfVkGKUabR/B0pIs7kKb+b4za7zhJqTvTt9zw+9crPptACVde7wjNGiVlYkITprCk6Iock/TQ+ELfdaHy1v3hHCKhW5EzurpVcyD6Iv+aDZfV/Y9Z+fmH24JFsok01JwdESnVJtffVN9ym7nGiwdmUj8IcR2VBnlr+a9cojd47UKjTHz7wteoVIN63jKHTNJ+qkmT8/DAyfehWj9M7HtgENnQ9r5wj9lYGcRLMx/8EoC4+itmm9+SYGo3V6zY6YaMJozZeNd/p96HCWNGfzZHkGicoRGLBNth9XJIJvM/LEnr8sOKvQgRGlDwM01xTBlfLkUCK2fnKlOkmvhY3UVPa77enm76eB4SHcxlkA6yRbFTdSE+E06YvXtDhGLyUwS+mChYyWsdgX3NqB1VRpH+fputk6src43Rqp6BItwSD7zXuC0EkXiId2jhzh/MOEzxT/Ba1eHzzwq1/D5YUMJBOX7HHCmZZnoAPn/cpRQsAfK9Guwel7aIEoOmQx75Yddgj797vFEU2nITTBkM65E73s2M5BC6Dq4If3K/MfSSqerar3mov+VihS4RfdsoC8TF6fF2uul8RG9dBvKAByo3hpeLkK4pbs4HcdMkIJJqSCDxCBOM=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(7416014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(261009223027099003)(22082099003)(18002099003)(3023799007)(56012099006)(10067099003)(261022105027099003)(261028144727099003)(261026140227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?Tv2JjUklqpjIXUh9Z+zRxs8BGIRkxqP7TTCtgmhh+FhqXhMZsHRN3NP8v4jb?=
+ =?us-ascii?Q?XxtiSUSoQxON43rEGInbyBx7FCdUzY3KP6VMWt/2bVa1Y5vASvRWfQQUXOhv?=
+ =?us-ascii?Q?dVgZ4IH021O3kjDbHfcvgtAfbwyAoXFqDMUjFuhbpnL0a0DxgXrTYygx+lJe?=
+ =?us-ascii?Q?49DRcdIecKAj6br3lQiJVCJ+ydGEgweIbQ4TOb1lR0FF5lsKzU70NABm+uV6?=
+ =?us-ascii?Q?Aet4FMVKxjqEC2XYyM/3KLmF7fM4jcJ6eisglHB9xHa+rtdaXVzhsNBEnf1Y?=
+ =?us-ascii?Q?l/z4meMIEabk6XMjQQmm3dw5SU2IfBDjhfm6VoD0iTydqXdB5spnrIpps5Fq?=
+ =?us-ascii?Q?vW7WyGL4FXSwKcPvV0hs/htoRMQJQTo87AfYEMY+qq68u3dVG28wtfoJkLyi?=
+ =?us-ascii?Q?1l/gysZKHsMbNNywQjoIL0WgOan6M1SK7vINpN50UMLhzun9FifGY5hIvOnx?=
+ =?us-ascii?Q?NJwXaNSpOV21guuNWGz9UapY1JAzpjDL1wPXr2FPlfBDkKsJV/WerIc3cj6J?=
+ =?us-ascii?Q?CG2aTx1RFRNLgAutQ+7JvMJuTuwsS8Ny3fmpK0TcbvLIMUpX+oMoQLTPn2vk?=
+ =?us-ascii?Q?UBXUSEYiBdDZ4SnpQeSu/t62VRYr8FgsDIo2KFDlYdOGPRSsKux7UFgpbsWL?=
+ =?us-ascii?Q?kaGwUeCHCsrq3gwlPKBrzyLZbIlGzSGYJOmmVEJ7APul7qVwPSS7jgkR9QLs?=
+ =?us-ascii?Q?kg/Jsd3b8+qg70raA/j88ABXA0R3gF6dNJYNJwK5eNQ8yDU/8EFV9jG1tjJq?=
+ =?us-ascii?Q?9xJdveMk20lINijkG34XxRliAjByyNaOxtw+0KqtEd/ObrzsmoMc0mJDqA25?=
+ =?us-ascii?Q?Bo07ogfxBGyk1r5umQtYg3kw/UEKt4tC2ViuHJCPl2JS/wsY8GwKgn/rY6NP?=
+ =?us-ascii?Q?d5v1WSaGvPcmr2OE47Cc7zI53GkpDrNxAo9ARkRXVe+LNilizU7EVn5YT8D+?=
+ =?us-ascii?Q?5+3rvD5vwuDAdp4Wt03yFsURhb2VDzhu2ydYCZzmr5V3eBN2HApTOpR6ORri?=
+ =?us-ascii?Q?1eJfQQjmjUqe2Qhcta2DuSrnIU7yDe5efAxoOdssCLf4++tHcq7PvJxR0iwC?=
+ =?us-ascii?Q?yBf+kWY7extpxOB3n4I1NpxiBa/BkyhuHmdwMiQKf2/nUvnopDnxq5LtE19Q?=
+ =?us-ascii?Q?9yu7gDUuN15FVThAq6vyfIIZh9pl+ffAenbutJ1npgdpBXxWL9C7sdhBq/N+?=
+ =?us-ascii?Q?/l5pPh8M6iTbs00Oxvpy+YRlpz8/8/443iWoHzTtvgGQ3zuWn5f5AZRa9Htg?=
+ =?us-ascii?Q?yDgD2hSdaoK3Dh+FWaRwb6S7s42wxC+nBjRazHDGwL6IvvPa8vZRSUMBrdc6?=
+ =?us-ascii?Q?hVIukaU52yRiezg/OjTn0t/PJZkXXGAnj7w60H4gdRRcj2tcIq7to0RIlFPc?=
+ =?us-ascii?Q?b9Dq4p28eRVkjtUw+ERTqqM82fTtx6A9AlzRsneundbHiydCF0zL8YVk+Y20?=
+ =?us-ascii?Q?+zg8q6xXYodKQoj5Vo1HAB/6lSSwvU+ck/O82ylGnmKrqkUb8yID8vk2L2tv?=
+ =?us-ascii?Q?Zuuljj3l0vEUu49esTBR17kZzvy3Pobvek3MPQh/J0tCAEYBsSo73EaAFNTS?=
+ =?us-ascii?Q?PU0RtqghdoCtq7KtNJiZ4nsvyLnEA3fBiI5Ot8Z2jLCqTFQzpUs0MgzosG7d?=
+ =?us-ascii?Q?cN5lU0EJ5nh8cBK5IApGh2goWL+bEI9rpO5ueB+I+oBLw5LXR0yYQ1yYfOGF?=
+ =?us-ascii?Q?2xT+6sb7X1f0qpTHQxKBlzCCdD+KP+jzBxlZLOMFaUN6k1blLlfkvDO3gW4F?=
+ =?us-ascii?Q?f1yq00GOdTTcG7Vwd53nURZi76msMITAqaO0leEY7zyrKyPELmpx?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ce2a2f32-6d7f-475d-7069-08df5092c9a6
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 16:39:09.0905
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: F9QbvanfBDkKsI5uCGsnPqySabkCv7ORT9uH30y17Y8Rg9DslUGWN/MGDjFCTJUlNka7ifRpt1G1BBe06vqtbIMnlkxA1pQwetjZE3eDY7imjBErPH56xdno9SlKN2lN
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV4PR04MB407964
 
-This is a resend of v15 with the collected tags, no code changes.
+On Wed, Dec 02, 2026 at 05:08:57PM +0200, Ioana Ciornei wrote:
+> On Tue, Dec 01, 2026 at 12:41:48PM -0500, Frank.Li@oss.nxp.com wrote:
+> > From: Frank Li <Frank.Li@nxp.com>
+> >
+> >
+> > On Thu, 26 Nov 2026 17:06:27 +0200, Ioana Ciornei wrote:
+> > > On Layerscape SoCs, some RCW fields can be overridden at runtime through
+> > > the RCWCRn registers in the DCSR space of the DCFG block. The dcfg DT
+> > > nodes currently describe only the CCSR space.
+> > >
+> > > The fsl,layerscape-dcfg binding now accepts an optional second "reg"
+> > > entry, named "dcfg_dcsr", for this region. The fsl-guts driver uses it
+> > > to apply RCW overrides, for example when the Lynx 10G SerDes PHY driver
+> > > changes a lane's protocol. If the region is missing, the driver keeps
+> > > working but RCW override is not available.
+> > >
+> > > [...]
+> >
+> > Applied, thanks!
+> >
+> > [1/5] arm64: dts: ls1046a: describe the DCFG_DCSR space in the guts DT node
+> >       commit: 9302bd768e0fe298c01358afffa2894dd1e7f0f6
+> > [2/5] arm64: dts: ls1088a: describe the DCFG_DCSR space in the guts DT node
+> >       commit: b6ac32bdec09e88bd8c9f076d6d74404e1759143
+> > [3/5] arm64: dts: ls208xa: describe the DCFG_DCSR space in the guts DT node
+> >       commit: bd7988d339bb6f92805d6cf665f4ac9d1ff9aabe
+> > [4/5] arm64: dts: ls1043a: describe the DCFG_DCSR space in the guts DT node
+> >       commit: e5548abba85c15d4bba4e692af80103055c27896
+> >
+>
+> Thanks for picking these up.
+>
+> What is the status with 5/5? Will that be taken through a different
+> branch or why wasn't it applied at the same time?
 
-Patch 1/2 is a fix for 7.3: the i.MX SCMI OEM extension converts the
-spread to the wrong unit, so the hardware is programmed with no spread
-at all for any valid configuration. Patch 2/2 rejects the
-configurations that do not fit in the OEM fields, instead of silently
-truncating them.
+Patch 5/5 is for ARM. It will go though imx/dt branch. I already sent PR
+for it. Not sure if there are chance to send part 2 for ARM32 dts.
 
-Cristian replied "LGTM" to 2/2 [1], but without a well-formed
-Reviewed-by tag, so I did not add it.
+I plan send imx/dt64 part2 PR in this week.
 
-Sudeep, Brian is waiting for an ack from the SCMI side to pick these
-up. Could you please take a look?
+Frank
 
-[1] https://lore.kernel.org/all/avMtgxmGXTbTKG1t@pluto/
-
-Changes in v15:
- - Drop patches 2/4 and 4/4, merged in 7.4-rc1.
- - Rebase on v7.4-rc1.
-
-Changes in v14:
- - Move the fixes first, so that they can be picked up separately from
-   the new patches.
-
-Changes in v13:
- - Add patch "clk: scmi: reject SSC configuration out of the OEM field
-   range".
- - Rename patch "clk: scmi: fix SSC permyriad conversion" to "clk: scmi:
-   fix SSC spread conversion".
-
-Changes in v12:
- - Add patch "clk: scmi: fix SSC permyriad conversion" to fix the
-   permyriad to percent conversion in clk-scmi-oem.c, reported by
-   Sashiko AI review.
-
-Changes in v11:
- - Add patch "clk: Validate spread spectrum configuration" to reject
-   invalid parameters in the clk core before they reach the providers.
-
-Changes in v10:
-- Drop patches 1-22, superseded by the generic spread spectrum clocking
-  support from Peng Fan, merged in 7.3, so the i.MX8M specific infrastructure
-  is no longer needed. This patch is now based on the following commits:
-  - ae794aa6e88d ("dt-bindings: clock: Add spread spectrum definition")
-  - c86814e70390 ("clk: Introduce clk_hw_set_spread_spectrum")
-  - a7f16660af39 ("clk: conf: Support assigned-clock-sscs")
-  - 7d98de6ffdab ("clk: Add KUnit tests for assigned-clock-sscs")
-  https://lore.kernel.org/all/20260826165611.236321-1-sboyd@kernel.org/
-
-Changes in v9:
-- Add 'Reviewed-by' tag of Peng Fan for imx8mn platform patches
-- Fix building warning raised by the kernel test robot for patch
-  v8, 11/18 clk: imx: add support for i.MX8MN anatop clock driver
-- Add patches for imx8m{m,p} platforms:
-  - 23/23 clk: imx8mm: support spread spectrum clock generation
-  - 22/23 clk: imx: add support for i.MX8MM anatop clock driver
-  - 21/23 clk: imx8mp: support spread spectrum clock generation
-  - 20/23 clk: imx8mp: rename ccm_base to base
-  - 19/23 clk: imx: add support for i.MX8MP anatop clock driver
-
-Changes in v8:
-- Drop the patches added in version 7:
-  - 10/23 dt-bindings: clock: imx8m-clock: add phandle to the anatop
-  - 11/23 arm64: dts: imx8mm: add phandle to anatop within CCM
-  - 12/23 arm64: dts: imx8mn: add phandle to anatop within CCM
-  - 13/23 arm64: dts: imx8mp: add phandle to anatop within CCM
-  - 14/23 arm64: dts: imx8mq: add phandle to anatop within CCM
-
-Changes in v7:
-- Add and manage fsl,anatop property as phandle to the anatop node with
-  the new patches:
-  - 10/23 dt-bindings: clock: imx8m-clock: add phandle to the anatop
-  - 11/23 arm64: dts: imx8mm: add phandle to anatop within CCM
-  - 12/23 arm64: dts: imx8mn: add phandle to anatop within CCM
-  - 13/23 arm64: dts: imx8mp: add phandle to anatop within CCM
-  - 14/23 arm64: dts: imx8mq: add phandle to anatop within CCM
-
-Changes in v6:
-- Merge patches:
-  10/20 dt-bindings: clock: imx8mm: add binding definitions for anatop
-  11/20 dt-bindings: clock: imx8mn: add binding definitions for anatop
-  12/20 dt-bindings: clock: imx8mp: add binding definitions for anatop
-  to
-  05/20 dt-bindings: clock: imx8m-anatop: define clocks/clock-names
-  now renamed
-  05/18 dt-bindings: clock: imx8m-anatop: add oscillators and PLLs
-- Split the patch
-  15/20 dt-bindings-clock-imx8m-clock-support-spread-spectru.patch
-  into
-  12/18 dt-bindings: clock: imx8m-clock: add PLLs
-  16/18 dt-bindings: clock: imx8m-clock: support spread spectrum clocking
-
-Changes in v5:
-- Fix compilation errors.
-- Separate driver code from dt-bindings
-
-Changes in v4:
-- Add dt-bindings for anatop
-- Add anatop driver
-- Drop fsl,ssc-clocks from spread spectrum dt-bindings
-
-Changes in v3:
-- Patches 1/8 has been added in version 3. The dt-bindings have
-  been moved from fsl,imx8m-anatop.yaml to imx8m-clock.yaml. The
-  anatop device (fsl,imx8m-anatop.yaml) is indeed more or less a
-  syscon, so it represents a memory area accessible by ccm
-  (imx8m-clock.yaml) to setup the PLLs.
-- Patches {3,5}/8 have been added in version 3.
-- Patches {4,6,8}/8 use ccm device node instead of the anatop one.
-
-Changes in v2:
-- Add "allOf:" and place it after "required:" block, like in the
-  example schema.
-- Move the properties definition to the top-level.
-- Drop unit types as requested by the "make dt_binding_check" command.
-
-Dario Binacchi (2):
-  clk: scmi: fix SSC spread conversion
-  clk: scmi: reject SSC configuration out of the OEM field range
-
- drivers/clk/clk-scmi-oem.c | 27 +++++++++++++++++++++++----
- 1 file changed, 23 insertions(+), 4 deletions(-)
-
----
-base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
-branch: imx-pll14xx-spread-spectrum
-
--- 
-2.43.0
-
+>
+> Ioana
