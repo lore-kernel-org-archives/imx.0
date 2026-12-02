@@ -1,53 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.38.245.6
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213564;
-	b=IQBg0oO8U0nJw60GIh59ESqV2h5HQV4X1IpfhAZFWNT35BnBOf355aCmz/AaMrRnk1ar
-	 lW5O9S+R/GMoBOWfa2Ti7rZ88w7wH8AmaJ+DG190NRk8mSXLP5HTcGdNnh0CF6gOn1olt
-	 Kk4NYYm7ZytAcYu3+aoFFARja2CwUS4Z6bH9FmlhzJqYLSOlKIM6KqFdsnwPUkTmglpVU
-	 sjj+pIsmsvL+FHguO0a887/Rln9wWjWWKvE3L17AdVZPKbNWmF3S4Ai0WFaSBFEGMlHAQ
-	 o+JX8mUmCemGuYWi9LW/mMGXlo0CyJ+crUcVUAogg6i1SGAuWC2sLjnFy9kGqM8bMWw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213564;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=LQQZh/mJAQUUYD57TWmcE2TxeovinXrq15Xl7L1sucY=;
-	b=QXZgGHVSEUvw3KF+BUcmmzLqkcVoWhhmhDXV+e3rsg/FnnDqb/XruL55jVtWfgtOTTCE
-	 uqxI/6KxyOLt8XgGHcmL8XLz2RaILEaFFLVOKvZFOFV8RaOk3VeiXI0oJLaD9KVIfwLmR
-	 Nxbz3aW26Yttgq5H4JDeJDi8NcH9qfYOP7xi9i/9A9Go5rl5NKifWGv/PojjtVJOU9I9g
-	 +8uTghGxgaUWJIqd04Xgx+VKXeGbftShAVS6JMVSVjT8+OsYDTr0XWsqIJqzqgNV2hckc
-	 wQ9T84o3PnwejNipuAzGrz+gKD6sMe3AK+paDtJYqi2Uhj4Zg7vtJoMhJybwF9Mjsjw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel-space.org;
-	spf=pass smtp.mailfrom=kernel-space.org;
-	dkim=pass header.d=kernel-space.org header.i=@kernel-space.org header.a=rsa-sha256 header.s=s1 header.b=ztDw1vej;
-	arc=none smtp.remote-ip=46.38.245.6
-Received: from mail.kernel-space.org (v2202511311555398556.powersrv.de [46.38.245.6])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796215098;
+	b=SM+a8nsr39Tc9AfjDFzcwdT8c/05kxi2Fv9pKIt01YervjNIjbbYFSxYxfxXAtsAJtmK
+	 8N3DzNYKX0nRrg+dE7eC5niXSvOPbvLwOjN93t9avkWB19XLYikUi9/2v2uGMT6GHZAHo
+	 Wvov/nkLKjgThoFgZg7OHf3PoD4eX/s7WjekxZJZByDIoS8ZzKO+O/JrG1CSM7enl7X8q
+	 MdW/rBfVXRcaCOQZz2jBaNHX0qPSAQmLF4XnSkYvBQGROzle1RCtVi5Qi/JMCsSviPNzV
+	 OJnNUqAVyHSKlLDmRaqgjXTnURfBtUoJwaUBI2n2auYbs7GLQATcfDPm+sPSflichxQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796215098;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=7T3qtBQKS8WE/qdrTyVlekwPGdt2jGoLySMhwjsiejQ=;
+	b=Pi1NKX7xXhyVnpfYha8hW0S9bVLBc8kq84Y/B311pcpPsW10NJhjy2imUQPhYun0P5nB
+	 LZhFYWHfgiNOztEYtK7cd/V22BT5/A+scLZ9HzwOWsSlA0upLUvaLsfnmepCra+qFtrp1
+	 WJ7eLJuv6e+EHhJfKU7kJJHY7BR2kqxPwL4wB9n4G8hPjEJAH+Dh2cuSMikOPINDZBqMu
+	 F8Yfn9LT4MHBjiEUh+ikvNjcNyd2ApRvNwda/10qssH8ZIZW6zuE5t0oSgGSbpE45yz49
+	 LVVSQIS7uWaNKIjH9rfuihTvJhNlENZomSyYmbUg+LLo8PwQCnZAJ7u6M/S6NBHLEVg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=Dlmng6G4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.54
+Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011054.outbound.protection.outlook.com [40.107.130.54])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA2AC606A332
-	for <imx@lists.linux.dev>; Wed,  2 Dec 2026 12:12:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA2AC606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernel-space.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel-space.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A832D606A322
+	for <imx@lists.linux.dev>; Wed,  2 Dec 2026 12:38:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A832D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=kernel-space.org header.i=@kernel-space.org header.a=rsa-sha256 header.s=s1 header.b=ztDw1vej
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel-space.org;
-	s=s1; t=1796213556;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=LQQZh/mJAQUUYD57TWmcE2TxeovinXrq15Xl7L1sucY=;
-	b=ztDw1vejnWij8JMVZPwLvVuM7/5IKFKSoQN7H2SfLnig6AxaRwWD2Stwbj/HGa5nv1/Xpf
-	xELMYGFPgm6Ywd7UpYOr2uCYHS1YFXBPySZ9hLaiZMWTxuigT2IJ6Sm2QGqqd9GP9mXGOr
-	/cckX1AzU74cXQgcXPXncG7rzRCbrYI=
-Received: from [192.168.0.2] (host93-7-32-195.dimensionesrl.eu [195.32.7.93])
-	by oreshnik (OpenSMTPD) with ESMTPSA id c9d4205a (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Wed, 2 Dec 2026 12:12:36 +0000 (UTC)
-Message-ID: <ca3eb21f-8074-40fe-a1a9-0269ab60ad9b@kernel-space.org>
-Date: Wed, 2 Dec 2026 13:12:35 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=Dlmng6G4
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=sMs7HMqP4CUXOwvJPdyRys+qHpCmcPkkb2lJsaLlXFkIc3J01jmzlhbW6VWTqcnQOHD+7fmy0U7KBMAlS5d7o2wzW7c0DIOk2A8+evQyKgx2vodR9e6jHM+vl8W9njSASela2ljE3KkbM4GmmJVdP0VZI+SxstyHyqxbIKcrcIrayt+aLHqmHwCxHBwzRg0THOI2/m0Z6SsccgIJ7VBrpTHCWT6ce4O9fpuxDRmBO7nafXKiDrUAfRaBhucwWXJ0qGNee+3FPtmaPba/FcBkCXwHdu7QraF0aGkjDPt0/o2ZMhceOWSDyWiPUZsGohSOC0ah+HBNc/zZazra+QN+eA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=7T3qtBQKS8WE/qdrTyVlekwPGdt2jGoLySMhwjsiejQ=;
+ b=Io0Hdy1kUURJSpHJBoDpCM50Wwg9Q+BJOemxbKBiTlEYMZv1OasSzaifHnxOEj4/CISPIgSDQAcrPrZB4GNumEMLGY5o3394zm1pw8JjoCU6cTid9w5UxBrjetedsRQRSwJYqwz1Eb5ahS0Gam2qS2RSTXNfAhbuGhyiBaVYw9SlaLKHbkQICxjcYMmJOqQ7uPXEjOyVZgfCVImZDNqtkNS9GIXzqbZBX4Blb6XvuWEqub8/e7/7gkmy28HqhyrQlaXDnbkM/daEqmz3s0KM6t0YeBeq6TtBr9uUu488Wk5oXgEI8h/lryl2oVatYBlEfrM9EP71GCXnuOoVZmI0pQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=7T3qtBQKS8WE/qdrTyVlekwPGdt2jGoLySMhwjsiejQ=;
+ b=Dlmng6G4Ly/gvsGEaV2aK4qALIsa0TC8cuoqaWMdWS2v93lFAuPhDMO0KgC0uL4ScRYgPIT74ucitkzBBA+btd3IVTbbdXvMdRCnOS4dTW+9YkTAQ4kzlGsiOFS0V2n1OpEG9J+NTIqy8DqWpN5gcvBXNdKy82uNX48xFjKnsW+c4WLAo/lCFtpdnZr1GjCM0KbyegkS+kYjf10NYcjS0ZXD4XWZ7ZzjZ2MMkNR/Z6BITZPdk+T+I5xMlo8kdKWnLIWyy91xrpdBG6GyqGmwAFw0D7jjDvWUeYoy+N+mJcYCExMhFjq/jLfXAwntPBDupqvWzF784FlnPd35vjLIfA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+Received: from AM6PR04MB4472.eurprd04.prod.outlook.com (2603:10a6:20b:23::20)
+ by DB8PR04MB7081.eurprd04.prod.outlook.com (2603:10a6:10:fe::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 12:38:12 +0000
+Received: from AM6PR04MB4472.eurprd04.prod.outlook.com
+ ([fe80::aed9:e8b9:c352:9ba0]) by AM6PR04MB4472.eurprd04.prod.outlook.com
+ ([fe80::aed9:e8b9:c352:9ba0%6]) with mapi id 15.21.0662.007; Wed, 2 Dec 2026
+ 12:38:12 +0000
+From: Stefan Ghetu <stefan.ghetu@nxp.com>
+To: Shawn Guo <shawnguo@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Richard Zhu <hongxing.zhu@nxp.com>,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	LnxRevLi@nxp.com,
+	Stefan Ghetu <stefan.ghetu@nxp.com>
+Subject: [PATCH 0/3] arm64: dts: imx9x: Add fsl,max-link-speed to PCIe EP nodes
+Date: Wed,  2 Dec 2026 14:38:03 +0200
+Message-ID: <20261202123806.1212541-1-stefan.ghetu@nxp.com>
+X-Mailer: git-send-email 2.53.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: FR4P281CA0319.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:eb::17) To AM6PR04MB4472.eurprd04.prod.outlook.com
+ (2603:10a6:20b:23::20)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -57,79 +104,90 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/10] m68k: mcf54415: fix ColdFire edma-related issues
-To: Jean-Michel Hautbois <jeanmichel.hautbois@yoseli.org>,
- Greg Ungerer <gerg@linux-m68k.org>, Frank Li <Frank.Li@nxp.com>
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>,
- Greg Ungerer <gerg@linux-m68k.org>, Vinod Koul <vkoul@kernel.org>,
- Frank Li <Frank.Li@kernel.org>, Frank Li <Frank.Li@nxp.com>,
- linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org,
- dmaengine@vger.kernel.org, imx@lists.linux.dev
-References: <20261201-wip-ks-stmark2-dma-fix-v1-0-99748ff19937@kernel-space.org>
- <20261202092645.2315294-1-jeanmichel.hautbois@yoseli.org>
-Content-Language: en-US, it
-From: Angelo Dureghello <angelo@kernel-space.org>
-In-Reply-To: <20261202092645.2315294-1-jeanmichel.hautbois@yoseli.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: AM6PR04MB4472:EE_|DB8PR04MB7081:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1da682c1-9995-4d5e-934b-08df50712094
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|376014|7416014|366016|23010399003|1800799024|11063799006|6133799003|261009223027099003|3023799007|18002099003|56012099006|10067099003|261021121427099003|261022075727099003|261102123227099003|261026121527099003|261022113327099003;
+X-Microsoft-Antispam-Message-Info:
+	qbGGWI4v5LV6zjJ+cFe8iuzsB5jEgXxjLbTalwSesWgdAGHCADytHgbdNnya3dg5qqIUzKqzCm2c5B68CM8WBiPVlqnu7MB1cjKzHEQV8cca+SbPWOgtxBHGRjD4QwZ/kwFevSiP9JLhm14sjzuspt58tgEHR+NBjql+H2Y6WiYMHst/goyOo1l7ZOBh7zUKKD/CDLVhUEOtc4Znx1mxqxtuxPVXoUNWg61uOcQbkZhgBxd2qREXXkDicxexOt0YWnrpDpdpwpBefn50vOdtx219/fEAL2Rf7mK1nQ1Gwq5QTLfrBPIx9jeBzE4tjyZD2XgD1YgaV8rjx7TblC/UCl0hOn6rI/0y45tLihnBgFa+U1rIGyZjh4IqM8uKkrkz4mDnrc7YDktpFSYVSrJU4YD3j9QuMnYYN0klPWpgabLlniZard9Hn3t+X4v5k8XPrYBJOS6KDqkn5nh+ML7rxHCD93FaKtWFbYySXjWWJDsShkYecamCasWv904oWGnL5ACYGY6mo10hoKcWOLJdgm/7+QmoFVQkMu1VCXGGYG6YhEpdaov9aMSrY5s0KQqP8gMGcMFj080KbhgU4RJt8vr0lhvCdbAwJZDlAUifrlqkB8RZWRGUdKEBMod3Z6ekEDKSPbpJzytbDM97CbFC4pkkYVCayT0h6bXrv5Y1wcM=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AM6PR04MB4472.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(7416014)(366016)(23010399003)(1800799024)(11063799006)(6133799003)(261009223027099003)(3023799007)(18002099003)(56012099006)(10067099003)(261021121427099003)(261022075727099003)(261102123227099003)(261026121527099003)(261022113327099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?GSlhTLQlyxpWDKAGCmRxHCkGmDTzKmQcPE278kUUNZadk154HJSyRGS0y2uN?=
+ =?us-ascii?Q?3E4JzzNSec9Nh3fNE8VcHEzV1t3zo36COckLbMB1dz5kx++2sBGl8NRI1qcS?=
+ =?us-ascii?Q?7Xb/E3fL5TpSeAMxZ9ieI18rCW9NYDOQuzHcFq76igZLYZotFD1XoJStusYU?=
+ =?us-ascii?Q?rfCILQC30sm7jIU5XzjsQd8kZFwPMYzOKeO/uo5eWmOL+A/COfCcCrhsY3N3?=
+ =?us-ascii?Q?jSpHhyWJHhO1gOWgxumLFiSFeo+yZvOXofR1NmeKmAQjPV6M5XYmgUkDGbzC?=
+ =?us-ascii?Q?AXAb2LqyBIRfVkRLZshxnxs18f0Qy4NXl9Q/w2sKpq8loLcp9z40sZ//nC1K?=
+ =?us-ascii?Q?9rGt0RcpiuSv5ehUyDQRevV5xuLgn7FAO/ze5gJajE5bOc+Qf/Urhjt+KlCR?=
+ =?us-ascii?Q?UtoF1/eKGO9TmOFoQOTN54e5ZxH5p8/GLDAR8NxZ+b2MWf1/9yzT1cd6o9qp?=
+ =?us-ascii?Q?TglxSVPBb7WAJqvjwaDsDKKKYHL3cOUicpQt0i0WiHZB+e3yrDVotK89qN16?=
+ =?us-ascii?Q?Sif1yIYenI2HmbhIu6ly/5zEwNLnzNixq0hZ8Y8bqQgNq9uP4RME7WcJNja/?=
+ =?us-ascii?Q?4PWz7uhtLJsqjDGf9lOCY/3z0z3OeUppn/emxEjt/nVBvinJ7G+BfBspdPFx?=
+ =?us-ascii?Q?mJD4kAgSarDEJvYlHZM4Oa3huspPqUxHx6iyrR2B1aDbTt0ZgxSNFgSxo3hM?=
+ =?us-ascii?Q?8g5eFdCJtTsNJ1cmhx0lVFyYTTnieWQiR/WmrA/oRsFXnLZFKr8b/Xrr/kwC?=
+ =?us-ascii?Q?tUSOWGXguPV4vPQtx+DawlB660GWkNjtfGdHk5BApK7KZSsSEmb5y/bNz19t?=
+ =?us-ascii?Q?/Fn/sKMhcHNAvL3UglRPLFjDZwupeRRBD7FarkU59oz9DRW4TXhZtXFBlukG?=
+ =?us-ascii?Q?ZEeiwm5doOo9VemJX5JU66IxJs1OKMxYWnz/h3ThG4j1NgaWhJAqF4pMbT6K?=
+ =?us-ascii?Q?HT8JBHxw3hh/3M0UyLUP5lYOl8a0JfrzZcuh42/RpFcN8kUOZ/NP4LTTlNbI?=
+ =?us-ascii?Q?GJoYGdPVzYMvYST4tFe4PmFEW6li69VO9gTKKAfwVNWb/6QV7H/9u4n4wwzi?=
+ =?us-ascii?Q?Fu7o30DXNQrHCSugznf+l192DOPSVK9cpbNs6nBPLjPwutKO/3Tt885T75oi?=
+ =?us-ascii?Q?XMxafQuSId7H8Y7zu/wHqsN+lJOiP+9vEOX4O2eSjwOi+rp3sj2NV8R6kBw2?=
+ =?us-ascii?Q?ZrbGZii3OPvAaAgzogCWF9i3NuF61Vr/c+iTLRbn19GtINdkgsVUbeWKABGn?=
+ =?us-ascii?Q?AuH9o4DOD43AY0q7mupcpu1kj20LuHm342VAGYmEi8KZj8exdMf2zpVP9uI0?=
+ =?us-ascii?Q?QfWUydpRHd2ioHnoHmRt0YxJ1PxmfAttBVA0Xz4dB66gNs62eaFCraN8iNXe?=
+ =?us-ascii?Q?Lc5LJPWz84WqgGvxD0k6VGhhrKouLC7Gr++f1aTaghW8mQw8jDmsNDk5bygo?=
+ =?us-ascii?Q?MdFgGIdRoDA52sfceaBPRtQBupd/KkM0B4XTse+epu6MAvIhysiWAtGrheNe?=
+ =?us-ascii?Q?QOWJvr9M00+QkJRuKdrvXolR6tEA2XpOy+iqDh0n9mg5qng0aVLr2AdFrEL1?=
+ =?us-ascii?Q?xdoR9L/Xs76BX8RlXqUvmnUEPNerSeZe/d14LoOe2TmKQVbuChO5c9tNnR7T?=
+ =?us-ascii?Q?RAKZFa1RqOESDaTzq6eniA3I2p4dCUwMIqEzOpyDgxlcdx934dNNo54HLZJd?=
+ =?us-ascii?Q?sf0FGCp3fmDyv6oWOEjrf0/5dCOqdlvkdIv/7LySlQiK+v/J?=
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1da682c1-9995-4d5e-934b-08df50712094
+X-MS-Exchange-CrossTenant-AuthSource: AM6PR04MB4472.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 12:38:11.9489
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: NdIPRpRVtGN5TbursA+s5iGA/HEz577XhCJccjByFPHR/QT7iy5SRfC3XB/TxewArHWes3YcpNRudOTENF//RQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB8PR04MB7081
 
-Hi Jean-Michel,
+The i.MX95, i.MX94 and i.MX943 PCIe endpoint nodes are missing
+fsl,max-link-speed, while the RC nodes of the same controllers already
+set it to <3>.
 
-regarding dma pool, i contacted you 2 times, personally (june 2026) and on
-the m68k list, with no answers, was not clear if you wanted to go on with
-this. I was anyway blocked so had someway to go on to fix edma and dspi,
-depending on global pool.
+The pci-imx6 driver initializes pci->max_link_speed to 1 and only
+overrides it from that property. During endpoint initialization,
+dw_pcie_link_set_max_speed() then programs PCI_EXP_LNKCTL2_TLS and
+PCI_EXP_LNKCAP_SLS to 2.5 GT/s, so the endpoint is limited to Gen1.
 
-Just to be clear, DMA pool and all that is in this patchset is
-written from scratch, not looking on your job at all.
-I did it from scratch to understand this global pool area and being able to
-fix edma, i can keep it locally.
+The EP nodes of older i.MX SoCs (i.MX8MM/8MQ/8MP/8QM/8QXP/8DXL) already
+set this property. i.MX94 and i.MX943 reuse the i.MX95 EP driver data
+through the "fsl,imx95-pcie-ep" fallback compatible.
 
-About edma, i missed there was something ongoiung on edma too from your
-side, sorry for that.
+Each patch carries its own Fixes: tag so it can be backported
+independently.
 
-I have no much time now a day except late evening for some development
-so cannot guarantee any collaboration. Also losing some enthusiasm to be
-honest.
+Richard Zhu (1):
+  arm64: dts: imx95: Add fsl,max-link-speed to PCIe EP nodes
 
-@Frank Li,
-edma driver is actually broken due mainly to the issue i pointed in patch 
-10/10. Please have a look, an endian swap was missing there. 
-Please disregard all the rest since there are some overlappings with Jean
-patches that i missed.
-You can keep patch 10/10 if you want.
+Stefan Ghetu (2):
+  arm64: dts: imx94: Add fsl,max-link-speed to PCIe EP node
+  arm64: dts: imx943: Add fsl,max-link-speed to PCIe EP node
 
-To Greg: please disregard the patchset fully, don't want to overlap on any
-Jean-Micheal job. Just know that your readX/writeX is ok for me, fix you
-did on dspi and edma are working,
-but the fix in 10/10 is needed in edma, unless i missed any recent fix
-(not rebased from some days). 
-
-Regards,
-angelo 
+ arch/arm64/boot/dts/freescale/imx94.dtsi  | 1 +
+ arch/arm64/boot/dts/freescale/imx943.dtsi | 1 +
+ arch/arm64/boot/dts/freescale/imx95.dtsi  | 2 ++
+ 3 files changed, 4 insertions(+)
 
 
-On 12/2/26 10:26, Jean-Michel Hautbois wrote:
-> Hi Angelo,
-> 
-> Thanks for picking this up, and sorry for leaving your September question on my global pool thread[1] unanswered.
-> 
-> Part of this series overlaps with work I posted earlier, so here are the links for reviewers.
-> 
-> Patches 1 to 4 follow what Christoph suggested on that thread: DMA_GLOBAL_POOL filled with dma_init_global_coherent(), rather than arch dma_map_ops. The ACR window that keeps the pool out of the cache is the part I never got right, and I am glad to see it.
-> 
-> Patches 8 and 9 fix the same bugs as 3/5 and 4/5 of my dmaengine v3[2], which Frank reviewed in June. I never sent the v4, my fault again.
-> 
-> On patch 9, one detail differs. The loop still clears the error with EDMA_CERR_CERR(ch), which masks with GENMASK(4, 0). EDMA_CERR takes a 6-bit channel number (MCF54418RM, Table 19-13), so for channels 32 to 63 the write clears the flag of channel (ch & 31) and leaves the real one set. My 4/5 used EDMA_MASK_CH(ch) for that reason.
-> 
-> How would you like to proceed? I can rebase my 3/5 and 4/5 on top of Greg's readX()/writeX() patch and send them as v4, or you can carry them in your series with their tags, whichever is simpler for you and Vinod.
-> 
-> [1] https://lore.kernel.org/all/20250121-coldfire-global-pool-v1-0-382a7235c2aa@yoseli.org
-> [2] https://lore.kernel.org/all/20260625-b4-edma-dmaengine-v3-0-44be00ace37d@yoseli.org
-> 
-> Thanks,
-> JM
-
--- Angelo
+base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+-- 
+2.53.0
 
