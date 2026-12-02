@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=161.97.139.27
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796252365;
-	b=KIgq7zaqWRri8E0L1N1EN8n02SJrHC+OOWd8sq/gQhPChInZkPcvqyLi9ItGGDYhkMuj
-	 MDPK/qQMWtWpctgfztb/ZINbgSEdmYHqqX5eISZAx63Q0nFVbSV/Yc/nRvDH6PmGtI9XS
-	 8S9iWtAYhnUYQ2Ja77K5P2dR8/pk1dW5Btxwq++L47sMpG5H49LnlxrgYJpr4pZWok2tx
-	 9nYi6B7tS1MFUJt13zLPXUtbppshNPmseKdCGmUZXcuQAnd6LHsGaaO+pT4v7WKaXWlb6
-	 tAp/GsmuCa4ZJM8LF7H9wPCEBZPi1VOv9IiN0zX/Gw4K2u69JJKL/4/JcM3cBToj6vA==
+	b=RQKpbAjZdcZ7cTqxhgkIxx8JEObMAqpHp8zaWp4dXPN+76dTo1Q9ZQvX0ESfm7qFC51F
+	 4t04TT7CqGUqX4Edp7FFT64vzRA+yBnjCW2tzgj6KJ2y883MPwYNxPBu9FVFoOMVSse6+
+	 YA5gu9Ga7ENWjyLOaiNGiz7Yr1/kX/xVoLHyvqubqkBJxPa2REDHQmHCCooOWZtj2o28C
+	 lgBb6NaUWSeifnA0GwWPKZArE/aIHdioP1Ie0njhYDmVUCzk8HR2FB9bUMSIciswyMw3n
+	 Sa8y+a/+wz904vND5+/FtHdip5NLJVtHyhEDJGqdcUtYcMAGzB/n4WX75scbvcgPTvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796252365;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=I8ERtj1cQVd2PtqvH3ubBXgUjeuHb8imH1o8gM3Koag=;
-	b=ZcfYLJBYEyPJeqGOute0P/XTJD6coe3m19aNzBqFI1Sc9gkMdPDu42TY1kwmDLBGANlq
-	 fmuwBB6Infikq4ojd7LfC6Sv8F17UHQuFlYep8Xy5NIuCg9sLFOZ7aZbISb66ioaW0bqG
-	 ZmCvMHD+yfu7pAj9UebihC/WQi52nPujOudgmGeXRSyNz7TptGio4BLyaW4Wy3fhrxDWc
-	 MK3jtmXlSRUhEqO1jYhbFoeRjKnZkdvvec+8jPS71vuwYIF03ZanDM5l+evwXNDtFjO2T
-	 XVQwcuFMGDjL6dl8VGr/ReVghjpf3mG3+Md4vffoCFulzP4uPCUWCZn5+tx61p15Xyw==
+	h=DMARC-Filter:Received:DKIM-Signature:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=jvFNohF/umqR0hk5NcDW9kxGFF+5IyNjF3EZ+4I7gqk=;
+	b=eXm7+Km9g25O8GZqaGByU1P51KnOpwA1eZLpBSaeIReq31ZnYjaTxpOxg/s/i9St0I8/
+	 vpJz8+uyEXfZwyETGOI3ZL5BT6kySXe4+DVEpCqKdZ8SI6DcLro6eeG280LnEbijni/yF
+	 /a9yGFkBb4UCWxKeZnLsFKe9JRG5LY04zDnQV3uJq5ZYev1dN/N+LB3QwnQxRz/Zbpd3C
+	 nM5qPooKRquTo50OBDKYeAUYvVLo4+NF1cJBpzUYX9ZrZ+8GkN0tdO5tZvXBQAB2orRke
+	 AgLJO9WryxNGWpDIX919NtwpbUo/dUbluKLvMxWFl7Nk85ElgkL3T1rFsnOkfbF7axA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kemnade.info;
 	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=7RvLzcas;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=iVf9cOhb;
 	arc=none smtp.remote-ip=161.97.139.27
 Received: from mail2.andi.de1.cc (vmd64148.contaboserver.net [161.97.139.27])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 577B6606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE7A8606A32F
 	for <imx@lists.linux.dev>; Wed,  2 Dec 2026 22:59:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 577B6606A32C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE7A8606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=7RvLzcas
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=iVf9cOhb
 Received: from mail.andi.de1.cc ([2a02:c205:3004:2154::1])
 	by mail2.andi.de1.cc with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <andreas@kemnade.info>)
-	id 1xYtII-000000049Ib-1wTB
+	id 1xYtIJ-000000049If-0QeE
 	for imx@lists.linux.dev;
-	Wed, 02 Dec 2026 23:59:22 +0100
+	Wed, 02 Dec 2026 23:59:23 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=I8ERtj1cQVd2PtqvH3ubBXgUjeuHb8imH1o8gM3Koag=; t=1796252362; x=1797461962; 
-	b=7RvLzcasUQ4r+hBwwRWRi78TjH+Tdv8cK8spQoH7/r41xDC3h/MY1QwpNqbMsYIoRQ8xoVjG3OK
-	Ih4RC4GB35qcKs5CObMlOZhAJ+6h5decb/UFNV6bGcltTXrYnKtGjQyBAn7jDf+BU7IUJ1g7W8sKt
-	PJILYlOYT1dJdxVYvpW4AT6xjlw4aaP3cHl4rZeXI/gP2eVpO12eWDMkaS48kBqh38sP/AZ4k0X3p
-	CdhpmC2Iy2GBwkenXBwHKevT5e7L31GUZI8Gi6D6+hdzNO0bD1vPqmtuk1CzOUyts0ZdHe0CaS0zX
-	/+zvRM5Ld4MiwP8nwfLJHDI7CbOTnR8TOeJA==;
+	d=kemnade.info; s=20220719; h=Cc:To:Subject:From:Reply-To:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=jvFNohF/umqR0hk5NcDW9kxGFF+5IyNjF3EZ+4I7gqk=; t=1796252363; x=1797461963; 
+	b=iVf9cOhbM7D+ZsEUU4tfuC7aF20oLRZu0t5qmFhm8cKflqa6o+txHvORh5eZC5c67RLJ/yq4i/E
+	HYZ/C/GrXKMpauEe/DlGYVvIcCKTlIvqGERirfM/+ZlziZXYJfFWh6OP2HGZV4OuybTMmd1dWoJHD
+	wp51VIpn1/F8AqHCfcXN2F2rgJjbq3tIwG/Zr1yBL0gp9AazLWoMGB5lcLN+AuMsyhWy/ZPWmRKfu
+	EsrQoSM1pJ0KiSdXdu+Y9YEMnn0ZbcuE2bOipoCMVqOWTOSgCBc5nUlqjtHEahfvaErWgzKBTZ9qM
+	XQ6TqF3wE82nHVGrc2gXm8Z+fi+Nu+3S74NQ==;
 From: Andreas Kemnade <andreas@kemnade.info>
-Date: Wed, 02 Dec 2026 23:57:36 +0100
-Subject: [PATCH v2 1/4] dt-bindings: leds: backlight: Add Awinic AW99703
- backlight
+Subject: [PATCH v2 0/4] video: backlight: Backlight for Kobo Clara 2e
+Date: Wed, 02 Dec 2026 23:57:35 +0100
+Message-Id: <20261202-bl-aw99703-upstr-v2-0-cc41570c0404@kemnade.info>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -64,9 +64,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-bl-aw99703-upstr-v2-1-cc41570c0404@kemnade.info>
-References: <20261202-bl-aw99703-upstr-v2-0-cc41570c0404@kemnade.info>
-In-Reply-To: <20261202-bl-aw99703-upstr-v2-0-cc41570c0404@kemnade.info>
+X-B4-Tracking: v=1; b=H4sIAGOiEGsC/32Nyw6CMBBFf4XM2jEtBLSu/A/DYloGGR+FtIAaw
+ r8LuHd5knPPnSByEI5wSiYIPEqU1i+Q7hJwDfkro1QLQ6rSQutMoX0gvYw5qAyHLvYBdZG5mhx
+ Z4ywssy5wLe8teSl/HAd7Y9evndVoJPZt+Gyfo169P/lRo0JzLEjnucqpOpzv/PRU8V583UI5z
+ /MXlivCEcUAAAA=
+X-Change-ID: 20261130-bl-aw99703-upstr-163cfacab9cb
 To: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>, 
  Jingoo Han <jingoohan1@gmail.com>, Pavel Machek <pavel@kernel.org>, 
  Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
@@ -81,135 +83,64 @@ Cc: dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, 
  Andreas Kemnade <andreas@kemnade.info>
 X-Mailer: b4 0.17-dev-1b309
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2951; i=andreas@kemnade.info;
- h=from:subject:message-id; bh=trYHONCjn2yg5l03mvGRbYlA2VMHYdAnk4cLev8bQ7c=;
- b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrEKJ/AHI/tiZh06fYeKvuSdKXWDYwoNRuj9hPm
- fqowsXrwy+JAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCaxCifwAKCRCEYUX6QCjc
- 8VCvD/0bzK42tZSSS4Y1G7D1eKNLE+GejAz1zN139RY4zUTUdjR6qBvYahulTMXp8okSEkRdAUF
- SeC2bGDv6z+ab+geVzK2rzB5CgQ+bfgrdrIhWnMfG+DFIh3hVCDzcXC8eOFmTYFFk8aWo9e8VUs
- 8v3r621l5q/gwEDyv9mHVqZwmmcxyo0nPDqtsPfrJgHcniFRmJX8k+x3f60CyzTtf103M7OaRXA
- xEsxrgHAt3vOYCrx6gChFj/PYwb7Q/jnt8+pKDr5EWcLP3TFm0h6o6r8qurf0Ao2puHG6WBqm+D
- XBF8IWwyqRcOen3PczW+kwlJ3DumZP52UhtrOpwwf8Sp25CIaCzt8p1TJxQa6pOHd8Htw0a3itN
- 5WoX4rzUxwRo5GoWkH+J83Zo8CCFOlPHBEt1pP7IG3nLxqEy2Ctoe7i036GOWWF/kMEWiCG7ECa
- SNS0zv4YxWafjNBP4ee4hz/8qTO2vhVF5l/QFglViPOlZ8mS9pYvOIZLnTaPFhF+XXHPYyDEZwg
- L6ORN383YFQu5ksBxbEVRYbUEt+uDRBOGosU0Z3V1sEZqQmj9IZ+LE4asuh9spq85VSYfMsXFXS
- TJzm/bt75atcX6QHU1L7GPKF4k6xEWvBZ2lawh3JiGhXUDo/dZoKAH4ZzkzwJYKwTAPItt/o5ug
- pzKkQlpma8jvutQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1865; i=andreas@kemnade.info;
+ h=from:subject:message-id; bh=nxABPUwPhAs84+0bnw7Xz8S/oiKgbH7rvJ6nb8+adPE=;
+ b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrEKJzN4FCy02TmCNucDEWAZOFAzNsqsob6TR+h
+ HZiHlh2zR+JAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCaxCicwAKCRCEYUX6QCjc
+ 8c+7D/9/TSNryhoYUKtIrBDeLlwazt9aXkuF6RzAw/4wgJv62bkmMMrel2211yAQ9fd7z6ov7xT
+ XbkjE87xKCDhZhcv4lw/DKQsC3IppJNN0u4uMUxj/InBK8fwrFHZKlaLCx8Mm8ltRcylAKW7Skp
+ 7YOz0g8hTWHH2TBnp/Pb2r0wL+qOteZrfje9V5knyzHFGBGI40w5aYtzDNv+/TQzU82EwVz1Kn7
+ BsUaXEm75BbrVv/Fq14wYqpW1qYoGalcslScwpbetTK9xCANsrpNFUpnq23faruljwkRNzyVJ5+
+ 5Ep7/P9ydfTCotN9n+7Kmd1c6xfeKj0tdt32S5cf/G2b7oSBqP0smZsnnVSJjuAswo4UjEnCeXl
+ KsaWmN5+vU/Sfdj0U54cpySADKInvBR/FVyIBkU+ggth04GWA1Dz0JD+MuJu7BeLBBPjPd5OtdS
+ eMNbO6wI+c8r8BCmeclAk8/p642MPqBLVPIBaOPQId910pvByvHh9I2HIHq3vJ+dCpA6tVXZV+V
+ Xr7W1jkpu2zK4F01VO2KEU2DTuOFLXKP7QfNf76QvBnUlxFrBjoCb6DMIjgjbZ5NpT2tNBYJ5yY
+ oUxZ4802INj9y4CQKtWl/l/w3avglrDAMRiHz90E7DAFAVE/fircIu8xlnVI825OnaC5zU0Q84c
+ PgINASEGMjV4GXg==
 X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
  fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
 
-Add Awinic AW99703 backlight binding documentation.
+Add Backlight for Kobo Clara 2e. It has two backlights with deferent
+color temperature. Label them to give userspace a hint what it is and
+avoid referencing it by magic numbers. It requires shared
+gpio support to be enabled for both backlights to show up,
+so if these patches are independently merged, there will be
+commits with only one backlight, but I do not consider that as
+a regression harming bisecting.
 
 Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
 ---
- .../bindings/leds/backlight/awinic,aw99703.yaml    | 98 ++++++++++++++++++++++
- 1 file changed, 98 insertions(+)
+Changes in v2:
+- fix number of zeros in binding and code
+- remove fading setting (maybe add bit later with a proper sysfs control)
+- remove runtime pm and set regulator/pin directly
+- use generic suspend from backlight class
+- add some more error checking
+- fix gpio error handling in probe
+- use named intializers
+- remove unused includes
+- Link to v1: https://patch.msgid.link/20261130-bl-aw99703-upstr-v1-0-986a15505ad7@kemnade.info
 
-diff --git a/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml b/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml
-new file mode 100644
-index 0000000000000..07a0149c6fbc4
---- /dev/null
-+++ b/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml
-@@ -0,0 +1,98 @@
-+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/leds/backlight/awinic,aw99703.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Awinic AW99703 3-channel WLED Backlight Driver
-+
-+maintainers:
-+  - Andreas Kemnade <andreas@kemnade.info>
-+
-+allOf:
-+  - $ref: common.yaml#
-+
-+properties:
-+  compatible:
-+    const: awinic,aw99703
-+
-+  reg:
-+    maxItems: 1
-+
-+  label:
-+    maxItems: 1
-+
-+  enable-gpios:
-+    description: GPIO to use to enable/disable the backlight (HWEN pin).
-+    maxItems: 1
-+
-+  vin-supply: true
-+
-+  awinic,ovp-microvolt:
-+    description: Overvoltage protection
-+    enum: [ 17500000, 24000000, 31000000, 38000000, 41500000 ]
-+    default: 38000000
-+
-+  awinic,ocp-microamp:
-+    description: Overcurrent protection
-+    enum: [ 900000, 1800000, 2700000, 3400000 ]
-+    default: 2700000
-+
-+  awinic,inductor-nanohenry:
-+    $ref: /schemas/types.yaml#/definitions/uint32
-+    description: Inductor used in nH
-+    enum: [ 4700, 10000 ]
-+    default: 4700
-+
-+  awinic,iled-max-microamp:
-+    description: Maximum LED current setting in uA.
-+    minimum: 4800
-+    maximum: 29600
-+    multipleOf: 800
-+    default: 20000
-+
-+  awinic,channel-mask:
-+    $ref: /schemas/types.yaml#/definitions/uint32
-+    description: Mask of channels to use
-+    minimum: 0
-+    maximum: 7
-+    default: 7
-+
-+  awinic,map-type:
-+    $ref: /schemas/types.yaml#/definitions/uint32
-+    description: Map type 0 = exponential, 1 = linear
-+    enum: [ 0, 1 ]
-+    default: 0
-+
-+required:
-+  - compatible
-+  - reg
-+  - vin-supply
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/gpio/gpio.h>
-+
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        backlight@36 {
-+            compatible = "awinic,aw99703";
-+            reg = <0x36>;
-+            enable-gpios = <&gpio1 15 GPIO_ACTIVE_HIGH>;
-+            vin-supply = <&vin>;
-+            default-brightness = <100>;
-+            label = "backlight_cold";
-+            awinic,map-type = <1>;
-+            awinic,ocp-microamp = <1800000>;
-+            awinic,ovp-microvolt = <31000000>;
-+
-+            awinic,iled-max-microamp = <20000>;
-+            awinic,channel-mask = <5>;
-+        };
-+    };
-+
-+...
+---
+Andreas Kemnade (4):
+      dt-bindings: leds: backlight: Add Awinic AW99703 backlight
+      video: backlight: Add Awinic AW99703
+      ARM: dts: imx: Add backlight for Kobo Clara 2e
+      arm: mach-imx: enable shared gpios
 
--- 
-2.47.3
+ .../bindings/leds/backlight/awinic,aw99703.yaml    |  98 +++++
+ .../dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi   |  34 +-
+ arch/arm/mach-imx/Kconfig                          |   1 +
+ drivers/video/backlight/Kconfig                    |  10 +
+ drivers/video/backlight/Makefile                   |   1 +
+ drivers/video/backlight/aw99703.c                  | 462 +++++++++++++++++++++
+ 6 files changed, 604 insertions(+), 2 deletions(-)
+---
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+change-id: 20261130-bl-aw99703-upstr-163cfacab9cb
+
+Best regards,
+--  
+Andreas Kemnade <andreas@kemnade.info>
 
