@@ -1,96 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.34
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796206086;
-	b=1QRywbSafH1pnOmQYaMKKnCKddOdgzSDxiM1y0zWHKW72ts2hBQVHrC+t1cXME/HhCjM
-	 v+l8iFDe2qyPv4K0Hjb7zRp0J6ZG1NKy0GdoDW1VI1mTR4/rJcKrYxGS09aip/Egymu8D
-	 dPcIVkVsw38UxLWTqaTnW1KV62YdQ9i7RWzeAgqMn0PYEcOtlnlBNbOLQX3aRrco2Xz7F
-	 uphJDIm2TXQpB4ZooqCMTQar/SVCVuLNvw1RsXDET+v2Nkshfp2AXmuuD+vMPl4cgtmHV
-	 NY0dvkZP6j55ag58i4V/wUTpP2C7TUz5ueceFS/2rtzBvOpuuS7kBiNez+eBNVKrJAA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206086;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=moKJX72d9v3gSYMOSwjIfhvlPBs12hpQI+PO+CPLSaU=;
-	b=BbIgjZnW/oWT8r3B+2h1qD5Le4ee9FX6sFNeTymhcvvmnMwOi9ELpAlyow/jXL9Rd6lI
-	 9KJpaRk2R0fFJJnoxO0o3izoG+m5A5vNbESDy9fPZRM5SxkVZvETAmJyoC+WhGwLcPZfj
-	 j+GH+pje/v0mFICojf/eFvCIiBG5wEBAAbFNFedTsp1odTbVkxBkuo/uMMhptcp6UpNAg
-	 jULVkUhLAra9b82pXMFSFa92Dupp7C1eB8Ug3/2YZrVwaqiWDnJHilsfq/ZdHzoW6KAYh
-	 5dB4uPOKWm6Xd6izKSnwMkOHHoZseE9P7sfvpvnNqZYo/vpK2TXD4msRQVO8tLcalkw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=MOKB6Wrz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.34
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013034.outbound.protection.outlook.com [52.101.83.34])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796207948;
+	b=DtX/Du2xW/+qG+dnfcObJ9qXL19UAYJDa5mDrpnmwvGFp44duhTjHyjuQ8ce8p0tZZdP
+	 R3rf8d/TUNJZOXgV4Kh5+/ld216ovMzQWAinTexmVB2EX/vIhHGjp4NRWdZvbrI5mkdNu
+	 li3kuTmtsjsdC/SNXAo8PIvGsxAdreQwBNA9BLC+Ft3dvqDur0Rl1Jk729BDUx3D4UZM7
+	 HyR7PVRhrxnAWOlI+OD/1+fVujeHQwvExgXuexKPTaAoQgiGZ6oBUXastl4gL0bj4ofTx
+	 UAJ+AkbC9Zn2GGMFD4qubTeArC+wSf/HU8dtRsXwxvMPuen0sbnAEcMpnbRx4/MGwQw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207948;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=rKph0XKl+t9ze7ghSBfw7wG9WizEyddx/TTc9h5GTLo=;
+	b=SFyI07Pqt7rNyUlcnf6Tka5E37hUGwBwaADnEufoogVuIA6fm3Wuoa5wUeD/BfRVjZ2r
+	 Am63of7a26Jov2K18uuHBH/RcK1EzfNtLhL4DKcQxDM1yjIMFOIbQtdMs5RJuifhHrZDb
+	 5aiJhLxccMq9A0GBgCDIbzLP+gIkulC56ysgmRMsLIjz0ucVoCHluHmF0GZ1gtc7HpBSD
+	 RswEEtx2dRhpiJlRWFqGvXgfB7X2yOddWlfZJpyjRtauON1RDNW1m/9gPX5LeFhyQXmD/
+	 PY4fUxxPH2DSH3Suj+6u7uQAFnNNiMQiHGvtXxJZ5dBlDnlSPv8uoVmstxnojp/zMog==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amarulasolutions.com;
+	spf=pass smtp.mailfrom=amarulasolutions.com;
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=VapoEu3n;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BC3060A6F52
-	for <imx@lists.linux.dev>; Wed,  2 Dec 2026 10:08:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BC3060A6F52
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A552A606A68F
+	for <imx@lists.linux.dev>; Wed,  2 Dec 2026 10:39:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A552A606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=MOKB6Wrz
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=tbZb85eAAqutpyUIg7aI9cp5xsu4tzTfkkRG45zJSGB45c7Av5Jo9p9XJV9rG+ZT2xhwzXaCsTmIK9CBItBwqfewyPfDEURcjXUmG6w2+gprZWM9zCNpH4WNKk4PVrQ2IukqvFNeQK1ZPpldRI5YRScs9i7rGM0v5jByScLrkGMBSxCPtyN5HA0zWOWF2r7dsrvKO6IlQsEJIu9gzAiPU2Coyp93KUJaK6empfWriOiENBZf84zabwnKXiTxI/zRYxuDfbIEMFR+GeXw5Fi+r90Yldy/usJGK/agVTRwQ7ca8dLr3R4NWZYS6Hp9dRy8Ec8kw1Gv1gK+UehzdO0emg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=moKJX72d9v3gSYMOSwjIfhvlPBs12hpQI+PO+CPLSaU=;
- b=dh8yaKYKRizTp1ABZaqLRs+HnlyzzUdWRZKggT521SVGVX+MARXX2AD/QEoqdXQn0QFaRTTtnDvdtyAHh9axNVFTghrSs2tWrbEAMkrmO6YvbYtUk9T1gxenqZFXGlB+jnp0Nc4T6heK2p2Xskv/7GTrVBUq8XiAydiWSSqB3Dp/Es6aJyAXiF081J9yY5dxn+J2STKhKHb8bX8F6TYbQSyPSbEJLiWKU2D/icEuChk85iQ34Z65/Qaddzyx67kaRCVmdR/gfw/5EwvgpLXyItnFgjPjMxjEZ817KMkb+jpS4+7LtSbhPES1sz2Hd3zAgUM8YRbh2GDKP32ktE46Bg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=moKJX72d9v3gSYMOSwjIfhvlPBs12hpQI+PO+CPLSaU=;
- b=MOKB6WrzV8G+GU6lmtBYyitkcRG14i8zOKVorH04aqJSTnDoiVMmvYPsCfUsx5Kn/phJuVqzLtVKQ5IiMjh7N8fVuSORvGhlvU1JWfMnXywYJAPhMspau7Zsj2axrWXIJH1CCV9VvS1JGLgLowEeYmXA1fIvjYkJJFt0EUoCENbqj2uxRpU/A0+XLPm7Ky0xMV6YnxpbRlEni/scU6LroG/9shAZCyPQbywdvf5c5BTAEWm1JfGepx1hb+mHfa9S5vSgFNsHplSUfI/Jwx3ciHuegm55Fa3pS30W2iWoaXiZw8xtDEK5/+LNst/BZmVeGYGWeBBULJIWsbg4Fwl39g==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from PAXPR04MB9422.eurprd04.prod.outlook.com (2603:10a6:102:2b4::21)
- by AMBPR04MB347430.eurprd04.prod.outlook.com (2603:10a6:20b:7ae::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 10:08:02 +0000
-Received: from PAXPR04MB9422.eurprd04.prod.outlook.com
- ([fe80::54e:28bf:aa85:d25d]) by PAXPR04MB9422.eurprd04.prod.outlook.com
- ([fe80::54e:28bf:aa85:d25d%3]) with mapi id 15.21.0662.012; Wed, 2 Dec 2026
- 10:08:02 +0000
-From: Xu Yang <xu.yang_2@oss.nxp.com>
-To: Frank.li@nxp.com,
-	will@kernel.org,
-	mark.rutland@arm.com
-Cc: s.hauer@pengutronix.de,
-	kernel@pengutronix.de,
-	festevam@gmail.com,
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=VapoEu3n
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-48dee593f18so12283297f8f.3
+        for <imx@lists.linux.dev>; Wed, 02 Dec 2026 02:39:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amarulasolutions.com; s=google; t=1796207946; x=1796812746; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rKph0XKl+t9ze7ghSBfw7wG9WizEyddx/TTc9h5GTLo=;
+        b=VapoEu3nTW0RCdLAlsdlR1XU0O3QnqZzQtmdiEu9T25zKjBe4LTLHGDHpo3NgKJZjZ
+         KAW7SMZYpn4HBoqD44499HRKjWX/SlZBqV9P9SXtYKinXtwYVjk/daHuFrAC3RBGZus5
+         DgTOfuvSyhbLk3fKwOUslP2Z0bymBhxPDecL4=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796207946; x=1796812746;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=rKph0XKl+t9ze7ghSBfw7wG9WizEyddx/TTc9h5GTLo=;
+        b=w7QojM4PXHr7qFCq+62Iwp+48JuQpb2vD0AhRKd+KjRcT2foGtSGPYtFOAQWHgyOjt
+         zOmbBvHSu4vUMrt5NtBxVCbSUkcipS9f5ki2wwz+1XJ12nfevlndoOOzeoKJTIhjLQzt
+         ETSlBnBvin5KunMupTMZqLJY3VpHF86TB5vYlkmOMKUfz2CYnIO/xNyVhvfzsVTzIEP7
+         u99aauHIZwVSYsBCMgFCNa21UfuPeEy8Cg9eUMm6l4Fg3pfJN+jGkt0u3abkaFweKxXD
+         tBMCTuqJqdogYUGV55dahsmtsjgd4TO5r4IGnJY3OFutgtnZfxWCIOG73hbwjHDk2M9P
+         0JDA==
+X-Forwarded-Encrypted: i=1; AL+hErEQ8Nrh2KN4xITE8dTKN1pdha/rH8T099uRZElSkbzQL4IafU9jPB65eTZ2G/Ywe2KbvfI=@lists.linux.dev
+X-Gm-Message-State: APuU4Z/FBBpuCv8cCRfvnFKKdRyj4frRvIqc0oPKqpB7pM1wvnSzzFMc
+	2BOU8Bj9Z8k18a2LctPaSkUvgJ26E6eRnTnC5dld+BDavq2elbVcP+LcvtzDatarvzE=
+X-Gm-Gg: AZFdTZc3Ep4lI+85qyM8i9DYlxG47AoKOB7dGhFFhrQlkmKAM2jW0JUdgJxtj7Y12bn
+	kx1Yxk6Eya/xqJJCAEPCAPkQ0NiCHiAtSELPNNctMrVCX6L9PbUhjpPdHQu2j69Go1Ji5chSZXi
+	OK1NPYwUgq8WXOqab7ITwc0hWf30avKWKPV4IuvpGOBGGmzc630KcMIWnS32Ddm0ELAYcaKsWfJ
+	zi5qAwiOhDQIYaxC4AWhKxG/ho3IXTCnC1vOg7SpGp83YJDtqNUUmCNZvhbHZQJyVEbYl7Tw1Ky
+	FsB3S2kDarDXmp7RycZFibo8vauaK232zv/CspiUlaqxn9pSE513StJ9jvLmoo3VsAFzRe5ciMo
+	+a3tOgl0m8vLjHrdNUVRlErCI/wYBDsRstzWKPYlmTSKv6IFzHDVxWiDz5XtfewUY0vQQ4ZBsfn
+	fOjzI6Q1Z6aEJe+xCAGCSQ2HAljb1EuXltTc5xXQLvuXBFlLlj+Ii4sELDo3Pc++CAF/wVWLmWh
+	k2PeJT7Z+5cMCgsoFdNskoVtg9UDlSJLG8GidTB5/12RgLYNN830TIHkfTQzQYsUqGZYYdeVoE3
+	zY+LdD34ocNORPEkpItzWyRhHaA9x6IbAOETwtkcXCXSAW32tgBg092eaHJij3KFI8Dm+/5kUDx
+	I6X3HtDs1er6rI8U6nzub
+X-Received: by 2002:a05:6000:4b19:b0:48e:3bc4:a367 with SMTP id ffacd0b85a97d-4abb3678d71mr72459466f8f.33.1796207945973;
+        Wed, 02 Dec 2026 02:39:05 -0800 (PST)
+Received: from localhost.localdomain ([2001:b07:6474:ebbf:6962:3ebc:7df:e6bf])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf61e8sm79130701f8f.11.2026.12.02.02.39.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 02:39:05 -0800 (PST)
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+To: Maxime Ripard <mripard@kernel.org>
+Cc: Valeriy.Yatsenko@bshg.com,
+	simon.holesch@bshg.com,
+	michael@amarulasolutions.com,
+	linux-amarula@amarulasolutions.com,
+	Leonhard Hesse <leonhard.hesse@bshg.com>,
+	=?UTF-8?q?M=C3=A0xim=20Pedraza=20Padilla?= <maximpedraza@gmail.com>,
+	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+	Andrzej Hajda <andrzej.hajda@intel.com>,
+	David Airlie <airlied@gmail.com>,
+	Fabio Estevam <festevam@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Inki Dae <inki.dae@samsung.com>,
+	Jagan Teki <jagan@amarulasolutions.com>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Marek Vasut <marex@denx.de>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Robert Foss <rfoss@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Simona Vetter <simona@ffwll.ch>,
+	Stefan Agner <stefan@agner.ch>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	dri-devel@lists.freedesktop.org,
+	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	imx@lists.linux.dev
-Subject: [PATCH v2] perf: imx9_perf: correct event IDs for counters 9 and 10
-Date: Wed,  2 Dec 2026 18:13:09 +0800
-Message-Id: <20261202101309.3362388-1-xu.yang_2@oss.nxp.com>
-X-Mailer: git-send-email 2.34.1
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SI2PR06CA0009.apcprd06.prod.outlook.com
- (2603:1096:4:186::17) To PAXPR04MB9422.eurprd04.prod.outlook.com
- (2603:10a6:102:2b4::21)
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH v2 0/6] drm: State readout for the i.MX8MN display pipeline
+Date: Wed,  2 Dec 2026 11:38:48 +0100
+Message-ID: <20261202103901.577431-1-dario.binacchi@amarulasolutions.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -100,101 +123,72 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PAXPR04MB9422:EE_|AMBPR04MB347430:EE_
-X-MS-Office365-Filtering-Correlation-Id: be41e979-7297-4972-700c-08df505c266d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|366016|23010399003|1800799024|376014|11063799006|261009223027099003|18002099003|56012099006|10067099003|261021123027099003|261021121427099003|261028144727099003|261102123227099003|261022105027099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info:
-	pHrguTODut+Ox4U9q9sUyA85xvJkF+YoKAApfZ+7YHwTXzZcOROPDMQp4J7pmH1P0LGLBln9tPvHgg/Dwtx3sEism05KdjETtgdKTwf8lIRczHyhVPGWKYPBhemz1KnaGzzgprvWi+gVLwkBXG9dI9qS5IBVb52UAUoKunf3w75Zc4mRu+BlJA3B4sVFNonuQNlrgcXAc2rwcNUmtb9mNEbpxXyuu1VI8PVMK849ZkYTiCDJMUwtWwy3ACTEtIWEY191cb20Qa0aw603mAE8Wx/7mgx8wKCPRD8vXv2D/SyKpK215YNNe3JXXTUwy9rElvNVTEgT2IRoAVepd+gYE98VwOLv7uwPf9PXTYSSVv1JQjSCZ/BXBXlTeubebYXblRYpieNPpOwSsTRjI2uNx2cMVUveCmOZl6NNImcWXA6UQC7CccS/HVPuLdbIuPTZFqrVtRxVax2xdnEIJPnBi6k35PoI3XLPpeGkjRso0kcGDADZ50LlknmBM7d0p1FP/fRtSmA7/w61WqG5Fh2pYJ5p1Cvi7MZs2J/UpXyZGH//FtmnPWe531606oALZhuia9P4FIM3aS6B7ZE++ETNDw7TVjG24OaTHr7DFsL7kJgR7v9zpxyeFfSiBHf+XKWyNtIashGaS7I0gzxgBq7XuCbas7UZnJ7qb7cxK986Dho=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PAXPR04MB9422.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(23010399003)(1800799024)(376014)(11063799006)(261009223027099003)(18002099003)(56012099006)(10067099003)(261021123027099003)(261021121427099003)(261028144727099003)(261102123227099003)(261022105027099003)(261026140227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?eLlPO6qBGWjLHOenIdIRtKsL3hTMO/c5sHrJolSCGM2XB7B3BFUtgo8HDuHB?=
- =?us-ascii?Q?I9kd/pwqZZ2Bi0uKjrwCSp/ciyTTrcvsNDSLp0ggPQnIbb+LIreipBwsp6or?=
- =?us-ascii?Q?VKw9dBsWHRDxAmFFfJmT1RhuE7lKpK6dyrMNiPrYQDDy57hvAGzdDtgmoK86?=
- =?us-ascii?Q?XoFOG+W3fZOG4Q6wpbKCYXQBeSb1ewUEVh+XBuDZX3cKpokGr0ctCFF6Sm8M?=
- =?us-ascii?Q?DNAFgIneVADNbWUbUT636EMX3Uj58UsUu+MMK4H5VmEJ2LrLJrIu28j5M8bS?=
- =?us-ascii?Q?y3PMVYywI4Rpi3PdgvhzeiOyPX1/KfOiyr/oY5OoyaIY5G/2s5+Z3J58ehqj?=
- =?us-ascii?Q?OFwV1wVBLFXYoZH3TREXs9oMoecOdHHiS5HPIERfRUDRnqz+w0Lw7ZgYJR4l?=
- =?us-ascii?Q?GHjUhQEtSozx0jMkAFu1nBbzMOezwgni8EV6KOeOJy5SmeJ3JhcxnjnpvO2P?=
- =?us-ascii?Q?GWwTb4wdYnj3UOxtL5Pec2vXWma4foXSvmIZd3Hi7SIQBZEwuyhgFzaNdQAD?=
- =?us-ascii?Q?maoe0DNZKVcQdSwBH6gnD9Ehb/ReejNJX5MSEMsJqUB1+q+JFQM27WsaHZzr?=
- =?us-ascii?Q?pfPxAfetQq2xFH41sqGQnEuKhL8/RGAlCyg+uFAvo3gGn+0XFbO/LSal/KGK?=
- =?us-ascii?Q?E7Fp01we6M9R+XK0kfLXjrFfAe+b026wy2ml+pNkrQiHMuspGHXdqo1ZHHO/?=
- =?us-ascii?Q?jJJnl7kfzaaLJsR4kFiFyiH+OzmaRSIfPJhZGU2XvkUYl8gXieAAyCjLKXUL?=
- =?us-ascii?Q?m6sba8pOyES9+dlW8Y5U0R2CKD26uAoS/wxwjvd6V5E0pohZLf1Uvc8wJo7J?=
- =?us-ascii?Q?V5DWGSqojMa1Z0K6eScLQIeCHIrRDvDVaOyOwEwoiqCYs4BDWfgpjqTQp0W9?=
- =?us-ascii?Q?hGTnouJaGxo8NRwcbVR58Bsu8HzjIWyHDCEuYMQeOgDz082d9iYKfJjFlRev?=
- =?us-ascii?Q?d36Kr8GWydLtWP1AT9Vxnep7XXwBpj2IIJBNPxYQrsuJ2v7EL/aAmEw3xC/S?=
- =?us-ascii?Q?LkcoNP8qb6Du8cYlC5LQrCta/eZ0665s0/H+jlxmPML/2JJduHLt7vGygYYD?=
- =?us-ascii?Q?KBCRlPu0L6TBeLxJPWxGOjd6/xCIwEHKGh4Lq6KOlW/1mFpUjr4z0lRB6vOZ?=
- =?us-ascii?Q?7Pr9UhytYbHG8GVOWI3rwc4taJeUreIQtznaidwNIYIqBEOQ29iVq/uJvldx?=
- =?us-ascii?Q?VGcF27uV/1keffwNf7/k4rpiN3LqkxAYBN3/jgZdHo7mj+u6QGrqbbmMmjQJ?=
- =?us-ascii?Q?bIz/B9F79vDCCvF3VMfv7tKZZT5NsMyK+t8yxQcsLUivIMo/y/MNSQGSBr2K?=
- =?us-ascii?Q?CtLG2LiQN1yUYSTa8MER6qyBIZDmZOHM5HRMkV20RsN1gsg/P2RFmrgupzNp?=
- =?us-ascii?Q?zCZ6QbY3/m8zcCRmIqkOgDlvUtk1fV4P+rcMcT2TOJkTCuX9Kd2xZcmzVpby?=
- =?us-ascii?Q?87Gpcx/gRya35htKTimnEnJi23HvKD8iJ9WUFYdN5lwg8ZIMXVZWB86sIGOO?=
- =?us-ascii?Q?UqTW7eBfY4fpcl7BrL47sA3VedM34UZdtrPY/DnACIr7mngvHFmwv467L4TB?=
- =?us-ascii?Q?UciFyhztdJ8ZZDmN+oZ6m2KmX7UcSe++CqeVPF5EdXNXRTknnmqytS20cIiY?=
- =?us-ascii?Q?3gV/R3Lzu5EZ1prSKNQj6Hi0ah6vmuAczafmngHyfv+CYg/NDhWw2rxzFImV?=
- =?us-ascii?Q?XpT4SJ1mVS3Yn/VCvRr2bet8h9PMpxt9RUj909L2kDZu8cMihbNX+9gnM4Sn?=
- =?us-ascii?Q?OijJZAZwm7+CUErp/CaxGFmv58QkuCrjfzvznNoe6P2clbDR1Qqy?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: be41e979-7297-4972-700c-08df505c266d
-X-MS-Exchange-CrossTenant-AuthSource: PAXPR04MB9422.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 10:08:02.5187
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 4b4QZyH1PlxUarAo3cEX46Yw1NEESfrP07lyRTJPDJsMQb7NYkUX6SEZJP/c0qtpQwXsUZmATaxAG0m17lkOmHqIVsji7DED/dxNv+lJyJahgWEmA/Av2vFKwwIpj8NU
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMBPR04MB347430
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Xu Yang <xu.yang_2@nxp.com>
+This series implements the hardware state readout [1] for the display
+pipeline of the i.MX8MN (LCDIF, Samsung DSIM, Synaptics R63353 panel),
+so that the splash screen shown by the bootloader stays on, without a
+modeset, until a client draws.
 
-The event IDs of several events for counters 9 and 10 were derived from
-an earlier RM revision that contained incorrect values.
+The first patch adds the hook a panel needs to acquire its resources
+when it is found enabled, without being reset and initialized again.
+It is a proposal for the panel takeover left open by the last patch
+of [1].
 
-Update the driver to use the corrected event IDs from the latest i.MX93
-and i.MX95 RM Rev 7.0.
+The series is based on [1] and on the panel fixes [2]. It needs [3]
+to keep the power domains of the display on, and a bootloader that
+sets up the pipeline as Linux does [4].
 
-Fixes: 55691f99d417 ("drivers/perf: imx_ddr: Add support for NXP i.MX9 SoC DDRC PMU driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Xu Yang <xu.yang_2@nxp.com>
+Tested on i.MX8MN (BSH SMM S2 PRO).
 
----
+[1] https://lore.kernel.org/r/20261127-drm-state-readout-v10-0-0259582d45a8@kernel.org
+[2] https://lore.kernel.org/r/20261202100443.565075-1-dario.binacchi@amarulasolutions.com
+[3] https://lore.kernel.org/r/20261122205136.138173-1-dario.binacchi@amarulasolutions.com
+[4] https://lore.kernel.org/r/20261202102716.572884-1-dario.binacchi@amarulasolutions.com
+
 Changes in v2:
- - add RM version info
----
- drivers/perf/fsl_imx9_ddr_perf.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+- Rename the hook to sro_enable_resources
+- Call the hook from the panel bridge install state added by the
+  state readout series
+- Set the atomic_sro_install_state hook of the mode config helpers
+- Use drm_atomic_helper_sro_find_refresh_from_clk() for the mode
+  clock
+- Use drm_atomic_helper_sro_create_gem_dma_object() for the
+  framebuffer read out
+- Use drm_atomic_helper_plane_compare_state()
+- Update the atomic_sro_install_state hook to its new prototype
+- Save the mode read out from the hardware, as no mode_set is run and
+  the PLL is configured from it when the bridge is enabled again
+- Rename the hook to sro_enable_resources
+- Rebase on v10 of the state readout series
+- Drop "drm/bridge: Add atomic_sro_install_state hook", part of the
+  state readout series
+- Drop "drm/mxsfb: Switch to drm_mode_config_create_initial_state()",
+  merged in drm-misc-next
 
-diff --git a/drivers/perf/fsl_imx9_ddr_perf.c b/drivers/perf/fsl_imx9_ddr_perf.c
-index a3d9287fc774..fae0e5ca24fa 100644
---- a/drivers/perf/fsl_imx9_ddr_perf.c
-+++ b/drivers/perf/fsl_imx9_ddr_perf.c
-@@ -313,12 +313,12 @@ static struct attribute *ddr_perf_events_attrs[] = {
- 	IMX9_DDR_PMU_EVENT_ATTR(eddrtq_pmon_1_4_full, ID(8, 65)),
- 
- 	/* counter9 specific events */
--	IMX9_DDR_PMU_EVENT_ATTR(eddrtq_pmon_ld_wrq1, ID(9, 65)),
--	IMX9_DDR_PMU_EVENT_ATTR(eddrtq_pmon_3_4_full, ID(9, 66)),
-+	IMX9_DDR_PMU_EVENT_ATTR(eddrtq_pmon_ld_wrq1, ID(9, 64)),
-+	IMX9_DDR_PMU_EVENT_ATTR(eddrtq_pmon_3_4_full, ID(9, 65)),
- 
- 	/* counter10 specific events */
--	IMX9_DDR_PMU_EVENT_ATTR(eddrtq_pmon_misc_mrk, ID(10, 65)),
--	IMX9_DDR_PMU_EVENT_ATTR(eddrtq_pmon_ld_rdq0, ID(10, 66)),
-+	IMX9_DDR_PMU_EVENT_ATTR(eddrtq_pmon_misc_mrk, ID(10, 64)),
-+	IMX9_DDR_PMU_EVENT_ATTR(eddrtq_pmon_ld_rdq0, ID(10, 65)),
- 	NULL,
- };
- 
+Dario Binacchi (6):
+  drm/panel: Add sro_enable_resources hook
+  drm/mxsfb: Use the bridge connector
+  drm/mxsfb: Stop the controller in hw_reset
+  drm/mxsfb: Implement hw state readout
+  drm/bridge: samsung-dsim: Implement hw state readout
+  drm/panel: synaptics-r63353: Support hw state readout
+
+ drivers/gpu/drm/bridge/samsung-dsim.c         | 130 +++++-
+ drivers/gpu/drm/drm_panel.c                   |   8 +
+ drivers/gpu/drm/mxsfb/Kconfig                 |   2 +
+ drivers/gpu/drm/mxsfb/mxsfb_drv.c             |  26 +-
+ drivers/gpu/drm/mxsfb/mxsfb_kms.c             | 369 +++++++++++++++++-
+ drivers/gpu/drm/mxsfb/mxsfb_regs.h            |   3 +
+ .../gpu/drm/panel/panel-synaptics-r63353.c    |  33 +-
+ include/drm/drm_panel.h                       |  10 +
+ 8 files changed, 552 insertions(+), 29 deletions(-)
+
+---
+base-commit: d323a163981f3e3b1b8c40bd2aa0c416d0d9c7d8
+branch: drm-sro-rfc-v2-send
+
 -- 
-2.34.1
+2.43.0
 
