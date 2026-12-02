@@ -1,77 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796215622;
-	b=pY3SRGyzYw8LquBTZ60EedcquPWdd2tEyHL01QdR/ForrdcNk7Zxf2HcKPrKDFgSprHN
-	 FrtxmE63MfavbiSX0shlybg3d6tFKrb6U0m1l8QdHcfACfK7yaUlO0BSy20CHir5IQtAl
-	 OSCYC0xrLDoBQ3cBb9yWxiMUbqxfsruityCpePRtWZPsCGGMt8erANy3mxoFncXLkRIsH
-	 ltdwUdPk6c5rIBUeXLPrkVXtmbqNtNSocSOFUPRXtdIKpnTE/kjSk3isu0oVHo2GdVqCm
-	 vgW5UNpfMQnr0j8vQ8o2cKHrkrbsO19hWPcS6fI2yIfiMEgSMHzV5d0bCNHgIXP0jWA==
+	t=1796215979;
+	b=I6oZMK8cLZa71rM3tKTY63fPFujMa21akEqaTj+l4nw4LBKKvfaL0wX/OCq1WKepJaWh
+	 R4PvSyO0zdHSgWhXqaMWR2lbzd5+XwZzyICkkxd74s5feLPC2+w6OF0P9uhOJN62xiNph
+	 edquYcx3AexeZtX+Dx6L7yybZZf0brwyVurWd2/ml5Lg0AAPdlu0re7JFIr10FMF0CN/v
+	 +1aB20whHGDXQqXJoCgq5wMBT73CyfKinx1arZeSnjTxPWgc5GOMvj4QHQrLGGj3M343M
+	 cDtEMPTeGRX1Pa9GUqp1BbL4kmHRpOEvDh0u1NIoUQTcXc/UZ2DNpsiiMctfEGChlig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796215622;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=gV0KDl4gfvN7umYMPJ62Ng6R6wmiFgp/EsapaGRAOTc=;
-	b=k+n+4o2xe+No2GMs87rcHInp/gCmUQcpnx/FtBK4G0SNAUI4zA0ap/S4Nowu671FwNOd
-	 6d3bRhZ6GYUsp/CXqSFi/VYbpUGjCuj8SKeJvnsQrS8oHQpV2v7y80Mc7627Vf4FkEGRJ
-	 Ft6yiW45tfQM8AmcgWX4o1XeEcTFhzlHPh2GdbzuVXKSk+JlBbPBSCn34UPsNZFZZ5nTL
-	 YYfpO7eF7l/ozL69Nb3up0pi2dLUmnuIOFbka5gREWvE0bjGxPzQWhvnz9r43P3lvv6CL
-	 84Z/gp3qAjCUy53J94bVPZnotVQ1FreAIVIbYrp9u6SMOI5jGA6DNRQxYp50e9sMaiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796215979;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=VMP1zjOwJQvla3goUt/ib6mD/YUyNRn1B/vhyI1rnyo=;
+	b=RdxyAkX6/ppS7IEyZSuqJkyqaOiLTxQSIPMINrJgU1PM3wf4V/kd6eYw55mt2ExowjyT
+	 10M18VchCWPkSYWrY/MoA3y/5yMKx0iZyaxKPXxIcIcBLGqI061cSBKD93hrYv/+8EQsd
+	 lOiJNpGkLjqpukWquFAJ8VGFdyN6MVjWrIIJofMpSwuTv6G7BQoLeQlNp6nZPEQZGhkCh
+	 dTlEKVgbd3fmzUnf/IYcTuQz75cEKlYgD3A9pC4pkBlFldzNqNwb9GQbv4NAYiOJJSTGx
+	 NDeorx3hRncIWjPpOCSE61MKkosMB/AaZeCAB3+f+G3K3CEocqoeCH97POmaiKF3X6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dolcini.it;
-	spf=pass smtp.mailfrom=dolcini.it;
-	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=LhLKLHSj;
-	arc=none smtp.remote-ip=217.194.8.81
-Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=UNM8D2Bq;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7A4F606A31A;
-	Wed,  2 Dec 2026 12:46:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7A4F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 281C5606A333
+	for <imx@lists.linux.dev>; Wed,  2 Dec 2026 12:52:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 281C5606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=LhLKLHSj
-Received: from francesco-nb (93-49-2-63.ip317.fastwebnet.it [93.49.2.63])
-	by mail11.truemail.it (Postfix) with ESMTPA id D57E6201AD;
-	Wed,  2 Dec 2026 13:46:50 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
-	s=default; t=1796215611;
-	bh=gV0KDl4gfvN7umYMPJ62Ng6R6wmiFgp/EsapaGRAOTc=; h=From:To:Subject;
-	b=LhLKLHSj0XHN9z28Pgf7/n+c7GMLNLYzsWAaNnNB+1+3VVQgh/1avDjtyD1UBJa+T
-	 Oaui+2Q8Wdmq6K7Pe2RxKrlxzceaAKSXXJZDyR1OH0efQAKhmM1cqfIzq0qvdaaZmK
-	 zY3DOVbn8lMLtejUMeH0taW1xc8XcMeme9aj18IPZst6ZozZ8dwxc4T6ucHWgtxrP5
-	 O8PqmV6zo1ju4MTGjgkqJwRCHH07atNFjQgUY7OLAbYJfNS9GDSxE4uqm8ewqZUJDZ
-	 MmZYoiXphNdCxC2Aj5KvRxGP382hOv7a4HZFXHCJJavLvdJKVe3m3E+GizeIiswwxA
-	 TdBluGX0IAl2g==
-Date: Wed, 2 Dec 2026 13:46:47 +0100
-From: Francesco Dolcini <francesco@dolcini.it>
-To: Peng Fan <peng.fan@linux.dev>
-Cc: Francesco Dolcini <francesco.dolcini@toradex.com>,
-	Francesco Dolcini <francesco@dolcini.it>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Peng Fan <peng.fan@oss.nxp.com>, Peng Fan <peng.fan@nxp.com>,
-	linux-remoteproc@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rt-devel@lists.linux.dev,
-	Bjorn Andersson <andersson@kernel.org>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>,
-	Jassi Brar <jassisinghbrar@gmail.com>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Steven Rostedt <rostedt@goodmis.org>
-Subject: Re: [PATCH v3 00/10] mailbox: imx: Use threaded handler to avoid
- kworker in imx's remoteproc
-Message-ID: <20261202124647.GA59686@francesco-nb>
-References: <av6Wc+kHFKqwFHAR@shlinux89>
- <20261116102331.K8Sc86V9@linutronix.de>
- <20261119114041.GA166708@francesco-nb>
- <av8H7l6C8fmiHdbV@fedora>
- <av8LQa77SbshHmZD@francesco-nb>
- <awfqyvcwtK5Hi8j0@fedora>
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=UNM8D2Bq
+Received: from user.localdomain (unknown [223.80.110.101])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 56d68c4a9;
+	Wed, 2 Dec 2026 20:52:47 +0800 (GMT+08:00)
+From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+To: linusw@kernel.org,
+	brgl@kernel.org,
+	frank.li@nxp.com,
+	s.hauer@pengutronix.de
+Cc: kernel@pengutronix.de,
+	festevam@gmail.com,
+	shawn.guo@linaro.org,
+	grant.likely@secretlab.ca,
+	arnd@arndb.de,
+	linux-gpio@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH] gpio: mxs: Fix potential stale handler on probe failure
+Date: Wed,  2 Dec 2026 20:52:46 +0800
+Message-Id: <20261202125246.182994-1-202300460064@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -81,109 +62,57 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <awfqyvcwtK5Hi8j0@fedora>
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa236d08f5f03a2kunm5977d17a4c675c
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDQx1LVkIZSEJOGkhCTkhIT1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
+	NDTFVKS0tVS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=UNM8D2BqRwp8DhbSqIqsY5RdaJXjmQFGppEx7NeIDOqcBsN/sDLKMTIhvIDjIkZg1sY2r6uitLSt9iy0SCN38AzSoP2NTjsNJIbtoj44ksR652RNMi8TWalQEEMe9JXeOE5iFgOlslXmfzFxZ6Zu7s6D5wAPr46Quc00J2kU6Lo=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=VMP1zjOwJQvla3goUt/ib6mD/YUyNRn1B/vhyI1rnyo=;
+	h=date:mime-version:subject:message-id:from;
 
-Hello Peng,
+From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 
-On Thu, Nov 26, 2026 at 04:16:10PM +0800, Peng Fan wrote:
-> On Thu, Nov 19, 2026 at 03:44:17PM +0100, Francesco Dolcini wrote:
-> >On Thu, Nov 19, 2026 at 10:30:06PM +0800, Peng Fan wrote:
-> >> On Thu, Nov 19, 2026 at 12:40:41PM +0100, Francesco Dolcini wrote:
-> >> >Hello Peng, Sebastian
-> >> >
-> >> >On Mon, Nov 16, 2026 at 11:23:31AM +0100, Sebastian Andrzej Siewior wrote:
-> >> >> On 2026-11-16 10:23:41 [+0100], Francesco Dolcini wrote:
-> >> >> > Our CI shows a ~10-15% eMMC sequential read throughput drop on i.MX8QXP
-> >> >> > and i.MX8DX (Colibri iMX8X, Cortex-A35), starting with v7.2-rc1 and
-> >> >> > still present in v7.4-rc3 (hdparm --direct -t: ~129 MB/s -> 105-120
-> >> >> > MB/s on i.MX8DX). i.MX8QM, i.MX8M and i.MX9 are not affected.
-> >> >> > 
-> >> >> > 5d1c0000.mailbox interrupt count before the test went from ~8k on v6.18
-> >> >> > to 60k+ on v7.3/v7.4.
-> >> >> > 
-> >> >> > Peng: any idea/suggestion? Does it makes any sense to you?
-> >> >> 
-> >> >> Can you pin point it to a patch in this series? My guess is that
-> >> >> something with the masking/ unmasking went wrong. The increase might be
-> >> >> result of the interrupt keeping firing while the threaded interrupt did
-> >> >> not have a chance to run.
-> >> >
-> >> >Reverting 36cac4b5101f, 3225a745f517, e55bea377d49 and 692e1bc96a5d
-> >> >restores 149 MB/s with schedutil.
-> >> >
-> >> >
-> >> >On Thu, Nov 19, 2026 at 02:25:55PM +0800, Peng Fan wrote:
-> >> >> On Mon, Nov 16, 2026 at 10:23:41AM +0100, Francesco Dolcini wrote:
-> >> >> >Peng: any idea/suggestion? Does it makes any sense to you?
-> >> >> 
-> >> >> Please help test whether this helps:
-> >> >> 
-> >> >> diff --git a/drivers/mailbox/imx-mailbox.c b/drivers/mailbox/imx-mailbox.c
-> >> >> index 683ccea6f2ba..e29044cf4b92 100644
-> >> >> --- a/drivers/mailbox/imx-mailbox.c
-> >> >> +++ b/drivers/mailbox/imx-mailbox.c
-> >> >> @@ -635,7 +635,7 @@ static int imx_mu_startup(struct mbox_chan *chan)
-> >> >>  {
-> >> >>         struct imx_mu_priv *priv = to_imx_mu_priv(chan->mbox);
-> >> >>         struct imx_mu_con_priv *cp = chan->con_priv;
-> >> >> -       unsigned long irq_flag = IRQF_NO_THREAD;
-> >> >> +       unsigned long irq_flag = IRQF_NO_THREAD | IRQF_ONESHOT;
-> >> >>         int ret;
-> >> >> 
-> >> >>         pm_runtime_get_sync(priv->dev);
-> >> >
-> >> >It does not help.
-> >> >	
-> >> >The analysis below was done with Claude help, on measurements I took on a
-> >> >Colibri iMX8QXP. I hope you can pick it up from there, this is not my
-> >> >area of expertise, and the best I can do is to send a revert for those 4
-> >> >commits.
-> >> >
-> >> >Every SCU RPC now wakes the SCHED_FIFO irq thread (TX done and RX), and
-> >> >while an RT task is runnable schedutil requests the maximum CPU frequency.
-> >> >The A35 clock is CLK_GET_RATE_NOCACHE, so each frequency change is
-> >> >followed by an SCU RPC reading the rate back, which wakes the irq thread
-> >> >again. The loop never settles, even when idle, and the transitions (ATF +
-> >> >SCU) are what costs the eMMC throughput (and I assume there is more
-> >> >impact on performance than just this).
-> >> 
-> >> Not sure whether this is root cause, per my understanding, cpu freq update
-> >> is not that high frequency call.
-> >
-> >Moving to `performance` from `schedutil` or reverting those 4 patches
-> >solve the issue. And the significant increase on ctx switches and irq
-> >count is real even on idle without any emmc test running.
-> >
-> >> Let me setup a i.MX8QXP board and see what's going on there.
-> >Thanks!
-> >
-> >> BTW, i.MX8QM should
-> >> also have same issue, but seems not impact in your report, a bit werid,
-> >> might be because i.MX8QM has more cores :)
-> >
-> >I agree, I did not run any kind of extensive performance test. What
-> >happened is just that our emmc test started to fail, and this lead to
-> >this series. 
-> >
-> >> Have you tried pin your emmc test thread to core3, or core2, just not core0.
-> >
-> >It was never pinned to any core, so the scheduler decided on its own.
-> >And multiple runs of the test all lead to the same results.
-> 
-> My test on i.MX8QXP-MEK does not show interrupt increasing a lot, ignore the rootfs name.
+The chained handler is installed before GPIO initialization and
+registration can fail. Those failures release the port without clearing
+the handler, leaving its handler data pointing to freed memory.
 
-Thanks a lot for testing, appreciated.
+Install the handler after the last fallible initialization step.
 
-No idea what's going on, there were some scheduler related changes at
-some point, maybe you tested with a later version that includes those
-changes.
+Fixes: 8d7cf8370d5f ("gpio/mxs: Change gpio-mxs into an upstanding gpio driver")
+Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+---
+ drivers/gpio/gpio-mxs.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-I'll try to get some more data in the next days, running on the upcoming
-7.4-rc6, on QXP and also on the dual variant, and I'll update this
-thread with my findings.
+diff --git a/drivers/gpio/gpio-mxs.c b/drivers/gpio/gpio-mxs.c
+index 09e16ce6a9fa..70039181da15 100644
+--- a/drivers/gpio/gpio-mxs.c
++++ b/drivers/gpio/gpio-mxs.c
+@@ -317,10 +317,6 @@ static int mxs_gpio_probe(struct platform_device *pdev)
+ 	if (err < 0)
+ 		goto out_irqdomain_remove;
+ 
+-	/* setup one handler for each entry */
+-	irq_set_chained_handler_and_data(port->irq, mxs_gpio_irq_handler,
+-					 port);
+-
+ 	config = (struct gpio_generic_chip_config) {
+ 		.dev = &pdev->dev,
+ 		.sz = 4,
+@@ -342,6 +338,10 @@ static int mxs_gpio_probe(struct platform_device *pdev)
+ 	if (err)
+ 		goto out_irqdomain_remove;
+ 
++	/* setup one handler for each entry */
++	irq_set_chained_handler_and_data(port->irq, mxs_gpio_irq_handler,
++					 port);
++
+ 	return 0;
+ 
+ out_irqdomain_remove:
 
-Francesco
-
-
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
