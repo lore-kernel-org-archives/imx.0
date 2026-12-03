@@ -1,57 +1,85 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325444;
-	b=kwLOvsVIo26iM3XVOKTSCaaJwFlwBhh5+hD8k9poziBjMxmJZjDUlqbNQx5nCrPzeKZN
-	 Zm7steZHL9EYHYa5Z/6di5uzp5facAD9qEFIyObmZFbyS7TMAH+k36GnZtAkZjvC1uZu2
-	 4lB2YpQESC5qI51JRaHT3TcmaRTYT/O1qr8xwEOmztgWv2Wkhli0zdf5K9e/tREEzGGze
-	 H3grOwYek/4ab6W01HnJbiCiFUReUhne5FfIUcXKXZwHSOdMt8fJCTJAvHVSl3AIbioz0
-	 TAjacfoN2MPRny6HVpixkjt3C1yh+Ki/v9gSGaCZLsHbCJAr7rcLa54X8PcI3D3Zhrg==
+	t=1796327738;
+	b=5Vld5JWzhYI+NBlbgz8H7VaqTtG6gaXlbsIc4w19loaXs5tx7WTIoX5WSAFxuDdrnAs2
+	 xMEOiL8FSY/W8x+MHC438dGJwQFifiADygDM4/eHmR/agqlAQ26M96eQFjFJ/gJ25nT5C
+	 GJ9JTNs163QSM2ZLwk5KdYi1Urx3zw+YtxBZgMlN1kYxZylkClPOHx5OWSbEChWM8oQ6y
+	 ivWLwJ6hHcDtv3BWc8wXRDtJUQrhsPOnt7ngr/NPgoTxmDbQ9Cx8ugV4t7KV740cdLkmO
+	 iKOPPxhEV302SbcfhO6Mz1X8WI1LecgmjYBcZbPMRCjkx3Y8+5yLuwPuz1oI9IZZ1jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325444;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=XAd9nwTX/illkxUzwHOd2lASwuJUCzIEHVYPA1gifyU=;
-	b=fxV87MXGvcllP6qS/0oGUe6b00D4uLuMjA2AqwXUSc7YaVye5kEt8CUv99/uffMJ/TA7
-	 856lN7Hnh+g4KtIhBxjTjBfbBg2wRrj3N7S22tNo/NjBJP3y/+SXq6zEQraZNmeWD/KlO
-	 mYIq/29JdQ4yrlJF76YtE+YNcnvwtj6/aBKBYjB+8CHxn8rJH1GwxqiJ8bkuheIsBoil4
-	 VxSYnrpszR3RMTpW9Hf4S/dsuhsWhOGPZgOJl+NR+xyV6+iUAk6li6aB+3I2NyY73s64C
-	 esHjZGjUKJGM4FsVfrplbGG3F+BMNQ07iwZtydQ+ErUUlRhbML1Q2huZphBTA1gO1/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796327738;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=f6h4sSesXScXaSMermhQ7MT2sr0Sfnq+CAx96g7rptE=;
+	b=BxsJhCN1/FhG+z8+IcMa0FGjnwe4niLPtPRLD700T3aRkXVKjcYZHoxdUHsqSHnZhhpn
+	 VFsO4oq8gihEPOMBm7Y70r9CWe6t8ynjVekpZvnDubKJQdpgpGSsU5FqdAjLZinAnEOsb
+	 TyocaDt6EyHwaSNDFJoBIjWkRc1vH2ai6KVyfg1ADhLpRAi1gCkj3+e75nCRt7UP18zMv
+	 aD0RJizvfFwL4hoMhgZzb9nGUP4MsDfoG/SiQ8tWyGAXs54HIoLGhXmWoERXU9iobb7VA
+	 VXXFhgzmiW4yDbSDWxGvKN5ImkzaMb+xG8lA+fKCM/uBopsMyJHeUAOS2LPbZjzSl/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HOyisCv4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b85JzDXR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DB1160A3808;
-	Thu,  3 Dec 2026 19:17:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F291F606A322;
+	Thu,  3 Dec 2026 19:55:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HOyisCv4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C2A71F000C2;
-	Thu,  3 Dec 2026 19:17:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b85JzDXR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 741F71F000C2;
+	Thu,  3 Dec 2026 19:55:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796325443;
-	bh=XAd9nwTX/illkxUzwHOd2lASwuJUCzIEHVYPA1gifyU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HOyisCv4E2zwVDmtdfykVVHxvr5TVwMxq0n8OZ4r/hCJLFosPmY49HkRyhvF2qyjG
-	 YEiKfGGgAcK+Og+Wp8HgH7Wx6cIb0FNFdRew/1a6NzvC9cFKM+6wx3iPwb+hRuwxFQ
-	 J8IDTodjIgC0pyGjpe0Jnq8tQEgJMBNNHdBaItgfWogE++RYRNBgdq6J6cP4KyTiFW
-	 +USaiTCmk4Z2RKonO44OUSj+0EKn6EMd8r130r3u5T2iS8HHOuykFV2s7uM4v0mL3S
-	 Hy8Qk3wuFPtk6tUi3pziMbq7RKMJIDGkVC97CVCcimGgU4/ReAajKfdYodAYihCcAV
-	 OiNuKUCIdOhjQ==
-Message-ID: <sashiko-outbox-248479@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 4/6] arm64: dts: imx95-phyflex-libra-rdk: Add M.2
- Key-E 88w8987-bt overlay
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Benjamin Hahn" <B.Hahn@phytec.de>
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261203-wip-bhahn-imx95_upstreaming-v4-4-c5e940fb8e1a@phytec.de>
-References: <20261203-wip-bhahn-imx95_upstreaming-v4-0-c5e940fb8e1a@phytec.de>
- <20261203-wip-bhahn-imx95_upstreaming-v4-4-c5e940fb8e1a@phytec.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 19:17:23 +0000
+	s=k20260515; t=1796327737;
+	bh=f6h4sSesXScXaSMermhQ7MT2sr0Sfnq+CAx96g7rptE=;
+	h=From:To:Cc:Subject:Date;
+	b=b85JzDXRjMu3NNoAI3Wo4hlCEL94zkP5m5TrvqRlupMVZgVjaOdlwtePML8tMLlhK
+	 iaF7jMvLZMfH5wg1aBWeZEvos8FNCU5YAMd1U/CTnxoIV29vSnZFiSYMHceW09zmVk
+	 IQUGwiOpf6USI/Uz6C+aQGITWxWBH6ZxSiuPNKF3Nu5LuFJE9LmG+8Z3TkiqzfDXkk
+	 l9Ynm/kWxlM2pj4fLM0M7IOQW9EY4QmhfajIbvKQ2rgCLdA/b2RiDKfo33T0gd9EJe
+	 Jvv2B54fedTFU2wCB5TqNBMxAJx/cPeVcc0ZmMEATFjkxVvgVtYgtfKn6P+pXzJvGQ
+	 4H9WEx10CVY8Q==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Amit Kucheria <amitk@kernel.org>,
+	Aubrey Li <aubrey.li@linux.intel.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Eduardo Valentin <edubezval@gmail.com>,
+	Fabio Estevam <festevam@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	imx@lists.linux.dev,
+	Jacob Pan <jacob.jun.pan@linux.intel.com>,
+	Jez Ng <jez@sfcompute.com>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	Len Brown <len.brown@intel.com>,
+	Lina Iyer <lina.iyer@linaro.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Matthew Garrett <mjg59@google.com>,
+	Neil Horman <nhorman@tuxdriver.com>,
+	Peng Fan <peng.fan@nxp.com>,
+	Pengfei Li <pengfei.li_1@nxp.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Priyansh Jain <priyansh.jain@oss.qualcomm.com>,
+	Rajendra Nayak <quic_rjendra@quicinc.com>,
+	Ricardo Neri <ricardo.neri-calderon@linux.intel.com>,
+	Rob Herring <robh@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Thara Gopinath <thara.gopinath@gmail.com>,
+	Zhang Rui <rui.zhang@intel.com>
+Subject: [PATCH 00/10] thermal: Fix Critical and High issues reported by Sashiko
+Date: Thu,  3 Dec 2026 19:54:11 +0000
+Message-ID: <20261203195529.3063246-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -60,91 +88,78 @@ List-Subscribe: <mailto:imx+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] arm64: dts: imx95-phyflex-libra-rdk: missing OF graph link in
-  BT overlay
-- [Medium] arm64: dts: freescale: missing mux dependency between lpuart8
-  and gpio-mux
---
+These issues were reported by Sashiko.
 
-commit e5c59ade69e00b88ba4211660f166c8f981e08db
-Author: Benjamin Hahn <B.Hahn@phytec.de>
+Cc: "Niklas Söderlund" <niklas.soderlund@ragnatech.se>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Amit Kucheria <amitk@kernel.org>
+Cc: Aubrey Li <aubrey.li@linux.intel.com>
+Cc: Bjorn Andersson <andersson@kernel.org>
+Cc: Daniel Lezcano <daniel.lezcano@kernel.org>
+Cc: Eduardo Valentin <edubezval@gmail.com>
+Cc: Fabio Estevam <festevam@gmail.com>
+Cc: Frank Li <Frank.Li@nxp.com>
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>
+Cc: imx@lists.linux.dev
+Cc: Jacob Pan <jacob.jun.pan@linux.intel.com>
+Cc: Jez Ng <jez@sfcompute.com>
+Cc: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
+Cc: Len Brown <len.brown@intel.com>
+Cc: Lina Iyer <lina.iyer@linaro.org>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-pm@vger.kernel.org
+Cc: linux-renesas-soc@vger.kernel.org
+Cc: Lukasz Luba <lukasz.luba@arm.com>
+Cc: Magnus Damm <magnus.damm@gmail.com>
+Cc: Matthew Garrett <mjg59@google.com>
+Cc: Neil Horman <nhorman@tuxdriver.com>
+Cc: Peng Fan <peng.fan@nxp.com>
+Cc: Pengfei Li <pengfei.li_1@nxp.com>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>
+Cc: Priyansh Jain <priyansh.jain@oss.qualcomm.com>
+Cc: Rajendra Nayak <quic_rjendra@quicinc.com>
+Cc: Ricardo Neri <ricardo.neri-calderon@linux.intel.com>
+Cc: Rob Herring <robh@kernel.org>
+Cc: Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Thara Gopinath <thara.gopinath@gmail.com>
+Cc: Zhang Rui <rui.zhang@intel.com>
 
-arm64: dts: imx95-phyflex-libra-rdk: Add M.2 Key-E 88w8987-bt overlay
+Lee Jones (10):
+  thermal: intel: hfi: Pass byte size to alloc_pages_exact() and
+    free_pages_exact()
+  thermal: intel: hfi: Publish hfi_instance only after successful
+    initialisation
+  thermal: int3400: Clean up ODVP attributes after unregistering thermal
+    zone
+  thermal/drivers/qcom/tsens-v1: Validate sensor count before legacy
+    calibration
+  thermal/drivers/qcom/tsens: Bound sensor initialisation by num_sensors
+  thermal/drivers/rcar: Free IRQs before cancelling delayed work on
+    remove
+  thermal/drivers/imx91: Acquire runtime PM reference in
+    imx91_tmu_get_temp()
+  tools/thermal/tmon: Open log file with O_NOFOLLOW before validating
+    and truncating
+  thermal/drivers/qcom/tsens: Drop __init from ops init callbacks
+  thermal/drivers/imx91: Use pm_runtime_resume_and_get() in
+    imx91_tmu_change_mode()
 
-This commit adds a devicetree overlay for the phyFLEX-i.MX 95 Libra RDK
-to enable M.2 Key-E Bluetooth cards using the nxp,88w8987-bt compatible on
-lpuart8 and switches uart1_bt_rs_mux to idle-state 1.
+ drivers/thermal/imx91_thermal.c               |  9 ++-
+ .../intel/int340x_thermal/int3400_thermal.c   |  3 +-
+ drivers/thermal/intel/intel_hfi.c             | 15 ++--
+ drivers/thermal/qcom/tsens-v0_1.c             | 73 ++++++++-----------
+ drivers/thermal/qcom/tsens-v1.c               | 60 ++++++---------
+ drivers/thermal/qcom/tsens-v2.c               |  2 +-
+ drivers/thermal/qcom/tsens.c                  |  2 +-
+ drivers/thermal/renesas/rcar_thermal.c        | 18 ++++-
+ tools/thermal/tmon/tmon.c                     | 36 ++++++---
+ 9 files changed, 110 insertions(+), 108 deletions(-)
 
-> diff --git a/arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk-blueto=
-oth-88w8987.dtso b/arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk-bl=
-uetooth-88w8987.dtso
-> new file mode 100644
-> index 0000000000000..74d13b45b3709
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk-bluetooth-88w=
-8987.dtso
-> @@ -0,0 +1,17 @@
-> +// SPDX-License-Identifier: (GPL-2.0-or-later OR MIT)
-> +/*
-> + * Copyright (C) 2026 PHYTEC Messtechnik GmbH
-> + */
-> +/dts-v1/;
-> +/plugin/;
-> +
-> +&lpuart8 {
-> +	bluetooth {
-> +		compatible =3D "nxp,88w8987-bt";
-> +		fw-init-baudrate =3D <115200>;
-> +	};
-> +};
+-- 
+2.56.1.911.g883d8bcb20-goog
 
-[Severity: Medium]
-Does leaving out an OF graph link between lpuart8 and m2-key-e-connector
-keep W_DISABLE2# permanently asserted when pwrseq-pcie-m2 probes?
-
-In imx95-phyflex-libra-rdk.dts, m2-key-e-connector is enabled with
-active-low w-disable1-gpios and w-disable2-gpios and no OF graph ports.
-When pwrseq_pcie_m2_probe() runs, it requests both GPIOs with
-GPIOD_OUT_HIGH, holding the M.2 Bluetooth radio disabled.
-
-Because lpuart8 has no endpoint linked to m2-key-e-connector,
-nxp_serdev_probe() sees nxp_m2_connector_is_available() return false and
-never calls pwrseq_get() for the "uart" target to deassert W_DISABLE2#.
-
-Adding OF graph endpoints linking lpuart8 to m2-key-e-connector port@3 in
-this overlay (or disabling m2-key-e-connector as imx943-evk-sdwifi.dtso
-does) would allow Bluetooth to be enabled without affecting /dev/ttyLP1
-when the overlay is not applied.
-
-> +
-> +&uart1_bt_rs_mux {
-> +	idle-state =3D <1>;
-> +};
-
-[Severity: Medium]
-Can btnxpuart probe before mux-gpio sets uart1_bt_rs_mux to idle-state 1,
-leaving the Bluetooth adapter uninitialized?
-
-Neither lpuart8 nor its bluetooth child references uart1_bt_rs_mux, so
-fw_devlink creates no probe-ordering dependency between them.  In arm64
-defconfig, lpuart8 is built in while btnxpuart and mux-gpio are separate
-modules, and uart1_bt_rs_mux also depends on gpio_expander1 on I2C5.
-
-If btnxpuart probes first, hci_power_on() -> nxp_setup() ->
-nxp_check_boot_sign() times out and skips firmware download while lpuart8
-is routed to RS232/RS485.  The HCI_OP_RESET timeout then aborts
-hci_power_on() with HCI_SETUP still set, hiding the adapter from BlueZ.
-
-In addition, mux_gpio_probe() requests the mux GPIO with GPIOD_OUT_LOW
-before devm_mux_chip_register() applies idle-state 1, which briefly
-glitches UART1_BT_RS_SEL low if mux-gpio probes after btnxpuart.
-
-Wrapping uart1_bt_rs_mux in a pinctrl-multiplexer referenced from lpuart8
-pinctrl-0 (as on imx95-15x15-evk.dts) would enforce the probe dependency.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-wip-bhahn-=
-imx95_upstreaming-v4-0-c5e940fb8e1a@phytec.de?part=3D4
