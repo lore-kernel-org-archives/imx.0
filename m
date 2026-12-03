@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796291433;
-	b=ZHy8UeHQQzyvqhESwzGftiub1vfnw/FUryeNTGbml412Y6cRPFuTdSTHLIsoAFMlJ+NE
-	 PROGmmJYM+Atz6L70ksGqgUB4vYgCsrv0ITvxgRtMNcVJjdpnH9gIdfOz9HshlPEFc7te
-	 a0Vsmcw42KPbsHKCtBH2b2Hg96jAS56Pn4cEg30Z9TLoztPis5VxSnKjONx0V0tOlmL28
-	 rpp2Fy4XxjSrTTY0Nnrbv7gM6ezeo6NmuC6vaaSoLJh3fnT3tnxlfgQ4aG648nWAiGk+5
-	 mMph0Ej3VJczoqHrs/6kpFO81kqh8x07iTdGvfilkPWlS8rAsOr+QZkeh/8YLu0yHkw==
+	t=1796291551;
+	b=ICFl2TdSI80CGjVYlACpuosYbGNvHfCQGG4W5hqZKqdnQJ1p1cmQ4hUihwGhXHrPoz1Z
+	 gn0rtaIdE2Q6fDKCtqGu9tMmadzQLZhMAf87S0yz4/eBT+s8gEnrlhkneOVCrIrhupC03
+	 /bgWZOCXZxESEncTefR5mr+03UHjHzLJ6B8n+sXQuVJtKffCDpPZFPfmCBrIcxv31jmTg
+	 2sqbYkf/48ykMDlvhJVUnzOKNh5FbaPEcuhNJwtOnb7FHwOUYdeGcXdiscm5a3PH81avt
+	 m16lFn5mfVegys+MwwOlA36phqUFsJdGUVrGk4fDahprN2XBrrs0S/61/sdb/kc03TQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291433;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796291551;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=sseRZvW60XUdtptVOXpLcC9/U0Z4QiSzdDHKLHa7MFU=;
-	b=RZgkV7a6Gzp78dxv/5BTU/qeABdA5dNqqPWFMGDbeNAjoh0im7CQ/4HZVTbGKGlRtAtL
-	 lAzYPhFRrQHqpgIYqQc/prx4l7Ob4NQlu4y1yLJZUCpfV16aQ5vfMrFBO7+IXAhDDCubq
-	 uEtB6xJfrkr2+QZzDoeVYXScp+jW8MXdfQ8MsBPyPgpDVThrBhedUdWi2eUuQet+uR/LA
-	 vsJzOEbHpmj0sgCBWx6Z/UOn6kZ1wjuKkZXvVbWLXkn3MNOu65BUp3CwNV9jDIKeBfmIj
-	 Y6aCfgFnevy9RVdFYpLTqLfsmxa4F+ZhjMbYZIxRdJqWyuRlcMHjLiyWZ7m35evld5A==
+	bh=9LR4CFqoGuB/xFN0aXUbW7wTygSpaP/P1GECm9fW22k=;
+	b=cyRnxB6hMmJtJqJTViWsdHbhoPvyodBVj128s/PMxueWNaJguzvQ5Rf1R4A7YNf7Y8CG
+	 LYT4+uCR0rhZX2D+N7MimyIg1CbX0jC2/RGEwMiFclyiuqO2s+KUy2f23nSv9C89qeGvz
+	 HphLbTj6yxAkn9AppLUjD6rdfyw77ByQHfHlpP1aja0kC8Cpr0bWYQOZkG8a9Fv1T/weT
+	 AdeYa6EYr8LV3v6Y2GzAguMg6p7QrvwfEZIWC3dhqU6QMnoy8ZlAY+vIKKFGwl79B8T6c
+	 bn+n7ij2TKIrryAac5ACp71a8SCbZILRhLS+WrNqUxbd4Lz9fPnDbINm4vhjZ7qoc/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cxHOyPjD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IPM17Epc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6107606A33F
-	for <imx@lists.linux.dev>; Thu,  3 Dec 2026 09:50:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C424606A322
+	for <imx@lists.linux.dev>; Thu,  3 Dec 2026 09:52:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cxHOyPjD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AACCA1F00893;
-	Thu,  3 Dec 2026 09:50:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IPM17Epc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A2EA1F000C1;
+	Thu,  3 Dec 2026 09:52:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796291432;
-	bh=sseRZvW60XUdtptVOXpLcC9/U0Z4QiSzdDHKLHa7MFU=;
+	s=k20260515; t=1796291551;
+	bh=9LR4CFqoGuB/xFN0aXUbW7wTygSpaP/P1GECm9fW22k=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cxHOyPjDOwFEZCuTl18zP8jUu8ZTUhHW7BiHXNrSmi5HTunuEXy5A0PsN9isBNfCa
-	 CE/vPSgVdT1Pr8sUINUTgbxXXeRr94pIwi+7jFUsrO/ziT+3nV0dNmKRbwVd5Of1fw
-	 ifz22mqI+tUZ4evfvm4Xu9yKDFtbRjFkD9DimGM+FByVqr8YVPh5qq8fVUhn8gxNVb
-	 e2l2TaTN9/ycOqLiJfePvxdCcqaLcT3WGN8T/yA5WU58HLWtkR6LF4wQRb4+xtuj5S
-	 XjmwHn2E/Vf4RM46BCvix/VBk2ku/ju3cUEGvE9XVNps6JSGdaBjOMktCLeKfbGQTj
-	 4h0DNEPPK/xBA==
-Message-ID: <sashiko-outbox-247503@kernel.org>
+	b=IPM17EpcoEIcf1L7E6F3Hp1Gg82iOeArNLtZ+UV7+harlc9Ept6ZcPjCXygFL+D2p
+	 JuCq7uoeuzAQ84B1qLEmvY+zs+yqOsmLmv2xP61AqARCQUJS04cfv4qO+EzoMQJ/3h
+	 3jw8Rcc94umU21vW2J9RSu7I/7n28n1JeFhTuS6meWn3uD5VJ83XmCJDyo2LWbF9jp
+	 EALCpm3/i6kFrVSRdjkBEsijf+mEo0kaeOkwd8L4rvP4/f7eCGJy6b/5QF2EvppwHI
+	 Tz+DjZ+5Dy1kQWw3kWRfW2C4Drpv1ooTEmp5FIvmSaeVaOxmGaC9quZxQhwddjqBTR
+	 x4dGLfpMg0WrQ==
+Message-ID: <sashiko-outbox-247506@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/8] irqchip/imx-intmux: Fix probe error path
+Subject: Re: [PATCH v2 1/8] irqchip/imx-intmux: Don't create parent mappings
+ while counting channels
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Peng Fan" <peng.fan@linux.dev>
 Cc: imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261203-imx-intmux-v2-3-a6db1eed3b5f@nxp.com>
+In-Reply-To: <20261203-imx-intmux-v2-1-a6db1eed3b5f@nxp.com>
 References: <20261203-imx-intmux-v2-0-a6db1eed3b5f@nxp.com>
- <20261203-imx-intmux-v2-3-a6db1eed3b5f@nxp.com>
+ <20261203-imx-intmux-v2-1-a6db1eed3b5f@nxp.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 09:50:32 +0000
+Date: Thu, 03 Dec 2026 09:52:30 +0000
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -60,103 +61,80 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] irqchip/imx-intmux: lazy disable_irq() race in
-  imx_intmux_probe() rollback
-- [Low] irqchip/imx-intmux: missing CHANIER clear in imx_intmux_probe()
-  rollback
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] irqchip/imx-intmux: moving deferral to of_irq_get() leaks
+  runtime PM state
 --
 
-commit 149da065195934513e17f562f9dd9bf36e9b88d8
+commit 42b78989833d0bb58e9611bbf6a028b1d276be79
 Author: Peng Fan <peng.fan@nxp.com>
 
-irqchip/imx-intmux: Fix probe error path
+irqchip/imx-intmux: Don't create parent mappings while counting channels
 
-This commit unwinds initialized channels, tears down runtime PM, and
-reorders clock enablement with runtime PM setup on the imx_intmux_probe()
-error path.
+This commit replaces platform_irq_count() with of_irq_count() and uses
+of_irq_get() inside the channel loop in imx_intmux_probe() so parent IRQ
+mappings are not created while counting channels.
 
 > diff --git a/drivers/irqchip/irq-imx-intmux.c b/drivers/irqchip/irq-imx-i=
 ntmux.c
-> index 3b4eb9bd6678b..06cf75a93373b 100644
+> index 73926dec52abf..7552a3d0c3695 100644
 > --- a/drivers/irqchip/irq-imx-intmux.c
 > +++ b/drivers/irqchip/irq-imx-intmux.c
-
-[ ... ]
-
-> @@ -279,6 +285,24 @@ static int imx_intmux_probe(struct platform_device *=
+> @@ -204,10 +204,8 @@ static int imx_intmux_probe(struct platform_device *=
 pdev)
+>  	int channum;
+>  	int i, ret;
 > =20
->  	return 0;
->  out:
-> +	while (i--) {
-> +		/*
-> +		 * Mask the parent interrupt and wait for a handler that is
-> +		 * already running to finish before its data and mappings are
-> +		 * torn down.
-> +		 */
-> +		disable_irq(data->irqchip_data[i].irq);
-> +		irq_set_chained_handler_and_data(data->irqchip_data[i].irq,
-> +						 NULL, NULL);
+> -	channum =3D platform_irq_count(pdev);
+> -	if (channum =3D=3D -EPROBE_DEFER) {
+> -		return -EPROBE_DEFER;
+> -	} else if (channum > CHAN_MAX_NUM) {
+> +	channum =3D of_irq_count(np);
+> +	if (channum > CHAN_MAX_NUM) {
+>  		dev_err(&pdev->dev, "supports up to %d multiplex channels\n",
+>  			CHAN_MAX_NUM);
+>  		return -EINVAL;
+> @@ -244,10 +242,12 @@ static int imx_intmux_probe(struct platform_device =
+*pdev)
+>  	for (i =3D 0; i < channum; i++) {
+>  		data->irqchip_data[i].chanidx =3D i;
+> =20
+> -		data->irqchip_data[i].irq =3D irq_of_parse_and_map(np, i);
+> +		data->irqchip_data[i].irq =3D of_irq_get(np, i);
+>  		if (data->irqchip_data[i].irq <=3D 0) {
+> -			ret =3D -EINVAL;
+> -			dev_err(&pdev->dev, "failed to get irq\n");
+> +			ret =3D data->irqchip_data[i].irq;
+> +			if (!ret)
+> +				ret =3D -EINVAL;
+> +			dev_err_probe(&pdev->dev, ret, "failed to get irq\n");
+>  			goto out;
+>  		}
+> =20
 
 [Severity: Medium]
-Can disable_irq() leave the parent GICv3 SPI unmasked here and allow
-imx_intmux_irq_handler() to race with the rollback?
+Does moving -EPROBE_DEFER from platform_irq_count() into of_irq_get() leak
+runtime PM state when probe defers?
 
-Neither gic_chip nor gic_eoimode1_chip implements .irq_disable, and
-IRQ_DISABLE_UNLAZY is not set on the parent SPI.  disable_irq() ->
-__irq_disable(desc, false) therefore does a lazy disable and leaves the
-interrupt unmasked in hardware when synchronize_irq() returns.
+Previously, -EPROBE_DEFER returned before pm_runtime_get_noresume(),
+pm_runtime_set_active(), and pm_runtime_enable() ran.  Now of_irq_get()
+jumps to the out label, which only calls clk_disable_unprepare() and leaves
+runtime PM enabled with usage_count set to 1.
 
-Because imx_intmux_irq_handler() is a chained handler, it does not check
-irqd_irq_disabled() or set IRQD_IRQ_INPROGRESS.
-irq_set_chained_handler_and_data() then clears handler_data before
-__irq_do_set_handler() masks the IRQ, with no synchronize_irq() after:
+Because runtime PM remains enabled, device_unbind_cleanup() ->
+pm_runtime_reinit() returns early without resetting RPM_ACTIVE.  On the
+retried probe, pm_runtime_enable() logs "Unbalanced pm_runtime_enable!" and
+the extra usage_count permanently prevents runtime suspend.
 
-CPU0                                CPU1
-imx_intmux_probe()
-  disable_irq(irq)
-    __irq_disable(desc, false)
-    /* GICv3 SPI stays unmasked */
-    synchronize_irq(irq)
-  irq_set_chained_handler_and_data()
-    handler_data =3D NULL
-                                    imx_intmux_irq_handler()
-                                      d =3D irq_desc_get_handler_data(desc)
-                                      d->chanidx  <-- NULL dereference
-    __irq_do_set_handler()
-      mask_ack_irq(desc)
+If of_irq_get() defers on a channel after the first one, earlier channels
+also stay registered with chained handlers pointing to devm-freed
+intmux_data, causing a use-after-free.
 
-If imx_intmux_irq_handler() reads handler_data just before it is cleared,
-it can also keep running unsynchronized while the rollback removes the
-domain, disables data->ipg_clk, and devres frees intmux_data, causing a
-use-after-free or unclocked MMIO access.
-
-Setting IRQ_DISABLE_UNLAZY before disable_irq(), or calling
-irq_set_chained_handler(irq, NULL) followed by synchronize_irq(irq) before
-clearing handler_data, would ensure the parent line is masked and drained
-first.
-
-> +		for (unsigned int hwirq =3D 0; hwirq < 32; hwirq++)
-> +			irq_dispose_mapping(irq_find_mapping(data->irqchip_data[i].domain,
-> +							     hwirq));
-> +		irq_domain_remove(data->irqchip_data[i].domain);
-> +		irq_dispose_mapping(data->irqchip_data[i].irq);
-> +	}
-
-[Severity: Low]
-Should this rollback loop also clear CHANIER(i) before tearing down each
-channel, as imx_intmux_remove() does?
-
-Because irq_domain_create_linear() publishes each channel domain before
-later channels are set up, a concurrently probing consumer can map and
-unmask a child IRQ on an earlier channel before a later channel fails.
-
-irq_dispose_mapping() -> irq_domain_disassociate() installs no_irq_chip
-before masking, so imx_intmux_irq_mask() is not called and those
-CHANIER(i) enable bits stay set during rollback and after probe fails.
+This regression is fixed later in the series by commit "irqchip/imx-intmux:
+Fix probe error path", so ordering that patch before this one would avoid
+breaking bisection and standalone stable backports.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-imx-intmux=
--v2-0-a6db1eed3b5f@nxp.com?part=3D3
+-v2-0-a6db1eed3b5f@nxp.com?part=3D1
