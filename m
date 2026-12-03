@@ -1,53 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.38.245.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796320537;
-	b=qa//WBlY7QAPo9eePGGjFTHG7iRQJDpE3Kb5yi402x9ZxGZT1vNw//+6HYdTHbRJ5sHA
-	 uD9xjyMD0d4Y8EAQGtUj5ZR8PKSvCx2VWNWHkUcjTqhdG4yXfyp7bX3pSThu9VYwJNfHW
-	 nnWZbqRsUSuIR/J0NB7KsJ/3nYwXbV8C7/cgMsmCUofnMO02cIdoSrtoubjx9xbqhkW1d
-	 4lq6PEUra/j1fH5uA7ie5z4VKezycpEDTNfxOd3IkA2jY5fov/DakW0kL+4P5pMhRMuO/
-	 fWdMIar6AbUUBNy/aDmXh753GzPUGpXPnZLQ9GLC6Ek5BrJG1R/kfifu2C43r0QIENw==
+	t=1796322747;
+	b=o/x1KdPFL1nE8wpZ62T+Uu/5OQfTEmPaVhliSzUXBdTX+jsy7Dee9acjgxa5jyg7h5vk
+	 XIxrQ2nzLs+JViPCyNTvKOcrtR8ljjDp0KfxvDDuLViu/avsU7QuJxBsbCuT9qRQQqsOG
+	 IAynmRVFgmHKV8LMJBYG/o5AQsAGqUNg+qoP/1GrnsgoxwcRgcA66QG7pybVZUU2xuMJE
+	 LSiX1dZWpV3yCRYhWdxXWPMy5Ld7ahqn5QVcpvTw8YB7TkcMxU53q8fGO3i7BLENfeOAR
+	 Jv6pr2i6Uv01YY/eHyvXne2lkbyu/csniVhHj4KG/ew8oW6Rr1QR+Aco3ZBxcb6waJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796320537;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=KQ7qXAybB+n6YtCGhrPir9q4hafrMxBvp0T0PQi3dks=;
-	b=fQwHSU4ctmT//+ulmcF5u7TPbpwmglPVxbTyj72w/Mx8xXLB0WdLm/UyZNqovwYHlW6I
-	 bo1ms4ApxB6AGhQ2hulQ9Ui6R/BbUPA5TVJutChXAHShFBkHF4AyLJ5rTnYkJ6D2y2FL3
-	 txx1TeUm3rAjqLKm0wOb+dJeHekYc0Q9q4OqB9EprPl0exlBlp3jQ6VwaOi/NDRQnJHop
-	 kihz0NoF8Ferfe4SZuz8jOnZ6unw/W+OENvKJqOLDrd8H/wNHbsYmJY76qAQdkLuUbYUU
-	 kIibf8zRyu+4oD5FwWJJ2u3GFFy7FPuxryEaU9s1XJZkIuukk3GUARFmaijyJZ9Rd5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796322747;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=BpwJZqBStPincV8oePbcZ4vQwHymI9hEsXoEiuEE+38=;
+	b=HRFxohLZoeCTr8nSptxWFkZ66Wk2b18gkyuVO7ooD7ykB1us4G7zP9O0/XbLwrYpTuar
+	 TFplIIzDo50wXztCLLr3fXHR89+8qTtD2xcIiIdnmQTtQwHWnCs46wvwdKsKX3inAsa+z
+	 39Kk8lImOiIoSHTff9zwQmgnYScjsk2ZJ/Zqx3RGNND1H/fzb2c+/gV23sugDDvkN41xD
+	 H7R41laEh3xNl3V4NCWyoStPy4jtM70ZHZaD1zRPz0yGJ3OysLfGTk5VbTFoIacgCJEpT
+	 4ichvzCwZGh4dTYw8gD2AP2eofEKe9Le8V3WV5ri5C6gn2w0dCBHMaxRNl4T3aDR5WQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel-space.org;
-	spf=pass smtp.mailfrom=kernel-space.org;
-	dkim=pass header.d=kernel-space.org header.i=@kernel-space.org header.a=rsa-sha256 header.s=s1 header.b=BT9avkCJ;
-	arc=none smtp.remote-ip=46.38.245.6
-Received: from mail.kernel-space.org (v2202511311555398556.powersrv.de [46.38.245.6])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIRFE9Lm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7881606A322
-	for <imx@lists.linux.dev>; Thu,  3 Dec 2026 17:55:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7881606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernel-space.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel-space.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAC80606A32D;
+	Thu,  3 Dec 2026 18:32:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=kernel-space.org header.i=@kernel-space.org header.a=rsa-sha256 header.s=s1 header.b=BT9avkCJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel-space.org;
-	s=s1; t=1796320518;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=KQ7qXAybB+n6YtCGhrPir9q4hafrMxBvp0T0PQi3dks=;
-	b=BT9avkCJ2j6RK0p/tkepRxGzZmLjj49BGZe74zTN+dc8mPv0egkxWN2tsappvxX63ALRSE
-	Cr2CB8/bg0wXHIgZ6JwLgLWVrWaUDLb4zEIkpE+hMlZ+qSKjGjbtrssVibmXalsEqsUmU6
-	wWvsnpsIMAKt1wMFIhDK4bTDk1Aw5e0=
-Received: from [192.168.0.2] (host93-7-32-195.dimensionesrl.eu [195.32.7.93])
-	by oreshnik (OpenSMTPD) with ESMTPSA id d2c4c6ea (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Thu, 3 Dec 2026 17:55:18 +0000 (UTC)
-Message-ID: <49053671-f7e3-48fc-a25a-363b4f2fc420@kernel-space.org>
-Date: Thu, 3 Dec 2026 18:55:17 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIRFE9Lm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B058C1F000C1;
+	Thu,  3 Dec 2026 18:32:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796322747;
+	bh=BpwJZqBStPincV8oePbcZ4vQwHymI9hEsXoEiuEE+38=;
+	h=From:To:Cc:Subject:Date;
+	b=HIRFE9LmgkoOvc8PKwEYJCQucPbYG3B/ZpLM08fBISG66s5+z6PDwyH/HZ5Zy4tqu
+	 Hb5cpSGVN/2YQo4a0iqrsKcjTADs3z2C3Qhi5pAlT4VHtxLURwnasEOGzE3Y/3s/G9
+	 TGIgTkf0naPUQBvmFKgeE319sZj34E9nJBL32za2jfF5WGswBf9aM3WnzlI1cSqdAc
+	 dS+FyCpLyDeixgpl8ur8L5WtX2wYnSLa5l5/X4cGKQRol8ATOWpx7/8QUzQXqQJmGK
+	 gF0xeqCFCCRwD970jIRvrhJcJ/zUqY8kxu7fza8Dk0gN+S86wSTSPQqSV4uqwL7O17
+	 h7hp851oFl2uw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>,
+	linux-media@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linaro-mm-sig@lists.linaro.org
+Cc: linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Cl=C3=A9ment=20Le=20Goffic?= <clement.legoffic@foss.st.com>,
+	=?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
+	Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Akash Asthana <akashast@codeaurora.org>,
+	Alain Volmat <alain.volmat@foss.st.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Asmaa Mnebhi <asmaa@nvidia.com>,
+	Bakulchandra Shah <Nehal-bakulchandra.shah@amd.com>,
+	Carlos Munoz <carlos@kenati.com>,
+	Carlos Song <carlos.song@nxp.com>,
+	Cedric Madianga <cedric.madianga@gmail.com>,
+	Dong Aisheng <aisheng.dong@nxp.com>,
+	Elie Morisse <syniurge@gmail.com>,
+	Fabio Estevam <festevam@gmail.com>,
+	Felipe Balbi <balbi@ti.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Gao Pan <pandy.gao@nxp.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Hans de Goede <hansg@kernel.org>,
+	Imre Deak <imre.deak@nokia.com>,
+	imx@lists.linux.dev,
+	Israel Cepeda <israel.a.cepeda.lopez@intel.com>,
+	Janusz Krzysztofik <jmkrzyszt@gmail.com>,
+	Juha Yrjola <juha.yrjola@solidboot.com>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Khalil Blaiech <kblaiech@nvidia.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-i2c@vger.kernel.org,
+	linux-omap@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>,
+	Nishant Menon <nm@ti.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>,
+	Piyush Malgujar <pmalgujar@marvell.com>,
+	Robert Richter <rric@kernel.org>,
+	Roger Quadros <rogerq@kernel.org>,
+	Roja Rani Yarubandi <rojay@codeaurora.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Shubhrajyoti D <shubhrajyoti@ti.com>,
+	Shyam Sundar S K <shyam-sundar.s-k@amd.com>,
+	Siemens Networks <michael.lawnick.ext@nsn.com>,
+	Suneel Garapati <sgarapati@marvell.com>,
+	Syed Khasim <x0khasim@ti.com>,
+	Tony Lindgren <tony@atomide.com>,
+	Vadim Pasternak <vadimp@mellanox.com>,
+	Vignesh R <vigneshr@ti.com>,
+	Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>
+Subject: [PATCH 00/10] i2c: Fix Critical and High issues reported by Sashiko
+Date: Thu,  3 Dec 2026 18:31:04 +0000
+Message-ID: <20261203183214.1939736-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -57,104 +116,98 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/10] m68k: mcf54415: fix ColdFire edma-related issues
-To: Jean-Michel Hautbois <jeanmichel.hautbois@yoseli.org>,
- Greg Ungerer <gerg@linux-m68k.org>, Frank Li <Frank.Li@nxp.com>
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>, Vinod Koul <vkoul@kernel.org>,
- Frank Li <Frank.Li@kernel.org>, linux-m68k@lists.linux-m68k.org,
- linux-kernel@vger.kernel.org, dmaengine@vger.kernel.org, imx@lists.linux.dev
-References: <20261201-wip-ks-stmark2-dma-fix-v1-0-99748ff19937@kernel-space.org>
- <20261202092645.2315294-1-jeanmichel.hautbois@yoseli.org>
- <ca3eb21f-8074-40fe-a1a9-0269ab60ad9b@kernel-space.org>
- <be143500-bc4a-4d51-b3d5-aba0e2d9196d@yoseli.org>
-Content-Language: en-US, it
-From: Angelo Dureghello <angelo@kernel-space.org>
-In-Reply-To: <be143500-bc4a-4d51-b3d5-aba0e2d9196d@yoseli.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Jean-Michel,
+These issues were reported by Sashiko.
 
-no problem, i should have misunderstood a bit your reply.
+Cc: "Clément Le Goffic" <clement.legoffic@foss.st.com>
+Cc: "Niklas Söderlund" <niklas.soderlund+renesas@ragnatech.se>
+Cc: Aaro Koskinen <aaro.koskinen@iki.fi>
+Cc: Akash Asthana <akashast@codeaurora.org>
+Cc: Alain Volmat <alain.volmat@foss.st.com>
+Cc: Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: Andi Shyti <andi.shyti@kernel.org>
+Cc: Andreas Kemnade <andreas@kemnade.info>
+Cc: Asmaa Mnebhi <asmaa@nvidia.com>
+Cc: Bakulchandra Shah <Nehal-bakulchandra.shah@amd.com>
+Cc: Carlos Munoz <carlos@kenati.com>
+Cc: Carlos Song <carlos.song@nxp.com>
+Cc: Cedric Madianga <cedric.madianga@gmail.com>
+Cc: Dong Aisheng <aisheng.dong@nxp.com>
+Cc: Elie Morisse <syniurge@gmail.com>
+Cc: Fabio Estevam <festevam@gmail.com>
+Cc: Felipe Balbi <balbi@ti.com>
+Cc: Frank Li <Frank.Li@nxp.com>
+Cc: Gao Pan <pandy.gao@nxp.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Hans de Goede <hansg@kernel.org>
+Cc: Imre Deak <imre.deak@nokia.com>
+Cc: imx@lists.linux.dev
+Cc: Israel Cepeda <israel.a.cepeda.lopez@intel.com>
+Cc: Janusz Krzysztofik <jmkrzyszt@gmail.com>
+Cc: Juha Yrjola <juha.yrjola@solidboot.com>
+Cc: Kevin Hilman <khilman@baylibre.com>
+Cc: Khalil Blaiech <kblaiech@nvidia.com>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-i2c@vger.kernel.org
+Cc: linux-media@vger.kernel.org
+Cc: linux-omap@vger.kernel.org
+Cc: linux-renesas-soc@vger.kernel.org
+Cc: linux-stm32@st-md-mailman.stormreply.com
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>
+Cc: Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>
+Cc: Nishant Menon <nm@ti.com>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>
+Cc: Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>
+Cc: Piyush Malgujar <pmalgujar@marvell.com>
+Cc: Robert Richter <rric@kernel.org>
+Cc: Roger Quadros <rogerq@kernel.org>
+Cc: Roja Rani Yarubandi <rojay@codeaurora.org>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>
+Cc: Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Shubhrajyoti D <shubhrajyoti@ti.com>
+Cc: Shyam Sundar S K <shyam-sundar.s-k@amd.com>
+Cc: Siemens Networks <michael.lawnick.ext@nsn.com>
+Cc: Suneel Garapati <sgarapati@marvell.com>
+Cc: Syed Khasim <x0khasim@ti.com>
+Cc: Tony Lindgren <tony@atomide.com>
+Cc: Vadim Pasternak <vadimp@mellanox.com>
+Cc: Vignesh R <vigneshr@ti.com>
+Cc: Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>
+Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>
 
-This patchset is far from being ok, so feel free to review for any issue,
-we can co-develop in some patch, no problem.
+Lee Jones (10):
+  i2c: imx-lpi2c: Clear rx_cmd_buf pointer after freeing in
+    lpi2c_imx_dma_xfer()
+  i2c: qcom-geni: Clear dma_buf pointer after releasing DMA buffer
+  i2c: sh_mobile: Terminate DMA before freeing bounce buffer in
+    sh_mobile_xfer()
+  i2c: omap: Check buf_len before buffer accesses in data transfer
+    helpers
+  i2c: stm32f7: Prevent duplicate execution of
+    stm32f7_i2c_dma_callback()
+  i2c: stm32f7: Allocate smbus_buf separately for DMA safety
+  i2c: usbio: Validate full reply length in split-read loop
+  i2c: amd-mp2: Synchronise IRQ completion with command timeout
+  i2c: mlxbf: Reject zero-length SMBus reads to prevent stack overflow
+  i2c: octeon: Guard to_pci_dev() with dev_is_pci() in
+    octeon_i2c_set_clock()
 
-And feel free to contact me in private in case. 
+ drivers/i2c/busses/i2c-amd-mp2-pci.c  | 29 ++++++++++++++----
+ drivers/i2c/busses/i2c-amd-mp2-plat.c |  5 ----
+ drivers/i2c/busses/i2c-amd-mp2.h      |  3 ++
+ drivers/i2c/busses/i2c-imx-lpi2c.c    |  4 ++-
+ drivers/i2c/busses/i2c-mlxbf.c        |  8 +++++
+ drivers/i2c/busses/i2c-octeon-core.c  |  3 +-
+ drivers/i2c/busses/i2c-omap.c         | 14 ++++++---
+ drivers/i2c/busses/i2c-qcom-geni.c    |  2 ++
+ drivers/i2c/busses/i2c-sh_mobile.c    | 18 ++++++-----
+ drivers/i2c/busses/i2c-stm32f7.c      | 43 ++++++++++++++++++++++-----
+ drivers/i2c/busses/i2c-usbio.c        |  4 +--
+ 11 files changed, 99 insertions(+), 34 deletions(-)
 
-Regards,
-angelo
-
-On 12/2/26 13:53, Jean-Michel Hautbois wrote:
-> Hi Angelo,
-> 
-> Le 02/12/2026 à 13:12, Angelo Dureghello a écrit :
->> Hi Jean-Michel,
->>
->> regarding dma pool, i contacted you 2 times, personally (june 2026) and on
->> the m68k list, with no answers, was not clear if you wanted to go on with
->> this. I was anyway blocked so had someway to go on to fix edma and dspi,
->> depending on global pool.
-> 
-> You are right, and I owe you a proper apology. You asked twice and I never answered. I simply did not have the time, which does not excuse leaving you without a word.
-> 
->>
->> Just to be clear, DMA pool and all that is in this patchset is
->> written from scratch, not looking on your job at all.
->> I did it from scratch to understand this global pool area and being able to
->> fix edma, i can keep it locally.
-> 
-> I never doubted it, and I am sorry my previous mail read as a claim on your work. The links were only there for the history. Your ACR window is precisely the piece my attempt was missing.
-> 
-> <snip>
-> 
-> 
->> To Greg: please disregard the patchset fully, don't want to overlap on any
->> Jean-Micheal job. Just know that your readX/writeX is ok for me, fix you
->> did on dspi and edma are working,
->> but the fix in 10/10 is needed in edma, unless i missed any recent fix
->> (not rebased from some days).
-> 
-> 
-> Please don't withdraw it on my account. You have the hardware, and DMA on ColdFire stays broken upstream until something like your series goes in.
-> 
-> Greg, I would rather see Angelo's series move forward than mine.
-> 
-> For patches 8 and 9, keep them with EDMA_MASK_CH() in 9. I will drop my v3 so that reviewers only have one version to look at, and once your series is in, I will rebase what is left of it on top.
-> 
-> Thanks for all the work on ColdFire,
-> JM
-> 
-> 
->> Regards,
->> angelo
->>
->>
->> On 12/2/26 10:26, Jean-Michel Hautbois wrote:
->>> Hi Angelo,
->>>
->>> Thanks for picking this up, and sorry for leaving your September question on my global pool thread[1] unanswered.
->>>
->>> Part of this series overlaps with work I posted earlier, so here are the links for reviewers.
->>>
->>> Patches 1 to 4 follow what Christoph suggested on that thread: DMA_GLOBAL_POOL filled with dma_init_global_coherent(), rather than arch dma_map_ops. The ACR window that keeps the pool out of the cache is the part I never got right, and I am glad to see it.
->>>
->>> Patches 8 and 9 fix the same bugs as 3/5 and 4/5 of my dmaengine v3[2], which Frank reviewed in June. I never sent the v4, my fault again.
->>>
->>> On patch 9, one detail differs. The loop still clears the error with EDMA_CERR_CERR(ch), which masks with GENMASK(4, 0). EDMA_CERR takes a 6-bit channel number (MCF54418RM, Table 19-13), so for channels 32 to 63 the write clears the flag of channel (ch & 31) and leaves the real one set. My 4/5 used EDMA_MASK_CH(ch) for that reason.
->>>
->>> How would you like to proceed? I can rebase my 3/5 and 4/5 on top of Greg's readX()/writeX() patch and send them as v4, or you can carry them in your series with their tags, whichever is simpler for you and Vinod.
->>>
->>> [1] https://lore.kernel.org/all/20250121-coldfire-global-pool-v1-0-382a7235c2aa@yoseli.org
->>> [2] https://lore.kernel.org/all/20260625-b4-edma-dmaengine-v3-0-44be00ace37d@yoseli.org
->>>
->>> Thanks,
->>> JM
->>
->> -- Angelo
->>
-> 
-
--- Angelo
+-- 
+2.56.1.911.g883d8bcb20-goog
 
