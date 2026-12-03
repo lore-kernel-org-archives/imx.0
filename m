@@ -1,77 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.19.12.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796302871;
-	b=KavmqdqH6PV31XyTDrYyoFrgwLOd9z7i/dHwy9H6tOMaMq3mST7w7wmvA+G8svCobX6Y
-	 gfcgl+5VFIeVdztVnEwuzQnF4K4+UxUns5OGG0f2w/3NYvu+qBfqribAcnbiGGhOXuNhX
-	 zo00Y6vT6A70deMc7S17QTH6nszEzwGOZtYdfEakxGP0DvtUAWPqop5xNvc2hE7MNsjSB
-	 Kz/ctTqTEzlO3V0fEO8jxhq7pmMjTe+qjXOVsB7f4ZpcFRD6IZCqF//nmynXMwtihQ5xB
-	 r2L9TzVMRBnx9zi/F39vbMH8IlOyGJF1Nx2NqRItlVX+0euAmmxqy5GNbMHkPmf8LgQ==
+	t=1796303915;
+	b=1yCT3BY5MOnW/4PPShmwXbu2HlwattgU3gRKgvYGHraGN6lqw3hm8iRXC4V4M6ygAnd8
+	 F+aDiBt31cM15wZuibLkCL76ToW2566+ro0ErAfelJo0avOD7aafEi7aiWSElsZbe7dxR
+	 ZH+aA5WwMbuy70NeSxt7+26z7F5XpSiOfceiRVJet/JW8cd2TKiosjmS9WP+CNNvQUweZ
+	 o6o20/0ORDmLZ5OCnGNdq1QVkpOCFrBGYLDL09rL04Z1bsYyqPZ89eeNU+we0NvsWyR73
+	 8CSOOYYBaecfjtyYnL7ArskEw+47nTND3QjgU7PWrBfKaLFhZtrpOgXBvFWn/BdIqLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796302871;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-Get-Message-Sender-Via:X-Authenticated-Sender:X-Source:
-	 X-Source-Args:X-Source-Dir;
-	bh=E9Js93Qc5K2EGefpcFi0EgKMg8A2ZMYsR4YaNnejUwo=;
-	b=E9Gv8krsb/2zB17a31UpGE2l9lmR9po9pTsufXgA+9IBOJU1rgfUjqvDmtnH4U8lYpKo
-	 pcvQsN/vWiMAxtzeg1xS7NrAG0D6xPgZ/tRCW9JgJeAbosV1izPbmYNStyCE/IBhGr0hT
-	 NO5wravhTd6Fp6WW1SAekPggyf2Qntbn6c++JYYj45L3wgONLgw0NICbhSkblfrjfLw+c
-	 814lrlZotYWmMiv1qB1oSaF+hzNClX81HM10Rsb/tzgREafaNJ0heP2qPFPzYDf7mnJmH
-	 H0NHkzUKhYuRO5KmHk6SnrJt9M1Nil089x69x4ciVPsG8VdX+UOAJsYDx3C6FgNcc9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796303915;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=ujPYV4CIw08KbuqPUOrm+tspS1JBESvOhny66MW1IDY=;
+	b=crp8RGFER4h5553Qq64QzFbB6OXJaimBfMgNa0JaEvJPqSPik2fUwOR0ydemM6JuOLU4
+	 StXV4oXhHd9XgnZ+BD3IOWT4PxYEg7wBwJpjnyqcNbxTkOpmjyPpGCd5MouY1/VEt8c46
+	 +QKOSYWBICtmA4GQwD0EQ6jasX6EGPzBMJTOvVk5w2MGkGqVakkZYLkC0sDS1FfIATynZ
+	 xYibIALcnOHzb/iRwRkubIoUMj2PwOxtpZWnGG0QQR0z3E/sgb5dNjeJtTZh2bXMkKsgi
+	 f0+LD0njXcNGnQNY3XkaD3dNXM+hYLG0xpTRZTK0VbycVp24M1cAX8mdvNhQIhZWXrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=norik.com;
-	spf=pass smtp.mailfrom=norik.com;
-	dkim=pass header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=S24dm2rl;
-	arc=none smtp.remote-ip=46.19.12.180
-Received: from cp2.siel.si (cp2.siel.si [46.19.12.180])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3AVZuoe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 890C5606A32D
-	for <imx@lists.linux.dev>; Thu,  3 Dec 2026 13:01:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 890C5606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=norik.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=norik.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 647E4606A322;
+	Thu,  3 Dec 2026 13:18:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=S24dm2rl
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=norik.com;
-	s=default; h=Content-Transfer-Encoding:MIME-Version:Message-Id:Date:Subject:
-	Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=E9Js93Qc5K2EGefpcFi0EgKMg8A2ZMYsR4YaNnejUwo=; b=S24dm2rlkhEoGkBq+1FyP4kF4A
-	XIIyykcvO/BCWYEyitmjwoIediRtVe0N3JK4gq45k4/kjj9euYQIqDgDktVThjVYJWAucfg/xKZQ/
-	MsCmZ9fgfEWCjM+TiGcPDAsHBf8yF/3OEGJfb95/6R/m2wUxS3nx78wWGDpUy2bI/VHbxX7soX31S
-	EOI7lO/ZCzhqvaKFMz9e47dG92qIDkF6+jTt6Gy/aS5WabtfHOHX+HhUX8fg73Y4LZrJBc46XAtCj
-	uGcAV9f+7dZzKiG7cI2ydxVtbTjOD/52nvlAP8r384U6H0xBx/xrfRNBY038f1W503ySIuV62heJs
-	NWwNt4cg==;
-Received: from 89-212-21-243.static.t-2.net ([89.212.21.243]:51180 helo=and-HP-Z4..)
-	by cp2.siel.si with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <andrej.picej@norik.com>)
-	id 1xZ6Qp-0000000BNgk-10vU;
-	Thu, 03 Dec 2026 14:01:02 +0100
-From: Andrej Picej <andrej.picej@norik.com>
-To: Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: kernel@pengutronix.de,
-	Fabio Estevam <festevam@gmail.com>,
-	Teresa Remmet <t.remmet@phytec.de>,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	upstream@lists.phytec.de,
-	Andrej Picej <andrej.picej@norik.com>
-Subject: [PATCH] arm64: dts: imx8mm-phyboard-polis-rdk: Keep WLAN powered in suspend
-Date: Thu,  3 Dec 2026 14:00:49 +0100
-Message-Id: <20261203130049.2041041-1-andrej.picej@norik.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3AVZuoe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0167F1F00893;
+	Thu,  3 Dec 2026 13:18:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796303915;
+	bh=ujPYV4CIw08KbuqPUOrm+tspS1JBESvOhny66MW1IDY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=j3AVZuoef5pIkgzTOCfsxcJr9WhtyDArPlHtMtSwfNdPhLhyCtdEZjeW8BAI8zsdh
+	 RL7Rt3lVbLn9DsbK2OEluPCS5Ez711y19/38MRvPj4eySXqlaWgaJXKmfsBhPqJwCx
+	 SJ0OqAoruKABF91cvpYJcZP/P5OKG2QWV35kuSRdJW4BCAyFJyxgyHf/CvNyqJoT5q
+	 H0kYpVSN/P/YWyltQu7w2nxQzWu59UMSj6KjmH4m4UzmL8aYhdFVmuLubbR6drsj0p
+	 o2yttCdcaVaQAbe7uzN+bsIxY8tKnswuMkaoKjpDjKcKV9bb9kp2HgpSPKAIB54hg9
+	 rVTGYx1+0ImiA==
+Message-ID: <sashiko-outbox-247841@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] arm64: dts: imx8mm-phyboard-polis-rdk: Keep WLAN
+ powered in suspend
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Andrej Picej" <andrej.picej@norik.com>
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261203130049.2041041-1-andrej.picej@norik.com>
+References: <20261203130049.2041041-1-andrej.picej@norik.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 13:18:34 +0000
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -80,42 +59,53 @@ List-Subscribe: <mailto:imx+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - cp2.siel.si
-X-AntiAbuse: Original Domain - lists.linux.dev
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - norik.com
-X-Get-Message-Sender-Via: cp2.siel.si: authenticated_id: andrej.picej@norik.com
-X-Authenticated-Sender: cp2.siel.si: andrej.picej@norik.com
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
 
-Without cap-power-off-card, brcmfmac keeps the WLAN card powered during
-suspend and requests MMC_PM_KEEP_POWER. usdhc1 does not advertise it, so
-mmc_sdio_suspend() warns and the card stops responding (-110).
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] arm64: dts: usdhc1 keep-power-in-suspend conflicts with
+  reg_nvcc_sd1 off
+--
 
-Add keep-power-in-suspend to usdhc1.
+commit a1cd3759ba1984cab2e31a4a69fc9fbe91d3b37c
+Author: Andrej Picej <andrej.picej@norik.com>
 
-Signed-off-by: Andrej Picej <andrej.picej@norik.com>
----
- arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts | 1 +
- 1 file changed, 1 insertion(+)
+arm64: dts: imx8mm-phyboard-polis-rdk: Keep WLAN powered in suspend
 
-diff --git a/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts b/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
-index 6043e7d16306..e3e99485fae3 100644
---- a/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
-+++ b/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
-@@ -304,6 +304,7 @@ &usdhc1 {
- 	assigned-clocks = <&clk IMX8MM_CLK_USDHC1>;
- 	assigned-clock-rates = <200000000>;
- 	bus-width = <4>;
-+	keep-power-in-suspend;
- 	mmc-pwrseq = <&usdhc1_pwrseq>;
- 	non-removable;
- 	no-1-8-v;
--- 
-2.34.1
+This commit adds keep-power-in-suspend to the usdhc1 node so the WLAN card
+is kept powered across suspend.
 
+> diff --git a/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts =
+b/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
+> index 6043e7d163069..e3e99485fae3e 100644
+> --- a/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
+> +++ b/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
+> @@ -304,6 +304,7 @@ &usdhc1 {
+>  	assigned-clocks =3D <&clk IMX8MM_CLK_USDHC1>;
+>  	assigned-clock-rates =3D <200000000>;
+>  	bus-width =3D <4>;
+> +	keep-power-in-suspend;
+>  	mmc-pwrseq =3D <&usdhc1_pwrseq>;
+>  	non-removable;
+>  	no-1-8-v;
+
+[Severity: Medium]
+Does keep-power-in-suspend on usdhc1 conflict with reg_nvcc_sd1 being turned
+off during suspend-to-RAM?
+
+imx8mm-phycore-som.dtsi configures reg_nvcc_sd1 (ldo1) with
+regulator-off-in-suspend under regulator-state-mem, and this board file does
+not override it.  During suspend-to-RAM, regulator_suspend() calls
+pf8x00_suspend_disable() and powers down the NVCC_SD1 I/O rail.
+
+Both the usdhc1 SDIO pins (pinctrl_usdhc1) and the usdhc1_pwrseq reset GPIO
+(SD1_DATA5 in pinctrl_wlan) sit in the NVCC_SD1 bank.  Dropping NVCC_SD1
+either resets the WLAN card, causing -110 on resume when reinitialization is
+skipped, or leaves 3.3V SDIO pins driving unpowered SoC pads.
+
+Should reg_nvcc_sd1 be overridden with regulator-on-in-suspend here, or
+should usdhc1 set cap-power-off-card so brcmfmac powers the card off via
+usdhc1_pwrseq instead?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203130049.2041=
+041-1-andrej.picej@norik.com?part=3D1
