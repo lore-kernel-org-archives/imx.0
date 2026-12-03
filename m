@@ -1,67 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=161.97.139.27
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796323692;
-	b=Mjm9y/3BX6UjsRCBYgZ+br7EuaHU7JhVHINrLEQXsaPmX/LL15wToUphwtza8qi8APML
-	 4ZVFhabE569L1vPYx9c3AIEYo8DeYHbZwYXP5PC3xCSh/kTpIBvWU9fDZkN0xb6fM2s/V
-	 2J4OmTSNngkrFTyYhBruY4D7za9/An40BHfBepFXN/Og7XYn+JdWqmuLUtBEq6D0of+Lt
-	 4yaMbEF5MXJKLui94nuF0TFPR8I4mVxmdQW7Yxw+bKtckLZZn0GJgP7hPJ+Uf6Ojwg0BB
-	 Or7hh9oJc8FdATvl3GN2rqNhzA5NNdoAuZscq57JMn1lm681lxK36F6yAOb+Y/u4IXA==
+	t=1796323837;
+	b=DO83zT4INTc6mgMxqu0lJwllXyDX0XgSY9yYNwCNf+0boeZIdvWWmJFUJELXm9qUoGlz
+	 EScBW+hUZLTGS0Dsdw6v7SriOdpAv1dPFz3bxtHPV0tLYuGzZpF3KUUd98ytiEOu9+tv3
+	 rj2mwK9x/TvZyio6HlnaWL1kz0EXTyavUBUBGJBhfj1n6/0t34bY8vNbw4BM6D4Dx7gml
+	 BeFC9jo1+S/8F6bnAGr0HlzvI9JxHoFG/aa2yJAsVVTnvduBqIpQVQjpPCJaGh+m2Tshk
+	 2GQz5Iar0U8LfaoODIiMwnTwO5XdHQxZ+amVySIW1SJzOzXDyMV0R/9ioh1WoegPbpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796323692;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=p7XHEDiHcNwcd8CYM8lJzRMyPZxgAbji3XRve2PyzHw=;
-	b=tkD132h2UQUA1iSnHWmyfxxpJFrTLvSXtuHSn2GZ95GLOhw9i0hktY6C9LPtDLOBmnO6
-	 h9QCyfoRlI37OpqAqnMruAF7NOZK127bWxFznJFb0gIWhOeb/6cnELiscuIS91pb4gJZw
-	 0YQNsbMLcHsYaIyWUILdFWxxIuDWqY4o5N7V0RFgPguyLr1VnG4dMYsQ6f75vy9yq2a4J
-	 Y5ECGsJllyfSfnYeh/ImZxUbxO/SPTOjTOsvjHyjFzxM1ENP0HQCC2rkXaNzh0WJ0pI0h
-	 AAJogSvoZ6MEwTF4jZ2yw5AtOBZ/+Q1SQZQH6BAUZ8I+zlG1Rb4l/GZYzZM6Wa+W3VQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796323837;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=h3Ia/QcbcnvY1fdOPufbW+JW3m1KRC0wVd/i3Lbn30c=;
+	b=0zvR3IJj74lcrwWuQ06+h770ayG+luPch4LSJqWVknNGXor4jEwT6hNtXGOkKA1+TKo5
+	 wxXfM3piuCLtjBlk0TuPR0ClH53tS8qxnfYmCmZUpRMaR9fAxBJ/neg8t05dIolv2OETi
+	 AEiE7lq052lC/D2nqYDvfra4VOOqNFeamv+bppz0JUN2ysB3uoMBz/HjEHyrcibIOnWyk
+	 4uoNeknRZRcSkj3yThLrCirAe8OZI5RRX9OVP2/AXOR2vY+XkbQQH+a1anvUx7J4UBfrR
+	 APE98HKU4SBsGLdI2bPeoxbkWejCL3sxqqRkKxuNcbF3WF2kPhypGcISjCMq0dHOuhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=Jzz2vsoK;
-	arc=none smtp.remote-ip=161.97.139.27
-Received: from mail2.andi.de1.cc (vmd64148.contaboserver.net [161.97.139.27])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXF3bEwd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAD8F606A339;
-	Thu,  3 Dec 2026 18:48:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAD8F606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ABAD606A332;
+	Thu,  3 Dec 2026 18:50:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=Jzz2vsoK
-Received: from mail.andi.de1.cc ([178.238.236.174])
-	by mail2.andi.de1.cc with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <andreas@kemnade.info>)
-	id 1xZBqc-00000004BD6-2kv6;
-	Thu, 03 Dec 2026 19:48:02 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=p7XHEDiHcNwcd8CYM8lJzRMyPZxgAbji3XRve2PyzHw=; t=1796323682; x=1797533282; 
-	b=Jzz2vsoKqgpitD6ELO/XCNhMtprujRtLiHAL/Eo4bxb3tCcKdnZAxyonYg7FQC4Xc++HSGW/qrj
-	mlLI+xM87LAvP3rTROf2OzL29c9XLRZ0qYjzYoUMhhSH8uUrawqS3xOjAu5mjOwSjVZ1dzkw2Ygq3
-	pEfSaXm2PXJZpCbYIlL6y/8Y5/H2AClFCdppCZ81gi1M8d2KwEtdZqpeXeR+ryp7FG/DDJY1WVoFB
-	OzjrYizWJPPYGXy/iXBxJeiXn2Dqyj5pUfpjf7lyxTSnLwp0pjS9J+KBrJBxjkBvSNW1Mh/3hIpqR
-	kGrLcCRdD4U+5wZ6SIsHhfpZztUPO24f0BwQ==;
-Date: Thu, 3 Dec 2026 19:45:42 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: sashiko-bot@kernel.org
-Cc: sashiko-reviews@lists.linux.dev, dri-devel@lists.freedesktop.org,
- linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
- imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org,
- Frank.Li@kernel.org, lee@kernel.org
-Subject: Re: [PATCH v2 2/4] video: backlight: Add Awinic AW99703
-Message-ID: <20261203194542.2fa9b4d6@kemnade.info>
-In-Reply-To: <sashiko-outbox-246704@kernel.org>
-References: <20261202-bl-aw99703-upstr-v2-0-cc41570c0404@kemnade.info>
-	<20261202-bl-aw99703-upstr-v2-2-cc41570c0404@kemnade.info>
-	<sashiko-outbox-246704@kernel.org>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXF3bEwd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7E631F00893;
+	Thu,  3 Dec 2026 18:50:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796323836;
+	bh=h3Ia/QcbcnvY1fdOPufbW+JW3m1KRC0wVd/i3Lbn30c=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JXF3bEwd5zf6076mpzVfk1ZVem+DbkUGYWshZtDL8HeGa1itC68PAykX4OQh4VuVP
+	 HGiflIEBiIsEeXwoLg0lnE/fX5HAZo2/O3GVB3s/TO3Uo4qBt/MIlt1GHJIQlUqAaK
+	 U3w8nE7tEx1DZnJTMroG30CkxrhXSSkaEhUAP9SKqoDT73WA2QptIQM57LEJHqKuaJ
+	 DPxTNpwh4cgQ5vMPv/LvDNBUe86UXaZ+Gjht+u27l5ctocZaI2OZT2fPb4Kb49oboZ
+	 nJLsQc6SNusK1ZwPcRGrJs81vcs80MX7MYTAPJz1rEFxjTBs92nE/jsViv7vQiaxt8
+	 wZjrR/uWC3qtg==
+Message-ID: <sashiko-outbox-248427@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 2/6] arm64: dts: imx95-phyflex-libra-rdk: Add
+ phyFLEX-i.MX 95 Libra RDK
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Benjamin Hahn" <B.Hahn@phytec.de>
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261203-wip-bhahn-imx95_upstreaming-v4-2-c5e940fb8e1a@phytec.de>
+References: <20261203-wip-bhahn-imx95_upstreaming-v4-0-c5e940fb8e1a@phytec.de>
+ <20261203-wip-bhahn-imx95_upstreaming-v4-2-c5e940fb8e1a@phytec.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 18:50:36 +0000
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -70,227 +60,220 @@ List-Subscribe: <mailto:imx+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
 
-On Wed, 02 Dec 2026 23:10:58 +0000
-sashiko-bot@kernel.org wrote:
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [High] arm64: dts: freescale: missing M.2 OF graph ports leave radios
+  disabled
+- [Medium] arm64: dts: imx95-phyflex-libra-rdk: descending
+  cooling-levels breaks pwm-fan
+- [Low] arm64: dts: freescale: deprecated ti,fifo-depth on DP83867 PHY
+  nodes
+- [Low] arm64: dts: imx95-phyflex-fpsc-g-som: asymmetric RGMII TX pad
+  drive in enetc1
+- [Low] arm64: dts: imx95-phyflex-libra-rdk: dummy USB3 PHY regulator
+  and unused headers
+- [Low] arm64: dts: imx95-phyflex-libra-rdk: duplicate usb3/usb3_dwc3
+  and inherited props
+- [Low] arm64: dts: imx95-phyflex-libra-rdk: non-generic
+  mux-controller-uart1 node name
+--
 
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Medium] backlight: aw99703: default-brightness DT property ignored in
->   aw99703_probe()
-> - [Medium] backlight: aw99703: regulator leak and state desync in
->   aw99703_set_brightness()
-> - [Low] backlight: aw99703: unused struct aw99703_data fields and
->   TURNCFG macros
-> --
-> 
-> commit 95c9396e9149f789acacb52aefc88017d878d71c
-> Author: Andreas Kemnade <andreas@kemnade.info>
-> 
-> video: backlight: Add Awinic AW99703
-> 
-> This commit adds a backlight driver for the Awinic AW99703 supporting
-> brightness control over I2C.
-> 
-> > diff --git a/drivers/video/backlight/aw99703.c b/drivers/video/backlight/aw99703.c
-> > new file mode 100644
-> > index 0000000000000..ef310bda74513
-> > --- /dev/null
-> > +++ b/drivers/video/backlight/aw99703.c  
-> 
-> [ ... ]
-> 
-> > +#define AW99703_REG_LEDLSB			0x06
-> > +#define AW99703_REG_LEDMSB			0x07
-> > +#define AW99703_REG_TURNCFG			0x09  
-> 
-> [ ... ]
-> 
-> > +/* TURNCFG:0x09 */
-> > +#define AW99703_TURNCFG_ON_TIM_MASK		GENMASK(7, 4)
-> > +#define AW99703_TURNCFG_OFF_TIM_MASK		GENMASK(3, 0)
-> > +
-> > +#define MAX_BRIGHTNESS		(2047)
-> > +
-> > +struct aw99703_data {
-> > +	struct device *dev;
-> > +	struct regmap *regmap;
-> > +	struct regulator *vin;
-> > +	unsigned int brightness;
-> > +	bool enable;
-> > +	u8 pwm_cfg;
-> > +	u8 full_scale_current;
-> > +	struct gpio_desc *hwen_gpio;
-> > +	const char *label;
-> > +	u8 ovp_level;
-> > +	u8 ocp_level;
-> > +	u8 channel_mask;
-> > +	u8 map_type;
-> > +	u8 inductor;
-> > +
-> > +	struct backlight_device *bl_dev;
-> > +};  
-> 
-> [Severity: Low]
-> This isn't a bug, but pwm_cfg, bl_dev, and the AW99703_REG_TURNCFG
-> definitions are unused, and drvdata->brightness is only written in
-> aw99703_set_brightness() to check whether brt_val is zero on the next
-> line.
-> 
-> [ ... ]
-> 
-will drop them.
+commit 0fb2aecd4fe545196de616a905b2a776eb06d64f
+Author: Benjamin Hahn <B.Hahn@phytec.de>
 
-> > +static int aw99703_powerdown(struct aw99703_data *drvdata)
-> > +{
-> > +	int ret;
-> > +
-> > +	ret = gpiod_set_value_cansleep(drvdata->hwen_gpio, 0);
-> > +	if (ret < 0)
-> > +		return ret;
-> > +
-> > +	ret = regulator_disable(drvdata->vin);
-> > +	if (ret < 0) {
-> > +		gpiod_set_value_cansleep(drvdata->hwen_gpio, 1);
-> > +		return ret;
-> > +	}
-> > +
-> > +	return 0;
-> > +}
-> > +
-> > +
-> > +static int aw99703_set_brightness(struct aw99703_data *drvdata, int brt_val)
-> > +{
-> > +	int ret;
-> > +
-> > +	if (!drvdata->enable && brt_val > 0) {
-> > +		ret = aw99703_powerup(drvdata);
-> > +		if (ret < 0)
-> > +			return ret;
-> > +
-> > +		ret = aw99703_backlight_init(drvdata);
-> > +		if (ret < 0) {
-> > +			aw99703_powerdown(drvdata);
-> > +			return ret;
-> > +		}
-> > +
-> > +		drvdata->enable = true;
-> > +	}
-> > +
-> > +	if (brt_val > 0) {
-> > +		ret = regmap_write(drvdata->regmap,
-> > +				   AW99703_REG_LEDLSB,
-> > +				   brt_val & 0x07);
-> > +		if (ret < 0)
-> > +			return ret;
-> > +
-> > +		ret = regmap_write(drvdata->regmap,
-> > +				   AW99703_REG_LEDMSB,
-> > +				   (brt_val >> 3) & 0xff);
-> > +		if (ret < 0)
-> > +			return ret;
-> > +
-> > +		ret = aw99703_set_work_mode(drvdata, AW99703_MODE_WORKMODE_BACKLIGHT);
-> > +		if (ret < 0)
-> > +			return ret;
-> > +	} else if (drvdata->enable) {
-> > +		ret = aw99703_set_work_mode(drvdata, AW99703_MODE_WORKMODE_STANDBY);
-> > +		if (ret < 0)
-> > +			return ret;
-> > +	}
-> > +
-> > +	drvdata->brightness = brt_val;
-> > +
-> > +	if (drvdata->brightness == 0) {
-> > +		if (drvdata->enable) {
-> > +			/*
-> > +			 * do not report error, the backlight is off with a bit
-> > +			 * more power consumption, turning it back on together
-> > +			 * with an error is probably even worse.
-> > +			 */
-> > +			ret = aw99703_powerdown(drvdata);
-> > +			if (ret < 0)
-> > +				return 0;
-> > +		}
-> > +		drvdata->enable = false;
-> > +	}
-> > +
-> > +	return 0;
-> > +}  
-> 
-> [Severity: Medium]
-> Can error paths in aw99703_set_brightness() and aw99703_powerdown() leak
-> the vin regulator enable count or leave drvdata->enable out of sync with
-> the hardware?
-> 
-> When brt_val is 0 and aw99703_set_work_mode() fails over I2C,
-> aw99703_set_brightness() returns before calling aw99703_powerdown().  If
-> this happens during the devm cleanup callback aw99703_disable() on driver
-> unbind, drvdata->vin is never disabled before devm releases it.
+arm64: dts: imx95-phyflex-libra-rdk: Add phyFLEX-i.MX 95 Libra RDK
 
-on removal I wlll probably better ignore I2C errors.
+This commit adds the devicetree source files for the PHYTEC phyFLEX-i.MX 95
+FPSC Gamma SoM and phyFLEX Libra RDK baseboard, and adds the new DTB to the
+freescale Makefile.
 
-> 
-> Similarly, during power-up, drvdata->enable is set to true before writing
-> AW99703_REG_LEDLSB, AW99703_REG_LEDMSB, and AW99703_MODE_WORKMODE_BACKLIGHT;
-> if any of those writes fails, the function returns with drvdata->vin
-> enabled, hwen_gpio asserted, and drvdata->enable set to true.
-> 
-That is what's wanted. drvdata->enable matches the chip state (not the
-backlight state).
+> diff --git a/arch/arm64/boot/dts/freescale/imx95-phyflex-fpsc-g-som.dtsi =
+b/arch/arm64/boot/dts/freescale/imx95-phyflex-fpsc-g-som.dtsi
+> new file mode 100644
+> index 0000000000000..8f2ff470f4874
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/freescale/imx95-phyflex-fpsc-g-som.dtsi
 
-> In aw99703_powerdown(), pulling hwen_gpio low resets the chip's internal
-> registers.  If gpiod_set_value_cansleep() fails, regulator_disable() is
-> skipped; if regulator_disable() fails, hwen_gpio is re-asserted high and
-> aw99703_set_brightness() returns early before clearing drvdata->enable,
-> so later brightness updates will skip aw99703_backlight_init() and drive
-> an unconfigured chip.
-> 
-ok, another bool for initialized.
+[ ... ]
 
-> [ ... ]
-> 
-> > +static int aw99703_probe(struct i2c_client *client)
-> > +{  
-> 
-> [ ... ]
-> 
-> > +	props.type = BACKLIGHT_RAW;
-> > +	props.scale = drvdata->map_type ? BACKLIGHT_SCALE_LINEAR :
-> > +					  BACKLIGHT_SCALE_NON_LINEAR;
-> > +	props.max_brightness = MAX_BRIGHTNESS;
-> > +
-> > +	ret = devm_add_action_or_reset(&client->dev, aw99703_disable, drvdata);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	bl_dev = devm_backlight_device_register(&client->dev,
-> > +						drvdata->label,
-> > +						&client->dev, drvdata,
-> > +						&aw99703_bl_ops, &props);
-> > +	if (IS_ERR(bl_dev))
-> > +		return dev_err_probe(&client->dev, PTR_ERR(bl_dev),
-> > +				     "Failed to register backlight!\n");
-> > +
-> > +	return 0;
-> > +}  
-> 
-> [Severity: Medium]
-> Should aw99703_get_dt_data() and aw99703_probe() apply the
-> default-brightness and max-brightness properties from the DT binding and
-> call backlight_update_status(bl_dev)?
-> 
-I just blindly assumed that these properties are handled by
-the core. I will remove that ref to commen.
+> +	ethphy1: ethernet-phy@0 {
+> +		compatible =3D "ethernet-phy-ieee802.3-c22";
+> +		reg =3D <0x0>;
+> +		interrupt-parent =3D <&gpio4>;
+> +		interrupts =3D <0 IRQ_TYPE_LEVEL_LOW>;
+> +		enet-phy-lane-no-swap;
+> +		ti,clk-output-sel =3D <DP83867_CLK_O_SEL_OFF>;
+> +		ti,fifo-depth =3D <DP83867_PHYCR_FIFO_DEPTH_4_B_NIB>;
+> +		ti,min-output-impedance;
+> +		ti,rx-internal-delay =3D <DP83867_RGMIIDCTL_2_00_NS>;
+> +		ti,tx-internal-delay =3D <DP83867_RGMIIDCTL_2_00_NS>;
+> +	};
 
-> The binding in Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml
-> inherits common.yaml and uses default-brightness = <100> in its example,
-> but the driver never parses default-brightness or max-brightness, leaves
-> props.brightness at 0, and does not update the backlight status at probe
-> time.
-> 
-Regards,
-Andreas
+[Severity: Low]
+Should this use tx-fifo-depth and rx-fifo-depth instead of the deprecated
+ti,fifo-depth property?  Documentation/devicetree/bindings/net/ti,dp83867.y=
+aml
+deprecates ti,fifo-depth, and drivers/net/phy/dp83867.c only uses it for
+tx_fifo_depth.  ethphy0 in imx95-phyflex-libra-rdk.dts has the same propert=
+y.
+
+[ ... ]
+
+> +	pinctrl_enetc1: enetc1grp {
+> +		fsl,pins =3D <
+> +			IMX95_PAD_ENET1_MDC__GPIO4_IO_BIT0			0x31e
+> +			IMX95_PAD_ENET2_TD0__NETCMIX_TOP_ETH1_RGMII_TD0		0x57e
+> +			IMX95_PAD_ENET2_TD1__NETCMIX_TOP_ETH1_RGMII_TD1		0x57e
+> +			IMX95_PAD_ENET2_TD2__NETCMIX_TOP_ETH1_RGMII_TD2		0x51e
+> +			IMX95_PAD_ENET2_TD3__NETCMIX_TOP_ETH1_RGMII_TD3		0x51e
+> +			IMX95_PAD_ENET2_TX_CTL__NETCMIX_TOP_ETH1_RGMII_TX_CTL	0x57e
+
+[Severity: Low]
+Is the drive-strength mismatch across ENET2 TX pins intentional?  TD0, TD1,
+and TX_CTL use 0x57e while TD2 and TD3 use 0x51e, whereas pinctrl_enetc0 se=
+ts
+all four TX data pins and TX_CTL uniformly to 0x51e.  Mismatched drive
+strength across the RGMII TX nibble can introduce bit-to-bit skew.
+
+> diff --git a/arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk.dts b/=
+arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk.dts
+> new file mode 100644
+> index 0000000000000..d3e38fecec4f5
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk.dts
+
+[ ... ]
+
+> +	m2-key-m-connector {
+> +		compatible =3D "pcie-m2-m-connector";
+> +		clocks =3D <&rv3028>;
+> +		i2c-parent =3D <&lpi2c5>;
+> +		vpcie3v3-supply =3D <&reg_vdd_3v3>;
+> +	};
+> +
+> +	m2-key-e-connector {
+> +		compatible =3D "pcie-m2-e-connector";
+> +		clocks =3D <&rv3028>;
+> +		i2c-parent =3D <&lpi2c3>;
+> +		sdio-reset-gpios =3D <&gpio_expander2 6 GPIO_ACTIVE_LOW>;
+> +		sdio-wake-gpios =3D <&gpio_expander2 5 GPIO_ACTIVE_LOW>;
+> +		uart-wake-gpios =3D <&gpio_expander1 13 GPIO_ACTIVE_LOW>;
+> +		vpcie3v3-supply =3D <&reg_vdd_3v3>;
+> +		w-disable1-gpios =3D <&gpio_expander1 9 GPIO_ACTIVE_LOW>;
+> +		w-disable2-gpios =3D <&gpio_expander1 10 GPIO_ACTIVE_LOW>;
+> +	};
+
+[Severity: High]
+Does omitting OF graph ports on m2-key-e-connector leave the M.2 Key-E Wi-Fi
+and Bluetooth radios permanently disabled?
+
+When pwrseq_pcie_m2_probe() probes m2-key-e-connector, it requests
+w-disable1-gpios and w-disable2-gpios with GPIOD_OUT_HIGH, asserting both
+active-low disable lines.  Because pwrseq_pcie_m2_match() and
+slot_pwrctrl_probe() match consumers through OF graph endpoints, no consumer
+ever acquires or enables the pwrseq target to deassert them.
+
+Linking port@0 on m2-key-e-connector and m2-key-m-connector to port endpoin=
+ts
+on pcie0_port0 and pcie1_port0 (and dropping the duplicate vpcie3v3-supply =
+on
+both Root Ports) allows pci-pwrctrl to sequence the slots properly.
+
+> +
+> +	uart1_bt_rs_mux: mux-controller-uart1 {
+> +		compatible =3D "gpio-mux";
+> +		#mux-control-cells =3D <0>;
+> +		mux-gpios =3D <&gpio_expander1 14 GPIO_ACTIVE_HIGH>;
+> +		idle-state =3D <0>;
+> +	};
+
+[Severity: Low]
+Should this node use the generic name mux-controller instead of
+mux-controller-uart1?  It is the only mux-controller node in this file, and
+devicetree conventions prefer generic node names without peripheral-specific
+suffixes.
+
+[ ... ]
+
+> +	fan: pwm-fan {
+> +		compatible =3D "pwm-fan";
+> +		interrupt-parent =3D <&gpio1>;
+> +		interrupts =3D <4 IRQ_TYPE_EDGE_RISING>;
+> +		#cooling-cells =3D <2>;
+> +		/* startup 35%, duty cycle 30%-100%;
+> +		 * polarity inversion does not appear to work
+> +		 */
+> +		cooling-levels =3D <255 166 96 0>;
+> +		fan-supply =3D <&reg_vdd_5v0>;
+> +		pwms =3D <&tpm5 3 86958 0>;
+> +		pulses-per-revolution =3D <2>;
+> +	};
+
+[Severity: Medium]
+As reported by Frank Li on v3 [1], should pwms use PWM_POLARITY_INVERTED wi=
+th
+ascending cooling-levels instead of descending <255 166 96 0>?
+
+When pwm_fan_suspend() or pwm_fan_shutdown() disables TPM5_CH3, reg_vdd_5v0
+remains on and the 0x51e pull-down on IMX95_PAD_GPIO_IO26__TPM5_CH3 in
+pinctrl_tpm5 pulls the inverted fan input low, running the fan at 100% spee=
+d.
+
+In addition, pwm_fan_probe() starts at cooling_levels[pwm_fan_max_state] (0=
+),
+skipping PWM and supply setup, and pwm_fan_update_state() assumes ascending
+levels so hwmon writes corrupt thermal cooling state tracking.
+
+pwm-imx-tpm supports PWM_POLARITY_INVERSED, so using pull-up (0x31e) in
+pinctrl_tpm5, PWM_POLARITY_INVERTED in pwms, and ascending non-zero
+cooling-levels keeps the fan off when disabled.
+
+> +
+> +	reg_usb3_phy: regulator-usb-vbus {
+> +		compatible =3D "regulator-fixed";
+> +		regulator-min-microvolt =3D <5000000>;
+> +		regulator-max-microvolt =3D <5000000>;
+> +		regulator-name =3D "usb3-phy-dummy";
+> +	};
+
+[Severity: Low]
+Can reg_usb3_phy and the vbus-supply property on &usb3_phy be dropped?
+vbus-supply is optional in fsl,imx8mq-usb-phy.yaml and phy-fsl-imx8mq-usb.c
+already falls back to a dummy regulator when omitted, so describing a
+software-only dummy regulator in devicetree is unnecessary.
+
+Also, the dt-bindings/mux/mux.h and dt-bindings/pwm/pwm.h includes at the t=
+op
+of this file are currently unused (pwm.h is only needed if
+PWM_POLARITY_INVERTED is used on the fan node).
+
+[ ... ]
+
+> +&usb3 {
+> +	status =3D "okay";
+> +};
+> +
+> +&usb3_dwc3 {
+> +	adp-disable;
+> +	dr_mode =3D "otg";
+> +	hnp-disable;
+> +	srp-disable;
+> +	usb-role-switch;
+> +
+> +	status =3D "okay";
+
+[Severity: Low]
+Can &usb3 be dropped here?  In imx95.dtsi, usb3 and usb3_dwc3 are labels for
+the same usb@4c100000 node, so this overrides and enables the same node twi=
+ce.
+
+Similarly, &flexspi1 repeats pinctrl-0 and pinctrl-names already set in
+imx95-phyflex-fpsc-g-som.dtsi, and &lpspi3 and &lpspi7 repeat #address-cells
+and #size-cells already defined in imx95.dtsi.
+
+[1] https://lore.kernel.org/r/axGU7r5wwxJ8kTvR@SMW015318
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-wip-bhahn-=
+imx95_upstreaming-v4-0-c5e940fb8e1a@phytec.de?part=3D2
