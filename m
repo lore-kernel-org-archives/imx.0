@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796291722;
-	b=yOl9+JmohSMU2P96NW0uUY2jO6I4BWIj7jsU7fDrpCC43BP4QG89/+ookoR5bQKlJZlc
-	 Tw4rWmIFHFlGaOiReiHoPTB1sH4uuoy4R+Rn1kZ2OroHJcUMUkslz2nsvsg/VRsQ4IvtX
-	 v+lWuGUmoHmuPPCnSxGgOODq3hfiw8FcNYwoZ8r9fpPVJw4OEOTsy7iYHzjI8lJLmmHRx
-	 A8pOsqdevoD2gz6atiaXXGDbpXMwFoAOPgoZ4Z+GKz0EODXZ7FQtbSMcPiwL3ciXaAWaZ
-	 hTdOAf6OBiSmbxLThWDNwPfkPeRWq0lzfUExA4KetFtN6eRgKKkqjl/OcheKw4Wsyuw==
+	t=1796292085;
+	b=LfiMsSk+VRZYermMhtvEn8VWU49C1Mt8Xdpi7h9hYWDTV96B6b/VXOZQ9Bl+zGo+0GB/
+	 gZ5FEon/z7zRaUpYjwmoRmh/FiqXLU0CfUiNFX+xA5Zdx3KoqHt+qwOu/OnAWo1QWvqMe
+	 YxrRWHrdipaG3rtDNv+17Oqu7nSUoInSKwofAyTeVD8DRpoLeuKALJmSviOKRH9F3cNRk
+	 6yt5Am2J9L0ajDHc47+T9/dM6pQW9iucZhFf8v/PKaS4oBXMZowPe5o5YQfufYwI4N+Yq
+	 2M34ZCEE5/65Lb1HI1O1xG36CXd2pDUorNWIgNLCN3Bbk8onrfx+H85SXtLBhNB+5rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291722;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796292085;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=RT6buNhPhVzHDEVbFJyVx7sIZehP9ngaM6E1RBQe2yQ=;
-	b=RtKfeLQNrzUql++7Y81MNQLzu14/fPd1Yw1n4Zx9bUqT85EyzTaGRmM5SMdoGBPo2zP2
-	 D9YBRH9pEbhGMMv8mNmK6PfSI+uWF9K4DGmIX7s0+izFQiV4j9C0Gh/go5uphV9SjlonV
-	 ugtQzHAx7NDRVj1w1q+z0recEBm7Mkp39sJZXjKZLt/UhAYYv0PJ+yUV26RDuz9rgUSNO
-	 pw8EyzjrfJvPoNChmcLqED+6nLN0LiQq7HY7HOX7WjgXpHHx2YkqERi5orCdUEg/XSEjD
-	 EptYs7qReBxYJ/Vy62kJU42qEWi5dXsFkpKoTziay1cCyxjSsZCsTm6zrghI3IYEYSQ==
+	bh=eedqrfpL8x/+U1tfGwUINXwvnuTWCm+/k398rdERz4w=;
+	b=5DI8SUtNNsIgRWa8h43mEtm3sYRwAUxySaeZEyDilgtifgl/JMYgW8nDi99DepZ9zoWn
+	 vQ/nLfZi2LO4p4s7EWrxzWtsAhJRmjUnl44VvKn6vbkmg2s+8cE48oI/z4EE8aWnufIZl
+	 4B2cdUyPqsboAxPCuTSfG1YQyP4uSRy3FItFEku0go45kbr3YUVijSQQXC4yMLlwzE6n+
+	 XZG+9vccycbxIlxuSvOANml3X3Gfc4pZxs9B0ZmzJlzzdlkd0DvVgP+EFeVdhwVlt5e7a
+	 AuYtgiyMHrFdo/FzhyIlr0nziCR8N5/A9xu0ASKfpMUDV8LamiFPbcDInKm6297u5eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lS7k3JtJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H0VLrqVQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ACE9606A322
-	for <imx@lists.linux.dev>; Thu,  3 Dec 2026 09:55:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01B80606A322
+	for <imx@lists.linux.dev>; Thu,  3 Dec 2026 10:01:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lS7k3JtJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF2C71F000C1;
-	Thu,  3 Dec 2026 09:55:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H0VLrqVQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76CBD1F00893;
+	Thu,  3 Dec 2026 10:01:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796291721;
-	bh=RT6buNhPhVzHDEVbFJyVx7sIZehP9ngaM6E1RBQe2yQ=;
+	s=k20260515; t=1796292084;
+	bh=eedqrfpL8x/+U1tfGwUINXwvnuTWCm+/k398rdERz4w=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lS7k3JtJMyfZ39MCRv9N7CHsKuspipxefyFSA6vNKsZo2abJDIDW4y+Y8ep/QjtFt
-	 +CQhQ9ltMJlA0PKKyhtSsuJe/Zixi3gNeb1GJ3QjOstSarTxqfvHK4LLx7VGxDBa3B
-	 jy6XZI3LYbDo+c0RmJ53XnP87LAEQ5nczFDq1ETerQgp6I4hpxM+CGNXgIgVKItDQ1
-	 NNA1X3t6KDxiRxNMf8VKMrTfEzuKXlg7DsxUfsq5HfG2ezHh6QaBiRykavYuKZ6eUV
-	 TVtjq9ubI68r33IEPPR+UeC7joOl5pF9NKl9T9Jwc9UaRmdD6asUUShFZNcOTjStgT
-	 PelmEikSjvtDg==
-Message-ID: <sashiko-outbox-247511@kernel.org>
+	b=H0VLrqVQUh/k1O8U+6QY5qcxaAn4WPP+lTg2ZyZmVA0UI5JipARE866f6aI4u235k
+	 ZxBQKpGXrJ3gAQO8irb08LGEa6cKVkjNJf2LI4pQw3r/SpjILoTN3CigllQbneG8gL
+	 AWcBq625h6xB1VnXu0WyEHG//k+6TPVmh6hyY+etkvzRfYo6guPaIgKhX13tgx9Pat
+	 L/paXrKW/I1P3m+1tvAx5ZMxvJt5078lXPD1TKjWiWa/bQ1TxaEhwkm9/YUktzRIoj
+	 X8u+VDqpuSBTing8ge7ljdGbNrduzl3wz7r7ahplT7TvqZSxj1brvopeZ+516zirEo
+	 JxUlD0QNucizw==
+Message-ID: <sashiko-outbox-247521@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 7/8] irqchip/imx-intmux: Use
- devm_irq_domain_create_linear()
+Subject: Re: [PATCH v2 8/8] irqchip/imx-intmux: Factor out
+ imx_intmux_teardown_channel()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Peng Fan" <peng.fan@linux.dev>
 Cc: imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261203-imx-intmux-v2-7-a6db1eed3b5f@nxp.com>
+In-Reply-To: <20261203-imx-intmux-v2-8-a6db1eed3b5f@nxp.com>
 References: <20261203-imx-intmux-v2-0-a6db1eed3b5f@nxp.com>
- <20261203-imx-intmux-v2-7-a6db1eed3b5f@nxp.com>
+ <20261203-imx-intmux-v2-8-a6db1eed3b5f@nxp.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 09:55:21 +0000
+Date: Thu, 03 Dec 2026 10:01:24 +0000
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -63,102 +63,84 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] irqchip/imx-intmux: devm_irq_domain_create_linear() inverts
-  clock/PM teardown
+- [Medium] irqchip/imx-intmux: lazy disable_irq() races with handler
+  teardown
 --
 
-commit 7858358f254863ea504bc6fe05b47317cf04b64e
+commit 58ddadbb56d0e9d72dc72cc109e6fc29fd9722be
 Author: Peng Fan <peng.fan@nxp.com>
 
-irqchip/imx-intmux: Use devm_irq_domain_create_linear()
+irqchip/imx-intmux: Factor out imx_intmux_teardown_channel()
 
-This commit switches per-channel IRQ domain creation to
-devm_irq_domain_create_linear() and removes the explicit
-irq_domain_remove() calls from the probe error path and
-imx_intmux_remove().
+This commit factors the per-channel teardown sequence out of the probe
+error path and imx_intmux_remove() into imx_intmux_teardown_channel().
 
 > diff --git a/drivers/irqchip/irq-imx-intmux.c b/drivers/irqchip/irq-imx-i=
 ntmux.c
-> index 369132b4677ba..eeba45f312be9 100644
+> index eeba45f312be9..cce21ac8c21d5 100644
 > --- a/drivers/irqchip/irq-imx-intmux.c
 > +++ b/drivers/irqchip/irq-imx-intmux.c
-> @@ -260,8 +260,9 @@ static int imx_intmux_probe(struct platform_device *p=
-dev)
->  			goto out;
->  		}
+> @@ -200,6 +200,21 @@ static void imx_intmux_irq_handler(struct irq_desc *=
+desc)
+>  		generic_handle_domain_irq(irqchip_data->domain, pos);
+>  }
 > =20
-> -		domain =3D irq_domain_create_linear(of_fwnode_handle(np), 32, &imx_int=
-mux_domain_ops,
-> -					       &data->irqchip_data[i]);
-> +		domain =3D devm_irq_domain_create_linear(&pdev->dev, dev_fwnode(&pdev-=
->dev), 32,
-> +						       &imx_intmux_domain_ops,
-> +						       &data->irqchip_data[i]);
->  		if (!domain) {
->  			ret =3D -ENOMEM;
->  			dev_err(&pdev->dev, "failed to create IRQ domain\n");
-> @@ -301,7 +302,6 @@ static int imx_intmux_probe(struct platform_device *p=
-dev)
->  		for (unsigned int hwirq =3D 0; hwirq < 32; hwirq++)
->  			irq_dispose_mapping(irq_find_mapping(data->irqchip_data[i].domain,
->  							     hwirq));
-> -		irq_domain_remove(data->irqchip_data[i].domain);
->  		irq_dispose_mapping(data->irqchip_data[i].irq);
->  	}
->  	pm_runtime_disable(&pdev->dev);
-> @@ -335,7 +335,6 @@ static void imx_intmux_remove(struct platform_device =
-*pdev)
->  		for (unsigned int hwirq =3D 0; hwirq < 32; hwirq++)
->  			irq_dispose_mapping(irq_find_mapping(data->irqchip_data[i].domain,
->  							     hwirq));
-> -		irq_domain_remove(data->irqchip_data[i].domain);
->  		irq_dispose_mapping(data->irqchip_data[i].irq);
->  	}
-> =20
+> +static void imx_intmux_teardown_channel(struct intmux_data *data, int i)
+> +{
+> +	/*
+> +	 * Mask the parent interrupt and wait for a handler that is already
+> +	 * running to finish before its handler data, chip and mappings are
+> +	 * torn down. irq_dispose_mapping() installs no_irq_chip before its
+> +	 * own synchronize_irq(), which loses the GIC active-state check.
+> +	 */
+> +	disable_irq(data->irqchip_data[i].irq);
+> +	irq_set_chained_handler_and_data(data->irqchip_data[i].irq, NULL, NULL);
+> +	for (unsigned int hwirq =3D 0; hwirq < 32; hwirq++)
+> +		irq_dispose_mapping(irq_find_mapping(data->irqchip_data[i].domain, hwi=
+rq));
+> +	irq_dispose_mapping(data->irqchip_data[i].irq);
+> +}
+> +
 
 [Severity: Medium]
-Can deferring irq_domain_remove() to devres leave the channel IRQ domains
-published after child mappings, runtime PM, and ipg_clk have already been
-torn down?
+Can disable_irq() leave the parent GIC SPI unmasked in hardware and let
+imx_intmux_irq_handler() race with irq_set_chained_handler_and_data()?
 
-Both the probe error path and imx_intmux_remove() dispose child mappings,
-call pm_runtime_disable(), and call clk_disable_unprepare(data->ipg_clk)
-before returning to the driver core.  The channel domains stay on
-irq_domain_list until device_unbind_cleanup() runs devres_release_all().
+On GICv3, neither gic_chip nor gic_eoimode1_chip implements .irq_disable,
+and IRQ_DISABLE_UNLAZY is not set on the parent SPI.  disable_irq()
+therefore calls __irq_disable(desc, false), which only sets
+IRQD_IRQ_DISABLED in software and skips mask_irq().
 
-When fw_devlink=3Doff or fw_devlink=3Dpermissive is in effect, a consumer c=
-an
-resolve an interrupt in that window after the disposal loop has finished:
+Unlike standard flow handlers, imx_intmux_irq_handler() runs without
+checking irqd_irq_disabled() or setting IRQD_IRQ_INPROGRESS.  Because
+irq_set_chained_handler_and_data() clears handler_data before masking the
+parent IRQ, a racing interrupt on another CPU can dereference NULL:
 
-CPU0                                CPU1
-imx_intmux_remove()
-  irq_dispose_mapping(...)
-  pm_runtime_disable()
-  clk_disable_unprepare(ipg_clk)
-                                    of_irq_get()
-                                      irq_create_of_mapping()
-device_unbind_cleanup()
-  devres_release_all()
-    irq_domain_remove(domain)
-    kfree(data)
-                                    request_irq()
-                                      ...
-                                        imx_intmux_irq_unmask()
-                                        <-- use-after-free
+CPU0                                 CPU1
+imx_intmux_teardown_channel()
+  disable_irq(irq)
+    __irq_disable(desc, false)
+    /* SPI still unmasked */
+  irq_set_chained_handler_and_data(
+      irq, NULL, NULL)
+    desc->...handler_data =3D NULL
+                                     <hardirq>
+                                     imx_intmux_irq_handler(desc)
+                                       irqchip_data =3D NULL
+                                       irqchip_data->chanidx
+                                         <-- NULL pointer dereference
+    __irq_do_set_handler(..., NULL)
+      mask_ack_irq(desc)
 
-irq_domain_remove() frees the domain without disposing entries in the
-linear revmap array, and devres then frees data, leaving the new irq_desc
-with dangling domain and chip_data pointers.
+If imx_intmux_irq_handler() reads handler_data just before it is cleared,
+irq_dispose_mapping() installs no_irq_chip before synchronize_irq(), losing
+the GIC active-state check so teardown can disable ipg_clk and free
+intmux_data while the handler is still running.
 
-If CONFIG_PM is disabled, irq_chip_pm_get() also returns 0, allowing a
-concurrent request_irq() in that window to call imx_intmux_irq_unmask()
-and access CHANIER(idx) after ipg_clk has been disabled.
-
-Either keeping explicit irq_domain_remove() before pm_runtime_disable()
-and clk_disable_unprepare(), or managing ipg_clk and runtime PM via devres
-registered before devm_irq_domain_create_linear() (as irq-imx-irqsteer.c
-does), would preserve reverse teardown order.
+Setting IRQ_DISABLE_UNLAZY on the parent IRQ before calling disable_irq()
+would ensure the parent SPI is masked in hardware before synchronize_irq()
+runs.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-imx-intmux=
--v2-0-a6db1eed3b5f@nxp.com?part=3D7
+-v2-0-a6db1eed3b5f@nxp.com?part=3D8
