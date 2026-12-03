@@ -1,101 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796322916;
-	b=FW5G/yslFTGwm8ZTMy2rxslDWBhAQ6s2iP9twr/yoImzw30XGJT7SC2Ohy9BtbLH+kjP
-	 L1ygG5Rt8EDr364z9ZwQ+4Ltc3qsOhtm8scjYP+R/LNvFF1Yy8n+3FdAdLojvt12B1sqk
-	 t4Mh4bYCed1JG2flOK5oHZSVSK89ESXZb789M61zeMu3r+Tensvq4h8go7arLMcbV5iQI
-	 ZCkk/UgRpM89n4wj7qdRtYUomBctZ7XYV1LuUJN59P/Y+/L0keIDplLwiXFnouEGcSvmY
-	 4B34gZqPSS2MoUgs3GS/wRhQU5zTZGUB9bKO/tCWhKLkj/Zl45QQgwGMX2W0m5kw1GA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796322916;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=gbbopcTqFV3KCRa2oRk4Xha5f3MiA7hWuE/1l1+K8aI=;
-	b=0r64Pa7C1E4QlTEAlp1Q+2hHs/32WImFjpSxaLm9Lc8JlFbiaHayLA/9SBFF+oCcOV+l
-	 ESQ57nHE1YVeDymmtY7YANZsEgGVcVMEX4sdcIDLmSNXVFYIZ5adTbWs4Jz+SjW4R8f0z
-	 ifqk5wIC+LV1H0PsOiOMr5IEgukM6HSaD54uW2KPeM+lXRiqCfczH5ThQ7RMHZswJvKL5
-	 DGCjW2XVs3u5TiOtWGSw13f3/5DP025CaIMU1MrPZFRidrTUEDc8CSD8IbXANKkN64aHL
-	 /WtBspdgA6yNXIHMB1G7VTdHf0bKLlKNWFZU3keEC0j9tWWYRRqNFK1H5OYPiSOWj5g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DRJzj5FK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.42
-Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com [209.85.167.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=161.97.139.27
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796323692;
+	b=Mjm9y/3BX6UjsRCBYgZ+br7EuaHU7JhVHINrLEQXsaPmX/LL15wToUphwtza8qi8APML
+	 4ZVFhabE569L1vPYx9c3AIEYo8DeYHbZwYXP5PC3xCSh/kTpIBvWU9fDZkN0xb6fM2s/V
+	 2J4OmTSNngkrFTyYhBruY4D7za9/An40BHfBepFXN/Og7XYn+JdWqmuLUtBEq6D0of+Lt
+	 4yaMbEF5MXJKLui94nuF0TFPR8I4mVxmdQW7Yxw+bKtckLZZn0GJgP7hPJ+Uf6Ojwg0BB
+	 Or7hh9oJc8FdATvl3GN2rqNhzA5NNdoAuZscq57JMn1lm681lxK36F6yAOb+Y/u4IXA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796323692;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=p7XHEDiHcNwcd8CYM8lJzRMyPZxgAbji3XRve2PyzHw=;
+	b=tkD132h2UQUA1iSnHWmyfxxpJFrTLvSXtuHSn2GZ95GLOhw9i0hktY6C9LPtDLOBmnO6
+	 h9QCyfoRlI37OpqAqnMruAF7NOZK127bWxFznJFb0gIWhOeb/6cnELiscuIS91pb4gJZw
+	 0YQNsbMLcHsYaIyWUILdFWxxIuDWqY4o5N7V0RFgPguyLr1VnG4dMYsQ6f75vy9yq2a4J
+	 Y5ECGsJllyfSfnYeh/ImZxUbxO/SPTOjTOsvjHyjFzxM1ENP0HQCC2rkXaNzh0WJ0pI0h
+	 AAJogSvoZ6MEwTF4jZ2yw5AtOBZ/+Q1SQZQH6BAUZ8I+zlG1Rb4l/GZYzZM6Wa+W3VQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=Jzz2vsoK;
+	arc=none smtp.remote-ip=161.97.139.27
+Received: from mail2.andi.de1.cc (vmd64148.contaboserver.net [161.97.139.27])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1642A606A32D
-	for <imx@lists.linux.dev>; Thu,  3 Dec 2026 18:35:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1642A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAD8F606A339;
+	Thu,  3 Dec 2026 18:48:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAD8F606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DRJzj5FK
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5be4fea434bso1182917e87.1
-        for <imx@lists.linux.dev>; Thu, 03 Dec 2026 10:35:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796322914; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pBEXmpE1eIWOGfRWrwskQ8j1TsE91fypq3rPQQ3oMxJeCvyTOdtlR/CqwEvVTZA33s
-         4rvVM2/YU5O8X0qRBRpEqc6TAxYthEC6whjMP6vU/gXaDSOHasSTVPXIPEUREwa+jXXR
-         CXQB4JDqHxS34c1Ncnp1R6jEpqSzkIVNZnQK73AeT2xPeMYC3tFm/dS9EAnShDrMScU6
-         AfyjZqfr7TUac2i9zlQ+vwxRuEkVj0VP3mjI3e4R75G4Fl8GsP7f418aKHAq2244soti
-         yyx1UHIjz3pB0HVa1AWsBCxoFUuUIWyhciMb5gKRR8c3f5beMOUwEqPaS4XBU0G00nWO
-         6VSA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=gbbopcTqFV3KCRa2oRk4Xha5f3MiA7hWuE/1l1+K8aI=;
-        fh=81L6iS5yCe8NtZDpa5E0U8il3LdQiRY/plPdzjNVaaM=;
-        b=AGSIRKT28sWGdGyc5neadcQbfSM6gadSi9De/4o9r8xwTI9a/CyGY+6NpozQzMIYVI
-         vBeaevT+bpabf0jo5X4uU+pK0mKY5uo1fGMBm9bqShjZgl6oGeUYeeJot9ZxmTTNXz3x
-         UUXaoaxDUukwUkXDRzaLqIYj7MrTzlmCCD18zJ5aIyrv/QhXvxI6AyIcjU6D67xo+4g1
-         fvZ2Nc3xvWqATlM/pi2BzqZECcHX4rrfzk7F0huduK68HLNpur6U1pY5yxyXd6iK+XKH
-         ZL7vBjKk/l9fftsrV4dowISJ58s/unPwo5B2lbvtkbr4uGr+6fJHJtlzz/ui7/nTemo3
-         stSg==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796322914; x=1796927714; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=gbbopcTqFV3KCRa2oRk4Xha5f3MiA7hWuE/1l1+K8aI=;
-        b=DRJzj5FKijoFthdRz8UueyLbkIQUkO01dVrtwD8Mb9Ua6aHPFhSNL2DPPVmj+UgjHd
-         6pv/FsptNogWoNlcnpNe8qG+YCZLEjErn9XmN4jO4BxdoD21uuG1r65VKgK3IDHSplTR
-         Mj66j48IECeZNuDUyTd8TamxkDdtUf6yQVxee5t4xe8D35rduyEZYVedBXhq0snauPWd
-         cBXpZAPHYeQxc87QwUJ1VtrbOukZ1Qxn4zBXB2fwJ4LkMa8cQSBmQyjxQwa8l5juhhJf
-         3wbZMQfb3TBY/23TSA4zSFxkrNyEEfxOirNLUn4ZLfu44aBxVdDZp4ioK7/Z9arrxZee
-         FcRg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796322914; x=1796927714;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gbbopcTqFV3KCRa2oRk4Xha5f3MiA7hWuE/1l1+K8aI=;
-        b=EojsM/XrPgiIkvezP0Rc/RNjlHo/rzrhaBaNrUzRjaBrsjjJOIZ1GZgMPisud8Ty9C
-         3P833mcylTpzboarkjFWCEwQJo97j0UOob4vdWt0HQM1Tfdwmco6SeNM9JH7Lr/56b9U
-         dDOXb5LZT/K2irAEPGfNrQKPYbIARR/cL4f0BJ7VV4UPnOPC0cNhaQsty22IT34rZpWe
-         SqdnB5uqQqR8skl3RQSoci+X7eaulJ5IM9mnwmDxoPuNaaEKemvY3hit/6sdkXSmSq+u
-         7AuJiWh8y66HUZofyx0KLbEPe3VFNNgUj4lZ8DcuwZRQMopMrx7Egv8UusQPmdPPZ4ko
-         430Q==
-X-Forwarded-Encrypted: i=1; AL+hErEd8hyThctSt/C7Eh56JHyHGpqCFWFOz8XU2fmPRTGxCEz9SS1yv0BQ2x7wn8e2in9MYT8=@lists.linux.dev
-X-Gm-Message-State: APuU4Z8yb9Ku8vEXd4G/FwbjcGx/aSOONN6TohaXhXCzZo9QgGCpA9Q8
-	CgJ8gMpPSxEMMiHb7pctghg7zXeeOWvnhEUCo2KkEqcvnWQXzjq6ZtfU/bz4tCSG7ib1NHhlWid
-	0zj1/dEpEMEd+P7f89PZAWrnII3E4/zo=
-X-Gm-Gg: AZFdTZcyVRHUUX0n0rwEBJFekmnHHDxH3iB/rSrqM0SlwYL4Dgl7sYDTYtms9HpzKJr
-	NKuteKk0gGvHeRnzLHQGSNKjeBVDpHKCD3PObkOOiQ5WBftOG8ljE25PKGsgGGeS6JAOYsLwzkE
-	PmPDcjOb+hqH1gqJ3DnF+vt++QHrvQ4JkuCsDbiXeiss7sP9lgGQNsvgkPGm1Tx3p2x1Bk6UOfS
-	j7t4ApNnK1RBM1/JhVLnmDcK5V4fay51OyuNYWN3XyUa2G8JtuUvWbK3dkAv6b4u0A+tZIRc21P
-	BEByiSUXZ1qij4OkJZBl19rWaDRxn8zzhP7hxG7qMonxmBuRK8W8pVY4SkJTMmoKVaUK4tvQbbs
-	/11JDjfIqZ7w+oFMYvI68CnwjyYDVWQZzwRMZe52DyDAg7dXWSlClnqYGKrLMuzbv6+g+VKtQnK
-	z+K4vO4VIITGmBnPDqRBrYArGdsQ==
-X-Received: by 2002:a05:6512:3f04:b0:5c1:a96d:911e with SMTP id
- 2adb3069b0e04-5c37988e932mr784130e87.5.1796322914022; Thu, 03 Dec 2026
- 10:35:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=Jzz2vsoK
+Received: from mail.andi.de1.cc ([178.238.236.174])
+	by mail2.andi.de1.cc with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <andreas@kemnade.info>)
+	id 1xZBqc-00000004BD6-2kv6;
+	Thu, 03 Dec 2026 19:48:02 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=p7XHEDiHcNwcd8CYM8lJzRMyPZxgAbji3XRve2PyzHw=; t=1796323682; x=1797533282; 
+	b=Jzz2vsoKqgpitD6ELO/XCNhMtprujRtLiHAL/Eo4bxb3tCcKdnZAxyonYg7FQC4Xc++HSGW/qrj
+	mlLI+xM87LAvP3rTROf2OzL29c9XLRZ0qYjzYoUMhhSH8uUrawqS3xOjAu5mjOwSjVZ1dzkw2Ygq3
+	pEfSaXm2PXJZpCbYIlL6y/8Y5/H2AClFCdppCZ81gi1M8d2KwEtdZqpeXeR+ryp7FG/DDJY1WVoFB
+	OzjrYizWJPPYGXy/iXBxJeiXn2Dqyj5pUfpjf7lyxTSnLwp0pjS9J+KBrJBxjkBvSNW1Mh/3hIpqR
+	kGrLcCRdD4U+5wZ6SIsHhfpZztUPO24f0BwQ==;
+Date: Thu, 3 Dec 2026 19:45:42 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: sashiko-bot@kernel.org
+Cc: sashiko-reviews@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
+ imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org,
+ Frank.Li@kernel.org, lee@kernel.org
+Subject: Re: [PATCH v2 2/4] video: backlight: Add Awinic AW99703
+Message-ID: <20261203194542.2fa9b4d6@kemnade.info>
+In-Reply-To: <sashiko-outbox-246704@kernel.org>
+References: <20261202-bl-aw99703-upstr-v2-0-cc41570c0404@kemnade.info>
+	<20261202-bl-aw99703-upstr-v2-2-cc41570c0404@kemnade.info>
+	<sashiko-outbox-246704@kernel.org>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -105,31 +71,226 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261119134041.16611-1-festevam@gmail.com> <20261121231726.71aa1aba@jic23-hlaptop>
- <CAOMZO5Dp6KYkd6=hsK366x_83ji9tdumq9k5tWXJGvW0EeRpDg@mail.gmail.com> <20261129005010.6379977d@jic23-hlaptop>
-In-Reply-To: <20261129005010.6379977d@jic23-hlaptop>
-From: Fabio Estevam <festevam@gmail.com>
-Date: Thu, 3 Dec 2026 15:35:00 -0300
-X-Gm-Features: Aa3M54qV4dbWWHugSoHGlnql49uy19Y8K8ix-0R2q97zouy9puTPj1fF76xlJ4A
-Message-ID: <CAOMZO5BZqPFPStRwC2TpnjKjoj1s-svhr0Uaxh7hh2RiEWGTJQ@mail.gmail.com>
-Subject: Re: [PATCH v5 1/4] dt-bindings: mfd: mxs-lradc: Fix interrupt order
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: lee@kernel.org, maz@kernel.org, andy@kernel.org, dmitry.torokhov@gmail.com, 
-	linux-input@vger.kernel.org, mfd@lists.linux.dev, linux-iio@vger.kernel.org, 
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, crofts@kernel.org, 
-	devicetree@vger.kernel.org, imx@lists.linux.dev, 
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi Jonathan,
+On Wed, 02 Dec 2026 23:10:58 +0000
+sashiko-bot@kernel.org wrote:
 
-On Sat, Nov 28, 2026 at 9:50=E2=80=AFPM Jonathan Cameron <jic23@kernel.org>=
- wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Medium] backlight: aw99703: default-brightness DT property ignored in
+>   aw99703_probe()
+> - [Medium] backlight: aw99703: regulator leak and state desync in
+>   aw99703_set_brightness()
+> - [Low] backlight: aw99703: unused struct aw99703_data fields and
+>   TURNCFG macros
+> --
+> 
+> commit 95c9396e9149f789acacb52aefc88017d878d71c
+> Author: Andreas Kemnade <andreas@kemnade.info>
+> 
+> video: backlight: Add Awinic AW99703
+> 
+> This commit adds a backlight driver for the Awinic AW99703 supporting
+> brightness control over I2C.
+> 
+> > diff --git a/drivers/video/backlight/aw99703.c b/drivers/video/backlight/aw99703.c
+> > new file mode 100644
+> > index 0000000000000..ef310bda74513
+> > --- /dev/null
+> > +++ b/drivers/video/backlight/aw99703.c  
+> 
+> [ ... ]
+> 
+> > +#define AW99703_REG_LEDLSB			0x06
+> > +#define AW99703_REG_LEDMSB			0x07
+> > +#define AW99703_REG_TURNCFG			0x09  
+> 
+> [ ... ]
+> 
+> > +/* TURNCFG:0x09 */
+> > +#define AW99703_TURNCFG_ON_TIM_MASK		GENMASK(7, 4)
+> > +#define AW99703_TURNCFG_OFF_TIM_MASK		GENMASK(3, 0)
+> > +
+> > +#define MAX_BRIGHTNESS		(2047)
+> > +
+> > +struct aw99703_data {
+> > +	struct device *dev;
+> > +	struct regmap *regmap;
+> > +	struct regulator *vin;
+> > +	unsigned int brightness;
+> > +	bool enable;
+> > +	u8 pwm_cfg;
+> > +	u8 full_scale_current;
+> > +	struct gpio_desc *hwen_gpio;
+> > +	const char *label;
+> > +	u8 ovp_level;
+> > +	u8 ocp_level;
+> > +	u8 channel_mask;
+> > +	u8 map_type;
+> > +	u8 inductor;
+> > +
+> > +	struct backlight_device *bl_dev;
+> > +};  
+> 
+> [Severity: Low]
+> This isn't a bug, but pwm_cfg, bl_dev, and the AW99703_REG_TURNCFG
+> definitions are unused, and drvdata->brightness is only written in
+> aw99703_set_brightness() to check whether brt_val is zero on the next
+> line.
+> 
+> [ ... ]
+> 
+will drop them.
 
-> I'm assuming there will be a v6 given other feedback.
+> > +static int aw99703_powerdown(struct aw99703_data *drvdata)
+> > +{
+> > +	int ret;
+> > +
+> > +	ret = gpiod_set_value_cansleep(drvdata->hwen_gpio, 0);
+> > +	if (ret < 0)
+> > +		return ret;
+> > +
+> > +	ret = regulator_disable(drvdata->vin);
+> > +	if (ret < 0) {
+> > +		gpiod_set_value_cansleep(drvdata->hwen_gpio, 1);
+> > +		return ret;
+> > +	}
+> > +
+> > +	return 0;
+> > +}
+> > +
+> > +
+> > +static int aw99703_set_brightness(struct aw99703_data *drvdata, int brt_val)
+> > +{
+> > +	int ret;
+> > +
+> > +	if (!drvdata->enable && brt_val > 0) {
+> > +		ret = aw99703_powerup(drvdata);
+> > +		if (ret < 0)
+> > +			return ret;
+> > +
+> > +		ret = aw99703_backlight_init(drvdata);
+> > +		if (ret < 0) {
+> > +			aw99703_powerdown(drvdata);
+> > +			return ret;
+> > +		}
+> > +
+> > +		drvdata->enable = true;
+> > +	}
+> > +
+> > +	if (brt_val > 0) {
+> > +		ret = regmap_write(drvdata->regmap,
+> > +				   AW99703_REG_LEDLSB,
+> > +				   brt_val & 0x07);
+> > +		if (ret < 0)
+> > +			return ret;
+> > +
+> > +		ret = regmap_write(drvdata->regmap,
+> > +				   AW99703_REG_LEDMSB,
+> > +				   (brt_val >> 3) & 0xff);
+> > +		if (ret < 0)
+> > +			return ret;
+> > +
+> > +		ret = aw99703_set_work_mode(drvdata, AW99703_MODE_WORKMODE_BACKLIGHT);
+> > +		if (ret < 0)
+> > +			return ret;
+> > +	} else if (drvdata->enable) {
+> > +		ret = aw99703_set_work_mode(drvdata, AW99703_MODE_WORKMODE_STANDBY);
+> > +		if (ret < 0)
+> > +			return ret;
+> > +	}
+> > +
+> > +	drvdata->brightness = brt_val;
+> > +
+> > +	if (drvdata->brightness == 0) {
+> > +		if (drvdata->enable) {
+> > +			/*
+> > +			 * do not report error, the backlight is off with a bit
+> > +			 * more power consumption, turning it back on together
+> > +			 * with an error is probably even worse.
+> > +			 */
+> > +			ret = aw99703_powerdown(drvdata);
+> > +			if (ret < 0)
+> > +				return 0;
+> > +		}
+> > +		drvdata->enable = false;
+> > +	}
+> > +
+> > +	return 0;
+> > +}  
+> 
+> [Severity: Medium]
+> Can error paths in aw99703_set_brightness() and aw99703_powerdown() leak
+> the vin regulator enable count or leave drvdata->enable out of sync with
+> the hardware?
+> 
+> When brt_val is 0 and aw99703_set_work_mode() fails over I2C,
+> aw99703_set_brightness() returns before calling aw99703_powerdown().  If
+> this happens during the devm cleanup callback aw99703_disable() on driver
+> unbind, drvdata->vin is never disabled before devm releases it.
 
-I sent v6 with only the two mfd patches (3/4 and 4/4 on v5).
+on removal I wlll probably better ignore I2C errors.
 
-Patch 3/4 failed to apply against the latest codebase, so I rebased it
-against linux-next, and now it applies successfully.
+> 
+> Similarly, during power-up, drvdata->enable is set to true before writing
+> AW99703_REG_LEDLSB, AW99703_REG_LEDMSB, and AW99703_MODE_WORKMODE_BACKLIGHT;
+> if any of those writes fails, the function returns with drvdata->vin
+> enabled, hwen_gpio asserted, and drvdata->enable set to true.
+> 
+That is what's wanted. drvdata->enable matches the chip state (not the
+backlight state).
+
+> In aw99703_powerdown(), pulling hwen_gpio low resets the chip's internal
+> registers.  If gpiod_set_value_cansleep() fails, regulator_disable() is
+> skipped; if regulator_disable() fails, hwen_gpio is re-asserted high and
+> aw99703_set_brightness() returns early before clearing drvdata->enable,
+> so later brightness updates will skip aw99703_backlight_init() and drive
+> an unconfigured chip.
+> 
+ok, another bool for initialized.
+
+> [ ... ]
+> 
+> > +static int aw99703_probe(struct i2c_client *client)
+> > +{  
+> 
+> [ ... ]
+> 
+> > +	props.type = BACKLIGHT_RAW;
+> > +	props.scale = drvdata->map_type ? BACKLIGHT_SCALE_LINEAR :
+> > +					  BACKLIGHT_SCALE_NON_LINEAR;
+> > +	props.max_brightness = MAX_BRIGHTNESS;
+> > +
+> > +	ret = devm_add_action_or_reset(&client->dev, aw99703_disable, drvdata);
+> > +	if (ret)
+> > +		return ret;
+> > +
+> > +	bl_dev = devm_backlight_device_register(&client->dev,
+> > +						drvdata->label,
+> > +						&client->dev, drvdata,
+> > +						&aw99703_bl_ops, &props);
+> > +	if (IS_ERR(bl_dev))
+> > +		return dev_err_probe(&client->dev, PTR_ERR(bl_dev),
+> > +				     "Failed to register backlight!\n");
+> > +
+> > +	return 0;
+> > +}  
+> 
+> [Severity: Medium]
+> Should aw99703_get_dt_data() and aw99703_probe() apply the
+> default-brightness and max-brightness properties from the DT binding and
+> call backlight_update_status(bl_dev)?
+> 
+I just blindly assumed that these properties are handled by
+the core. I will remove that ref to commen.
+
+> The binding in Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml
+> inherits common.yaml and uses default-brightness = <100> in its example,
+> but the driver never parses default-brightness or max-brightness, leaves
+> props.brightness at 0, and does not update the backlight status at probe
+> time.
+> 
+Regards,
+Andreas
