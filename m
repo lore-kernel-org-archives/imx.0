@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.94
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796287307;
-	b=i0DA+34BrQwXPhL/Io9MwYpu4oX2+qhMkeubHWQxmW7R6+e3tGZrxDtmzLdjRTs+yL+g
-	 Z1L2Kptc2BowE+fQDmOqAgI1CdkDTzbFJWC29s5P3VbUpUCVvTHBK6j9G7y2C8xcNJOd2
-	 RKPzRkcH0qFGtOMHqBDlq9MFiU1Yu9r7OwJxez9SR+oVTC5pwQ8FCZ0dZzF21iTB/ObTf
-	 0jSQNx4xyobI6TVIXesgqPogHR46WySn2g9yQN4NGgtEgw5t9c39ID9+1KU5fH/o9YPbI
-	 SUr+PZrFdgnRnPsEBMHAHuDdxCaCWJ+NsGoX0zzByMQfQ4IVRy5Qk4SIpMYfBpxpptQ==
+	t=1796290170;
+	b=tWuIrclCBOxAGxhubC6K1RqUS03IyJYeA2io5xet3ZWqI1SEUh29gmxQpaxzq+ARQ4Ew
+	 9Uy6pt0pc8/YNpPMI9HwMzG3QEfMWhB11S/ONKfKUEz+7c6WIDDbTbTKaIutMqF2cFhoF
+	 5GV84ZaQCFnqRFUwvtHBu20kAQctCJEHSvK4zgIi9UMHSzihGYq4ycZXo4LWdiilP/Tme
+	 +aybh21/jQnuV3tdzRGzMuGpTAEiB4ayySLDA58ZZpLM1fDLJGGfDR2iGOtP0ZUbjRWsu
+	 b1lluHoNjCR85AsdF2+LjRBWDmz73rMWDXmiCbzoYEolY2aM++h0csPz4vk+RWsbwsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796287307;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=r6JcWldk62+fZNnxgQ9oruWdIUi6zOl/rNQvcRKjO9g=;
-	b=BF1DaJsdYhVmERt3/SmhqniWWJBUoTVjTNCwYpqni1xbT8CeXPdK52pIkmRP971g5eiA
-	 y9Yc79rkGJgwBXoDNFamn6j3JghGTtQriXSnjeKxyTix9xMFFdyYQG/lw/cFEGRwHH0P5
-	 PxvoWfgEITAFkw3k589Oz9wK1Vi1fbRcCrXqqBTWMiAjL+h3HPmLKF/xOFj8zVr0nPeQB
-	 Yyef0hhlwuMlZ+OkQUVt1JHmPAHoNAhslhbxMoXjd5rjgxIPKxA9IdaxnqkNnoaCKpcwQ
-	 aeEVIcqGeWlX1JiyEWnDsOLzDRILVQqRp59+qR650YwIol6Fw/4ikEZ+SbJ89/RcFqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290170;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=nWLO19W/NEvYGfdxOaQCa0XxLJYHcuJsthbqUL82gU0=;
+	b=prlKJ/FrjU5/sgxYo47k80v0bDUSz6zpH24O3j55bDK0xdSyyIKzwtgdkHHbrEBoCAG7
+	 9VKxW/2WPTD1/lSCaH2/6Fs1nSii1uoeFspSUtiMrXFG/eWP6vFUuVufG13FN175LfyVb
+	 TTvWCTpsNVyoZEMa2yn9SNGwtjFp7wNKwVoI/Sc7UE2HD55UnPCGnQzmoWQXLORSBY7op
+	 8p10kVHevQ7XY2Pvh9ScopqNukPJEWK+pBGk8EwV+xbw4dVUG7BTH0Ckgf7xpgzys4WA6
+	 ttqVsx6LCJeEVh6fT+/++cylbxA8ZJXrdz5qc7sUe4W4bVdEAyRSjMOrI6mwL14YPuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WRiBJuz/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=T4arspZy;
+	arc=none smtp.remote-ip=95.215.58.94
+Received: from mta1.migadu.com (out-94.mta1.migadu.com [95.215.58.94])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F011606A322;
-	Thu,  3 Dec 2026 08:41:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EC47606A32D
+	for <imx@lists.linux.dev>; Thu,  3 Dec 2026 09:29:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EC47606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WRiBJuz/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94E361F000C1;
-	Thu,  3 Dec 2026 08:41:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796287307;
-	bh=r6JcWldk62+fZNnxgQ9oruWdIUi6zOl/rNQvcRKjO9g=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=WRiBJuz//ct/mFJAWIHIrd0QJR0cvrCta2dcMZk9PlS/7GebI7donfUHkO+eoZZv9
-	 NdFoXaOPI2/gb+EfNqGWJRYsZ7VtCSftR53QU7xkDSr5noE68SFbRCiCjaL5Oew/P1
-	 cDwbaBpaZjkbpNFdvo2eQyOiem/rFqwS2weE3xEHuVkfKkGqCQq38GVweOQOAoJUfl
-	 OfwSg2Iu1AXrYu4DmK/NhW3fdXkQMPDa2kTNBotGOIwImI0Uyfk0ypOQHuCsgs/0Dm
-	 bYQ5MkRzrLnpizHg4C+0fpXqR+DAVhPbvJngQBDBKkoTbwJuu2gI43YxEp/ZS3arox
-	 ftCs3viXdo1CA==
-From: Mattijs Korpershoek <mkorpershoek@kernel.org>
-To: Xu Yang <xu.yang_2@oss.nxp.com>
-Cc: Xu Yang <xu.yang_2@nxp.com>, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, Frank.Li@nxp.com, s.hauer@pengutronix.de,
- kernel@pengutronix.de, festevam@gmail.com, devicetree@vger.kernel.org,
- imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, jun.li@nxp.com
-Subject: Re: [PATCH v2 2/6] arm64: dts: imx8mp: switch usb controller to
- flattened model
-In-Reply-To: <wsvzr6sl6xg3j7oqn24ohjoi2shftat3lxc4nl5j4gazax2ham@oz5c3jjyboxf>
-References: <20260427082728.3641872-1-xu.yang_2@nxp.com>
- <20260427082728.3641872-2-xu.yang_2@nxp.com>
- <xhkdbcxrj51g8.fsf@mkorpers-koolstof.csb>
- <wsvzr6sl6xg3j7oqn24ohjoi2shftat3lxc4nl5j4gazax2ham@oz5c3jjyboxf>
-Date: Thu, 03 Dec 2026 09:41:44 +0100
-Message-ID: <xhkdba4mm4uyf.fsf@mkorpers-koolstof.csb>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=T4arspZy
+X-Envelope-To: imx@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=JyvL6zE5F+kklFl262uKIlbt15D4qu1dTY/HpaZnJDQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796290167; v=1; x=1796894967;
+ b=T4arspZy08PaYjQiUqKYlwXRW7E3wzIcmb46ZS1pBxO7ylmuvjJiWNqrU3zVd9STlcZTZaP8
+ am0H5sIzjjeI4RDSyWNYzKKaBrYFQu/CUbx+4BhlmJ5DLLWnZmBHc3zvcSiWdhncnNm/z5nEYhy
+ VmHqxeIEFfffECdUNcuB0Mfc=
+X-Envelope-To: imx@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 524e2aa83307b013;
+	Thu, 03 Dec 2026 09:29:27 +0000
+X-Mizu-Trace-ID: 524e2aa83307b013
+X-Migadu-Flow: FLOW_OUT
+From: Peng Fan <peng.fan@linux.dev>
+Subject: [PATCH v2 0/8] irqchip/imx-intmux: Fix and modernize resource
+ management
+Date: Thu, 03 Dec 2026 17:29:12 +0800
+Message-Id: <20261203-imx-intmux-v2-0-a6db1eed3b5f@nxp.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -64,61 +61,91 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/03MQQrDIBCF4auEWdeiLqLpqvcoWUSdNrPQBE3EE
+ rx7baDQ5f/gfQckjIQJbt0BETMlWkILeenAzlN4ISPXGiSXvRCiZ+QLo7D5vTBl0DhrtJXcQDu
+ sEZ9UTuwxtp4pbUt8n3YW3/XHqH8mC8aZ0AMq5JMbtLuHsl7t4mGstX4AoB7kpqIAAAA=
+X-Change-ID: 20261116-imx-intmux-7bebdcb8c20b
+To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Shengjiu Wang <shengjiu.wang@nxp.com>, 
+ Marc Zyngier <maz@kernel.org>
+Cc: linux-kernel@vger.kernel.org, imx@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org, Peng Fan <peng.fan@nxp.com>
+X-Mailer: b4 0.14.3
 
-On Thu, Dec 03, 2026 at 10:01, Xu Yang <xu.yang_2@oss.nxp.com> wrote:
+When I worked on guard_chained_irq patch, sashiko reported pre-exist
+issues in imx-intmux driver. So I gave a look on this driver and found
+more that need to be addressed.
 
-> Hi Mattijs,
->
-> On Wed, Dec 02, 2026 at 01:09:11PM +0100, Mattijs Korpershoek wrote:
->> Hi Xu,
->> 
->> Thank you for the patch.
->> 
->> On Mon, Apr 27, 2026 at 16:27, Xu Yang <xu.yang_2@nxp.com> wrote:
->> 
->> > Switch to use flattened model for all USB controllers. To enable USB
->> > controllers with restricted DMA access range to work correctly, add a
->> > simple-bus to constrain the DMA address.
->> >
->> > Note:
->> >   This changes the USB controller compatible string from "fsl,imx8mp-dwc3"
->> >   to "nxp,imx8mp-dwc3". This requires a kernel with CONFIG_USB_DWC3_IMX
->> >   enabled; otherwise, the new DTB will not be compatible with older one.
->> >   See commit 76fc9452a6bf ("usb: dwc3: introduce flatten model driver of
->> >   i.MX Soc")
->> >
->> > Signed-off-by: Xu Yang <xu.yang_2@nxp.com>
->> 
->> I've tested this on linux-next (next-20261130).
->> I've applied patch 1/6 and 2/6.
->> 
->> On my toradex Verdin iMX8M Plus
->> (freescale/imx8mp-verdin-nonwifi-ivy.dtb), I can list usb devices:
->> 
->> [root@localhost ~]# uname -a
->> Linux localhost 7.4.0-rc5-next-20261130+ #1 SMP PREEMPT_RT Wed Dec  2 10:42:27 CET 2026 aarch64 GNU/Linux
->> 
->> [root@localhost ~]# lsusb
->> Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
->> Bus 001 Device 002: ID 04b4:6502 Cypress Semiconductor Corp. CY4609
->> Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
->> Bus 002 Device 002: ID 04b4:6500 Cypress Semiconductor Corp.
->> 
->> We can see that the new flatten driver is used:
->> [root@localhost ~]# lsmod   | grep dwc3
->> dwc3_imx               20480  1
->> dwc3                  221184  1 dwc3_imx
->> udc_core               90112  1 dwc3
->> 
->> So:
->> Tested-by: Mattijs Korpershoek <mkorpershoek@kernel.org>
->
-> Thank you for the testing. Due to the compatibility issue, we give up on
-> merging this patchset at the end.
+Even there are a few fixes, but I think they are not critial for current
+release cycle.
 
-Oh, I see, thank you for letting me know.
+The first patch avoids creating parent IRQ mappings while counting channels.
+It counts the entries with of_irq_count() and resolves each parent lazily
+with of_irq_get() in the channel loop, preserving -EPROBE_DEFER.
 
->
-> Thanks,
-> Xu Yang
+The next two patches fix the removal and probe error paths. Both mask the
+parent interrupt, wait for an in-flight chained handler, detach it, dispose
+the child mappings, and release the parent mapping. The probe error path
+also unwinds the initialized channels, tears down runtime PM, and enables
+the clock before touching runtime PM so that a clock failure cannot leave
+the usage counter unbalanced; a pm_runtime_set_active() failure is
+propagated after unwinding.
+
+The next three patches tighten the device-tree input handling: reject a zero
+channel count, return -EINVAL instead of WARNing on malformed interrupt
+specifiers (including source numbers beyond the 32 inputs), and mark the
+multiplexed interrupts as level-triggered to match handle_level_irq() and
+the type advertised by xlate().
+
+The last two patches are cleanups with no functional change: use
+devm_irq_domain_create_linear() for the per-channel domains and factor the
+per-channel teardown into a helper shared by the probe error and remove
+paths.
+
+The teardown assumes the default fw_devlink=on/rpm behaviour, where managed
+device links unbind consumers before the interrupt controller so that
+consumers release their IRQ actions first. With fw_devlink=off or
+permissive, an active consumer can keep its IRQ actions and threads while
+child mappings are disposed, and a concurrently probing consumer can race
+with the deferred domain removal; those configurations are not supported by
+this series.
+
+Signed-off-by: Peng Fan <peng.fan@nxp.com>
+---
+Changes in v2:
+- Add a patch to avoid creating parent IRQ mappings while counting channels,
+  using of_irq_count() and lazy of_irq_get().
+- Rework the zero channel count check for of_irq_count().
+- Drain in-flight chained handlers before detaching them in the remove and
+  probe error paths.
+- Check pm_runtime_set_active() and enable the clock before runtime PM.
+- Reject malformed interrupt specifiers in xlate instead of WARNing.
+- Correct the devm IRQ domain lifetime description in the commit message.
+- Document that the teardown relies on fw_devlink=on/rpm consumer ordering.
+- Link to v1: https://lore.kernel.org/r/20261117-imx-intmux-v1-0-189e7e0ad98d@nxp.com
+
+---
+Peng Fan (8):
+      irqchip/imx-intmux: Don't create parent mappings while counting channels
+      irqchip/imx-intmux: Dispose IRQ mappings on remove
+      irqchip/imx-intmux: Fix probe error path
+      irqchip/imx-intmux: Reject zero channel count
+      irqchip/imx-intmux: Mark input interrupts as level-triggered
+      irqchip/imx-intmux: Don't WARN on malformed interrupt specifiers
+      irqchip/imx-intmux: Use devm_irq_domain_create_linear()
+      irqchip/imx-intmux: Factor out imx_intmux_teardown_channel()
+
+ drivers/irqchip/irq-imx-intmux.c | 70 ++++++++++++++++++++++++++++------------
+ 1 file changed, 49 insertions(+), 21 deletions(-)
+---
+base-commit: 799dd936553182df5770dde7f38d94c8337df75a
+change-id: 20261116-imx-intmux-7bebdcb8c20b
+
+Best regards,
+-- 
+Peng Fan <peng.fan@nxp.com>
+
