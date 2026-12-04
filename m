@@ -1,57 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381096;
-	b=gz+FQmzfoHIqMeoGPeDruEnzqoRouWz7b3MrJI2rVKtG7OzNQ1wf9+EG8zuJVQPBmyEm
-	 W9yQSJtpChzZdns8N7u9au1K1CJVTLpoI7vcshTyGsJRkAMjK4QoQ1O3eDwjwSZba6l28
-	 d7U+Tb/2Gwpz2QTptuuO+Jg1kL666A5LnAH3TrMU4QMhmbYZtn7ydUtNhV3rVZECOMW9H
-	 JfiGQjQVvL+AybkaveZ+T1mR2D+2FQwR+EPeVwId4asGe3ZHsOadjaJ3ZmtoNaT3vppj3
-	 vDF7qlws1HWtuwumuuOgeFjHaRwD1LBGMpyNAC3egwCpSf3Y2sGeywHykW/EN6cewsw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381096;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Icx0O+e82HNZliMiX4FiHibJ5CTeRGCRZBrDI3/w5oQ=;
-	b=Q+yWQMarOmB3JXF4gJTM4RVhXU3VwYnDLmY3fHLLKLBEBDHeA6s95Esb+doXgJs8hO6D
-	 PUoQ5WzDGMNUrbY92+8UlzE6X+o3itpRYkPLPt7NqksWA8rbfQqq3rMcaRJ1ABQTxgDyr
-	 zhYNWzLVs2rw+H49bmYXNQm9dPrqZmlzjbZwJf6MJKbcYjQS9V88J/AC3XwaI4Ku/2ym8
-	 AoNVXs/yJgo7BnxbJeljm64wmDOP5JewSj+RjNqQlM1sgPrhLyGAv+H8O32GFs53jQIKa
-	 0M7pBYTnjiqCkDt2YsOlEusUqqy4hu10cRQaf/0acAaykECSifDeccYvBcsQ38qAyRw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C739dlnF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796381248;
+	b=vOnKxtB9CYBXVDiq5QZRGHhV720zX8FlhTJ6+9XVCwRIgdzY631mj7QYAWkP22mkzgj/
+	 hZ7pAVilbql7Nx37MqsK3pQid6/QJlWKRjRBbP/4WmlIcKkVmTAQdSWMjnJNH96yi5l5w
+	 0ozmGwVZ1oOP+KTL1I5DX90o59zrMQLwY8S+eWd7eFXQU6+qlGp8x7tiM3EsECUVDThSe
+	 C00kKdtB3TGGN45yh3UEgqci5KYT0ykwsVESWdZvoj5p3DK7PrwkvEjy9PUbR0FBUXk+y
+	 LsaCLxAM0lcHm9okDTlCqb75DU6Z7yazs+jewmDmDIBIC6ZZwVNQJOxLjCGukL1ycng==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381248;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=wT6rhUEUuXJWpOJIxlY6P6H4ASEk3AcXtHmKLXOcodw=;
+	b=mzhzs4OFbWkOpZdcFEY1TSMJ/rhy9uq50pXoc/KhEGvKMLgmWz0E1AsyGRlW9YJGZq/A
+	 Yj7eS5ANjWY/lv4CZ4KYVy4sBxucJC1UwNhttD14258lXsOVstH6TdGKA3TAXJeusnlMZ
+	 okOhUKUfnlZETh6hcgB5CBdahIgvaG4301xRwxU90oqrAAXnJK+pDNMEe2RmTF+UeYrRY
+	 zuwnCSkYNaTcEB9DaJZAfs8fjACisgE71KxjtKVHd31AgKUiMxjc3UXmorUtVhHHmoSj6
+	 e6Xk8JoGN8noi4i9evT7u63o8x8HK79SnsWKF0JjJHoIdOlp2ALxmL3irGsf35v8PMQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=qxDeyTix;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.50
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010050.outbound.protection.outlook.com [52.101.84.50])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5507606A322;
-	Fri,  4 Dec 2026 10:44:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32C11606A334
+	for <imx@lists.linux.dev>; Fri,  4 Dec 2026 10:47:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32C11606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C739dlnF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AC171F000CE;
-	Fri,  4 Dec 2026 10:44:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796381096;
-	bh=Icx0O+e82HNZliMiX4FiHibJ5CTeRGCRZBrDI3/w5oQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=C739dlnFY4c/wVzD0Ga8nf8GFNLzdzJyqSkgpZ5DUV5Q+yrp2bNgy622rCGiEFsGO
-	 CzEqY1d1NL/SeDix2yqGRAl2DsvhxMVkYpbIVJxZaRBsl8/fIA5ow2qE4kswWfQ5G8
-	 RQkYqs7AT15A4KmJ2NBDr/wj+SIf7nrl8dzl6XJUwHI0JOBFwNWsAJma695bfUKzHe
-	 jOzdBNwymjyNLtYAG2ej6+OWaxz61FH/7ANwFVvRvevpHmtdM+5ZYZanI7GHhTkDpd
-	 CQ9MCBOhv/6gFkWRsTCGH31SV9uCSc5KGvJaiIPkID0wdx4GKo35PeCPUsFb0teT8N
-	 jKERT798sMLkw==
-Message-ID: <sashiko-outbox-249620@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v14 7/8] serial: 8250: retire canceled RX DMA before
- reusing the receive buffer
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Hilliard" <james.hilliard1@gmail.com>
-Cc: linux-serial@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261204-submit-serial-8250-dma-cancel-v1-v14-7-b691fec8097d@gmail.com>
-References: <20261204-submit-serial-8250-dma-cancel-v1-v14-0-b691fec8097d@gmail.com>
- <20261204-submit-serial-8250-dma-cancel-v1-v14-7-b691fec8097d@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 10:44:55 +0000
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=qxDeyTix
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=aVFZsT8gzzj0rokHQ8yVKXL2kT5Msj+fcHpe7y3mVbAcWpWzwiIG8IfEZbkWctzv0cZTIG2z50Z313WvCoLbrS2vNCAUpA7Ffay3q0wi3pk3jVpSD2p2pVXRyymPMJFX+ku2JomZmAm+MgBJO4xbaEwRYfAKLD8Hvb17R6r5jb83nswDzXtz33WXsy0GOifEJMYf7owcvUQsEYlG2RW55f4eyuwrAyrefb2ZAXXK2oj8NWKcJlPAfydijQr6rqcmsbVs0lCX5SSh3E4Dht3+oPmydG/AiVQky5oQH/28JktwRu0QyqZu3GsTD0v7I2gvtsv6fZXOrFJb2iJH/9vQYA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=wT6rhUEUuXJWpOJIxlY6P6H4ASEk3AcXtHmKLXOcodw=;
+ b=ftt7W4CnpwE/YyJZTS2QiwL2754HNUF1uaJft3t8elGWX9F/WrkwjPUPcKdHDZo3BM/8nxgKkCWx5fRwEGa9OJD7zcB/kAvK8Ky4UAt7s34kuIImQGtIbRs4Afh+WLx/9fz3kgHNDLgsNbd6of9UsLYqLqlsb0liAwsvvw3j25DNsKCU0yNDH95K0uuYL0U+NHE4pofGq20CfAJr7K16xsurk4KpiyfJ0CnDfbDMnKTcTE+0xomt/8UGz+S4EsoeT/r4jPmOnOABb8uuc467CLuKIuNlavDVQey2lUKb2F6bURfXgCsg2EH7G4CzxzSJu8/zrqNMNpBtydcz729xLQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=wT6rhUEUuXJWpOJIxlY6P6H4ASEk3AcXtHmKLXOcodw=;
+ b=qxDeyTixK4ZHwrU/vnKAM+EjPamQj0LLxU55SxrHpnd9GgIL6MsnThqw+KjvLBcnLUpxSe7d2kHymKJgu4J+OWrP9shCWJIIIy9sFCKBG7LV7V3B7eSYFiVXe5vPNV+zvU0Vgf7CnlPBYZLQ7x2Q0Eu9uYhpbvR9HVoHPMPWNsAg8Zgz0Sef+h4FHiGo3NRoETkTTjwa2nPir0k49NB99BWo6fzQiNi5GAJcZ1koV29cvukcPmKiDqBsfVF6KKmIc5as1zFLmg3M8hz30feMzrsrScZtHeNqw4RpuEzXZMHiH33qbgfldm7Zupr2ETXKctbOf9DrW9uLvfVyDels7A==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from AM8PR04MB7874.eurprd04.prod.outlook.com (2603:10a6:20b:24d::9)
+ by AMBPR04MB416774.eurprd04.prod.outlook.com (2603:10a6:20b:788::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 10:47:25 +0000
+Received: from AM8PR04MB7874.eurprd04.prod.outlook.com
+ ([fe80::ac38:1699:6f18:c5d9]) by AM8PR04MB7874.eurprd04.prod.outlook.com
+ ([fe80::ac38:1699:6f18:c5d9%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 10:47:25 +0000
+From: "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
+To: Pengpeng Hou <hppiscas@163.com>
+Cc: Peng Fan <peng.fan@oss.nxp.com>,
+	mchehab@kernel.org,
+	Frank.Li@nxp.com,
+	s.hauer@pengutronix.de,
+	kernel@pengutronix.de,
+	festevam@gmail.com,
+	linux-media@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Peng Fan <peng.fan@nxp.com>
+Subject: Re: [PATCH v2] media: imx-pxp: select REGMAP_MMIO
+Date: Fri,  4 Dec 2026 18:44:05 +0800
+Message-ID: <20261204104406.481252-1-peng.fan@oss.nxp.com>
+X-Mailer: git-send-email 2.51.0
+In-Reply-To: <20261203033335.57833-1-hppiscas@163.com>
+References:
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SI2PR01CA0050.apcprd01.prod.exchangelabs.com
+ (2603:1096:4:193::21) To AM8PR04MB7874.eurprd04.prod.outlook.com
+ (2603:10a6:20b:24d::9)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -60,144 +105,76 @@ List-Subscribe: <mailto:imx+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: AM8PR04MB7874:EE_|AMBPR04MB416774:EE_
+X-MS-Office365-Filtering-Correlation-Id: 21d01c22-3f86-453c-1980-08df51f3fb8b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|376014|7416014|366016|23010399003|1800799024|11063799006|18002099003|22082099003|10067099003|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	WOOofCbi1TtipRJjisrLqysuz5jXyJ6CO5jztIQ0mQH72FXyQS503WE1K9zL1O3G3jqIkGNzyQDGTNyOts7qENhGYeAeb99ETR0mu/iWkHuWsdy41oPCy0ZFBatmVUsI9x3n1uXvR/IUKEfm1DfrWgJ0kfWnvaVeWo4u3yERDhshKNPgPjkHnOSeIF0QSTRnvPDZsRaUOc15BMXyyEhEYi78n2yFdwtSAKzURmOjhdwY2FdGUQCenz/JbpDQIEY+Le4AxREnmDN6jXYdSEtXeyYnie+wVVYHDuEEBdLsbaJ8Y//KEmnmjuyFfY3G5VHyo4GSRbIcDNkE+Zkqe/9qnW1a34G9WWAv9ThCFI8cwd/4OlHdvNLqwmOu9NrfYDUI2dEx7dLBz9EEkedOl/S8LkW25AC9ahzhFqVIk2Fbxh02atARc+MpxjR/aRQAaN0J2E4LPBf6FYYFb4B09yXjrGsvQpipqWAJTOsms/aoQfyF3HNVLgqkaZMkfcrJNNUS0fe8U7XBWid7iBDodQpA83cU9XTdW6exT4vQECVPezpZJxCWAMFgnB7xKohln8ssw5+ckDQrpCqLgnexr45Pjo4hzVZJUfWfD5pD+9ToLXE7NVP4Du+wATl1HaijxQlStiFqpnSCWKXvdjdjiiMKEITeTGUI0Jwe1OQHM7psEu0=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AM8PR04MB7874.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(7416014)(366016)(23010399003)(1800799024)(11063799006)(18002099003)(22082099003)(10067099003)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?ieT395ak0yZSMfxTgEXQzp4dWzyXXjkQS1gRj71g6l/r31FHM5Q+4pqex5Vg?=
+ =?us-ascii?Q?mEQjRCuBH+DpeVw+1GId5U3riIJLea5B8kP1BMABL6EuZD3fEJxu+bJqZs1u?=
+ =?us-ascii?Q?DqL2QC5UQSGPyt743n7NJ2JWey98EEYBaFRaiLolQRcQ+6nyTnvbXgv12HWb?=
+ =?us-ascii?Q?2Ref/v5zIc9orznixjv0UEtA24JLUZjB/uJrvxNxiH0hkDFetv26Q7srtYuj?=
+ =?us-ascii?Q?+kwfjiEsNOmhQslO2TAbmnrvjJww8fRPyJHN8qRpH4HToKtwnY6Rs3Oku2c3?=
+ =?us-ascii?Q?Yd1r7iKTBAeDshIF9tsG+zx5MPRFxOGPgGlUtnsZL7pPojA/eQiHslLhGJm5?=
+ =?us-ascii?Q?G5Ml4D2m/4k72IUZ5h35yz3Quqx6iQBFK9XanMoDfa8h6hgQFhjJ2hYheqLv?=
+ =?us-ascii?Q?02zBqLj1rQy1Mm4KQMp/aUi0BR9X4VFqlxgphsbv9xv5cUEVH0vJdRZfCZau?=
+ =?us-ascii?Q?sEvGLMjHP6ThmpMG9u9+4nSg7hzK4axl43zSAZjnPbpfTrKaDQIx2p6GnBuN?=
+ =?us-ascii?Q?3OMD/gZgXYKxUiaodQxyxlqp9cPF8No+vT1xmICBRS3TLnXPu1jEsdOaqxJx?=
+ =?us-ascii?Q?M+bZKfCr8hmHbn7/qUGnRudZGwbr+mPLvAOo/10SJwBZZ6kQ06Xr8B4sulSE?=
+ =?us-ascii?Q?JOMriOFuAd/Zd/L+JtIYnRE57iSye5cXdmWzd1TLeSUdtcUro3NBKFO4Vqz9?=
+ =?us-ascii?Q?toz/w25QSkw/C63ffg2Sam+NeP2ZIlvKCB0h/zagIQjbFinZwQ5pTfGoUT8v?=
+ =?us-ascii?Q?pIuiGsYMF2YnntaThD5iuEtgzllyk09aVqvB/ohWHvYeDnfTDvgYZ1BSen8c?=
+ =?us-ascii?Q?CXA4gSbZBeNQ30iu8RVjhUGx/ygPdSEBu3Mz1Oc039s4N3Ak/RIHk3FaiZLR?=
+ =?us-ascii?Q?w6R2aB6ehkzN8PFLuLcwJqMmgPVZMdcDu8CFVSn21Lgp7ppe8ibRlgolEtmX?=
+ =?us-ascii?Q?6GSQhFop/9qyX9GcGc1P8DEdi/2HrhjOm5JFH6/3GlyigOlvZ7keNwvs51rc?=
+ =?us-ascii?Q?cF4XTRBziRaWg6ZZ/GD3+qOOG2YPlyHqgdVdTfH7JIY7jSRy4MZKx1pbv6Dg?=
+ =?us-ascii?Q?JhNxdVZrIgF7Qb8YDjZEYHOfJVR0j474LcrK+V33aGsNsjY9Trlw+t4SRmcm?=
+ =?us-ascii?Q?IrK1PDoiCRdJcmYz2o3UvCzwjiw1UsZ73N6nwKiBZneocADRr8ACTISpRux2?=
+ =?us-ascii?Q?Q+TxJVL3tEBQicHqmDfQR2r/ffWC04ZMvp9Po7uIr/RSg6y/o40iAYYdkjkh?=
+ =?us-ascii?Q?bAmZ6AxZJ3tAn99bqTELmJ5PJFiUVWuAuEivdQvbq/H7SWDCVRWZxnaM1lmt?=
+ =?us-ascii?Q?a6Exk936hCm1cWsXO8ZllOC4octSMxQN31xAx6vzfybORI96KowpakCihdIk?=
+ =?us-ascii?Q?3v/p4t2q6aCOLl5MK6ptVYqO2jkOrwVlq29vC8iWJsCfB5DLdo1NVgg8bs9z?=
+ =?us-ascii?Q?RZO0WuyMT0plOpaFMQWt/XBJ2TczjTt4lYqx+dIymGEkc6bR78grwNYhUHuB?=
+ =?us-ascii?Q?GpShYSnD6J97QZFczFS9vy2f/raN2oZiCioiDXKMfsYRGWM7FoOU1qoIRosj?=
+ =?us-ascii?Q?OhfwSW3cmMTQXhB+YrIdHf6MBgLkmE2YngNPCiVv1LGmLmggL4v6swpAV2D5?=
+ =?us-ascii?Q?1Z0h+ISD8wpztNc6Xr7cWL8rT74VS0hL8uak6oHKuPCW2BfGkotfyq2JPC7H?=
+ =?us-ascii?Q?6UgA6G+3abI8mjaUpe4KPs6kf0yopDzw1M8eufEg5aLGKg+zv8vXprAuKO2C?=
+ =?us-ascii?Q?dRixqnQAfczc0/xJGTK9/nu1qr5fUzaEPNL9Q12qhiAlEDWZCFbp?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 21d01c22-3f86-453c-1980-08df51f3fb8b
+X-MS-Exchange-CrossTenant-AuthSource: AM8PR04MB7874.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 10:47:25.0998
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 8dYHIs+qVcug/55yDZcIvlIBJKUk1MhdUbxXhL5C99rprBTgowDavfPqMJaIpCBZPq29CaZrEHgnTHDyLcK5g+W0s6LEpbN1VLWzM1POwENmH8zd5NBJCHLUFmWY+/FD
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMBPR04MB416774
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] serial: 8250: rx_flush_work() demotes bursty RX DMA to PIO on
-  every timeout
-- [Medium] serial: 8250: unsynchronized up->dma read in
-  serial8250_em485_stop_tx()
---
+On Thu,  3 Dec 2026 11:33:35 +0800 Pengpeng Hou <hppiscas@163.com> wrote:
 
-commit ec92d45cfc9de1099bca1fc304582975c431c023
-Author: James Hilliard <james.hilliard1@gmail.com>
+> The i.MX PXP driver uses devm_regmap_init_mmio() to access its
+> registers. Select REGMAP_MMIO to provide the required backend when no
+> other driver selects it.
+> 
 
-serial: 8250: retire canceled RX DMA before reusing the receive buffer
+> The issue was found by our static-analysis tool and manually reviewed.
 
-This commit defers reuse of the 8250 RX DMA buffer after an RX flush until
-a worker retires canceled callbacks with dmaengine_synchronize(), adding
-pause retry and synchronous termination recovery paths along with IER
-masking during recovery.
+I think no need to put this line in commit message.
 
-Link: https://lore.kernel.org/r/20261109162135.906262-1-rrangel@chromium.or=
-g/
+> 
+> Fixes: 4e5bd3fdbeb3 ("media: imx-pxp: convert to regmap")
+> Reviewed-by: Philipp Zabel <p.zabel@pengutronix.de>
+> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 
-[ ... ]
-
-> diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250=
-/8250_dma.c
-> index 739a8238e4dec..1d7c3c5b75643 100644
-> --- a/drivers/tty/serial/8250/8250_dma.c
-> +++ b/drivers/tty/serial/8250/8250_dma.c
-
-[ ... ]
-
-> @@ -240,6 +414,9 @@ int serial8250_rx_dma(struct uart_8250_port *p)
-> =20
->  	if (dma->shutting_down || dma->rx_running)
->  		return 0;
-> +	/* A retiring transfer has released the FIFO, but not its buffer. */
-> +	if (dma->rx_err || dma->rx_terminating)
-> +		return -EIO;
-> =20
->  	serial8250_do_prepare_rx_dma(p);
-> =20
-> @@ -260,16 +437,26 @@ int serial8250_rx_dma_flush(struct uart_8250_port *=
-p)
->  {
->  	struct uart_8250_dma *dma =3D p->dma;
-> +	int ret;
-> =20
-> -	if (!dma || !dma->rxchan || !dma->rx_running)
-> -		return;
-> +	lockdep_assert_held_once(&p->port.lock);
-> =20
-> -	dmaengine_pause(dma->rxchan);
-> -	__dma_rx_complete(p);
-> -	dmaengine_terminate_async(dma->rxchan);
-> +	if (!serial8250_rx_dma_running(p))
-> +		return 0;
-> +	/* A late interrupt must not hand a still-active receiver to PIO. */
-> +	if (dma->shutting_down)
-> +		return -ESHUTDOWN;
-> +	if (dma->rx_terminating)
-> +		return -EIO;
-> +	if (dma->rx_pause_pending)
-> +		return -EAGAIN;
-> +
-> +	ret =3D serial8250_rx_dma_try_flush(p);
-> +	schedule_work(&dma->rx_flush_work);
-> +	return ret;
->  }
-
-[Severity: Medium]
-Does scheduling rx_flush_work on every RX timeout demote subsequent incoming
-bursts from DMA to byte-by-byte PIO?
-
-Because dma->rx_size defaults to PAGE_SIZE, every burst shorter than 4 KB
-ends in UART_IIR_RX_TIMEOUT -> serial8250_rx_dma_flush().  Until
-rx_flush_work finishes dmaengine_synchronize() on system_percpu_wq,
-serial8250_rx_dma() returns -EIO and the ISR uses serial8250_rx_chars().
-
-At high baudrates (1 to 4 Mbps), normal-priority workqueue latency and
-provider device_synchronize waits (such as vchan_synchronize() or
-synchronize_irq()) can exceed the FIFO fill time, raising IRQ overhead and
-risking RX FIFO overruns; providers with NULL device_synchronize also wait.
-
-Double-buffering the RX buffer would avoid blocking new DMA submissions
-while the previous transfer retires.
-
-[ ... ]
-
-> diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/825=
-0/8250_port.c
-> index cfbd154bf5f92..49d6a0b19fb40 100644
-> --- a/drivers/tty/serial/8250/8250_port.c
-> +++ b/drivers/tty/serial/8250/8250_port.c
-
-[ ... ]
-
-> @@ -1332,7 +1332,8 @@ void serial8250_em485_stop_tx(struct uart_8250_port=
- *p, bool toggle_ier)
->  	 * Enable previously disabled RX interrupts.
->  	 */
->  	if (!(p->port.rs485.flags & SER_RS485_RX_DURING_TX)) {
-> -		serial8250_clear_and_reinit_fifos(p);
-> +		if (!serial8250_rx_dma_recovering(p))
-> +			serial8250_clear_and_reinit_fifos(p);
-> =20
->  		if (toggle_ier) {
->  			/*
-
-[Severity: Medium]
-Can serial8250_rx_dma_recovering() race with serial8250_do_startup() cleari=
-ng
-up->dma to NULL on a console port with boot-time half-duplex RS485 emulatio=
-n?
-
-On drivers like 8250_dw, probe sets up->dma non-NULL even on a kernel
-console, and uart_configure_port() initializes em485 before first open.  Wh=
-en
-the console TTY is first opened, serial8250_do_startup() logs "forbid DMA f=
-or
-kernel console" and clears up->dma unlocked while console writes run:
-
-CPU0                                    CPU1
-serial8250_do_startup()                 serial8250_console_write()
-  if (up->dma && uart_console(port))      up->rs485_stop_tx(up, false)
-    dev_warn_ratelimited(...)             serial8250_em485_stop_tx(up, fals=
-e)
-                                            serial8250_rx_dma_recovering(up)
-                                              if (up->dma) /* non-NULL */
-    up->dma =3D NULL;
-                                              up->dma->rx_pause_pending
-                                              <-- NULL pointer dereference
-
-Because serial8250_rx_dma_recovering() reads up->dma repeatedly without
-READ_ONCE() or a local copy, a reload after the NULL check causes a NULL
-pointer dereference in the console write path.  Clearing up->dma under
-uart_port_lock_irqsave in serial8250_do_startup() would close this race.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-submit-ser=
-ial-8250-dma-cancel-v1-v14-0-b691fec8097d@gmail.com?part=3D7
+Reviewed-by: Peng Fan <peng.fan@nxp.com>
