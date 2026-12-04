@@ -1,108 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796647881;
-	b=JRCLe4SoBLdgphTFyl+M6IWK+kjoM0Suya/9BjPEc/2QhetdYKF78BqEVCVrLKPTCND4
-	 x+afmwvV57+wHb9QwKmNOLiG9yZfKPQRBf57QrTcuhekQGzwnO/OmxJ0i38oT1SlK6LJS
-	 gh3OinXC32iIma+ovk/nm5wLQ3NRgloUb7lkHWD3Jp10tnv+FUZTicZs0G90RvH+1xjpL
-	 EG3NTDCTA+t3LY4uTszZ2Tbdny+tDDzffjoxnU45bRFbypAzDc6wvD16JvWOsTpiKG5kF
-	 7hPbS09e8dLb/VApFu3FcyniKhobpgukS9nnX9ySB9765RacXKfjiG9PfNfeRGJdjaQ==
+	t=1796648120;
+	b=OMWs2fp2MCS3ZWMocH5xpDBdD6udZLga0lN6jX9cA7c2lXYMvqDrhYGRl2uK9ORvRFhg
+	 vyo/0rzWUPNhHShleqivUUxPWPjlE6IB7fwyFGOuY8KqHpd5G1oXAXkze8/D8jFiIy6jh
+	 0pbsOkMXAonWwAwzbnwO1HiT2RnSI72hM/AN/cyOziH7ohRHmrIYAtMIVoDiCU65MoeNC
+	 XFwLXd6tJ916rNHbZ0gKNBgvPc+s7eHZQ8h2DQY9Uc1a2mNAsaBEY8ap7uiwjlPn57Oc8
+	 eWOsVsdXHKFa2OiiPTRUY/EJLUL+1nVQYOATpeaBuy7STJKvC3THexgJIpUyXCmEEUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796647881;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=+rs6oCwVlrIdzchi4q23YtIiHFTAvNDktchlsJmi7Z4=;
-	b=eLOPxLdKiE9kOMF/Yny4wGC1SyUlhL26/JmGXr7PNDCLXJ0lU4I5LPXt62QzOW2/M3sA
-	 MMSpZoo1TNNM55JtJi9tHyDzOg6n/f1jXZSaION0hLXj3FZ2Vjse+Jr9KRxzDoMAOjv4C
-	 iG+rzVe/pvx3/CpAa/dF2Pj8zt4ZedOoc10OUMUKiKYIoReCXJ2/ec8RV+SLi3aKxCvnC
-	 qIW1pR08rcnC+heJLIq9tgywtIJod6a0DN2S8JSpuWyNoFVD31IBaMwD5eRJCHH+YA4ma
-	 dkiiJC7rds4b8GlwYQ3me5VJKuJXk9Te9O6EVpvxwSaYJ2a0algTtC7oCAltCQjqrgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648120;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=L+K4GKqBWBJKLGn3UG4HVl0zHf7m+Uxb0kr4mGVoeD8=;
+	b=GwBN4+kMp/IOVgH9E4/KiHDKvZxuoHBP2/KkzPboPY4ZaO4CczVMoNotOsEGghRoNhM9
+	 Rxj7Z3xqvtcVP7yDzfhdHzmaDbYo8h9pQjgiksGQeuViFbd0ZmXhRA69GR1OA5ezY4Zk7
+	 ZU7EpFjx/5awrlLBB4sv3a2SPwQfxm07cB6cMIWVvr1tN6Ijv5mmMQD0HcfL1lw+p06Rv
+	 l6QkomxnUz2Zy5lmVlLxY8eKumlgUNBktCvYdgM5yVhdqcU/L58bs11zgGKrGwvjjOw/J
+	 jCRcm8+DkxfXmJZ+qrEHeUsmheRDj1NLY2MyJQqEj7eYixEOO4+6DpTGe6/4mdYednQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IeRbHncu;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CMsWxonx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC500606A31F
-	for <imx@lists.linux.dev>; Mon,  7 Dec 2026 12:51:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC500606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D6B3606A31D;
+	Mon,  7 Dec 2026 12:55:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IeRbHncu
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso21814075e9.2
-        for <imx@lists.linux.dev>; Mon, 07 Dec 2026 04:51:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796647879; x=1797252679; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+rs6oCwVlrIdzchi4q23YtIiHFTAvNDktchlsJmi7Z4=;
-        b=IeRbHncui2IJ99CqQNJJ6QGadN9LSdt616Vj+Lg8EYNFQTMT8MjJhUH90SrmUoEaxY
-         Q/tRv1Hh1hOWk5qpqff5iWfCO043ix/d8+MnQWH75YIGN5eMGWgA+8Ap0Tki+HDJAKed
-         xZW3qBOUGJ8c1iX/u6AJeEFM67FjbPnlYrTsyPG0f39LC2IX2/78pt/YGLaEFizEn4Vn
-         nVhYHsAFdoNB2apoBTsrtdj0q4CkYYWSrctK1DJ1XNukG6rvbHu3XqhA4yXS/ltFD0LI
-         QrF4Q0rr8bq+a/UhOYKIhBRmTkdXVAEgISIkQxOff1tiSYIlxcPHBf4eibNHmXJRLMHR
-         Nfig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796647879; x=1797252679;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+rs6oCwVlrIdzchi4q23YtIiHFTAvNDktchlsJmi7Z4=;
-        b=A2D1XJgzwtO3QaFejSEOta04rFjgo/rYWLd3/hsX69Lcv2arAiBujPkwhKu/kDr2Im
-         IvzbKZPBK5Ne55e6sSqxQkaUJEK4Vg2hWpDY4mBm1tenpyQmFNz6J+HbqLJyNLCAgljh
-         RebiSBPX4EoM8fYzBE9eD3IZ43rMhXNBjnxfcT7HjcxYQwgV4+lmvtGWVOVNDcjcF5ko
-         AJ8Hliu7/ouRES+q7QXGgEZs0WB5G6grBY3EdiKDCqUraZZNKJMSxjietpElz8Gkls84
-         jI5e+AFfBQENRk5XiN9mymNtUN9WZzBXrvIRyqRmS8Vba5xOWs5auFB1/bQS04+GqbQc
-         vFvg==
-X-Forwarded-Encrypted: i=1; AL+hErHJwPgawmkd8c8A1ljgIDL/eKSNlnwiW1D7GmdruPQkzz1DRHr1UgvdxOybsYLKMHEW4Bs=@lists.linux.dev
-X-Gm-Message-State: APuU4Z8i4Peg1v6s9ekSEQ7GP5jqbpLYB0ZEKz8zooz7F4BvKzsatSxI
-	1uYxaMScPxVHS0/ExttStpk/TkSofMd6V+T04UD4tQHdpvKsgFAhTqoY
-X-Gm-Gg: AZFdTZeVfVfKMT0OO6YS7zY3XEg2i32wuTW+QXMWC7BU7VvNcz8m7PU6t4pBl8WUCxJ
-	4eoZYJPgAO+M4TeXDw2RhhsYRMnxszQgESs67j5z1YBdBjDac0qFQR5Fs+QiUSRCdiExTeJA+Td
-	GQPF/epmeyDfazWb3qYYR64p6Bd6I1g5HNGTF0zlHs8Xie756ngAFHIMWy70OX8nIN1ZWErlLvc
-	TXSVoKQp6apQQHiCmztPc9S4o/6aygE7ntahlkgQ1+/552i8aRP5hAkkqHp6ni9q8UYJ6pxXCqc
-	Es1R9IL2VdB8oLpLzpGfL7cEUoPCA5nR1Y2paWzP8BIeI+yR49zsN+jlRIvIeSPOWwNtMdl6mzd
-	nuQXHXkuqo0qHtclc2Wtim8fYJKJ4PHgfj9kAEyEnUKAvyKTFJwf+VtjqIVCGGZBVxAtuYhYkPU
-	oh6tpC1AsB9pdAuq+R97lsdSAq9xa1sjwUeIk2SkfDCNNdgAKqRaQIvjMbEIIM0huX+k1rnpCTI
-	k8IugPRiSxd8UfefdiBi3PNZy5a3p46ocAwojr+VkYdKnXIpwT3fl9HOXl2ABYC4w32TjCNs1UT
-	NHL+XOuB6/Ip1wobfNzxUIA8M7jYgcTUsmKwMcGXMDdGQlcm
-X-Received: by 2002:a05:600c:354b:b0:4bb:5345:606b with SMTP id 5b1f17b1804b1-4bbeb8d43eemr206726885e9.31.1796647878933;
-        Mon, 07 Dec 2026 04:51:18 -0800 (PST)
-Received: from salem.tailf58dcc.ts.net ([86.125.23.23])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4dce37dc3aesm530297f8f.42.2026.12.07.04.51.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 04:51:17 -0800 (PST)
-From: Lorena Tanase <tanaselorena3@gmail.com>
-To: bjorn.andersson@oss.qualcomm.com
-Cc: dmitry.baryshkov@oss.qualcomm.com,
-	konrad.dybcio@oss.qualcomm.com,
-	linusw@kernel.org,
-	arnd@arndb.de,
-	luca.weiss@fairphone.com,
-	ebiggers@kernel.org,
-	michal.simek@amd.com,
-	sven@kernel.org,
-	linux-kernel@vger.kernel.org,
-	imx@lists.linux.dev,
-	tomeu@tomeuvizoso.net,
-	frank.li@nxp.com,
-	daniel.baluta@nxp.com,
-	linux-arm-kernel@lists.infradead.org,
-	robh@kernel.org,
-	dri-devel@lists.freedesktop.org,
-	s.hauer@pengutronix.de,
-	kernel@pengutronix.de,
-	festevam@gmail.com,
-	Lorena Tanase <tanaselorena3@gmail.com>
-Subject: [PATCH v2] arm64: defconfig: Enable Arm Ethos-U NPU driver
-Date: Mon,  7 Dec 2026 14:51:06 +0200
-Message-ID: <20261207125106.11928-1-tanaselorena3@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CMsWxonx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 854C01F00A18;
+	Mon,  7 Dec 2026 12:55:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796648120;
+	bh=L+K4GKqBWBJKLGn3UG4HVl0zHf7m+Uxb0kr4mGVoeD8=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=CMsWxonxXzzfGAGC5kWzg3WaJne/9B3qgFSTx1bOWEDhQPSvUaTz0aUuRVPWJnwYa
+	 9c0Wb//0sp4GcN+H8271WpqFk1AnVNhc2cqwe0DqLKj5ucbkuIs0VA2C8Irg8eS01B
+	 8HtYX86mIpKLanecx1xXFiGlIP4GJpmcf+6ptZmJZl2rKUIspPeonFHy1LbhauNguA
+	 uER8zyOrxyIGZcm8/kHTR1E/Wt0fVLBujJxV2PaCp17r2yJObNvlWHaGiGYRrTcw53
+	 Vtq2BeGoEiIoUH/SPq5zOS4ODRjl6fbxU0Q0C3z9sn07pc0BPvHrlkD7I8dJS3qSiS
+	 5i3XjSy4dojcw==
+From: Mark Brown <broonie@kernel.org>
+To: Shengjiu Wang <shengjiu.wang@gmail.com>, Xiubo Li <Xiubo.Lee@gmail.com>, 
+ Fabio Estevam <festevam@gmail.com>, Nicolin Chen <nicoleotsuka@gmail.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Frank Li <Frank.Li@nxp.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Cc: Shengjiu Wang <shengjiu.wang@nxp.com>, linux-sound@vger.kernel.org, 
+ linuxppc-dev@lists.ozlabs.org, imx@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org
+In-Reply-To: <20261129-s2p-d102-v1-1-3e8ad20db1b9@mbzuai.ac.ae>
+References: <20261129-s2p-d102-v1-1-3e8ad20db1b9@mbzuai.ac.ae>
+Subject: Re: [PATCH] ASoC: imx-pcm-rpmsg: Destroy the workqueue after the
+ component is gone
+Message-Id: <179641214202.1226717.16115343500540073911.b4-ty@b4>
+Date: Fri, 04 Dec 2026 19:22:22 +0000
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -112,34 +66,46 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1162; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=8cRBLFwkrkFXu2xSEsLtYQ5QnnlICtx5M55upACDZHk=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1myumNCymbHkHu9Tf6/o860zZawfvbWw+1bm+Db78
+ pIYqQlTO0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCRXQqMDHMelHfZ82+b+fKT
+ h/Wcm1PvT/P6zd0/PTaVcV7X/wWxS+8y/BXJ2SIpnbaHc0Ka4rz7Z1pdj+wS27hLJPgb07Ml2+M
+ S3/ACAA==
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Enable the DRM accel framework and the Arm Ethos-U65/U85 NPU driver
-as a module, used on the NXP FRDM i.MX93 board.
+On Sun, 29 Nov 2026 11:31:23 +0400, Arina Kharlamova wrote:
+> ASoC: imx-pcm-rpmsg: Destroy the workqueue after the component is gone
 
-Acked-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Signed-off-by: Lorena Tanase <tanaselorena3@gmail.com>
----
-Changes since v1:
-* addressed Tomeu feedback, modified commit message to specify FRDM
-* dropped RFC tag
-* picked-up Tomeu Ack by
- arch/arm64/configs/defconfig | 2 ++
- 1 file changed, 2 insertions(+)
+Applied to
 
-diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
-index 331ff5827dd6..0565af5624e4 100644
---- a/arch/arm64/configs/defconfig
-+++ b/arch/arm64/configs/defconfig
-@@ -1089,6 +1089,8 @@ CONFIG_BACKLIGHT_GPIO=m
- CONFIG_LOGO=y
- # CONFIG_LOGO_LINUX_MONO is not set
- # CONFIG_LOGO_LINUX_VGA16 is not set
-+CONFIG_DRM_ACCEL=y
-+CONFIG_DRM_ACCEL_ARM_ETHOSU=m
- CONFIG_SOUND=m
- CONFIG_SND=m
- CONFIG_SND_ALOOP=m
--- 
-2.43.0
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+
+Thanks!
+
+[1/1] ASoC: imx-pcm-rpmsg: Destroy the workqueue after the component is gone
+      https://git.kernel.org/broonie/sound/c/369e4f2af640
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
