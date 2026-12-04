@@ -1,62 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648120;
-	b=OMWs2fp2MCS3ZWMocH5xpDBdD6udZLga0lN6jX9cA7c2lXYMvqDrhYGRl2uK9ORvRFhg
-	 vyo/0rzWUPNhHShleqivUUxPWPjlE6IB7fwyFGOuY8KqHpd5G1oXAXkze8/D8jFiIy6jh
-	 0pbsOkMXAonWwAwzbnwO1HiT2RnSI72hM/AN/cyOziH7ohRHmrIYAtMIVoDiCU65MoeNC
-	 XFwLXd6tJ916rNHbZ0gKNBgvPc+s7eHZQ8h2DQY9Uc1a2mNAsaBEY8ap7uiwjlPn57Oc8
-	 eWOsVsdXHKFa2OiiPTRUY/EJLUL+1nVQYOATpeaBuy7STJKvC3THexgJIpUyXCmEEUQ==
+	t=1796648194;
+	b=bZWqq1ghYjoad2gvRbvOLSAeTaRA0XcS7igiWnRdaPJ4kiS31r2kDna2ZCVsLxU0g1sW
+	 gg3F8hKYAfhpQ+3G6RezWpQBXpoXPVU0cP5tHJZ2mdlah/k11sL2smN+b9uziXWJkKu/Z
+	 HrDOLglJkTPFDO5pm1S2uNP+HKks83ogyUCKP3A8hneWnvHRPiDDOITfrO3reJ47uJcMm
+	 rSZePahzSUke8/Qr2FBjEq4pNO7ePN5/gekeG49+46uubtmgRZGyc17Klg227YpmFzZCy
+	 md2qWFWCCz3JbVkgnOtKYe6cA0ESA+SXjS80k83ZhF2saxLuwbJnuZq+gT8GnvOy4ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648120;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648194;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=L+K4GKqBWBJKLGn3UG4HVl0zHf7m+Uxb0kr4mGVoeD8=;
-	b=GwBN4+kMp/IOVgH9E4/KiHDKvZxuoHBP2/KkzPboPY4ZaO4CczVMoNotOsEGghRoNhM9
-	 Rxj7Z3xqvtcVP7yDzfhdHzmaDbYo8h9pQjgiksGQeuViFbd0ZmXhRA69GR1OA5ezY4Zk7
-	 ZU7EpFjx/5awrlLBB4sv3a2SPwQfxm07cB6cMIWVvr1tN6Ijv5mmMQD0HcfL1lw+p06Rv
-	 l6QkomxnUz2Zy5lmVlLxY8eKumlgUNBktCvYdgM5yVhdqcU/L58bs11zgGKrGwvjjOw/J
-	 jCRcm8+DkxfXmJZ+qrEHeUsmheRDj1NLY2MyJQqEj7eYixEOO4+6DpTGe6/4mdYednQ==
+	bh=yEOGsu4hSE0R37iXz1+hI8na+txYk0N9wq7o8eNwZow=;
+	b=KEJIxg9ATtdyjPTsuf5Mp6P/JHu4/6nSGefDfnOUJcUZkF4e1po4xg5OOXDfZNZ2n3od
+	 8wSlfOeokfNZhvEGuutq2bWYQGBhE0LzrTyB5H+wTf+eiXAzDV+4W5xEm/KEcFxtbPP2J
+	 pflQySw78PGNuZvLTwPSjHc0iwc05UuJsnkH1GdQOgKBPwGIOZJN/g/z/LToNcS3ytX7/
+	 NVolHkIHfVs9KQ9H82pj5hY12EaZHw/NGG5qwRiGLxvql7eTeUe2un7NThnOw/wlgKfsk
+	 ZdzYkQHbNEl1iVlfjpxQIChJjd6Wcy0LMdJYzucuddfU50LEAP7ncgJdb4Qt/+TM6/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CMsWxonx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQuwFNxz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D6B3606A31D;
-	Mon,  7 Dec 2026 12:55:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9871606A321;
+	Mon,  7 Dec 2026 12:56:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CMsWxonx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 854C01F00A18;
-	Mon,  7 Dec 2026 12:55:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQuwFNxz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79FD51F00936;
+	Mon,  7 Dec 2026 12:56:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796648120;
-	bh=L+K4GKqBWBJKLGn3UG4HVl0zHf7m+Uxb0kr4mGVoeD8=;
+	s=k20260515; t=1796648194;
+	bh=yEOGsu4hSE0R37iXz1+hI8na+txYk0N9wq7o8eNwZow=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=CMsWxonxXzzfGAGC5kWzg3WaJne/9B3qgFSTx1bOWEDhQPSvUaTz0aUuRVPWJnwYa
-	 9c0Wb//0sp4GcN+H8271WpqFk1AnVNhc2cqwe0DqLKj5ucbkuIs0VA2C8Irg8eS01B
-	 8HtYX86mIpKLanecx1xXFiGlIP4GJpmcf+6ptZmJZl2rKUIspPeonFHy1LbhauNguA
-	 uER8zyOrxyIGZcm8/kHTR1E/Wt0fVLBujJxV2PaCp17r2yJObNvlWHaGiGYRrTcw53
-	 Vtq2BeGoEiIoUH/SPq5zOS4ODRjl6fbxU0Q0C3z9sn07pc0BPvHrlkD7I8dJS3qSiS
-	 5i3XjSy4dojcw==
+	b=gQuwFNxzj4v1vX3HXw/MbHLAVs77cAW2C55ltu6m/TXGqeHJ0XtT3C558pGls47hQ
+	 mOh/L0GSo2Ol9pZWlnlnb4lzKrt//PDS2Skc0uDCbzR2pa6Ou7n295l3unax1tT8Qe
+	 LYTvV3wJHaCU7WnetyEPHxknvdbl1+KgCialh49RG1S4RMEe0H4fkdvtc4VrZDXxz/
+	 7Tw+/fQazqgHWBl5x3Ey1519OWg4q7avZYkPj0nOBEG+klSMR6LatljZWIdUYs3pWe
+	 3HWdcEWn9wtmag/lVB2jiipe+jY2ETYYLMRC61OlUJwZ+2WKVS7Qjd+nyrVR0Tzclc
+	 HLNfqHTuEZKxQ==
 From: Mark Brown <broonie@kernel.org>
-To: Shengjiu Wang <shengjiu.wang@gmail.com>, Xiubo Li <Xiubo.Lee@gmail.com>, 
- Fabio Estevam <festevam@gmail.com>, Nicolin Chen <nicoleotsuka@gmail.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Frank Li <Frank.Li@nxp.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-Cc: Shengjiu Wang <shengjiu.wang@nxp.com>, linux-sound@vger.kernel.org, 
- linuxppc-dev@lists.ozlabs.org, imx@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org
-In-Reply-To: <20261129-s2p-d102-v1-1-3e8ad20db1b9@mbzuai.ac.ae>
-References: <20261129-s2p-d102-v1-1-3e8ad20db1b9@mbzuai.ac.ae>
-Subject: Re: [PATCH] ASoC: imx-pcm-rpmsg: Destroy the workqueue after the
- component is gone
-Message-Id: <179641214202.1226717.16115343500540073911.b4-ty@b4>
-Date: Fri, 04 Dec 2026 19:22:22 +0000
+To: ChunYuZhiQiang <chunyuzhiqiang@yinhe.ht>
+Cc: Frank Li <Frank.Li@nxp.com>, linux-spi@vger.kernel.org, 
+ imx@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>
+In-Reply-To: <20261128042018.344919-1-chunyuzhiqiang@yinhe.ht>
+References: <20261128042018.344919-1-chunyuzhiqiang@yinhe.ht>
+Subject: Re: [RFC PATCH v5] spi: fsl-lpspi: add atomic transfer support
+Message-Id: <179641068450.164407.16800548290432956416.b4-ty@b4>
+Date: Fri, 04 Dec 2026 18:58:04 +0000
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -69,26 +62,26 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1162; i=broonie@kernel.org;
- h=from:subject:message-id; bh=8cRBLFwkrkFXu2xSEsLtYQ5QnnlICtx5M55upACDZHk=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1myumNCymbHkHu9Tf6/o860zZawfvbWw+1bm+Db78
- pIYqQlTO0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCRXQqMDHMelHfZ82+b+fKT
- h/Wcm1PvT/P6zd0/PTaVcV7X/wWxS+8y/BXJ2SIpnbaHc0Ka4rz7Z1pdj+wS27hLJPgb07Ml2+M
- S3/ACAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1102; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=hb+4qqAs+cB4Y97/6s1GG3+QqPs89f59J1Ml5chSRjM=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1vzPF5yme2GZZZ1XjLZq+XmVK+u+TX7Y9en03IPh7
+ x7Vfuje11HCwiDGxSArpsgSl8X9sr7k9Rq+gwvbYOawMoEMYeDiFICJ3HnA8D1EY9kZtqe+c6vP
+ 3viQFLfA/m5CeLVN9VL9TpfHVwXZZzP8z1wafiVV/vrqGt5+hxa3dStXTD6zJfbt2qOyPUKvpTt
+ 2swAA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Sun, 29 Nov 2026 11:31:23 +0400, Arina Kharlamova wrote:
-> ASoC: imx-pcm-rpmsg: Destroy the workqueue after the component is gone
+On Sat, 28 Nov 2026 12:20:18 +0800, ChunYuZhiQiang wrote:
+> spi: fsl-lpspi: add atomic transfer support
 
 Applied to
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
 
 Thanks!
 
-[1/1] ASoC: imx-pcm-rpmsg: Destroy the workqueue after the component is gone
-      https://git.kernel.org/broonie/sound/c/369e4f2af640
+[1/1] spi: fsl-lpspi: add atomic transfer support
+      https://git.kernel.org/broonie/spi/c/48062992aa09
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
