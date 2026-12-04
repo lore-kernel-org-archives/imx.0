@@ -1,101 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.171
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796399899;
-	b=qD2KKr9ru+kaYjtgcglT3T6tPuDgv3dGYCVxbYYpdZlGiGhrB8mL4UhojIo+O8VDScTP
-	 MgRbJ5CzFt52fejMT6S8c1zqxCv5PrdODQfp87iy34/tRBSeZ2X/qX2JbMfcIFmeO0Q4k
-	 cypZiaoXURi2tB8v3IkSTbhdDFznxdkTlpzla7KNV8MfvKt1YeJ62Ef07gMrRTGHhmsVU
-	 q3cwkb1kADNEqR4IswcCsF3Bsz5i58cCYEqSopHoNQBI/yGNM/h6W4wYgn4tkCcJ1zJkk
-	 ibzYeMzuG3Z//b89Xu+I1Eei6f9dzkUXiQEMAMcohnHgvqXz+tgmnLV8D4et8fMHczA==
+	t=1796400057;
+	b=dJuXRpLfobpXR1TUnULPlqboqhue+YQlit4O/KWTVpp5ct3rEMzGvGEsE/265Ck7iPS/
+	 x6HhEL2dBl/CrjAygG73X8X6g0Rmxq7IwghHM6iwXChA/zMhDUwfbZK1yAzSVIvmDKzKa
+	 0dXXl6OcvVf9OzxKdt4HimAK7/Tzf2nzJV4BfLatrs04M5Pce6OOBFrfyXtXlf/Fp05cY
+	 Kam4MckyKPsauxLaF3L0pEbGbHjq84YR1K0zn7ZHGFtx8Hn9b6sGBXFq5SxG9aqm8zOoz
+	 QGvFU5SQsoJHjVmLQ1f93pZaZAaYl3lX0b7C1PIR45hXJPJtNAeY48cpDRwwHxX6LNw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796399899;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400057;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=h73f9aEw+lLquwUtAZ2q9x/SMIeJ6lNhk+S3JtxMcSw=;
-	b=FxTmEbyuiLm5hg7EXJwTBaIIyVUDz+m8nDGllZoln15tNgakj5kLWQIrO54oCTgIt5Eh
-	 jXJukP3DF0aTkqKwoCkD99v7N9V7okD7VpNR4Se7xqeGzplG2YQgBmJ3qsO8lO/FOJmOY
-	 H0LetF7GZ+GwA1A+vt6KyWDVx3fg9YmozEZUTFDjgjoy8OUXI1ytqV/MS5+HEmUT89BMN
-	 Ndyg3b5FCEoWBo/LDgDmxe95DB54/7yILBqgvljl3sIjEv5vFju43v2SuExh93e7FE7LT
-	 2v7p+odbJ/pRpbweUFnLWjctMpQgBEiHv3sQp9kaQqMIBIMue7GfCpVfX0dILabPPiQ==
+	bh=7IUFGO/J3uQTMtnkF/ZrUBvIF/uow7FGdS7QdTDQ7QU=;
+	b=4jiPSnxkmblMt2MzzO39PJyQ8OuBxnBRQLsfSg8MsVTCB/sRUYvcIbdpbg7wSLXcwoo8
+	 kJMS2JZz22xcyJcugvycPJeRQZCM+nrYnR6+dBpdpnnGrVeQ/UI3TuSj+ZJtFbkVylash
+	 F4eR58fnNYhpKSyLxFfUVtwUGiV34FLR+NyDM7+LDvjWjlRHJdn7uIPc/Z5MDTdkGhtYW
+	 iZEC/eezN7DL+fbo7MT6s4JZls5oyBi7pi8xNj03c8EGswFUYmYxeBCp08v62K3L4YM98
+	 qZndt0Z8pNYptxWQIA3rd1gDPvR0pNpCN7tkAqhiaxXWvBa1oqStTDkb66L0KrkpGIA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tomeuvizoso.net;
-	spf=pass smtp.mailfrom=tomeuvizoso.net;
-	dkim=pass header.d=tomeuvizoso.net header.i=@tomeuvizoso.net header.a=rsa-sha256 header.s=google header.b=a+7zC84K;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.171
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
+	dmarc=pass header.from=amarulasolutions.com;
+	spf=pass smtp.mailfrom=amarulasolutions.com;
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=cykHXiZW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
+Received: from mail-yx1-f43.google.com (mail-yx1-f43.google.com [74.125.224.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D8A4606A322
-	for <imx@lists.linux.dev>; Fri,  4 Dec 2026 15:58:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D8A4606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tomeuvizoso.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tomeuvizoso.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A89F606A32D
+	for <imx@lists.linux.dev>; Fri,  4 Dec 2026 16:00:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A89F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tomeuvizoso.net header.i=@tomeuvizoso.net header.a=rsa-sha256 header.s=google header.b=a+7zC84K
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-55e18e70eb3so16288121cf.2
-        for <imx@lists.linux.dev>; Fri, 04 Dec 2026 07:58:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796399897; cv=none;
+	dkim=pass (1024-bit key, unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=cykHXiZW
+Received: by mail-yx1-f43.google.com with SMTP id 956f58d0204a3-67c246c0c60so1764451d50.0
+        for <imx@lists.linux.dev>; Fri, 04 Dec 2026 08:00:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796400056; cv=none;
         d=google.com; s=arc-20260327;
-        b=SJ9PVowXg012v4fzGPKWLovd1Aw5PP7DNKViecEIxx0OoOMC2a2aadRReIm/2MNY5m
-         ompKw4u+J5wITj69qOnweQgt4SqiMVodB1r+wwtrrLN8gG74A70IU/dltadXa+wRiXSZ
-         vMaQ1lJ7PXVmv7z3Y7vkltG56CbuvHH4VGJnJW1roEbPP18tvBSzJkCCNXb1fXvYKxCL
-         +igZovEG/KKRc1gYy7tUaFkEk65406LnlM1RM2NZvM7YcCTRmQ7OI3a5QsVqabroPnfl
-         jzZRwk8i5HKS6GSfqrxPAYoSweyd3BDO3pDJVv6ezlSTcE4sAr0FWGwEQlSK3UWK4KH3
-         bXEg==
+        b=Ssv/+Ts0AdaQcC5+tU4aKEpp77dl5EqiGHNPBxNZ/nec6/hqqzTyM2c+Lt0ri2zysK
+         ZDn9H6z0O370ase9MoBAuFDddrXEO9Y5Kw6W2RXqzW32vq83V7a8Jbs1V5QPqAISyDA1
+         DR11ETPrCvQISpPaUZcjfoek5lSf3d8JJBbn1y+eWuXjeth1bj51lQP7O1+ke6m2f1/0
+         CWv2QYDWjV+M9+rjFXYUv41gmFICzqNJUFVxjS2AlyNKpG0FOlv0rrMe8IvUAG7vKvuO
+         BJN2LxzehPCPf+Ajkk0ieSqSXB5PCku84GtDoEHMSGRi5bY/BfDwC6jwDpnT6aBYb1fM
+         kZJQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=h73f9aEw+lLquwUtAZ2q9x/SMIeJ6lNhk+S3JtxMcSw=;
-        fh=gfpFrEuSF/yQ5NcZcTXGMhR1qMfi048+x2UW3+uieuM=;
-        b=CkRKJZWmIyh6nTsXP53b+h143H7Xa+zk/IdN74rOpMWx8uVmbnSg8mW6zYnnZnmGWK
-         dU+BCOaOuKFrBApqXjpqerrbbvt+NpdU5dmLDkwSdCJW0kXA9tPuYS6goGrfgN3QnMZd
-         0NT9k1EtZ4ATrnlXRElyBg1wBX9bzhpg0ujyg95zvqSn1cuHBMISf/qg0rt5tOPlmDuf
-         PGYAa+ouuwjUKblV9ZsNtSa0SId8uif1w2rzaIg06EeK0SboX6ZoE2Ik9DiU/pEIq0WQ
-         RJ6wIvHZJRDburAsOB1agMsh5Cx8XUftiHQiCaitj9W0MXrB+XtSDL8OiWKPIMGJMWEL
-         tm4g==;
+        bh=7IUFGO/J3uQTMtnkF/ZrUBvIF/uow7FGdS7QdTDQ7QU=;
+        fh=BXft8DaxwdNfDhQ/iMtkUoy8P1mvGk6F3sN2REF1aZ0=;
+        b=pzGrA9rbkdwNrLeXgSD3fyCf5sfhL3fl5lJSEawvLr4hJe1ypo0dl+gR5DlYUnAqli
+         PjZARmRoRHW3X/NR6FGeURcIU9OM1ASX6fesVY0izwgUQ8kTTxvWj26aAN3p+XrBm/e1
+         HZm9NGMUPdAS0HuX5zQXDLxF4Hz8jdY+IjBNVU19PJ//3ADVrFVh/Akq7gXpTwrAiXEe
+         eZfe7UQJaMilztbKB4murBnCrLOdL6NAMkxgU5oIWDA0RdAVO+ruLsKSTrFrMUHgDfaW
+         me9ceisPOZpAs2MGnW6EocbZrne+ib71/xWGvGF91B7NgGYbtLbKthhSU5sWWIOosbmZ
+         f8mg==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tomeuvizoso.net; s=google; t=1796399897; x=1797004697; darn=lists.linux.dev;
+        d=amarulasolutions.com; s=google; t=1796400056; x=1797004856; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=h73f9aEw+lLquwUtAZ2q9x/SMIeJ6lNhk+S3JtxMcSw=;
-        b=a+7zC84KeHBciJMXM/TCRMObRn5Dqe3ZTAiI3BEii4RrBkP0wW8Agp/Al8c2pHXktJ
-         FlZTNqyYknjEB40act932uKfunRSq8zMNzjylkXZ+Y3gAJrtsV4BamyVjOOahZmIlmYO
-         CeHJqnwQT08LYZ//U/jzHg5IIqdSgrsgOljaGd7iN78Q4CQUxuRwBDgvlfxKfdPDcExl
-         4MOdD/Ae/2+YTWBUUTqOfTh+O0+/N3HCIXpVxy7R8UGmhUPtogj2fA3NbXzzdPHICF31
-         wpAPRGOh14TrPRg7+B34lOUSCf6Vg8iFdNUUUUxAdD4CXQMis67ROWU7CxwTLP8Y+bre
-         5wjw==
+        bh=7IUFGO/J3uQTMtnkF/ZrUBvIF/uow7FGdS7QdTDQ7QU=;
+        b=cykHXiZW+3kyDwgA/chDo2Z/YjsyvRNUYcpwERdF3FqRBc4neOvw4ySmx3C5v/JJWe
+         OZ15VbRt644Ud2hCz2ltB4/x8n3whRtJ/TiWjshqwM0rDWjJKkluLfTvyueUjknwYaa5
+         aGWg2b46fnuo3DojdwiLs+n2tpHWhzSV4FFto=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796399897; x=1797004697;
+        d=1e100.net; s=20260707; t=1796400056; x=1797004856;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=h73f9aEw+lLquwUtAZ2q9x/SMIeJ6lNhk+S3JtxMcSw=;
-        b=dSzfbM9HaUBXsrrW/WHDt9nRHcwMczAc9E7ZFGz3Y1BEhNxq3/wJ0T/2hKc75lbmt2
-         nrTfimwU3IFMm0AertDAL6RSbd5+GDVAx5jRlPwVl6KMzhNuFIl+Zd93LDsuss73xeKj
-         4kVQYiAdi/c0tWIPdzdeWwVRVtkzPl/u+SLhg1Woc0HoOY9AHUsH5oYPhvJJbf9aR0xx
-         1Pe5xhX/90C+/rL0XvotBCK9WMrjei5r4xb+wEx+OyIOjx0IeG2ZscoI/tEL6L4DxjdV
-         xkkndOsL8Tj4uj5kgbNghMsIFIhynb1bymyRz+51f33Ys20eJLrN6wfBI5spW/qNJzoN
-         QdwQ==
-X-Forwarded-Encrypted: i=1; AL+hErEPmMIfGNaepqJc9gRXwaJK2L9j3aJb7rQr+PWrZnK7KqqPf2yx90hfIC+sQG6cdGkZBQQ=@lists.linux.dev
-X-Gm-Message-State: APuU4Z+oE9mzjqh5fgFPb+uQKEjSgKYn5bIPr0yi16QY65UAnYaziQ0J
-	g5Xdqld9IWWK92nQLbVjVoKzXMoRS+YruIFEMQMt8NsBHaGhdrfG5UoRsDWZy/MRpmQOIzsgYvA
-	zfVaPA90SUG5799EJn9ABhh07cPfn+AmMvAIPZhGFqTkkL9/DB5nShRARk3aI
-X-Gm-Gg: AZFdTZf0WX5mvkMt8oAMHSCHyZB7FTpb1DQZKfP4stCQGq6XT7mW/e6eQoGnCJbFRE/
-	BB4St1tn9YORgN5qqMsq+p8caDqGWdMGE8u7HKJDwUnhT3I0OSx+UfMoO/rXGXv3+4W3TLZJop0
-	X+bd3abr6zl1e2L+fJ1oE0/vcWU/QCr0obBglz5HnI4KV919CQTehcZoP/fnl7qvZHJJ28lvHtd
-	gIbmCo9hibFa6t5Xiuf+bW+mgFdjDZy5iOgloctLpINfrIpij/N+twAfiosVuFYyw4Rz1JAWT5K
-	uileu64rF0YxchV8JX/X09ym0jAPvfcDbOnAeXtjzwjtZntT8B4EMQNQ0NcaRvv4BxB8sJZBhQ1
-	IoSkGC/gWA5kVsY70Y8LuXg+JfawGSl5SdX5JY9Gj9aoXHsWh+XKkd+1mxFrmnnPaQ5pTcqjSQn
-	eudo3AAeXH0HS4G2bPza4=
-X-Received: by 2002:a05:620a:2b8f:b0:93f:365b:42bc with SMTP id
- af79cd13be357-94a82809139mr350989885a.52.1796399897218; Fri, 04 Dec 2026
- 07:58:17 -0800 (PST)
+        bh=7IUFGO/J3uQTMtnkF/ZrUBvIF/uow7FGdS7QdTDQ7QU=;
+        b=w2dfXZjoHlzMrQQC5TfmOKkXpvSqF0YmWQYt/EaVwFxj3q4cbH19li+4z7H72bFWQE
+         Fml2zulNYORJSouLGfwrQIU/t9jYtyRrtf/iyvlIgWesO9PsQ9NVwIZpQgAHMr8bTMLn
+         2XlI/5op0UCe10BO8O98LeLiYjZuJGqDgPZFv1PJgkU7rDHC56IEsNrJnpXDt7C9hhYX
+         esxuW4XGUgiO4t/1XkUyxajWeVF9wSClMERziuo9/1F7DZuXG2MZwjQyBRFGM0631mCm
+         VrukyjWYj6SXnQMOnrJg27fGyJIf/xwLArDIbYcBYInjwyvBkKQMV6YkM9s1csBl1kWN
+         Xj3g==
+X-Forwarded-Encrypted: i=1; AL+hErFiAeqt2+fVzRjiPxJJsX2E1MMP9FxcXpY/nQglzbn9CzTyY7pJaUY/4TEwy9HL0RqTLBw=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHQD86kGGI9L4yl+3wGhSqMArgliGkquvZzQ5lpu2W4PIPKCzK7
+	IVDtfRP+ZivjjP32UogIYAukHzfEHFhSC7X3xwVAx2JIclRUfzdVeCF1lPzAkoKOpRtjwTPQ4+b
+	5telyahsU34pjbwGPErQSvCQje8CWtZvSuivdN0tghw==
+X-Gm-Gg: AZFdTZdv/Rbsoy53wZB9225kMvlf8wjxWi6qP27L4ItZVaaM2xuNBg1KJaqjiyhhAp1
+	yQpuy3cPD+Z5cdZ5NtABy0Tg4/kAVbbL5yx8KUTMUD38WSRLxJ2jYH6oYbqRMcixo4qxyKMTC2s
+	k94rAyZLpFnuaWcJFmGioZUKv9tAe5aOqpJM/qpvy2UXoHyRTAxxP7fJkTgPBSz92+l6OJbG0pg
+	RBdyPJq5gPgAvQKeqkYxJsv4/qz6zSlXECHTcpEwtYrBFoeZd94SZhqeLqEaNt7cC2yctPchhkW
+	Zm5wN6eSJJhx2q4Rf9qaCDdP2C/OJDFaDdORuzPwYU/w+pAYm3RV0/zZizepV4tQTERcCEP+y9n
+	yzJ+w7X14wbOuuIsr9sXBA1dlJ1aLQkCyrOqNJTW7D2JvTHMFGDp1V6sEZOeH4xkPOg==
+X-Received: by 2002:a05:690e:4806:b0:67d:af5f:44aa with SMTP id
+ 956f58d0204a3-67f6eca24d4mr720344d50.42.1796400055862; Fri, 04 Dec 2026
+ 08:00:55 -0800 (PST)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -105,67 +101,107 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204133116.22874-1-tanaselorena3@gmail.com>
-In-Reply-To: <20261204133116.22874-1-tanaselorena3@gmail.com>
-From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Date: Fri, 4 Dec 2026 16:58:05 +0100
-X-Gm-Features: Aa3M54o1fTYB8sTwoUSkHsnZWyWatqCl0JZA3jlPmtjr-Xc3J7nOfS8MPqEp8xs
-Message-ID: <CAPsqS2SmDa4Ps5AqkMyJUZi8HYn-vrxUA93M50cYb3REq-1j=w@mail.gmail.com>
-Subject: Re: [RFC PATCH] arm64: defconfig: Enable Arm Ethos-U NPU driver
-To: Lorena Tanase <tanaselorena3@gmail.com>
-Cc: bjorn.andersson@oss.qualcomm.com, dmitry.baryshkov@oss.qualcomm.com, 
-	konrad.dybcio@oss.qualcomm.com, linusw@kernel.org, arnd@arndb.de, 
-	luca.weiss@fairphone.com, ebiggers@kernel.org, michal.simek@amd.com, 
-	sven@kernel.org, linux-kernel@vger.kernel.org, imx@lists.linux.dev, 
-	Frank.li@nxp.com, daniel.baluta@nxp.com, linux-arm-kernel@lists.infradead.org, 
-	Rob Herring <robh@kernel.org>, dri-devel <dri-devel@lists.freedesktop.org>, 
-	s.hauer@pengutronix.de, kernel@pengutronix.de, festevam@gmail.com
+References: <20261122205136.138173-1-dario.binacchi@amarulasolutions.com> <CAPx+jO9kioaEq14zdqVRp--eqvwS87MG7j6Ztg30Xs91wdOEHw@mail.gmail.com>
+In-Reply-To: <CAPx+jO9kioaEq14zdqVRp--eqvwS87MG7j6Ztg30Xs91wdOEHw@mail.gmail.com>
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Date: Fri, 4 Dec 2026 17:00:43 +0100
+X-Gm-Features: Aa3M54r2BX2og24K0bBiYWOIP9bRqAGP_cqkM05agIE9TfXRppLFkKwjoaBBZ9U
+Message-ID: <CABGWkvqv3HEL+=-bd7XkWvW=05JjNmK7sZqt5vMtyPD-iUXYug@mail.gmail.com>
+Subject: Re: [PATCH v4 0/4] pmdomain: imx: Keep the domains left on by the bootloader
+To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Cc: Ulf Hansson <ulfh@kernel.org>, Lucas Stach <l.stach@pengutronix.de>, 
+	linux-amarula@amarulasolutions.com, michael@amarulasolutions.com, 
+	Peng Fan <peng.fan@nxp.com>, Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
+	Jacky Bai <ping.bai@nxp.com>, Kees Cook <kees+treewide@kernel.org>, Marek Vasut <marex@denx.de>, 
+	Ming Qian <ming.qian@oss.nxp.com>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+	Shawn Guo <shawnguo@kernel.org>, =?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+	Xu Yang <xu.yang_2@nxp.com>, bui duc phuc <phucduc.bui@gmail.com>, imx@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, linux-pm@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Lorena,
+Hi Ulf,
 
-[added i.MX and Ethos-U maintainers to CC]
-
-On Fri, Dec 4, 2026 at 2:31=E2=80=AFPM Lorena Tanase <tanaselorena3@gmail.c=
-om> wrote:
+On Thu, Nov 26, 2026 at 2:32=E2=80=AFPM Ulf Hansson
+<ulf.hansson@oss.qualcomm.com> wrote:
 >
-> Enable the DRM accel framework and the Arm Ethos-U65/U85 NPU driver
-> as a module, used on the NXP i.MX93 board.
-
-Guess you mean the FRDM i.MX 93 board? Please name it in the commit
-message when you resend.
-
-> Signed-off-by: Lorena Tanase <tanaselorena3@gmail.com>
-
-Thank you. I think you can drop the RFC tag.
-
-This will make it easier to test the driver, especially in DRM CI and
-Mesa CI, which use this defconfig.
-
-Acked-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-
-Regards,
-
-Tomeu
-
-> ---
->  arch/arm64/configs/defconfig | 2 ++
->  1 file changed, 2 insertions(+)
+> On Sun, Nov 22, 2026 at 9:51=E2=80=AFPM Dario Binacchi
+> <dario.binacchi@amarulasolutions.com> wrote:
+> >
+> > The i.MX8M power domain drivers register all their domains as off.
+> > A domain left on by the bootloader, e.g. to show a splash screen, is
+> > then powered up again by its first consumer, which on the i.MX8MN
+> > turns the display off and hangs the system.
+> >
+> > This series reads the state of the domains from the hardware, so that
+> > the ones left on are kept on until their consumers have probed.
+> >
+> > The first patch fixes an error path of the blk-ctrl probe. The clocks
+> > held by the last patch are released at sync_state, so they stay on
+> > until all the consumers of the blk-ctrl have probed.
+> >
+> > Tested on i.MX8MN (BSH SMM S2 PRO).
+> >
+> > Changes in v4:
+> > - Register the power notifier before powering up the bus domain
+> >
+> > Changes in v3:
+> > - Add Reported-by and Closes tags
+> > - Drop the runtime PM reference synchronously in the probe error path
+> > - Keep the bus domain on while the state of the domains is read
+> > - Remove the domains before releasing their boot-on references
+> >
+> > Changes in v2:
+> > - New patch
+> > - Release the resources of the domains left on when the driver is
+> >   removed
+> > - Take the references once the probe can no longer be deferred
+> > - Clear the boot-on state when the domain is powered off
+> > - Release the references when the driver is removed
+> > - Rebase on the changes of the previous patch
+> >
+> > Dario Binacchi (4):
+> >   pmdomain: imx8m-blk-ctrl: Remove the power notifier on probe failure
+> >   pmdomain: imx: gpcv2: Keep the domains left on by the bootloader
+> >   pmdomain: imx8m-blk-ctrl: Keep the domains left on by the bootloader
+> >   pmdomain: imx8m-blk-ctrl: Hold boot-on domain clocks until sync_state
+> >
+> >  drivers/pmdomain/imx/gpcv2.c          |  77 ++++++++++++-
+> >  drivers/pmdomain/imx/imx8m-blk-ctrl.c | 156 ++++++++++++++++++++++++--
+> >  2 files changed, 223 insertions(+), 10 deletions(-)
+> >
+> > ---
+> > base-commit: d0f871bfb831705d9f55479f5b2b40f636ea7b16
+> > branch: imx-pmdomain-boot-on-v4
+> >
+> > --
+> > 2.43.0
+> >
 >
-> diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
-> index 331ff5827dd6..0565af5624e4 100644
-> --- a/arch/arm64/configs/defconfig
-> +++ b/arch/arm64/configs/defconfig
-> @@ -1089,6 +1089,8 @@ CONFIG_BACKLIGHT_GPIO=3Dm
->  CONFIG_LOGO=3Dy
->  # CONFIG_LOGO_LINUX_MONO is not set
->  # CONFIG_LOGO_LINUX_VGA16 is not set
-> +CONFIG_DRM_ACCEL=3Dy
-> +CONFIG_DRM_ACCEL_ARM_ETHOSU=3Dm
->  CONFIG_SOUND=3Dm
->  CONFIG_SND=3Dm
->  CONFIG_SND_ALOOP=3Dm
-> --
-> 2.43.0
+> I started by applying patch1 for fixes and by adding a stable tag for
+> it. Deferring the remaining three to conclude on the reviews.
+
+Peng has now reviewed the remaining three patches too. Can they be
+picked up, or do you prefer a v5 with the collected tags?
+
+Thanks and regards,
+Dario
+
 >
+> Kind regards
+> Uffe
+
+
+
+--=20
+Dario Binacchi
+Senior Embedded Software Engineer
+M. +39 328 0625246
+dario.binacchi@amarulasolutions.com
+=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=
+=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95
+Amarula Solutions SRL
+ Via Felice Cavallotti 25D, 41012 Carpi, MO, IT
+info@amarulasolutions.com
+www.amarulasolutions.com
