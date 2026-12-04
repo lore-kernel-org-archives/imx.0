@@ -1,105 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796380583;
-	b=EtUGhk/zVXsuzxpFBPioMGs8PrOsWdOlF4X23BdVyIKWO4BTMXwBmLJPpKoAAAVc9tY/
-	 ERy5SxVQNpWxfkFSd3yRWc1Yc9GOTFa0kMbD9FbS2xJ4wXDi+Ridnu3Fp/zQ/6qIEw4Om
-	 63uO8cznU3KURCINAwkB/a/QaMArI+aUz6+g9ZHRnAuualSH/xow/r4ZslX35JGSNes/m
-	 NSutycN/3LtcVXHyuM9SvmwgmrMhzo6HlVOx8DzEpROuD599HnPAAmOz/XdcHlolEdSZH
-	 K0rf2kcnH6LZ8OOsZwrlf2YWQPWfCQjYWT/bi5z4ey9vk17HvwX0KaI6UrnvIhtPIOg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380583;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=eb+LV1G/ItPgg/u9N+dodg4YZ2O0S19xba5OQJ33g5Y=;
-	b=WNwmVXrU+4pgUnmG4EVTDjV52l4TxGLtpl7V5H78gLQ2qJgF1k3sSYJVpBYqzWQ3DTh9
-	 4v9KAGBrLLdKt7/gAWTMAqlce4czsvGwbodLta/iXQyTfYDjOgJ8Ip2wMfXdAyjJ5mxF+
-	 hNq32m8D6PeGFJYCqyWmrfw0jkZAatAGqHWXWvtwj1dvPSv8wOKSykumMK6Fb6Nw8/etC
-	 vm/3u9QtZT9d01XQ3DTb0DG38W7Gd62cgjbtKzremyC8Xv2eEzcd0r1ePMZUq5TDmB+3H
-	 /ipEM96XYQSqH9xFexLv+oVA7Yf3q3UtuygtzRKqBQPB0KVUTX16WjW4UxUYUs5ih1Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=rHCZ5LL1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.50
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011050.outbound.protection.outlook.com [52.101.65.50])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796380648;
+	b=AAdY4MeySqTCPSh7qcOPzifR2pVX/mypFxBrjrQkIwL02jkJeq5f9fcCGNwGAFJ8am0I
+	 wcypOdUGkgxQe99KBS0WQrcpt+gtl3JrDK6z9S+XLmC0+ifiEqIULC2W8Jybd7SBjahIh
+	 Pw905vfmUs7KGoImsHdaDoHkITLAT+qvZxNSZkEoeq1dFzKETkbxj/jbfh8xb8q/5Z66E
+	 DzHNSHg0izX6Voa3P4hKfQQMNZ9ow/2WBID4vIKhZNZCbyx+zh4RX7FBjlknfWhiBzntv
+	 lqK4rUuT5+SJ9RSEJAD2E2EU3ILq0tskYDmqnSKX560qTnwdqoE+MKMkfI1Gdt7xi1w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380648;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=l5/gZ9bqBSteu8xWcKxtOMNKigXfdgXfh7PML82m8SM=;
+	b=IKTlDFu4pGq9BHHIYWj8ZJeBG0CargQSF2CJ4rtc1cZfVG1eR/o5g1cGd0kEaDvt4YeW
+	 Zrru+MomIcFo4Zv0YS/pKueoDE98m5Pt4jULX+/oOqbGwanApsEg2nBTMKDhW1J7lYIh9
+	 zS1zzC88uCIUQnz55piWLNyZdpWmj9C/EdOA8fD4LN8I73Cr97e2STRhlzn2lgTB/87Yc
+	 lk6Hqt3+na6Z1kZaoGtI4dOkR2NXuMzyDINblh6g8aqULrPddZJBq5X2LpugrtSZ8t95U
+	 1D6KQ1+A8bbHzo7JVz0zaddrpTMApTi3AZldUz8K2KjNUYtgVxf8eUcNCw2wm1+3KKA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L8IHQrj9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97DF2606A335
-	for <imx@lists.linux.dev>; Fri,  4 Dec 2026 10:36:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97DF2606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56E0F606A33D;
+	Fri,  4 Dec 2026 10:37:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=rHCZ5LL1
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=pmmZTmWwRKIFGfK1CmmXo8EYqDcMCeDJNMqZqG8Dkc/SmqOEnodBKbd/ilJcWXRoV+WVC2J/b1/CBjBnoBJlnDKfpXbw9XEa6CzjaSelVvm9kpwWmsJVlsspKAPmSwOeVyK8sfAfmV5MrIcAqpF3zurxWj1x/J6872XMuGCzTzpNJTfCYTWVdMoV+zVoWDE4WwK2M9QxRsh7GQ0QFXhYD0z9wM0QlXm+jxWF2xCba8WOv3kHwCQy/wNpajHL+Pps4DyzYw1NbncyVZbRxist6lEDZPocEL4I6x0xcG2SQAvS6s22J1oWvRGPlsM2GQlUrqwISGveFkwSEwChDHt65Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=eb+LV1G/ItPgg/u9N+dodg4YZ2O0S19xba5OQJ33g5Y=;
- b=QossPfta38o7WXjcnnuGdQ0i/Y6805R0lV/IerYtjBKeop9FsAACWndRypBslFg4wzkwqv4IgiSLvvVZkCmG7F6zLpSqryIBZaVeBrW6fh1uGKi4AdoeZFA+tcE80rdEGD69pwNgpCOgx+zIB4NScDzcoXnrjfKs/oLyclY22ebJeDAaJ8rfBe+rgRVn+pHuGv+aQ6aJdZR6O9YTokMg79ntVzTOznJEPt7wLZ5rD1kno6ku3IQtBQ1lKPpMy2Q83if7BT1CU60O31RkLufm7iBOa13bLb9pNJ1B0QWxOygzkzfwviNX+zVfepFyUWPsorlwseD6qPq7ljGFL5ezcQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=eb+LV1G/ItPgg/u9N+dodg4YZ2O0S19xba5OQJ33g5Y=;
- b=rHCZ5LL1AHNUEsiVYZ/djV9klVbu9OTmaRW07euosGzbg94t2YL3hBE8zlnA9zhsX5KLbUUhXSpgcdCJnvYe1cvepQTw5POWrIeJaDfeotbAbFNKUZuITcgSz0+msCdbPwzIq0NktgqJYY5VBQ4cBd+/r8MaOiDo7hvQqZZMpqNSz+ksg5JVmFWdeUz8UV6ByBSVjBUxmChFQvriwPaKfZ5+uoxFZbCFNLEnk1HLeAyAC8EKSoI5Fa5k/ik1RKegla8EebRfObP4wLkl7O4XFhQRIwXM9pY35uPwSq0G4h5n1VCjpsnzV57+DQ5K5YnBORUJy/O7srOyIiFeuU2XLA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from AM8PR04MB7874.eurprd04.prod.outlook.com (2603:10a6:20b:24d::9)
- by PA1PR04MB11311.eurprd04.prod.outlook.com (2603:10a6:102:4f3::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 10:36:19 +0000
-Received: from AM8PR04MB7874.eurprd04.prod.outlook.com
- ([fe80::ac38:1699:6f18:c5d9]) by AM8PR04MB7874.eurprd04.prod.outlook.com
- ([fe80::ac38:1699:6f18:c5d9%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 10:36:19 +0000
-From: "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Peng Fan <peng.fan@oss.nxp.com>,
-	Dong Aisheng <aisheng.dong@nxp.com>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Carlos Song <carlos.song@nxp.com>,
-	Gao Pan <pandy.gao@nxp.com>,
-	linux-i2c@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Peng Fan <peng.fan@nxp.com>
-Subject: Re: [PATCH 01/10] i2c: imx-lpi2c: Clear rx_cmd_buf pointer after freeing in lpi2c_imx_dma_xfer()
-Date: Fri,  4 Dec 2026 18:33:00 +0800
-Message-ID: <20261204103301.481134-1-peng.fan@oss.nxp.com>
-X-Mailer: git-send-email 2.51.0
-In-Reply-To: <20261203183214.1939736-2-lee@kernel.org>
-References:
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SI2PR02CA0053.apcprd02.prod.outlook.com
- (2603:1096:4:196::16) To AM8PR04MB7874.eurprd04.prod.outlook.com
- (2603:10a6:20b:24d::9)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L8IHQrj9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F08571F000C2;
+	Fri,  4 Dec 2026 10:37:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796380648;
+	bh=l5/gZ9bqBSteu8xWcKxtOMNKigXfdgXfh7PML82m8SM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=L8IHQrj9GWMTJz8ZN0xLSGw6mxruS7hK19NHxbhj3F/DfIOp6gQZVkWN6kAn5Secx
+	 zyVfZGc4hnkKpu1KzJgEQRu/ZvWsf6fZLptho2nkH0jpQK2jOSiL7PU4+WSezMOKva
+	 nIYlso+V9F+6PVnNzzeeBLRqW3G7y0lkYd4l2XgJw3Xk/3Xmn5KiLX1QWD+3yHBayA
+	 4zfp0KlgcBQMvh7gWAFfNdieduxAN10Dypq0jrfNj1whC0SCWxZ1Ts2kyYPdbBcryN
+	 jNWFaa7nTwCOauDT2ueI7RZrSFSO7sxj4TaFkguQ1QDkVFqaN6Bw26ZmR7ZnAYlQ+b
+	 CB8o6jt/bvl6w==
+Message-ID: <sashiko-outbox-249612@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v14 5/8] serial: core: allow drivers to reserve flushed
+ transmit storage
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "James Hilliard" <james.hilliard1@gmail.com>
+Cc: linux-serial@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
+In-Reply-To: <20261204-submit-serial-8250-dma-cancel-v1-v14-5-b691fec8097d@gmail.com>
+References: <20261204-submit-serial-8250-dma-cancel-v1-v14-0-b691fec8097d@gmail.com>
+ <20261204-submit-serial-8250-dma-cancel-v1-v14-5-b691fec8097d@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 10:37:27 +0000
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -108,76 +60,123 @@ List-Subscribe: <mailto:imx+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AM8PR04MB7874:EE_|PA1PR04MB11311:EE_
-X-MS-Office365-Filtering-Correlation-Id: ad2ea78e-e4b6-4933-1a67-08df51f26eaa
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|7416014|376014|23010399003|1800799024|366016|11063799006|261009223027099003|18002099003|22082099003|56012099006|10067099003|261022105027099003|261028144727099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info:
-	wSQGBZ2g+P14mvyJESr5v8cENR4UWX5JhE1cOQVf8mr3MHZC9gx3NPdBHFV7QAs1yw8gAjB0J+5+BQL2XS74i9wqkothwyQimL0Gpg8LAF2XPoh1oVpuP3l/rOHVZBJbtfLQcsD1+ls6z7vQ9VrMGgPbNBXZaFcBphufyrj1+XOoCJCJ6V2M2G8DZ4SMBFW2vnf+fLT4Mc+JxCaJii5PI3argof2o9lxrQIH13LPKY6E73c9vwDr7UlAHrx342SP7jnItRDZgzcrPMdVtCSlWNaeWxXui9ZRHwx9iLoa5waRcp82GLiEuou+7UDOpI1EdAHyXTm48fV+re+7wdA7BfrbPUdXI5XefC1vXr1dgMTnyf0iGRvrA60WQVj+FDeOpqK40pO4E5TJNR1mD48OWXc2TaIoy3hBwTpXW50FiIE3o0iBp4Y8EX6ef8Fp88yGAOEbEi4E6ZmgQH7jy8eyGM+5/H/INeIGoYXQWWxaYTHh9N5ce97VRJJXBmfbrBg0JW/H2VdvW5mv46WYAAsfKqY/y3P7qrzS4QwAf8h3Dh0CI+EvW5ebc3isT7xEDCH0xRckVCAVW0OmISacBOrkbAPx8cRG86AfOFRCrT6XlLs=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AM8PR04MB7874.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(7416014)(376014)(23010399003)(1800799024)(366016)(11063799006)(261009223027099003)(18002099003)(22082099003)(56012099006)(10067099003)(261022105027099003)(261028144727099003)(261026140227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?euly39tbBnMEosI+0+Fe2UF+Nn49X3/4rOW6JAHa04eHg71NdWC7VTguHiU2?=
- =?us-ascii?Q?tVgLcJT7kXBQRcfiYVyUjGXYT/Cjt7SU1kbTeBM6sXvcp2UQQk9xCysNslOt?=
- =?us-ascii?Q?G4vNe1HEz9L1paaNZFk/TQnvURi/7sViZmqPtxoOQ1n2sLfvnRznYwJ5j+HN?=
- =?us-ascii?Q?Y1PC4MihN5+LYdAR1+ONsEGv4wkhORvfxERJPjvpxX5xkxrz8eiqnNgJF9EM?=
- =?us-ascii?Q?ywaLSYjRyaDNzu7H7q2MzCgliUcioZDJKDgZwgJvvsPGugpW0lxou1stoPdo?=
- =?us-ascii?Q?6YApUjh4flOH2noQ9wxiCsoVMIiGeXrKPM2DUXqwk8y/4DD4MEd8eLEspIBk?=
- =?us-ascii?Q?UOI64nN44nOCpwrTxjJsD3zSxLrtwb2BQBYU5PwMGAleViGS3B6wIjreI6bw?=
- =?us-ascii?Q?qQFSMO2WHugTPTq9+dDewZ82WO3C9hJVjX2Mk02k7DBQeKxQMyvZc5UJ3gXg?=
- =?us-ascii?Q?e19WAiU8OVb7yrfdwsylHVWzioR4itSnECfNkczz/COzja2EB9CbUAZOnVJI?=
- =?us-ascii?Q?ABTKTPTgwOgmWtI23A2Lct/u6n5mkyXw/7A4MvtYraWLQ74YwhqclxpBHBSo?=
- =?us-ascii?Q?VpBgOkAGHvCu95XyOXym0oqRukxP9hAApF6ngzbc+Yuren08MuIpoGyRay7Y?=
- =?us-ascii?Q?DwzHFQgAMjO54kBCxigy80dBHpXtT41dS2SEDeIxMwti08k5k8VxdHHWVDEe?=
- =?us-ascii?Q?Bz03H8daYGl9WC7AY3rBw0BS8x1ZgJirRJn44MxQe0+mOwM1DTaIAO/6VSEQ?=
- =?us-ascii?Q?CvvVICIZBhn4cTAZAovdJMkJozpEpqwHGehZ6hFXX6PELMgREabJC9F35W15?=
- =?us-ascii?Q?wxuRRkt+7rS/aUkqAqFgr6vQr+Xm4l2FNgOjEZHXTea5Mall81Pw+piq+ioA?=
- =?us-ascii?Q?B2/k3YtHlfXPm8g+wgVYbh8bgnIUlxUFNTexYggQ/FgpPgB0OnGldBCXoQkF?=
- =?us-ascii?Q?fQMK+LRUW3Dp6U30ftJCbs9VdopnnfvgY/1TyEoXUBi6sqrXWzJNl6JvH9S7?=
- =?us-ascii?Q?dgABE4EdYKOuBoDjczH3cDFhmxVc1mklG7d6bozgMsCxFNywFNVVX2iZH4nh?=
- =?us-ascii?Q?V3NPTrsw+rRWHyY9FVScImWr9SfCPT/+1JiUa5r+Bxof+WxQuPpV5ClfNwi5?=
- =?us-ascii?Q?qQPBUBGYp9vS52gglV+aJbNOi8iIwQFqQdTiBwltVpFfy+pFINGokCQS3CfJ?=
- =?us-ascii?Q?H+HSkg5KFaF2Mz+WmpikoeZ3XJiJwtYge2xU3hTy3X2BrL6LoX/eRZ/cTE8B?=
- =?us-ascii?Q?Rkl7SjHdQ0i2g0SC/BKhNBcLngyIPrRiyLQwGLzNA1t1hFMqP9rv9Sa79xQ3?=
- =?us-ascii?Q?ki3EKkv52A3N0Vo5kPFJPV3z5CHSPSUELU284OfPUmEv233OHtMC+ngRjvyU?=
- =?us-ascii?Q?s26iZam9jChDel/JX7XG60HVhGY7uej8/y6ue7U2JCYVU0GcWMU48IJpEYJ0?=
- =?us-ascii?Q?31TCGM08p8QpxDpJvrPYaKSkRL2DajYv7qWL3JQj7Q9ZIr8AX2lygftTQ8Fy?=
- =?us-ascii?Q?MThcu1zcGQD+xx0GOZxSk1qazF2qn+e7FZvAkrs3srOFwk1I5wHrSDGGa9Fw?=
- =?us-ascii?Q?lcoxLtETQNwVl9Xx7GZmPyqdDgdjkH+lxyzPbp7rPOq/mBRGd/dYFqgX4DXy?=
- =?us-ascii?Q?46b/UfTDAdrMkqic4bnN2RXTFelMQXtA6Sj4oHnBTxko6IlY/27Z5V89ooci?=
- =?us-ascii?Q?f+us4fRObpSWzm3v94r7/ig4qVfc18ki7elu/jfs+cEXQrZRLDw4LV6rKH2+?=
- =?us-ascii?Q?IdsbKFWCQLDttvVuxLVNvTe3X0evG2nPkfcRBELyoYKoLdwuDitX?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ad2ea78e-e4b6-4933-1a67-08df51f26eaa
-X-MS-Exchange-CrossTenant-AuthSource: AM8PR04MB7874.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 10:36:19.2392
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: jvWbwJ2HvYwu6E1l1IiKL7Xt067uC56C9tJIIuQDRjxciAYd256I+35LzGjrrceswuivrn/rgkNeVXva6ztngWU3IT/kEx4zfl0qVkDh/YrWD7IEr2HN42MSxqa3gnjE
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR04MB11311
 
-On Thu,  3 Dec 2026 18:31:05 +0000 Lee Jones <lee@kernel.org> wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] serial: core: uart_handle_cts_change() bypasses xmit_ready
+  and xmit_blocked
+- [Medium] serial: core: uart_write_room() accesses TX state unlocked
+  when port is NULL
+--
 
-> lpi2c_imx->dma persists across transfers.  On a DMA read, the
-> disable_dma path frees dma->rx_cmd_buf without clearing the pointer.
-> If a subsequent DMA read fails in lpi2c_dma_config() or
-> lpi2c_dma_submit() before lpi2c_imx_alloc_rx_cmd_buf() runs, the
-> cleanup path calls kfree(dma->rx_cmd_buf) a second time on the stale
-> pointer.
-> 
-> Reset dma->rx_cmd_buf to NULL immediately after freeing it.
-> 
-> Fixes: a09c8b3f9047 ("i2c: imx-lpi2c: add eDMA mode support for LPI2C")
-> Closes: https://sashiko.dev/#/bug/linux-17d925e1-8c99-4efb-a920-2c90ce2b53b5
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+commit b6fc200be09d3f4b5211694994aadb7eb87b39ed
+Author: James Hilliard <james.hilliard1@gmail.com>
 
-Reviewed-by: Peng Fan <peng.fan@nxp.com>
+serial: core: allow drivers to reserve flushed transmit storage
+
+This commit adds uart_xmit_block() and uart_xmit_unblock() so drivers can
+prevent reuse of flushed transmit FIFO storage until asynchronous DMA
+transfers retire. It also tracks transmit readiness separately from DMA
+storage ownership and gates writes, write wakeups, and TX starts on both.
+
+> diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial=
+_core.c
+> index b06d2649be343..937ce2df39409 100644
+> --- a/drivers/tty/serial/serial_core.c
+> +++ b/drivers/tty/serial/serial_core.c
+
+[ ... ]
+
+> @@ -162,7 +229,10 @@ static void __uart_start(struct uart_state *state)
+>  {
+>  	struct uart_port *port =3D state->uart_port;
+> =20
+> -	if (!port || port->flags & UPF_DEAD || uart_tx_stopped(port))
+> +	if (!port || port->flags & UPF_DEAD || uart_tx_stopped(port) || !state-=
+>xmit_ready)
+> +		return;
+> +	/* High-priority flow-control characters have their own storage. */
+> +	if (state->xmit_blocked && !port->x_char)
+>  		return;
+> =20
+>  	uart_port_start_tx(port);
+
+[Severity: Medium]
+Does uart_handle_cts_change() bypass the xmit_ready and xmit_blocked checks
+added here?
+
+drivers/tty/serial/serial_core.c:uart_handle_cts_change() {
+	...
+		if (uport->hw_stopped) {
+			if (active) {
+				uport->hw_stopped =3D false;
+				uport->ops->start_tx(uport);
+				uart_write_wakeup(uport);
+			}
+		}
+	...
+}
+
+On a port using software-assisted CTS flow control, a CTS rising edge calls
+uport->ops->start_tx(uport) directly without checking state->xmit_ready or
+state->xmit_blocked. During uart_suspend_port(), state->xmit_ready is clear=
+ed
+and ops->stop_tx() is called, but CTS interrupts stay enabled across the
+msleep(10) drain loop before ops->shutdown(), so a CTS assertion can restart
+TX/DMA on retained xmit_fifo data.
+
+Similarly, while state->xmit_blocked is true and uport->x_char is zero, a C=
+TS
+rising edge still invokes ops->start_tx(), which re-enables TX interrupts or
+transmitter/DMA hardware in drivers that do not return early on an empty FI=
+FO
+(such as pl011_start_tx() and atmel_start_tx()).
+
+Should uart_handle_cts_change() route the TX restart through
+__uart_start(uport->state) or check state->xmit_ready and
+(!state->xmit_blocked || uport->x_char) before calling ops->start_tx()?
+
+[ ... ]
+
+> @@ -644,7 +722,7 @@ static unsigned int uart_write_room(struct tty_struct=
+ *tty)
+>  	unsigned int ret;
+> =20
+>  	port =3D uart_port_ref_lock(state, &flags);
+> -	if (!state->port.xmit_buf)
+> +	if (!state->port.xmit_buf || !uart_xmit_writable(state))
+>  		ret =3D 0;
+>  	else
+>  		ret =3D kfifo_avail(&state->port.xmit_fifo);
+
+[Severity: Medium]
+Can uart_write_room() read state->xmit_ready, state->xmit_blocked, and
+state->port.xmit_fifo without port->lock when uart_port_ref_lock() returns
+NULL?
+
+Unlike uart_put_char() and uart_write(), uart_write_room() does not check
+!port. When a serial console is detached in serial_core_remove_one_port(),
+__tty_hangup() leaves console_fops and a live line discipline on /dev/conso=
+le
+after state->refcount drops to zero, so poll() or write() can still reach
+uart_write_room() with port =3D=3D NULL:
+
+CPU0                              CPU1
+tty_poll() -> uart_write_room()
+  port =3D uart_port_ref_lock(...)
+  /* refcount =3D=3D 0 -> NULL,
+     no lock held */
+                                  serial_core_add_one_port()
+                                  uart_open() -> uart_startup()
+                                    /* updates xmit_buf, xmit_fifo,
+                                       xmit_ready under port->lock */
+  uart_xmit_writable(state)  <-- data race
+  kfifo_avail(&state->port.xmit_fifo)
+
+This races with concurrent updates under the new port->lock and can return
+stale write room or a torn kfifo_avail() result. Checking !port alongside
+!state->port.xmit_buf avoids the unlocked access.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-submit-ser=
+ial-8250-dma-cancel-v1-v14-0-b691fec8097d@gmail.com?part=3D5
