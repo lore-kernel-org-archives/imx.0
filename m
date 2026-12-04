@@ -1,34 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796344404;
-	b=3f0TRi1ckgB4IB26lcSBEsoRBIYJRck+XKQcy01bb29jdKaBJ3gHf6Mm7wz9i/dx23vW
-	 +lEB+VjebCmZ/l3tZh3LaIL1OF5E/+pyjTxVIqoClhs4iiVPXgxKneirCVCO1eX2q3DV9
-	 Daabz0A3FKXVt+3FuNOYMwE2e4vXirXL+VSTVWq+Tnw7mtBmLHMiRlkXaTQznIIdXOjXz
-	 dOsmefRPGmyfPxEleUsAsP3zTI7vzyyDAQEKjJ5+d7Wpxf/Mbw6SeNCJ+31zfu1Z1IdHQ
-	 vR/mh5hUUx0axrcn7kIwdOn1dQnksRIJk+9PzxJc5UkGMCwC0pM31I7lTFHKV4V8kNQ==
+	t=1796349512;
+	b=vbqPE/cuCxx5LE/3mxV06ccvgOFNaIxEXI1Hv8oiPfa7MoVxbi1jL+5QZBM9d5aVX2r7
+	 yzZy6v40DSvzeWCw8v29TGHpkhB1Atb9TALgh6G8WCX0D3y1wgFmWwQ4tuicZ9Dw/mind
+	 EJqKdSwQrU99t2Zzj76CWbHIndIYsC+GeXIgeawi3odJySuXehinFVJf7aEn3QqjUevOj
+	 Q2X5bgOxQe1CEPa2Ychp9MgN/OYfb471xwbeexecPfUP4ayCewQ2dvZPTU2YE9aXt+OZj
+	 5mUoqFhuWpkyEBFfEOaHY61UB04XKhVIdaaA9kAIyMWI3qN9EZaLJr5y6P0CeJG0wUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796344404;
-	h=Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=CN4pl3Vr9/FdGv7ePlXdsFFEyPgUYfyOTPniNQOBvpA=;
-	b=VZ8PTiA4v8X7nX/j4QMDT8vtG59Mzcaz4SPMtQ0STCgOXICxdHpsP2BVmMl1lSy4RvbG
-	 9ZtipSoQg44GvsutYQsjieBI53ep2178uoPKcC0cxhNpNbKq6KyxZW+kviied7b5Gimiw
-	 OfbRMXkFWWU6wJmkA0wZTSSnxcANYKbUEHU1FZdt4gXL2X2eeDnlreKybsh9YVh/TRASo
-	 sdOT+Y5c0jYtzjyDu5TX8JtY5OlNH/Kf6yuq1M5vAmAitSqj4lopg2dJBwGgc8tUhY9Sk
-	 7uMq49lIzSFrRXyq3hPaseLcdpzt9lTq58nP75hdHyuv+X5wyZa3sF3S5Ntgik0jPzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796349512;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=2W8eQI74XkkXQQYSTKs5a/PNDMczJ46tQKll5ZgPIaI=;
+	b=Y5wNv2jH1SL0UP9BgCm8dSCB3tj9hqVyQmE1XP8ykJvV8vdPsDnbSPG9UEIEkfjPxRr5
+	 b5Bp3/SdhYuQNRiSGiDZ3t32FgRLmfSIm1yZqnAyBv6kl1ScT9fgursIWu7+4Td05DibC
+	 Iok7eAgUUaHzsJIWx32tEeHJMWoNq6Z5OWYQ4Dwpb6ZyQ8c30rBR98FGZsozHGaIL+Ys0
+	 5Kd/e+/2Ndz15BtQkuz0qRtwN3ItIkM26i3ZluAT4Vi7M0olZ2JX8rayxcqHaW7aU4R03
+	 wwu4DjTnaPyuQitRxTyzxPRLSBD5JWe3WOFL9j9SWqsUApVkGut2HzcIKDWtoHHpbXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="Y9dLzmR/";
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64FD3606A32C;
-	Fri,  4 Dec 2026 00:33:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B15721F00A1F;
-	Fri,  4 Dec 2026 00:33:21 +0000 (UTC)
-Message-ID: <cd49bd7a-e76a-4e3f-a4c7-3610cfdb5887@linux-m68k.org>
-Date: Fri, 4 Dec 2026 10:33:17 +1000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C47C9606A322;
+	Fri,  4 Dec 2026 01:58:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C47C9606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Y9dLzmR/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
+	Content-Type; bh=2W8eQI74XkkXQQYSTKs5a/PNDMczJ46tQKll5ZgPIaI=;
+	b=Y9dLzmR/FQp5oGqBz4GgjkenQVeELY680pYie6jwEgqAg84JCyDKAV67jDhTez
+	Wy1WumRdzm7GMgZlPpJFYAaWGl1Lx1NKCWX4Vq3FVrW2JkTzOfEs6aIQiOhqc2c9
+	gpiixk9UMzKOOIevJHMZyARgP+J4OqPa5IRUAqOsrxebU=
+Received: from Ubuntu26.04LTS (unknown [])
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgA3v+Y3HhJrv7wLIw--.52379S2;
+	Fri, 04 Dec 2026 09:58:16 +0800 (CST)
+From: Jiaqi Shi <shijiaqi_develop@163.com>
+To: Vladimir Zapolskiy <vz@kernel.org>,
+	Frank Li <Frank.li@oss.nxp.com>
+Cc: Jiaqi Shi <shijiaqi_develop@163.com>,
+	linux-media@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-staging@lists.linux.dev,
+	slongerbeam@gmail.com,
+	p.zabel@pengutronix.de,
+	mchehab@kernel.org,
+	gregkh@linuxfoundation.org,
+	Frank.Li@nxp.com,
+	kernel@pengutronix.de,
+	festevam@gmail.com
+Subject: Re: [PATCH v9 0/3] media: imx: staging cleanup
+Date: Fri,  4 Dec 2026 09:58:14 +0800
+Message-ID: <20261204015814.907870-1-shijiaqi_develop@163.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <46bf7d8b-04fa-4438-8eb7-0ccc340f4e90@kernel.org>
+References: <20261202171827.867089-1-shijiaqi_develop@163.com> <axB4IN9AfrGH2ivr@SMW015318> <46bf7d8b-04fa-4438-8eb7-0ccc340f4e90@kernel.org>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -38,96 +72,49 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/10] m68k: mcf54415: fix ColdFire edma-related issues
-To: Angelo Dureghello <angelo@kernel-space.org>,
- Jean-Michel Hautbois <jeanmichel.hautbois@yoseli.org>,
- Frank Li <Frank.Li@nxp.com>
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>, Vinod Koul <vkoul@kernel.org>,
- Frank Li <Frank.Li@kernel.org>, linux-m68k@lists.linux-m68k.org,
- linux-kernel@vger.kernel.org, dmaengine@vger.kernel.org, imx@lists.linux.dev
-References: <20261201-wip-ks-stmark2-dma-fix-v1-0-99748ff19937@kernel-space.org>
- <20261202092645.2315294-1-jeanmichel.hautbois@yoseli.org>
- <ca3eb21f-8074-40fe-a1a9-0269ab60ad9b@kernel-space.org>
-Content-Language: en-US
-From: Greg Ungerer <gerg@linux-m68k.org>
-In-Reply-To: <ca3eb21f-8074-40fe-a1a9-0269ab60ad9b@kernel-space.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PCgvCgA3v+Y3HhJrv7wLIw--.52379S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7AF4UtF4kKrWxAr1rWF1xKrg_yoW8XrWrpF
+	W3KwnrKr4kK3WS9w1vyw4jqry3ua1fCFW7u39Fq3y5C3y5Jr1rZr4Sya4vgFy5CrsYgF1S
+	v3Wj9r98XF9ruFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JUpmhrUUUUU=
+X-CM-SenderInfo: xvklyxpdtlsvxhyhz0rs6rljoofrz/xtbCzhj0SGsSHjgCggAA31
 
-Hi Angelo,
+Hi Vladimir,
 
-On 2/12/26 22:12, Angelo Dureghello wrote:
-> Hi Jean-Michel,
-> 
-> regarding dma pool, i contacted you 2 times, personally (june 2026) and on
-> the m68k list, with no answers, was not clear if you wanted to go on with
-> this. I was anyway blocked so had someway to go on to fix edma and dspi,
-> depending on global pool.
-> 
-> Just to be clear, DMA pool and all that is in this patchset is
-> written from scratch, not looking on your job at all.
-> I did it from scratch to understand this global pool area and being able to
-> fix edma, i can keep it locally.
-> 
-> About edma, i missed there was something ongoiung on edma too from your
-> side, sorry for that.
-> 
-> I have no much time now a day except late evening for some development
-> so cannot guarantee any collaboration. Also losing some enthusiasm to be
-> honest.
-> 
-> @Frank Li,
-> edma driver is actually broken due mainly to the issue i pointed in patch 
-> 10/10. Please have a look, an endian swap was missing there. 
-> Please disregard all the rest since there are some overlappings with Jean
-> patches that i missed.
-> You can keep patch 10/10 if you want.
-> 
-> To Greg: please disregard the patchset fully, don't want to overlap on any
-> Jean-Micheal job. Just know that your readX/writeX is ok for me, fix you
-> did on dspi and edma are working,
-> but the fix in 10/10 is needed in edma, unless i missed any recent fix
-> (not rebased from some days). 
+On Thu, Dec 03, 2026 at 02:21:42AM +0200, Vladimir Zapolskiy wrote:
+> I do have an i.MX6 SabreLite board with the OV5640 sensor, and I can
+> ressurect it for testing the series on the weekend. Is it known, if
+> this changeset has been tested on some hardware?
 
-Thanks for your efforts on this. Follow up seems to be that if
-you can you should move forward with this. Maybe a v2 to address
-Frank's comments.
+Thanks, that would be very helpful. To answer directly: no, this has not
+been tested on real hardware.
 
-High level it looks like patches 1 through 6 are m68k specific,
-so would go through the m68knommu git tree. Patches 7 through 10
-should go via the dma maintainers.
+What I did verify:
+- builds on media-committers next; applies cleanly with git am
+- checkpatch.pl --strict is clean
+- local KUnit for the FIM helper and the capture format logic, and
+  vivid/vim2m v4l2-compliance plus streaming in QEMU -- none of which
+  exercise the i.MX CSI/IPU register and DMA paths
 
-Regards
-Greg
+So your board run would cover exactly the gap. A few things that change
+and are worth exercising:
 
+- capture nodes now default to UYVY 640x480 instead of inheriting the
+  sensor format, so width/height must be set explicitly on the video node
+  (the doc examples were updated accordingly)
+- field order: SEQ_TB/SEQ_BT on the source now map to
+  INTERLACED_TB/INTERLACED_BT on the capture node, and the user-visible
+  field is kept while the resolved order is tracked separately
+- controls are no longer inherited to the video node; use the subdev
+  nodes (e.g. ipuX_csiY) as before
+- the FIM controls/event are removed entirely
 
+If you hit anything, the capture format negotiation (capture_validate_fmt
+and __capture_try_fmt) and the CSI/PRP field handling are the most likely
+places. Thanks again.
 
-> Regards,
-> angelo 
-> 
-> 
-> On 12/2/26 10:26, Jean-Michel Hautbois wrote:
->> Hi Angelo,
->>
->> Thanks for picking this up, and sorry for leaving your September question on my global pool thread[1] unanswered.
->>
->> Part of this series overlaps with work I posted earlier, so here are the links for reviewers.
->>
->> Patches 1 to 4 follow what Christoph suggested on that thread: DMA_GLOBAL_POOL filled with dma_init_global_coherent(), rather than arch dma_map_ops. The ACR window that keeps the pool out of the cache is the part I never got right, and I am glad to see it.
->>
->> Patches 8 and 9 fix the same bugs as 3/5 and 4/5 of my dmaengine v3[2], which Frank reviewed in June. I never sent the v4, my fault again.
->>
->> On patch 9, one detail differs. The loop still clears the error with EDMA_CERR_CERR(ch), which masks with GENMASK(4, 0). EDMA_CERR takes a 6-bit channel number (MCF54418RM, Table 19-13), so for channels 32 to 63 the write clears the flag of channel (ch & 31) and leaves the real one set. My 4/5 used EDMA_MASK_CH(ch) for that reason.
->>
->> How would you like to proceed? I can rebase my 3/5 and 4/5 on top of Greg's readX()/writeX() patch and send them as v4, or you can carry them in your series with their tags, whichever is simpler for you and Vinod.
->>
->> [1] https://lore.kernel.org/all/20250121-coldfire-global-pool-v1-0-382a7235c2aa@yoseli.org
->> [2] https://lore.kernel.org/all/20260625-b4-edma-dmaengine-v3-0-44be00ace37d@yoseli.org
->>
->> Thanks,
->> JM
-> 
-> -- Angelo
-> 
+Regards,
+Jiaqi
 
