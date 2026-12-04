@@ -1,64 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796355003;
-	b=j8F89xhJn+05wXwPtzM9rPGP60OE9/AX+n0XbGZkbMyXC6VCUizkCgb7muAiUmydg62T
-	 0TQunSK4C8tAVY8gZLZ4ZIzm7ORIxhHbR7B/30tUnMo23F9nl8p2OdDh+iOhez2rpdoKh
-	 qFmeqTyeHaJ9nnLCShujodzOM14aGia3z7+4ym2lhlNY2B4A3j8rpE2SyhKh25lkTBNmR
-	 P+0qbjA+xEjdj6mkQeyYQhlYQSy/ZgbfxXJKU9rH2MZX/ihVMCkrjqUL7WQvkZoffnwPg
-	 Jld/QmL6xzDhvug/fYlld/0tyP8dHyKoal/H+YBJgO5geKoqIUNYxTr7g/YHll9Bjvg==
+	t=1796360414;
+	b=ykvd2HvDzb/0MMY0S1q9OVxwlXe8HH7M0b0d4ewRO3RUdNbOGTq00scyysXA37B7pd/P
+	 owkQoxwcmURbpvBYarZvDdFEglnj/89Z+jGJe3twoa0QWXlRWHSMhws2QPUHnZApE+h/l
+	 zxabZ3elw2BoVNXhDEpbZOt9kbOygNRae9A1O0zpVjzjlr82p1Hu8idScxbSLlbcgZIwq
+	 akutSxOgikSTrLK5Vk+UyucFx/hEqvLjquSEu7knWubckgd7791t5/+FKPS54OqzpERqY
+	 gSaFNaQZCYA4Dx3UzJ4gFTKyjAONVfxkRNRGkVkTuYPdYTCIK3GN7wMOgJ0mR4dBHsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796355003;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=re1+8k/w9c2T1TdWo40Ug0rwCa909iLW5ZWDCO/rEyw=;
-	b=THX+HD4S+nt4lwRE5xKMieZ1ia4D0F6HEhTBzQXGgAXL5LVpfMQ1VZQ/wmVT6+K1jxQ1
-	 Nw5YqJIwBgVz0Ft9vPIGtd8GwdotYL40C91sn4E5RP7kUbSNdY1YCe4RNCFWUyBfb2p0Y
-	 gMJyVsIvewrcZnkvgqX7ufirLUr119mWpsrq70NWL6Rdn5AJe1ek9lyAFU763vfon9jY+
-	 xP7tMoQpMWTorpRtHck68iGN3kZSmh9mSLHp+40RN+PKVQhwqaGxMT6w2xmE9HMWe2X8d
-	 7bBwyhiUtJ6wET0J99otiWz+TBcphHEPu1yHV+vUQWjT/edPQ8Ks/6caUzm2IOUqt3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796360414;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=/XiP3zYJHxMr++xH8s+RAp+2aHv0LvUiGNFvpXhl3v0=;
+	b=n0CQVWnY3HzXX1kUArmq1cbi7ih+RmhWkOE4czDUwCRUs82/e/CyE/U3AyIWf1p2oGL0
+	 Uco5NIR38RGchZops19P55TDNsq+JlmWCBxpAh2/IfpVakO/b8T153VPuLbHVBIu/nU6z
+	 Gtcuwdt4VdH6j3uUOy0QilxtH/LW6WKpAPpj/6cpagbsv5U3cDGXTPU0AX0piUDuoZC4C
+	 zuE+Jb1qDgo2TTWt2Ki5ijbHLsDRcYMA42OHiI2UzKsaOInPcJ0b6bwwGicv0kvmwTFdI
+	 XYR3k/eB0kPLAX/eu14S5Fhgh/YIgq/xz2KS4ugJLGz/crHsw/cEi//ZfHCEiEXWsDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rtSoTMdv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UH7eNq6i;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A09A606A32C;
-	Fri,  4 Dec 2026 03:30:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94D7A606A33B;
+	Fri,  4 Dec 2026 05:00:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rtSoTMdv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A02281F000CE;
-	Fri,  4 Dec 2026 03:30:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796355003;
-	bh=re1+8k/w9c2T1TdWo40Ug0rwCa909iLW5ZWDCO/rEyw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=rtSoTMdvqAhYk7ha1NCLLiG81CIOvA+WtdL5/T2E+u7mxmW/uI90SpIFYW5qbJR1v
-	 W27e8lquMce/ciepw3ApEcobxLwQQMlKZOC08RVNMsDg8Ox1sqIdDwF0SkZQ8op7Yh
-	 22rK9tulH5O1CBjaLy+2LdFppJUo5dsGuXgTGmgE=
-Date: Thu, 3 Dec 2026 22:12:00 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Cc: Frank Li <Frank.Li@nxp.com>, Sven Peter <sven@kernel.org>,
-	Janne Grunau <j@jannau.net>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Tejas Narendra Joglekar <Tejas.Joglekar@synopsys.com>,
-	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
-	"linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>,
-	"linux-samsung-soc@vger.kernel.org" <linux-samsung-soc@vger.kernel.org>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-	=?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Neal Gompa <neal@gompa.dev>,
-	"asahi@lists.linux.dev" <asahi@lists.linux.dev>,
-	"imx@lists.linux.dev" <imx@lists.linux.dev>,
-	Fabio Estevam <festevam@gmail.com>
-Subject: Re: [PATCH 0/3] usb: dwc3: Let glue drivers override all dwc3
- properties
-Message-ID: <2026120339-urology-thaw-c27f@gregkh>
-References: <cover.1795559405.git.Thinh.Nguyen@synopsys.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UH7eNq6i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 262201F000C2;
+	Fri,  4 Dec 2026 05:00:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796360414;
+	bh=/XiP3zYJHxMr++xH8s+RAp+2aHv0LvUiGNFvpXhl3v0=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=UH7eNq6iC21S5DYHkFBFHRKneIN2Nw5NW8hmUOx8YOpA/Yyhjpbw4Nw3jZKdDUuOX
+	 ze5iFTnAPIa9CbJwWXL7Gb1xK+ZmnvJCG1suL7FWrb3M+Ots3yWue3dqAiG3wu8Mwp
+	 oUAduQLVp207OjR6d/hpssedCNd1qFCT4L9e8fJKgRowRSfAS2aG9a2UduIcOs/119
+	 Ej+zw7ljoPJBx8W4HOvAaPTAIVi5rIoLhQQQG1ag52Jz1jTOks5+l+9D2P4s8bUiX1
+	 6bxvUdS/qOEC+Vn1aeMlVQ/tHlVPlrvobElEokddiuSqhnzxPGAItsA3K8kpSabsab
+	 QbERAX+nXEyDA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C9383924A7A;
+	Fri,  4 Dec 2026 05:00:14 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -68,28 +53,44 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1795559405.git.Thinh.Nguyen@synopsys.com>
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next] net: dsa: tag_netc: improve log printing in
+ netc_rcv()
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179636041264.834438.2818250252962088460.git-patchwork-notify@kernel.org>
+Date: Fri, 04 Dec 2026 05:00:12 +0000
+References: <20261130070919.2250959-1-wei.fang@oss.nxp.com>
+In-Reply-To: <20261130070919.2250959-1-wei.fang@oss.nxp.com>
+To: Wei Fang (OSS) <wei.fang@oss.nxp.com>
+Cc: xiaoning.wang@nxp.com, andrew@lunn.ch, olteanv@gmail.com,
+ davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, wei.fang@nxp.com, imx@lists.linux.dev,
+ netdev@vger.kernel.org
 
-On Tue, Nov 24, 2026 at 10:59:13PM +0000, Thinh Nguyen wrote:
-> struct dwc3_properties duplicates fields of struct dwc3, and glue
-> drivers can only set two of them. Define it from struct dwc3 with
-> struct_group_tagged() and replace the properties value in struct
-> dwc3_probe_data with a fixup_properties() hook. The hook runs after the
-> DT properties are read, so glue drivers can set properties that DT does
-> not provide, or override DT values.
+Hello:
+
+This patch was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
+
+On Mon, 30 Nov 2026 15:09:19 +0800 you wrote:
+> From: Wei Fang <wei.fang@nxp.com>
 > 
-> I used AI tools to help review the code and polish the commit messages.
+> When ENETC VFs are enabled, VFs send some broadcast frames, which are
+> forwarded back to the CPU via the NETC switch. However, the VEPA switch
+> are not currently supported, so these broadcast frames are dropped and
+> a related log is printed. Continuously printing the log is pointless and
+> can be annoying to users, so the log is changed to output only once.
 > 
-> 
-> Thinh Nguyen (3):
->   usb: dwc3: Group glue-overridable properties in struct dwc3
->   usb: dwc3: Move sysdev selection and clamp out of dwc3_get_properties()
->   usb: dwc3: Allow glue drivers to override all dwc3_properties
+> [...]
 
-No longer applies to my usb-testing tree, can you rebase and resend?
+Here is the summary with links:
+  - [net-next] net: dsa: tag_netc: improve log printing in netc_rcv()
+    https://git.kernel.org/netdev/net-next/c/4d1af9c75976
 
-thanks,
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-greg k-h
+
