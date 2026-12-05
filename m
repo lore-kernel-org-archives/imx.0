@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796453773;
-	b=rU+D2mNjg4HMxu7ZeOkkBQvr6Q2StV+V9Rg8rtVaPdaqVxUYMi5AEd8pfZbOkkOs/5VL
-	 dg5kkJAX4DbLBxG+itAuAc0ImN9053wJD81PYTAZMqNnb75OfeODALvlQYiHaOAbXGdqJ
-	 k0sScnOVc2Wyd1c6XvA9E66UeFkv1Fj4kScFot61HKsfYwJvBcuKf3aqjVLmrqwjzUksp
-	 cmYcBkC/e7YqILSO6xrsAVGzgd6XsdeIgxOsqkmyeZlqrUERtO/xkOIlr7Yjz60gHYRwp
-	 Y8/CEOoqFh0UUhml9rjZFrO6zPurA+KB4Yg7LLokXcWyi7zJvhcQ2Vjmw8nt2Q8GJKA==
+	t=1796454676;
+	b=hpDqUdf2gzdQwRORyjoqp+cNNM4PHzmGV3XXmFFbiX0hAAOf2dKhrhnZjOL7p+oUO1Xi
+	 VbIf9qgznmj3/wtEB4i8VpQiR3lowrz9Fwno4zagmUVVBtbuPVgskNTpIlQsyrxgqn+yE
+	 2wJ+t3vU22kwUOwouSBjwd2h9BYiZS8OTMKkxAXmik5NQ6idFYFwCWb99Gm7xen1sVMrS
+	 JVuu76wPsXb/zJUaO8JR/e4eeU1n8q6Um8xb3vkx8jyx/lgoP3UhJo1I+Yb6tSciEoTkc
+	 nR1nLakgcpKgMDYJCHervjNJiFrPgHjIRwif6wnzXR+s9gkb+HyP075NbBD2BQdoy4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796453773;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796454676;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=kMQOaYJVsFNtboECyqcKIzO52itBZvl37J+tr+j6XR8=;
-	b=GcqZv+OUXx871wTbCc417FcZjeGO2SvrgA/tq9NzeoOzwunVpphOojgxpl7wXjFwiQ3a
-	 vu6Bnq6FcdZlUeQl0GF5ZOdy1jeLmdP7MV7MocD5rqhv/YzGrFWaPsnvnn+U0LqGb9oCr
-	 4oDa2vdq+IZgmsXYqake3ZYORVIb6xALmDc/NBdEDjdc++cKJp4iPPkFSnYfYLvF4bqXd
-	 XDEKPVqkdV+goJVaUHjYW4Wtkhljel0zpoLhRsgU8dURNCxlEvoNr7VagAthtjI5Ym1v5
-	 LOIGYrvFOk+ZeYtHMPIEnDTMyvViyPHpA0qWgCK0RtdQngW35QjAkc1x86Wq61RJuCg==
+	bh=2AX3W0N0HqFEGCJhVxauPfRwlkqfBC/hwX7o54CEzKs=;
+	b=DlSqsuERUBQLpnw5PFeqQR0stm2ghQCEHS5g7Gk2Zhj4lzJxpZwTX/Emk6y4y2vOgER6
+	 1/+M3TF8n+Cu2Actyz1Sg1VhZLDzdaImA4ELm1e8vZrUe7tb8XvK2rCk5AGoghYQ2Kgr5
+	 jGB8cTAic+TEwHt1Al9sMcUZYuiIu2YfCnUq1ug8+S3gTevEoiCSZrvr48kjadGWJYZU/
+	 rC06IIh39a6eq9dvWvSpPWV1qt5fjqnUvu+yPpfLgLz9fXMpuP3h77F2X/ZpaBzHQbWZD
+	 aYpNaEd7vAT/p1MJvnYNPEeJgcS+9VG3DxULZ4khDLZJWpd2wEpM8qlkG0nWzvXNXnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jD07qIiF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YlDqEsP3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B962606A32F;
-	Sat,  5 Dec 2026 06:56:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D40D7606A322
+	for <imx@lists.linux.dev>; Sat,  5 Dec 2026 07:11:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jD07qIiF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7FBB1F0092B;
-	Sat,  5 Dec 2026 06:56:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YlDqEsP3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 538A01F0092B;
+	Sat,  5 Dec 2026 07:11:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796453772;
-	bh=kMQOaYJVsFNtboECyqcKIzO52itBZvl37J+tr+j6XR8=;
+	s=k20260515; t=1796454676;
+	bh=2AX3W0N0HqFEGCJhVxauPfRwlkqfBC/hwX7o54CEzKs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jD07qIiF6IBfhFaiQ6tcZrLCC0Mltz/S2WefBE4jeIay5+mFLUvRLKf3WH+3cfkSc
-	 Tindj7nXBoe3ytDqx3Dty1xyiHkc2wfLvEz4biMXnCw92R/RVTqx06lxh0oOFWan90
-	 ucIAJgFbWbU27GN2U9EyLO/upHLotrOR8MZcCt8tYS5fUu9m2b8L833w5Z6t74ey7x
-	 pzspAO1R0uNlDX2j2hiHsNjkBqFMYG/hVyl/Cci3HQLAapdQA/iJvYbTpAcpi/9Uoa
-	 /Mmg5edZrv3dsmfLi4DAyX2a0iwnmsX1nzzTHsQlbvQYAMS3uAduiTfVMPnEzhMr4s
-	 C83IGiw+HJgkw==
-Message-ID: <sashiko-outbox-251164@kernel.org>
+	b=YlDqEsP3dXz3E2lfEfcS3zu20pH3O9skhvAcWbU6yDcHoIlzI3lbKepHMj3NOpxaZ
+	 0BDDuiJwL5Y82a79CvM1QwG8uBRatlVK7X06AFbrywIdVBXz/kUM1LR5YxzSAyM4vI
+	 3N3r44X7/P9eM0shvp/OXFuKqssBLiz1YWyI0arE6mHIpElqh0VyijaA8nh79DKXZc
+	 kWvPQJZVBTkVBrGWonKdLxvtvEJ7QCOB2oCiaXc2LUx7Um5DPEKAe7h6FeWpxxxg/3
+	 tywQcCWdCvKNpcuXlRzviorOl5uJu2ihtEOHsr9IgmP2dfYwcct/5WyCRdE8HwnCSF
+	 E/+d5yRPChDYQ==
+Message-ID: <sashiko-outbox-251200@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/4] mxser: take termios_rwsem in
- mxser_set_serial_info()
+Subject: Re: [PATCH net-next 04/14] net: enetc: decouple FDBT logical config
+ from hardware wire format
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Praneeth Balasubramanian" <praneethb2002@gmail.com>
-Cc: linux-serial@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261205063536.2519566-5-praneethb2002@gmail.com>
-References: <20261205063536.2519566-1-praneethb2002@gmail.com>
- <20261205063536.2519566-5-praneethb2002@gmail.com>
+To: wei.fang@oss.nxp.com
+Cc: imx@lists.linux.dev, Frank.Li@kernel.org
+In-Reply-To: <20261204071410.692071-5-wei.fang@oss.nxp.com>
+References: <20261204071410.692071-1-wei.fang@oss.nxp.com>
+ <20261204071410.692071-5-wei.fang@oss.nxp.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 06:56:12 +0000
+Date: Sat, 05 Dec 2026 07:11:15 +0000
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -63,42 +63,66 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] tty: mxser: missing Fixes trailer on bug-fix commit
+- [Low] net: enetc: ntmp_fdbt_search_port_entry() uses swcbd.size for
+  NTMP_REQ_LEN
 --
 
-commit 44a7f707c343c7759dfecdededbf501d80470e81
-Author: Praneeth Balasubramanian <praneethb2002@gmail.com>
+commit 1eaf3a5180328e94fddc03214caeb25cfcd150d7
+Author: Wei Fang <wei.fang@nxp.com>
 
-> mxser: take termios_rwsem in mxser_set_serial_info()
->
-> mxser_set_serial_info() updates the termios without holding
-> tty->termios_rwsem. It calls tty_encode_baud_rate() which writes c_ispeed
-> and c_ospeed and rewrites the CBAUD bits of c_cflag. It also reads the
-> termios in mxser_change_speed() and mxser_activate().
->
-> A concurrent TCSETS or TCSETS2 on the same tty stores the whole termios
-> under termios_rwsem in tty_set_termios(). The TIOCSSERIAL path takes no
-> termios_rwsem. The two writers can interleave. The whole-struct store can
-> land between the speed stores and leave c_cflag, c_ispeed and c_ospeed
-> disagreeing with each other.
->
-> Take termios_rwsem for write at the top of mxser_set_serial_info().
-> Take it before port->mutex. serial_core takes termios_rwsem before
-> port->mutex in uart_set_info_user() and both lock classes are global. The
-> same order here avoids a lockdep inversion. Nothing inside the critical
-> section takes termios_rwsem itself.
->
-> This was found by an LLM-based audit that checks code against the rules
-> stated in kernel comments.
->
-> Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
+net: enetc: decouple FDBT logical config from hardware wire format
+
+This commit turns struct fdbt_entry_data into a version-agnostic logical
+config, moves the wire structures to ntmp_private.h, and introduces
+ntmp_get_fdbt_ops() with pack/unpack callbacks. It also updates the FDBT
+API and the netc DSA switch driver callers to use the new interface.
+
+> diff --git a/drivers/net/ethernet/freescale/enetc/ntmp.c b/drivers/net/et=
+hernet/freescale/enetc/ntmp.c
+> index 6143e8b5c6b1f..801e4e7bb8314 100644
+> --- a/drivers/net/ethernet/freescale/enetc/ntmp.c
+> +++ b/drivers/net/ethernet/freescale/enetc/ntmp.c
+
+[ ... ]
+
+> @@ -929,20 +989,24 @@ int ntmp_fdbt_search_port_entry(struct ntmp_user *u=
+ser, int port,
+>  	u32 len;
+>  	int err;
+> =20
+> -	swcbd.size =3D sizeof(*req);
+> +	ops =3D ntmp_get_fdbt_ops(version);
+> +	if (!ops)
+> +		return -EOPNOTSUPP;
+> +
+> +	swcbd.size =3D max_t(u32, sizeof(*req), ops->resp_query_len);
+>  	err =3D ntmp_alloc_data_mem(user->dev, &swcbd, (void **)&req);
+>  	if (err)
+>  		return err;
+> =20
+>  	/* Request data */
+> -	ntmp_fill_crd(&req->crd, user->tbl_ver[NTMP_FDBT_ID], 0, 0);
+> -	req->ak.search.resume_eid =3D cpu_to_le32(*resume_entry_id);
+> +	ntmp_fill_crd(&req->crd, version, 0, 0);
+> +	req->ak.search.resume_eid =3D cpu_to_le32(entry->status);
+>  	req->ak.search.cfge.port_bitmap =3D cpu_to_le32(BIT(port));
+>  	/* Match CFGE_DATA[PORT_BITMAP] field */
+>  	req->ak.search.cfge_mc =3D FDBT_CFGE_MC_PORT_BITMAP;
+> =20
+>  	/* Request header */
+> -	len =3D NTMP_LEN(swcbd.size, sizeof(*resp));
+> +	len =3D NTMP_LEN(swcbd.size, ops->resp_query_len);
 
 [Severity: Low]
-This fixes an unlocked tty_encode_baud_rate() call in
-mxser_set_serial_info().  Should this include:
+Should this pass sizeof(*req) instead of swcbd.size as the request length
+to NTMP_LEN()?
 
-  Fixes: 80ff8a805113 ("Char: mxser, add support for CP-114UL")
+Now that swcbd.size is max_t(u32, sizeof(*req), ops->resp_query_len), a
+future FDBT version with a larger query response than struct fdbt_req_qd
+would encode ops->resp_query_len as the request length, causing hardware
+to reject or misparse the search command.  For comparison,
+ntmp_fdbt_add_entry() passes ops->req_ua_len rather than swcbd.size.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205063536.2519=
-566-1-praneethb2002@gmail.com?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204071410.6920=
+71-1-wei.fang@oss.nxp.com?part=3D4
