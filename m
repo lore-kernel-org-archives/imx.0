@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796454676;
-	b=hpDqUdf2gzdQwRORyjoqp+cNNM4PHzmGV3XXmFFbiX0hAAOf2dKhrhnZjOL7p+oUO1Xi
-	 VbIf9qgznmj3/wtEB4i8VpQiR3lowrz9Fwno4zagmUVVBtbuPVgskNTpIlQsyrxgqn+yE
-	 2wJ+t3vU22kwUOwouSBjwd2h9BYiZS8OTMKkxAXmik5NQ6idFYFwCWb99Gm7xen1sVMrS
-	 JVuu76wPsXb/zJUaO8JR/e4eeU1n8q6Um8xb3vkx8jyx/lgoP3UhJo1I+Yb6tSciEoTkc
-	 nR1nLakgcpKgMDYJCHervjNJiFrPgHjIRwif6wnzXR+s9gkb+HyP075NbBD2BQdoy4w==
+	t=1796454677;
+	b=I2cfwLkrRn3ieRBHu3KI+BxqEBTioNWkhrMXzShhGBr9Trvwo2rLZN/DQUxozlbyBJui
+	 Mz4FUxf9a2Q+qMXArTqwBvuIO5B+GM+edlMRsv2ktTiSYI44WPfNXTByETt7Pv4RJPdSW
+	 XEb7CTDJmtoz8G/6BfKIcpxmiX+VQJPzEnQyianrzWWhoZdNJONbynXJhLEckQC1wfG03
+	 XouGS3+Q7vD5MzDU8JyFwtj8gqiv0b+nfKhxMpxOiY77kHV7NcArjuvo1L1IYMNXqvbTE
+	 8Y+AArOk6QX1jhfgmnxeDEj0Jes8p1SgdNfO0KeInoFIgmAoqR3VwXdxFnUbRpKiDCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796454676;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796454677;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=2AX3W0N0HqFEGCJhVxauPfRwlkqfBC/hwX7o54CEzKs=;
-	b=DlSqsuERUBQLpnw5PFeqQR0stm2ghQCEHS5g7Gk2Zhj4lzJxpZwTX/Emk6y4y2vOgER6
-	 1/+M3TF8n+Cu2Actyz1Sg1VhZLDzdaImA4ELm1e8vZrUe7tb8XvK2rCk5AGoghYQ2Kgr5
-	 jGB8cTAic+TEwHt1Al9sMcUZYuiIu2YfCnUq1ug8+S3gTevEoiCSZrvr48kjadGWJYZU/
-	 rC06IIh39a6eq9dvWvSpPWV1qt5fjqnUvu+yPpfLgLz9fXMpuP3h77F2X/ZpaBzHQbWZD
-	 aYpNaEd7vAT/p1MJvnYNPEeJgcS+9VG3DxULZ4khDLZJWpd2wEpM8qlkG0nWzvXNXnQ==
+	bh=y0cm5ZHL3NGmKGXKez2YjaNN2gvgs8PXPrqakbf2WtQ=;
+	b=fu2rH+WliNWCD1BtsYDAKAidiCGxpc//abIBmOwTMwchBwmsVXSigL02bL2a1qqndNaZ
+	 fvKRVRkVsnq71ErlXaAPmTOEErdzBrKb9LdybP1Jo2PdTaK6yE96hY+SirT37sSRuGIFH
+	 6H6qpsk0TyOFf5GE7qXX8DlhH8fRXc5r5vTLUiJgvKKGmDNII7ZuqjbQInaU70Ocujukb
+	 0ml+IQc8rIT/5naq4jArfUtYO8X7VknEbUhQDxyE8523hDoLYui+hDh+rvtvlE5MZbsLt
+	 /Ah48xr6vUzUhvpOrC5otFsCvqAXejmrODOll+8vqTgS6beWNEgwZvv8KgF/1elCOgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YlDqEsP3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lPnJTXmC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D40D7606A322
-	for <imx@lists.linux.dev>; Sat,  5 Dec 2026 07:11:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CDA9606A322
+	for <imx@lists.linux.dev>; Sat,  5 Dec 2026 07:11:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YlDqEsP3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 538A01F0092B;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lPnJTXmC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E12331F00936;
 	Sat,  5 Dec 2026 07:11:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796454676;
-	bh=2AX3W0N0HqFEGCJhVxauPfRwlkqfBC/hwX7o54CEzKs=;
+	s=k20260515; t=1796454677;
+	bh=y0cm5ZHL3NGmKGXKez2YjaNN2gvgs8PXPrqakbf2WtQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YlDqEsP3dXz3E2lfEfcS3zu20pH3O9skhvAcWbU6yDcHoIlzI3lbKepHMj3NOpxaZ
-	 0BDDuiJwL5Y82a79CvM1QwG8uBRatlVK7X06AFbrywIdVBXz/kUM1LR5YxzSAyM4vI
-	 3N3r44X7/P9eM0shvp/OXFuKqssBLiz1YWyI0arE6mHIpElqh0VyijaA8nh79DKXZc
-	 kWvPQJZVBTkVBrGWonKdLxvtvEJ7QCOB2oCiaXc2LUx7Um5DPEKAe7h6FeWpxxxg/3
-	 tywQcCWdCvKNpcuXlRzviorOl5uJu2ihtEOHsr9IgmP2dfYwcct/5WyCRdE8HwnCSF
-	 E/+d5yRPChDYQ==
-Message-ID: <sashiko-outbox-251200@kernel.org>
+	b=lPnJTXmCWN8CyhhInE9MuRhMKdK0yWLOqAPcfUcwsulRw3BlQX2dJ1QUhEpidxuwA
+	 W5AoOu2cjWsIOeOEzJGZyPAs4BGvyMyp74jCpGIerFiPwAuaDxUGL5zNC4R5TtU1OJ
+	 y3KDsr7ifZ6fXWy6dWuYMb0/djGnGUdvUcnGCRpTdSqgV2lL1gWd839Dl20lUUWx+2
+	 7maU2w3KOgtfIA284s+/p0+1nsTBdrd3dWJA1iDG9b9RlP1u+oKZjMkKUV9i9BR5+O
+	 +ik8pMwhXXDAEsTxYxVfuF9f4epd8cmsKJHq0yxjfdxCr6zmoQBbFhNew4QChp+wmi
+	 XWFj//PexE5ig==
+Message-ID: <sashiko-outbox-251201@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next 04/14] net: enetc: decouple FDBT logical config
+Subject: Re: [PATCH net-next 05/14] net: enetc: decouple VFT logical config
  from hardware wire format
 Reply-To: sashiko-reviews@lists.linux.dev
 To: wei.fang@oss.nxp.com
 Cc: imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261204071410.692071-5-wei.fang@oss.nxp.com>
+In-Reply-To: <20261204071410.692071-6-wei.fang@oss.nxp.com>
 References: <20261204071410.692071-1-wei.fang@oss.nxp.com>
- <20261204071410.692071-5-wei.fang@oss.nxp.com>
+ <20261204071410.692071-6-wei.fang@oss.nxp.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 07:11:15 +0000
+Date: Sat, 05 Dec 2026 07:11:16 +0000
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -63,66 +63,93 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] net: enetc: ntmp_fdbt_search_port_entry() uses swcbd.size for
-  NTMP_REQ_LEN
+- [Low] net: enetc: non-const ntmp_vft_update_entry() and incomplete VFT
+  docs
 --
 
-commit 1eaf3a5180328e94fddc03214caeb25cfcd150d7
+commit 98b3d6d9f9e5a1818085f893ecfc16c3af754b3d
 Author: Wei Fang <wei.fang@nxp.com>
 
-net: enetc: decouple FDBT logical config from hardware wire format
+net: enetc: decouple VFT logical config from hardware wire format
 
-This commit turns struct fdbt_entry_data into a version-agnostic logical
-config, moves the wire structures to ntmp_private.h, and introduces
-ntmp_get_fdbt_ops() with pack/unpack callbacks. It also updates the FDBT
-API and the netc DSA switch driver callers to use the new interface.
+This commit introduces a version-agnostic struct vft_entry_data with native
+CPU types, moves the wire format structures into ntmp_private.h, and adds
+vft_ops_v0 pack/unpack callbacks for VFT version 0. It also updates
+ntmp_vft_add_entry() to use NTMP_CMD_AQ and adjusts the NETC switch driver
+callers accordingly.
 
 > diff --git a/drivers/net/ethernet/freescale/enetc/ntmp.c b/drivers/net/et=
 hernet/freescale/enetc/ntmp.c
-> index 6143e8b5c6b1f..801e4e7bb8314 100644
+> index 801e4e7bb8314..9d642dbf5e429 100644
 > --- a/drivers/net/ethernet/freescale/enetc/ntmp.c
 > +++ b/drivers/net/ethernet/freescale/enetc/ntmp.c
 
 [ ... ]
 
-> @@ -929,20 +989,24 @@ int ntmp_fdbt_search_port_entry(struct ntmp_user *u=
-ser, int port,
->  	u32 len;
+> @@ -1245,21 +1309,22 @@ static int ntmp_vft_set_entry(struct ntmp_user *u=
+ser, u16 vid, int cmd,
+>  /**
+>   * ntmp_vft_add_entry - add an entry into the VLAN filter table
+>   * @user: target ntmp_user struct
+> - * @vid: VLAN ID
+> - * @cfge: configuration element data
+> + * @entry: the entry data, entry->vid is the VLAN ID and the configurati=
+on
+> + * element data provides the values
+>   *
+>   * Return: 0 on success, otherwise a negative error code
+>   */
+> -int ntmp_vft_add_entry(struct ntmp_user *user, u16 vid,
+> -		       const struct vft_cfge_data *cfge)
+> +int ntmp_vft_add_entry(struct ntmp_user *user,
+> +		       struct vft_entry_data *entry)
+>  {
 >  	int err;
 > =20
-> -	swcbd.size =3D sizeof(*req);
-> +	ops =3D ntmp_get_fdbt_ops(version);
-> +	if (!ops)
-> +		return -EOPNOTSUPP;
-> +
-> +	swcbd.size =3D max_t(u32, sizeof(*req), ops->resp_query_len);
->  	err =3D ntmp_alloc_data_mem(user->dev, &swcbd, (void **)&req);
+> -	err =3D ntmp_vft_set_entry(user, vid, NTMP_CMD_ADD, cfge);
+> +	err =3D ntmp_vft_set_entry(user, NTMP_CMD_AQ, entry);
 >  	if (err)
->  		return err;
+>  		dev_err(user->dev,
+>  			"Failed to add %s entry, vid: %u, err: %pe\n",
+> -			ntmp_table_name(NTMP_VFT_ID), vid, ERR_PTR(err));
+> +			ntmp_table_name(NTMP_VFT_ID), entry->vid,
+> +			ERR_PTR(err));
 > =20
->  	/* Request data */
-> -	ntmp_fill_crd(&req->crd, user->tbl_ver[NTMP_FDBT_ID], 0, 0);
-> -	req->ak.search.resume_eid =3D cpu_to_le32(*resume_entry_id);
-> +	ntmp_fill_crd(&req->crd, version, 0, 0);
-> +	req->ak.search.resume_eid =3D cpu_to_le32(entry->status);
->  	req->ak.search.cfge.port_bitmap =3D cpu_to_le32(BIT(port));
->  	/* Match CFGE_DATA[PORT_BITMAP] field */
->  	req->ak.search.cfge_mc =3D FDBT_CFGE_MC_PORT_BITMAP;
-> =20
->  	/* Request header */
-> -	len =3D NTMP_LEN(swcbd.size, sizeof(*resp));
-> +	len =3D NTMP_LEN(swcbd.size, ops->resp_query_len);
+>  	return err;
+>  }
+> @@ -1269,21 +1334,22 @@ EXPORT_SYMBOL_GPL(ntmp_vft_add_entry);
+>   * ntmp_vft_update_entry - update the configuration element data of the
+>   * specified VLAN filter entry
+>   * @user: target ntmp_user struct
+> - * @vid: VLAN ID
+> - * @cfge: configuration element data
+> + * @entry: the entry data, entry->vid selects the VLAN filter entry and
+> + * the configuration element data provides the new values
+>   *
+>   * Return: 0 on success, otherwise a negative error code
+>   */
+> -int ntmp_vft_update_entry(struct ntmp_user *user, u16 vid,
+> -			  const struct vft_cfge_data *cfge)
+> +int ntmp_vft_update_entry(struct ntmp_user *user,
+> +			  struct vft_entry_data *entry)
 
 [Severity: Low]
-Should this pass sizeof(*req) instead of swcbd.size as the request length
-to NTMP_LEN()?
+Can ntmp_vft_update_entry() keep const on its entry parameter (here and in
+include/linux/fsl/ntmp.h)?  Unlike ntmp_vft_add_entry(), it only reads *ent=
+ry,
+and sibling update helpers such as ntmp_fdbt_update_entry() and
+ntmp_ett_update_entry() take a const pointer; this remains non-const even
+after commit "net: enetc: add a generic helper to add an NTMP entry by key"
+splits the add and update paths.
 
-Now that swcbd.size is max_t(u32, sizeof(*req), ops->resp_query_len), a
-future FDBT version with a larger query response than struct fdbt_req_qd
-would encode ops->resp_query_len as the request length, causing hardware
-to reject or misparse the search command.  For comparison,
-ntmp_fdbt_add_entry() passes ops->req_ua_len rather than swcbd.size.
+Also, the kernel-doc for ntmp_vft_add_entry() does not mention that hardware
+writes the assigned entry ID back into entry->entry_id via NTMP_CMD_AQ,
+unlike ntmp_ipft_add_entry() and ntmp_fdbt_add_entry().
+
+Finally, the commit message says vft_ops_v0 holds the buffer size and a
+pack() callback, omitting struct vft_resp_query, resp_query_len, and
+ntmp_vft_unpack_v0().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204071410.6920=
-71-1-wei.fang@oss.nxp.com?part=3D4
+71-1-wei.fang@oss.nxp.com?part=3D5
