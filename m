@@ -1,55 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.86.107.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796593438;
-	b=Yx144v1h8eA39kFW+XsWxK0cGN93fuTcSVs29PMu9Vud7bt/oEBy+lPaptpnys91zQT1
-	 k3BmyDit2cezRO0KRG8GenCyiPmxkwSvy33V+JbGoB0yCx5Fww4ZYAH2mfNLPNxbZtmwY
-	 MWvuyJss80Ub1EXbZRp6YjRpIweto+3E/u+VgWehOe5UE8cSCPF9sW8D2WK+8RTJNhFvH
-	 Wc7dA6VKknkl4QPlo8JKbQi0HbGaL1gP/c3Rw52s40XV52poC6sRlHIhxYI+GiJBLg2va
-	 wbdy1wxgrAs31MnBorqcWCZ4rpMwNHgtzoFFKf9zfBiE0vS275SDl2CYl638oGiuRAQ==
+	t=1796594790;
+	b=g0IR9oVCAnsG+S3CCv1cDUBPNFwGST39UTS/jCo/s1bnvdN+9crs8Y3+E+3/Enc117D0
+	 H448vpbEOI9rHKXvi+XFlSSBNmyxN7oPsRbrMQBqJj9G4bmjGC+tCg1+D2P1BLElVftOr
+	 lAlUWrm2gS0pP5AM6ca2nOTDZZDj2McTX5vuMohALtxyJlyuu/dtiG3dT2WW0826ZVDJ0
+	 5wSCiRKUwLuwE0TIHDl9enCeEavO95v1lAmDKjPp5O95LgvM223zUqiDKIRtm/3kjpvNG
+	 K1wzlB22UXFgMJfZZ20ldh80e8WxUo9zj4uBAbU/o45SS7EPJ36ipSK5Cf4XjxdQR0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796593438;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=1hEPIb8B/W0abrQvKDT0g8UcoydjepY4Epzjeo+6NSk=;
-	b=bL1oHAxgC1dU/ArUYNwx1NqWxWJ4/xujztO6I6+whGR2MDLLgwfOSO7fgg9gZ1/RwaDs
-	 amwOm7H3PkbLTBYpUUZF3LeXASQ/y5tmYuadJBZmOzd0EXKnmkST+FkSvR3YyYPy1p4Cj
-	 XFufNASy5sS+rAoibf6djyyQYZgDntLT3sam8gVRQsQ5GQF9gmVuKqwJ70btjtUM1bZh8
-	 +cmoeE8D+ml4kTclhsuunjvDpFP73JgmjRwd0ht/MEGc6P/t6SwxBRzeOUFxPqAC5LEES
-	 wPWIiFERRU+5MR47as+lT38YCPhfyuAXt+wuZpaK5elucEEcr82tJZrzRLSPfK/IxJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796594790;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=pmODhlxOy8lFIML62i2wPmWFsehjns5tXSke+kUlBbQ=;
+	b=s+rjbtQtEhDVX6jm9SEgdfHvlOXpWhdEINmJdmihQDKK+ocsMGF+IodrDJyQoYPy8G3B
+	 NOUe+PAiEh99ksbrq7/He4KcDOoAD9g1c++XDFZ6wkBGwK1f7IYyJi5ePvfD+zvyizrQa
+	 EK95OM129B1HMkbOytsUv+EsvzayNHhPlJdCu+qDOH1mDfBggnXvkzKa+NA4N9QyqMaTY
+	 XZOgtzAebsckyblSKTmRoLhLe9E2VTIOPhSzxVec9EwYXYRWBKpTrRaNeW6jDJoY3W8Mw
+	 59ZRaAubnaRzjPgX9EuTqKwOcVD19TW4Woqq0Z8Sb8jG4rweh3B8Zptaa2pHlegUn/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rendec.net;
-	spf=pass smtp.mailfrom=rendec.net;
-	dkim=pass header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=ingnJ4LX;
-	arc=none smtp.remote-ip=80.86.107.70
-Received: from mail.mindbit.ro (xs1.mindbit.ro [80.86.107.70])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kyLdaH1J;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32C8A606A335
-	for <imx@lists.linux.dev>; Sun,  6 Dec 2026 21:43:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32C8A606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=rendec.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rendec.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F85F606A31F
+	for <imx@lists.linux.dev>; Sun,  6 Dec 2026 22:06:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=ingnJ4LX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=rendec.net;
-	s=default; t=1796593436;
-	bh=owrhaiDE0BW7TaFhO2JO6Zqn3Hteefm3qViYfbxdHAU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=ingnJ4LXESH1/UHA0yK5SDLsBe4AGJMJ0t73cH/plmz7H6jKD1MyGHFnAvIKFAarv
-	 X2KDodaDakYaUEcn4TilDAWb1kwcuotiSGrOiji5Reml8Cn8jvoP23310it9GUJUQT
-	 +VXitymHu3jilWeJiiJISHUpPikHy9z5zU45f5qWIC5EyOArsBZwvJpOkOnKDBH3bD
-	 Z9PZzJjGrI2Cvun2Or+QR48FhKp48A5HwY4M16/jL54F+mzZhdVJ9WCrbur3+TbhzV
-	 3GwS8O00ybCD50DHUa5JCQK8fej0dGbc1ufk/nONRJ3BWWJEHQyhgAHsyX0wZmN8DJ
-	 S2db3IOEnpi1w==
-Received: from dog.kanata.rendec.net (pool-174-112-193-187.cpe.net.cable.rogers.com [174.112.193.187])
-	by mail.mindbit.ro (Postfix) with ESMTPSA id 6C4C21C03EC;
-	Sun, 06 Dec 2026 23:43:54 +0200 (EET)
-From: Radu Rendec <radu@rendec.net>
-Date: Sun, 06 Dec 2026 16:43:07 -0500
-Subject: [PATCH 5/5] irqchip/stm32mp-exti: Use
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kyLdaH1J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E4AE1F0092B;
+	Sun,  6 Dec 2026 22:06:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796594790;
+	bh=pmODhlxOy8lFIML62i2wPmWFsehjns5tXSke+kUlBbQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=kyLdaH1JackUUlGobbsWnMWhV+jGtroCZWPBC9N8JT8QAAi1nTNJf+15AuMYyPFMW
+	 NdJpU6vL5Yn4mtbNXKl9o59TeXxk6zZYNNMDtgX0rA5hTN0/EmKODqevVqb+sxhunT
+	 VT1uXArO+3GMbDchDTWAyutvRIJsw31YedrJ7C+tdTU97lUUErOg0NymziVd82Mm9p
+	 HwkbAfb62L9izjwbpCwtQHgtffH7oHBmfd3vhk8u/9H8WuReo11FSNG2fmAPtO/QYG
+	 5gYmvdgNQ1mF9dwgio45EAv/D/N4ESojWw8xoggs66witW1k1Nr2QfjbDRqz9V9E1o
+	 3uh3GPQVXo4wQ==
+Message-ID: <sashiko-outbox-252944@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 5/5] irqchip/stm32mp-exti: Use
  devm_irq_domain_create_hierarchy()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Radu Rendec" <radu@rendec.net>
+Cc: imx@lists.linux.dev, Frank.Li@kernel.org
+In-Reply-To: <20261206-irq-rm-mappings-v1-5-47f61a6ef487@rendec.net>
+References: <20261206-irq-rm-mappings-v1-0-47f61a6ef487@rendec.net>
+ <20261206-irq-rm-mappings-v1-5-47f61a6ef487@rendec.net>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 06 Dec 2026 22:06:29 +0000
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -58,83 +60,158 @@ List-Subscribe: <mailto:imx+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261206-irq-rm-mappings-v1-5-47f61a6ef487@rendec.net>
-References: <20261206-irq-rm-mappings-v1-0-47f61a6ef487@rendec.net>
-In-Reply-To: <20261206-irq-rm-mappings-v1-0-47f61a6ef487@rendec.net>
-To: Thomas Gleixner <tglx@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
- Zhipeng Wang <zhipeng.wang_1@nxp.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Fabien Dessenne <fabien.dessenne@st.com>, Marc Zyngier <maz@kernel.org>
-Cc: linux-kernel@vger.kernel.org, imx@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, 
- linux-stm32@st-md-mailman.stormreply.com, Radu Rendec <radu@rendec.net>
-X-Mailer: b4 0.14.2
 
-Use the new devres-managed sibling of irq_domain_create_hierarchy() and
-avoid calling devm_add_action_or_reset() and implementing a devres
-action handler that just wraps irq_domain_remove().
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] irqchip/stm32mp-exti: unsafe IRQ_DOMAIN_FLAG_RM_MAPPINGS on
+  parent domain
+- [Medium] genirq: irq_domain_remove() disposes mappings before
+  unlinking domain
+- [Medium] genirq/irqdomain: TOCTOU race in
+  irq_domain_dispose_mappings()
+- [Medium] irqchip/stm32mp-exti: UAF freeing active hierarchical IRQs on
+  domain removal
+--
 
-While at it, pass a domain flag to have the irq mappings disposed of
-automatically on domain removal. Failing to dispose of any active irq
-mappings before removing the domain leaves behind dangling pointers to
-the removed domain structure, as irq_domain_remove() makes no internal
-checks (and this behavior is documented).
+commit 42b3692aff3ff11a59219961d92f4ffc160d1a9e
+Author: Radu Rendec <radu@rendec.net>
 
-Signed-off-by: Radu Rendec <radu@rendec.net>
-Fixes: cfbf9e497094 ("irqchip/stm32: Use a platform driver for stm32mp1-exti device")
----
- drivers/irqchip/irq-stm32mp-exti.c | 18 +++++-------------
- 1 file changed, 5 insertions(+), 13 deletions(-)
+irqchip/stm32mp-exti: Use devm_irq_domain_create_hierarchy()
 
-diff --git a/drivers/irqchip/irq-stm32mp-exti.c b/drivers/irqchip/irq-stm32mp-exti.c
-index a19e91fbd0100f8b230aaab0292f2bdaf497545a..9f50657780e649d51fbd623657eb482f0f30e1e5 100644
---- a/drivers/irqchip/irq-stm32mp-exti.c
-+++ b/drivers/irqchip/irq-stm32mp-exti.c
-@@ -611,13 +611,6 @@ static void stm32mp_exti_check_rif(struct stm32mp_exti_host_data *host_data)
- 	}
- }
- 
--static void stm32mp_exti_remove_irq(void *data)
--{
--	struct irq_domain *domain = data;
--
--	irq_domain_remove(domain);
--}
--
- static int stm32mp_exti_probe(struct platform_device *pdev)
- {
- 	const struct stm32mp_exti_drv_data *drv_data;
-@@ -681,17 +674,16 @@ static int stm32mp_exti_probe(struct platform_device *pdev)
- 		return -EINVAL;
- 	}
- 
--	domain = irq_domain_create_hierarchy(parent_domain, 0, drv_data->bank_nr * IRQS_PER_BANK,
--					     dev_fwnode(dev), &stm32mp_exti_domain_ops, host_data);
-+	domain = devm_irq_domain_create_hierarchy(dev, parent_domain,
-+						  IRQ_DOMAIN_FLAG_RM_MAPPINGS,
-+						  drv_data->bank_nr * IRQS_PER_BANK,
-+						  dev_fwnode(dev), &stm32mp_exti_domain_ops,
-+						  host_data);
- 	if (!domain) {
- 		dev_err(dev, "Could not register exti domain\n");
- 		return -ENOMEM;
- 	}
- 
--	ret = devm_add_action_or_reset(dev, stm32mp_exti_remove_irq, domain);
--	if (ret)
--		return ret;
--
- 	host_data->dt_has_irqs_desc = of_property_present(np, "interrupts-extended");
- 
- 	return 0;
+This commit converts stm32mp_exti_probe() to
+devm_irq_domain_create_hierarchy() and passes IRQ_DOMAIN_FLAG_RM_MAPPINGS
+so mapped IRQs are disposed of automatically on domain removal.
 
--- 
-2.47.3
+> diff --git a/drivers/irqchip/irq-stm32mp-exti.c b/drivers/irqchip/irq-stm=
+32mp-exti.c
+> index a19e91fbd0100..9f50657780e64 100644
+> --- a/drivers/irqchip/irq-stm32mp-exti.c
+> +++ b/drivers/irqchip/irq-stm32mp-exti.c
 
+[ ... ]
+
+> @@ -681,17 +674,16 @@ static int stm32mp_exti_probe(struct platform_devic=
+e *pdev)
+>  		return -EINVAL;
+>  	}
+> =20
+> -	domain =3D irq_domain_create_hierarchy(parent_domain, 0, drv_data->bank=
+_nr * IRQS_PER_BANK,
+> -					     dev_fwnode(dev), &stm32mp_exti_domain_ops, host_data);
+> +	domain =3D devm_irq_domain_create_hierarchy(dev, parent_domain,
+> +						  IRQ_DOMAIN_FLAG_RM_MAPPINGS,
+> +						  drv_data->bank_nr * IRQS_PER_BANK,
+> +						  dev_fwnode(dev), &stm32mp_exti_domain_ops,
+> +						  host_data);
+
+[Severity: High]
+Is IRQ_DOMAIN_FLAG_RM_MAPPINGS safe on stm32mp_exti when it serves as the
+parent hierarchical domain for pinctrl-stm32?
+
+stm32_gpiolib_register_bank() creates unmanaged child bank->domain
+hierarchies on top of exti with devm-allocated bank as host_data, and
+pinctrl-stm32 does not remove them on unbind.  When pinctrl-stm32 is
+unbound before stm32mp_exti, device_unbind_cleanup() frees bank and clears
+drvdata.  Unbinding stm32mp_exti then runs irq_domain_dispose_mappings()
+-> irq_dispose_mapping(), which resolves the outermost bank->domain and
+invokes stm32_gpio_domain_free():
+
+drivers/pinctrl/stm32/pinctrl-stm32.c:stm32_gpio_domain_free() {
+	struct stm32_gpio_bank *bank =3D d->host_data;
+	struct stm32_pinctrl *pctl =3D dev_get_drvdata(bank->gpio_chip.parent);
+	...
+	spin_lock_irqsave(&pctl->irqmux_lock, flags);
+
+That causes a slab use-after-free on bank and a NULL pointer dereference on
+pctl (or a jump into unmapped module text if pinctrl-stm32 was unloaded).
+
+If stm32mp_exti is unbound directly while pinctrl-stm32 and GPIO consumers
+remain bound (since fw_devlink does not parse interrupt-parent or
+st,syscfg), irq_domain_free_irqs() instead frees active irq_desc
+descriptors underneath live handlers and leaves bank->domain->parent
+dangling.
+
+[Severity: Medium]
+Can enabling IRQ_DOMAIN_FLAG_RM_MAPPINGS here race with concurrent domain
+lookups because irq_domain_remove() disposes of mappings before unlinking
+the domain?
+
+In commit "genirq/irqdomain: Add flag to dispose of all irq mappings on
+remove", irq_domain_remove() runs irq_domain_dispose_mappings() before
+taking irq_domain_mutex and calling list_del(&domain->link).  Because
+irq_domain_dispose_mappings() sleeps in synchronize_irq() per mapped
+hierarchical IRQ while the domain is still published, a concurrent lookup
+(for instance from pinctrl-stm32, which has no fw_devlink to exti) can
+create a new mapping on an already-scanned hwirq right before
+irq_domain_free() frees the domain:
+
+CPU0                                  CPU1
+irq_domain_remove()
+  irq_domain_dispose_mappings()
+    /* scans past hwirq 0, sleeps
+     * in synchronize_irq() */
+                                      of_irq_get()
+                                        irq_find_matching_fwspec()
+                                        /* finds domain on list */
+                                        /* maps hwirq 0 -> domain */
+  mutex_lock(&irq_domain_mutex)
+  list_del(&domain->link)
+  mutex_unlock(&irq_domain_mutex)
+  irq_domain_free(domain)
+                                      /* later IRQ op on hwirq 0 */
+                                      irq_data->domain  <-- use-after-free
+
+Unlinking the domain from irq_domain_list and resetting irq_default_domain
+under irq_domain_mutex before calling irq_domain_dispose_mappings() would
+close this window.
+
+[Severity: Medium]
+Does irq_domain_dispose_mappings() have a TOCTOU race with concurrent
+irq_dispose_mapping() calls on hierarchical domains?
+
+irq_domain_dispose_mappings() passes the unpinned virq returned by
+irq_find_mapping() directly to irq_dispose_mapping() ->
+irq_domain_free_irqs().  Because irq_domain_free_irqs() validates
+irq_get_irq_data(virq) before locking domain->root->mutex and calls
+irq_domain_free_irq_data() after unlocking it, a concurrent consumer
+teardown (such as wilc_sdio_probe() error unwind on a GPIO IRQ, which is
+not unbound by fw_devlink) can erase virq from sparse_irqs in between:
+
+CPU0                                  CPU1
+irq_domain_dispose_mappings()
+  virq =3D irq_find_mapping(d, hwirq)
+  irq_dispose_mapping(virq)
+    irq_domain_free_irqs(virq, 1)
+      data =3D irq_get_irq_data(virq)
+      mutex_lock(&d->root->mutex)
+      /* blocks */                    irq_dispose_mapping(virq)
+                                        irq_domain_free_irqs(virq, 1)
+                                          /* removes & frees desc */
+      /* acquires & drops mutex */
+      irq_domain_free_irq_data(virq)
+        irq_data =3D irq_get_irq_data()
+        irq_data->parent_data         <-- NULL pointer dereference
+
+Depending on timing, this can also double-free the parent_data chain or
+tear down an unrelated domain's newly reallocated virq.
+
+[Severity: Medium]
+Can freeing hierarchical mappings in irq_domain_dispose_mappings() cause a
+use-after-free on struct irq_desc in active threaded IRQ handlers?
+
+irq_domain_free_irqs() calls irq_free_descs() -> free_desc(), which deletes
+virq from sparse_irqs and drops the sole reference to schedule RCU
+kfree(desc) without checking desc->action or stopping action->thread.
+irq_thread() caches a raw struct irq_desc pointer without holding a
+reference, and synchronize_irq() only waits for desc->threads_active to
+reach zero without stopping the kthread.
+
+If stm32mp_exti is unbound while a threaded IRQ consumer is still active
+(such as a gpiolib-cdev edge-event consumer or rtc-stm32 with
+fw_devlink=3Doff), irq_thread() can dereference the freed desc in
+wake_threads_waitq() or irq_thread_check_affinity(), while leaking
+struct irqaction and leaving an orphaned kthread.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-irq-rm-map=
+pings-v1-0-47f61a6ef487@rendec.net?part=3D5
