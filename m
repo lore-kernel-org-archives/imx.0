@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796594806;
-	b=g/OmwiHUjhXfkGDo4TxGA/QXB7lD5yOHvTpuCt2CChZwY38YTFRaRaXLOc6ecI0ZwjI+
-	 YHoBklYI249QxzDzgcz/M+jxUnQCgoTm3qzZfmB+tQFlK68WjeP+AQgtTkgfA55qo4UdJ
-	 qOj11dYiK8AZzgBNWWi0nTPkMS0pNR613nYCRjtrK16g1UWlEg+7Wk0U0jRbnEjOQAsph
-	 +lfynI0nV4OCnT5xJwwN4lOQgIXmOYmucfg9SHTNJcEIlODybyQAhwX3bgWvvbRcDTRAQ
-	 0ffzk2DhYd+I8ghDi9Gk72cdyZzwXHBbf5gw9A9UPOQndwhpjKupes7xDXyv9NRgsHw==
+	t=1796594811;
+	b=tvRIYvA9//D/2dbZHQETaEMrmhkfizQHwXaBw2pwLgTcqq6AaMi35J6IsOlmhKA2kpS6
+	 AeP03EfZpb3m6+dwCahbalXV4MFXGkalOfVUEt0mqb5d6RkAiJBIvsthTTwBj7r2do4Ix
+	 72zVUe6hwDkOdEWTlLISl4JKv4+tsHw3wg/emNYX9JFFj8PPx6jJBJX1BFzjYGp5Vio55
+	 1UqkjvMp18yOio1nHqxOKRzaYzsPbeU26C0cB6Xx/21GCa/qb06obIsougrBcgAHZHGDE
+	 ewtM3Ee7Xe3lclocuzXWP6IpM0FugWWAQPWkRU1adAbYaOJwLx8RHwZYMsEaIqXSOQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796594806;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796594811;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=L5FfRyiZxQfI+Xi44Rp1cWjCSUirrtGjcWrrQhcSz/w=;
-	b=r4hvTDqKQ0Rwf7rTIGNXae65TrPJkZxmpwKzxVKepCCzNbZbUwTduUS6QljnghoOldzf
-	 fa2suPMQroXJfPmZ6iHLdudcpRaW7O2VoaVY8UaM/HRjBP4FRLBHw7Cb0AqkLD0Vj5Rv1
-	 xISQf484ZkPQb2ABsuLruXgAqq0wjh4FD8oR+7d6e0gV+T/1lYqwJhmDqM5XrJrGLhjZc
-	 2CoM9lGvjdEGf9QzqzUAuo+MA6Ri2/xhvldu4BcFFV5sexmcM4mRynlfhzvttM7lHKRcQ
-	 fO+Ne/Di1RXl8jmWWU09NXkRa0cU9hCOdpaFq6CXAYQ3MUccjRJYVk2DhTLMnE5Rz6Q==
+	bh=h46gx38BgmE1h/YyX9iR5m9OpsBe6nExBSOIsNHi3lE=;
+	b=q6Wg3lLCLEk7eVln/S5SOlbIvXG/PGoMvomf3oHz04m2YpbUYuxsJ6JMeUVr3Bm9zGYk
+	 JYjPmKadvK4rlE+yTJp5zTNYaEPGyvIkgp94JAgn6YIC7IZGQaD+9J8xJxi+4jGWTPUNy
+	 WE6Uzwl8jhLmgEDM38T30ZHaTly5kG5CMEP3E1xqXs2PGHHlo+CMNLCLIBipCTsWw+zoD
+	 JcLNBffTtz2XQEYLwQYUvY6mpx9NKq3+9lFHc9EltGxA7J/8OAu8J8Tj5ICTzzgFFBG0I
+	 J7Ty3WQfor5j55OCQEGLP15jmdAUf0zeUhuYdkuvNR9Ly98ohu9Abey2PI4lx/jJ5TA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="EQ8/EhtK";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WIwagfZ5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F6C1606A31F
-	for <imx@lists.linux.dev>; Sun,  6 Dec 2026 22:06:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CD89606A31F
+	for <imx@lists.linux.dev>; Sun,  6 Dec 2026 22:06:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EQ8/EhtK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EF771F0093B;
-	Sun,  6 Dec 2026 22:06:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WIwagfZ5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17A061F0092B;
+	Sun,  6 Dec 2026 22:06:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796594805;
-	bh=L5FfRyiZxQfI+Xi44Rp1cWjCSUirrtGjcWrrQhcSz/w=;
+	s=k20260515; t=1796594811;
+	bh=h46gx38BgmE1h/YyX9iR5m9OpsBe6nExBSOIsNHi3lE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EQ8/EhtKDikNl2kBaXCtgd9v8Uvf+G8lgwLTiTeJXkEM8WyA3UqtMhxE8UUA4cEu0
-	 aPBGZM42CkBT9FL86PB9U/mi8v5CWF3khhO6UNDXnqMfDS6V0H75p2dxzC1bRpZ1G9
-	 qpGfF6ktWM2PbCFnteXWBpL8a0V+JV31Afy/IrCs7iHg3nzf68XFI+LzeVVtVeb/hx
-	 ZHDHBf91US5bx7WEOtouqN9I3CdXNgixAGFkfQPg/ykmUKHhm2ODcnGHicPiEFV18I
-	 q9SjKJAAotq5iRNlI3wR4nYVu2nWvay1vNLRDtb4yhk411qwCeGFXlYrRQUrEo0bti
-	 UOnNSmqbf2/MQ==
-Message-ID: <sashiko-outbox-252945@kernel.org>
+	b=WIwagfZ5J7nCvxSZLJK0F5KS5eGCzQDSHC7TjUF/iZul49YAbM/e9loMXuPlYQSNP
+	 jqseYPqB5XZzmPa8PJsxdsHf78QG86I+Y4NiefkAApu79DtnoWJhrV1ieC3bqncwly
+	 QHlz96XoyOgeVTX2o3ljPNt7nnNwW5zvpBXUAdvbaBwHE4yW2s8YZTBx2bsnM+T/9o
+	 0z9/eHAvUBHaxPYZIDfteCI3GaF3U5Ql3qjHsVCsjCSJevL/Ippa8b9MkmaJphUSIk
+	 uRgaPAk8CFyCFppQ/v951+6zl2fLzPcQUwy+r/SrZ9FimDkLkTEyi8Bqh9g4XeOOlX
+	 k171Z8tR50gxg==
+Message-ID: <sashiko-outbox-252946@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/5] genirq/irqdomain: Add flag to dispose of all irq
- mappings on remove
+Subject: Re: [PATCH 2/5] irqchip/imx-irqsteer: Use the implicit irq mapping
+ disposal on remove
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Radu Rendec" <radu@rendec.net>
 Cc: imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261206-irq-rm-mappings-v1-1-47f61a6ef487@rendec.net>
+In-Reply-To: <20261206-irq-rm-mappings-v1-2-47f61a6ef487@rendec.net>
 References: <20261206-irq-rm-mappings-v1-0-47f61a6ef487@rendec.net>
- <20261206-irq-rm-mappings-v1-1-47f61a6ef487@rendec.net>
+ <20261206-irq-rm-mappings-v1-2-47f61a6ef487@rendec.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 22:06:45 +0000
+Date: Sun, 06 Dec 2026 22:06:50 +0000
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -61,147 +61,116 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] genirq/irqdomain: irq_domain_remove() disposes mappings
-  before domain->exit()
-- [Medium] genirq/irqdomain: irq_domain_remove() disposes mappings
-  before unpublishing
-- [Medium] genirq/irqdomain: TOCTOU race in
-  irq_domain_dispose_mappings() lookup/dispose
-- [Low] genirq: missing IRQ_DOMAIN_FLAG_RM_MAPPINGS entry in
-  irqdomain_flags[]
+- [Medium] irqchip/imx-irqsteer: pm_runtime_put_noidle() runs before
+  child IRQ disposal
+- [Low] irqchip/imx-irqsteer: data race on domain->flags in
+  imx_irqsteer_probe()
+It also noticed 1 related pre-existing issue this patch does not
+introduce:
+- [High] irqchip/imx-irqsteer: unhandled zero mapped IRQs in
+  imx_irqsteer_probe() [1]
 --
 
-commit 697b1f57114dc7b254f29040eefc91b7195fff36
+commit 7e35bdc926f01f31b0d06577085983655d5da0fd
 Author: Radu Rendec <radu@rendec.net>
 
-genirq/irqdomain: Add flag to dispose of all irq mappings on remove
+irqchip/imx-irqsteer: Use the implicit irq mapping disposal on remove
 
-This commit introduces the IRQ_DOMAIN_FLAG_RM_MAPPINGS domain flag and
-disposes of all linear domain IRQ mappings at the start of
-irq_domain_remove() when the flag is set.
+This commit sets IRQ_DOMAIN_FLAG_RM_MAPPINGS on the irqsteer IRQ domain
+in imx_irqsteer_probe() and removes the open-coded child IRQ mapping
+disposal loop from imx_irqsteer_remove().
 
-> diff --git a/include/linux/irqdomain.h b/include/linux/irqdomain.h
-> index d8caafcecceba..6774a8d542b0f 100644
-> --- a/include/linux/irqdomain.h
-> +++ b/include/linux/irqdomain.h
-> @@ -236,6 +236,9 @@ enum {
->  	/* IRQ domain requires parent fwnode matching */
->  	IRQ_DOMAIN_FLAG_FWNODE_PARENT	=3D (1 << 12),
-> =20
-> +	/* Irq domain must dispose of all irq mappings when removed */
-> +	IRQ_DOMAIN_FLAG_RM_MAPPINGS	=3D (1 << 13),
-> +
->  	/*
->  	 * Flags starting from IRQ_DOMAIN_FLAG_NONCORE are reserved
->  	 * for implementation specific purposes and ignored by the
+> diff --git a/drivers/irqchip/irq-imx-irqsteer.c b/drivers/irqchip/irq-imx=
+-irqsteer.c
+> index d005edf1d80e7..09800267dbce2 100644
+> --- a/drivers/irqchip/irq-imx-irqsteer.c
+> +++ b/drivers/irqchip/irq-imx-irqsteer.c
+> @@ -252,6 +252,7 @@ static int imx_irqsteer_probe(struct platform_device =
+*pdev)
+>  		dev_err(&pdev->dev, "failed to create IRQ domain\n");
+>  		return -ENOMEM;
+>  	}
+> +	data->domain->flags |=3D IRQ_DOMAIN_FLAG_RM_MAPPINGS;
 
 [Severity: Low]
-Should IRQ_DOMAIN_FLAG_RM_MAPPINGS also be added to irqdomain_flags[] in
-kernel/irq/irqdomain.c?  Without it, irq_domain_debug_show_one() only
-shows bit 13 in the hex mask under /sys/kernel/debug/irq/domains/<name>
-instead of decoding the flag name.
+Can setting data->domain->flags here race with concurrent readers?
 
-> diff --git a/kernel/irq/irqdomain.c b/kernel/irq/irqdomain.c
-> index 4fdcb6df53065..7b5e36296c129 100644
-> --- a/kernel/irq/irqdomain.c
-> +++ b/kernel/irq/irqdomain.c
-> @@ -390,16 +390,51 @@ struct irq_domain *irq_domain_instantiate(const str=
-uct irq_domain_info *info)
+devm_irq_domain_create_linear() publishes the domain via
+__irq_domain_publish() before returning, exposing it on irq_domain_list
+and in debugfs.  A concurrent caller of irq_create_fwspec_mapping() or a
+debugfs reader in irq_domain_debug_show_one() performs unlocked plain
+reads of domain->flags, creating a KCSAN-detectable data race with this
+plain read-modify-write.
 
-[ ... ]
+Passing IRQ_DOMAIN_FLAG_RM_MAPPINGS through struct irq_domain_info to
+devm_irq_domain_instantiate() would set the flag before the domain is
+published.
 
-> +static void irq_domain_dispose_mappings(struct irq_domain *domain)
-> +{
+>  	irq_domain_set_pm_device(data->domain, &pdev->dev);
+> =20
+>  	for (i =3D 0; i < data->irq_count; i++) {
 
-[ ... ]
+[Severity: High]
+This problem wasn't introduced by this patch, but can this loop [1]
+let imx_irqsteer_probe() succeed when zero parent IRQs are mapped?
 
-> +	if (WARN_ON(!domain->revmap_size || domain->hwirq_max >=3D ~0U))
-> +		return;
-> +
-> +	for (irq_hw_number_t hwirq =3D 0; hwirq < domain->hwirq_max; hwirq++)
-> +		irq_dispose_mapping(irq_find_mapping(domain, hwirq));
-> +}
+If irq_of_parse_and_map() returns 0 on the first iteration because the
+parent interrupt controller has not probed yet or the devicetree lacks
+valid parent interrupts, the loop breaks and probe still returns 0.  The
+IRQ domain is then registered with no chained handlers attached, leaving
+child interrupts silently unserviced.
 
-[Severity: Medium]
-Can this unlocked lookup and disposal race with a consumer calling
-irq_dispose_mapping() on the same virq?
-
-irq_find_mapping() drops rcu_read_lock() before returning virq, and
-irq_dispose_mapping() reads irq_data->domain before taking
-domain->root->mutex:
-
-CPU0                                  CPU1
-irq_domain_dispose_mappings()
-  virq =3D irq_find_mapping(...)
-  irq_dispose_mapping(virq)
-    irq_data =3D irq_get_irq_data(virq)
-                                      irq_dispose_mapping(virq)
-                                        irq_domain_disassociate(...)
-                                        irq_free_desc(virq)
-    irq_domain_disassociate(...)
-      /* warns and returns early */
-    irq_free_desc(virq)
-      free_desc(virq)
-        desc =3D irq_to_desc(virq)      /* NULL */
-        irq_remove_debugfs_entry(desc)  <-- NULL pointer dereference
-
-If virq is freed and reallocated to an unrelated domain before CPU0 enters
-irq_dispose_mapping(), CPU0 will instead tear down that unrelated domain's
-mapping.  Doing the lookup and disassociation under domain->root->mutex
-and freeing virq only when this domain still owns the mapping would avoid
-both races.
-
-[ ... ]
-
->  void irq_domain_remove(struct irq_domain *domain)
->  {
-> +	if (domain->flags & IRQ_DOMAIN_FLAG_RM_MAPPINGS)
-> +		irq_domain_dispose_mappings(domain);
-> +
->  	if (domain->exit)
->  		domain->exit(domain);
+> @@ -290,9 +291,6 @@ static void imx_irqsteer_remove(struct platform_devic=
+e *pdev)
+>  		irq_dispose_mapping(irqsteer_data->irq[i]);
+>  	}
+> =20
+> -	for (unsigned int hwirq =3D 0; hwirq < irqsteer_data->reg_num * 32; hwi=
+rq++)
+> -		irq_dispose_mapping(irq_find_mapping(irqsteer_data->domain, hwirq));
+> -
+>  	if (ret >=3D 0)
+>  		pm_runtime_put_noidle(&pdev->dev);
+>  }
 
 [Severity: Medium]
-Should domain->exit() run before irq_domain_dispose_mappings()?
+Does deferring child IRQ disposal to devm_irq_domain_remove() allow
+ipg_clk to be disabled twice during unbind?
 
-Drivers using devm_irq_domain_instantiate() such as lan966x-oic and
-qe_ports_ic detach their parent chained handler in domain->exit().
-Disposing child mappings first calls irq_set_chip_and_handler(irq, NULL,
-NULL), which sets desc->irq_data.chip to &no_irq_chip before
-__irq_do_set_handler() runs, causing mask_ack_irq() to be skipped.
+Previously, imx_irqsteer_remove() disposed all child IRQ mappings while
+pm_runtime_resume_and_get() still pinned the runtime PM usage count.
+Now pm_runtime_put_noidle() drops the usage count to 0 before
+devres_release_all() disposes the mappings, while runtime PM is still
+enabled and child IRQ descriptors remain live:
 
-Active child interrupts are left unmasked while the parent chained handler
-is still attached, so an asserted level-triggered line can storm and
-livelock the CPU before domain->exit() runs.  Calling domain->exit() first
-reverses __irq_domain_instantiate() and quiesces the parent interrupt.
+CPU0                                CPU1 / kworker
+imx_irqsteer_remove()
+  pm_runtime_put_noidle()
+                                    disable_irq()
+                                      imx_irqsteer_irq_bus_lock()
+                                        pm_runtime_get_sync()
+                                      imx_irqsteer_irq_bus_sync_unlock()
+                                        pm_runtime_put_autosuspend()
+                                    pm_runtime_work()
+                                      imx_irqsteer_suspend()
+                                        clk_disable(ipg_clk)
+devres_release_all()
+  devm_irq_domain_remove()
+    irq_domain_dispose_mappings()
+  pm_runtime_disable_action()
+  devm_clk_release()
+    clk_disable_unprepare(ipg_clk)  <-- unbalanced clk_disable()
 
-[Severity: Medium]
-Can concurrent callers create new mappings on domain while
-irq_domain_dispose_mappings() is running, leaving a dangling
-irq_data->domain pointer?
+Because use_autosuspend is never enabled on this device,
+pm_runtime_put_autosuspend() queues an immediate runtime suspend.
+imx_irqsteer_suspend() then drops ipg_clk's enable count to 0 before
+devm_clk_release() calls clk_disable_unprepare(), triggering an
+unbalanced clock disable warning in clk_core_disable().
 
-irq_domain_remove() disposes mappings before taking irq_domain_mutex to
-unlink domain from irq_domain_list and clear irq_default_domain:
-
-CPU0                                  CPU1
-irq_domain_remove()
-  irq_domain_dispose_mappings()
-    /* visits hwirq 0 */
-                                      irq_create_fwspec_mapping()
-                                        domain =3D fwspec_to_domain(...)
-                                        /* maps hwirq 0 on domain */
-  mutex_lock(&irq_domain_mutex)
-  list_del(&domain->link)
-  mutex_unlock(&irq_domain_mutex)
-  irq_domain_free(domain)             /* frees domain */
-                                      irq_dispose_mapping(virq)
-                                        irq_data->domain  <-- use-after-free
-
-Unpublishing domain from debugfs, irq_domain_list, and irq_default_domain
-under irq_domain_mutex before disposing mappings closes this lookup window.
+[1] https://sashiko.dev/#/bug/linux-abc11afc-ed41-41b7-b628-82536ab4bba1
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-irq-rm-map=
-pings-v1-0-47f61a6ef487@rendec.net?part=3D1
+pings-v1-0-47f61a6ef487@rendec.net?part=3D2
