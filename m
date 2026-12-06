@@ -1,132 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.86.107.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796579574;
-	b=D4Nj9YyPYZAQl38OZItxh1iAl8v8N1LUE6MoqvLQx+OL92NVlrsZRj6UnQ2j/Jl4U8b9
-	 aSEMuU3BMvEiK/EgmkATYit2HnwXtpiRvgMmdUkiKyuZj+2JSpJmxKDje+ki+tgN2ihAM
-	 mb3bcycBGQcHstsXjRAIo3K3dii4PQan5tWARfIjpsk/Jzqj30lu3NA5msDjrKewsNgGe
-	 Y0sREVvrenSFo6JeOuEPMFaTAjhvbhtPC2zqZSjbhkMgrAPKZ7sk4ja9X45rbmx7X96N4
-	 RSlCuHLEichQHqeAKG+UG9YL3y1IP1NrY7K3L4QqbJ+tynvdcmn/H5226Z4PPHHtbWQ==
+	t=1796593428;
+	b=UO1DK8AkvU1A6IJqiRiDqYt41S+eCpsP56ou+YJ87jPNcZygs1x8dPBqb+aK5mK2E52O
+	 rhTnkwqceVAjJer0wJO+LAG0L4JVxDg/6PnD7ocSjAnmxtoyluyK+7AUHXvbCb1JiK3Cm
+	 x59PL4QfDTcXQD76ztwRxSxUniKrxmHcG2vi81b4KFY/WujvtBi66SfJNHydSreJhibu4
+	 PfseBNvKFyrOE3vKL6uAQBcizAcqk2x+okdoGUxF6whlfY4oOU7Biv5v/raGlt06p9CDU
+	 lRvSQ9PnJgYnDsY8G9NWZE+phKcXVZRQrUZD7Mys4xOD5ENaOVqHJscdfPh4bJ2Myqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796579574;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=L4yCxeNs4lYeTURo7G3TkjmRoE6TrWOWh8muLGMfhe0=;
-	b=RX1cw3YxqMca3Ph2a6AydSDMb1RHoe9QCORnvsUdnplAhJpCsrtuie4GnOmIl+fzuN/3
-	 dSYvRxcxK8buuBrsUJV2XqU2eV9a6ITIjd2/9twPabElsFKvEXI4oEQY+yT6yVyZNc0Jv
-	 SYF8w3I903qrZ+Q6UavzY2Yk0oSLWHqklhuh01/j/kGxitnzqQGwj49HYvFmk9b3Xi5jl
-	 DQ2+FnUHg8lbm9Lvc2P6ovRlXGDSZ5HfVbVScnI4UgzFwotHAi0COTQJPqrfmj9Rypvbo
-	 waSW1VgIXT6ngvi9k4xN30WfTAy8cazOTFvIWuNSQUhPqKNczR9PZ3g+uk/WWSgOnuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796593428;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=y5V6ySlPZwUMosd8mht/P5Tn1vxpod41a8XkofVBpmw=;
+	b=uibZFNd8GK7oz2VIxJXGfO4C4OnzEEn8pNznmqHRq7XR4jjELhhLaXXvHyUP91IGOLGs
+	 +gnTeEFEAO7BV8ntcqWBeyYmXg8OJxtwh507ESh9bFFPKei8t4msZVEXg5oMtksaPKLo+
+	 LajUlRdOFsUPy1skkVSYdUYsxWpwt2mbP7tIpbGw/2HGkMSaIA4SUyiv9h1CCPzAWHi/T
+	 7fBwPDfaawozOlHy3Zv7o9YfGAAYEGg+Ql3HBnkz68PAzG0ToE1J+MeLqNFKlC/CApTw5
+	 DCb65Iy2E7EsPU92joVyCvpyG8Lv9oyEKe9nIbmHayXAQmvLbxclYPfEHUAiHir/kIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9hd5fW0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=rendec.net;
+	spf=pass smtp.mailfrom=rendec.net;
+	dkim=pass header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=ZUgIcZHV;
+	arc=none smtp.remote-ip=80.86.107.70
+Received: from mail.mindbit.ro (xs1.mindbit.ro [80.86.107.70])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED0B1606A31F;
-	Sun,  6 Dec 2026 17:52:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 260B5606A31F
+	for <imx@lists.linux.dev>; Sun,  6 Dec 2026 21:43:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 260B5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=rendec.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rendec.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9hd5fW0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7F2F1F0093B;
-	Sun,  6 Dec 2026 17:52:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796579573;
-	bh=L4yCxeNs4lYeTURo7G3TkjmRoE6TrWOWh8muLGMfhe0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y9hd5fW0B//1VLuwDDBU7Q7B5dTaNW1+vlczwnoYVIDfxQjZeStJYPkhtormeHDfo
-	 2RdbDAwQAFnbIdyAkP0XLYHQCIjJbNyjCHcU4yxPwD9a56PfGcfFA8WiFFKbKZ8OYV
-	 rIXh4Ia6Ss0WbHRrYjPISglTuVP1xAHsH5SnCTBrgKJ85FYryfYemH76uu9D/8aFOM
-	 EPHFKnB84asGNLQVujXbeuACBIGhtOYVvMh8ELlZRXCxw6LRLRB3g7S2O+McOpMLit
-	 Kl4DNP3Qx45ELzKxPzvc6QocrUAgxYc73dMssSfwlybWpljNg4zUS4bZp0ScsIIUzi
-	 cFitDdbObGoEw==
-From: Danilo Krummrich <dakr@kernel.org>
-To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-Cc: Danilo Krummrich <dakr@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Alex Williamson <alex@shazbot.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Gary Guo <gary@garyguo.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Michael Kelley <mhklinux@outlook.com>,
-	linux-doc@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-spi@vger.kernel.org,
-	Bjorn Andersson <andersson@kernel.org>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>,
-	linux-remoteproc@vger.kernel.org,
-	Eric Farman <farman@linux.ibm.com>,
-	Matthew Rosato <mjrosato@linux.ibm.com>,
-	Halil Pasic <pasic@linux.ibm.com>,
-	Vineeth Vijayan <vneethv@linux.ibm.com>,
-	Peter Oberparleiter <oberpar@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Tony Krowiak <akrowiak@linux.ibm.com>,
-	Jason Herne <jjherne@linux.ibm.com>,
-	Harald Freudenberger <freude@linux.ibm.com>,
-	Holger Dengler <dengler@linux.ibm.com>,
-	linux-s390@vger.kernel.org,
-	kvm@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Ioana Ciornei <ioana.ciornei@nxp.com>,
-	Longfang Liu <liulongfang@huawei.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Yishai Hadas <yishaih@nvidia.com>,
-	Shameer Kolothum <skolothumtho@nvidia.com>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Julian Ruess <julianr@linux.ibm.com>,
-	Ankit Agrawal <ankita@nvidia.com>,
-	Brett Creeley <brett.creeley@amd.com>,
-	Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
-	=?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
-	Eric Auger <eric.auger@redhat.com>,
-	Mostafa Saleh <smostafa@google.com>,
-	Pranjal Shrivastava <praan@google.com>,
-	Simon Song <xinmengs@nvidia.com>,
-	qat-linux@intel.com,
-	virtualization@lists.linux.dev,
-	intel-xe@lists.freedesktop.org,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	"Michael S . Tsirkin" <mst@redhat.com>,
-	linux-hyperv@vger.kernel.org,
-	Abel Vesa <abelvesa@kernel.org>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	linux-clk@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>
-Subject: Re: [PATCH v3 00/11] driver core: Disable driver overriding by default
-Date: Sun,  6 Dec 2026 18:52:33 +0100
-Message-ID: <20261206175233.600437-1-dakr@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
-References: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
-X-Patch-Reply: applied
+	dkim=pass (2048-bit key) header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=ZUgIcZHV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=rendec.net;
+	s=default; t=1796593424;
+	bh=nmIjoHcqyqfmgTOpoll8acQQJbmh1xfAdPtnzpt1MF0=;
+	h=From:Subject:Date:To:Cc:From;
+	b=ZUgIcZHVJdByiEGo72ljtCiEMmuTzYgR/9X2CLOrhWLZxSyg1oMoMWzgx+IWofH/4
+	 quHBmGNJQJWNKSFn3KyFU/9NTtJ5BDIr3JYStxhgdWQhVytZZPrhN7udvOuRPep7Q0
+	 4vz6ATQFMZ57TOc2Kb+4CozrwMIJkBAIhdsxjbVfXYv0rkNKR91jZDaKbgCnqTw830
+	 pC7VHzNIpGFnrDFArWvHbhbFIN143QtCUE2oIIQZJ8ZfLLiu3Ss0DJ06WlHSLkJl2N
+	 XGyTxTecx+Gn7MBahKKEwcmMkVn29onnqFymohQFpNhwoea/2JvdKNVBgVoZaV0xpr
+	 NKgNE3L37dpOA==
+Received: from dog.kanata.rendec.net (pool-174-112-193-187.cpe.net.cable.rogers.com [174.112.193.187])
+	by mail.mindbit.ro (Postfix) with ESMTPSA id 754451C00FA;
+	Sun, 06 Dec 2026 23:43:42 +0200 (EET)
+From: Radu Rendec <radu@rendec.net>
+Subject: [PATCH 0/5] genirq/irqdomain: Dispose of irq mappings
+ automatically on domain removal
+Date: Sun, 06 Dec 2026 16:43:02 -0500
+Message-Id: <20261206-irq-rm-mappings-v1-0-47f61a6ef487@rendec.net>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -136,45 +60,69 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAObWFWsC/x3MPQqAMAxA4atIZgNtBEWvIg7+pDWDtaYgQvHuF
+ sdveC9DYhVOMFQZlG9JcoYCW1ew7nPwjLIVAxlqLZkWRS/UA485Rgk+oWm6fiXXdGQXKFVUdvL
+ 8x3F63w+YN1TBYQAAAA==
+X-Change-ID: 20261206-irq-rm-mappings-0379c2f3721b
+To: Thomas Gleixner <tglx@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+ Zhipeng Wang <zhipeng.wang_1@nxp.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Fabien Dessenne <fabien.dessenne@st.com>, Marc Zyngier <maz@kernel.org>
+Cc: linux-kernel@vger.kernel.org, imx@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org, 
+ linux-stm32@st-md-mailman.stormreply.com, Radu Rendec <radu@rendec.net>
+X-Mailer: b4 0.14.2
 
-On Fri,  4 Dec 2026 11:47:18 +0100, Uwe Kleine-König wrote:
-> [PATCH v3 00/11] driver core: Disable driver overriding by default
+irq_domain_remove() does not check for outstanding irq mappings, so any
+mapping left behind becomes a dangling pointer to the freed domain
+structure and is a prime candidate for a use-after-free. The API
+documents this: the caller must dispose of all mappings before removing
+the domain. In practice this has led to drivers open-coding the same
+remove() pattern - iterate over all hwirqs and call
+irq_dispose_mapping(irq_find_mapping()) for each - which is duplicated
+code at best, and a silent crash waiting to happen at worst when a
+driver gets it wrong or forgets (e.g. stm32mp-exti, patched by patch 5).
 
-Applied, thanks!
+Address this by adding a new core domain flag, IRQ_DOMAIN_FLAG_RM_MAPPINGS,
+which makes irq_domain_remove() dispose of all irq mappings automatically.
+The flag is checked in irq_domain_remove() itself rather than by creating
+new devm variants of every domain allocation helper, since the devm helpers
+already funnel through irq_domain_remove() and adding parallel APIs would
+bloat rather than clean up the code. Automatic disposal currently works
+only for linear domains; the core WARNs and skips otherwise (tree domain
+iteration would require locking domain->root->mutex, which is already
+taken downstream of irq_dispose_mapping()).
 
-  Branch: driver-core-testing
-  Tree:   git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
+With the flag in place, convert the drivers that open-code the disposal,
+and add devm_irq_domain_create_hierarchy() so hierarchical domains tied
+to a device lifetime no longer need a hand-rolled devm action wrapper.
 
-[1/11] driver core: Disable driver overriding by default
-      commit: 9472d33e3998
+Signed-off-by: Radu Rendec <radu@rendec.net>
+---
+Radu Rendec (5):
+      genirq/irqdomain: Add flag to dispose of all irq mappings on remove
+      irqchip/imx-irqsteer: Use the implicit irq mapping disposal on remove
+      irqchip/ts4800: Use the implicit irq mapping disposal on remove
+      genirq/irqdomain: Add devm_irq_domain_create_hierarchy()
+      irqchip/stm32mp-exti: Use devm_irq_domain_create_hierarchy()
 
-      [ Fix minor checkpatch.pl warning. - Danilo ]
+ drivers/irqchip/irq-imx-irqsteer.c |  4 +---
+ drivers/irqchip/irq-stm32mp-exti.c | 18 +++++-----------
+ drivers/irqchip/irq-ts4800.c       |  7 ++----
+ include/linux/irqdomain.h          | 44 ++++++++++++++++++++++++++++++++++++++
+ kernel/irq/irqdomain.c             | 41 ++++++++++++++++++++++++++++++++---
+ 5 files changed, 90 insertions(+), 24 deletions(-)
+---
+base-commit: 645e24b8905ef7548201ab8262def82a3434d466
+change-id: 20261206-irq-rm-mappings-0379c2f3721b
 
-[2/11] spi: spidev: Allow untainted use of driver_override
-      commit: 86906ece7c8c
-[3/11] remoteproc: Allow untainted use of driver_override
-      commit: 0593bda788bb
-[4/11] s390/vfio: Allow untainted use of driver_override
-      commit: 590d09489cb3
-[5/11] s390/cio: Allow untainted use of driver_override
-      commit: d3793d6151b5
-[6/11] PCI: Allow untainted driver_override for PCI stub drivers
-      commit: 843169b87ed0
-[7/11] vfio: Allow untainted use of driver_override
-      commit: 17e95515140c
-[8/11] uio: Allow untainted use of driver_override
-      commit: f171b3002c24
-[9/11] clk: imx: scu: Allow untainted use of driver_override
-      commit: 253a46337e85
-[10/11] slimbus: qcom-ngd-ctrl: Allow untainted use of driver_override
-      commit: bb17fcdd19af
-[11/11] ASoC: samsung: i2s: Allow untainted use of driver_override
-      commit: e573003a3710
+Best regards,
+-- 
+Radu Rendec <radu@rendec.net>
 
-The patches will appear in the next linux-next integration (typically within 24
-hours on weekdays).
-
-The patches are in the driver-core-testing branch and will be promoted to
-driver-core-next after validation.
