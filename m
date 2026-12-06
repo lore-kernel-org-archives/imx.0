@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.86.107.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796593433;
-	b=S98gnysQCbn+EfeFuhK1KaiNxxSs0xr3gD6PE44qR54tCut6KqyZeK7Etio7iEwcmkew
-	 +bu46iWqwp0P3AHw6eYbkGKCGxPPwd8WG+TLyyVRhSNBaYeli/kaTeb/hVqyCV2EHqR5B
-	 HvFgaVccyQBHQQhCKJY00dUBAux1YF8LyRlhu2vL8HQ9O5t4Q/XC92wL4GsEbJn4ARN7J
-	 0+dOq15USVB8TeGbZ/SezX8LZdvQpu1U87hmD+44T3dn1OL36xDTjJ6OjzsfQb9BiTBKM
-	 yVppRURJzv5VNwbiZqcOqVFm3w3UIvJaPI9g+K5e7n5iiDvxDhJ/QtehzhSIARX7mJQ==
+	t=1796593436;
+	b=JL0RIOaEnF4+prbD8MY2SCpKWdALW2is17E38CDsbXPrEy9an14xZ7n1xfbhrruLnvPb
+	 PkYhpVsVNCU9LnTrvopkRfyth3UJ0VJXF5iFrz+1lT5tkN7dzsDsUoMh0fU5s8047TWH3
+	 v6FQsmcnecz+3fpUfOF+ce7cJ72Szu2oyIE0tvgDbmOKfYJyyx1zr2M0JxB8NgdlwP3Ik
+	 GGZJYuB4zeZb94/DhPajK4wzMyFf9JSBulXW50cgbWCNPzQsyfQQuOrrhWCdAWVcJ2rbc
+	 CYWRRXqQyVr7Oxexq8wJ/djXx/JsZy9pWEiuxoOwAwTPGtMUGvEcwhxe+E+AWYXV2Ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796593433;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796593436;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=TxEPgJFI9mx1uk6oL8uL6Lq6ytGitlJeTkkklcU6oXc=;
-	b=d+y9BCwQX56Ov6pG156BsZO9zcMWJQUhGTLM7Vo19FCoDyDAE7+/i3nIxqKEglOk778L
-	 Cuemodms0w7W6PWarehMC5SSsKCdcs90x8rKXwk4ZkMyD2EG1GqjZZ8SbjBFh0LQFfe44
-	 BqNhJmKqEQoNqwN5PkHEC8PS/b0rrZrd36eBEOD7Bk5dHhPXAAu3fnruxWBuvuyhlh8fn
-	 kZWJjRcv46GTMjZuZ9DrElT+k6QaUIHfEvkZvctNTceFLYr7Dgrzh+yy7CQUwAMBmbfS2
-	 BjLlqOFTLrX16myvj1fDpn9yna/D5DnxJpbDxdRcB145a7CCkqTVcT6saoGWViEKhwA==
+	bh=RYtSxadwLD3EGnBgAY/gh7sbUubes0/ac/AhwoGRH5Q=;
+	b=rqJd2TspiqWm4WsX801GvUovCM2OBZmrykJIsRSKZzqjUeZmKjXXin7ds1FY9ia2DBn9
+	 vTtrrd1xP7C+1tdApzDC0G0VKx/Y24uvsFDaxBr5AVSEfNhcJuJlYE8ybOjW/kQo9cLQl
+	 Zi0v3wvVMvu93VQgA50cD0Xdw8byfUcMZlh8H5vgWhgzW+bDvugVdT2xS1LpGlLw0bmhX
+	 nu+ttlV4/pyKLbNbGimGqCQOFioOxhRLR97ni4tywtU7SO0gVyLiQVGtkuBQPocrTcX9u
+	 4OBAlDXPEVvZTJoXDaFZY7tffru1EvLu28ao2n7eTPVrQB3LIlJoc4lx1aY+rgjbXSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rendec.net;
 	spf=pass smtp.mailfrom=rendec.net;
-	dkim=pass header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=oKtqGzit;
+	dkim=pass header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=pKItp0cU;
 	arc=none smtp.remote-ip=80.86.107.70
 Received: from mail.mindbit.ro (xs1.mindbit.ro [80.86.107.70])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C514606A33A
-	for <imx@lists.linux.dev>; Sun,  6 Dec 2026 21:43:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C514606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2227606A68C
+	for <imx@lists.linux.dev>; Sun,  6 Dec 2026 21:43:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2227606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=rendec.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rendec.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=oKtqGzit
+	dkim=pass (2048-bit key) header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=pKItp0cU
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=rendec.net;
-	s=default; t=1796593431;
-	bh=8opAHv6j17wCxoKI0sO1feeYF+Db4IaHSerIMZvKJhA=;
+	s=default; t=1796593434;
+	bh=52+r98OoknYtl6iBxkUOoJlgtq6G8sxxbO0+lsS9TBk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=oKtqGzitl4tGZYg2deNTccZxVwAEwMMNHP6IRvITQPuRPJ+rWCpXuMR38pMGlISCC
-	 c3ycb8NQcnJPHrjydx5s+f5d/qh8izak0GeXLR/h7w1cULV4TFnbcKHQGXeaLcSvQw
-	 3icuOgIpTp3C7QxD716JDMexKewdw9aO2v6PV+mfAgfS6nB2BhcW/S4mr0BbX+ioHR
-	 mpL2wVf2tgSm2R6i0tVuy69liaDPbM56l241Fi64juf75tcUMgchxu5JiXBNL71W80
-	 DdWI6B4W3b2x5G7YrzcwK5jRTabWJb+PlnfX6xF0nEZupmcuG9jlVkkNETy+zvj2tn
-	 9xkFY7f/F4ysQ==
+	b=pKItp0cUacI1a35/SQppNvBVwxbmJYihev1Fk7rQ5EWHg3sdkzNzH9WwS5RdHAgdE
+	 IHkUrupBYqLx0FboPLiVyDiJAKWr4sujqTHy/mixCsA5jEQMsZC3BlIImY4IQupjIM
+	 YCVkgt+hZvbMga3g0vzR5avIcjcxEgFZ3n658zjmErG2Mcxy+10zJ/GHAs+HWnnRHe
+	 D2RsGUIpDqET7hMQHVKIAQtu7eYLmyzOJAMrUsVZI2SnzjCzCsmwfZUsEIJhj5ZhWC
+	 6bifh5jvfyOiqek4hEtKbwdYDwKriaAmiQjT7T0An7kPujGl7VRbOL4tRewOB/QjMH
+	 HFRTcAzb9xj/w==
 Received: from dog.kanata.rendec.net (pool-174-112-193-187.cpe.net.cable.rogers.com [174.112.193.187])
-	by mail.mindbit.ro (Postfix) with ESMTPSA id A7D361C0638;
-	Sun, 06 Dec 2026 23:43:49 +0200 (EET)
+	by mail.mindbit.ro (Postfix) with ESMTPSA id 108ED1C00FA;
+	Sun, 06 Dec 2026 23:43:51 +0200 (EET)
 From: Radu Rendec <radu@rendec.net>
-Date: Sun, 06 Dec 2026 16:43:05 -0500
-Subject: [PATCH 3/5] irqchip/ts4800: Use the implicit irq mapping disposal
- on remove
+Date: Sun, 06 Dec 2026 16:43:06 -0500
+Subject: [PATCH 4/5] genirq/irqdomain: Add
+ devm_irq_domain_create_hierarchy()
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -61,7 +61,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261206-irq-rm-mappings-v1-3-47f61a6ef487@rendec.net>
+Message-Id: <20261206-irq-rm-mappings-v1-4-47f61a6ef487@rendec.net>
 References: <20261206-irq-rm-mappings-v1-0-47f61a6ef487@rendec.net>
 In-Reply-To: <20261206-irq-rm-mappings-v1-0-47f61a6ef487@rendec.net>
 To: Thomas Gleixner <tglx@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
@@ -77,42 +77,74 @@ Cc: linux-kernel@vger.kernel.org, imx@lists.linux.dev,
  linux-stm32@st-md-mailman.stormreply.com, Radu Rendec <radu@rendec.net>
 X-Mailer: b4 0.14.2
 
-irq_domain_remove() can dispose of the active irq mappings automatically
-if a specific domain flag is set; use that instead of open-coding the
-irq mapping disposal.
+irq_domain_create_hierarchy() has no devres-managed counterpart, so a
+driver that wants a hierarchical domain tied to the device lifetime has
+to open-code an irq_domain_info and call devm_irq_domain_instantiate()
+directly or use devm_add_action_or_reset() and implement a callback.
+
+Add devm_irq_domain_create_hierarchy() as the devres-managed sibling of
+irq_domain_create_hierarchy(): it builds the same hierarchical
+irq_domain_info and hands it to devm_irq_domain_instantiate(), so the
+domain is removed when the owning device is unbound. The return
+convention matches irq_domain_create_hierarchy() (NULL on failure).
 
 Signed-off-by: Radu Rendec <radu@rendec.net>
 ---
- drivers/irqchip/irq-ts4800.c | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ include/linux/irqdomain.h | 41 +++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
 
-diff --git a/drivers/irqchip/irq-ts4800.c b/drivers/irqchip/irq-ts4800.c
-index af4b40feb5e6cbc4d3a76a9d236ab3ed7b1f8807..630487849d5411af369099b8e671712e56b491f4 100644
---- a/drivers/irqchip/irq-ts4800.c
-+++ b/drivers/irqchip/irq-ts4800.c
-@@ -129,6 +129,8 @@ static int ts4800_ic_probe(struct platform_device *pdev)
- 		return -ENOMEM;
- 	}
+diff --git a/include/linux/irqdomain.h b/include/linux/irqdomain.h
+index 6774a8d542b0fa50201cf7f5582667e5a25042c3..290f76352b985ff789f2ae7f7421087252b48110 100644
+--- a/include/linux/irqdomain.h
++++ b/include/linux/irqdomain.h
+@@ -638,6 +638,47 @@ static inline struct irq_domain *irq_domain_create_hierarchy(struct irq_domain *
+ 	return IS_ERR(d) ? NULL : d;
+ }
  
-+	data->domain->flags |= IRQ_DOMAIN_FLAG_RM_MAPPINGS;
++/**
++ * devm_irq_domain_create_hierarchy - Add a irqdomain into the hierarchy
++ *                                    and tie it to a device lifetime.
++ * @dev:	Device that owns the domain. The domain is removed via devres
++ *		when the device is unbound.
++ * @parent:	Parent irq domain to associate with the new domain
++ * @flags:	Irq domain flags associated to the domain
++ * @size:	Size of the domain. See below
++ * @fwnode:	Optional fwnode of the interrupt controller
++ * @ops:	Pointer to the interrupt domain callbacks
++ * @host_data:	Controller private data pointer
++ *
++ * If @size is 0 a tree domain is created, otherwise a linear domain.
++ *
++ * If successful the parent is associated to the new domain and the
++ * domain flags are set.
++ *
++ * Returns: A pointer to IRQ domain, or %NULL on failure.
++ */
++static inline struct irq_domain *devm_irq_domain_create_hierarchy(struct device *dev,
++								  struct irq_domain *parent,
++								  unsigned int flags,
++								  unsigned int size,
++								  struct fwnode_handle *fwnode,
++								  const struct irq_domain_ops *ops,
++								  void *host_data)
++{
++	const struct irq_domain_info info = {
++		.fwnode		= fwnode,
++		.size		= size,
++		.hwirq_max	= size ? : ~0U,
++		.ops		= ops,
++		.host_data	= host_data,
++		.domain_flags	= flags,
++		.parent		= parent,
++	};
++	struct irq_domain *d = devm_irq_domain_instantiate(dev, &info);
 +
- 	irq_set_chained_handler_and_data(parent_irq,
- 					 ts4800_ic_chained_handle_irq, data);
- 
-@@ -141,13 +143,8 @@ static int ts4800_ic_probe(struct platform_device *pdev)
- static void ts4800_ic_remove(struct platform_device *pdev)
- {
- 	struct ts4800_irq_data *data = platform_get_drvdata(pdev);
--	unsigned int hwirq;
- 
- 	irq_set_chained_handler_and_data(data->parent_irq, NULL, NULL);
--
--	for (hwirq = 0; hwirq < 8; hwirq++)
--		irq_dispose_mapping(irq_find_mapping(data->domain, hwirq));
--
- 	irq_dispose_mapping(data->parent_irq);
- 
- 	irq_domain_remove(data->domain);
++	return IS_ERR(d) ? NULL : d;
++}
++
+ int __irq_domain_alloc_irqs(struct irq_domain *domain, int irq_base, unsigned int nr_irqs,
+ 			    int node, void *arg, bool realloc,
+ 			    const struct irq_affinity_desc *affinity);
 
 -- 
 2.47.3
