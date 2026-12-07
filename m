@@ -1,57 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.218
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796651323;
-	b=RmxB09+dtEYS6JtDMD42Bi9BR8nwMZzkeyZw4VxZWZe/UjGDv+wx0PuhS5YiQCv1mr7Q
-	 LvLjcb2V8/6ApCaGg6Av6PY5gi3wPFq4HnagJVANJSsg/7qVfpfjtqKSt+cBfjvv1gNXR
-	 Ds3XkBHGJitdwgyK11gL6MsPPJlzajXkn+zDZJYCNcFQ0/+lV44cWzdYqjIg1MrqgpOHI
-	 bd9fkGrUE0vFBR42x/S+462zSiybWlKKUiQ6KI1jL+P9N9DRHDMZDPPedMQMinoCxJGAp
-	 hwMHbtUkKd4Cg2kRihAQBTqOXL09wuERyYUCZzPZR7fJMujCyBCxlQ4LMcCdevocBsQ==
+	t=1796652379;
+	b=cHRwwPzMpV9x8cfVRInWGXt2wdZ1neKSBQjpCkMI4/qXe/924ZFnX5vjq72WwvI8IXFB
+	 aeCQgWlSqiyp3Zyk8PnL9aA2Clbanv5aas+8LK+7pOC/G4UVSoX4W1Nztk1O6BCDzbtAc
+	 L4EGxBip5IegrlbZMH8jQQX7aePveXLevSa7EjjTv0LdMu45DQC06L2Yio6jqU2MQ+75Z
+	 GOGfiai3n0calUwkPDyKqNE0cu8A88ANXHYwrYMe5H7jQhAJ5+j7WNMMeDXcMvjdxaqaN
+	 fx5KMep/SntTwmquTwm2zHzSyIdWGq2SvHEYxVh17wahRntHWSCdpLTyI5KXHvm/7Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796651323;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=NKgafCGZlEOEDjXFLvq7sgCr9waGOjvczYEBcW65S8k=;
-	b=KJHuDQA4aNGYLLl0OwcmwrUXEjxL3KqyDqn1dki76a1NY854yf+nxuVyBa20sJTexaYX
-	 +YbmyTnxb7YOqjFNioVbNlunrh2gsdMRHFaRQ0F8gE2ruCC7BQ33NAJp3nSV8tZFLVfZY
-	 UwSFEzWcrHcpy3BbwLjH9nBYTf+Y0HT2ZjuYWxRJ8fbhCve70mLhVEinwa2KzdzkbmsAp
-	 W+/LIapaBScyVmtKhcoU/1cdPIuZFkL7Eo45Fo7L5KHyOywtkEm2/cwouRxIaE2XYlbHp
-	 x71QKSiVpdBmts+Q9vwMGxyF1osmtpT56iPZ1mnfF+wlzVXV61HiuIPjQV3wp9+PloQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796652379;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
+	 Cc:Reply-To:Message-ID:Subject:X-Mailer:MIME-Version:
+	 x-aliyun-im-through:References:x-aliyun-mail-creator:In-Reply-To:
+	 x-aliyun-mailtrack:Content-Type:Content-Transfer-Encoding;
+	bh=pOHTx8YTVdUkVrIrgmpBFdIe3a+LYumaGCUB054Ahjc=;
+	b=w7dfwnKBwvvqpN2OG8cyV7whQu67WgeHYk4BlS0/YbrKMwfCmjcMBNpNn3Qjuj9PRctq
+	 mi7b+oQxSY/6hMKWpiMvLLr4T2ltJ5hG6t3OhOztH+l3RHJuuQr7d1fDLmRITrzuO7Pph
+	 khEWwJuRc1L8QNPdX+0Ii572wMmHKSGSxui7l6b27AU6pjacw2mavAdeVmEegqx2FA31z
+	 yGLRp/piJTqPOz5/TRrDj3HQPPETgjzijXDVQxieAWizL422ZVGgo1pV5q9FwmlqjLUI5
+	 o9MKJR4iaNTNeVad8Q51UOb6ufWASltnri5cZOIxdhvPv29oKVzfnNJ9z/nDdZ+y4Bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MaQ1/xUZ";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=yinhe.ht;
+	spf=pass smtp.mailfrom=yinhe.ht;
+	dkim=pass header.d=yinhe.ht header.i=@yinhe.ht header.a=rsa-sha256 header.s=default header.b=rLitpNJs;
+	arc=none smtp.remote-ip=115.124.28.218
+Received: from out28-218.mail.aliyun.com (out28-218.mail.aliyun.com [115.124.28.218])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 177F8606A31D;
-	Mon,  7 Dec 2026 13:48:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7881F606A33E
+	for <imx@lists.linux.dev>; Mon,  7 Dec 2026 14:06:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7881F606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yinhe.ht
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yinhe.ht
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MaQ1/xUZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C12B1F00A07;
-	Mon,  7 Dec 2026 13:48:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796651322;
-	bh=NKgafCGZlEOEDjXFLvq7sgCr9waGOjvczYEBcW65S8k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MaQ1/xUZ0JxHB1g03ugBug8pt79zLGERdS1pHVTaefNLh5pNRddPHEPEJYHIPdPmH
-	 /STauSLwL0UW3VjFvK+qBhwhvW9sH5VNliZhNQg7Vy872TpxfFs3LbmRvgcQT8RnIR
-	 lx0PkY8ksDSccTcfe0vwTGecwxn2ec1cu+A0BrSdw3JicCkuT8UuixHGkFVLCiCpw2
-	 WLhpKjAo0MvwupGSf4lJFYj9ceqGsVeyslCe7cK6ynP4IT/rllL6usqSSZLJ51b5tf
-	 owgW0TAhAWVfRhaAGy/zHYjkdmn71Y+qBa16lKiiD0Cl6kLC9TQs8QNefl3+JTHuQf
-	 zrF91p7TR3oTg==
-Message-ID: <sashiko-outbox-254172@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] arm64: dts: imx8mn-bsh-smm-s2/pro: allow
- powering off SDIO Wi-Fi card
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Waldemar Rymarkiewicz" <external.Waldemar.Rymarkiewicz@bshg.com>
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261207132310.120964-2-external.Waldemar.Rymarkiewicz@bshg.com>
-References: <20261207132310.120964-1-external.Waldemar.Rymarkiewicz@bshg.com>
- <20261207132310.120964-2-external.Waldemar.Rymarkiewicz@bshg.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 13:48:42 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=yinhe.ht header.i=@yinhe.ht header.a=rsa-sha256 header.s=default header.b=rLitpNJs
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=yinhe.ht; s=default;
+	t=1796652368; h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type;
+	bh=pOHTx8YTVdUkVrIrgmpBFdIe3a+LYumaGCUB054Ahjc=;
+	b=rLitpNJseANudDSoMeIrWt6CcecPOPGd37NPHQBPhBlg9f3z2oev2c2Lk7wWDYd69XhQEVbyViGxjrQrO4dGuDKIPqYPeT8cKmecMSHSnR2Hy8GvQjjkfmc8HeIsMt5VT5DJ6YzkpC+HBUZajZQIm1ooJRz8gla6AP/VrZ812Z3e89snNPbb1i/uZapOC0pjhduNzB7y0+RuscJtG8JXEOlHCEQusCtXgCz0c99aEm5neDtxQQipVwb/rE7dUMzJKlQH8TmD4aLo0Ra91H2+hHLSeYWhh2xfrWPrULuOn/7h7MmjTzaMa3E5TJ8IPzFL6joi/lx7e8Ts8fQ/n4gBpw==
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.2294387|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_social|0.00666372-0.000385044-0.992951;FP=10230697395560687515|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037006180;MF=chunyuzhiqiang@yinhe.ht;NM=1;PH=DW;RN=6;RT=6;SR=0;TI=W4_0.2.3_21251927_1796652367639_o7001c288;
+Received: from WS-web (chunyuzhiqiang@yinhe.ht[W4_0.2.3_21251927_1796652367639_o7001c288] cluster:ay29) at Mon, 07 Dec 2026 22:06:07 +0800
+Date: Mon, 07 Dec 2026 22:06:07 +0800
+From: "chunyuzhiqiang" <chunyuzhiqiang@yinhe.ht>
+To: "Mark Brown" <broonie@kernel.org>
+Cc: "Frank Li" <Frank.Li@nxp.com>,
+  "linux-spi" <linux-spi@vger.kernel.org>,
+  "imx" <imx@lists.linux.dev>,
+  "linux-kernel" <linux-kernel@vger.kernel.org>,
+  "=?UTF-8?B?SGVpa28gU3TDvGJuZXI=?=" <heiko@sntech.de>
+Reply-To: "chunyuzhiqiang" <chunyuzhiqiang@yinhe.ht>
+Message-ID: <117d5053-f3a1-404d-b000-18d32c79b8d0.chunyuzhiqiang@yinhe.ht>
+Subject: =?UTF-8?B?UkXvvJpbUkZDIFBBVENIIHY1XSBzcGk6IGZzbC1scHNwaTogYWRkIGF0b21pYyB0cmFuc2Zl?=
+  =?UTF-8?B?ciBzdXBwb3J0?=
+X-Mailer: [Alimail-Mailagent revision 34][W4_0.2.3][null][Chrome]
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -60,42 +62,21 @@ List-Subscribe: <mailto:imx+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+x-aliyun-im-through: {"version":"v1.0"}
+References: <20261128042018.344919-1-chunyuzhiqiang@yinhe.ht>,<179641068450.164407.16800548290432956416.b4-ty@b4>
+x-aliyun-mail-creator: W4_0.2.3_null_QuNTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgNi4xOyBXT1c2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEwOS4wLjU0MTQuMTIwIFNhZmFyaS81MzcuMzYgZGluZ3RhbGstd2luLzEuMC4wIG53KDAuMTQuNykgRGluZ1RhbGsoOC4xLjAtUmVsZWFzZS42MDIxMTAxKSBNb2pvLzEuMC4wIE5hdGl2ZSBBcHBUeXBlKHJlbGVhc2UpIENoYW5uZWwvMjAyMTAwIChMaW51eDYuMTIuMTAwK2RlYjEzLWFtZDY0OC4xLjAtUmVsZWFzZS42MDIxMTAxKQ==uM
+In-Reply-To: <179641068450.164407.16800548290432956416.b4-ty@b4>
+x-aliyun-mailtrack: {"foreign-track":"0"}
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: base64
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] arm64: dts: imx8mn-bsh-smm-s2: inaccurate changelog for
-  cap-power-off-card
---
-
-commit 7deb501d7597fbdb2b4983bf2d15a3bb22814f68
-Author: Kaiwen Zhang <kaiwen.zhang@cn.bosch.com>
-
-> arm64: dts: imx8mn-bsh-smm-s2/pro: allow powering off SDIO Wi-Fi card
->
-> Add the cap-power-off-card property to the usdhc2 node so the MMC core
-> can power down the onboard SDIO Wi-Fi module via mmc-pwrseq during
-> runtime suspend, driver unbind, or card reset instead of leaving
-> it continuously powered.
->
-> Signed-off-by: Kaiwen Zhang <kaiwen.zhang@cn.bosch.com>
-> Signed-off-by: Waldemar Rymarkiewicz <waldemar.rymarkiewicz@gmail.com>
-
-[Severity: Low]
-Is the commit message accurate about what cap-power-off-card changes?
-
-mmc_sdio_hw_reset() in drivers/mmc/core/sdio.c does not check
-MMC_CAP_POWER_OFF_CARD; it already power-cycles single-function cards or
-powers off multi-function cards via mmc_sdio_detect().
-
-On the other hand, brcmf_ops_sdio_suspend() and brcmf_ops_sdio_resume()
-in brcmfmac check MMC_CAP_POWER_OFF_CARD.  When WoWLAN is disabled,
-system suspend will now remove the device so mmc_sdio_suspend() powers
-off the card instead of keeping power, then re-probe it on resume.
-
-Also, while brcmfmac is bound, sdio_bus_probe() holds runtime PM
-references on the SDIO functions, so runtime suspend of the card only
-happens when unbound or after driver unbind.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207132310.1209=
-64-1-external.Waldemar.Rymarkiewicz@bshg.com?part=3D1
+SGkgTWFyaywKClRoYW5rcyBmb3IgYXBwbHlpbmcgdGhlIHBhdGNoIGFuZCBmb3IgdGhlIG5vdGlm
+aWNhdGlvbi4KCkkgdW5kZXJzdGFuZCBpdCBoYXMgYmVlbiBhcHBsaWVkIHRvIHRoZSBmb3ItNy41
+IGJyYW5jaCBhbmQgd2lsbCBnbyB0aHJvdWdoIGxpbnV4LW5leHQgYmVmb3JlIGJlaW5nIHNlbnQg
+dXBzdHJlYW0uIEnigJlsbCBrZWVwIGFuIGV5ZSBvdXQgZm9yIGFueSBhdXRvbWF0ZWQgb3IgbWFu
+dWFsIHRlc3QvcmV2aWV3IGZlZWRiYWNrLCBhbmQgSeKAmWxsIGVuZ2FnZSB3aXRoIGFueW9uZSBy
+ZXBvcnRpbmcgaXNzdWVzLiBJZiBhbnkgY2hhbmdlcyBhcmUgbmVlZGVkLCBJ4oCZbGwgc2VuZCBp
+bmNyZW1lbnRhbCBmb2xsb3ctdXAgcGF0Y2hlcyBhZ2FpbnN0IGN1cnJlbnQgZ2l0LCB3aXRoIHRo
+ZSByZWxldmFudCBsaXN0cyBhbmQgbWFpbnRhaW5lcnMgQ0NlZC4KClRoYW5rcywKQ2h1bll1Wmhp
+UWlhbmc=
