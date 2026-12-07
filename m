@@ -1,61 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796606347;
-	b=MsQ+mZw1gLSur5dCbWLXvDdyGBeQXYSRAQ0L5/o3znNpmQFAs5g88uNb/BtBXed3Jh9L
-	 fjLav2piDapWQDeMp8vmHlctVianc7wxizvKZmiIG4ASL/wwHAUVkXTy5r9lusJ0NhDjY
-	 kGfUEzxSc3pcuBNJo8I5fvjUW5KGUKLpaDcKQetRoQzB0kJQ9QucCK8Xl1XqMw8hX9YdF
-	 mFtCgzoXvElm+PzcOEizHKmCNmFM+XbbcMZUXYLIkp8XxL+lKYLm/rPPfaVjwciANt68U
-	 rZGbDpJ4w8+QB34u0BLqYW9LATom9qxj8osMrvBBThONZoopMx5WmoqShGuCpa9dCxQ==
+	t=1796608233;
+	b=2qCiBzjnpHTEhQjrY+0aM1GhptcYy2jJP+g8RS5VHgLO1aZGc491WC6JZCTr6GTxf2V1
+	 iodsR8Zo4Cd+yl7LCeg1CmGsQ7GRSeF37Ir4Vjz1f3DiODNyxRUXuTEhBHN0LU06wawG7
+	 rw21bHUdlbYqzpqd21XB7T6lBTk2/2IRZEbzHmVraTEYYaoBG4IBLwkyf+uhQdFvrpv+/
+	 wAnhgo6km3/nFFO0wqc8hTtQOzd9nkzabe2vqLHfVQpFr7vNeDAY7FfCGV0Am38rw4r2E
+	 Zo+pe/8RnR4/2Uij7xQIqSR9PZxxe1mgOxwTIog90p0fGTZGsR4sid1DczgQcdf4ctw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796606347;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=E4v5pMbnGSY5XuB04iKbQ7Rbo64k4xPB2msaggCTQkM=;
-	b=AkyL4x6EFbwAN8FUX3YPQbBq6Exz26+n79v0dT17CVhkLBduLgvHtExO3La7pJ619EEB
-	 o8PAMvZVJGpiecqqIGhjsKf+q2k4TsKYY8mIloR9Vhu6+qdzS6j4yD1kbdRZ9MZbQRwZU
-	 WLFPFEVCtqx6MOuT1s60tyIBr6sAex0c6VM9895pzkmhlWzMh6tc+MtXV4FV0Eb7izcss
-	 p+JJVKmhJ5LRFvZ8BM4dHUCG0cXpqzY24kv5KJ5p3/AbZn7NM7GxzCvJ3kXPuot6xvGHk
-	 QjNH4v+h5PgpOf+RiUUkDk6fTwMsinauunKiETNkkH16lzP6E7tFHEos0/ApJMYjzcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796608233;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
+	 X-Mimecast-Originator:Content-Type:Content-Transfer-Encoding;
+	bh=I8hj/R1SoTthjqDaxPA2sdujIvEAc6k3ph/jYhbHRLo=;
+	b=QP7Vjmu8AG5KcGne+GrQb3dtI6Bmzw139r5e7TA1d5+0M1MfOMdnbVyCEWC3LaHNtVPr
+	 EYW6rcVqjxfzMivmibNZ6HL20Js6ZilP4DoxI2wJ8smdfTGhU0Kl7RlH+vmw4syouZdXb
+	 dhC3DxalTEkDr3xO13jQ0N0qeEtAq5LIBXstTOJ3Wl6I+yIdpPJGclzMN7US63W4r9bYD
+	 eBYGPG0SzNjqKvTvJHU5pr/AO90dD25K8HY6A0b06Kpdp8yet6wk8gX3NL+CGw9qv5mMX
+	 9T56K0DPgtqn9QS/49b068LBAFWhr6yxcMop9wayoD6wEjX8kZ9G+TfiV+oAI29kGeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kA0KrMsS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XlkbF9wO;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B900606A680;
-	Mon,  7 Dec 2026 01:19:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF7AA606A322
+	for <imx@lists.linux.dev>; Mon,  7 Dec 2026 01:50:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF7AA606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kA0KrMsS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C05511F00A11;
-	Mon,  7 Dec 2026 01:19:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796606347;
-	bh=E4v5pMbnGSY5XuB04iKbQ7Rbo64k4xPB2msaggCTQkM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kA0KrMsSOFlCWJqW+pWSVWGJ4dqoztkKeJK3RMVjqyyrmy9Yo2MAHQp45tPYt9FB8
-	 gSY6eLtWgu6Azu5bLnkshfsR5R1I7mkFdnQmLewCsidDHeKZ3K6Ot0X0TrPK4O54Qk
-	 nxwZqW2O4IpY8FOS2g5NzRpgQJel6eErJq5A40LY/Y3u8bOWfz1ETt4KFKBcnklaaL
-	 G4FuOf9NObHq+RK5+ZO3deQzzrH1etfsAwrjfLeFBon27o6bOZKjGUimtcMfvj42BR
-	 5+JDlFWmD8NC75eP7zXyzsyer/kVspC4K0Fqsl55XFiAoONVUdfTeOeVE9qY7giaTg
-	 q7Gv/tEu5Lugg==
-From: Thierry Reding <thierry.reding@kernel.org>
-To: Frank.Li@oss.nxp.com
-Cc: Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	linux-tegra@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	imx@lists.linux.dev,
-	vkoul@kernel.org
-Subject: Re: [PATCH 1/1] soc: fuse-tegra20: replace chan->device->dev with dmaengine_get_provider_device()
-Date: Mon,  7 Dec 2026 02:18:57 +0100
-Message-ID: <20261207011858.887248-2-thierry.reding@kernel.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261103215701.1818638-1-Frank.Li@oss.nxp.com>
-References: <20261103215701.1818638-1-Frank.Li@oss.nxp.com>
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XlkbF9wO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796608230;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=I8hj/R1SoTthjqDaxPA2sdujIvEAc6k3ph/jYhbHRLo=;
+	b=XlkbF9wOT8/ECrgAk++EC+2gXut5cu9r+XRrxTpKHCJWgkio0GgLNx2ezBZ3RFuuIDmwSX
+	9Pt5PnrpKSodBB5HcceDgjt8haq+urSMPjQfd9adHEhj5o3DP9eU/8ifKWZ1QNcnPSciG6
+	O8HmvAaDOQfRUiEnrv1RDM19fk2ULNU=
+X-MC-Rep: binary re single
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com
+ [209.85.160.197]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-677-e62OLWCgOVqd2FgoJZ3HOg-1; Mon, 7 Dec 2026 01:50:29 +0000
+X-MC-Unique: e62OLWCgOVqd2FgoJZ3HOg-1
+X-Mimecast-MFC-AGG-ID: e62OLWCgOVqd2FgoJZ3HOg_1796608228
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-536720195ebso52292351cf.1
+        for <imx@lists.linux.dev>; Sun, 06 Dec 2026 17:50:29 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796608228; x=1797213028;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=I8hj/R1SoTthjqDaxPA2sdujIvEAc6k3ph/jYhbHRLo=;
+        b=DndBfq8+leKhBB3RqHJrnyUi+0njcFkmPWKOYFVViAtEz+fRIN6pVFNr4RmZLpK/Mt
+         yDjutVe+yxmBgcehMo2fKCpIPDh0S9SPLd9zVt30ftXfeTgQDJWBVfUclwVPNVeVYPmC
+         /MkBGhfVmtlv7SKjLlTBAo5kNg7P6PdHhZceS8Y9uVzUY1U5hIoOtfxIgt0LLM8Wghry
+         lXQN9n9huEamkwj/FMncq9/c9lIUsY5AttwKnbqXaF0Q9jYR0uTXh/OuRJewZ+8fFaLu
+         43zEcCbN3iVt8QC2a+X71S0yGwuMuAe20EBCR46/5rgl8Yy8Go7Uy6+a+qz97cPS/WOv
+         RhUg==
+X-Forwarded-Encrypted: i=1; AL+hErFxJXeshBRNbNChfFFT7Q1RUKcfUMsKjOqmIhiz1ifkbE0wfe5GNDftgGYDA/hcG7DkEUM=@lists.linux.dev
+X-Gm-Message-State: APuU4Z/PPXNXDDvIbzqTxtYcSQLTGwT9baclDWPYDrvuy28IPJBDnCDI
+	ZYykWzUf81SRef+xEt/w8AfxwgdHq2UzUA572IDn4ECxwHXuNKhCq6RNyECVVPnrMdXFGso8IGa
+	SAmC6d08OzsqYvmX0GuP5vcwphBdsl6QdqB/O9gFhJaPtvfyUgWSSMQ==
+X-Gm-Gg: AZFdTZfSLnQRfTJ6IT/DCbj5RdoYRXDwEOgs2PUmNY+PREriRR/J3Qm5IR6oXjp+9vw
+	EmS/tLkSvwNBJGFa/atvxcYXlfQ2ZtdGmud6dR4lKM8lqBq0+T9eDMp2KsyRmK/OVKcfPgUylzI
+	U9TR60UMJO2kXXUdEtK4z6pEwmjGNbvoKFQYb9hZVVTCHpuU+JIbHXQy64j5PN7HIUbjuVL4O2A
+	FgJvR6psfuuZLUwmGYel29knRpJEPi5WRRSqoj7IxdoVNOJt7VOyqFPSthBHu8t6zLqDJo9fZAt
+	N6q9oDHvbsbQ8x+g8A01tJkYfw0KWNzWNCoUBh7SBtTnUJL8zW7fnpEZUE1tj/XhnOgrX5x153S
+	40VHb50PXVVvpWb+iiN6OJFjx+SiXILFGvWZkN+bSUZxGx7bZ0vaoTWn2Eo0lsk3CvPhGvDwN69
+	Wd/smr3iSi38lnXlh9iFyZOtGoP+PUU0QV06OLBmkiHP3MS3y58R+FT5Ys
+X-Received: by 2002:a05:620a:4492:b0:93f:3e39:efa1 with SMTP id af79cd13be357-94a827e2bc4mr1482466085a.23.1796608228361;
+        Sun, 06 Dec 2026 17:50:28 -0800 (PST)
+X-Received: by 2002:a05:620a:4492:b0:93f:3e39:efa1 with SMTP id af79cd13be357-94a827e2bc4mr1482463185a.23.1796608227772;
+        Sun, 06 Dec 2026 17:50:27 -0800 (PST)
+Received: from bmasney-x1.rmtuswv.csb (c-73-183-53-213.hsd1.pa.comcast.net. [73.183.53.213])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f389ccasm805771485a.2.2026.12.06.17.50.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 17:50:26 -0800 (PST)
+From: Brian Masney <bmasney@redhat.com>
+Subject: [PATCH v4 0/9] driver: core: add a shared sync_state helper for
+ clocks, interconnects, power domains
+Date: Sun, 06 Dec 2026 20:49:33 -0500
+Message-Id: <20261206-clk-sync-state-v4-0-5990a685ecc6@redhat.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -65,24 +100,157 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBG4auQWTsJLQbEqxgWtfzCiKmmU4iGc
+ HcrLr/FeyspokDpXKwUsYjKM2QcDwX50YUBLH022dLWxpaG/WNi/QTPmlwCn1zfVGjRVMZSjl4
+ RN3nvw0v3t87XO3z6XWjbvmlqudtyAAAA
+X-Change-ID: 20261201-clk-sync-state-8ad73e9e7312
+To: Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Georgi Djakov <djakov@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Russell King <linux@armlinux.org.uk>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
+ Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Sylwester Nawrocki <s.nawrocki@samsung.com>, 
+ =?utf-8?q?Artur_=C5=9Awigo=C5=84?= <a.swigon@samsung.com>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, 
+ Hans de Goede <johannes.goede@oss.qualcomm.com>, 
+ Maxime Ripard <mripard@kernel.org>, Saravana Kannan <saravanak@kernel.org>
+Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-clk@vger.kernel.org, driver-core@lists.linux.dev, 
+ linux-arm-msm@vger.kernel.org, imx@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ linux-samsung-soc@vger.kernel.org, Brian Masney <bmasney@redhat.com>, 
+ Alexandre Mergnat <amergnat@baylibre.com>, 
+ Jens Glathe <jens.glathe@oldschoolsolutions.biz>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Xuyang Dong <dongxuyang@eswincomputing.com>
+X-Mailer: b4 0.17-dev-7ca47
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5083; i=bmasney@redhat.com;
+ s=20250903; h=from:subject:message-id;
+ bh=GylXVyfTu0AhZqOGeiRIBnaGGFCwKf4dhk0u5HjSrWk=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLFBM7LdYorm5uuYnaWXjnJIawiRly3Ura30aN96fKP7
+ Rv7Aio6SlkYxLgYZMUUWZbkGhVEpK6yvXdHkwVmDisTyBAGLk4BmMgKcUaGY9/9ip+qXpl+p8r7
+ rW7K6vrH6U57I6anKWvrP/Rc2JS8jOGfPvOVK8+m/5VLNOidMu15tf881wSNpVOFF37PNt6v4nW
+ dAQA=
+X-Developer-Key: i=bmasney@redhat.com; a=openpgp;
+ fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: B7Fyf_hptWDFdUavD-0-GtyLuEzIjCvQPC6dAqDZppM_1796608228
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 
-From: Thierry Reding <treding@nvidia.com>
+A single device node can be a provider for several kinds of resources at
+once (clocks, interconnects, power domains, ...), but the driver core
+only allows a single sync_state callback per device. At the 2026 Linux
+Plumbers Conference in Prague, the discussion settled on rather than
+having each framework install its own (mutually exclusive) callback,
+the clk, icc and genpd subsystems all install this one shared callback.
+Because they install the same function pointer, there is no collision,
+and every relevant framework gets a chance to run its sync_state
+handling once all consumers of dev have probed.
 
-On Tue, 03 Nov 2026 16:56:57 -0500, Frank.Li@oss.nxp.com wrote:
-> From: Frank Li <Frank.Li@nxp.com>
-> 
-> Use the dmaengine_get_provider_device() API instead of directly
-> accessing chan->device->dev to get the DMA provider device.
-> 
-> No functional change. Prepare make to struct dma_device private to the DMA
-> engine.
-> 
-> [...]
+Merge strategy:
+- My suggestion is for subsystems to leave an Acked-by, and merge all of
+  this through the driver core.
 
-Applied, thanks!
+Changes since v3:
+- Drop the list in the driver core; move to a shared helper based on the
+  LPC discussions.
+- Export genpd_sync_state()
+- Allow icc_sync_state() to be called for any device
+- Have interconnect framework set icc_sync_state() for all providers
+- Link to v3: https://lore.kernel.org/all/20260626-clk-sync-state-v1-0-4156d8196dc8@redhat.com/
 
-[1/1] soc: fuse-tegra20: replace chan->device->dev with dmaengine_get_provider_device()
-      commit: 2634720d330d
+Link: https://lpc.events/event/20/contributions/2504/
+Signed-off-by: Brian Masney <bmasney@redhat.com>
+---
+Brian Masney (9):
+      clk: implement sync_state support
+      pmdomain: core: export genpd_sync_state()
+      interconnect: allow sync_state to be called for any device
+      driver: core: add dev_shared_sync_state()
+      clk: set sync_state callback for all clk providers
+      clk: qcom: remove icc_sync_state() callbacks
+      pmdomain: core: use dev_shared_sync_state instead of genpd_sync_state
+      interconnect: configure all providers to use dev_shared_sync_state()
+      interconnect: remove icc_sync_state() callback from all drivers
 
-Branch: for-7.5/soc
+ drivers/base/core.c                    |  30 ++++++++
+ drivers/clk/clk.c                      | 132 +++++++++++++++++++++++++++++----
+ drivers/clk/qcom/apss-ipq5424.c        |   1 -
+ drivers/clk/qcom/clk-cbf-8996.c        |   3 -
+ drivers/clk/qcom/gcc-ipq5332.c         |   1 -
+ drivers/clk/qcom/gcc-ipq5424.c         |   1 -
+ drivers/clk/qcom/gcc-ipq9574.c         |   1 -
+ drivers/clk/qcom/gcc-ipq9650.c         |   1 -
+ drivers/clk/qcom/nsscc-ipq5424.c       |   1 -
+ drivers/clk/qcom/nsscc-ipq9574.c       |   1 -
+ drivers/interconnect/core.c            |  32 ++++++--
+ drivers/interconnect/imx/imx8mq.c      |   1 -
+ drivers/interconnect/mediatek/mt8183.c |   1 -
+ drivers/interconnect/mediatek/mt8195.c |   1 -
+ drivers/interconnect/mediatek/mt8196.c |   1 -
+ drivers/interconnect/qcom/eliza.c      |   1 -
+ drivers/interconnect/qcom/glymur.c     |   1 -
+ drivers/interconnect/qcom/hawi.c       |   1 -
+ drivers/interconnect/qcom/kaanapali.c  |   1 -
+ drivers/interconnect/qcom/kuno.c       |   1 -
+ drivers/interconnect/qcom/maili.c      |   1 -
+ drivers/interconnect/qcom/milos.c      |   1 -
+ drivers/interconnect/qcom/msm8909.c    |   1 -
+ drivers/interconnect/qcom/msm8937.c    |   1 -
+ drivers/interconnect/qcom/msm8939.c    |   1 -
+ drivers/interconnect/qcom/msm8974.c    |   1 -
+ drivers/interconnect/qcom/msm8976.c    |   1 -
+ drivers/interconnect/qcom/msm8996.c    |   1 -
+ drivers/interconnect/qcom/nord.c       |   1 -
+ drivers/interconnect/qcom/osm-l3.c     |   1 -
+ drivers/interconnect/qcom/qcm2290.c    |   1 -
+ drivers/interconnect/qcom/qcs615.c     |   1 -
+ drivers/interconnect/qcom/qcs8300.c    |   1 -
+ drivers/interconnect/qcom/sa8775p.c    |   1 -
+ drivers/interconnect/qcom/sar2130p.c   |   1 -
+ drivers/interconnect/qcom/sc7180.c     |   1 -
+ drivers/interconnect/qcom/sc7280.c     |   1 -
+ drivers/interconnect/qcom/sc8180x.c    |   1 -
+ drivers/interconnect/qcom/sc8280xp.c   |   1 -
+ drivers/interconnect/qcom/sdm670.c     |   1 -
+ drivers/interconnect/qcom/sdm845.c     |   1 -
+ drivers/interconnect/qcom/sdx55.c      |   1 -
+ drivers/interconnect/qcom/sdx65.c      |   1 -
+ drivers/interconnect/qcom/sdx75.c      |   1 -
+ drivers/interconnect/qcom/shikra.c     |   1 -
+ drivers/interconnect/qcom/sm6115.c     |   1 -
+ drivers/interconnect/qcom/sm6350.c     |   1 -
+ drivers/interconnect/qcom/sm7150.c     |   1 -
+ drivers/interconnect/qcom/sm8250.c     |   1 -
+ drivers/interconnect/qcom/sm8350.c     |   1 -
+ drivers/interconnect/qcom/sm8450.c     |   1 -
+ drivers/interconnect/qcom/sm8550.c     |   1 -
+ drivers/interconnect/qcom/sm8650.c     |   1 -
+ drivers/interconnect/qcom/sm8750.c     |   1 -
+ drivers/interconnect/qcom/x1e80100.c   |   1 -
+ drivers/interconnect/samsung/exynos.c  |   1 -
+ drivers/pmdomain/core.c                |   7 +-
+ include/linux/clk.h                    |  14 ++++
+ include/linux/device.h                 |   2 +
+ include/linux/pm_domain.h              |   3 +
+ 60 files changed, 199 insertions(+), 76 deletions(-)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/conor/linux.git riscv-dt-fixes
+change-id: 20261201-clk-sync-state-8ad73e9e7312
+
+Best regards,
+--  
+Brian Masney <bmasney@redhat.com>
+
