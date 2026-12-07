@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.66
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.20
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796629623;
-	b=suQ300eTq7AfqoDOeQhYRk13qEuoVMOtjNWRnnRquumrXs3mkQUaO01S6LuLSyjWO1jF
-	 b0V95plC821H5USeNsPbmDpum+WEUKlst981Ymg9NWxkDKGghb5bNeys8I/0VIRCaOqz2
-	 muFwsG9+XJlSt7bDep/KQdQ7C1vsJYDtUQ/bjDfbGp5ji+YTLNZsHCNpp0hbkCWMGAu30
-	 wJfPlK6knI5b/qS8y8RuS0QhIf6nzZKnsdzCG7zAa9Fh/rgyoCigPHR/Exw5IgAgwCrok
-	 9B6jCJ/61j0bZVy+dkvVuo7TBUmRwF0+Y6h6q2VhcGqxtMzIG24kj2dR00A2eAR7UDw==
+	t=1796629630;
+	b=Jx5tiuw3oaPAho/FdI5hNHhP+sf9HcH66q0EYD+uHew88CkKSceM1H1SlrKjqUqHFwKY
+	 FPd9Q5sCU+f6yGqJOBbQ3RuCC3PAMwS6i6622ZNcoWfgxGyxQ5wVoBDHl907QVMusi4+S
+	 Ofxu0NrXBzQjPBs21A+kGJ0GFAmeegkv6Hsi/IQsa3brTVWISk4Ogkcf/gbvczjluoX7K
+	 pZrMchSDbePKCEWyoQW09EU/ilSgIXR6F2hlyLwwIAN+Gb+nOU155c2QAStYuMD6Wq8/O
+	 uAbR4qGVAZrlivwyTJn9C4QPZLoTRVF3DqwWkCbl0R2INpS8MXgXQZEDqPzSXEz2RVg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796629623;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796629630;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
@@ -25,52 +25,52 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ddBAOnaeTkTrLBnTN+A7YOcdDVlbFWzQercdVz6kuj0=;
-	b=BrZOpX/ApmWEfrFc6pN8R3lmBw3/B4X3wONM6L7cHt2PZE4Socr1n5UnrkLY2DEU7gfs
-	 Ee/y7kRXKtP5BpnbXCzoADx9tH0H21LxpWuASpC0Jfm5pEKIzm1xVPdzKeqDCLZivyJLL
-	 JZBQaU9lYmHWdJpxSNlDsIOTwYaT54py9PUSU/YHod/pGyTyII6VAtKLiPt2L02Oz3geV
-	 H2u/J6dQ2QmNfIkBGYxxqRDF1QnRaBQ9MZvtpsVzL1JE+Lf3k48AoXA4Z1PbVu5ea/b6P
-	 p8Hb3Zj0Rlg1JaEaLOqXIZODoKszFU2TvM7YQpSUTR8DjfL+fVbns9V2HRShieHWxhA==
+	bh=6Aki31qptcSfmKnr8mjSyYb8Vg/pNKSFfsWwGGuiT0E=;
+	b=qNKj9DxTDspwRXt7lBLlNouWaVvwnQ5sKEYFg/OxPUuR/T+sSVhJJeLnQaf0FkP+OtlL
+	 8s7oogRjX/Bzyya5IMAMXAgx6zPcccBfMk2lwkIwVixAmxiEb3KCoDls70aUP2Ku+o0Fl
+	 79CqQHqggaIRzyq7YKwWSHh5xUFJ+doopPjT6Yp0WpUd2CO2bfijnhOYmOCM4I/b3ODJJ
+	 VrcEtCKMzhuF313JQQgDsB9xPCbCjHrnPL6M+zOAXc3G9zt678ER7f9HpiqkIrKnDz2U6
+	 Tva53qLGfTV5odC+PkSl/MgsBUkTZfeh68VCmePT8BQBS5fEBon8r7uCuGTUor+/rig==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.nxp.com;
 	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ojtyk3za;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.66
-Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010066.outbound.protection.outlook.com [52.101.69.66])
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=aqEMzLtp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.20
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011020.outbound.protection.outlook.com [52.101.70.20])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8587606A31F
-	for <imx@lists.linux.dev>; Mon,  7 Dec 2026 07:47:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8587606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07BC0606A33B
+	for <imx@lists.linux.dev>; Mon,  7 Dec 2026 07:47:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07BC0606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ojtyk3za
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=aqEMzLtp
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=w2Ol5LB+zxyRf6MpWp/PCW4ZUXq6a+IsG6dv8sPtQolCQbQPF2zP0FWwgDjucRELD0gHW1+u6LPt31pY9U8fgaGZPv7aJ2hUEiYZ7JBG+wEIJFL1ptS/td1vbVL04WbrmzSlwPztO/NbHkccaY+7vApbtISK/mQtbmd4Udl3B4Ml1AvEDJwUd8sg0m0rTWfgr9wdk2QEpRjeU5F4zcTexN6YAmFq+PhE3ji28Lk8ctsJU+rsno25WREF0WdXauHRtY8BXMBjw36iWueva0RQXuExxcJlnUVkvBi0GDwO1KUJdb0/v9QA93JCsbVq+6E0PGvZYgbDUzk7va4sIfKlKg==
+ b=agxoUwFh2M4P7kNQyU3issTAdIcmZfKtYDeswe+0+qpnsaKYT/lrWzqcThxwtRYIVnmvHWfHSOjRdNPFqWkTS39Y3VeZXDnIJZk/FJZ/xp9d9v1ErLuiHyoam9BlXA067wE4IaOszNBOAJUCIU0EeggplCbUF7WoAPXTJwfU4lCeFmsMDCF/ax7XIAWJ0DKN/MnPHbeAum1IPGws962F9w256DTGM3B4BQEFRdPLMbzy+q2jHyVaB0bM0Xybr6SVKso9hhpptDHAsjc0FLFCR4t8mZdHKsO7oA5ed+k8XQaih1DJoYvmU31t9B04d5JRF2bxew2W3NvA+SOiCAxtzQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ddBAOnaeTkTrLBnTN+A7YOcdDVlbFWzQercdVz6kuj0=;
- b=HFPloYPyXso7wnQm7vk9YTD+AGLtZ9iMlWFypd4BTKpM3uqOcsor7lCN86Uu5DcVdwH09cguSKZQnBCrHVLpUgsmNGXFO68QiTbk5Dda/GkKSTsJAjCjs6Onp/ha/3bj349PV1zXeoGrGoB/ljld98ARYhf9LI3OwBE9kbtlyhWxmj9c+3BP1ad0nPnFM5tJmNFpmW286fu1qIwVJ/4GIA4nl6IwIO4TJ7mr5O8EFdcWV9mZYeuaZ4CyUuPLavDUZBGJTcIzGH0A8CHJqYCoRRm721Ix0O/OOHBFtvqvbwIsdaOKyTa5vvzo3xVaedbFOcr2/FcUj/v8iqDsgtyd+g==
+ bh=6Aki31qptcSfmKnr8mjSyYb8Vg/pNKSFfsWwGGuiT0E=;
+ b=ndmP4BevkT7cejLeQku6fp8rim9wOlgIIttLWpl0/1I8LhE2Z3bmu3jsbZRuDZtVvw168V+ihM9telm4GL9vM3R2Z5MAMM8WlMnylXc2czdkVO3LWBZwDNLzVpvuHTavVJqEfVTipwtavHP53LR8KouNWaobn3ShOsME6t4FKeajj1xahFh4HZzRVzw+N72iu5fW9FgRfesXnwdGK26n+qfKLYvpSSKHqmEv7ELTGqlhojT8MT3/x0j3aynH3fpKBs90ki6WuJ+6fIv8+vDq77Ycitib9M3kBKdp0V1wfAxHyzXeo93OK//DnPCVlbECU41f5k/cNAxXwcXxCX85LA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ddBAOnaeTkTrLBnTN+A7YOcdDVlbFWzQercdVz6kuj0=;
- b=ojtyk3zayc1AeuckFqNGso9F4b/kVqnMkpLai6KIy5okbdLzHuMBcKzH7htVCP2QbAsU/LdI26SgDIDlv/cMLDgmkz4RYHVhwKEFHtvpZ4E0DkPYBBe2JQ71RiVN6iIUliVNwfCKNwO0nlQSWaZhyC9JwhwAT6yJfTGT9+7zJlPk4/K3unjD850s51RgxGRUfmdrsJHfHaIe3OD4RX2MbJZEzvYlRBdKHkMxMcM9LB3aqfOBhUcw4nahG+zSr4MKb6eY2+y7cDcFhTUoVyliKOyDadHl9LCD4H3bzX9SbnglfOY/Ij2gxIM4uduYJPH03dYt2kmzn2UwY6aygrjeuQ==
+ bh=6Aki31qptcSfmKnr8mjSyYb8Vg/pNKSFfsWwGGuiT0E=;
+ b=aqEMzLtpKbWYin4y4wHAVPZeAsscekUO+ikY7I5zNSoVWX+jI8Hh7zCxhhXtoBlT8n10lyxwJdSbc6gYAXTAIZZsdNaprWNl5bhgYIE8J1btdR72fn6RNAlb3bAN4I4HzihA5vy0mN1WTjkHoHy0EW0ztllJjId7U5lF9Yy8BB9HOAaoHwoFIMqC0gsjZMT7NprjGlFeBFRaEBp2zrt70Roo0+iNWYdWienj7/CLLRTFCK1arAYvdufQr6cYfhYJ0/NSN2xq6Njeh+gkeoxEl47nTxmossGi/U896CjizSwHHStSizjb0KwOy0d9VX5kewxRJQAMkFDkZGsEtZhj4w==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from VE1PR04MB7216.eurprd04.prod.outlook.com (2603:10a6:800:1b0::22)
- by BR0PR04MB084738.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 7 Dec
- 2026 07:47:00 +0000
+ by VI0PR04MB10372.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 7 Dec
+ 2026 07:47:06 +0000
 Received: from VE1PR04MB7216.eurprd04.prod.outlook.com
  ([fe80::a9a5:cf83:dbe8:1f74]) by VE1PR04MB7216.eurprd04.prod.outlook.com
  ([fe80::a9a5:cf83:dbe8:1f74%6]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 07:47:00 +0000
+ 07:47:06 +0000
 From: wei.fang@oss.nxp.com
 To: xiaoning.wang@nxp.com,
 	claudiu.manoil@nxp.com,
@@ -89,16 +89,16 @@ Cc: wei.fang@nxp.com,
 	netdev@vger.kernel.org,
 	linuxppc-dev@lists.ozlabs.org,
 	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v2 net-next 10/14] net: enetc: add kernel-doc for ntmp_delete_entry_by_id()
-Date: Mon,  7 Dec 2026 15:51:03 +0800
-Message-Id: <20261207075107.1711731-11-wei.fang@oss.nxp.com>
+Subject: [PATCH v2 net-next 11/14] net: enetc: add a generic helper to update an NTMP entry by entry ID
+Date: Mon,  7 Dec 2026 15:51:04 +0800
+Message-Id: <20261207075107.1711731-12-wei.fang@oss.nxp.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261207075107.1711731-1-wei.fang@oss.nxp.com>
 References: <20261207075107.1711731-1-wei.fang@oss.nxp.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: SI3PR01CA0009.apcprd01.prod.exchangelabs.com
- (2603:1096:4:296::14) To VE1PR04MB7216.eurprd04.prod.outlook.com
+X-ClientProxiedBy: SI2P153CA0029.APCP153.PROD.OUTLOOK.COM
+ (2603:1096:4:190::16) To VE1PR04MB7216.eurprd04.prod.outlook.com
  (2603:10a6:800:1b0::22)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
@@ -109,95 +109,289 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: VE1PR04MB7216:EE_|BR0PR04MB084738:EE_
+X-MS-TrafficTypeDiagnostic: VE1PR04MB7216:EE_|VI0PR04MB10372:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 826e28df-6470-4b6f-bf32-33921b299429
-request-id: fc075bbc-f377-48ba-7e99-08df543646b9
-X-MS-Office365-Filtering-Correlation-Id: fc075bbc-f377-48ba-7e99-08df543646b9
+client-request-id: d5f3b2fc-c92b-4ba8-8395-b08760597b4b
+request-id: d89a2be0-15a4-4407-13b9-08df54364a4a
+X-MS-Office365-Filtering-Correlation-Id: d89a2be0-15a4-4407-13b9-08df54364a4a
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|19092799006|366016|23010399003|7416014|376014|22082099003|921020|18002099003|56012099006|261026121527099003|261021123027099003|261021121427099003|261102123227099003|10067099003|261009223027099003|11063799006;
+	BCL:0;ARA:13230040|19092799006|366016|7416014|23010399003|376014|1800799024|11063799006|6133799003|261009223027099003|261021123027099003|261021121427099003|921020|22082099003|18002099003|56012099006|261102123227099003|261026121527099003|261022105027099003|261026140227099003|261022075727099003|261102130727099003|261028144727099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	CXVE2BTCSIzaldDe0dVsBIZ9wfmyjU40kiAstdM0g2NXR7CTO/KTsRzWDGMl3WDsAvjZaXnKPnTZmzGdNWpUsBHDZIF+/YMxzF6NXXqnNuperhjYTE/wfWVkQqcmBqKsuJFph5+QR306cvrrgXsoVjMajyVhmpIVYwRKLzRACanDfKjrRJkZ8av9MV3e4sxrtq7t6Zvg3gpnvs2iuhL29uSj+LrPYddu4canvmH773EtkshF4KZEx5ZmRsqk2CE8vYUp3dRKEoz/cDavo2chAXKbo3NAXggMwqocfZHQmYlM2eqyAwFkkn0H6mi625FZtf4dW0bBroIYB9KgZRtHzJqj+uQBBhkBPFvecpCafTrckOi2p5/Cuuvbd/I1y8/b7SojRu/ir7/ztUfkSc65Rnn2cEnyKcMFuc+uuTPOHuHUNk/QDRBWiT+elHOhdU5EXwjYCOkykJk82AIDav7mgDtFddJ7cJLUEhERCZCP9jgaQ1xmyJv4VFhj4te0GWryrgbvkgAJxZyZiz4qO1UBAFWbcbxpLPhe38XcCbDBS0um+cZsV6kUIoNLMREsLt3lnTftBv0vfLuAAiyqHGezAabI2XHbDvIohzWsVeXxrgHJyVIz6Ld4LhJHauJIHN2K+94yrynyeVCPbrIytlFA2YU+SBZBiZLyAoboguQauYrPoZTaMxZikg2wVf2vIAEjU075cgt//kDBlHbLCV/Z2g==
+	I+U1hudtkJrWhDplYKjfcq82UorR6oT0KdNUSAHyWw0Dj70tHFSFDMBQ3gfd8olUV6rL5HTQxa+Wh+CPCiq4apzZ+TEVGMkPZ0i2chvQ72owaP1bBTs6D+xyepXV3kHZvWl0n5BiLfuMg2D3tVGKj7HEAJ+1yha70YnE+RmLj4rSsZtyvnjwd/nkmLGa62FAvsoHXLGUmKQTplqZfP0QXtIqeJ73X8q2ErQ0XQFp21TWS+NyknJe3XYbRKOtAH/bzht50TA+ziKIyEpDyn09FcjdA/B1dZ9nQJxsvDxjr9WT6U53STjxtKw/yovtA9lydpnyW9UX4bQhRAWXKV3o+XXcvbTSAYiVI8yu8GnQ5Q1eT441zgOV2R85c/E+CsGkk/CPdPWmMlFklnkWR+DrxrtaKx/xhHguR1kkol2FD5qVNqoyoNZOuO6GGKfujsWtg1r8bW3vnp9yFwTv5Veuehn+3Wsk9Rubc/26VQ88x/dKSHIlEZyCOzS5jKmYeRmBo7H3eIZ50GVDROnMTy+CryYIPKCtX+X4XtKiHKA7dJe6EOBFs3fzzb6bS4Gh/wmhUtc2ifjM9wkjqAbL2ZjGnaP/1yd1l246z2K4t5zzPe7vDO1VTuJ5RpHJGkUaIrdwtJ8n9umPvN++nznsFT2zbw0TdgE9atufv5DcBl7DQIbaXBsDvX4WxY/7gSnBzYWXgbtPOe2oZTeRl3H1xfimdw==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(19092799006)(366016)(23010399003)(7416014)(376014)(22082099003)(921020)(18002099003)(56012099006)(261026121527099003)(261021123027099003)(261021121427099003)(261102123227099003)(10067099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(7416014)(23010399003)(376014)(1800799024)(11063799006)(6133799003)(261009223027099003)(261021123027099003)(261021121427099003)(921020)(22082099003)(18002099003)(56012099006)(261102123227099003)(261026121527099003)(261022105027099003)(261026140227099003)(261022075727099003)(261102130727099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?l1GyDUvJsn0Y82rqNQExfdHGwuZB2Aw+pGlK+YKHU4MxxzEIizLp/pRVgQm/?=
- =?us-ascii?Q?gEqjonJ59nZkMGckwNy8s9sWseSJeZmiKSue+Vk3iLME7y/bpdGtGIz+yduR?=
- =?us-ascii?Q?nSpiIqwodOGYWSehSDTEDgVeQXQabP1uS2JY2PglM8qg+ZwY7n3XVHmT8Y8Y?=
- =?us-ascii?Q?/DmMpDsltHvFTsC15jFrztO7pFxu7fix+0anY+A4Of9bJaOnT+Eg1QtPSNkW?=
- =?us-ascii?Q?7w1o9RKCC3DKAfKdV3oZ84j271CP1wZK1H32tS4+/2qNRYzYWmEZ71SmzKXP?=
- =?us-ascii?Q?nDkNF1mmjygpgvKkQaQEgTjQYfdmqt+W8liLUN77AUVdYlEVEtedEiW8JQ73?=
- =?us-ascii?Q?1JhZMZfyS+xtAgqOU9q9dYFmdo3UoyDM8SXx9J0zZkQLSqY8qUEIRLTqMCc4?=
- =?us-ascii?Q?CfJ+JX59mcBzQpVolmfCrbDl8dd185A52ElM4KUGgB+lYeRuax1RfW/0AWgy?=
- =?us-ascii?Q?iQP+r+d8a/qVFN0RaALC9iyRWSLMb95BAQYwLeXYATXsavjV3XEEiZvvXqTP?=
- =?us-ascii?Q?x/B/SLiywBRS19ZBAHwrLstzR9GsSRSMVoWZSR9JS2bQOLLUPO9nJM13OciG?=
- =?us-ascii?Q?MkIHfSqhseE+4O10LvRw0UcEQob2ZPrJx+jL9wmpdqujeWTuN5oeoZ2RHoZO?=
- =?us-ascii?Q?8Z9YcsTyT1naQKrtlyDhdd5/nYSqhAO6wu65d613J9qyfGrV+0EaFqqWgSV9?=
- =?us-ascii?Q?f3QE4IW0NcW/rUMNEuplNcMcGCLM0d8gSMJxCoQkpIE2cxdfW1cYyHkMC7m1?=
- =?us-ascii?Q?dnyKzs+u0zi/9NZnw/RkmOmtsenbD9ddgf8962Ef6kVaIYI82KyQo8bRn+/a?=
- =?us-ascii?Q?HiQu7rP7oSsRT7IJwr523CD+ChhPVd+Os4Yi54JFjmWsLND3iJ/WLBawBdyF?=
- =?us-ascii?Q?ZaMMKyKHMhcETPXFFFEJUVxyVL9Vc4Qb+BPl1ZhLjd7l5bQH/TD15SEQbJpf?=
- =?us-ascii?Q?tqpeWSgQCPxwE2VkzQbrDOiznPV+UhTMO6cf/VHMCQkSPeWl4z2Jvn9BbQUR?=
- =?us-ascii?Q?VlDSNNRJbe9PMBllNt1QXltZhiBCTix9I+hqcdtHShGxfALBr9hdodgI8QMg?=
- =?us-ascii?Q?/QgSHSDb8jpmWlC93/fquTnCaZkl4lJigdic+KYQRyC/HFyUGS/HIGlbZbIW?=
- =?us-ascii?Q?ruckRc/PhPIe744/Pq6iMCeBktohW91y7Y6YVsnF2XLN2dWrkrk/pl6PiSF4?=
- =?us-ascii?Q?gJd6XOzb8wlKF9XRu73mlvY7iggAbh+bRbMTDG69DkC4P+ecs9EX8llpzRgp?=
- =?us-ascii?Q?PYHflAoMnNddmbxbdXeTxPgEXfkbZ0USzh2LVJTOf1wiBGigfz5Eoht/uF8w?=
- =?us-ascii?Q?GayoACYNPoLTPFSjicKj+ng778vyXlc2r9QYAtMMpf5D3TiW5xP1R7vVSuu8?=
- =?us-ascii?Q?4KM7Bh6xTnbabTH27TGrx2eRyzDX4840Vf8QmxyT3+35twTVIVkTYIHspbFx?=
- =?us-ascii?Q?r7UUVG3pI8Ht1Vf1VRRKspW6E0luXrorDmIBwi6hPvxIAv7QQwBbVuodeGTT?=
- =?us-ascii?Q?3Wbx6BOL4bkW2C4vjeC1Zv7Pthy9lIqyOQvILRa87TcP7dbllMCvjoXhSZue?=
- =?us-ascii?Q?CrPM6EJO6/V2NQsSu/nOOBulVmXL7wyH9pfwavELFl6juUGO5Au40l/5JKcV?=
- =?us-ascii?Q?HgW6Ebx+L0qdESe4sVg38INji+NsOv2uhIszJgIHvUnQByXj2WoXaof+gqor?=
- =?us-ascii?Q?ibX0wtIvD6daZdp+Cc7QNrZbWWlnahGeE/ERELdGK6TLqfF632yRhatSEDzx?=
- =?us-ascii?Q?9Fo78Wa7j+bLnz/PKJKi3rIz2WSpCxo01R0r5VKMy3T8qVY68I7O?=
+	=?us-ascii?Q?ybqqmci2CdPLxgPfuiH3tV+08Y2WNYoC6fb6e+aOUzjw2y5pjrxLn3me7v6C?=
+ =?us-ascii?Q?sHGiKmV0Cbg1nplZmL47f9i8FEyFBjNobXwpeB1eiKRThAoLGhZ0G2QHtpAF?=
+ =?us-ascii?Q?MNKX207l020EMO9ya40nxNigzSWNVUiyg1hjOvpOjnBkpcJWHn2soc8z1al1?=
+ =?us-ascii?Q?c58PZa/hCD+XVSHZi85pZRjSJ3orgdEocKD161AyoCtNN6JRJFnfxuB6sZ+9?=
+ =?us-ascii?Q?Jc8frJlxaSTYuXrKps8EAofs6vwyJ64CPCXskr+2GVFiAMiw4WHaxXWWkvmj?=
+ =?us-ascii?Q?1Fg25llV/2vxMtgaDd5BkemQOaUGwsWSJ7xjIqQVHPA4/pa+SRauziEmu5i7?=
+ =?us-ascii?Q?9YyrovXB5hBJ2y0VaqBD66tqVKmV6Y69gEZhjnXraQwwXrIr3yxnZQWiYhFD?=
+ =?us-ascii?Q?JQZWa8DpNzbdGz/zK4sRkHXebzzBgRyAZe1vKFdg0IwY0TEAjxAcvhPl2ufS?=
+ =?us-ascii?Q?o1PBHoPdNfZxVuE+Ej5X+WXXEV0WDGkKGO2y8WdyfUZ0pYroATatfCZaPxu8?=
+ =?us-ascii?Q?ZOiMQ2XqI2zRDpPXI9xK+rhyTG8JxeUCQVz+6OEsWotWSnhZ/XzThkcrUzg/?=
+ =?us-ascii?Q?LhPWFWRr7GO/thdWa9eZtEEgAIxJDBZs7vb5QD6H5oGOfFBkfmNr3w9u3nLY?=
+ =?us-ascii?Q?lM25Ak+TSoW5n6/vitm2YVXSOUK4QK+MvNcsYUdGZD+1eEGiVQnXOHTKT2Ie?=
+ =?us-ascii?Q?MJFdVWwD8rLL/jLIifLtnaRvyXQhEj0+9maZ8fInAj1pKy1Y3HwX73/AizGv?=
+ =?us-ascii?Q?k5f7ZJQ9SCLV4Fq5MNRzIicLnR6a7XeKOVYIc9YWI4+qFDeCrPR8GLsznHT5?=
+ =?us-ascii?Q?Up8d3OFjDeYR06Ngbr/TmQrP5IQ6CH6tWpGjUc38kklVHTb9xkagJAu+scrx?=
+ =?us-ascii?Q?d5nBVfpbuaO/wuFtrOfdOlOu0iwwo3pUdp8fAAy65afnu3xDsTdmCU7Y1s1A?=
+ =?us-ascii?Q?pyPiI9+LrLey6V5M53RyukcF04OKy7KPmw6ImnQ6/YpcAd/r2gi8wEz5zl/o?=
+ =?us-ascii?Q?Ic+A1loi4c6EFKMv2vFaGMsjuYvbMTsawjwkoTcv9OJPQAQFoj+AffPhZYqY?=
+ =?us-ascii?Q?X2WAUBS/t8hyy+j4jEd7kE4dr7JPLEnkVJLMZHy1BvoghFA/LjAhqsf+lO9X?=
+ =?us-ascii?Q?bZIv4zllC9P88kjq2PB6dupU8rByIP6kMNuVEilANuDT2u+LTQPFUdnlRGer?=
+ =?us-ascii?Q?lu66j+4/nS+QiVVx2ZtoK3bfWD6sUOp37ZR/fIOKd8Ch+K5hrfmQ1NrCk60N?=
+ =?us-ascii?Q?DdRGdRXRCkA8s8klu1KId3P0mevJ4LaLHXnlaFEhbsoxqADfE/q0YYwRAo87?=
+ =?us-ascii?Q?wKELlEA9rp+/xo0iTDPmIUJseLbXGlrLomWi2idZB1rriF07QZpZSW8htIKN?=
+ =?us-ascii?Q?Aeelh/4ccmNYjQpOgnF8lBOUfiUcpRBlEHZeSQQPnSsmYrepf2ZEdI0z77hT?=
+ =?us-ascii?Q?OuVTQi33LN3AX9bd2R9hFhfpFqASoWhoU0n1HKigmwx6sKVyByjJ59LvVDnY?=
+ =?us-ascii?Q?dkIq42AsJ0HOh1iK2XM+9t17pgo/c59zW2FPKb6uu6C0RF4ANso4iDwtht50?=
+ =?us-ascii?Q?2j+3gTy1IF8gQYRjwRcW54oT3OVyi8LhKizp4BhsXnimMrKm6FPVxawtdrrF?=
+ =?us-ascii?Q?oIqb6JUzk/Wtfvtvp/RRVqK/s72+zqq+vzN0ccRhH2Btuw59xXOpuuxw0dwq?=
+ =?us-ascii?Q?9doSJ+51v6FOVSS5rFSbW25IctdtYdL5F+vHG8uBAIRBfuA0TUInyxRYT8mX?=
+ =?us-ascii?Q?cpDuHBzWk/NIoB0s5BQuIc7n3HS0AFRj4h9L3LWM4/V4k70Vmxw9?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: fc075bbc-f377-48ba-7e99-08df543646b9
+X-MS-Exchange-CrossTenant-Network-Message-Id: d89a2be0-15a4-4407-13b9-08df54364a4a
 X-MS-Exchange-CrossTenant-AuthSource: VE1PR04MB7216.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 07:47:00.2866
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 07:47:06.3210
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: wwDHoUUi1OVyvn4IdJlzE7d/sseMptIm4tHCA78dryLNMqjSSiZLiC3MVIOhZNxQMbHjUFmPkwLsPMSf0R/5zZYKOVC7g7HrzLEWWsZjJH30HYgiZ0InuO0xPEYnu89a
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BR0PR04MB084738
+X-MS-Exchange-CrossTenant-UserPrincipalName: cj9dBgQ4JuRMYgEOO5UzEA+3TnqgzyFJ0Np19rOR2dLyPAVnWzCgaWgrkws62u7+cXR9HN5icR0P4chAQEfWJdA+oGJ1M/q39dfU0vMSTJ2mXAJQgdQPkx8K5LFpFSCJ
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB10372
 
 From: Wei Fang <wei.fang@nxp.com>
 
-The other generic by-ID helpers already have kernel-doc, while
-ntmp_delete_entry_by_id() does not. Add its kernel-doc to keep the
-documentation of these helpers consistent.
+Several NTMP tables implement their own update-by-entry-ID routine, and
+ntmp_fdbt_update_entry(), ntmp_ett_update_entry() and
+ntmp_bpt_update_entry() all repeat the same sequence: look up the table
+ops, allocate the request buffer, fill the CRD and entry ID, pack the
+config, build the request header and issue the command.
+
+Add a generic ntmp_update_entry_by_id() helper that carries this common
+flow and takes the per-table specifics, entry ID, update actions and
+response length, as arguments. Convert the FDBT, ETT and BPT update
+functions to call it. This removes the duplicated boilerplate and keeps
+future table update paths consistent.
 
 Signed-off-by: Wei Fang <wei.fang@nxp.com>
 ---
- drivers/net/ethernet/freescale/enetc/ntmp.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ drivers/net/ethernet/freescale/enetc/ntmp.c | 171 ++++++++------------
+ 1 file changed, 64 insertions(+), 107 deletions(-)
 
 diff --git a/drivers/net/ethernet/freescale/enetc/ntmp.c b/drivers/net/ethernet/freescale/enetc/ntmp.c
-index 493380c51e40f..90735fda8f048 100644
+index 90735fda8f048..adae3bec98cb0 100644
 --- a/drivers/net/ethernet/freescale/enetc/ntmp.c
 +++ b/drivers/net/ethernet/freescale/enetc/ntmp.c
-@@ -710,6 +710,16 @@ static int ntmp_add_entry_by_id(struct ntmp_user *user, int tbl_id,
+@@ -710,6 +710,61 @@ static int ntmp_add_entry_by_id(struct ntmp_user *user, int tbl_id,
  	return err;
  }
  
 +/**
-+ * ntmp_delete_entry_by_id - delete an entry of a table by its entry ID
++ * ntmp_update_entry_by_id - update an entry of a table by its entry ID
 + * @user: target ntmp_user struct
 + * @tbl_id: ID of the target table
-+ * @entry_id: the entry ID to delete
-+ * @req_len: length of the request data buffer
-+ * @resp_len: length of the response data buffer
++ * @entry_id: the entry ID to update
++ * @entry: the logical entry data to be packed into the request buffer
++ * @ua: update actions applied to the entry, 0 if none
++ * @resp_len: length of the response data buffer, 0 if none
++ *
++ * A generic helper for tables that update an entry by its entry ID. It looks
++ * up the table ops for the current version, allocates the request buffer,
++ * packs the entry data and issues the update command over a CBDR.
 + *
 + * Return: 0 on success, otherwise a negative error code
 + */
- static int ntmp_delete_entry_by_id(struct ntmp_user *user, int tbl_id,
- 				   u32 entry_id, u32 req_len, u32 resp_len)
++static int ntmp_update_entry_by_id(struct ntmp_user *user, int tbl_id,
++				   u32 entry_id, const void *entry,
++				   u16 ua, u32 resp_len)
++{
++	u8 version = user->tbl_ver[tbl_id];
++	const struct ntmp_tbl_ops *ops;
++	struct netc_swcbd swcbd;
++	struct netc_cbdr *cbdr;
++	union netc_cbd cbd;
++	void *buf;
++	u32 len;
++	int err;
++
++	ops = ntmp_table_ops(tbl_id, version);
++	if (!ops)
++		return -EOPNOTSUPP;
++
++	swcbd.size = max(ops->req_ua_len, resp_len);
++	err = ntmp_alloc_data_mem(user->dev, &swcbd, &buf);
++	if (err)
++		return err;
++
++	ntmp_fill_crd_eid(buf, version, 0, ua, entry_id);
++	ops->pack(entry, buf, NTMP_AM_ENTRY_ID);
++
++	len = NTMP_LEN(ops->req_ua_len, resp_len);
++	ntmp_fill_request_hdr(&cbd, swcbd.dma, len, tbl_id,
++			      NTMP_CMD_UPDATE, NTMP_AM_ENTRY_ID);
++
++	ntmp_select_and_lock_cbdr(user, &cbdr);
++	err = netc_xmit_ntmp_cmd(cbdr, &cbd, &swcbd);
++	if (err)
++		dev_err(user->dev,
++			"Failed to update %s entry 0x%x, err: %pe\n",
++			ntmp_table_name(tbl_id), entry_id, ERR_PTR(err));
++	ntmp_unlock_cbdr(cbdr);
++
++	return err;
++}
++
+ /**
+  * ntmp_delete_entry_by_id - delete an entry of a table by its entry ID
+  * @user: target ntmp_user struct
+@@ -1082,42 +1137,9 @@ EXPORT_SYMBOL_GPL(ntmp_fdbt_add_entry);
+ int ntmp_fdbt_update_entry(struct ntmp_user *user,
+ 			   const struct fdbt_entry_data *entry)
  {
+-	u8 version = user->tbl_ver[NTMP_FDBT_ID];
+-	const struct ntmp_tbl_ops *ops;
+-	struct netc_swcbd swcbd;
+-	struct netc_cbdr *cbdr;
+-	union netc_cbd cbd;
+-	void *buf;
+-	u32 len;
+-	int err;
+-
+-	ops = ntmp_get_fdbt_ops(version);
+-	if (!ops)
+-		return -EOPNOTSUPP;
+-
+-	swcbd.size = ops->req_ua_len;
+-	err = ntmp_alloc_data_mem(user->dev, &swcbd, &buf);
+-	if (err)
+-		return err;
+-
+-	/* Request data */
+-	ntmp_fill_crd(buf, version, 0, NTMP_GEN_UA_CFGEU);
+-	ops->pack(entry, buf, NTMP_AM_ENTRY_ID);
+-
+-	/* Request header */
+-	len = NTMP_LEN(ops->req_ua_len, NTMP_STATUS_RESP_LEN);
+-	ntmp_fill_request_hdr(&cbd, swcbd.dma, len, NTMP_FDBT_ID,
+-			      NTMP_CMD_UPDATE, NTMP_AM_ENTRY_ID);
+-
+-	ntmp_select_and_lock_cbdr(user, &cbdr);
+-	err = netc_xmit_ntmp_cmd(cbdr, &cbd, &swcbd);
+-	if (err)
+-		dev_err(user->dev, "Failed to update %s entry, err: %pe\n",
+-			ntmp_table_name(NTMP_FDBT_ID), ERR_PTR(err));
+-
+-	ntmp_unlock_cbdr(cbdr);
+-
+-	return err;
++	return ntmp_update_entry_by_id(user, NTMP_FDBT_ID, entry->entry_id,
++				       (const void *)entry, NTMP_GEN_UA_CFGEU,
++				       NTMP_STATUS_RESP_LEN);
+ }
+ EXPORT_SYMBOL_GPL(ntmp_fdbt_update_entry);
+ 
+@@ -1546,43 +1568,9 @@ EXPORT_SYMBOL_GPL(ntmp_ett_add_entry);
+ int ntmp_ett_update_entry(struct ntmp_user *user,
+ 			  const struct ett_entry_data *entry)
+ {
+-	u8 version = user->tbl_ver[NTMP_ETT_ID];
+-	const struct ntmp_tbl_ops *ops;
+-	struct netc_swcbd swcbd;
+-	struct netc_cbdr *cbdr;
+-	union netc_cbd cbd;
+-	void *buf;
+-	int err;
+-
+-	ops = ntmp_get_ett_ops(version);
+-	if (!ops)
+-		return -EOPNOTSUPP;
+-
+-	swcbd.size = ops->req_ua_len;
+-	err = ntmp_alloc_data_mem(user->dev, &swcbd, &buf);
+-	if (err)
+-		return err;
+-
+-	/* Request data */
+-	ntmp_fill_crd_eid(buf, version, 0, NTMP_GEN_UA_CFGEU,
+-			  entry->entry_id);
+-	ops->pack(entry, buf, 0);
+-
+-	/* Request header */
+-	ntmp_fill_request_hdr(&cbd, swcbd.dma, NTMP_LEN(swcbd.size, 0),
+-			      NTMP_ETT_ID, NTMP_CMD_UPDATE, NTMP_AM_ENTRY_ID);
+-
+-	ntmp_select_and_lock_cbdr(user, &cbdr);
+-	err = netc_xmit_ntmp_cmd(cbdr, &cbd, &swcbd);
+-	if (err)
+-		dev_err(user->dev,
+-			"Failed to update %s entry 0x%x, err: %pe\n",
+-			ntmp_table_name(NTMP_ETT_ID), entry->entry_id,
+-			ERR_PTR(err));
+-
+-	ntmp_unlock_cbdr(cbdr);
+-
+-	return err;
++	return ntmp_update_entry_by_id(user, NTMP_ETT_ID, entry->entry_id,
++				       (const void *)entry, NTMP_GEN_UA_CFGEU,
++				       0);
+ }
+ EXPORT_SYMBOL_GPL(ntmp_ett_update_entry);
+ 
+@@ -1645,44 +1633,13 @@ EXPORT_SYMBOL_GPL(ntmp_ect_update_entry);
+ int ntmp_bpt_update_entry(struct ntmp_user *user,
+ 			  const struct bpt_entry_data *entry)
+ {
+-	u8 version = user->tbl_ver[NTMP_BPT_ID];
+-	const struct ntmp_tbl_ops *ops;
+-	struct netc_swcbd swcbd;
+-	struct netc_cbdr *cbdr;
+-	union netc_cbd cbd;
+-	void *buf;
+-	int err;
+-
+-	ops = ntmp_get_bpt_ops(version);
+-	if (!ops)
+-		return -EOPNOTSUPP;
+-
+-	swcbd.size = ops->req_ua_len;
+-	err = ntmp_alloc_data_mem(user->dev, &swcbd, &buf);
+-	if (err)
+-		return err;
+-
+ 	/* Note that BPT_UA_BPSEU is used to update the BPSE_DATA of the entry,
+ 	 * which is maintained by the hardware. The BPSE_DATA is not present in
+ 	 * the request data for 'Update' operation.
+ 	 */
+-	ntmp_fill_crd_eid(buf, version, 0, NTMP_GEN_UA_CFGEU | BPT_UA_BPSEU,
+-			  entry->entry_id);
+-	ops->pack(entry, buf, 0);
+-	ntmp_fill_request_hdr(&cbd, swcbd.dma, NTMP_LEN(ops->req_ua_len, 0),
+-			      NTMP_BPT_ID, NTMP_CMD_UPDATE, NTMP_AM_ENTRY_ID);
+-
+-	ntmp_select_and_lock_cbdr(user, &cbdr);
+-	err = netc_xmit_ntmp_cmd(cbdr, &cbd, &swcbd);
+-	if (err)
+-		dev_err(user->dev,
+-			"Failed to update %s entry 0x%x, err: %pe\n",
+-			ntmp_table_name(NTMP_BPT_ID), entry->entry_id,
+-			ERR_PTR(err));
+-
+-	ntmp_unlock_cbdr(cbdr);
+-
+-	return err;
++	return ntmp_update_entry_by_id(user, NTMP_BPT_ID, entry->entry_id,
++				       (const void *)entry, NTMP_GEN_UA_CFGEU |
++				       BPT_UA_BPSEU, 0);
+ }
+ EXPORT_SYMBOL_GPL(ntmp_bpt_update_entry);
+ 
 -- 
 2.34.1
 
