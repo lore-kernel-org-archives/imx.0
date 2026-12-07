@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796685853;
-	b=sANXX1mR1oLwss6nVvyRZCfw+tPDALgfBCBxcYQzb54Fnh328kiuC/vrIjQINZrUUwIC
-	 10UavO6OKT9c8dVhw9f7651IL8rb99KC7x1b8w2GPHMG9kqsDHm1Nxd6BySjC2mEKOC18
-	 hHsn5gpdALnwFLdSEK/uIgwNKqfvsjh9NFF1xZ0Aopqn2q9WS6IDaCNigQBsfEe+AaEBH
-	 v5pvXKzThhATkXPnVC/proc3WO611tKsIGgLKGyOnFdEh0cpEcaDlBoDb4UsQkojC3kUV
-	 S0Ghzi/WgrbTmY1Jv/cNUN9C1Lj+kvupEVkq2B88OrLZkD6BP/Ym33Ucod+oCmPcHzQ==
+	t=1796686809;
+	b=kJA6Ng/TXNrwNgah3anXCPPeWo5mzQEf+7gmozPyNI9int9AwItWpNRcQ8wgMpKa4FVl
+	 cbKNvcU+tkJUgef+Z8bzlyRcpjxUeE7213qJU88JIuMoyc5GhmXceWv7WEYWUnRORjgQx
+	 ETXRgHtykW8VHlCcDYXJ7sdm0AFGIkb68/kZglB62wc241jfRfZ0PxbQz0dzTx36vFXvb
+	 wltyA4oZROqp4LvuGykrq9p7S0mEyc6p1S7kBjyOfmXFHpV3hvcwYPyAHf98ZVN26c8bR
+	 tP8p2HRkQiy9G8LObWTtERizijcOAxCdxXWXb1K+QitCCkg/vR9FFjg7APQl790hPBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796685853;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=3NHz2K9eAO5+CgRLbjuAlJTV5KJb8Qx3/fzx9wWv4ic=;
-	b=LG1+wOWokj0UUyX7+KHb1ztDz1oboJNFPnjmiG0eDBnxiiMf3K9uFl9bIK/lXVysRUPP
-	 dVCZx6ckU4GaBmyi18a4LhXsvwiPoZDKem3X+odMNc+Cb/FpRj94iTZC1KWnnAqFf1U0L
-	 H8V95Nv5eevM8LjT2zP9I80mLJDmmWVINpqOO68U3TgOYGh6xJRjZpGewzbl4AlGf4Put
-	 jMd0M2IlcrcRLii6YWNxFSjANi91L8TgEzxVODy8AAt18CofnzWNxHlVV/zS+GaxWe7H4
-	 LKUTD7jXgiFUpYJKmf6wCropgxf+jHklERxnd7vBVlLZqmNJWrsgBDhmcSqHxngH/LQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796686809;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=XrqgkdHag5fA+ChcOr8iE4oVpVDyKPtzez8uMicZocU=;
+	b=v+3D4q5f1G5U0ISPF4VhQUlreEx0HRDF7eq2VYEmOD8Zaotc498yqem3q7M7es62c7qp
+	 087s7p/TIV8ooq6FpdGuKdrVh4jrs0RhBhoIf1KycLOhgZeDTqNhwf2RA9fooXHxrZSkI
+	 5nHkrZYGrsw503wHrlVZIeqvb2ptC2CM2EAfAd0pdCpbwKPyAs+g69nrs9F9Urd0qPbn5
+	 d0A/gcYbFDQQ77aR1Aq+tG/t2CxPOl4MHmAjATT4cp8znPUl1NaEiUTGRM3CqQzRscKXg
+	 G+P2F6MREACI8HhGyoN2iTHt0nWBqp7QYzMLtXoanPCohlnVnBRTENk223v7o4xSuIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T3QqahF6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3GAXdVd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3574F606A31D;
-	Mon,  7 Dec 2026 23:24:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 520D5606A330;
+	Mon,  7 Dec 2026 23:40:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T3QqahF6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F20351F00936;
-	Mon,  7 Dec 2026 23:24:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3GAXdVd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 022661F0093B;
+	Mon,  7 Dec 2026 23:40:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796685852;
-	bh=3NHz2K9eAO5+CgRLbjuAlJTV5KJb8Qx3/fzx9wWv4ic=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=T3QqahF6M+3TQAi/YwNy9jLLvuJuMAQdHxydeFQRABKrcHXvQE4BX63LLjG1HJOkc
-	 /h1mNyvJZ5uyC1T4nGdfs/e19ID0gsmLiy5QPwfjLspCnt6La0zCVk3QVWrrWhZ53s
-	 FD4LObcCW8zIhOuBbi+hlyzHAnP7QkRLr6j9ZffhbshzvUdqqoyeEQij4d6cllezty
-	 dbHdW2+NTBcydjuII+aiP8otZY2oKljHgPUZXyZOvbu+KwXREY+IVHjIYWUIkzxP9G
-	 0T/FxxaJAcftMRaetgkvJm2hsmpc09p3AinBdZwug0wy/EsZHr7jLhlEnNSpZqMRce
-	 alZfI66SnR+9g==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Radu Rendec <radu@rendec.net>, Frank Li <Frank.Li@nxp.com>, Zhipeng Wang
- <zhipeng.wang_1@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
- Pengutronix Kernel Team <kernel@pengutronix.de>, Fabio Estevam
- <festevam@gmail.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>, Fabien Dessenne
- <fabien.dessenne@st.com>, Marc Zyngier <maz@kernel.org>
-Cc: linux-kernel@vger.kernel.org, imx@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org,
- linux-stm32@st-md-mailman.stormreply.com, Radu Rendec <radu@rendec.net>
-Subject: Re: [PATCH 1/5] genirq/irqdomain: Add flag to dispose of all irq
- mappings on remove
-In-Reply-To: <20261206-irq-rm-mappings-v1-1-47f61a6ef487@rendec.net>
-References: <20261206-irq-rm-mappings-v1-0-47f61a6ef487@rendec.net>
- <20261206-irq-rm-mappings-v1-1-47f61a6ef487@rendec.net>
-Date: Tue, 08 Dec 2026 00:24:09 +0100
-Message-ID: <87cxrck73a.ffs@fw13>
+	s=k20260515; t=1796686809;
+	bh=XrqgkdHag5fA+ChcOr8iE4oVpVDyKPtzez8uMicZocU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=U3GAXdVd5eGvVLSb4b5xoCCSVCUep5H0aPtSL1JxPNWbnTRHpvTN/QiHAhrG0vhKz
+	 DrPYcrJTBtHS5nc7gdpC+NV2CwJzLEKnzPM1PGA5xt9TfnM0lvhWFgMKgHC4zL61Hk
+	 ntz3zt9od8PXsCRogHplbgWR9IXsSGkYeFijGu1Lz+BhFtNs7kA5+NSyocSIEzJIub
+	 KG+rEl0k/ocewChjZYTaFjZaZmJwT9xKn4iZPRDWkwKQnrpAwQMJTMeoeo9x4u3Y6c
+	 LO1RUQfwZlpBE969wlthFulEVZZSPWUwFgWQma3Eb4cy39D4DjkHsC6kIdNKwV59jv
+	 G2e0yCmjkYdzA==
+Message-ID: <sashiko-outbox-255401@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v15 8/8] serial: 8250: retain DMA resources when
+ termination fails
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "James Hilliard" <james.hilliard1@gmail.com>
+Cc: linux-serial@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
+In-Reply-To: <20261207-submit-serial-8250-dma-cancel-v1-v15-8-89aa2d4c614c@gmail.com>
+References: <20261207-submit-serial-8250-dma-cancel-v1-v15-0-89aa2d4c614c@gmail.com>
+ <20261207-submit-serial-8250-dma-cancel-v1-v15-8-89aa2d4c614c@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 23:40:08 +0000
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -64,113 +60,100 @@ List-Subscribe: <mailto:imx+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain
 
-On Sun, Dec 06 2026 at 16:43, Radu Rendec wrote:
-> +/*
-> + * Remove all irq mappings in the domain.
-> + *
-> + * Currently this is supported only for linear domains. Iterating over a tree
-> + * domain's irq mappings is not trivial because RCU read locking is not enough
-> + * for radix tree iterators; proper synchronization would require locking
-> + * domain->root->mutex, but it's already locked inside irq_dispose_mapping().
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] serial: 8250: unbounded retry in serial8250_terminate_dma()
+  wedges locks/PM
+--
 
-I'm not convinced that this is the right approach and I think it starts
-at the wrong end by tackling a seemingly easy to address issue without
-actually solving it.
+commit 0a0494c8eadb44aba7c14322b0b197cce74742fd
+Author: James Hilliard <james.hilliard1@gmail.com>
 
-There is a whole pile of life time problems:
+serial: 8250: retain DMA resources when termination fails
 
-   1) Interdomain
+This commit adds serial8250_terminate_dma() to retry
+dmaengine_terminate_sync() for both RX and TX channels with exponential
+backoff until both succeed, before serial8250_release_dma() releases DMA
+buffers and channels.
 
-      Nothing prevents that a parent domain is removed before all child
-      domain depending on it have been torn down.
+> diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250=
+/8250_dma.c
+> index 7681938457346..fad00d510652a 100644
+> --- a/drivers/tty/serial/8250/8250_dma.c
+> +++ b/drivers/tty/serial/8250/8250_dma.c
+> @@ -577,6 +577,51 @@ int serial8250_request_dma(struct uart_8250_port *p)
+>  }
+>  EXPORT_SYMBOL_GPL(serial8250_request_dma);
+> =20
+> +static void serial8250_terminate_dma(struct uart_8250_port *p)
+> +{
+> +	struct uart_8250_dma *dma =3D p->dma;
+> +	unsigned int delay_us =3D 1 * USEC_PER_MSEC;
+> +	ktime_t start =3D 0, last_report =3D 0;
+> +	bool first =3D true;
+> +	int rx_ret =3D 0, tx_ret =3D 0;
+> +
+> +	/*
+> +	 * Shutdown cannot return while DMA owns storage or callback state:
+> +	 * serial core frees the TX FIFO afterwards, and removal frees the port.
+> +	 * Retain both channels and retry outside the port lock. A permanently
+> +	 * failed DMA engine therefore prevents teardown from completing.
+> +	 */
+> +	do {
+> +		if (first || rx_ret)
+> +			rx_ret =3D dmaengine_terminate_sync(dma->rxchan);
+> +		if (first || tx_ret)
+> +			tx_ret =3D dmaengine_terminate_sync(dma->txchan);
+> +		if (rx_ret || tx_ret) {
+> +			ktime_t now =3D ktime_get();
+> +
+> +			if (first) {
+> +				start =3D now;
+> +				last_report =3D now;
+> +				first =3D false;
+> +				dev_err(p->port.dev,
+> +					"DMA termination failed: RX %d, TX %d; teardown blocked\n",
+> +					rx_ret, tx_ret);
+> +			} else if (ktime_ms_delta(now, last_report) >=3D 5 * MSEC_PER_SEC) {
+> +				dev_err(p->port.dev,
+> +					"DMA termination still failing after %lld ms: RX %d, TX %d\n",
+> +					ktime_ms_delta(now, start), rx_ret, tx_ret);
+> +				last_report =3D now;
+> +			}
+> +			fsleep(delay_us);
+> +			/* Retry promptly at first, then limit sustained retry activity. */
+> +			delay_us =3D min(delay_us * 2, 1 * USEC_PER_SEC);
+> +		}
+> +	} while (rx_ret || tx_ret);
 
-   2) Mappings
+[Severity: Medium]
+As reported by Raul E Rangel on v8 [1], can this unbounded retry loop
+deadlock global serial locks and system suspend when a DMA provider
+returns a persistent error?
 
-      Nothing prevents that a domain is removed before all mappings have
-      been torn down.
+In-tree providers supporting pause and terminate can return non-retryable
+errors from device_terminate_all(), such as at_xdmac_device_terminate_all()
+returning a runtime PM error once dev->power.runtime_error is set.
 
-   3) Interrupts
+Because serial8250_release_dma() runs under caller locks, hanging here
+affects more than the failing port:
 
-      Nothing prevents that a mapping is removed before a requested
-      interrupt has been torn down or a "reference" on the interrupt
-      number have been discarded.
+- serial8250_unregister_port() -> serial_core_unregister_port() holds the
+  global serial_mutex and port_mutex across ops->shutdown(), deadlocking
+  registration and removal of all unrelated 8250 and serial_core UARTs.
+- uart_suspend_port() calls ops->shutdown() under port->mutex during
+  dpm_suspend() (without freeing xmit_buf or the port), wedging system
+  suspend or triggering a panic via dpm_watchdog_handler().
+- uart_hangup() runs on system_wq under tty_lock and port->mutex, pinning
+  a worker and blocking tty_flush_works() on close.
 
-There exist some workarounds all over the tree, but none of them covers
-everything and they are pretty much ad-hoc and just scratching the itch
-of the day. Just grep for 'try_module_get()' in interrupt domain
-providing drivers.
+Bounding the retry loop and retaining the affected DMA buffers and
+channels on permanent failure would avoid holding these locks
+indefinitely.
 
-#1) We made a big mistake when we implemented hierarchical interrupt
-    domains that we didn't mandate a 'owner' field which the core code
-    uses to take a reference on the parent.
+[1] https://lore.kernel.org/r/20261029222734.3086943-2-rrangel@chromium.org
 
-    That can be mostly mitigated by adding a 'owner' field to struct
-    irq_domain and:
-
-      - Taking a reference in irq_domain_instantiate()
-
-      - Adding '.owner = THIS_MODULE' to the inline wrappers which call
-        irq_domain_instantiate()
-
-      - Adding '.owner = THIS_MODULE' to the few places which call
-        irq_domain_instantiate() directly with a parent:
-           
-           drivers/gpio/gpio-axiado-sgpio.c
-           drivers/gpio/gpio-rtd1625.c
-           drivers/irqchip/irq-lan966x-oic.c
-
-    Mostly, because it does not cover:
-
-      - irq_domain_create_simple() and irq_domain_create_legacy()
-
-        Which is a trivial problem to solve
-
-      - The gpio interrupt domains cannot be covered without touching a
-        boat load of code, but there is for sure a solution for that.
-
-    But that needs to be solved to be able to enforce sanity checks.
-
-#2) Nobody thought about removable interrupt domains back in the days :)
-
-    Though with #1 solved this becomes feasible at least for a lot of
-    code. Legacy code which does manual association instead of going
-    through the more modern allocation interfaces is not going to be
-    covered by that.
-
-    Though that might cause a boat load of imbalance problems down the
-    road.
-
-    To solve that we might have to think about disabling legacy
-    interfaces for architectures which use modern allocation schemes and
-    then leave the lazy architectures behind and let them keep the
-    pieces when a domain with active mappings is removed.
-
-    That's not trivial as there are legacy users even on modernized
-    architectures, but I think that's not a huge problem space.
-
-#3 That's the worst problem of all
-
-   There are just too many ways to "acquire" an interrupt number and
-   keep a "reference" on it.
-
-   But the main and modern interfaces should be sane enough to enforce a
-   map()/unmap() operation.
-
-   Interrupt descriptors have a owner field, but that's pretty useless
-   too if you look at the callers of __irq_alloc_descs().
-
-   Especially irq_domain_alloc_descs() makes exactly zero sense...
-
-I have no idea yet how we get there, but starting with #1 gives us at
-least something to work with.
-
-Thanks for looking into this!
-
-       tglx
-
-
-
-           
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-submit-ser=
+ial-8250-dma-cancel-v1-v15-0-89aa2d4c614c@gmail.com?part=3D8
