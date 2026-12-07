@@ -1,62 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796652637;
-	b=3n2RralCYQ/tuwxWO/E99wbNos3p/Q84x02kOb9+TWkQCxXOZsML+bxekApuASMh4X85
-	 now9Rycu8Z66VBSB9ZJMw4KSHO20jOx+IN9cGbSnmdjpEIWGw8LQrK3V4jgNgI+pacn0G
-	 6YZQ9AG102g98TTRgMEhzcLw0QARvdAJ9+6firhEB3UwIi4CI8O8QZskrYiI2NMLcZtQ6
-	 1m3OnDSrYrEKczISwjyBb44WQTTng7Oh39YSQ0N8zJCyUJg1viAHzdj+oxRsLi/52WaGy
-	 1mxBuuf2CJobmrsEzlinFFbftsZ2fbTnN3P2DUfnaYwGeEFs+GMHutjwGINiqrVk8kQ==
+	t=1796652840;
+	b=kxQZ43As5mPq1fJ1jG4XvdE9J736KUsrSbi3b+T/saRPEPOrZgfMuQjdnusrTKRbmba7
+	 9kWfh3G0AzRSwc/Rn6CavE68ow8konrU6jJevfP1sv2WMPPAGPmrb+/m1uq1rUmvnqcH9
+	 T1RhC1A6qXayqZDQ/6w8dwhrtkNZ7HXtrd+e1TCYQvBdIiV3MYrDa4m/DdMZeM9qcY594
+	 fEwnW1vJsQ5yGheXepqWVXSpOMXfBAREbL5/ktp7pcNowQUVgYgOoSyy20RL+xv/U2DAX
+	 PZJPlda7uhZkQNBpxgTmNKozWwgrb4e4ebVAxNxMVY6AWOmEOQafS2usXrXbqr9otBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652637;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=vhXxCPxLhGS4de2NJrgPyNex9zph785TQXVICoDald4=;
-	b=yCArbPdLhfcR0iUWNQx6QlH0BLyEVjq7HtU174ntri9jh7sZkbZLzy6L5UdOoiswxM9L
-	 1vaqWgRLkFoSy4Z3G8X9z0dZqw2gJSirivxfBgW9lRJ/x1AFBeyCBOczkdoVVw9kduDz7
-	 cqmk8R9G4dpXcmOnSYJ4Iccxw7eLTAMJEl4c3ygUZrI29Xbx/xn3Q6Q4Wqmb2y6kRqrmj
-	 gD7ewWtRYFgaCQp5sS31vG80XAPG7UIrl4kLIH3KMK1qKaSB3HgpC0g2x08KIq46JJaYV
-	 NvwljpJrPEvZap1QdJUBjZnyux7nMBXu8cmZfQb9cBLc4NGkwJsYly74auy2s5lsvCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796652840;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=OgaGfSYMnkLyxlC3+gdYCplN0x5ZPmUfkNCeBNTFf+s=;
+	b=1s5TPXTnyTZd5lSxH2XbTSQRaUtNuIR2BE4aEy8nsl7JA5qXkVZnhP1Oe3rc00AaA0R+
+	 MJhtGEOWASwA2FnCOxUkSQlqeRFzg3WEpL/6sv0ctbj8MxcuwUNFhJJf5/e38+JhxNZTK
+	 aeA/iio1z9JBLPG2lXHRNhn5Nc8sbKi8gzqCYzq47sMPgwKr7f8Wx+hUTW6T0e/a3Ydy9
+	 7f8Ln6Ku6mr5017SsU1p46d5v3GjJzbLYd+qKNJGMdMcWwkgQOT/re6sIhBbKU5Zl58P9
+	 DLayz3ioTzJldKWke9GbQ4uR5Ln/TDqRwUyAnpH4kd3Zo4lQljcfUoyUaQQJwtaMyYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mW5ag+8C;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=dolcini.it;
+	spf=pass smtp.mailfrom=dolcini.it;
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=j5wqv2JG;
+	arc=none smtp.remote-ip=217.194.8.81
+Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FEFB606A31D;
-	Mon,  7 Dec 2026 14:10:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67A6E606A32F
+	for <imx@lists.linux.dev>; Mon,  7 Dec 2026 14:13:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67A6E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mW5ag+8C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DB761F00A07;
-	Mon,  7 Dec 2026 14:10:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796652636;
-	bh=vhXxCPxLhGS4de2NJrgPyNex9zph785TQXVICoDald4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mW5ag+8Cv/7YvY5FsDqMfkXcjtwOALbhGk27YkoqPn5ufolijTakpUbJ0sCRECV4x
-	 MqcG7jfERbWdZoevT/7uFcx0xf3Uc/lwWcS8zdXF+vKiCZhLxhuEnFlvOF7BO44k4i
-	 qtMwPP9UkdHPSV0KbNZuSQT4ZTFjSU0++LS+MGMkammEGbRtIxCBn6PoxynTac929y
-	 MAODGA3lvlmCKHNI8pmIj5eRv/cajFPTYbznOpFDQVjbM5ubSAInNc9NgQajJBByJt
-	 crlNVAm9aBlO5Pmms2qvMXDnvjgSqxsU7LpP0zvh6G/UkkHZVcmkenXoX9QUe1Dx+n
-	 gFiql09+hqhFw==
-Date: Mon, 7 Dec 2026 14:10:31 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Pablo Mazzini <pmazzini@gmail.com>
-Cc: Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-	Alistair Francis <alistair@alistair23.me>,
-	Andreas Kemnade <andreas@kemnade.info>,
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=j5wqv2JG
+Received: from francesco-nb.. (xcpe-178-82-167-143.dyn.res.sunrise.net [178.82.167.143])
+	by mail11.truemail.it (Postfix) with ESMTPA id B2F751FC02;
+	Mon,  7 Dec 2026 15:13:56 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
+	s=default; t=1796652837;
+	bh=OgaGfSYMnkLyxlC3+gdYCplN0x5ZPmUfkNCeBNTFf+s=; h=From:To:Subject;
+	b=j5wqv2JG6T5vfViokUu4oBlfKgYbotvUWM3N09iWNBRDDHsF2fWIx4NiFbfUqkxPv
+	 gHli36O2NYb3kHcGYWDQVY276i0eJzIxfnhDo7NhRlPgWyms3xi0roAFXIWO9FbjRR
+	 gqkN/RrpW5jI4Cfkd3lPNM7Y7gDSm9vh3hSfHmXaxyeL6FXvgV4HQd0SHfF542eJRh
+	 zHWzCf8HrVOXuXQur6NDe6T+bas4oWA9+6qSeKaAjaYNSsSTw9FqkmXsWEHYmPscmy
+	 w1XCMUUDADoGrZtBG1l7zD1+pvmnN45MdSVdQuM4jgv4xjr7NMbseekz18DXtzOqxi
+	 7LVib5dMbwQQQ==
+From: Francesco Dolcini <francesco@dolcini.it>
+To: Francesco Dolcini <francesco.dolcini@toradex.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
 	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v6 2/2] ARM: imx_v6_v7_defconfig: drop the SY7636A MFD
- option
-Message-ID: <2fd9baf3-af58-4c9d-b904-55307b74f767@sirena.org.uk>
-References: <20261129234207.138115-1-pmazzini@gmail.com>
- <20261129234207.138115-3-pmazzini@gmail.com>
- <20261205014712.44844-1-pmazzini@gmail.com>
- <1ff26cb3-f0a6-4adc-b7ba-c8cf32c6291c@sirena.org.uk>
- <CAAxh=juJdDXqv+Ta5yWTEyoZOsu23RPQm-zVSZn8NHEE2rUfBA@mail.gmail.com>
+	Fabio Estevam <festevam@gmail.com>
+Cc: linux-bsp@toradex.com,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ARM: dts: imx7-colibri: fix UART_A CTS/RTS SODIMM pin comments
+Date: Mon,  7 Dec 2026 15:13:38 +0100
+Message-ID: <20261207141340.300206-1-francesco@dolcini.it>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -66,44 +71,38 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="5x/naZU9ZFWeHg5X"
-Content-Disposition: inline
-In-Reply-To: <CAAxh=juJdDXqv+Ta5yWTEyoZOsu23RPQm-zVSZn8NHEE2rUfBA@mail.gmail.com>
-X-Cookie: Mother Earth is not flat!
+Content-Transfer-Encoding: 8bit
 
+From: Francesco Dolcini <francesco.dolcini@toradex.com>
 
---5x/naZU9ZFWeHg5X
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+The pinctrl_uart1 comments have SODIMM 25 and SODIMM 27 swapped.
 
-On Mon, Dec 07, 2026 at 01:23:43PM +0000, Pablo Mazzini wrote:
-> On Mon, Dec 07, 2026 at 12:15:54PM +0000, Mark Brown wrote:
-> > defconfig updates generally go through the SoC tree.
+UART_A RTS is on SODIMM 27, connected to ball D8 (SAI2_TXC, muxed as
+UART1_DTE_CTS, which is the output in DTE mode). UART_A CTS is on SODIMM
+25, connected to ball D9 (SAI2_TXFS, muxed as UART1_DTE_RTS). The gpio6
+gpio-line-names already match this.
 
-> Ok, I'll resend 2/2 for the i.MX tree after 7.5-rc1. Could you take
-> 1/2?
+Fixes: 12c8aa9b8d41 ("ARM: dts: imx7-colibri: add clarifying comments")
+Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
+---
+ arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-That's
+diff --git a/arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi b/arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi
+index bd66745312a0..ad192d6701aa 100644
+--- a/arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi
++++ b/arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi
+@@ -943,8 +943,8 @@ MX7D_PAD_GPIO1_IO11__PWM4_OUT		0x79 /* SODIMM 67 */
+ 
+ 	pinctrl_uart1: uart1grp {
+ 		fsl,pins = <
+-			MX7D_PAD_SAI2_TX_BCLK__UART1_DTE_CTS	0x79 /* SODIMM 25 */
+-			MX7D_PAD_SAI2_TX_SYNC__UART1_DTE_RTS	0x79 /* SODIMM 27 */
++			MX7D_PAD_SAI2_TX_BCLK__UART1_DTE_CTS	0x79 /* SODIMM 27 */
++			MX7D_PAD_SAI2_TX_SYNC__UART1_DTE_RTS	0x79 /* SODIMM 25 */
+ 			MX7D_PAD_UART1_RX_DATA__UART1_DTE_TX	0x79 /* SODIMM 35 */
+ 			MX7D_PAD_UART1_TX_DATA__UART1_DTE_RX	0x79 /* SODIMM 33 */
+ 		>;
+-- 
+2.47.3
 
-   hwmon: sy7636a: read the temperature only while the rails are on
-
-Why would I take a hwmon patch?  I have no idea why I'm even CCed on
-this series.
-
---5x/naZU9ZFWeHg5X
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsWvlcACgkQJNaLcl1U
-h9BIZQf/bQmrr1KYCpDtYiEZWiNYVvRgH2Ks0vON2stgyCbONP4ndAj3BNqt2XIt
-bEvTf8CNrT3DqP1hf36EHJ1gI+ZXYWZyE/a7ve+YlLqp8y3Yu54KctDYfEFqkKpk
-syobA/pQHs4RLu2U/o+a6z2ipTerfm6Xphq6U5E6pQaUmwb8KtcM1kn0G1+gLG6T
-1FhzryyqjKAZp9TwwjWrFAmCuTsWVAx7B76PSC5tD9d2T19fk158mOHd94ZCMuRf
-lPh0KRlBpftH3Ku7Plwk2G1R/FCTkPg/SaPbc2C/fg/LSgRQpU4Fiv73tWIVbtze
-YjposIYgHlNf6E1ZiJds3tSzjgZlOg==
-=79du
------END PGP SIGNATURE-----
-
---5x/naZU9ZFWeHg5X--
