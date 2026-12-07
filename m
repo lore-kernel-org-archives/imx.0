@@ -1,62 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796684157;
-	b=go3I9EqtyQJBiuaEcV6KpMfp1qojVQRw7YjIQmrdFyDbNsuB69rGZow4r37f4GRPXjxj
-	 qnr7FgqY+PF5Fyv5sOMVZqI/C0EocxTMHzhaT5bjMFLsJP3ZI3Tzd2/W8DvcVuArgWoK9
-	 p4KGoHbjyUBCy4s/wTE1EP9afTQW5/dARI8TtUYkUmYvmPsQm6qS1FGPX/LrkEyaMVLhL
-	 8Rs8obl96xt3cgnEH6GjLXyzOgJavLw5b06vPYWyfPCAWtLNZbkSN6+eoJw/OOaqAMd67
-	 buuCLSy/i3CDIf6lG4WHo6ivXIqTZstWwfrImhJd7ZohzH1amDABPaxhy+umAJGVG0Q==
+	t=1796685853;
+	b=sANXX1mR1oLwss6nVvyRZCfw+tPDALgfBCBxcYQzb54Fnh328kiuC/vrIjQINZrUUwIC
+	 10UavO6OKT9c8dVhw9f7651IL8rb99KC7x1b8w2GPHMG9kqsDHm1Nxd6BySjC2mEKOC18
+	 hHsn5gpdALnwFLdSEK/uIgwNKqfvsjh9NFF1xZ0Aopqn2q9WS6IDaCNigQBsfEe+AaEBH
+	 v5pvXKzThhATkXPnVC/proc3WO611tKsIGgLKGyOnFdEh0cpEcaDlBoDb4UsQkojC3kUV
+	 S0Ghzi/WgrbTmY1Jv/cNUN9C1Lj+kvupEVkq2B88OrLZkD6BP/Ym33Ucod+oCmPcHzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796684157;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=0LC08Rq5PSrhhWDiJVHohK0UvIZWgezP+0NzjgyQ5L0=;
-	b=rIZyIZ2mmIjY8y8zkBa1i6ULCi+QZMwwMqmMNWEGk5QIp904miS8GfiMUwt5JmUeeiGI
-	 iDdLX6f+JTWeXKwybY4stETtzaMHFekZkwguck30HZq2fPCQmCZsTrzIa04yz1/eDFkRq
-	 V7txpeil/cFAFYjHkGjDoMhbIAruLqIq4FXLhEsWAuz+IpBGwUf8YPyRql7vIh9JworW+
-	 zY4HbG1U63RD7yBZeQ0Zc007NxDqLay/lqBOgwTba5GwcCt33RjPTAo4EFvNi+wCdUIAt
-	 pToRituksFnja4b5cbQlwzM3kz9JAX6SzDJ+ci9mbgb/Ejjri3fr8CPYkL6aUZVTdfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796685853;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=3NHz2K9eAO5+CgRLbjuAlJTV5KJb8Qx3/fzx9wWv4ic=;
+	b=LG1+wOWokj0UUyX7+KHb1ztDz1oboJNFPnjmiG0eDBnxiiMf3K9uFl9bIK/lXVysRUPP
+	 dVCZx6ckU4GaBmyi18a4LhXsvwiPoZDKem3X+odMNc+Cb/FpRj94iTZC1KWnnAqFf1U0L
+	 H8V95Nv5eevM8LjT2zP9I80mLJDmmWVINpqOO68U3TgOYGh6xJRjZpGewzbl4AlGf4Put
+	 jMd0M2IlcrcRLii6YWNxFSjANi91L8TgEzxVODy8AAt18CofnzWNxHlVV/zS+GaxWe7H4
+	 LKUTD7jXgiFUpYJKmf6wCropgxf+jHklERxnd7vBVlLZqmNJWrsgBDhmcSqHxngH/LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YzkEDsYb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T3QqahF6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6C47606A32D;
-	Mon,  7 Dec 2026 22:55:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3574F606A31D;
+	Mon,  7 Dec 2026 23:24:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YzkEDsYb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D78C1F0093B;
-	Mon,  7 Dec 2026 22:55:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T3QqahF6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F20351F00936;
+	Mon,  7 Dec 2026 23:24:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796684157;
-	bh=0LC08Rq5PSrhhWDiJVHohK0UvIZWgezP+0NzjgyQ5L0=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=YzkEDsYbabMiDXr0u2obgHxEGUG6Xa8oIS4CMtR6v7t/nxbc12vpvV99iamWrQLqm
-	 IDzwF35132WWdGbpG7+9cSYNGM5+xvEqljYMwSEy/wkffDuL0o45IzrPSv6lZYpr5g
-	 ARRSqp1pIwDrflQuZ7BIDUS6znt8ZkXkA120IAfNf6wDuX8zlu1U3n4sdlTkr8/vGY
-	 fZueFwdrZX0hiFUc2BIdKbYPsEVUcPXoDR7hmVsMC2NTwCFwzr4m+krEmW1NLCeemJ
-	 BV12S56rihRUfei7Qb8/LDUaySa16F+VayM88sgHHnnPuZkN7Zj/DDy5sshQn3HlgR
-	 rl//RuEYGFKHw==
-From: Brian Masney <masneyb@kernel.org>
-To: Sudeep Holla <sudeep.holla@kernel.org>, 
- Cristian Marussi <cristian.marussi@arm.com>, 
- Dario Binacchi <dario.binacchi@amarulasolutions.com>
-Cc: Peng Fan <peng.fan@nxp.com>, linux-amarula@amarulasolutions.com, 
- linux-kernel@vger.kernel.org, michael@amarulasolutions.com, 
- arm-scmi@vger.kernel.org, imx@lists.linux.dev, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Sebin Francis <sebin.francis@ti.com>, Stephen Boyd <sboyd@kernel.org>, 
- linux-clk@vger.kernel.org, Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261202155430.918884-1-dario.binacchi@amarulasolutions.com>
-References: <20261202155430.918884-1-dario.binacchi@amarulasolutions.com>
-Subject: Re: [RESEND PATCH v15 0/2] clk: scmi: fix the i.MX OEM spread
- spectrum configuration
-Message-Id: <179668401746.43109.14501701757103062189.b4-ty@b4>
-Date: Mon, 07 Dec 2026 17:53:37 -0500
+	s=k20260515; t=1796685852;
+	bh=3NHz2K9eAO5+CgRLbjuAlJTV5KJb8Qx3/fzx9wWv4ic=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=T3QqahF6M+3TQAi/YwNy9jLLvuJuMAQdHxydeFQRABKrcHXvQE4BX63LLjG1HJOkc
+	 /h1mNyvJZ5uyC1T4nGdfs/e19ID0gsmLiy5QPwfjLspCnt6La0zCVk3QVWrrWhZ53s
+	 FD4LObcCW8zIhOuBbi+hlyzHAnP7QkRLr6j9ZffhbshzvUdqqoyeEQij4d6cllezty
+	 dbHdW2+NTBcydjuII+aiP8otZY2oKljHgPUZXyZOvbu+KwXREY+IVHjIYWUIkzxP9G
+	 0T/FxxaJAcftMRaetgkvJm2hsmpc09p3AinBdZwug0wy/EsZHr7jLhlEnNSpZqMRce
+	 alZfI66SnR+9g==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Radu Rendec <radu@rendec.net>, Frank Li <Frank.Li@nxp.com>, Zhipeng Wang
+ <zhipeng.wang_1@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>, Fabio Estevam
+ <festevam@gmail.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, Fabien Dessenne
+ <fabien.dessenne@st.com>, Marc Zyngier <maz@kernel.org>
+Cc: linux-kernel@vger.kernel.org, imx@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org,
+ linux-stm32@st-md-mailman.stormreply.com, Radu Rendec <radu@rendec.net>
+Subject: Re: [PATCH 1/5] genirq/irqdomain: Add flag to dispose of all irq
+ mappings on remove
+In-Reply-To: <20261206-irq-rm-mappings-v1-1-47f61a6ef487@rendec.net>
+References: <20261206-irq-rm-mappings-v1-0-47f61a6ef487@rendec.net>
+ <20261206-irq-rm-mappings-v1-1-47f61a6ef487@rendec.net>
+Date: Tue, 08 Dec 2026 00:24:09 +0100
+Message-ID: <87cxrck73a.ffs@fw13>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -66,41 +65,112 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=815; i=masneyb@kernel.org;
- s=20250903; h=from:subject:message-id;
- bh=qQFVNBbH8FVOMoeB6oYyePsCdIZEfFtp7BlDWbBkK3o=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLFLctOPXx/1dLMeF3vx/uxryY+PyV//9cd35Nbk59qL
- GI0P7PgfEcpC4MYF4OsmCLLklyjgojUVbb37miywMxhZQIZwsDFKQATeTuN4Z9Fd7Jmj1/b9Lnf
- 1R/EiqzyObDky6UPNTpu0ptd5667HsfO8D+X26ygYatAAq/xdQubwtypu02ajXomXud3fDPv4LY
- GM1YA
-X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
+Content-Type: text/plain
+
+On Sun, Dec 06 2026 at 16:43, Radu Rendec wrote:
+> +/*
+> + * Remove all irq mappings in the domain.
+> + *
+> + * Currently this is supported only for linear domains. Iterating over a tree
+> + * domain's irq mappings is not trivial because RCU read locking is not enough
+> + * for radix tree iterators; proper synchronization would require locking
+> + * domain->root->mutex, but it's already locked inside irq_dispose_mapping().
+
+I'm not convinced that this is the right approach and I think it starts
+at the wrong end by tackling a seemingly easy to address issue without
+actually solving it.
+
+There is a whole pile of life time problems:
+
+   1) Interdomain
+
+      Nothing prevents that a parent domain is removed before all child
+      domain depending on it have been torn down.
+
+   2) Mappings
+
+      Nothing prevents that a domain is removed before all mappings have
+      been torn down.
+
+   3) Interrupts
+
+      Nothing prevents that a mapping is removed before a requested
+      interrupt has been torn down or a "reference" on the interrupt
+      number have been discarded.
+
+There exist some workarounds all over the tree, but none of them covers
+everything and they are pretty much ad-hoc and just scratching the itch
+of the day. Just grep for 'try_module_get()' in interrupt domain
+providing drivers.
+
+#1) We made a big mistake when we implemented hierarchical interrupt
+    domains that we didn't mandate a 'owner' field which the core code
+    uses to take a reference on the parent.
+
+    That can be mostly mitigated by adding a 'owner' field to struct
+    irq_domain and:
+
+      - Taking a reference in irq_domain_instantiate()
+
+      - Adding '.owner = THIS_MODULE' to the inline wrappers which call
+        irq_domain_instantiate()
+
+      - Adding '.owner = THIS_MODULE' to the few places which call
+        irq_domain_instantiate() directly with a parent:
+           
+           drivers/gpio/gpio-axiado-sgpio.c
+           drivers/gpio/gpio-rtd1625.c
+           drivers/irqchip/irq-lan966x-oic.c
+
+    Mostly, because it does not cover:
+
+      - irq_domain_create_simple() and irq_domain_create_legacy()
+
+        Which is a trivial problem to solve
+
+      - The gpio interrupt domains cannot be covered without touching a
+        boat load of code, but there is for sure a solution for that.
+
+    But that needs to be solved to be able to enforce sanity checks.
+
+#2) Nobody thought about removable interrupt domains back in the days :)
+
+    Though with #1 solved this becomes feasible at least for a lot of
+    code. Legacy code which does manual association instead of going
+    through the more modern allocation interfaces is not going to be
+    covered by that.
+
+    Though that might cause a boat load of imbalance problems down the
+    road.
+
+    To solve that we might have to think about disabling legacy
+    interfaces for architectures which use modern allocation schemes and
+    then leave the lazy architectures behind and let them keep the
+    pieces when a domain with active mappings is removed.
+
+    That's not trivial as there are legacy users even on modernized
+    architectures, but I think that's not a huge problem space.
+
+#3 That's the worst problem of all
+
+   There are just too many ways to "acquire" an interrupt number and
+   keep a "reference" on it.
+
+   But the main and modern interfaces should be sane enough to enforce a
+   map()/unmap() operation.
+
+   Interrupt descriptors have a owner field, but that's pretty useless
+   too if you look at the callers of __irq_alloc_descs().
+
+   Especially irq_domain_alloc_descs() makes exactly zero sense...
+
+I have no idea yet how we get there, but starting with #1 gives us at
+least something to work with.
+
+Thanks for looking into this!
+
+       tglx
 
 
-On Wed, 02 Dec 2026 16:54:25 +0100, Dario Binacchi wrote:
-> clk: scmi: fix the i.MX OEM spread spectrum configuration
-> 
-> This is a resend of v15 with the collected tags, no code changes.
-> 
-> Patch 1/2 is a fix for 7.3: the i.MX SCMI OEM extension converts the
-> spread to the wrong unit, so the hardware is programmed with no spread
-> at all for any valid configuration. Patch 2/2 rejects the
-> configurations that do not fit in the OEM fields, instead of silently
-> truncating them.
-> 
-> [...]
 
-Applied, thanks!
-
-[1/2] clk: scmi: fix SSC spread conversion
-      commit: f47e2e0c8aa96a66d7f927b47995d88e7ee941e0
-[2/2] clk: scmi: reject SSC configuration out of the OEM field range
-      commit: 8cd886f07bcf3af7b5914335932885156f75069e
-
-Best regards,
--- 
-Brian Masney <masneyb@kernel.org>
-
+           
