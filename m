@@ -1,101 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796675740;
-	b=DjIesLDhL+M6qXSzq0aBxbIX9a1xNz07S4UoXsZwrCSXyDArneEqAkPbHDOxZ0j1VfY9
-	 /tfBmnar1O17ItUr37b/STtI1iqHeGLAs/czB9dx5ERoNCgCaF1+ebCfGKXq5UnamfLr/
-	 2x+9RFgXfJ4zg2JiEeLthlVZ+Bd94ZP7NQJ9OBeihhYsWEmxuvSK4pr5UKs+I2yKL0BVq
-	 y7am8y1Yg23Z0oiBU98rFfT3vE0LdP4w28DxuGgkdovXyR35QiNEDH/kXbYuiNRbY+VlC
-	 cD9YZicBr5nPsoBffcudPT5hHctgfIU1qGP4oJqQAbx/YPoxirAAbbhiIEez+4BKHoA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796675740;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=oI2WwIEdLWeUWvp/KsLkQlBAd0CarR8ze7oFnaNUIRQ=;
-	b=JmixG+MChI82Tr3jvZuKWiJkE5mGJRjK/q41snrUMZ9TFC5jaj9+lPP5KmWjKSUHt63/
-	 JG26IQMzAbFDMRZla5vEhTPg1jzk+YmLMlivipdPEhQrKRKyolc8CK2q2geUSoC23+zWf
-	 D7v6Irx8KzFjPSi7k1Zfqxig+TlKDKVOjNRkQ6u8parjR3/gLYla6AnO5R2e177lrcrvs
-	 SfZlPDDUCcqUlc4qwhjMHzxwMQDTD9KZkmYTlZdH8q9eX2RZzS0ysJ8u6nzVah9j9yjcn
-	 zC03Lz0S/qjjl5/DTXXFA8AGSVlFHUcJbsNHInRK3rRJBYjNW0kLI748DGnc4XsquBg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gzw9dyv0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.48
-Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com [209.85.167.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796676050;
+	b=sA6SAOpsqtLhzBXFgFbfkn4HynMMd1BKmZmLao3fHgv+9l7kkIUSlK72YdRIpLARBrjh
+	 kmRUn1kj32QXAR1AD/CcPhcZJbK4dySI9DB5IMQf+yVIz+anFffjuZNVLkOKxIcdP2NE0
+	 5lOhh+KK/OVMdheTiI+IA2z7ZqfhpnTKBZ+z89Eurow5nx/fNeHt8GMFSQILKbFn9AEmd
+	 9/eM6HD1ApRK433yuRia9QJLK0SDZaHLIbEOWimat0mFChXEsR2Dt/ihumo+3K+orjZp+
+	 2adYYOAwzY3w0O4sJ+kr4Xpzj4Kb6zThNJC/e+OhRZBHe8hA5EIBNbdg1mK65UBQ97w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796676050;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=MCxAW8qi2uBjUJdcsSNc9P1wd9KTI0aHPV+Zei1i3Yk=;
+	b=qYiA6FO27EZjcpAYvpilOLDf//sgUzc+E5OHwVMjsBazYHy2h7lbeY3ClXID5cXAZzEM
+	 n7+fGsel1qbPM38yG2hpkc4piYYo3vFN3E0yQ1sFOEFTgDlYihb249XEVLyyTtglUcCwE
+	 CISPYFYH2ugG75z6v9OXGKlUS8dt0XDTmpYsyt2X5nJTW9mHGFk+EfbGA1mFNE+Wu/NEY
+	 r4mC0ZnkRCOLV9HrtuGNXSl1cROss3VSbYHWb/kCD/Vk28TUrx9b/BCPOdfHpwxFugoRR
+	 FBgFwc9lklEVplyPLcwKPgLPqRcIytB1n/plxFg1xWLRhpeL2UlMh9mPgsVuWoVnq8Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tb8FMmdW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CC17606A31D
-	for <imx@lists.linux.dev>; Mon,  7 Dec 2026 20:35:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CC17606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60F84606A6A9;
+	Mon,  7 Dec 2026 20:40:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gzw9dyv0
-Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c3a0d969c4so863560e87.0
-        for <imx@lists.linux.dev>; Mon, 07 Dec 2026 12:35:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796675739; cv=none;
-        d=google.com; s=arc-20260327;
-        b=P3JLF2T3InjbBoUfMj7QTrrc2TyFuXtmFxgM40oix9KUjGgrZ3P/zNHdf+k8XoLHTt
-         QmJ0S65rLAx3cY1h/oxkIVtGGZEezopOx3cnCxcBdQQv8idbqXoroCCYMBehvTPRUFsh
-         G++QVgToUXgEwDs4qJm6K4dYXF3eWVAmtjAI2++rIUkQIgN9K+B4EQ7lEPvufiW47v0E
-         N3W21hOTieYSoJf19ZchKTpgz3GTDENTwD0vFjj7dW3JY6llPa7MMBRKaGKrQbonn8bb
-         i3PTguQOL5sShF16jWSriA+nGe66nKYYtIs8lwpG79sBNehpUmR7qOoLze58Ot0yZkXP
-         f31Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=oI2WwIEdLWeUWvp/KsLkQlBAd0CarR8ze7oFnaNUIRQ=;
-        fh=QTymWPEQW25qcqrAq3N0Aa2i6Ke06OH+mtkg6657uws=;
-        b=KuBrqFQRTfJFepSuGl4mCaZRky3FSXmPownHREwxJneFpK4hlCm6CzXufsk8qHiMMB
-         PKRpxLAw8TiP5bNz7Pyq6v6n0jwCWSUtO6OmH+YqTKrmGkfPPjgSNgADHh5BTXHw4P7G
-         Jsx+PYol97bHKF666yOd2J4g+h3QZXtB3MmZ5If4SvI57HIaKf8cdqhtPEirSov2Wmkb
-         iDXLLRDlrHYbvgtXRWQMsH8bpSCAMv9Qojn81JNZ/viSBLUYLFd9Bn5Z68ymOaNKV/g6
-         B1wOmQEW6M1wjeZPYopcPnj3SJqvNSKw3v/QqokA3yOxbywPL1b+CaBLc3D63JPf22UF
-         K9mg==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796675739; x=1797280539; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=oI2WwIEdLWeUWvp/KsLkQlBAd0CarR8ze7oFnaNUIRQ=;
-        b=gzw9dyv0my9S4Qn/656qPbr2PFletImHvylYwInSXBtYxFcAF6hY06ymmVHtMopsko
-         ZUYKLAe4FpT7j6hEAW/E5AO/QFpt3V8Fv3R1OTqB83UrCGW1J8VE3qQ97mu1X9d34Nki
-         +j7KS0KK4DT8NWtOAqogzW6dBEByuOlGP3rpe17e0Hi3e7omMZUcz/L+GLzX6mVRhJKE
-         uOXoz/R8iBNcYitb3xt1bv0F+uW7FzBPNf2BV/KoPI6Mxw+8Dw4GYAuyWxf2MUPaibS5
-         7QX8aOCkFTiolLnsKzS7Tb2aDHNcNPx4Kluclu0ijxOZ2GADSENCQEW6uADZcNbusVxk
-         TawQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796675739; x=1797280539;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oI2WwIEdLWeUWvp/KsLkQlBAd0CarR8ze7oFnaNUIRQ=;
-        b=Ghf0+RqgiKyd3dZA9p1dlMe6uPJ1FkPhjF8XdUouJjn6AARUJGnGnnxNjbpc6DuAJk
-         hPtg/3/FUeyhEjc+T/ghJBreE73DW9KI1mCmZnjVmVjJfCZFIIHOkeHA70olezOW9NtT
-         32K8ECX3XMj5lLNcloZYKgWj7M62THIyxV/C4c516E7CaRlzPnt6/PbjNxInnIUAX+9R
-         0a484i2TSPveNmChKrsAxLz77nel79DueJXSNWvAnbTg2eGfWGELF+G9Fx8/lr0vdHDa
-         x7fgYvErl9Eh5Xf3h8qcwRCXnABwxUOjaH6Ijm64ARZ7PD/Ehx2R3gwlHVwgX8rMU8Ns
-         47hQ==
-X-Forwarded-Encrypted: i=1; AL+hErGidwBZ2Qas1BUAFm2v+0Ui1LJIqWxViUHWUcZb7PAYEqeQsif2mKRBphxe+ooR1yMpH0Y=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEiJhVDLZldStXiHhjs+idBKC5BHfbIb/pDLaDEQoEMmRXNzmE3
-	vG9asPrKIZ1CIRY1N+Z5cXaY0jxf1qrO6tpSO7Op+9ozMBr1xCKTlKhoPA3juSGKNIfr6hs7yGI
-	ksXp/6uEYZE49PJad26XYVdrDBiVxRACI5w==
-X-Gm-Gg: AZFdTZdwmQqep07Iz5myMgSum5UrQmtGTKJBLiscwzuG+gOWm2X2xdQkU0J2vbAIrKO
-	WACxeugbfPvcmqsRoyIUZ713CjSIzvlA3EZwI6h7tojA5HQotvp6f89qKkvRqmvFmGU9tKHRgO0
-	JeYMYLbOjqk/4E9DPjzNKC8Q8U+5zemj7dz5iSoA5fH3o6HHjIfPL8tUyRhCM6QbOmH8HczVfVa
-	RAiGbPfbm+2XlvaWuTK2fQihJCDpXIOV1RYiV+AP6gRNkCm5FeodxC7m7+Bi6Gxvnz+RkV/GZsJ
-	cTrDQrzPlSU4n5aqm9xlbQnIFWITvJiKT1g5vW/hwiZthVA4g3BJl/KalODIYdgB4t9KiKZ37uM
-	jTd7LBDux5Dn9Y6qlcEPde7/Iqc/EzFfFYmP9YVrcvVDbTl07bhjIvGmDndv3NwmBqRC4HAU0Og
-	TLqyneHMMSk7YMKAsBANuiJwW+nA==
-X-Received: by 2002:a05:6512:252a:b0:5c3:5fb0:8519 with SMTP id
- 2adb3069b0e04-5c386165aaamr2805039e87.27.1796675738535; Mon, 07 Dec 2026
- 12:35:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tb8FMmdW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F32B11F00936;
+	Mon,  7 Dec 2026 20:40:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796676050;
+	bh=MCxAW8qi2uBjUJdcsSNc9P1wd9KTI0aHPV+Zei1i3Yk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Tb8FMmdWnE5MMTi0W7x5LSC/nYWsZPZBcV7g4x7WwC9+RDDLKLKfvO9rKaupYFmGw
+	 wwXUQEU9Q0KqbLRxRevXeLSC/0qhh3VaOFUpwdyN+Jx+BnU2clGDoEMIa2PB6zZrzW
+	 Zn2joaKepN5lBEvNe4caPVzqCTbRj07lb8MO85dNvcolO9jvvjMoUCMg5EGiKhdop0
+	 BwXl1Iw6xD+RYnFd5bznmJLBPwpFeEwyeXXfvgfg3cr7MlC2+avJpvRalFMXwhZvUA
+	 shE69foCU5mz9sDMEux+YzNRyC3QwXSUpEtomBQlL/kRyydkWSe8NxEhjZIk5oWQiO
+	 oeSrLQN/gHU9Q==
+Message-ID: <sashiko-outbox-255049@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 07/13] ARM: dts: imx6ull: Extend Variscite support
+ and add a DART-6UL board
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Stefano Radaelli" <stefano.radaelli21@gmail.com>, devicetree@vger.kernel.org, imx@lists.linux.dev
+Cc: robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <5458b5451db33f14f6e790a216bddc974af6a9bb.1796660600.git.stefano.r@variscite.com>
+References: <cover.1796660600.git.stefano.r@variscite.com>
+ <5458b5451db33f14f6e790a216bddc974af6a9bb.1796660600.git.stefano.r@variscite.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 20:40:49 +0000
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -104,63 +60,63 @@ List-Subscribe: <mailto:imx+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-References: <20261207193010.158276-1-festevam@gmail.com> <axcRKv8CICV28Zgz@SMW015318>
-In-Reply-To: <axcRKv8CICV28Zgz@SMW015318>
-From: Fabio Estevam <festevam@gmail.com>
-Date: Mon, 7 Dec 2026 17:35:26 -0300
-X-Gm-Features: Aa3M54qaX5DUB7f-CnCB6-YFXLAY0X3jbp-e1t71tIgOdEtcc-u8MkvSBbXfOaY
-Message-ID: <CAOMZO5Bk1+kgr3Kfn=oeJMHC=QqLYRqvL9vq0yX0LLMd+zSBxg@mail.gmail.com>
-Subject: Re: [PATCH] ARM: dts: imx6qdl-sabrelite: Remove undocumented 'gp-gpios'
-To: Frank Li <Frank.li@oss.nxp.com>, Gary Bisson <bisson.gary@gmail.com>, 
-	Eric Nelson <eric@nelint.com>
-Cc: Frank.Li@nxp.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	devicetree@vger.kernel.org, imx@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Frank,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ARM: dts: imx6ull: bundles iomuxc_snvs fix without splitting or
+  Fixes tags
+--
 
-On Mon, Dec 7, 2026 at 5:04=E2=80=AFPM Frank Li <Frank.li@oss.nxp.com> wrot=
-e:
->
-> On Mon, Dec 07, 2026 at 04:30:10PM -0300, Fabio Estevam wrote:
-> > The 'gp-gpios' property is not document in ovti,ov5642.yaml.
-> >
-> > Remove it to avoid the following dt-schema warning:
-> >
-> > 'gp-gpios' does not match any of the regexes: '^pinctrl-[0-9]+$'
-> >
-> > Signed-off-by: Fabio Estevam <festevam@gmail.com>
-> > ---
-> >  arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi | 1 -
-> >  1 file changed, 1 deletion(-)
-> >
-> > diff --git a/arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi b/arch/ar=
-m/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi
-> > index 308db8af7371..a94428e3c25f 100644
-> > --- a/arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi
-> > +++ b/arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi
-> > @@ -366,7 +366,6 @@ ov5642: camera@42 {
-> >               reg =3D <0x42>;
-> >               reset-gpios =3D <&gpio1 8 GPIO_ACTIVE_LOW>;
-> >               powerdown-gpios =3D <&gpio1 6 GPIO_ACTIVE_HIGH>;
-> > -             gp-gpios =3D <&gpio1 16 GPIO_ACTIVE_HIGH>;
->
-> Actaully, I want to remove it long time ago. But I am not sure that
-> gpio1 16 control what. GPIO1_16 connect to PIN33 of J5. But I have not
-> found camera module's schemetic.
->
-> according to datasheet of ov5642
->
-> F9 GPIO0 I/O GPIO port 0 / AFC port 0
-> F10 GPIO1 I/O GPIO port 1 / AFC port 1
->
-> Most likely connect to F9.
->
-> So I think it'd better fix binding to allow control F9/F10, even through
-> driver have not used yet.
+commit 8477f4c37775bb4b8b57ef5a23d3169b63a53d9b
+Author: Stefano Radaelli <stefano.r@variscite.com>
 
-I'm adding Eric and Gary in case they could help clarify how GPIO1_16
-is connected to the OV5642.
+ARM: dts: imx6ull: Extend Variscite support and add a DART-6UL board
+
+This commit adds i.MX6ULL DART-6UL and Concerto carrier dtsi files,
+registers the eMMC VAR-6ULCustomBoard DTS, supplies the ADC reference on
+VAR-SOM, and moves existing VAR-SOM SNVS pin groups under iomuxc_snvs.
+
+[ ... ]
+
+> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ull-var-som.dtsi b/arch/arm/bo=
+ot/dts/nxp/imx/imx6ull-var-som.dtsi
+> index f120b1dca75ce..ac41ffd353f6a 100644
+> --- a/arch/arm/boot/dts/nxp/imx/imx6ull-var-som.dtsi
+> +++ b/arch/arm/boot/dts/nxp/imx/imx6ull-var-som.dtsi
+[ ... ]
+> @@ -14,7 +15,12 @@ / {
+>  	compatible =3D "variscite,var-som-imx6ull", "fsl,imx6ull";
+>  };
+> =20
+> -&iomuxc {
+> +&adc1 {
+> +	vref-supply =3D <&touch_3v3_regulator>;
+> +	status =3D "okay";
+> +};
+> +
+> +&iomuxc_snvs {
+>  	pinctrl_brcm_bt: brcm-bt-grp {
+>  		fsl,pins =3D <
+>  			MX6ULL_PAD_SNVS_TAMPER4__GPIO5_IO04	0x1b0b0	/* BT_REG_ON (BT_EN) */
+
+[Severity: Low]
+Should moving pinctrl_brcm_bt, pinctrl_brcm_wifi, and pinctrl_enet1_gpio
+from &iomuxc to &iomuxc_snvs be split into its own bug-fix patch?
+
+Those groups use MX6ULL_PAD_SNVS_TAMPER* offsets relative to iomuxc_snvs,
+so under &iomuxc they wrote to the wrong registers instead of configuring
+GPIO5_IO00/02/04/06 for ENET1 reset, Wi-Fi, and Bluetooth on existing
+imx6ull-var-som-concerto-full.dtb.
+
+Splitting this out with a changelog explaining the broken pinmuxing would
+let stable trees backport the fix without pulling in unrelated new board
+files, with:
+
+  Fixes: 235c070343eb ("ARM: dts: imx6ul-var-som: add proper Wifi and Bluet=
+ooth support")
+  Fixes: 38296261b071 ("ARM: dts: imx6ul-var-som: add support for EC config=
+uration option (ENET1)")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796660600.gi=
+t.stefano.r@variscite.com?part=3D7
