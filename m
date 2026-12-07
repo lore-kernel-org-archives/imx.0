@@ -1,59 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796652379;
-	b=cHRwwPzMpV9x8cfVRInWGXt2wdZ1neKSBQjpCkMI4/qXe/924ZFnX5vjq72WwvI8IXFB
-	 aeCQgWlSqiyp3Zyk8PnL9aA2Clbanv5aas+8LK+7pOC/G4UVSoX4W1Nztk1O6BCDzbtAc
-	 L4EGxBip5IegrlbZMH8jQQX7aePveXLevSa7EjjTv0LdMu45DQC06L2Yio6jqU2MQ+75Z
-	 GOGfiai3n0calUwkPDyKqNE0cu8A88ANXHYwrYMe5H7jQhAJ5+j7WNMMeDXcMvjdxaqaN
-	 fx5KMep/SntTwmquTwm2zHzSyIdWGq2SvHEYxVh17wahRntHWSCdpLTyI5KXHvm/7Tw==
+	t=1796652637;
+	b=3n2RralCYQ/tuwxWO/E99wbNos3p/Q84x02kOb9+TWkQCxXOZsML+bxekApuASMh4X85
+	 now9Rycu8Z66VBSB9ZJMw4KSHO20jOx+IN9cGbSnmdjpEIWGw8LQrK3V4jgNgI+pacn0G
+	 6YZQ9AG102g98TTRgMEhzcLw0QARvdAJ9+6firhEB3UwIi4CI8O8QZskrYiI2NMLcZtQ6
+	 1m3OnDSrYrEKczISwjyBb44WQTTng7Oh39YSQ0N8zJCyUJg1viAHzdj+oxRsLi/52WaGy
+	 1mxBuuf2CJobmrsEzlinFFbftsZ2fbTnN3P2DUfnaYwGeEFs+GMHutjwGINiqrVk8kQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652379;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
-	 Cc:Reply-To:Message-ID:Subject:X-Mailer:MIME-Version:
-	 x-aliyun-im-through:References:x-aliyun-mail-creator:In-Reply-To:
-	 x-aliyun-mailtrack:Content-Type:Content-Transfer-Encoding;
-	bh=pOHTx8YTVdUkVrIrgmpBFdIe3a+LYumaGCUB054Ahjc=;
-	b=w7dfwnKBwvvqpN2OG8cyV7whQu67WgeHYk4BlS0/YbrKMwfCmjcMBNpNn3Qjuj9PRctq
-	 mi7b+oQxSY/6hMKWpiMvLLr4T2ltJ5hG6t3OhOztH+l3RHJuuQr7d1fDLmRITrzuO7Pph
-	 khEWwJuRc1L8QNPdX+0Ii572wMmHKSGSxui7l6b27AU6pjacw2mavAdeVmEegqx2FA31z
-	 yGLRp/piJTqPOz5/TRrDj3HQPPETgjzijXDVQxieAWizL422ZVGgo1pV5q9FwmlqjLUI5
-	 o9MKJR4iaNTNeVad8Q51UOb6ufWASltnri5cZOIxdhvPv29oKVzfnNJ9z/nDdZ+y4Bg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796652637;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=vhXxCPxLhGS4de2NJrgPyNex9zph785TQXVICoDald4=;
+	b=yCArbPdLhfcR0iUWNQx6QlH0BLyEVjq7HtU174ntri9jh7sZkbZLzy6L5UdOoiswxM9L
+	 1vaqWgRLkFoSy4Z3G8X9z0dZqw2gJSirivxfBgW9lRJ/x1AFBeyCBOczkdoVVw9kduDz7
+	 cqmk8R9G4dpXcmOnSYJ4Iccxw7eLTAMJEl4c3ygUZrI29Xbx/xn3Q6Q4Wqmb2y6kRqrmj
+	 gD7ewWtRYFgaCQp5sS31vG80XAPG7UIrl4kLIH3KMK1qKaSB3HgpC0g2x08KIq46JJaYV
+	 NvwljpJrPEvZap1QdJUBjZnyux7nMBXu8cmZfQb9cBLc4NGkwJsYly74auy2s5lsvCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=yinhe.ht;
-	spf=pass smtp.mailfrom=yinhe.ht;
-	dkim=pass header.d=yinhe.ht header.i=@yinhe.ht header.a=rsa-sha256 header.s=default header.b=rLitpNJs;
-	arc=none smtp.remote-ip=115.124.28.218
-Received: from out28-218.mail.aliyun.com (out28-218.mail.aliyun.com [115.124.28.218])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mW5ag+8C;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7881F606A33E
-	for <imx@lists.linux.dev>; Mon,  7 Dec 2026 14:06:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7881F606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yinhe.ht
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yinhe.ht
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FEFB606A31D;
+	Mon,  7 Dec 2026 14:10:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=yinhe.ht header.i=@yinhe.ht header.a=rsa-sha256 header.s=default header.b=rLitpNJs
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=yinhe.ht; s=default;
-	t=1796652368; h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type;
-	bh=pOHTx8YTVdUkVrIrgmpBFdIe3a+LYumaGCUB054Ahjc=;
-	b=rLitpNJseANudDSoMeIrWt6CcecPOPGd37NPHQBPhBlg9f3z2oev2c2Lk7wWDYd69XhQEVbyViGxjrQrO4dGuDKIPqYPeT8cKmecMSHSnR2Hy8GvQjjkfmc8HeIsMt5VT5DJ6YzkpC+HBUZajZQIm1ooJRz8gla6AP/VrZ812Z3e89snNPbb1i/uZapOC0pjhduNzB7y0+RuscJtG8JXEOlHCEQusCtXgCz0c99aEm5neDtxQQipVwb/rE7dUMzJKlQH8TmD4aLo0Ra91H2+hHLSeYWhh2xfrWPrULuOn/7h7MmjTzaMa3E5TJ8IPzFL6joi/lx7e8Ts8fQ/n4gBpw==
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.2294387|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_social|0.00666372-0.000385044-0.992951;FP=10230697395560687515|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037006180;MF=chunyuzhiqiang@yinhe.ht;NM=1;PH=DW;RN=6;RT=6;SR=0;TI=W4_0.2.3_21251927_1796652367639_o7001c288;
-Received: from WS-web (chunyuzhiqiang@yinhe.ht[W4_0.2.3_21251927_1796652367639_o7001c288] cluster:ay29) at Mon, 07 Dec 2026 22:06:07 +0800
-Date: Mon, 07 Dec 2026 22:06:07 +0800
-From: "chunyuzhiqiang" <chunyuzhiqiang@yinhe.ht>
-To: "Mark Brown" <broonie@kernel.org>
-Cc: "Frank Li" <Frank.Li@nxp.com>,
-  "linux-spi" <linux-spi@vger.kernel.org>,
-  "imx" <imx@lists.linux.dev>,
-  "linux-kernel" <linux-kernel@vger.kernel.org>,
-  "=?UTF-8?B?SGVpa28gU3TDvGJuZXI=?=" <heiko@sntech.de>
-Reply-To: "chunyuzhiqiang" <chunyuzhiqiang@yinhe.ht>
-Message-ID: <117d5053-f3a1-404d-b000-18d32c79b8d0.chunyuzhiqiang@yinhe.ht>
-Subject: =?UTF-8?B?UkXvvJpbUkZDIFBBVENIIHY1XSBzcGk6IGZzbC1scHNwaTogYWRkIGF0b21pYyB0cmFuc2Zl?=
-  =?UTF-8?B?ciBzdXBwb3J0?=
-X-Mailer: [Alimail-Mailagent revision 34][W4_0.2.3][null][Chrome]
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mW5ag+8C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DB761F00A07;
+	Mon,  7 Dec 2026 14:10:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796652636;
+	bh=vhXxCPxLhGS4de2NJrgPyNex9zph785TQXVICoDald4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mW5ag+8Cv/7YvY5FsDqMfkXcjtwOALbhGk27YkoqPn5ufolijTakpUbJ0sCRECV4x
+	 MqcG7jfERbWdZoevT/7uFcx0xf3Uc/lwWcS8zdXF+vKiCZhLxhuEnFlvOF7BO44k4i
+	 qtMwPP9UkdHPSV0KbNZuSQT4ZTFjSU0++LS+MGMkammEGbRtIxCBn6PoxynTac929y
+	 MAODGA3lvlmCKHNI8pmIj5eRv/cajFPTYbznOpFDQVjbM5ubSAInNc9NgQajJBByJt
+	 crlNVAm9aBlO5Pmms2qvMXDnvjgSqxsU7LpP0zvh6G/UkkHZVcmkenXoX9QUe1Dx+n
+	 gFiql09+hqhFw==
+Date: Mon, 7 Dec 2026 14:10:31 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Pablo Mazzini <pmazzini@gmail.com>
+Cc: Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Alistair Francis <alistair@alistair23.me>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v6 2/2] ARM: imx_v6_v7_defconfig: drop the SY7636A MFD
+ option
+Message-ID: <2fd9baf3-af58-4c9d-b904-55307b74f767@sirena.org.uk>
+References: <20261129234207.138115-1-pmazzini@gmail.com>
+ <20261129234207.138115-3-pmazzini@gmail.com>
+ <20261205014712.44844-1-pmazzini@gmail.com>
+ <1ff26cb3-f0a6-4adc-b7ba-c8cf32c6291c@sirena.org.uk>
+ <CAAxh=juJdDXqv+Ta5yWTEyoZOsu23RPQm-zVSZn8NHEE2rUfBA@mail.gmail.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -63,20 +66,44 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-x-aliyun-im-through: {"version":"v1.0"}
-References: <20261128042018.344919-1-chunyuzhiqiang@yinhe.ht>,<179641068450.164407.16800548290432956416.b4-ty@b4>
-x-aliyun-mail-creator: W4_0.2.3_null_QuNTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgNi4xOyBXT1c2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEwOS4wLjU0MTQuMTIwIFNhZmFyaS81MzcuMzYgZGluZ3RhbGstd2luLzEuMC4wIG53KDAuMTQuNykgRGluZ1RhbGsoOC4xLjAtUmVsZWFzZS42MDIxMTAxKSBNb2pvLzEuMC4wIE5hdGl2ZSBBcHBUeXBlKHJlbGVhc2UpIENoYW5uZWwvMjAyMTAwIChMaW51eDYuMTIuMTAwK2RlYjEzLWFtZDY0OC4xLjAtUmVsZWFzZS42MDIxMTAxKQ==uM
-In-Reply-To: <179641068450.164407.16800548290432956416.b4-ty@b4>
-x-aliyun-mailtrack: {"foreign-track":"0"}
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="5x/naZU9ZFWeHg5X"
+Content-Disposition: inline
+In-Reply-To: <CAAxh=juJdDXqv+Ta5yWTEyoZOsu23RPQm-zVSZn8NHEE2rUfBA@mail.gmail.com>
+X-Cookie: Mother Earth is not flat!
 
-SGkgTWFyaywKClRoYW5rcyBmb3IgYXBwbHlpbmcgdGhlIHBhdGNoIGFuZCBmb3IgdGhlIG5vdGlm
-aWNhdGlvbi4KCkkgdW5kZXJzdGFuZCBpdCBoYXMgYmVlbiBhcHBsaWVkIHRvIHRoZSBmb3ItNy41
-IGJyYW5jaCBhbmQgd2lsbCBnbyB0aHJvdWdoIGxpbnV4LW5leHQgYmVmb3JlIGJlaW5nIHNlbnQg
-dXBzdHJlYW0uIEnigJlsbCBrZWVwIGFuIGV5ZSBvdXQgZm9yIGFueSBhdXRvbWF0ZWQgb3IgbWFu
-dWFsIHRlc3QvcmV2aWV3IGZlZWRiYWNrLCBhbmQgSeKAmWxsIGVuZ2FnZSB3aXRoIGFueW9uZSBy
-ZXBvcnRpbmcgaXNzdWVzLiBJZiBhbnkgY2hhbmdlcyBhcmUgbmVlZGVkLCBJ4oCZbGwgc2VuZCBp
-bmNyZW1lbnRhbCBmb2xsb3ctdXAgcGF0Y2hlcyBhZ2FpbnN0IGN1cnJlbnQgZ2l0LCB3aXRoIHRo
-ZSByZWxldmFudCBsaXN0cyBhbmQgbWFpbnRhaW5lcnMgQ0NlZC4KClRoYW5rcywKQ2h1bll1Wmhp
-UWlhbmc=
+
+--5x/naZU9ZFWeHg5X
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+
+On Mon, Dec 07, 2026 at 01:23:43PM +0000, Pablo Mazzini wrote:
+> On Mon, Dec 07, 2026 at 12:15:54PM +0000, Mark Brown wrote:
+> > defconfig updates generally go through the SoC tree.
+
+> Ok, I'll resend 2/2 for the i.MX tree after 7.5-rc1. Could you take
+> 1/2?
+
+That's
+
+   hwmon: sy7636a: read the temperature only while the rails are on
+
+Why would I take a hwmon patch?  I have no idea why I'm even CCed on
+this series.
+
+--5x/naZU9ZFWeHg5X
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsWvlcACgkQJNaLcl1U
+h9BIZQf/bQmrr1KYCpDtYiEZWiNYVvRgH2Ks0vON2stgyCbONP4ndAj3BNqt2XIt
+bEvTf8CNrT3DqP1hf36EHJ1gI+ZXYWZyE/a7ve+YlLqp8y3Yu54KctDYfEFqkKpk
+syobA/pQHs4RLu2U/o+a6z2ipTerfm6Xphq6U5E6pQaUmwb8KtcM1kn0G1+gLG6T
+1FhzryyqjKAZp9TwwjWrFAmCuTsWVAx7B76PSC5tD9d2T19fk158mOHd94ZCMuRf
+lPh0KRlBpftH3Ku7Plwk2G1R/FCTkPg/SaPbc2C/fg/LSgRQpU4Fiv73tWIVbtze
+YjposIYgHlNf6E1ZiJds3tSzjgZlOg==
+=79du
+-----END PGP SIGNATURE-----
+
+--5x/naZU9ZFWeHg5X--
