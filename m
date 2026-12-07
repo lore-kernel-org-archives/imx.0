@@ -1,57 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796682885;
-	b=f8efncq3W/h1gLQyzE/UWxr+izcC8ArgNSZKDpitbf4mCLck5pGcb8MMYN+OcDPX9O9v
-	 Z+UmDr33rycmDgaWd6Qz5lzFgM9L39VfV5R8N47xNrpL+2I9KbW7SPLJ6VDeHuTZMybKV
-	 0yz7k/tR/RwkCBQxaNneAwP+RWKAXifiu5BdllyXbq1aRNZcdtFy0twkWUtqAPBYYb1i2
-	 IS2CDTokoPJLNoDmWL+oZbEPlL097FjmwYDYwyjLnV3yaQNY0O9fnwNYiYul/0z5i84RB
-	 hP+fSMpM7LSW3/+Jh9uXL2W96gzew6wsiA+7uqHPVyxGydPSwdJfYOi7Dbrp4hrX0ZQ==
+	t=1796684146;
+	b=P8f2jR1epmhSDdx1ZeP/6shzxda109dP8Z8EfxhBApXmt4l1vpS7lEikCNsqagxG5nCm
+	 0s62rJF1g1k8Bk/DPf6RLTVgbSvnU2M66xv4hY25yHYO0yAVQS97pnOH4XygJgCFoxueH
+	 oI0lQBFlBUhX/p8hOIju3523vp8DejQCSehD42pU8jkSNucFKgmikEOI6OOVdVPeILax9
+	 BwkOh0nVO5Cw0eNbRSG7uk+2xVN9ytBUPx6n8s38MEHLGpY7ElWLg3vmRbAUZnR3fvv7B
+	 oTbX4ZToG+7IagRBwSk9n2wmHpx++m8/i+qTCujriL6GjtRrPVe+tJgxC5Zl0KL7Dmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796682885;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=98YZvp/ufeV6eq8qviMdclU1hxeMsanm3L9ce4TffoY=;
-	b=QaWQwVZvfFaAhw2LBGywpwCdzTIUSurXVD9p5f7sWxuHBkmgN1/U0AfUCK54lMU5AFh4
-	 x+CoNoSaWIqQ9gvQqCbiKEbc9+/6F0IZtW3WSoTTcPbYX7tbTjuozKvKJKSaxfr4gDz2Z
-	 IPB4sREMw/JcdEHyM5FIPK14BJxQ5gIfRyc7NEkLnxAw0QFbWZ+0qw3gJIIdFywrOXJD9
-	 XY48HAWcHsHzpOpztFDYNgtlP47ek1NvJMTK3/KANgiI5KY1gvIAbwNexc3tbRq8QlbJ7
-	 qG5ex6wFSZuxR6JJMBHPItOfKEVFeWUASOR2acWS+Ieu39KYS+PG0y/2XlWHAXJHE8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796684146;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 User-Agent;
+	bh=gnhBPq2OAS3tp+iYnms/vcitzfl2NJL1LcdAeAVsD5c=;
+	b=0ZL758Uw63dAlLFKZw+D+aTz3lcIG1hxa+tqqwl+h1+dwshVtF5MS4FznqAtCH6GHTMq
+	 pRRYn5d0P9COG9ce1Hg5tc4caGO9txqECe76TAlhGBrVtyEd0KZmZgrVfmqKCRT75lZxv
+	 BjOPivG4F3zV4M0vVAEerJT/0vU/aheATQZcZl3ssvj/7e0y7cqSxACUklK4gKRJYYD/n
+	 0TjIHtSTPt1oX6j3GWaqBUGxggq+90lXIs5ioIznSgCT899i7RlzxaZTL7WY3jZbe0R9N
+	 gUCkVw3EcjUjpc95T4LZW04B0caCe6d5T3CNJMHi6FK4CPf0wrZ0qG2N1DTLAeR75Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GyASoREd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+2Szh+G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71F4C606A31D;
-	Mon,  7 Dec 2026 22:34:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E183C606A31D;
+	Mon,  7 Dec 2026 22:55:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GyASoREd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 192D91F0093B;
-	Mon,  7 Dec 2026 22:34:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+2Szh+G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 194841F00936;
+	Mon,  7 Dec 2026 22:55:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796682885;
-	bh=98YZvp/ufeV6eq8qviMdclU1hxeMsanm3L9ce4TffoY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GyASoREdR6kG05j7obotwU78dRDJupK+ZM8Cfgf/9+2Nc3KCslkZi/iGn8wUC/KIT
-	 q4hDwtZa99fJcRBcuNlosyOKcl0qCBDczXqW32YXw7JZIiBf0wJmsjgqeZ7hvJih3t
-	 mu5CnEDRjajfSmfqoqrwg5VRpoHZly3cMYINyvJ9rrymuGKyjSRksPEaTThvZDZv+r
-	 CR9NDlxGC5+XV9RGoihkfuSuBTsoTOo4tvWUxZG6/7gty5zTxe36GFutzxvXCEGNCE
-	 YPxuSaDBwmyUAHEDZ+J1EASFjSDqhMQgUFPkte6gt456KJA6kTairou5Em+7rEMuVr
-	 1amj7PUSRUxzQ==
-Message-ID: <sashiko-outbox-255300@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v15 5/8] serial: core: allow drivers to reserve flushed
- transmit storage
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Hilliard" <james.hilliard1@gmail.com>
-Cc: linux-serial@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261207-submit-serial-8250-dma-cancel-v1-v15-5-89aa2d4c614c@gmail.com>
-References: <20261207-submit-serial-8250-dma-cancel-v1-v15-0-89aa2d4c614c@gmail.com>
- <20261207-submit-serial-8250-dma-cancel-v1-v15-5-89aa2d4c614c@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 22:34:44 +0000
+	s=k20260515; t=1796684145;
+	bh=gnhBPq2OAS3tp+iYnms/vcitzfl2NJL1LcdAeAVsD5c=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=V+2Szh+GgZfQuUoYYUTj4q3idZv0gTBOepzN0z7CWPcx/J9Ihju5vwfNG/Uj9tKQp
+	 QR/ZhRYGvqwiu+GLinV9+8Tf/34GtGgLD+fNDhkob9sEtYjIXco7d2R+DtowJEY0/p
+	 bnM1/FMIhasGaykaAX7BT0dtepc+/MXYwvtZuEDftzAuQfMLswG6JuiP03wa0CXLUx
+	 D6GyiARwEcg9I7ojm0U81YvYZ8OU1HYc1Ehqj7H+8XT1cBVzPgrtzWiwuWmIOu9DWd
+	 7j6+2zXGtWoA2RE3cFLNwI0RLIJtp4JEgD27oKXTtpY9naBPH7p+CIoR77Ie3CzWd6
+	 llA3HbljYK2Wg==
+Date: Mon, 7 Dec 2026 17:55:42 -0500
+From: Brian Masney <masneyb@kernel.org>
+To: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Cc: Sudeep Holla <sudeep.holla@kernel.org>,
+	Cristian Marussi <cristian.marussi@arm.com>,
+	Peng Fan <peng.fan@nxp.com>, linux-amarula@amarulasolutions.com,
+	linux-kernel@vger.kernel.org, michael@amarulasolutions.com,
+	arm-scmi@vger.kernel.org, imx@lists.linux.dev,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Sebin Francis <sebin.francis@ti.com>,
+	Stephen Boyd <sboyd@kernel.org>, linux-clk@vger.kernel.org
+Subject: Re: [RESEND PATCH v15 0/2] clk: scmi: fix the i.MX OEM spread
+ spectrum configuration
+Message-ID: <axc5bkcPbAppxo7-@x1g10>
+References: <20261202155430.918884-1-dario.binacchi@amarulasolutions.com>
+ <179666850327.22468.1867598868987668645.b4-review@b4>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -60,57 +65,37 @@ List-Subscribe: <mailto:imx+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179666850327.22468.1867598868987668645.b4-review@b4>
+User-Agent: Mutt/2.4.3 (2026-10-09)
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] serial: core: uart_startup() drops pending x_char when TX is
-  stopped
---
+Hi Sudeep,
 
-commit e3a4c16cc9fb9c4009bbbaa7b03d6d4560a84925
-Author: James Hilliard <james.hilliard1@gmail.com>
+On Mon, Dec 07, 2026 at 01:35:03PM -0500, Brian Masney wrote:
+> > This is a resend of v15 with the collected tags, no code changes.
+> > 
+> > Patch 1/2 is a fix for 7.3: the i.MX SCMI OEM extension converts the
+> > spread to the wrong unit, so the hardware is programmed with no spread
+> > at all for any valid configuration. Patch 2/2 rejects the
+> > configurations that do not fit in the OEM fields, instead of silently
+> > truncating them.
+> > 
+> > Cristian replied "LGTM" to 2/2 [1], but without a well-formed
+> > Reviewed-by tag, so I did not add it.
+> > 
+> > Sudeep, Brian is waiting for an ack from the SCMI side to pick these
+> > up. Could you please take a look?
+> > 
+> > [1] https://lore.kernel.org/all/avMtgxmGXTbTKG1t@pluto/
+> 
+> Given the reviews on this series, I'm planning to pick this up sometime
+> after Wednesday, and send out it for the v7.5 merge window unless I hear
+> otherwise from you.
 
-serial: core: allow drivers to reserve flushed transmit storage
+Actually I'm grabbing this series now. I'm making a clk-scmi topic
+branch so it'll be easy to take out of clk-next if you have any
+objections.
 
-This commit adds uart_xmit_block() and uart_xmit_unblock() along with
-separate TX readiness tracking so serial drivers can prevent reuse of
-flushed transmit FIFO storage while asynchronous DMA transfers are still
-retiring.
-
-> diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial=
-_core.c
-> index 98c78e2c7e875..f8d9cec194a60 100644
-> --- a/drivers/tty/serial/serial_core.c
-> +++ b/drivers/tty/serial/serial_core.c
-
-[ ... ]
-
-> @@ -379,6 +450,11 @@ static int uart_startup(struct tty_struct *tty, stru=
-ct uart_state *state,
->  		return -EIO;
-> =20
->  	serial_base_port_startup(uport);
-> +	scoped_guard(uart_port_lock_irq, uport) {
-> +		uart_xmit_enable(uport);
-> +		if (!kfifo_is_empty(&port->xmit_fifo) || uport->x_char)
-> +			__uart_start(state);
-> +	}
-> =20
->  	return 0;
->  }
-
-[Severity: Medium]
-Can this leave a pending uport->x_char unsent when transmission is stopped?
-
-uart_send_xchar() queues uport->x_char and calls uart_port_start_tx(),
-which now returns early while state->xmit_ready is false.  When
-uart_startup() later runs with uart_tx_stopped(uport) true (such as CTS
-deasserted), __uart_start(state) aborts and strands the flow-control byte.
-
-Calling uart_port_start_tx(uport) directly when uport->x_char is set and
-UPF_DEAD is clear, while keeping __uart_start(state) for queued FIFO data,
-would match uart_send_xchar().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-submit-ser=
-ial-8250-dma-cancel-v1-v15-0-89aa2d4c614c@gmail.com?part=3D5
+Brian
