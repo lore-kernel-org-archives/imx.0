@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.30
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.61
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796649860;
-	b=49voR4+Xwf500yZIo6VG1tzYZhXBXq+aEKQ3oX5kc8hk6AtS7p8orIKpOblgpyQCnTZ8
-	 x43EvDwGDIdOf7pHrHZ2nh12HXg/XLGg8hC4GrPAfBolso1g8S3lTmlvW9e9jo2GJeYJ0
-	 E0HoKoFUnJtlLnGg8l7o8t8sF7aJv/PO+E/aZdrBgvmZqq09ygRMu5s9RxpB/k3GCsH2E
-	 dWSo2BRViIRAy/nUOjq2BYIZ4vCaPYj0dySH0kRnGO22wv9YT0hGqW+GsCn9wd51sO+LA
-	 GtfSOyzP4GLFtKQsoRTbXYgXZTFABqcka1b96dThSFDxVjYqQYbHH/d9/8dFz4Wa+eg==
+	t=1796649862;
+	b=kwl5fwA6o2SNAv1JV0rPWuGCodV0mnI9QRYGPjgsvbHZuOHA7uFhv3Juih9szluGREgA
+	 +a0+0f6ywOSSK8qnQn9gqwAORL9SMGiY4Fl1TBPE5DVbmUHrTPy7S3KLnmxC5T+b6x17B
+	 IQhGsoSGgjTuUFkmy8Wv1WCQWAusW+nJ4eNqdHks37AzMesFt/qez97Pghxs4FKcgVGC6
+	 6qsfSTArz1yDt9CdUazsAPMV2r9yXV6HahWj3LAb3KpTHYebl9smUtRzh8VRc5hgB3Hot
+	 f4bhH7vnfEBJ5KN0CMqiwq6WQ9yY3U5DG4MFh4JTHRHZa24/PIiaRqdNYMMSpHcPH/A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649860;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649862;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
@@ -26,65 +26,65 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=KbsVFHHNWEIQ8gIVOt5ue3JIGnd5xN+OpcNqAdKpcd8=;
-	b=oeKrz7jRU+3Q1F91gvhCCEvhhbH8BxaD/Bg+RaEmdBLY811/F5dt/pSMoLfJkDlvyaqm
-	 TGpmcyerEJNcQk2H0SM/FTk+7GWy+sst8FWQSyEbDC4jS7J96qUqC0VpUWxwpRDsyXpva
-	 rJre6OM3KrawK09prkD8D6AtMTAK8SQOlTbJyWWXviCszuHDp+cHo/UK+Q5KCOUKGbT+Q
-	 8G3tLa4SP6lTofz5yif6gYsb4KAUp2NnV6wcnxKPlMF09MVqURYN2n7Aa2lkwpK1wEW+B
-	 a7z9Kvw7bgnZNuJOchM85/R8Oc9laCu0ML643nDg5usTlucHUTb4kRGuGpAaGuNqHug==
+	bh=cHoLTr20TNoRgFReMzNC0oks3w6e5n9e1A1fhh36y4w=;
+	b=2p8y6M0uy5AwlEBZEiftjQd54w8apLknPnz5ddG1H6/IuFCc3ugLjxTIuMEnjPmcESMv
+	 SXruzyZNqgf85FfweGaaaOC0eqdAfabeSzWxg3ID2SzLva5kbpqfmIq04wCPruqVOFfIi
+	 ViU50hhVrp6PjZ8/b0bJfQnqpaCbDdKRA4QvMsIN3ip3gEyiGiy91Xah4Ee7gh0SGIygF
+	 77yfD9hC+xMaksjroMX4jTiWqqUdoddi4tgvqM/RnLzydC5/MG6ncdz6OMTd7s4odjR/W
+	 /k9OfPiLvoYma3djF1YsWoVyYdSXFc4JUkhYd2BKqqe4AEETRo1od4Q/X4p1UwThV6A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bshg.com;
 	spf=pass smtp.mailfrom=bshg.com;
-	dkim=pass header.d=bshg.com header.i=@bshg.com header.a=rsa-sha256 header.s=selector2 header.b=ctl+l40m;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.30
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011030.outbound.protection.outlook.com [52.101.65.30])
+	dkim=pass header.d=bshg.com header.i=@bshg.com header.a=rsa-sha256 header.s=selector2 header.b=lTpXbQLQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.61
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011061.outbound.protection.outlook.com [52.101.70.61])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A33A606A31F
-	for <imx@lists.linux.dev>; Mon,  7 Dec 2026 13:24:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A33A606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0E0B606A321
+	for <imx@lists.linux.dev>; Mon,  7 Dec 2026 13:24:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0E0B606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bshg.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bshg.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bshg.com header.i=@bshg.com header.a=rsa-sha256 header.s=selector2 header.b=ctl+l40m
+	dkim=pass (2048-bit key, unprotected) header.d=bshg.com header.i=@bshg.com header.a=rsa-sha256 header.s=selector2 header.b=lTpXbQLQ
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=mD0w1ihdG5WuQ4cC3vU0O8lLMhppaVpKtOKqGyqLU/rFihvmeUimcaiswuaOkn1+iPw9xtZaqlY1cxk5LO2bQk5XtXDyBhfV4hGu89Rt/fNFEoocDVjKDTIsTmHYubScAY7lJyHx3te44LSrvNJzOtoIytVR7wD39VDDaFf9MVY+ZnHFGjGLkvt/BIHQhp9JtqSbVvYLVgAVMD1XWLOURibtIwwvp4SCJ1U2MUy4GmQamD46SKqUBeJ5VcbZZNxj0HfS4LVnJ2KQOtGpDKsBP2kGP/BMkNW7ytHuikmJwpCvymPpfgBbg8aaMMkxkcZGeZUBOc8JdCLp45VHazi/Gg==
+ b=gjGRk3JgPsEgXfnO956NVz6C/lQ2OrSVXmM/C5/HyPCvDdU6MVBPNKP0QJZ8foKck0veSLNyJTguXknpcSuhoZxFajkQvJ4GXqWAd4PjwvMiuWR9xlvaGo8yKgqZSZbFvnGuKzKryF4dL54+MqToIW7k/l0fb/5wSYc4TGbJmnSVJfBB9GbB8rxmWIfrmKa2C+G1aoHAnazMTzLYAWuD1aTnThghHeUCUDyGgfE12nkAV0HNwvBJTwSGEj3q0zMHvQcKjg7kPk9TP7xIK4hf/bCxVZq/dsqcxA+lH4VDpZecvN+bp27qsZ+i+viNuGm2mmLo5cZUIJof3hS6mHyENA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=KbsVFHHNWEIQ8gIVOt5ue3JIGnd5xN+OpcNqAdKpcd8=;
- b=uUBdMZMXhYYvxkPBPCYm6I7T+My2DR8d7pib+sZAwSzz0Lv0QsNuZVn9R4/X9EYkuWL43Z/dZ73k1mYtEuZ+cQjiSNs0eNBEbWOLawGdPMFyl47dB7McVHIBrRAXIoPGo2SkySUvARrIWbWiQqaYkJyJMvC8qK7FZ1SIsIqKgpvTEGTEzHfFw6B+sHjIkjxqYVjPn0XTe0ML/qQxIzfc+2WoQiBrFLAYlOJHCTjxE5VnUDM1t3HNnggR6xhUTDrEaaAOXtu7y7Esn+EHzLHJScxmreY/wRVUcD9WoKMCqF5H7NSMn4Y/1IP2jwI7aZwzDb+gHwrQlN1byu+wul4FKA==
+ bh=cHoLTr20TNoRgFReMzNC0oks3w6e5n9e1A1fhh36y4w=;
+ b=qnyCNyxIFofALcHpI7E9rpKQDOVnKIM/y52GmQ4UiYc5aFFLMAGllAivyGby57e8TEcQSv8ZhT43eeI1SmE/yPva+mARQ5OWyutS/u8oPpz0123kESM+syT4uay5fF0gRl7PvxzQNCbx+5cWqXZWOOEb30Xy7vZ0Yt5YxinkIfJBODvfaZjBkkhAKI7DqpQ3xxv7VoULek/hpplyKB5wZjNvZEFlP2cXANlH2t1ht56DvGXxcTWvqjmfhf/LAaM0k2H/sUT1QjEcKo9se/6pUIiNuOVQr6TPoUUxPVp8M97aHABI4VHC/QsKjhwFT73+R5v9bFCOm7AYfDWg/ZIFlw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 139.15.153.206) smtp.rcpttodomain=kernel.org smtp.mailfrom=bshg.com;
+ 139.15.153.205) smtp.rcpttodomain=kernel.org smtp.mailfrom=bshg.com;
  dmarc=pass (p=reject sp=none pct=100) action=none header.from=bshg.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bshg.com; s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=KbsVFHHNWEIQ8gIVOt5ue3JIGnd5xN+OpcNqAdKpcd8=;
- b=ctl+l40m7F3rrpg0aUeAxg8JYnaiQXLp0pHqBZ9OMywnvp5+K2goysGb+1FEONnBL7onHRTOCjqXyHU0Rggrqlv6MbB5wsoCOnFSH+T2utE103qsmLYoTJEZEbmD7UELHtaCtaZyx10ydeDu1ua/WgOydj/rT56qLaP3YUgsh7IocJqi+MOk7+efY/QvUdeOR/UXUDF/s9PY2ONbMvtVUA/g0OJzXU3lNqcy5hJqovKbrHe0G3jDpMLwCL/PY64IGrhv24k0UInWgXmoO0FBZJmfovFIPOZRBMYrIHMEPeoBgIBKK50WcUW3LotFkWGCnonCO1MxGulQfv/tKTDZsQ==
-Received: from AS4P191CA0045.EURP191.PROD.OUTLOOK.COM (2603:10a6:20b:657::28)
- by PA1PR10MB8502.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:102:441::19) with
+ bh=cHoLTr20TNoRgFReMzNC0oks3w6e5n9e1A1fhh36y4w=;
+ b=lTpXbQLQlvqGlHJVs0HDKYbv+cWqE/BJJ9XwU4zvbyI4QNsMMwle8GrZad08P+KSWvzXG49cys0gxwqf3FVvU04ED4gm0PVGnMAG60xHR0qTN7aM4FcGylMsNNFlFImsGKpPZWCdijGj7Z09bOyV7BgI/UCoTbNGA/fxTTXIiNB73wRmNFKSmc5HXuKMaZe27rOtxLWQ2hwl1m0lh4/WiTQptYHbmLG5FXsrAL2MP7G4Narb0ehFzQVlD4KV3xCjiwg5daWQAymE1cUFcpCiMvZh4nWmJkI+Cu5ezCQH6u9QlCFymLb4ACOPyhNbi9XTVMx9tArX8BqAxQM4+aKSQw==
+Received: from AS4P189CA0054.EURP189.PROD.OUTLOOK.COM (2603:10a6:20b:659::18)
+ by GV2PR10MB9722.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:150:350::12) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Mon, 7 Dec 2026
- 13:24:17 +0000
-Received: from CPH1EPF0000051B.eurprd04.prod.outlook.com
- (2603:10a6:20b:657:cafe::33) by AS4P191CA0045.outlook.office365.com
- (2603:10a6:20b:657::28) with Microsoft SMTP Server (version=TLS1_3,
+ 13:24:13 +0000
+Received: from AMS1EPF00000091.eurprd05.prod.outlook.com
+ (2603:10a6:20b:659:cafe::92) by AS4P189CA0054.outlook.office365.com
+ (2603:10a6:20b:659::18) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
- Dec 2026 13:24:17 +0000
+ Dec 2026 13:24:13 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 139.15.153.206) smtp.mailfrom=bshg.com; dkim=none (message not signed)
+ is 139.15.153.205) smtp.mailfrom=bshg.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=bshg.com;
 Received-SPF: Pass (protection.outlook.com: domain of bshg.com designates
- 139.15.153.206 as permitted sender) receiver=protection.outlook.com;
- client-ip=139.15.153.206; helo=eop.bosch-org.com; pr=C
-Received: from eop.bosch-org.com (139.15.153.206) by
- CPH1EPF0000051B.mail.protection.outlook.com (10.167.241.230) with Microsoft
+ 139.15.153.205 as permitted sender) receiver=protection.outlook.com;
+ client-ip=139.15.153.205; helo=eop.bosch-org.com; pr=C
+Received: from eop.bosch-org.com (139.15.153.205) by
+ AMS1EPF00000091.mail.protection.outlook.com (10.167.242.88) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 13:24:16 +0000
+ 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 13:24:12 +0000
 Received: from RNGMBX3003.de.bosch.com (10.124.11.208) by eop.bosch-org.com
- (139.15.153.206) with Microsoft SMTP Server (version=TLS1_2,
+ (139.15.153.205) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
  2026 14:23:52 +0100
 Received: from TRTWCN12235.de.bosch.com (10.44.106.233) by smtp.app.bosch.com
@@ -97,11 +97,11 @@ To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	<s.hauer@pengutronix.de>
 CC: Shawn Guo <shawnguo@kernel.org>, Waldemar Rymarkiewicz
 	<waldemar.rymarkiewicz@gmail.com>, <devicetree@vger.kernel.org>,
-	<imx@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>, Kaiwen Zhang
-	<kaiwen.zhang@cn.bosch.com>
-Subject: [PATCH v2 1/2] arm64: dts: imx8mn-bsh-smm-s2/pro: allow powering off SDIO Wi-Fi card
-Date: Mon, 7 Dec 2026 14:23:09 +0100
-Message-ID: <20261207132310.120964-2-external.Waldemar.Rymarkiewicz@bshg.com>
+	<imx@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>, "Michael
+ Trimarchi" <michael@amarulasolutions.com>
+Subject: [PATCH v2 2/2] arm64: dts: imx8mn-bsh-smm-s2/pro: keep SDIO Wi-Fi powered during suspend
+Date: Mon, 7 Dec 2026 14:23:10 +0100
+Message-ID: <20261207132310.120964-3-external.Waldemar.Rymarkiewicz@bshg.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261207132310.120964-1-external.Waldemar.Rymarkiewicz@bshg.com>
 References: <20261207132310.120964-1-external.Waldemar.Rymarkiewicz@bshg.com>
@@ -118,53 +118,52 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CPH1EPF0000051B:EE_|PA1PR10MB8502:EE_
-X-MS-Office365-Filtering-Correlation-Id: a31d8399-33d9-4e64-0fea-08df546564d1
+X-MS-TrafficTypeDiagnostic: AMS1EPF00000091:EE_|GV2PR10MB9722:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0ad15935-c960-43bb-8bf9-08df54656273
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|7416014|376014|1800799024|82310400026|19092799006|23010399003|10067099003|56012099006|261021121427099003|261022075727099003|261022105027099003|261009223027099003|261026140227099003|261028144727099003|261026121527099003|261102123227099003|18002099003|22082099003|11063799006;
+	BCL:0;ARA:13230040|19092799006|23010399003|82310400026|376014|36860700016|7416014|1800799024|11063799006|261009223027099003|18002099003|22082099003|56012099006|10067099003|261028144727099003|261102123227099003|261022105027099003|261021121427099003|261026140227099003;
 X-Microsoft-Antispam-Message-Info:
-	Rsm2go73IKZAmsOoszTIT1SpBKGmCdLxCZNZWQzfVirt+PP2nmBtoDy/R0WKBnzhgbyksSV83xGI/6WS6iuu1iYSCB3DDIa2XlVDf8MAGqp7RU2MUahVTnYge+Kp7goCMPMrjbqcleh7HZUR89NBXrLneyl2QMLWsiFM6P5dFmBXoRnyBMWSxhCEbBjLwwOIDqn3p6ADueN+/XHlAAoRlgPrsSL20/+BuPIt0HA52+PmmsYqdOWS6ZtoypXG/N1t10SraZz1hoPJuWjm0g43t1E5LbtL+HtCWMTbMMy0zacqsbKvbz0nrFTidRvz6s4xbR+JZIk5v5X1OgB6+1AEhKjYvtM9n6wgXg51D4fHpnHsbLtRx7+N/4hjKfNq5ip7+ZiQNQ2xqcW6AR/JgNh5c9P+YymsfnpWNUehkniPHVz7JRrZZs3E25bpK7ckjpjxAiAdiJsYI245C48Q+UFYj+hoyjQWds+LcpbSqHXV8TtnzIIstRut3hH5fbKloRVMLANqW4RKr5jBqbsLNRKG6YzR13+12txn9w3qFNWfG0nvWqFeTkqbMkC8ZR3w3aT2knxgGQtG0oJ5ugkSqcbkmZxuSRt6tJjJgTyw/KmiQ1yE5VJs4qml42GunpBvri0fZuFRb8jayWq9GKIUNXiWy+4OnhXIAIZowhwYl1Suzpo5DndeZ6iM8qFL3XFIvMHPXOX3beiUMJEhIwj+/ZPbjw==
+	3i8uTOolNdVYuOWVMO0ENSuzCgvzz6vxmYJeyLaIb4GsZKIybgBHgOJSY2Sy1vZc16z707A5lSV2ssu+O6cDRZq3VM/SD8W/PvhOY1iDhklObAlV9RdUtIpyW4ysIyi6ibm3JX4X5POhPcOnvKdo338oJ28/ItTFlvBdC5YUKlcJ1qg4wb4Zl7dHugC9Yh6eQqaUTSiseoSaJuOuHlKf8D0OIlQovN6XzkuUDwtXnciKi8dRjOWZ81/pttGDQKadnDKr6Ea+uvySAskTRd61p2mxbCZ4xNF0iU9QDKpgyr9BT7RKuYu++9M5FkkodUgMhFqtb80EDqxL4ZEDv1kSKFA+whZ1X1oMmX5A/0jdlQ1pAj6GKEzs203GiVcxtUQi26Y1y8mG7qx4SHyjHiTUtSHhQK6oe4g4bsWXWxWHStkivRLsYDpESl+heZzo+n8drdKNg6Rdn42PP5BpeDgwZG/QWrxNzt480T67/CaRxPsrU2SL7KD24xLDb0h1/tTKYtejyZAvv4NDBLeKvTJhbr+ZwLTr1L35rouW48udPlnMo+k4+DOrU3odISYOuaftoKXRkop7pAhMGoWjqTUHiKitNvG1FxIFs7RV+aOYpr2YgHwgNZ5B03qpRfKnPVlzWfx9vYX7lTTDs7Mtge9t5zzqtBg7kjOkY1mYZvBGWce3Ag/LMW7pUL/2EGCIlMjYYFyrnSzVEHdoA+QK4+zkJQ==
 X-Forefront-Antispam-Report:
-	CIP:139.15.153.206;CTRY:DE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:eop.bosch-org.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(7416014)(376014)(1800799024)(82310400026)(19092799006)(23010399003)(10067099003)(56012099006)(261021121427099003)(261022075727099003)(261022105027099003)(261009223027099003)(261026140227099003)(261028144727099003)(261026121527099003)(261102123227099003)(18002099003)(22082099003)(11063799006);DIR:OUT;SFP:1101;
+	CIP:139.15.153.205;CTRY:DE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:eop.bosch-org.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(82310400026)(376014)(36860700016)(7416014)(1800799024)(11063799006)(261009223027099003)(18002099003)(22082099003)(56012099006)(10067099003)(261028144727099003)(261102123227099003)(261022105027099003)(261021121427099003)(261026140227099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	+7y7XnxxEiqBz/DesIKkomRpN7n1z7PKmpKjMhR4XTWyUMhCltc8Maa9X2NK5POIjjih7cbPMWtmHNvonLWyXszQTEaYaLqzjntF6e7dfmC82C5zG5EdafgGGclB21XprD6j5k6Zvr8eAeSVWhjCclpBc7OBNxnUkT+TbWLRaV6yCfZpyfttXma3QAKWa5jT0x8HPtTm/6rBvkrKHMMEHjKb0OyhPsj4yuyovhhFi38EGUxrQQB1sZUCCAsaKffK6QGXWP/WOoNC44HTfIqVaBpZJXYDA6KpoQg3V4L6O0nEZEpQZ0467zYihz6HV2jCFWt2jAcQWDTjy1zq//lAKIUqn1oih4gbWNjfM58wL2mUzbsJ7okxpgB9K+Ytl+pq7CgoK03P8XcDQb2m1cvn9H0VuHb8eAhy0nb5VwJ1FGgKFwDR5Z/DDVNDACx1u90h
+	upDNvUptvOcMnShhI3ryezBGvH06B6UYjVpuwPzcH1kKEMCfIe53NI+j+YkXZPzrX7A3o0Acqq+/+sCNb1JRQeWOsYDa5JsccOLksqDc8sKnGfqCvVERhF/tUj5/ncvNZVE+F2EbXnJbY/MWqTVeqhhSjbHqo/lk+v/qtQKL/19HkqKldxvRk5ts0otIWevvaNp1jYJuTNZ+mnWP8o5ysVgm0etBqsPSUUM2fkxPjP8aWA4+yNwJw6ncmlk6XlLd/3HcmsVurjiM0BwTeI8vg5CPmO8/Kx0XZ0t6xw+i8zvbLZCNw/jCoUWipWpPpl7RWUWsox6ZlQH796xKmWiRcdR1Y8oOvUy4KJbXUg94gRVEinXQnubhnmdcNWfq/qhFSYidnkKz61GqfqauSZOWyqbDc7Ql+u0aeSPi5MI23zGxyGROg6GOmBUS9FVRtWxG
 X-OriginatorOrg: bshg.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 13:24:16.9010
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 13:24:12.9398
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: a31d8399-33d9-4e64-0fea-08df546564d1
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0ad15935-c960-43bb-8bf9-08df54656273
 X-MS-Exchange-CrossTenant-Id: 0ae51e19-07c8-4e4b-bb6d-648ee58410f4
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=0ae51e19-07c8-4e4b-bb6d-648ee58410f4;Ip=[139.15.153.206];Helo=[eop.bosch-org.com]
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=0ae51e19-07c8-4e4b-bb6d-648ee58410f4;Ip=[139.15.153.205];Helo=[eop.bosch-org.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	CPH1EPF0000051B.eurprd04.prod.outlook.com
+	AMS1EPF00000091.eurprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR10MB8502
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR10MB9722
 
-From: Kaiwen Zhang <kaiwen.zhang@cn.bosch.com>
+From: Michael Trimarchi <michael@amarulasolutions.com>
 
-Add the cap-power-off-card property to the usdhc2 node so the MMC core
-can power down the onboard SDIO Wi-Fi module via mmc-pwrseq during
-runtime suspend, driver unbind, or card reset instead of leaving
-it continuously powered.
+Add the keep-power-in-suspend property to the usdhc2 node so the
+SDIO Wi-Fi function driver can request the card to stay powered
+across system suspend, which is required for WoWLAN.
 
-Signed-off-by: Kaiwen Zhang <kaiwen.zhang@cn.bosch.com>
+Signed-off-by: Michael Trimarchi <michael@amarulasolutions.com>
 Signed-off-by: Waldemar Rymarkiewicz <waldemar.rymarkiewicz@gmail.com>
 ---
  arch/arm64/boot/dts/freescale/imx8mn-bsh-smm-s2-common.dtsi | 1 +
  1 file changed, 1 insertion(+)
 
 diff --git a/arch/arm64/boot/dts/freescale/imx8mn-bsh-smm-s2-common.dtsi b/arch/arm64/boot/dts/freescale/imx8mn-bsh-smm-s2-common.dtsi
-index d20393c2d901..67c4f3e364eb 100644
+index 67c4f3e364eb..dee126fbf4e2 100644
 --- a/arch/arm64/boot/dts/freescale/imx8mn-bsh-smm-s2-common.dtsi
 +++ b/arch/arm64/boot/dts/freescale/imx8mn-bsh-smm-s2-common.dtsi
-@@ -263,6 +263,7 @@ &usdhc2 {
- 	mmc-pwrseq = <&usdhc2_pwrseq>;
+@@ -264,6 +264,7 @@ &usdhc2 {
  	bus-width = <4>;
  	non-removable;
-+	cap-power-off-card;
+ 	cap-power-off-card;
++	keep-power-in-suspend;
  	status = "okay";
  
  	brcmf: wifi@1 {
