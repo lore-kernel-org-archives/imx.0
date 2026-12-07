@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679795;
-	b=1oS4g+YroKecSNi5+Z4FV5xZxHyLJG6pIy8m5xKVXe0wtobdCthYEpoAUKJN2S4lx6fo
-	 TbZMSbGwt0v+JipUtTAbC8tlUTbmKsENj3hzFLLPx14F5GGrK4sZz7//8+/mf7RazPXX/
-	 fpzKHKrhWpwhE2mTn7PawkDE/EQl7hWrVm4tvOLK3osJs9V9cW/K69qGS5gnvb4tLFqSm
-	 xl7Deq+SkBO/TTw0BLKjveFWgw4EUJJROdN+IERb+iY7X+GcwpLfU8EHr9X/lI6bLxyZg
-	 K7lV9M9Mpni/uxJrMgc9epe3ZkxXfgQUVY/lVKI6m6LU0AJ6LJEOSRC7Uzv0goAKsGw==
+	t=1796680328;
+	b=qaQPssCxEtygmFjKPGhg8GbeqgIxE0F6w5jSzLHZW8aN6uqt0ljEPLQpe8x6zrpCYcBk
+	 3JPpKog8+1N3Rgi250rOL6SfYFAX6N4vM7l/rdPb00075N0dlhYKVnY635LqCRxycnv4X
+	 wwm2GFpRj6sxAdnzmQEo4AVo28ghYYy5YL3KpDIKvJJG7ewC2v2ZMVdXdhTdaFzMM7v4N
+	 ZYZJocTkFMc9IPthiiaHIKPCvBNESpkF4d69tkn2+U2otpmxpCIpxYC3faFIUqbcelM87
+	 sXBg/bA6XDeWzi5l8Lt/UwJIxcsPsBcrzpOZoZMK67Lwpj6o2RrgeTFSjMZbGAXjROQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679795;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796680328;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=A4h7cdzsaFjilV2GUESDAo+qM8f2O1LNrJ7JpRb0ciI=;
-	b=N/ne9oaEim2FqVI9jmzX2U6TK9wlcM2keNHZrufpBu0o6BthIlbCmAUxX/RU2Q3rHwyv
-	 7gU9Ag07iGsslKO/B4rh3g/8xPRxPJgkX8K1yz9d1/ElD1KFSKOEd+fbMfLnd3oDb5G4n
-	 bZ6EFkoROp5wZcsabuvm9fTdoK4lkK8Ez/V+y7zMgbOwwTeIkqcgMzakp01bEtFLCpczf
-	 a5kfMcXi/aybUyE76fDGVyY4ofHyDNcZu6lixUpnoJr1M9mSVwHgR9Exvre+I3qlZOeMc
-	 yd/xcz5GehWYr39NJI2YSALBF4GD2pdkG0C8gsrQD8JqOPLBHNhzheqJjqFAl3ln7Sw==
+	bh=9SLMwCq1TBm8RXwU45t+mKCdPwwZo0BoPLscj2tVD8U=;
+	b=rtHXaUDAAsjDDhQU1/6r3FsBvC2FZTzXUvU1B68crqukcPMNxJbWeLrsRL9Whucrvd5G
+	 OyvHUd06wigZENhKsUA27B7qBZITIrhTdpqapVCzmMq7dV3LK5UOrGQcs8cmslrHDKVXT
+	 45eolTrjy9nEj8WeBguEaoUgrXGCUa6kzbapkN2UFGECUORUuXqi+GNOzpS9ob9NWI5P+
+	 SFJPFgB8kZf+IltWIf5WYxU/83npphABxh2Fja7Q+37gMVHTE6UDvJhpVLnwjdb8sMcoE
+	 Gg7SLQ9z/+QljTMPHK3mz2EneFtVd64Pe+jlh2PlAu3PVQoy3fKQit1EItzdHwDz4gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XuIxDShM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pkr7NjU6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2ABF606A32F;
-	Mon,  7 Dec 2026 21:43:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E4A8606A31C;
+	Mon,  7 Dec 2026 21:52:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XuIxDShM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E85C1F00936;
-	Mon,  7 Dec 2026 21:43:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pkr7NjU6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9A441F0093B;
+	Mon,  7 Dec 2026 21:52:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796679794;
-	bh=A4h7cdzsaFjilV2GUESDAo+qM8f2O1LNrJ7JpRb0ciI=;
+	s=k20260515; t=1796680327;
+	bh=9SLMwCq1TBm8RXwU45t+mKCdPwwZo0BoPLscj2tVD8U=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XuIxDShM/fWGd1t0eoW8e/lbdlF+UBo1xXdibwPJGjRxpeZoe1qdNCYgs/k34AUWY
-	 fN5Zb+vEpG5CbW6Z0F4Hc8g9i0qffQpYbs8Vu0iTOl4oPh1LNb7ZvAA/GrlIzTZopc
-	 UMTOmIalRE8lbwqkJZ/WJZtKK1CwkOcVIYQTeeKf0wCYOpliZbgDYhoJQxRNRABa0+
-	 VEiTbWm1KIj6W4qdVWtLB2tnmrQoeoJnI8u3ibV0aEndz4bOIvgIsLI30KKgfwi3jc
-	 7XVSv/jbV/P4wux8o5rKJ5Evv2Gj+Y6RJHEHK5AXunH7P4gBFmM6Kqu7M+9bDKQEuR
-	 VZzu3u0WnGzig==
-Message-ID: <sashiko-outbox-255198@kernel.org>
+	b=Pkr7NjU62aMZUzOceiQvUOrCV5LgH1iI252rw2H5QTI+2ZDzjE1crtcmd7NOg6Nxk
+	 JzrDaogBz6hbF0OnMH0NLe+81au5lMb9W85Jfp+rq2UlEU/BRMhD5sWUnWWdml5EBc
+	 UDoaEpGstl3k+y5s4lkHTfbAJzRuqtRQpvDykTVjiUzlomEGHd3jTuqwMzGwj5dlcq
+	 Umnf/JkLW7yiX9h7Oxtuk2T3Bu4ItvMd1TL1uzMEgFXMVB5uG2PG/Ext7r1xKKxpcZ
+	 k034RpAeyxE/PfUf7G+lx/KG6twJdx/nDBNpT6ogSvGDWajrARHZDHGw0xlG5CDk2a
+	 rjSwb06f5bTnw==
+Message-ID: <sashiko-outbox-255211@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 12/13] ARM: dts: imx6ull: Add Variscite i.MX6ULL
- board variants
+Subject: Re: [PATCH v15 3/8] serial: 8250_omap: serialize RX DMA completion
+ and flushing
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Stefano Radaelli" <stefano.radaelli21@gmail.com>, devicetree@vger.kernel.org, imx@lists.linux.dev
-Cc: robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <5e08dfa3fd48a9d85ff8030cab2d6b67325b113a.1796660600.git.stefano.r@variscite.com>
-References: <cover.1796660600.git.stefano.r@variscite.com>
- <5e08dfa3fd48a9d85ff8030cab2d6b67325b113a.1796660600.git.stefano.r@variscite.com>
+To: "James Hilliard" <james.hilliard1@gmail.com>
+Cc: linux-serial@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
+In-Reply-To: <20261207-submit-serial-8250-dma-cancel-v1-v15-3-89aa2d4c614c@gmail.com>
+References: <20261207-submit-serial-8250-dma-cancel-v1-v15-0-89aa2d4c614c@gmail.com>
+ <20261207-submit-serial-8250-dma-cancel-v1-v15-3-89aa2d4c614c@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 21:43:13 +0000
+Date: Mon, 07 Dec 2026 21:52:07 +0000
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -61,77 +61,64 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] ARM: dts: imx6ull: inverted TPM reset-gpios polarity on
-  Symphony carrier
-- [Low] ARM: dts: imx6ull: duplicate Symphony peripheral nodes across
-  6UL/6ULL dtsi
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] serial: 8250_omap: runtime suspend -EBUSY fails to retry when
+  delay is 0
 --
 
-commit 3c8d0d1005af5a57dd3436e1a76b191abb28ffe1
-Author: Stefano Radaelli <stefano.r@variscite.com>
+commit 0ef5c97d03c91312cedee4016cad2d6827779926
+Author: James Hilliard <james.hilliard1@gmail.com>
 
-ARM: dts: imx6ull: Add Variscite i.MX6ULL board variants
+serial: 8250_omap: serialize RX DMA completion and flushing
 
-This commit adds the i.MX6ULL Symphony carrier board dtsi and twenty-nine
-board dts configurations for VAR-SOM-6UL and DART-6UL, along with their
-Makefile targets.
+This commit removes priv->rx_dma_lock and uses the UART port lock to
+serialize RX DMA submission, completion, and flushing.  In
+omap8250_runtime_suspend(), it uses uart_port_trylock_irqsave() and
+returns -EBUSY if the port lock is contended.
 
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-symphony-board.dts=
-i b/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-symphony-board.dtsi
-> new file mode 100644
-> index 0000000000000..6e6f0c3e71402
-> --- /dev/null
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-symphony-board.dtsi
-> @@ -0,0 +1,96 @@
-
-[ ... ]
-
-> +&ecspi4 {
-> +	#address-cells =3D <1>;
-> +	#size-cells =3D <0>;
-> +	pinctrl-names =3D "default";
-> +	pinctrl-0 =3D <&pinctrl_ecspi4 &pinctrl_ecspi4_cs>;
-> +	cs-gpios =3D <&gpio2 15 GPIO_ACTIVE_LOW>;
-> +	status =3D "okay";
-> +};
-
-[Severity: Low]
-Can &ecspi4, &i2c3 (with its child devices), &i2c4, and &uart7 be factored
-into a shared i.MX6UL/i.MX6ULL Symphony dtsi instead of duplicating them
-from imx6ul-var-som-symphony-board.dtsi?
-
-The only difference between the two files is the pinctrl_extcon node under
-&iomuxc_snvs versus &iomuxc.  Keeping these four nodes in a shared 6UL/6ULL
-include (separate from the 6ULZ-compatible base file, since imx6ulz.dtsi
-deletes them) would avoid maintaining two identical copies of the carrier
-peripherals.
+> diff --git a/drivers/tty/serial/8250/8250_omap.c b/drivers/tty/serial/825=
+0/8250_omap.c
+> index f89eaf9962e5a..cb4b95bf71132 100644
+> --- a/drivers/tty/serial/8250/8250_omap.c
+> +++ b/drivers/tty/serial/8250/8250_omap.c
 
 [ ... ]
 
-> +	/* TPM */
-> +	st33ktpm2xi2c: tpm@2e {
-> +		compatible =3D "st,st33ktpm2xi2c", "tcg,tpm-tis-i2c";
-> +		reg =3D <0x2e>;
-> +		reset-gpios =3D <&pcal6408 4 GPIO_ACTIVE_HIGH>;
-> +	};
+> @@ -1795,13 +1784,20 @@ static int omap8250_runtime_suspend(struct device=
+ *dev)
+>  {
+>  	struct omap8250_priv *priv =3D dev_get_drvdata(dev);
+>  	struct uart_8250_port *up =3D priv->uport;
+> +	bool flush_rx =3D up && up->dma && up->dma->rxchan;
+> +	unsigned long flags;
+> +	int ret =3D 0;
+> +
+> +	/* A port-lock holder may be waiting for this PM transition. */
+> +	if (flush_rx && !uart_port_trylock_irqsave(&up->port, &flags)) {
+> +		pm_runtime_mark_last_busy(dev);
+> +		return -EBUSY;
+> +	}
 
-[Severity: High]
-Should reset-gpios for st33ktpm2xi2c use GPIO_ACTIVE_LOW instead of
-GPIO_ACTIVE_HIGH?
+[Severity: Medium]
+Does returning -EBUSY here leave the UART stuck active when
+dev->power.autosuspend_delay is 0?
 
-During probe, tpm_tis_i2c_probe() calls reset_control_deassert(), which sets
-the GPIO logical value to 0 in reset_gpio_deassert().  With GPIO_ACTIVE_HIG=
-H,
-that drives PCAL6408 pin 4 physically low and holds the active-low TPM reset
-asserted, breaking TPM I2C probe on all i.MX6ULL Symphony boards.
+omap8250_probe() enables autosuspend and leaves autosuspend_delay at 0
+whenever the UART has an available DT child node (such as a serdev
+device).  When autosuspend_delay is 0, pm_runtime_autosuspend_expiration()
+returns 0 because last_busy is not greater than ktime_get_mono_fast_ns().
 
-Other in-tree Variscite Symphony boards such as imx93-var-som-symphony.dts
-declare PCAL6408 pin 4 as GPIO_ACTIVE_LOW for this TPM, and
-imx91-var-som-symphony.dts drives it output-high to release reset.  The
-sibling imx6ul-var-som-symphony-board.dtsi has the same inverted polarity.
+Because pm_runtime_autosuspend_expiration() returns 0, rpm_suspend()
+cancels pending requests instead of retrying autosuspend.  If a port-lock
+holder without its own runtime PM cycle (such as __dma_rx_complete())
+causes the trylock to fail, nothing re-triggers runtime suspend.
+
+The UART then stays in RPM_ACTIVE with usage_count =3D=3D 0 until an
+unrelated PM transition, keeping UART clocks active and leaving
+priv->pm_qos_request at priv->calc_latency instead of
+PM_QOS_CPU_LATENCY_DEFAULT_VALUE (blocking deep CPU idle states).
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796660600.gi=
-t.stefano.r@variscite.com?part=3D12
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-submit-ser=
+ial-8250-dma-cancel-v1-v15-0-89aa2d4c614c@gmail.com?part=3D3
