@@ -1,56 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796671130;
-	b=hJsuN2Nlgr8hQmrDl1TxkwuzoCh7fPhItxtlVPkxaU0bXv/70rs5JCt5/2mrCJnGtSgR
-	 rPOPN11ji1uA9TURtqD8jznBjGLo89KdXTesv6TZeuMqc8nkgcGAMqxnXd4tSuKLczyXn
-	 CxfekDT6qUs/2vDDVawnvuwEZqZsFZnIGj3Va11go3lLjfJyjy+w57nlzvy5V9VI88ZfI
-	 Tip5BKfkUBbAB8n1WGT8OzWtiX9MREJNYomCwaXOvFCmSkFPeTtJUwORVUiK2Ukporls7
-	 HZ52mFwwJl2CjbSXGO2jqe30kaJlgZrOla+0FMcLMFoEAXkTCzpul20s7HXOwYhynDw==
+	t=1796671826;
+	b=E41I4yPbAIW8U0p/y38gKnWPaVGQxtHdgwvFCZ30MJAY3I0w/JCm6xHrTj6Q9pDL1GVf
+	 tKLTTnzkN1ZEItqOqjjfoZwzVSOzoRODcqorY6+Bm5mZ6+AjLzBLR2VB0BoFVk5YiXO38
+	 99zrREP2oZMQ3w6EOfLkDmnX83n1wffQnt2rEpWVGg4Y4MpqzZnw2kvSnunQuFiaLaD4E
+	 ZAv4ka3OKxynUog/sZryVJdkE5Q7TJH2IPp3M5RTqsnkl4ar6xJF7Hs35vEJFMSS0TVM2
+	 ju+1QdqKThQtJGtfNdCuq/DGf9sV1g8TY5m7x5bI1eqd/YFSNpjuxb9AWQyaAukE0uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671130;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=hFHjHpqemTY/SXo4UgTiOsTQMatf7p+75dWrYgvODnw=;
-	b=vK1oHhwhGaYB92ohnPrDYRRofj3INBIgRjmOZ0slfM1n1yyGfUyyhzyYw5ghzL25nNJ4
-	 fOUKKGjefELVZIUfNmXh1qdLxcXK6SLPDWrUQxhOK5XJhsFALwc7pT5BHBd4sF6NQTMad
-	 NDDm2E+1Cyuuivdd6RKgrDfoE6QjVrpFKt/Tde5quFZFUaN+ZHY+70G36sLoIS1V22uPT
-	 JIA2Pwt6gLPC9GkLonha8iwYQZxP3utDffUYUZibCkXtwo0NntP4FG+VDqClWruuUPxAC
-	 gSoryvq9Eb8qHpO0POsXtsM5m3Zudks5Jx8Q+O2Zax3VGtC7rnaXCPTn/xLQ+IHgheg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671826;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=RuKEMQc07mOTDMZxfJRc4cbQLynx58ZGrdazPpgndws=;
+	b=DlcsKtyU2adTgmU9ife0Gmg1I+bcgv+qqSO1NuW/xFeORrBIV4qP2p+5AgYbf/YqOekE
+	 OcFiCnpp59SsIj1Zd8V1H713eCF2Ftmedm+sdAnXqiQ9+9RLIy6zJEVivgHHkCMamRt2A
+	 9dXqM87662GHrE2/AnnYMpj3t7RQ7poZ/nQwA4oTHcTtfvxw3sPUtn1PO0xUkhu7Wnlk5
+	 MUPyJB7qk7d2/4E4SDpJBdki/uRK1DXcBafUpuGArtbrlDdhDPNyrgwchWWDi3fYTTqzJ
+	 9/8vtuLGogFs82HY5pWcuiYhO2IzTlbeRNBzPKzfLcvkcxkTFz6PvZ8oZLCZjldy1gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYfAQqiu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TYu+ybeQ;
+	arc=none smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5337606A335
-	for <imx@lists.linux.dev>; Mon,  7 Dec 2026 19:18:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD8BC606A333
+	for <imx@lists.linux.dev>; Mon,  7 Dec 2026 19:30:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD8BC606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYfAQqiu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57B801F00A12;
-	Mon,  7 Dec 2026 19:18:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796671130;
-	bh=hFHjHpqemTY/SXo4UgTiOsTQMatf7p+75dWrYgvODnw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oYfAQqiuQjeBMm9qbIfuf/vWu+EXJHL15uWACuwO0Dul9ni04tzu2Qc6UBaW9L8Oe
-	 ovzEVmfyuZSfWPUWfisGxY6p/YanxDtffb7sL/tszQ4XGIrDcDyHaw4X+aoOLNMig6
-	 +VlsNybl7nhLHRG/t+WZkQKB1CBnQ1HmrDqWHdc4fvr7os4Bn6k2jCjmMhz09dscdX
-	 rKh7PDCTakaldiBm8YArNaTmgD2C3efNujKo56EG0EL+jxnQwm16yh4NUWm4p1NMO9
-	 bISK9yJao3FOoA890CFqFkU4EPnMjSmYoWdnjo1PLdXjBbvNw5R43bzfaKmFPBrERK
-	 XeRxoOPBq5tOQ==
-Message-ID: <sashiko-outbox-254860@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 1/1] i2c: drivers: Use HZ_PER_MHZ and KHZ_PER_MHZ in
- the drivers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andy Shevchenko" <andriy.shevchenko@linux.intel.com>, imx@lists.linux.dev
-Cc: Frank.Li@kernel.org, wsa+renesas@sang-engineering.com
-In-Reply-To: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
-References: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 19:18:49 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TYu+ybeQ
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so4414426c88.0
+        for <imx@lists.linux.dev>; Mon, 07 Dec 2026 11:30:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796671825; x=1797276625; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RuKEMQc07mOTDMZxfJRc4cbQLynx58ZGrdazPpgndws=;
+        b=TYu+ybeQy1or7ohIwjfQX74Gk2rIhIktWdVhAmeTLfZ6b8B7oZCSMKHOz8Q5n7USYX
+         ZcB+QBhpTYH2rhj0DblrjSVeFvKsVv2lHSHQcUh2QVAyujL8l/v1rminU/IZ9BpnNPZ+
+         kqAaJM/+WXbQ5wBTS7nMWx3JhQYr8jsv8NVkNbIFEHehfP8ChDuDTyk9ex30+VhPVOVP
+         Wj5yVyHIIB6ou1s9MmUeTPU4nqDC41m1mr9biZLuekhxBT6DV2zRoF2apaqH9jBp0bvS
+         z0ZPh8Xt5K7GsnfsEMfpF0e4iYIuHVIFwhndZ/Da4AESpKezWHkWPyrqt98ZPwH+44VL
+         LG5g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796671825; x=1797276625;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RuKEMQc07mOTDMZxfJRc4cbQLynx58ZGrdazPpgndws=;
+        b=DFo2vi4siRQsWQ2Ol+X6wWsGy4xAvMRgeWZVTMQwJs6Lzsq4RNTurBFEYs47TswtiS
+         vxn0ArS+iDCwztUYa1Hqi8p9JdgiiWi+ofMS5kqfZaWd8bsohCjvRxY5wdFVVO/Qv376
+         OVj9HbvBWkjUtR+MpIIorYYZqKCQBA0nrueF9RX3ng5C2ni15/W6f1dl5H6Iq+VfzDQ3
+         Vam4PuvWfAVqeM4SO5SKIJIhaFOjWdyhfce6JmoQBytoqa9RcAffQNHNAHpOOYPEpPr+
+         xUhO3J6S5dI5BK5aDs50+WEJ3s9cFpuGTowr+H7rUi7jp5Cn4+oIU/ZtjsClBEAUAYcr
+         pMGA==
+X-Forwarded-Encrypted: i=1; AL+hErF11eLFE+JKOGnm5BLlkYQoFkCKQ8he2X0hR65dTvfLmogNMzkmzNlzjfkzn1XAENpNsFw=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHi9/h5o2O7pqtTRQnT84k9q/6RnHj3XZ+TvqpdQBI37F+HBgMS
+	6KewphjOoH8L4IT+zNbs5jiByYdYWFCRPiaHbLHd/rlSws0yzGoWnwtu59is9A==
+X-Gm-Gg: AZFdTZfkDQfFogvJTgjCeFswqvA6ruWjpiNqPm0XUZzZodiM4GIfFXwbiGiHvN6Nk8x
+	56cZ04zAy2wztjeBQ8qIYPFScN6yxJnYP29pHUuv5qKosxdAMEPWYvQpipm86hG+ZspcTJHp7VH
+	1D/Ruk4RnQhmnJ/KF3CrZVXRh9+ZtyDsA1eYNLT0P5nPcl2tFh8ZPe1AGnk4qSUyY5FHVUcNsrp
+	DT8/Xr3kivsy4QAyu58T1aSc8n4M2waKnDusLtwaN66LfM0wRpZHi7Ic0Gd+zEbyzG57uL1OTZm
+	uN+OGkKMdQCNB9CWUEhU211wFUvqj8NtaXp69SqsaUmujVbMoeIzTRaNOnx+D770ZpBCKrZZq5Q
+	8mk9+hjH6d4kpgzZWJ0cd97EoG9DjYaalb3LupuYXgdrO5Fs37xSq+ofym+f4+vqt4hHnYRDELS
+	FahWpsX78GbvdkMMiX5PJAsZ6XFbPzhK3uvwchkxzaX46TxanSPPLwYIrlO0EFJxZRGfw0FAlgd
+	LuUiZ8a6Hml8cC+Em4+7NKmJ10B4QUeVCmfLAKcNGob5edIADYuDDx8x2Y2uHjS+sAcouImu3Q9
+	djEXLFmvcqeTc7cN8KSqRVsQu86XU2Nug2JTnFz8g6Na683CK0Y5fBKZuFbgXYuVnz04Tn5+emM
+	Zp55AyChnk41o1jX2IDttVQ6mrMhqt+F4OMM/46luDT1D
+X-Received: by 2002:a05:693c:41c1:20b0:387:717a:9086 with SMTP id 5a478bee46e88-387717a95a2mr6878245eec.21.1796671824528;
+        Mon, 07 Dec 2026 11:30:24 -0800 (PST)
+Received: from fabio-X870-EAGLE-WIFI7.tail2bb604.ts.net ([2804:1b3:a800:6177:86f8:ca5a:e0b8:817c])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bcc82sm48974087eec.14.2026.12.07.11.30.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 11:30:23 -0800 (PST)
+From: Fabio Estevam <festevam@gmail.com>
+To: Frank.Li@nxp.com
+Cc: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	Fabio Estevam <festevam@gmail.com>
+Subject: [PATCH] ARM: dts: imx6qdl-sabrelite: Remove undocumented 'gp-gpios'
+Date: Mon,  7 Dec 2026 16:30:10 -0300
+Message-ID: <20261207193010.158276-1-festevam@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -59,101 +99,32 @@ List-Subscribe: <mailto:imx+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] i2c: npcm7xx: I2C_FREQ_MAX_HZ reduced 10x to 100 kHz breaking
-  400 kHz/1 MHz
-- [Low] i2c: commit message omits HZ_PER_KHZ and undocumented driver
-  cleanups
-- [Low] i2c: jz4780: unconverted Hz-to-kHz division in
-  jz4780_i2c_probe()
---
+The 'gp-gpios' property is not document in ovti,ov5642.yaml.
 
-commit 640506aece517d01a58d6ba7f3f5eb166e91d267
-Author: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Remove it to avoid the following dt-schema warning:
 
-> i2c: drivers: Use HZ_PER_MHZ and KHZ_PER_MHZ in the drivers
->
-> The drivers may use predefined constants where it is appropriate.
-> Some of them are already using these under slightly different names.
-> We will convert them later to use newly introduced defines.
->
-> While at it, replace the kernel.h with units.h.
->
-> Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+'gp-gpios' does not match any of the regexes: '^pinctrl-[0-9]+$'
 
-[Severity: Low]
-Does the commit message accurately reflect the changes in this patch?
+Signed-off-by: Fabio Estevam <festevam@gmail.com>
+---
+ arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi | 1 -
+ 1 file changed, 1 deletion(-)
 
-The subject omits HZ_PER_KHZ even though most of the conversions use it.
-The note about converting drivers later to newly introduced defines also
-looks stale, since these constants already exist in units.h and this patch
-already replaces HZ_TO_MHZ in i2c-stm32f4.c.
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi b/arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi
+index 308db8af7371..a94428e3c25f 100644
+--- a/arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi
++++ b/arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi
+@@ -366,7 +366,6 @@ ov5642: camera@42 {
+ 		reg = <0x42>;
+ 		reset-gpios = <&gpio1 8 GPIO_ACTIVE_LOW>;
+ 		powerdown-gpios = <&gpio1 6 GPIO_ACTIVE_HIGH>;
+-		gp-gpios = <&gpio1 16 GPIO_ACTIVE_HIGH>;
+ 		status = "disabled";
+ 
+ 		port {
+-- 
+2.43.0
 
-The patch also includes a few unmentioned cleanups, notably changing the
-probe log format in cdns_i2c_probe() from mmio %08lx to %pR, removing
-DEFAULT_SCL_RATE in i2c-rk3x.c and AMD_ISP_I2C_INPUT_CLK in
-i2c-designware-amdisp.c, and moving clk_get_rate() in sh_mobile_i2c_init().
-
-[ ... ]
-
-> diff --git a/drivers/i2c/busses/i2c-jz4780.c b/drivers/i2c/busses/i2c-jz4=
-780.c
-> index 695be3b214608..7afb808979192 100644
-> --- a/drivers/i2c/busses/i2c-jz4780.c
-> +++ b/drivers/i2c/busses/i2c-jz4780.c
-
-[ ... ]
-
-> @@ -806,7 +806,7 @@ static int jz4780_i2c_probe(struct platform_device *p=
-dev)
->  		return ret;
->  	}
-> =20
-> -	i2c->speed =3D clk_freq / 1000;
-> +	i2c->speed =3D clk_freq / HZ_PER_KHZ;
->  	if (i2c->speed =3D=3D 0) {
->  		ret =3D -EINVAL;
->  		dev_err(&pdev->dev, "clock-frequency minimum is 1000\n");
-
-[Severity: Low]
-Should the earlier clk_get_rate(i2c->clk) / 1000 conversion for
-i2c->clk_rate_khz in jz4780_i2c_probe() also use HZ_PER_KHZ for
-consistency?
-
-[ ... ]
-
-> diff --git a/drivers/i2c/busses/i2c-npcm7xx.c b/drivers/i2c/busses/i2c-np=
-cm7xx.c
-> index f667a873b81e0..160fe26b07136 100644
-> --- a/drivers/i2c/busses/i2c-npcm7xx.c
-> +++ b/drivers/i2c/busses/i2c-npcm7xx.c
-
-[ ... ]
-
-> @@ -260,8 +260,8 @@ static const int npcm_i2caddr[I2C_NUM_OWN_ADDR] =3D {
->  #define SCLFRQ_7_TO_8			GENMASK(8, 7)
-> =20
->  /* supported clk settings. values in Hz. */
-> -#define I2C_FREQ_MIN_HZ			10000
-> -#define I2C_FREQ_MAX_HZ			I2C_MAX_FAST_MODE_PLUS_FREQ
-> +#define I2C_FREQ_MIN_HZ			(10 * HZ_PER_KHZ)
-> +#define I2C_FREQ_MAX_HZ			(100 * HZ_PER_KHZ)
-> =20
->  struct smb_timing_t {
->  	u32 core_clk;
-
-[Severity: High]
-Does this reduce I2C_FREQ_MAX_HZ by a factor of 10?
-
-I2C_MAX_FAST_MODE_PLUS_FREQ is 1000000 Hz (1 MHz), while 100 * HZ_PER_KHZ
-is 100000 Hz (100 kHz).  During probe, npcm_i2c_init_module() rejects any
-bus_freq_hz above I2C_FREQ_MAX_HZ with -EINVAL, which breaks NPCM7xx and
-NPCM8xx buses configured for 400 kHz or 1 MHz modes.
-
-I2C_FREQ_MAX_HZ should stay I2C_MAX_FAST_MODE_PLUS_FREQ.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207174635.4006=
-558-1-andriy.shevchenko@linux.intel.com?part=3D1
