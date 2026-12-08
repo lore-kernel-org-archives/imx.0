@@ -1,57 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796754769;
-	b=UgK4N5hUsdCfubGx6sCMF6etytuuM1u7rqYXWVe8MIfZ4nxDG6wEXyhFPiBdDv0IQTjo
-	 A6kYwtldRJNbEPE/nHRIeImUAvgobd2w1fo15LbVqf+vTWgK0lTvnbRxeZQc9uarU6pFu
-	 p89djtQBdlOnccBVM3JfU19p150RBgllLHnvw9C1j3rKbKWzEzzByZHqAOZP4nA0hvvt8
-	 ZEXjtM3eAtICZOABaWrqwh6E60auPHlVvwt8R9PXzrel+LOqAFbjCZZf5QypSxNvH/X1P
-	 BPG65NXZXg3HLgXwAVXcBpRvLnCzXGn10vN4KfqLzHoNoDrIkV+HmmQ9iuA6ndWn+vw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796754769;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=m6Ycsp1uC9LS/aW9eqb8acvfvrw06H0aG2+bkxR/ew8=;
-	b=zcM1OBQYiZ3s2Pp3XoTokt9kIt8VnGcXy+/EGeLEgVSX9jwNc7f5vACwfOQ3apqQ02nM
-	 wQO11L24qGfmDjesfi0Q3rDNoxEJZ2gQ7p09LcHivl+uGJnYKK5ufFF0LMJpYBg2egl3Z
-	 m/vNI+5Iv377ZleQ+8+Yy8TwtNAG5T821rn9QiDsQv3lTHkQU2BOtI6+m0rBISmDEb+Hg
-	 KlITG4859ASVzZIknpPg9H/nhMAJHSYLf1jyup1J2b4raqLKyi3kJ+CpIKtKtI+lZJTlt
-	 sugbDdkp+pDB5LNt80RUtnhltwFM359/FMr09mg2+sDzkraghkShSYivY5pa3S7wQ7w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oFB2+L0t;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.2
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796755291;
+	b=WTeOOJWMtQoLyShw60xVQVdVAYiOaLBKPstP1jMOQk/IPSnIr4Gzcadk/68GVz6QkdtX
+	 MRPxOl13sD15yicR5CQRc/BpuH5onHybp+o4mhZqxEp7T45KD2gsQTayopLnzr6eBYJ4r
+	 IMo2veyq21i4pPDakrY+RBsJiQrGxf3+qJwzu7kDNRN31hcBz2Z+Bl50xpOCQ/Pus/1So
+	 hsJlP+vd+DJjYmzoc74kbf8tjA4Y90yMnoYYOoDKj080cuBHhBwhVzCf6SMprKb2O+zSE
+	 I778mAPrp20NK+IUveEW7lySWZZJEM9NbPE+DiOgeCpYGlBx3v9GcOJqcOIfTn7q3Cg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796755291;
+	h=DMARC-Filter:DKIM-Signature:Received:DKIM-Signature:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-Source:X-Source-Args:
+	 X-Source-Dir:X-SGantispam-id:X-AntiAbuse:AntiSpam-DLS:AntiSpam-DLSP:
+	 AntiSpam-DLSRS:AntiSpam-TS:CFBL-Address:CFBL-Feedback-ID;
+	bh=uBrnT0ORjAXW4buRIEaingYdHXxF7/wKHo0JQ009260=;
+	b=XXCoHvBaU+0ytHKulXV3wocHkyWMV6mJqSNmomlbur316KFUqAWk/KKhLOg1XZtYS9BM
+	 xfjDQaHLTT7H5jgBhNvJzkCvIpxw2aacSWAHCBtGX7xt/yE+y8UG50uZxCMsfeViGzaPN
+	 gd4IEQSiEO1cpGmw8O7r03nPq8w3WW10lF7aufAF4LOSt7JAXmr0o301JraVjhAyr1DLR
+	 NfY8pkr6wWecDYjZsAUbq97REOA5Maki3ZM0Qd8O9jdDnX7A4vRD3KdcR1/rQH6ZF+K5X
+	 I3gShcmmFc1CesGy+ZbBQ+/dAqAIAPWkOXxHEz5TvxFzB3J9D2G7Ap8LbCRbXoRDKqg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=valla.it;
+	spf=pass smtp.mailfrom=valla.it;
+	dkim=pass header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=NHrxyONk;
+	dkim=pass header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=hHrSrrLA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.2
+Received: from delivery.antispam.mailspamprotection.com (delivery.antispam.mailspamprotection.com [185.56.87.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 897AD606A31D
-	for <imx@lists.linux.dev>; Tue,  8 Dec 2026 18:32:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81C43606A31D
+	for <imx@lists.linux.dev>; Tue,  8 Dec 2026 18:41:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81C43606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=valla.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=valla.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oFB2+L0t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 188591F0092B;
-	Tue,  8 Dec 2026 18:32:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796754769;
-	bh=m6Ycsp1uC9LS/aW9eqb8acvfvrw06H0aG2+bkxR/ew8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oFB2+L0tMI9zfCiH+i2N9pqMrXSnsGrLiiCUt63wEPrkNc2YTXlOY0ewHwMF5pyKQ
-	 UE50nWuzvtEqd+uZQwJ/bIseEXjM3A04Xaoj2Pye5DhoLq96Bl//ovkQAxzJSVquT0
-	 Az5p2+i1PBc3S4RtejWmvjXT6CGVSeWvpT6cpDA+Cj/l3QeFjtm5ugMVqKhaEDRyzm
-	 wF+NylGEasN3SU8UOAXdAOdFb3cZtlSvUUFaDur0yXV1jWrbabibeVaecY/OS+niWI
-	 dM10kGFMFRq/G1yYcfuLRa+b0wQM6FfxF5FJP4fWUQ7pQAp/xTf/vPXh3Hd+VN7OMG
-	 q5R7k1XfDsf/g==
-Message-ID: <sashiko-outbox-257256@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 1/4] i2c: imx: do not carry the interrupt status over
- to the next transfer
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mehmet Fide" <mehmet.fide@gmail.com>
-Cc: imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261208181036.1795541-2-mehmet.fide@gmail.com>
-References: <20261208181036.1795541-1-mehmet.fide@gmail.com>
- <20261208181036.1795541-2-mehmet.fide@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=NHrxyONk;
+	dkim=pass (1024-bit key, unprotected) header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=hHrSrrLA
+ARC-Seal: i=1; cv=none; a=rsa-sha256; d=outgoing.instance-europe-west4-dx93.prod.antispam.mailspamprotection.com; s=arckey; t=1796755290;
+	 b=b2BCQkZ5QYvKaQzwM0YmhU8DLvuRE6oHF68Pu/Lm45+daRs9cZLPdF7Lbl8CmvfphqCPe9peGk
+	  e64mke+zpzzK4ATztB7Nwn5Ef19G3iTvXpgo9QBXU9qjU6deTOLSb2YKHhnOng1OJoUoYuW9ZW
+	  2yZ2Dveysj8TbKk4n+8xDnnXWw4AMKd0Vd4NzHMypfz+2/1U0hoTvsoz8f/Oi79nAZisKtQjou
+	  RMt+tDnsW3jV92AUfbpFF0pDBO/J4EKH1z+khM6Z/ddeQRG9/o4Ij9g3nk8tbidae4p645kzUH
+	  rbaB0+Cc4F+P6InDY1r/AS1Zn5ecrpZjGnF9fisHgRQwqQ==;
+ARC-Authentication-Results: i=1; outgoing.instance-europe-west4-dx93.prod.antispam.mailspamprotection.com; smtp.remote-ip=35.214.173.214;
+	iprev=pass (214.173.214.35.bc.googleusercontent.com) smtp.remote-ip=35.214.173.214;
+	auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
+	dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
+	arc=none
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed; d=outgoing.instance-europe-west4-dx93.prod.antispam.mailspamprotection.com; s=arckey; t=1796755290;
+	bh=ZkZcNWMFsLc8JY/CrRwiZnrHAfIIv80QPo1gAc1NMiA=;
+	h=Message-ID:Date:References:In-Reply-To:Cc:To:From:Subject:
+	  Content-Transfer-Encoding:Content-Type:MIME-Version:DKIM-Signature:
+	  DKIM-Signature;
+	b=yHBiQ1RLwEVuDgW1O7IPRe50i7fYgMiTPSO0vt0A56YS41BO/93JkIANAdowJUwlbqr2TTwSUf
+	  ACI2fx9hXFxRaRY1f6LY3Qd9ZGeyN/anbIZplOWbEBqt4devkBVhD3gprL6SNuYqPTChUltmq4
+	  jo9ECKh0wLJpp/V82d++HjBuW3iT0OurJ3HevytL8uGRPOpcG5OHmnendrGHC4Zk7hUhqih04f
+	  C0k5ydkqX/Swb9Mi/JIHLCXqeIWpEojUcFNUwbo4UivxhC1kdh4xGUDvS7/51HUzbIh6076js9
+	  HRZJ6CwE4L/L9ezNaK2T6y7KXbGTkYeRMaBVrf2PLvD6Gw==;
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=antispam.mailspamprotection.com; s=default; h=CFBL-Feedback-ID:CFBL-Address
+	:Message-Id:Date:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Reply-To:List-Unsubscribe;
+	bh=uBrnT0ORjAXW4buRIEaingYdHXxF7/wKHo0JQ009260=; b=NHrxyONkAB0HCQdHF0XKLB0kD7
+	tk/GWjJ3f7x088U2XRk362hOJkbJJjhA9EL8kOiVNmxN3ACckhJGOH3FMwJWQ7FGxBrcuW6PYbw9z
+	yPZLCGcQU+Zm8dr7rWZ4951oIHSc80z6f6ldRKKQkr6iESxzGWO1+tADQ6Bu/XETgU2E=;
+Received: from 214.173.214.35.bc.googleusercontent.com ([35.214.173.214] helo=esm19.siteground.biz)
+	by instance-europe-west4-dx93.prod.antispam.mailspamprotection.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <francesco@valla.it>)
+	id 1xb07u-0000000Ctmo-2zkg
+	for imx@lists.linux.dev;
+	Tue, 08 Dec 2026 18:41:23 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=valla.it;
+	s=default; h=Date:Cc:To:From:Subject:list-help:list-unsubscribe:
+	list-subscribe:list-post:list-owner:list-archive;
+	bh=uBrnT0ORjAXW4buRIEaingYdHXxF7/wKHo0JQ009260=; b=hHrSrrLAZtRIFx+cu2W4GIP2OT
+	ZmgjfIx1NxI2IOm9kV8vjFWrHWHmdgsrBLWdxOSp4CnynYhLU6jGkIEotMWbKvYQXpC2HZKNOTn7E
+	orCiSS5JVZgzDiqT5HbJqJ6OjEiEMMkL4DwoBT95KTBVz6rmQ8yoVcp7cAwBMHwYA/s4=;
+Received: from [79.28.115.6] (port=60005 helo=[192.168.178.175])
+	by esm19.siteground.biz with essmtpa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <francesco@valla.it>)
+	id 1xb07q-000000003zs-2UxQ;
+	Tue, 08 Dec 2026 18:41:18 +0000
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -61,76 +95,68 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 18:32:48 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 0/3] arm64: dts: freescale: Fix i.MX93 FRDM hardware
+ descriptions
+From: Francesco Valla <francesco@valla.it>
+To: Freimut Diener <f.diener@pengutronix.de>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Shawn Guo <shawnguo@kernel.org>, 
+ Francesco Valla <francesco@valla.it>, devicetree@vger.kernel.org, 
+ imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Marco Felsch <m.felsch@pengutronix.de>
+In-Reply-To: <20261208-imx93-frdm-fixes-v3-0-5e42fe477166@pengutronix.de>
+References: <20261208-imx93-frdm-fixes-v3-0-5e42fe477166@pengutronix.de>
+Date: Tue, 08 Dec 2026 19:41:04 +0100
+Message-Id: <179675526494.223001.15027484832102166471.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=588; i=francesco@valla.it;
+ h=from:subject:message-id; bh=ZkZcNWMFsLc8JY/CrRwiZnrHAfIIv80QPo1gAc1NMiA=;
+ b=owGbwMvMwCX2aH1OUIzHTgbG02pJDNkS/p4WDx/8WR5mrxjFEX1ZiZd7bdDb8vNMq/tSDrg1+
+ K9+xXWmo5SFQYyLQVZMkSVk3Y17e+aaf0vbwPgIZg4rE8gQBi5OAZiIfAPDPzU/Db3FT+e/1dh1
+ pneC684byT9rdn5yXFy4LTrC1zVP4x8jwx6hv3/PHNp7TuPvgaW2j/oO67dwZ/WxCG3zcXVNdeL
+ 5yggA
+X-Developer-Key: i=francesco@valla.it; a=openpgp;
+ fpr=CC70CBC9AA13257C6CCED8669601767CA07CA0EA
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - esm19.siteground.biz
+X-AntiAbuse: Original Domain - lists.linux.dev
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - valla.it
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-SGantispam-id: fc849193b05c262e57c167cd5a895d9d
+X-AntiAbuse: ID - fc849193b05c262e57c167cd5a895d9d
+AntiSpam-DLS: false
+AntiSpam-DLSP: 
+AntiSpam-DLSRS: 
+AntiSpam-TS: 1.0
+CFBL-Address: feedback@antispam.mailspamprotection.com; report=arf
+CFBL-Feedback-ID: 1xb07u-0000000Ctmo-2zkg-feedback@antispam.mailspamprotection.com
+Authentication-Results: outgoing.instance-europe-west4-dx93.prod.antispam.mailspamprotection.com;
+	iprev=pass (214.173.214.35.bc.googleusercontent.com) smtp.remote-ip=35.214.173.214;
+	auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
+	dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
+	arc=none
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] i2c: imx: clearing i2csr before i2c_imx_start() races with
-  i2c_imx_isr()
---
+On Tue, 08 Dec 2026 14:34:37 +0100, Freimut Diener <f.diener@pengutronix.de> wrote:
+> arm64: dts: freescale: Fix i.MX93 FRDM hardware descriptions
+> 
+> This series fixes and completes several hardware descriptions for the
+> NXP FRDM-i.MX93 board and the common i.MX91/i.MX93 device tree.
+> 
+> The changes enable the PMIC's I2C level shifter, describe the USB2 VBUS
+> supply, and restrict USDHC3 probing to SDIO devices.
+> 
+> [...]
 
-commit bf18b93102ccbffa0ca8cce9e0727e9d92296339
-Author: Mehmet Fide <mehmet.fide@screeningeagle.com>
+Reviewed-by: Francesco Valla <francesco@valla.it>
+Tested-by: Francesco Valla <francesco@valla.it>
 
-i2c: imx: do not carry the interrupt status over to the next transfer
-
-This commit clears i2c_imx->i2csr at the start of i2c_imx_xfer_common() so
-that interrupt status bits from a failed DMA transfer do not leak into the
-next transfer.
-
-> diff --git a/drivers/i2c/busses/i2c-imx.c b/drivers/i2c/busses/i2c-imx.c
-> index 89f2b764bbc49..f20727ffb5cec 100644
-> --- a/drivers/i2c/busses/i2c-imx.c
-> +++ b/drivers/i2c/busses/i2c-imx.c
-> @@ -1657,6 +1657,8 @@ static int i2c_imx_xfer_common(struct i2c_adapter *=
-adapter,
->  	if (result)
->  		return result;
-> =20
-> +	i2c_imx->i2csr =3D 0;
-> +
->  	/* Start I2C transfer */
->  	result =3D i2c_imx_start(i2c_imx, atomic);
->  	if (result) {
-
-[Severity: Medium]
-Can an in-flight i2c_imx_isr() still repopulate i2c_imx->i2csr after this
-assignment?
-
-i2c_imx_stop() clears I2CR_DMAEN while I2CR_IIEN is still enabled and then
-disables I2CR_IEN without calling synchronize_irq().  On SMP or threaded
-IRQs, an interrupt from a prior failed transfer (such as a timeout or
-arbitration loss) can finish in i2c_imx_master_isr() after the next transfer
-clears i2c_imx->i2csr:
-
-CPU0                              CPU1
-i2c_imx_stop()
-  clear I2CR_DMAEN
-                                  i2c_imx_isr()
-                                    i2c_imx_clear_irq(..., I2SR_IIF)
-                                    spin_unlock(&slave_lock)
-  disable I2CR_IEN
-i2c_imx_xfer_common()
-  i2c_imx->i2csr =3D 0
-                                    i2c_imx_master_isr()
-                                      i2c_imx->i2csr =3D status  <-- stale =
-IIF
-
-The next DMA read then sees I2SR_IIF set in i2c_imx_prepare_read() ->
-i2c_imx_trx_complete(), returns before the address byte is sent, and
-silently reads 0xff bytes without an error.
-
-Because i2c_imx_isr() is registered with IRQF_SHARED and does not check
-I2CR_IIEN, a shared interrupt firing before i2c_imx_start() clears
-IMX_I2C_I2SR, or during i2c_recover_bus() before the retry i2c_imx_start()
-(where i2c_imx_bus_busy() clears only I2SR_IAL on arbitration loss), can
-also re-enter i2c_imx_master_isr() and set I2SR_IIF in i2c_imx->i2csr again.
-
-Moving the clear of i2c_imx->i2csr into i2c_imx_start() right before
-enabling I2CR_IIEN (after clearing IMX_I2C_I2SR and after i2c_imx_bus_busy()
-succeeds) and synchronizing with in-flight IRQs in non-atomic i2c_imx_stop()
-would close both windows.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208181036.1795=
-541-1-mehmet.fide@gmail.com?part=3D1
+-- 
+Francesco Valla <francesco@valla.it>
