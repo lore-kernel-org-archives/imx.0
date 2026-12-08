@@ -1,68 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796739748;
-	b=wqST4/iLjCbvYMS7y+5Q5q2Rp/ZiDHFwmoOK52FrJyTk/tKRQ45bORVEPWvHC/qL3ERa
-	 ZyA2eeBV2bVMIscXbtk96guVheb9QDKpJi5imBl/f6UvJmy5Rq6jYLyQw3IO4QqyfCzgN
-	 C2sCz47YLznWAIOSA1DLVWHadlEOqbFzvvLgUh8cg6mKHJZW63Mpnhq7WWm0N0VPzVBe/
-	 6qBwFyuUvv6tMzbw22kq45pwKocwuTa6+Vs//MDTjwiVsJPVdSFNmep8FV+fOvrBhe/KW
-	 f/Kl06j4DTP23fbPM3G4GL8Yp2OZ0Kq/Y2yhzZ44hQJOispnYyGUucFO3vPClxx7e/w==
+	t=1796740827;
+	b=MaRiyiyJwAJ7nc3MQM8UmrLwrTKsLETwIuRSP+xZjQn2PQaqB0Inh2ZD1Bp4KYNaEb8s
+	 p8ZLzCE6n7yJE6dzgo1a+Ea253M5aaGuOpt8ef8WQk4nAf7sIYQjK37FdbxYpgovfYe5U
+	 DsEuoOYhxh0FYkpI4ieNcl1V/UutGt5Hw4rI3djo4T8UHQ82OKwjFhVvH3+vZ1w/h88QS
+	 jBfmZmdJKCLe6QJGjgO1k7HUlM0v5odZMhh9ZFEWuwBs2nHk/dMNO+WeY0msupPsjF/HY
+	 gAZ9hJMbjt838aUe7K1na8Br+P+6O7xwFADKDjS5fgoVwd041W4z4zSF0HJfhc60Cfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796739748;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=TqC4raoTMunBh2qmbjIF0zipJQTgAINXCiVhe2s+FIc=;
-	b=yo168ZwDeUwLlZaCAk4+gBaFWnqkiSEgmXFf0ZCq+JdFDxEA8yXsrU4sSGmtzum9MDFl
-	 z4vQo0LHtXtrD4L6mHBLowYNn0a0BF2N6Svk0dx4vR/gFEzUcbGDia9jPEn47ukiGsWPf
-	 YKhoInj0UWzUpZvIuhG4ehJPMioD7OtpCfqE08gPXk8eRTvX8NKO1jbbNdTZc3cnjsqYw
-	 cszzRxPepQbOYGtOpHojlpvU6XrwSZSFM76rP5TSu+6E+57SUwWuWXB/0GnsUAlf6r8U2
-	 VfTodfjUbPff8R6SdlbrQmppiLnnHwULN6ElnF9BGuP9REB1W59thWDbu1GXM+wwP1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796740827;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=u/FOJ3wQbCeaJzeG4QkaZHok4GtE87xd5UbtjEkwSrs=;
+	b=QHyt7ZqmrEyl7v5OuFB36NH2SKVs9+1sYw5EEcKPCDjl8FG0UN8qWpEji18rHvQ4XZN+
+	 rg9waRlgxm07ZEv5flBEhwF4iTLhSsYcxh7iW3ycdHhIcue4l43K0UYdA5kM94PbV5l4c
+	 ce7nEbQc/XS3q/P7oscHwsaOHxh9fIEaUr7fQXjQ+wXnfi/wa1kBTyZRlMltcwdrDSn5K
+	 R6IZkWyfpfBQjTqi5286Gjp3ZzKL8wxybguchAte+lO3nL3DR8tR5j+W+EtHTbaMCy3Fr
+	 UxsiQnNKHm8/HZY9GRuCAB2HcJIPjmP9hvzRgsoPkuRKZISM/5vFSYPFpa1ssNeJRyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dolcini.it;
-	spf=pass smtp.mailfrom=dolcini.it;
-	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=EGvV6nJk;
-	arc=none smtp.remote-ip=217.194.8.81
-Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q5oNTqrr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35F32606A32D
-	for <imx@lists.linux.dev>; Tue,  8 Dec 2026 14:22:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35F32606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 760F0606A32D;
+	Tue,  8 Dec 2026 14:40:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=EGvV6nJk
-Received: from francesco-nb.. (93-49-2-63.ip317.fastwebnet.it [93.49.2.63])
-	by mail11.truemail.it (Postfix) with ESMTPA id B7A2920EA7;
-	Tue,  8 Dec 2026 15:22:17 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
-	s=default; t=1796739738;
-	bh=TqC4raoTMunBh2qmbjIF0zipJQTgAINXCiVhe2s+FIc=; h=From:To:Subject;
-	b=EGvV6nJkZohWFhvlYwSG+rIu0CZkr6Hc4w8UzErfK18sgJcwpE9FuluzkanxJFpYX
-	 CKFCuXFOou/P5uRaWBmIUmMmji77WvSrWFwVbVNE2+5joCeGu/yjyAAPMDyOTu33xn
-	 +LBdkCSZouTVCNfqoRDjo49QEbERtAJIbQHJlicCUSg84gHWmP5fUT8Q7Cd7yYRE8s
-	 yJDO6vaVPcciRT+rzK8URo9MOPz0bk4rHpuJEmQ783OJmCjkhkV2RcIqA6z/hbwSHU
-	 gVjVvBHDG7mFp9ZjAR2zuBRGpkV7ryVfMIjpMVlGgb0wvvZK6NtIulyepJauKfRU5n
-	 NbQdMnfSQKZVQ==
-From: Francesco Dolcini <francesco@dolcini.it>
-To: Adrian Hunter <adrian.hunter@intel.com>,
-	Haibo Chen <haibo.chen@nxp.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>
-Cc: Francesco Dolcini <francesco.dolcini@toradex.com>,
-	linux-mmc@vger.kernel.org,
-	imx@lists.linux.dev,
-	s32@nxp.com,
-	linux-arm-kernel@lists.infradead.org,
-	stable@vger.kernel.org,
-	Luke Wang <ziniu.wang_1@nxp.com>
-Subject: [PATCH] Revert "mmc: sdhci-esdhc-imx: remove duplicate HS400 bus width validation"
-Date: Tue,  8 Dec 2026 15:21:57 +0100
-Message-ID: <20261208142201.19467-1-francesco@dolcini.it>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q5oNTqrr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F61C1F0092B;
+	Tue,  8 Dec 2026 14:40:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796740827;
+	bh=u/FOJ3wQbCeaJzeG4QkaZHok4GtE87xd5UbtjEkwSrs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Q5oNTqrrCWIvnhbErAVnQrlARYU+bjZL67hPW28v57fPdTXqxxPTazHqM4EivAXFF
+	 ugaN0mY5EPLBjGmmOaZZIt0aEaYkDuvnlcamQQqJiI4B5L471GIHtxe7zEVzex5G4F
+	 oxe3VHnrdMBeM5AKRMzutnwWrb1NIO0yuoQccZ2RygKaoumbXDPkBNEkkZ5r8h6Fow
+	 8F+5gRk3UB2ocvVDY6On2AG3GyCUC9JSwKVzfnR2q8SXWqWZSkih3//xKGOo46vF9e
+	 OgDOpoM1a/KW84j1c+U1ktiV55DN2fmrw6Bfsrxz9MZWEIW+iQrhcwCNGiPxdkhL3z
+	 1KCu2oNzsAgfg==
+Message-ID: <sashiko-outbox-256770@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] ARM: dts: imx6qdl-icore: fix 'clocks' /
+ 'clock-names' mismatch
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Roland Hieber" <rhi@pengutronix.de>
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261207-dts-imx6qdl-icore-v1-1-60c8aebe9891@pengutronix.de>
+References: <20261207-dts-imx6qdl-icore-v1-0-60c8aebe9891@pengutronix.de>
+ <20261207-dts-imx6qdl-icore-v1-1-60c8aebe9891@pengutronix.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -72,43 +61,90 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 08 Dec 2026 14:40:26 +0000
 
-From: Francesco Dolcini <francesco.dolcini@toradex.com>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] ARM: dts: imx6qdl-icore: RMII external clock selection broken
+  in fec node
+- [Low] ARM: dts: imx6qdl-icore: commit message misstates f3e7dae323ab
+  clock history
+- [Low] ARM: dts: imx6qdl-icore: missing Fixes trailer for f3e7dae323ab
+--
 
-This reverts commit 5cfc804ba9d30322288cdb7ffc42d8c851dc6439.
+commit 6fdc5ea41c560efe7d9efabb28e633febf71cefe
+Author: Roland Hieber <rhi@pengutronix.de>
 
-The removed check was not a duplicate of mmc_validate_host_caps(). The
-driver sets MMC_CAP2_HS400 and MMC_CAP2_HS400_ES from the SoC data on
-every usdhc instance, and the check silently dropped them when the board
-has no 8-bit bus. Without it, every 4-bit host that does not set no-mmc,
-SD card slots included, now logs:
+> ARM: dts: imx6qdl-icore: fix 'clocks' / 'clock-names' mismatch
+>
+> Kernel commit f3e7dae323ab ("ARM: dts: imx6qdl: add enet_out clk
+> support") (merged in v5.10-rc1) added the 'ptp' clock as the third item
+> in imx6qdl.dtsi, and thereby moved the 'enet_clk_ref' to the fourth
+> item. Make sure that imx6qdl-icore.dtsi follows suit, using the
+> 'enet-ref' clock as a suitable provider for 'ptp' like in imx6qdl.dtsi,
+> and therefore make sure that the number of 'clocks' items matches the
+> number of 'clock-names' items.
 
-  sdhci-esdhc-imx 428b0000.mmc: drop HS400 support since no 8-bit bus
+[Severity: Low]
+Is this description of commit f3e7dae323ab ("ARM: dts: imx6qdl: add
+enet_out clk support") accurate?
 
-Fixes: 5cfc804ba9d3 ("mmc: sdhci-esdhc-imx: remove duplicate HS400 bus width validation")
-Cc: stable@vger.kernel.org
-Cc: Luke Wang <ziniu.wang_1@nxp.com>
-Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
----
- drivers/mmc/host/sdhci-esdhc-imx.c | 4 ++++
- 1 file changed, 4 insertions(+)
+imx6qdl.dtsi already had ptp as the third clock before that commit.  It
+added enet_out as the fourth entry, and commit 006ab3142f31 ("ARM: dts:
+imx6qdl: use enet_clk_ref instead of enet_out for the FEC node") later
+replaced it with enet_clk_ref pointing to IMX6QDL_CLK_ENET_REF_SEL.
 
-diff --git a/drivers/mmc/host/sdhci-esdhc-imx.c b/drivers/mmc/host/sdhci-esdhc-imx.c
-index e972de42b444..a2bc22a7eb23 100644
---- a/drivers/mmc/host/sdhci-esdhc-imx.c
-+++ b/drivers/mmc/host/sdhci-esdhc-imx.c
-@@ -1866,6 +1866,10 @@ sdhci_esdhc_imx_probe_dt(struct platform_device *pdev,
- 
- 	sdhci_get_property(pdev);
- 
-+	/* HS400/HS400ES require 8 bit bus */
-+	if (!(host->mmc->caps & MMC_CAP_8_BIT_DATA))
-+		host->mmc->caps2 &= ~(MMC_CAP2_HS400 | MMC_CAP2_HS400_ES);
-+
- 	if (mmc_gpio_get_cd(host->mmc) >= 0)
- 		host->quirks &= ~SDHCI_QUIRK_BROKEN_CARD_DETECTION;
- 
--- 
-2.47.3
+>
+> Signed-off-by: Roland Hieber <rhi@pengutronix.de>
 
+[Severity: Low]
+This fixes the clocks/clock-names mismatch on &fec introduced by commit
+f3e7dae323ab ("ARM: dts: imx6qdl: add enet_out clk support").  Should
+this include:
+
+  Fixes: f3e7dae323ab ("ARM: dts: imx6qdl: add enet_out clk support")
+
+> diff --git a/arch/arm/boot/dts/nxp/imx/imx6qdl-icore.dtsi b/arch/arm/boot=
+/dts/nxp/imx/imx6qdl-icore.dtsi
+> index 9975b6ee433d1..104b4c897c53a 100644
+> --- a/arch/arm/boot/dts/nxp/imx/imx6qdl-icore.dtsi
+> +++ b/arch/arm/boot/dts/nxp/imx/imx6qdl-icore.dtsi
+> @@ -150,7 +150,10 @@ &clks {
+>  &fec {
+>  	pinctrl-names =3D "default";
+>  	pinctrl-0 =3D <&pinctrl_enet>;
+> -	clocks =3D <&clks IMX6QDL_CLK_ENET>, <&clks IMX6QDL_CLK_ENET>, <&rmii_c=
+lk>;
+> +	clocks =3D <&clks IMX6QDL_CLK_ENET>,
+> +		<&clks IMX6QDL_CLK_ENET>,
+> +		<&clks IMX6QDL_CLK_ENET_REF>,
+> +		<&rmii_clk>;
+>  	phy-mode =3D "rmii";
+>  	phy-handle =3D <&eth_phy>;
+>  	status =3D "okay";
+
+[Severity: High]
+Does moving rmii_clk to the fourth slot (enet_clk_ref) break RMII
+Ethernet on i.CoreM6 v1.0 boards?
+
+imx6q_clocks_init() sets IMX6QDL_CLK_ENET_REF_SEL to IMX6QDL_CLK_ENET_REF
+at boot, setting IOMUXC_GPR1[21] to IMX6Q_GPR1_ENET_CLK_SEL_ANATOP.
+Previously, imx6q_1588_init() failed to find enet_clk_ref, checked the
+third clock (rmii_clk), and cleared IOMUXC_GPR1[21] to the pad input.
+
+With four clocks present, of_clk_get_by_name(np, "enet_clk_ref") in
+imx6q_1588_init() succeeds and returns early without touching
+IOMUXC_GPR1.  Because &clks never reparents IMX6QDL_CLK_ENET_REF_SEL to
+rmii_clk, IOMUXC_GPR1[21] stays set to the internal ANATOP clock.
+
+The SoC then drives its internal clock onto GPIO_16 in contention with
+the external RMII source, and without the SION bit in pinctrl_enet, the
+FEC MAC receives no reference clock and Ethernet breaks on boot.
+
+To fix this regression, either wire rmii_clk as enet_ref_pad in &clks to
+reparent IMX6QDL_CLK_ENET_REF_SEL (dropping the &fec clocks override) or
+keep the three-clock layout with an explicit clock-names property.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-dts-imx6qd=
+l-icore-v1-0-60c8aebe9891@pengutronix.de?part=3D1
