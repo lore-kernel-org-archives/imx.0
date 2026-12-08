@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.38.245.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796762133;
-	b=zaMu5phH6Zn85mLmPqBt8n0XZL1V3woWJLi7Rcqv7ltUo4vLM2xrf/l32n1gaK5ECqH9
-	 b4kNzA2V2CmxoCGtS6HGzme1BPHlTGoyWXkst73ZfgJc+9FqiRG+IRI3nVKhPeAw2XknD
-	 XSZzs412fzEebENJjhT1//p7KjjJwH9GlhBnIYAUCpyUdKorkvZ7QwmABNQ9FsOd4qxBo
-	 wmMjh2LrZ65pwxCW7EQE+SshKB9LJKhOar99eS7phSMUYv5BGRlU6FXPzgJyx3GWq6mzy
-	 TZEPfJ0AD2BE98qaxXUhXXtUk5uBQ9ass6Vfnda9uj0vjUmghc5Sjzz0pusmThW3+8g==
+	t=1796762135;
+	b=e779FoqZzg8Nt/YGJpA5O90pOsTY0ynG46NkIKEZKJNLlmHngGbJhjaVk74fXQDLR1SL
+	 fXnPL2oxN1lmqQZFmvmwvODtyVVAiwwWKlS9WQhPoX8RFUDNDXbWcHj6tH9PdPhuQV0NE
+	 YqflTsWTT9nTFY9lhASBrWSOE169FqRphhr54BxRgO1QAAXM/GgtqkXc1J52HzIfJk7mF
+	 tu4modZasOzFr2d68ZxRz23/UD3ijLppFWKvwpcguwrQpNF6vX9yganogDEsWOEXsimbR
+	 TsYesPNXQmk6yHcKogvb6KTw1qUdvKd1jEOY4SRosAKNx7cBt3Rr8la8K5Mr1Fq0v/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796762133;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer;
-	bh=hSvbdgfMx8dEnL4eKM9c3xuQ6qviAYlzToQXlXYInT8=;
-	b=HA2g2PsjmedSYLJfSRmaxUqI7V25873hYP/AC46I8S1fRBIgiWX7NdyUnz0Ph/dxc94e
-	 6YmNCT1wPWHIJUzDzkWfFuxIE0ysGf/nyTZwEvvFNf4gqpmH5eTHtdgtKRQ0BtbpkdWw2
-	 Qq3hnKGZdeHCIaFA640O71dXzp8lLZIsl7yXXeUVcvhv9q3sTT1nTOfN9ucl8dvf2mR5S
-	 bg8MoNGN4IISeLoJBdYGXTNB02B6R6TuCSrk7H+sOyrIS1lRTdzSyFIlOoHK3e/Kh4zdo
-	 jc0LyspjV16eKO0FK7zzOSEXxHhRv74MKx8G2SkF+/i2Lkkulb+04ZudgPJa+Skvc9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796762135;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer;
+	bh=WU01uizcJJozLbYXYneDnER6YkydkgC7TH18sd7ATGE=;
+	b=TkVWj84aMHcMZNFy8amlhLzBGy0UIb+ATjfbSLs5VsYO1KAV0a8uaECQEIlfqGxqR4mj
+	 U88CagBheq2Xpi0fYu/g8aO4WZJO6dEjaYYcLw0d6J2AOb3NFGuUftNEHaoVHm+H3rYa3
+	 zCchXNuLtnLrkDQl+0SETGz573Xs0Jtb8mHJfdCTEb5ovuWMsErRHoBavr399O+AO9KN9
+	 P+r3iLPqzWS8WvriiuxDIj/ptMzwZeKkBXICBLtfzGObhuTkkn/x+gr+OlTo7test3u46
+	 1LdetSPQLHL18nrScNQ0Fm3PL01DiwxjBJ7ln6mV7FE40AIWts+pkbv1csS1Y6XIYZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel-space.org;
 	spf=pass smtp.mailfrom=kernel-space.org;
-	dkim=pass header.d=kernel-space.org header.i=@kernel-space.org header.a=rsa-sha256 header.s=s1 header.b=o6C3w8+X;
+	dkim=pass header.d=kernel-space.org header.i=@kernel-space.org header.a=rsa-sha256 header.s=s1 header.b=acH15AQm;
 	arc=none smtp.remote-ip=46.38.245.6
 Received: from mail.kernel-space.org (v2202511311555398556.powersrv.de [46.38.245.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A889A60A3827
-	for <imx@lists.linux.dev>; Tue,  8 Dec 2026 20:35:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A889A60A3827
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EEA9606A695
+	for <imx@lists.linux.dev>; Tue,  8 Dec 2026 20:35:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EEA9606A695
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernel-space.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel-space.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=kernel-space.org header.i=@kernel-space.org header.a=rsa-sha256 header.s=s1 header.b=o6C3w8+X
+	dkim=pass (1024-bit key) header.d=kernel-space.org header.i=@kernel-space.org header.a=rsa-sha256 header.s=s1 header.b=acH15AQm
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel-space.org;
-	s=s1; t=1796762112;
+	s=s1; t=1796762113;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=hSvbdgfMx8dEnL4eKM9c3xuQ6qviAYlzToQXlXYInT8=;
-	b=o6C3w8+XVHRf1V01D9EijdO2gteuN2YEtpSqS/NtDY/xFfVuVtxX3oej6gxsoHSFdsinV0
-	gJJ5F3B+/F+LjPDgeMaI2aD0ACsVQMgLM9KjOSaDNa+YSdZe3outXrwTWil0BC8paWrn3g
-	AvcUMsye8HGbYbhLKZh8Xz42wfsESrg=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=WU01uizcJJozLbYXYneDnER6YkydkgC7TH18sd7ATGE=;
+	b=acH15AQmDg+BgTr5DC4FZ3Cd0dFZR1YqEs3pzmbalOSGa4fkN+Manca5EMXvU+0koQzu59
+	T9M/NbuqheUqF+Gy1obl/BCktJdPXCDfaBegcAv0TrfY8iCfmQHbctb1G7e+vN0SwpXZ56
+	7aZpibtKMkctgYYoN2Ead6RAh8sE2rg=
 Received: from [192.168.0.2] (host93-7-32-195.dimensionesrl.eu [195.32.7.93])
-	by oreshnik (OpenSMTPD) with ESMTPSA id e77e53f9 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Tue, 8 Dec 2026 20:35:12 +0000 (UTC)
+	by oreshnik (OpenSMTPD) with ESMTPSA id b7b55858 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Tue, 8 Dec 2026 20:35:13 +0000 (UTC)
 From: Angelo Dureghello <angelo@kernel-space.org>
-Subject: [PATCH v2 00/11] m68k: mcf54415: fix ColdFire edma-related issues
-Date: Tue, 08 Dec 2026 21:35:04 +0100
-Message-Id: <20261208-wip-ks-stmark2-dma-fix-v2-0-0256b3500e53@kernel-space.org>
+Date: Tue, 08 Dec 2026 21:35:05 +0100
+Subject: [PATCH v2 01/11] m68k: add DMA global pool config
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -60,84 +60,64 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0K6dgwtCNaV9zAsCkyhIoXMIGoId
- 7fgAVy+n///WwQjOWRxiRZBODt2gw+gDpGoWuMbBFcHFipWmVSxhJcboWPgqTfUKah7A9a9QaX
- mpBNZ2qxWIoxHwhDvx7fix/ws71hN29vWaB1PA3128yy33l/JLCEGrfP0bK3UOsmvHZLHB/BoK
- jwO1IhiXdcvkvxQjdUAAAA=
-X-Change-ID: 20261201-wip-ks-stmark2-dma-fix-24a5931bf6d2
+Message-Id: <20261208-wip-ks-stmark2-dma-fix-v2-1-0256b3500e53@kernel-space.org>
+References: <20261208-wip-ks-stmark2-dma-fix-v2-0-0256b3500e53@kernel-space.org>
+In-Reply-To: <20261208-wip-ks-stmark2-dma-fix-v2-0-0256b3500e53@kernel-space.org>
 To: Geert Uytterhoeven <geert@linux-m68k.org>, 
  Greg Ungerer <gerg@linux-m68k.org>, Vinod Koul <vkoul@kernel.org>, 
  Frank Li <Frank.Li@kernel.org>, Angelo Dureghello <angelo@kernel-space.org>, 
  Frank Li <Frank.Li@nxp.com>
 Cc: linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org, 
- dmaengine@vger.kernel.org, imx@lists.linux.dev, 
- Sashiko AI Review <sashiko-bot@kernel.org>
+ dmaengine@vger.kernel.org, imx@lists.linux.dev
 X-Mailer: b4 0.15.2
 
-Fix a group of Freescale ColdFire edma-related issues.
+Add DMA global pool config options.
 
-This patchset has been driven from the following error:
-
-[ 5.520000] fsl-dspi fsl-dspi.0: DMA tx timeout
-[ 5.520000] fsl-dspi fsl-dspi.0: DMA transfer failed
-
-A sequence of issues was causing it:
-- ColdFire mcf54415 dma support has been disabled since couldn't work
-  properly, due to the default ACR registers setup to have a fully
-  cacheable (non-coherent) DDR memory,
-- as a consequence, fsl-dspi and other drivers using mcf-edma driver are
-  not working anymore (error above, and other similar),
-- additionally, some other issues preventing edma driver to work has
-  been fixed (some reported by Sashiko, except for the last patch of the
-  serie).
- 
-Together, some minor adjustments in the architecture (m68k) area has been
-done for the proper "edma fix" purpose. 
-
-Important note:
-this patchset has been developed over (and depends from) the patch:
-Greg Ungerer <gerg@linux-m68k.org>
-m68k: coldfire: fix non-standard readX()/writeX() functions
-
-Link: https://lore.kernel.org/all/20260907134037.1855408-4-gerg@linux-m68k.org/
 Signed-off-by: Angelo Dureghello <angelo@kernel-space.org>
-
 ---
-Changes in v2:
-- Split clock enable and id_table setup in 2 commits (now 7 and 8/11).
-- Improve commit description in patch 10/11.
-- Link to v1: https://patch.msgid.link/20261201-wip-ks-stmark2-dma-fix-v1-0-99748ff19937@kernel-space.org
+ arch/m68k/Kconfig.cpu | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
----
-Angelo Dureghello (11):
-      m68k: add DMA global pool config
-      m68k: add DMA global pool setup
-      m68k: mcf54415: add defines for DMA global pool
-      m68k: mcf54415: add DMA global pool initialization
-      m68K: mcf54415: rename mcf edma clock name
-      m68k: mcf54415: align device name with clock name
-      dmaengine: mcf-edma: add platform device id_table
-      dmaengine: mcf-edma: enable module clock
-      dmaengine: mcf-edma: fix wrong BIT() usage on u64
-      dmaengine: mcf-edma: fix wrong error handling
-      dmaengine: fsl-edma: fix missing big-endian swap
+diff --git a/arch/m68k/Kconfig.cpu b/arch/m68k/Kconfig.cpu
+index 5a58cc13229e..ac09375cadc2 100644
+--- a/arch/m68k/Kconfig.cpu
++++ b/arch/m68k/Kconfig.cpu
+@@ -33,6 +33,7 @@ config COLDFIRE
+ 	select GPIOLIB_LEGACY if SPI_COLDFIRE_QSPI
+ 	select HAVE_LEGACY_CLK
+ 	select HAVE_PAGE_SIZE_8KB if !MMU
++	select DMA_GLOBAL_POOL if MMU
+ 
+ config SUN3
+ 	bool "Sun3 machine support"
+@@ -304,6 +305,7 @@ config M5441x
+ 	select COLDFIRE_PIT_TIMER
+ 	select MMU_COLDFIRE if MMU
+ 	select HAVE_CACHE_CB
++	select DMA_COHERENT if MMU
+ 	help
+ 	  Freescale Coldfire 54410/54415/54416/54417/54418 processor support.
+ 
+@@ -330,6 +332,18 @@ config COLDFIRE_SLTIMERS
+ 	bool
+ 	select LEGACY_TIMER_TICK
+ 
++config DMA_COHERENT
++        bool
++
++config DMA_GLOBAL_POOL_SIZE
++	hex "Global coherent DMA pool size"
++	depends on DMA_GLOBAL_POOL && COLDFIRE
++	default 0x1000000
++	help
++	  Size of the non-cacheable coherent DMA pool carved out from the
++	  top of SDRAM (must be a multiple of 16 MB to match ColdFire ACR
++	  granularity).
++
+ endif # COLDFIRE
+ 
+ comment "Processor Specific Options"
 
- arch/m68k/Kconfig.cpu            | 14 ++++++++++++++
- arch/m68k/coldfire/Makefile      |  2 ++
- arch/m68k/coldfire/device.c      |  2 +-
- arch/m68k/coldfire/dma.c         | 30 ++++++++++++++++++++++++++++++
- arch/m68k/coldfire/head.S        |  5 +++++
- arch/m68k/coldfire/m5441x.c      | 11 +++++++++--
- arch/m68k/include/asm/m54xxacr.h | 21 +++++++++++++++++----
- arch/m68k/mm/kmap.c              |  5 +++++
- drivers/dma/fsl-edma-common.h    |  6 +++---
- drivers/dma/mcf-edma-main.c      | 39 ++++++++++++++++++++++-----------------
- 10 files changed, 108 insertions(+), 27 deletions(-)
----
-base-commit: 36d2d9084e75ecb2a4412766151856fab7a7686d
-change-id: 20261201-wip-ks-stmark2-dma-fix-24a5931bf6d2
-
-Best regards,
---  
-Angelo Dureghello <angelo@kernel-space.org>
+-- 
+2.56.1
 
