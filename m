@@ -1,109 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.43.104
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796690638;
-	b=ECZu5HA+JCjN9Dtl51fV2PeeHAn+UyjfjgxDh1wppssrTSiZ1UzC/F+TMP/Y8AVw4Zsr
-	 FtzvUw6yiQ4hJhROmERYcDEg6WU7EjHkQ/BqkP32/aI0K/g9vRH3aP6Ldo/GsgQwHabQn
-	 IUCdMsnJYtfW+YuF2kV/8lBT3k1hTtFOM1ZkXwE84h9Jqg01GdzWTuhVyz8DKMno0z5fQ
-	 jsOYeNl+r6YppkRHQmZ/2mUN279wl0ty8gZcGkZNCRttVDoXCXtNCdSLmePlc3VT6b9HX
-	 NDZQmXT/F7NPwIAIUVaHskMV5VUpwlirBmWQRRghXtBDUp4PJc/2QmvvC1t9WJJn1NA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796690638;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=eTOkhUzU8oJFoiQkX0kiGdJB2NfvHo2lv+M/9DNVfW8=;
-	b=nw2/DQN3pGqTWFUhoTjAUAkdAFnNgHps53pMwmSqpjT91WRwcu/eQVmJ9/FnZ2mBzcoH
-	 jTER+k1UaqUs30mWihvUulN8Xs75ZR73nCEyaYoTL5gsU6q7RfaHpKRSz+5wkAZ5QX1xj
-	 cgHxx/Be6y57ke7RrVyqYT4jo1DJKqwiY17HzK0AuUwPMO0HP+qI2hId1V6nLEo1AkzXV
-	 uE4XyTdP1xPBa1g0n2OWpH7hQ5G53rYXo3ICQOCy/nX14RS1g5H6Wv3ctjMtPwpB9uBnV
-	 PL69/gZPm9bY02/e1iS4EXehvzcflE0WKPGyESViTYyupBT2X0sJkZfPZmpr7U0b+cw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chipsnmedia.com;
-	spf=fail smtp.mailfrom=chipsnmedia.com;
-	dkim=pass header.d=chipsnmedia.com header.i=@chipsnmedia.com header.a=rsa-sha256 header.s=selector2 header.b=qS3XQaCx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.43.104
-Received: from SEVP216CU002.outbound.protection.outlook.com (mail-koreacentralazon11022104.outbound.protection.outlook.com [40.107.43.104])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796692071;
+	b=RLdrBt0O/TpPe81RFQl/ByvM3Rdul+R99EucFXnKl7RtXr/rorHtLbztAcs4Qe2ou7P6
+	 I6w4Vgo+LcDZbGbxSvQjIxlw7ocF7ilYIR1pd97ymp3H+wwEHHQDJq+zvOmC+Ao656xSl
+	 zuTFTaKRMdRygTIu2v3WRDpOv+/Fq6A8OdD1hDWi5dPmhtK7OrkM48MK4+Mb9eRYc5KLb
+	 u+SLLDJR3j9+Em2IbW1tK3laM+4CXva1/oRIwi4+PHNdFAu9nFSr1qoWQaxdhprT79aX9
+	 jZwUl6OrhBbXzzClEHq1f3Mk4C+zrey2ctREsJx9peWpXcjI0G2zjOtfSiXMOKTPsPw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796692071;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=p0KtWeeQVXx31GkS1fxdPAYBzSwX5jjDNC0KIGD5W1Q=;
+	b=vQFC5KRpmSmxpoQboV6LroTTjRT2YzMCXFvDg8ZcCLB8HVCDnGnATXqkz7lzSud1q3L9
+	 9B2qvu7rnqLjbGVWmwmpJyIT5shM28lemBvutcJbIXlWlp3L9/4UT2AYoxk0OgKXU0aOn
+	 RFAC8GyhWhyXev/ZxWhEBMBQ4uY4pqLtaLjarO6UDsCO5Jvz/Re+LruqdVlUXwu7X1L/U
+	 4SBL9LQljjL9B5zL6tsc8elVduOEYbIxYU36OtGZBl+4BP6Cx9GpFBoiT5gXgfqeMa31T
+	 vfycL4MzfncjExsoCeUaH3g48EhkGNk35d3vKSsS7KVupynC/AiupVxfXNbBjVp9vqg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LSgQ2Xxn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD57760A2605
-	for <imx@lists.linux.dev>; Tue,  8 Dec 2026 00:43:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD57760A2605
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chipsnmedia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=chipsnmedia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFA83606A31D;
+	Tue,  8 Dec 2026 01:07:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chipsnmedia.com header.i=@chipsnmedia.com header.a=rsa-sha256 header.s=selector2 header.b=qS3XQaCx
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=jU34EKkjKXv2YIDcQgkQ3qbJJ/dOP3KyBpntJeeMh4jSJxLhyA80CvK2Np45oW0WghDrH/JRWymAzLKGMaHKiifBoFfJyneIBeELIU1P+l8MIjKe9c+wG4TICr/RRz3xYkpK0kE0VspJ95XvjZ3fYuffZLRJcWbqihhc2n3vjID/AnDgI8FAkH1ncXtPQQ/CSMGOive0yQL495ZM03T1EaeoB37rwhzYijkAmimtdCvZnjNi+y6SUCe4O8Q0WKYWK/d38gVcIA4GCE5w9gO4M+ZjQbLkotgpoZ0cg3Oo4ssHv95uPL+l5r5jJbMNRNLnLLa8bWOxXy5LXURG8mZ5GA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=eTOkhUzU8oJFoiQkX0kiGdJB2NfvHo2lv+M/9DNVfW8=;
- b=SQyiZMCMOUvYaArOhFIEYuoro/r84EwoKayzblok7ZSWRZbw2/LzH1JtuMmSmyBiQbs4bf3pkvf3j2+JwRd3UmGM+aFREhjc+hsR9/hEWFg3Wh3+krqLhiWZdSyuSX3Ph4B0KfqGZWhsZDi/8xrKYOFx7wVXdjsZaQ/9uFmBvMtTR2pMwgmjieKzQHt10WxlS8Wc6GdqLrokxBuZhW89svi4pDHc0VC4hNynqGFDFQRyiQ5tXKIR7zVBuqWrgHzodztAGOh/iK8lUa2JBAGx3I/r62Ehr91/Sj2Zp7O7qhWOoucX4KfbQ0ykstuSOj5G56rq37lCZcUxDPMwM1TrPw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=chipsnmedia.com; dmarc=pass action=none
- header.from=chipsnmedia.com; dkim=pass header.d=chipsnmedia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=chipsnmedia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=eTOkhUzU8oJFoiQkX0kiGdJB2NfvHo2lv+M/9DNVfW8=;
- b=qS3XQaCx8W+IKIQQ2eKZIaqovRW/nVESFW2d9Mh8MQrp2Yw0EbpIBmFpryUrDZYJlzYqM8nMjDJKSz9JjB+OQHqqu1gqR/G9vDMY8/ebtlqg9bNmf9WkPsxtrG48isAD9Hbwmczjxii6Ue99vox2e6+J3ma2qkdeDqMS9UH4TaHei+Up/fkt3I3c3uJQMos46dxNBY/pM8B2Ftq8NTV/dJSjUKHs8CSDqywvKkReX3ak+Xziv66PDlaKxmD9NP/up4P7uDQw0rMA/7WZeLVTmLg7lIUa6bJhculIFBplyFHZFEAa9SxrZCfc8yk7h989cohvAP8JujVuiA49xiZ30g==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=chipsnmedia.com;
-Received: from SL2P216MB2441.KORP216.PROD.OUTLOOK.COM (2603:1096:101:1b9::8)
- by SE2P216MB2851.KORP216.PROD.OUTLOOK.COM (2603:1096:101:28e::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 00:43:48 +0000
-Received: from SL2P216MB2441.KORP216.PROD.OUTLOOK.COM
- ([fe80::f234:3bc6:9197:8232]) by SL2P216MB2441.KORP216.PROD.OUTLOOK.COM
- ([fe80::f234:3bc6:9197:8232%6]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 00:43:48 +0000
-From: Nas Chung <nas.chung@chipsnmedia.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>
-Cc: linux-media@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	Fabio Estevam <festevam@gmail.com>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Ming Qian <ming.qian@oss.nxp.com>,
-	Marek Vasut <marek.vasut@mailbox.org>,
-	Jackson Lee <jackson.lee@chipsnmedia.com>,
-	lafley.kim@chipsnmedia.com,
-	Nas Chung <nas.chung@chipsnmedia.com>
-Subject: [PATCH v9 11/11] arm64: dts: imx95-19x19-evk: Enable video codec
-Date: Tue,  8 Dec 2026 09:43:23 +0900
-Message-ID: <b9df11eee11a3794ba8b8dc5d968630c36733a8d.1796632836.git.nas.chung@chipsnmedia.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1796632836.git.nas.chung@chipsnmedia.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LSgQ2Xxn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E04B1F0092B;
+	Tue,  8 Dec 2026 01:07:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796692070;
+	bh=p0KtWeeQVXx31GkS1fxdPAYBzSwX5jjDNC0KIGD5W1Q=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LSgQ2XxnZDuhNnTBgQ1PvBjrCZs+Yt33PFLfa39VJbH8CaWPVRDKFqSpubS3BV22X
+	 FHzgjFvKDdPqjBlsC9NRC+02TE64JVh24TmopI888I30wT9KCSzkdBKrgC2J3yD2E8
+	 ezVuURAyo7/x9hstydbpijoQ8qfT66ImVBdxc1vD68g6E4o/isABsE7LSL3ioc38xH
+	 8T1SQPg+8cZRi3z7zBYimrV6lIAbWyuyUXL3keapgMRlubK26Mwk5h7yiReQVT1/z6
+	 wsWvKLuLphuIEyRZQf+Jf8P00k9HNqGoewQbomSsyJ5HAhBYYIP0+c/bpVVKmugPzl
+	 wFWAnnlAFNYYQ==
+Message-ID: <sashiko-outbox-255509@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v9 02/11] media: chips-media: wave6: Add Wave6 control
+ driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Nas Chung" <nas.chung@chipsnmedia.com>
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <17d114b1eaaec96dd2fbd95941f9bce9ca4d9c06.1796632836.git.nas.chung@chipsnmedia.com>
 References: <cover.1796632836.git.nas.chung@chipsnmedia.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SEWP216CA0139.KORP216.PROD.OUTLOOK.COM
- (2603:1096:101:2c0::7) To SL2P216MB2441.KORP216.PROD.OUTLOOK.COM
- (2603:1096:101:1b9::8)
+ <17d114b1eaaec96dd2fbd95941f9bce9ca4d9c06.1796632836.git.nas.chung@chipsnmedia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 08 Dec 2026 01:07:49 +0000
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -112,95 +60,330 @@ List-Subscribe: <mailto:imx+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SL2P216MB2441:EE_|SE2P216MB2851:EE_
-X-MS-Office365-Filtering-Correlation-Id: 73fa2a66-1173-499a-a5f5-08df54c45277
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|52116014|38350700014|10067099003|261102123227099003|56012099006|261021121427099003|261009223027099003|22082099003|18002099003;
-X-Microsoft-Antispam-Message-Info:
-	DiXfFmQM4e0YkjIbzn7zKlxD+C8++SSDvQsfedyH40FtjEIgfEhfl+KucsOHrpm0nswQXCr3r16CDhengBtE+y+5fftF9zENh5pWX1nuSOci9d+9K44CnqJgUnJfTAD7N9mTX2sF6tsjeaPW7lKZKKrwjD+bxwQxBX2JM69aPk6QO13WZJvauHhVnbZr6zkX/sPmT84uwqBMsYS8CBKUM244uesD44p5D2lclwWYTByr71EANQ03KOocFauRaefhk5quqHkwSP/N1zXSVHGWAoiiRCqL/HW7zFFVcI6r6dufrxFnaM8tOOEIrZkLtDCH52vxh/3d/JDZ1jBsrm6leXFBLuKdATdVft86Dvm5zeUXWDQIms9kUUUk5y3TAtJoTwxn1NrtDERdsoTRIOrn5cn6BumJvYC6PFVhcHJakE/5MizLF1lHZn0gzO7PLcvy2Wqv4VZknV483hLGe14j0k4zV2qME+irLmMfrNClKLXQj5fUbmMR6enNxEqpwKHDhy/aFF66l1jhqTUv2LIim6jUOCWCRd2JWsTC7IQE/4Y0+x7XoXtiugoVqczT4j4xdxJYh3ulIJ9QZnWZ25pyCBvxRdkh6uO8irAmWJOf4QmMW+BH3nf0+zjVC7gMrY5fBA0/P8y5PxIj+kQz1PcU/BkE/Yz5WdSMy6sJGIrS/fkLqsXO1bhm2pMHhbwyrqrYPsQ08aKOR72DThlwglt7H+3WGTelntBw/2R5odiBoeI=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SL2P216MB2441.KORP216.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(52116014)(38350700014)(10067099003)(261102123227099003)(56012099006)(261021121427099003)(261009223027099003)(22082099003)(18002099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?tmxQV0gTBw4h/NsUioVts+s+OujBuiiSsv/U8+gadwIyvcQiWE62YJlcNxQq?=
- =?us-ascii?Q?9RC4Kaw/lrx9XEhwkDgHJVGfIw6MRP7JgzhrU5NX3ycB9yuN9timhQSCXNCf?=
- =?us-ascii?Q?/HYCuyYHTZXdls94RC0K7yKl7DUfCrYLk34lPWBgyuWBe5NMhnc9IxXN5Dc0?=
- =?us-ascii?Q?yI2Rg/lQbh23ZrvsX6GNxaRRUEL9YgpT2kCY4CbRVgzfFyOGE42MrCvobQgD?=
- =?us-ascii?Q?Ix2JJ7IsEAbef3HfjHcvJomUKk8tHb+wGeaO7Uy9KbqVBIvhldBPxhnEN2/N?=
- =?us-ascii?Q?RPYoxm218GNF4LTLv5aER6/tRv0nRFogJzFF/ID6OXLkuiWT5vDlgzwj07bb?=
- =?us-ascii?Q?MWjAm6T/6uKA7WiZ/J1HtWp3kD2zKAayB5Fe4NN0Mv6yyWXq11LIVLtTwrOn?=
- =?us-ascii?Q?XEr1taF6zeJN9A//cr+2FmxumosByQyFbqVmNnoigmwI1IAXdcw/IRxMh4Hf?=
- =?us-ascii?Q?C827g2z4Ir/xelZVmzssg9YB+/ePDwgvAkYmP5qoBq7RqXAMw50pXkcO0Ccf?=
- =?us-ascii?Q?ujCrhGAL+7FiVsL3fVtTlrBj5KMDS1uqok4P8mOVcbWvDpe1wgo+kgFsr58g?=
- =?us-ascii?Q?MIfBR8qFDmkzYivJR/COUEcQPZaC15iYg8Hxzs+EnNaLdbW2MHslmwSR50AK?=
- =?us-ascii?Q?bKmjbvS2DzKL23pSFiZF9QI/wjRkjOEUCqCZWAVITVZS55hBih3PcqtYj2pk?=
- =?us-ascii?Q?EZaFlvS8izvIQenIofqRMxQTTgHqW+2fVPNompWqmJrb0+ovWvJQP95IY+rz?=
- =?us-ascii?Q?2AN7F8c1nu4y79NmwOa0iGQ+we3FKajWlUdlfU8CUMb2aAl4wfdA/B7m6yBg?=
- =?us-ascii?Q?nmphmv8VUeB514GOODmnepfGr1mZKgMfMOM8c4SiQr6BykSXlz8Ap+p8KKBP?=
- =?us-ascii?Q?2rolmgpWKOZyAP1LkXhP1qcsQKMh+HJ/8ft9khrWKiQBl1wI7uWn5xb8I2uD?=
- =?us-ascii?Q?qVzBF5D4kbv/qcmPojIvBcfaV+9dhTH/6FIQkcQvwq46bmEs1moH3vEV38AU?=
- =?us-ascii?Q?PI/hxkdAmoOCtiIYcHBTjfva/eKi04eBDmxQqXB3BGk/+aOqIIVsD93A8+y/?=
- =?us-ascii?Q?2Phdfkjieu91t4aBw+UC6FQC0eux8tIiBUbIymRx/JCcEACYprIqFUb+4dmm?=
- =?us-ascii?Q?UG+U24xoSeWw4999vN3ll/C471X87m1mK9Es/rb06nywZo3LZbkNMNbd9y8c?=
- =?us-ascii?Q?G8hc+V4umr+pZ6vOJn4aBAWPZoVeDEXc0Y4VhsXmtHS26Eic3DGXET+P1Zf8?=
- =?us-ascii?Q?EJpxZ47ku1j90VqLhqSxDvwdXrFaw5/uhZVbENprjaFuqhhacva3wYMpB2/a?=
- =?us-ascii?Q?Nl+NY2EAL96Cw2IDvQtlZZfh91QIqayCwtzJF+dA3CnumkaQ1J80thkXWr2h?=
- =?us-ascii?Q?Dt3+pA61bm0gTYnOIucTYfUoAGxpmT/tVdQnj61dDnBC7c2n8T41s7cV6HiF?=
- =?us-ascii?Q?k0op1MZsxICgy0TxuSoJOHuGBF4jt3F6Dq9Jo9p6Xs2zNXuqDIWXZYif/icl?=
- =?us-ascii?Q?YWR9jp9TGeXhj5NxUOi5OPaI3XYx1GPA/I4MTxSiaQJ+j+FqdBD64lwdr+V+?=
- =?us-ascii?Q?YVzS5tJcpnmF5nBrXqU1Hk9OfjZqRkgDGtJZK3Rdw3yVw3+HS3rLRvW1s3BL?=
- =?us-ascii?Q?ZtM+k8W/QONaWBZ4yFidK12S/iros8yU9AmrQkzKCIWu5ItoySFO4mRKo1L5?=
- =?us-ascii?Q?SsiYU7o+WDPJDNR9mVsL6ArB2u+J4Hmv0mNJQ6MLDjgAgOhhG2kx8zkdqsT5?=
- =?us-ascii?Q?lGXPIMFUT9Pyc1B1UVc5kTaG8JbRLog=3D?=
-X-OriginatorOrg: chipsnmedia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 73fa2a66-1173-499a-a5f5-08df54c45277
-X-MS-Exchange-CrossTenant-AuthSource: SL2P216MB2441.KORP216.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 00:43:48.5519
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4d70c8e9-142b-4389-b7f2-fa8a3c68c467
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: kO3KiM7twszi0sqaeUHyAqRXiqRZkEm75qmnmeuE5eT9SNlXP8vcsmrvzgW7BFIZodSLa+yCsqri+KCcfYPjiD+iXm99Gt1yP6E/RESNMes=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SE2P216MB2851
 
-Reserve 1 MiB at 0xa0000000 for the Wave6 firmware code and enable the
-video codec.
+Thank you for your contribution! Sashiko AI review found 13 potential
+issues to consider:
+- [Medium] media: wave6: deadlock holding vpu->lock across core
+  register/unregister
+- [Medium] media: wave6: unaligned code buffer size leaves firmware tail
+  unmapped
+- [Medium] media: wave6: wave6_vpu_check_result() masks failures with
+  zero reason
+- [Medium] media: wave6: ignored dma_set_mask_and_coherent() return in
+  probe
+- [Medium] media: wave6: race on work_buffers_avail in
+  wave6_vpu_require_work_buffer()
+- [Medium] media: wave6: stale addr ack and WARN_ON in
+  wave6_vpu_require_work_buffer()
+- [Medium] media: wave6: wave6_vpu_probe() pre-allocates 48 MiB before
+  firmware loads
+- [Low] media: wave6: wave6_vpu_release() skips dma_unmap_phys() for
+  address 0
+- [Low] media: wave6: fixed child platform device IDs break multi-VPU
+  systems
+- [Low] media: wave6: wrong format specifier and limit logged on
+  oversized fw
+- [Low] media: wave6: log spam on -EPROBE_DEFER in
+  wave6_vpu_attach_pm_domains()
+- [Low] media: wave6: wave6_vpu_detach_pm_domains() misuses
+  pm_runtime_force_suspend()
+- [Low] media: wave6: wave6_vpu_attach_pm_domains() logs dev_err() on
+  -EPROBE_DEFER
+--
 
-Signed-off-by: Nas Chung <nas.chung@chipsnmedia.com>
----
- arch/arm64/boot/dts/freescale/imx95-19x19-evk.dts | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+commit fc31f88919084c7e9e228446324e9fe8207eb329
+Author: Nas Chung <nas.chung@chipsnmedia.com>
 
-diff --git a/arch/arm64/boot/dts/freescale/imx95-19x19-evk.dts b/arch/arm64/boot/dts/freescale/imx95-19x19-evk.dts
-index 47ed0ef67611..a15d5b471708 100644
---- a/arch/arm64/boot/dts/freescale/imx95-19x19-evk.dts
-+++ b/arch/arm64/boot/dts/freescale/imx95-19x19-evk.dts
-@@ -143,6 +143,11 @@ vdev0buffer: vdev0buffer@88020000 {
- 			reg = <0 0x88020000 0 0x100000>;
- 			no-map;
- 		};
-+
-+		vpu_boot: memory@a0000000 {
-+			reg = <0 0xa0000000 0 0x100000>;
-+			no-map;
-+		};
- 	};
- 
- 	flexcan1_phy: can-phy0 {
-@@ -1225,3 +1230,8 @@ &tpm6 {
- 	pinctrl-0 = <&pinctrl_tpm6>;
- 	status = "okay";
- };
-+
-+&vpu {
-+	memory-region = <&vpu_boot>;
-+	status = "okay";
-+};
--- 
-2.53.0
+media: chips-media: wave6: Add Wave6 control driver
 
+This commit adds the control driver for the Chips&Media Wave6 video
+codec IP, managing firmware loading, shared memory buffers, power
+domains, and child core platform devices.
+
+> diff --git a/drivers/media/platform/chips-media/wave6/wave6-vpu.c b/drive=
+rs/media/platform/chips-media/wave6/wave6-vpu.c
+> new file mode 100644
+> index 0000000000000..2466507b4986c
+> --- /dev/null
+> +++ b/drivers/media/platform/chips-media/wave6/wave6-vpu.c
+
+[ ... ]
+
+> +static int wave6_vpu_check_result(void __iomem *core_base)
+> +{
+> +	if (wave6_vdi_readl(core_base, W6_RET_SUCCESS))
+> +		return 0;
+> +
+> +	return wave6_vdi_readl(core_base, W6_RET_FAIL_REASON);
+> +}
+
+[Severity: Medium]
+What happens if W6_RET_SUCCESS is 0 and W6_RET_FAIL_REASON also reads 0?
+
+All four callers (wave6_vpu_init_work_buf(), wave6_vpu_init_vpu(),
+wave6_vpu_sleep(), and wave6_vpu_wakeup()) check if (ret) and treat 0 as
+success, so a failure with a zero reason (or zeroed MMIO reads after a
+clock/reset fault) silently advances vpu->state and desynchronizes it
+from the hardware.  Returning -EIO whenever W6_RET_SUCCESS is 0 would
+avoid masking those failures.
+
+> +static u32 wave6_vpu_get_code_buf_size(struct wave6_vpu_device *vpu)
+> +{
+> +	return min(vpu->code_buf.size, W6_MAX_CODE_BUF_SIZE);
+> +}
+> +
+> +static void wave6_vpu_remap_code_buf(struct wave6_vpu_device *vpu)
+> +{
+> +	dma_addr_t code_base =3D vpu->code_buf.dma_addr;
+> +	u32 reg_val;
+> +
+> +	for (u32 i =3D 0; i < wave6_vpu_get_code_buf_size(vpu) / W6_MAX_REMAP_P=
+AGE_SIZE; i++) {
+
+[Severity: Medium]
+Can wave6_vpu_remap_code_buf() leave the tail of the firmware unmapped
+when the reserved memory region is not a multiple of 1 MiB?
+
+wave6_vpu_init_firmware() validates fw->size + W6_EXTRA_CODE_BUF_SIZE
+against the unaligned wave6_vpu_get_code_buf_size(vpu), while this loop
+truncates the count by integer division with W6_MAX_REMAP_PAGE_SIZE.
+Rounding down in wave6_vpu_get_code_buf_size() (or remapping the partial
+trailing page) keeps validation and remapping consistent.
+
+In addition, wave6_vpu_init_firmware() does not reject an empty firmware
+file (fw->size =3D=3D 0), which would create child cores and boot from
+uninitialized reserved memory.
+
+[ ... ]
+
+> +void wave6_vpu_require_work_buffer(struct wave6_vpu_device *vpu,
+> +				   void __iomem *core_base)
+> +{
+> +	struct vpu_buf *vb;
+> +	u32 size;
+> +
+> +	size =3D wave6_vdi_readl(core_base, W6_CMD_SET_WORK_BUF_SIZE);
+> +	if (!size)
+> +		return;
+> +
+> +	if (WARN_ON(size > W637DEC_WORKBUF_SIZE_FOR_CQ))
+> +		goto exit;
+> +
+> +	if (WARN_ON(vpu->work_buffers_avail =3D=3D 0))
+> +		goto exit;
+> +
+> +	vpu->work_buffers_avail--;
+> +	vb =3D &vpu->work_buffers[vpu->work_buffers_avail];
+
+[Severity: Medium]
+Is vpu->work_buffers_avail safe against concurrent hardirq calls from
+multiple child cores?
+
+wave6_vpu_create_cores() registers up to four independent core devices
+sharing one struct wave6_vpu_device, and each core calls this function
+from its own IRQ handler without a spinlock or atomic operation.  Two
+concurrent requests can hand out the same work buffer twice, or both
+pass the zero check when work_buffers_avail is 1 and underflow it to
+0xffffffff, reading out of bounds from vpu->work_buffers[].
+
+> +	wave6_vdi_writel(core_base, W6_CMD_SET_WORK_BUF_ADDR, vb->daddr);
+> +
+> +exit:
+> +	wave6_vdi_writel(core_base, W6_CMD_SET_WORK_BUF_SIZE, SET_WORK_BUF_SIZE=
+_ACK);
+> +}
+
+[Severity: Medium]
+Does jumping to exit on error acknowledge the work buffer request with a
+stale DMA address left in W6_CMD_SET_WORK_BUF_ADDR?
+
+Because wave6_vpu_allocate_work_buffers() treats partial or complete
+allocation failure as non-fatal and nothing caps active instances to
+work_buffers_alloc, userspace can reach vpu->work_buffers_avail =3D=3D 0
+during normal operation.  That triggers WARN_ON() in hardirq context
+(panicking systems with panic_on_warn=3D1) and hands the previously
+written DMA address back to the firmware.  Clearing
+W6_CMD_SET_WORK_BUF_ADDR on error and using dev_err_ratelimited()
+instead of WARN_ON() would avoid both problems.
+
+[ ... ]
+
+> +		info.name =3D WAVE6_VPU_CORE_PLATFORM_DRIVER_NAME;
+> +		info.id =3D num_cores;
+
+[Severity: Low]
+Will fixed 0-based platform device IDs collide on systems with more than
+one Wave6 VPU controller?
+
+Platform device names share a global namespace on platform_bus_type, so
+a second controller's child cores would fail registration with -EEXIST.
+Using PLATFORM_DEVID_AUTO avoids the collision.
+
+[ ... ]
+
+> +static void wave6_vpu_release(void *data)
+> +{
+> +	struct wave6_vpu_device *vpu =3D data;
+> +
+> +	guard(mutex)(&vpu->lock);
+> +
+> +	wave6_vpu_destroy_cores(vpu);
+
+[Severity: Medium]
+Can holding vpu->lock across wave6_vpu_destroy_cores() cause an ABBA
+deadlock with child core power management?
+
+platform_device_unregister() acquires device_lock(core_dev) and calls
+pm_runtime_get_sync()/pm_runtime_put_sync() on each child core, while
+child runtime PM and system sleep callbacks acquire vpu->lock via
+wave6_vpu_get() and wave6_vpu_put():
+
+CPU0                              CPU1
+----                              ----
+lock(&vpu->lock)
+                                  lock(device_lock(core_dev))
+lock(device_lock(core_dev))
+                                  lock(&vpu->lock)
+
+ *** DEADLOCK ***
+
+CPU0: wave6_vpu_release() -> wave6_vpu_destroy_cores() ->
+      platform_device_unregister() -> __device_release_driver()
+CPU1: device_suspend() -> wave6_vpu_core_suspend() ->
+      pm_runtime_force_suspend() -> wave6_vpu_put()
+
+wave6_vpu_init_firmware() similarly holds vpu->lock across
+wave6_vpu_create_cores().  Since wave6_vpu_remove() waits for
+vpu->fw_done before devres invokes wave6_vpu_release(), neither
+registration nor unregistration needs vpu->lock held.
+
+[ ... ]
+
+> +	if (vpu->code_buf.dma_addr)
+> +		dma_unmap_phys(vpu->dev,
+> +			       vpu->code_buf.dma_addr,
+> +			       vpu->code_buf.size,
+> +			       DMA_BIDIRECTIONAL,
+> +			       DMA_ATTR_SKIP_CPU_SYNC);
+
+[Severity: Low]
+Could this skip dma_unmap_phys() if dma_map_phys() validly returns DMA
+address 0?
+
+0 is a valid dma_addr_t value; checking vpu->code_buf.vaddr (as done for
+vpu->sram_buf.vaddr above) or unmapping unconditionally avoids leaking
+the mapping.
+
+[ ... ]
+
+> +	if (fw->size + W6_EXTRA_CODE_BUF_SIZE > wave6_vpu_get_code_buf_size(vpu=
+)) {
+> +		dev_err(vpu->dev, "firmware size (%zd > %zd) is too big\n",
+> +			fw->size, vpu->code_buf.size);
+> +		return;
+> +	}
+
+[Severity: Low]
+Should this log use %zu for unsigned size_t arguments and print the
+values actually compared in the condition?
+
+Because W6_EXTRA_CODE_BUF_SIZE and the W6_MAX_CODE_BUF_SIZE cap are
+omitted from the message, it can print a smaller number on the left than
+on the right.
+
+[ ... ]
+
+> +static void wave6_vpu_detach_pm_domains(void *data)
+> +{
+> +	struct wave6_vpu_device *vpu =3D data;
+> +
+> +	if (!vpu->num_pm_domains)
+> +		return;
+> +
+> +	for (int i =3D 0; i < vpu->num_pm_domains; i++) {
+> +		struct device *pd_dev =3D vpu->pd_list->pd_devs[i];
+> +
+> +		if (!IS_ERR_OR_NULL(pd_dev) && !pm_runtime_suspended(pd_dev))
+> +			pm_runtime_force_suspend(pd_dev);
+> +	}
+> +
+> +	dev_pm_domain_detach_list(vpu->pd_list);
+
+[Severity: Low]
+Is pm_runtime_force_suspend() appropriate here during driver teardown?
+
+pm_runtime_force_suspend() is intended for system-wide sleep transitions
+paired with pm_runtime_force_resume(), and genpd_dev_pm_detach() already
+disables runtime PM on virtual genpd devices before unregistering them.
+Using devm_pm_domain_attach_list() in wave6_vpu_attach_pm_domains()
+would remove both this call and the custom devm action.
+
+[ ... ]
+
+> +	if (vpu->num_pm_domains < 0) {
+> +		dev_err(vpu->dev, "No power domains defined for vpu node\n");
+> +		return vpu->num_pm_domains;
+> +	}
+
+[Severity: Low]
+Does logging dev_err() here duplicate the error already printed by
+dev_err_probe() in wave6_vpu_probe()?
+
+The same applies to the dev_pm_domain_attach_list() error path below,
+which also logs on -EPROBE_DEFER.
+
+[ ... ]
+
+> +	ret =3D dev_pm_domain_attach_list(vpu->dev, NULL, &vpu->pd_list);
+> +	if (ret < 0) {
+> +		dev_err(vpu->dev, "Can't attach pm domains, ret =3D %d\n", ret);
+> +		return ret;
+> +	}
+
+[Severity: Low]
+Can dev_pm_domain_attach_list() return -EPROBE_DEFER when a power domain
+provider has not probed yet?
+
+Logging dev_err() here produces spurious error messages during normal
+deferred probing and defeats dev_err_probe() in wave6_vpu_probe().
+
+[ ... ]
+
+> +	dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(32));
+
+[Severity: Medium]
+Should wave6_vpu_probe() check the return value of
+dma_set_mask_and_coherent()?
+
+Every DMA address register in this driver is 32 bits wide and written
+with wave6_vdi_writel(), so continuing if setting the 32-bit mask fails
+risks silently truncating DMA addresses above 4 GiB.
+
+[ ... ]
+
+> +	wave6_vpu_allocate_work_buffers(vpu);
+> +
+> +	init_completion(&vpu->fw_done);
+> +	ret =3D firmware_request_nowait_nowarn(THIS_MODULE,
+> +					     vpu->res->fw_name,
+> +					     &pdev->dev,
+> +					     GFP_KERNEL,
+> +					     vpu,
+> +					     wave6_vpu_load_firmware);
+
+[Severity: Medium]
+Does calling wave6_vpu_allocate_work_buffers() here permanently pin
+48 MiB of coherent DMA memory even when firmware fails to load or the
+VPU is never used?
+
+Because wave6_vpu_probe() returns 0 before asynchronous firmware loading
+runs, any failure in wave6_vpu_init_firmware() leaves the 32 x 1.5 MiB
+work buffers allocated until driver removal (and suppress_bind_attrs is
+true).  Deferring allocation until first cold boot in
+wave6_vpu_init_vpu() (or at least after firmware validation succeeds,
+freeing on core creation failure) would avoid pinning that memory
+unnecessarily.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796632836.gi=
+t.nas.chung@chipsnmedia.com?part=3D2
