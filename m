@@ -1,102 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.19.12.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731003;
-	b=XYJw2qABxDIlo3t7Wm4HKaMrPkrZTQf14JV8LG/cBpedq+Rbpo65+tg62jU2wsILf5Bq
-	 hE8fFpRQ7WyUmKxVd7uXnMmu6DiCjjvV8jPCAv7lGe/LpH6IQyYICS9Ix+UB+BqNuCiJn
-	 UbdD4vy37DVjTI6BXo61p7XtkPPQzVFP2FhLazwPV0Vhd3801K7OQslJj6qkZ5RTrKVyy
-	 auPuXfrFaHcOMCccDz9dJY8K6cVaz3HWaecszZO3rtp8kZNrBt02GaVSyXGDHeLjmc2lq
-	 k4Yb5T10eNRHq+zQywure6j9mlpIq4OZYBLUiiDSd10wFY7SmtTrUcheMki1nOoxqFQ==
+	t=1796733334;
+	b=scDVqA8V0WFSYrDs7sqAqcGORMzrNnPRSci8eD6eJ4BC5DCOy5G0QwH9fMFO+xhwZsOQ
+	 +3GMm9pYcp7qrRBrb/8bJTUS+WEoe0/4AziCOBYzjwdV9WCql0/i7LcONzvA0H+0sTOG0
+	 BDNh/Rw4lzogi+harMZ/0hyY/L91fHzf8xrt701voGsOB+cBypCCQ2RhPsGSR3pGlsdvU
+	 oBmos2KMCAzThtLstZHm/GzQqe4BLDoISf2+aGYBXbeRex5F1inOsyqGIK0MKd76oMD6x
+	 Ezh8Wp4nRMO8QYuw81GvELYaNURCH+ga/Ic4cz6f613LpROMuftHwfHv2dd1nu13EyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731003;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=TRSjlG5wKIeoQQqkCigwaFEPApszjByfCFNBshv0H/0=;
-	b=Hw9LwXaO3JVXPNuwYzLVw2y2CLa2+m7CpvpenKWSDPpaUypM9r+WHVBn4dOD1XFOS4wJ
-	 d3neGN0tshiABvf/pz8pLkqNUIB5HSL65YspkQIOib6bYZvNb0gSFcLwcpMTDFYGZNPIp
-	 lz+6jfP61eqE2MQ+GmKtgpYmqFM7w3v2u27USVjcJLGdLVN7dY8JEkQWIWm1XjtBEnoNJ
-	 n8LylEhx6ew7ctALzxq3AVH18e1e4Vb529A5sQX4mU11ImBcTYNW4JiKodiTpTOgHlQo+
-	 Tv0iy5GlQim+ucxwMeAVu+/oeNjjNo6RI3R1cpTtzfUEWWGwaCvVCuCShOXv5IaLqDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796733334;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-Get-Message-Sender-Via:X-Authenticated-Sender:X-Source:
+	 X-Source-Args:X-Source-Dir;
+	bh=d6Rhtw/S6ea/xRx3zJ/1+HhUf2RH/MfsH6hDmpDoBO8=;
+	b=jAyHWk8e+1ajcBmNOhMigEI4mHZddFbClaFSafv2WbvVkfSmsrmmSdskjxJDGz1EgVJp
+	 K/chxJs5AVPEkoptWyuZ8gOTZzm0MsMoxjQuVFoVk6KGz8jyzdrRfIfUQ/gBTQMyJqdt1
+	 pKD79XkMsD5yHcsooRvPL30asZiKio519jGlW+qq0cCwTw2pNLw/v6LrHBXXdYGg5vIdy
+	 L5EGXhxNlJVoF/CZ4fSDxuAIFM6ITXEGGKtwYLrn9Wmn3qMJ4RcjQYJ0C7J2wqkNhctZ5
+	 Hkgtg1l7iDz1VSM2+6qGVFfUG7Zs/HsCZ8DNjw3WDfqrxVZ1WkW3Vsf5V1FO3Q9ToPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=z4v7Rbc2;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	dmarc=none header.from=norik.com;
+	spf=pass smtp.mailfrom=norik.com;
+	dkim=pass header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=CTeWd48u;
+	arc=none smtp.remote-ip=46.19.12.180
+Received: from cp2.siel.si (cp2.siel.si [46.19.12.180])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A01A606A31D;
-	Tue,  8 Dec 2026 11:56:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A01A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B14F606A31D
+	for <imx@lists.linux.dev>; Tue,  8 Dec 2026 12:35:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B14F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=norik.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=norik.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=z4v7Rbc2
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=TRSjlG5wKIeoQQqkCigwaFEPApszjByfCFNBshv0H/0=; b=z4v7Rbc2MgJwbnSo2P1uIF2lal
-	pMyAlGAKdnmE6+eX9kFBYkvoOmrqUIfi1scIIAUBHmnmWHaxNIJmMJLXM3hFfxvsFxs1VEbswFf0k
-	cXE/BQZI0laem9aXPAck/6dKg1FGBWox7Lbu6RJ34a+FvV4Eu5v0ahB1M1phcbdCpyFOgAdntgn/u
-	iqueGvQFSFhXn5Zcb1bdY7oFeWwhLDVWkXBAjlxia6KfFPxEkOau9IS4HqwrdiBHH8ffwMEGc0bPT
-	pmkvG3br1diUv8r4+U1iIyDh+ZR20d6kCRW48TAHFuzCnTIw7VLJJOCwIF+jwC/o2S5Cw9AYAtLAx
-	N3/SXgCw==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: Ajay Neeli <ajay.neeli@amd.com>,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- Uwe =?UTF-8?B?S2xlaW5lLUvDtm5pZyAoVGhlIENhcGFibGUgSHViKQ==?=
- <u.kleine-koenig@baylibre.com>, Christian Marangi <ansuelsmth@gmail.com>,
- Josua Mayer <josua@solid-run.com>, Enrico Zanda <e.zanda1@gmail.com>,
- Andi Shyti <andi.shyti@kernel.org>,
- Abdurrahman Hussain <abdurrahman@nexthop.ai>, linux-i2c@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
- linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-mediatek@lists.infradead.org, imx@lists.linux.dev,
- openbmc@lists.ozlabs.org, linux-omap@vger.kernel.org,
- linux-rockchip@lists.infradead.org, linux-samsung-soc@vger.kernel.org,
- linux-renesas-soc@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Codrin Ciubotariu <codrin.ciubotariu@microchip.com>,
- Nicolas Ferre <nicolas.ferre@microchip.com>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Claudiu Beznea <claudiu.beznea@tuxon.dev>,
- Michal Simek <michal.simek@amd.com>,
- Thomas Richard <thomas.richard@bootlin.com>,
- Jochen Friedrich <jochen@scram.de>, Bartosz Golaszewski <brgl@kernel.org>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>,
- Nirujogi Pratap <pratap.nirujogi@amd.com>, Bin Du <bin.du@amd.com>,
- Paul Cercueil <paul@crapouillou.net>, Stefan Roese <sr@denx.de>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
- Pengutronix Kernel Team <kernel@pengutronix.de>,
- Fabio Estevam <festevam@gmail.com>,
- Andrew Jeffery <andrew@codeconstruct.com.au>,
- Avi Fishman <avifishman70@gmail.com>, Tomer Maimon <tmaimon77@gmail.com>,
- Tali Perry <tali.perry1@gmail.com>, Patrick Venture <venture@google.com>,
- Nancy Yuen <yuenn@google.com>, Benjamin Fair <benjaminfair@google.com>,
- Peter Korsgaard <peter@korsgaard.com>, Andrew Lunn <andrew@lunn.ch>,
- Aaro Koskinen <aaro.koskinen@iki.fi>,
- Janusz Krzysztofik <jmkrzyszt@gmail.com>, Tony Lindgren <tony@atomide.com>,
- Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>,
- Roger Quadros <rogerq@kernel.org>, Vignesh R <vigneshr@ti.com>,
- Krzysztof Kozlowski <krzk@kernel.org>,
- Peter Griffin <peter.griffin@linaro.org>,
- Alim Akhtar <alim.akhtar@samsung.com>,
- Wolfram Sang <wsa+renesas@sang-engineering.com>,
- Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>,
- Alain Volmat <alain.volmat@foss.st.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Ard Biesheuvel <ardb@kernel.org>
-Subject:
- Re: [PATCH v1 1/1] i2c: drivers: Use HZ_PER_MHZ and KHZ_PER_MHZ in the
- drivers
-Date: Tue, 08 Dec 2026 12:56:25 +0100
-Message-ID: <QRLNOIAkTvWMsW6lBlVBew@sntech.de>
-In-Reply-To: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
-References: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
+	dkim=pass (2048-bit key) header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=CTeWd48u
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=norik.com;
+	s=default; h=Content-Transfer-Encoding:MIME-Version:Message-Id:Date:Subject:
+	Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=d6Rhtw/S6ea/xRx3zJ/1+HhUf2RH/MfsH6hDmpDoBO8=; b=CTeWd48unuwigeuh7I8YLfi8vM
+	LF+7X2ymQxVIiSXVQGfMieiqPyVNsMOe4ZCpoKPNJVdmfokaGw2fCnaNAunIuMkEZjI+PD3yO6XHi
+	qeRZbWdugJ9f6TgA0GEM8FCD51L0FAUpa7hJndyEa/2eaZvzqJ89JUsM3hbwbtwnan6nOg9WutALJ
+	iI6CG3h4FWk46s6gdWhpl+6nidOOLGm87wJRRsseKzAMopVwv5d2LpI+MOTlczGYnTuq8VIba2VR/
+	t086J8FgUvUJ+SPuC4vXiP06srknj3HVd4dea3Ja665zNRQqjOmqdiHYuA99obybmUKYGmSonnWLX
+	2mkoNJ9Q==;
+Received: from 89-212-21-243.static.t-2.net ([89.212.21.243]:46796 helo=and-HP-Z4..)
+	by cp2.siel.si with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <andrej.picej@norik.com>)
+	id 1xauPs-0000000H8YP-3x3F;
+	Tue, 08 Dec 2026 13:35:30 +0100
+From: Andrej Picej <andrej.picej@norik.com>
+To: Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: kernel@pengutronix.de,
+	Fabio Estevam <festevam@gmail.com>,
+	Teresa Remmet <t.remmet@phytec.de>,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	upstream@lists.phytec.de,
+	Andrej Picej <andrej.picej@norik.com>
+Subject: [PATCH v2] arm64: dts: imx8mm-phyboard-polis-rdk: Keep WLAN powered in suspend
+Date: Tue,  8 Dec 2026 13:35:14 +0100
+Message-Id: <20261208123514.1960035-1-andrej.picej@norik.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -106,22 +81,62 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - cp2.siel.si
+X-AntiAbuse: Original Domain - lists.linux.dev
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - norik.com
+X-Get-Message-Sender-Via: cp2.siel.si: authenticated_id: andrej.picej@norik.com
+X-Authenticated-Sender: cp2.siel.si: andrej.picej@norik.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
 
-Am Montag, 7. Dezember 2026, 18:46:35 Mitteleurop=C3=A4ische Normalzeit sch=
-rieb Andy Shevchenko:
-> The drivers may use predefined constants where it is appropriate.
-> Some of them are already using these under slightly different names.
-> We will convert them later to use newly introduced defines.
->=20
-> While at it, replace the kernel.h with units.h.
->=20
-> Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-> ---
->  drivers/i2c/busses/i2c-rk3x.c              | 18 ++++++++---------
+Without cap-power-off-card, brcmfmac keeps the WLAN card powered during
+suspend and requests MMC_PM_KEEP_POWER. usdhc1 does not advertise it, so
+mmc_sdio_suspend() warns and the card stops responding (-110).
 
-Reviewed-by: Heiko Stuebner <heiko@sntech.de> #busses/i2c-rk3x.c=20
+Add keep-power-in-suspend to usdhc1. As the card stays powered, also keep
+NVCC_SD1, the I/O supply of the usdhc1 pins and WL_REG_ON, on in suspend.
 
+Signed-off-by: Andrej Picej <andrej.picej@norik.com>
+---
+Changes in v2:
+- Also keep NVCC_SD1 (reg_nvcc_sd1) on in suspend, it supplies the usdhc1
+  pins and WL_REG_ON of the powered card (Sashiko review)
+- Link to v1: https://lore.kernel.org/all/20261203130049.2041041-1-andrej.picej@norik.com/
+---
 
+ .../boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts      | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts b/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
+index 6043e7d16306..c010585862a7 100644
+--- a/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
++++ b/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
+@@ -218,6 +218,13 @@ &pcie_phy {
+ 	status = "okay";
+ };
+ 
++&reg_nvcc_sd1 {
++	regulator-state-mem {
++		/delete-property/ regulator-off-in-suspend;
++		regulator-on-in-suspend;
++	};
++};
++
+ /* RTC */
+ &rv3028 {
+ 	interrupt-parent = <&gpio1>;
+@@ -304,6 +311,7 @@ &usdhc1 {
+ 	assigned-clocks = <&clk IMX8MM_CLK_USDHC1>;
+ 	assigned-clock-rates = <200000000>;
+ 	bus-width = <4>;
++	keep-power-in-suspend;
+ 	mmc-pwrseq = <&usdhc1_pwrseq>;
+ 	non-removable;
+ 	no-1-8-v;
+-- 
+2.34.1
 
