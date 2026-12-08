@@ -1,56 +1,145 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796696814;
-	b=LbIoAHbB0WydmnVdefguWHBwTTcMsUsCkjyt2uJKvN5G21POUiu9lW80p7CWGJitdRql
-	 AQ4Nfw9wTAbk4nz/XawC5zOdP7P9Q75IE+SMPRtKaNHtHvAy6+e3nhLXtwuPJGAbUxm39
-	 1I9+pu0gvQ84p1ClM/oeOedfty/P0QnShU12nBN4J+5ptPgO8Ap60rL59uQ9SxnHm7GAl
-	 eyi4IjfY043fEBfH3FzSTLFz0jgFNpl3gjONWOAyrHml2WXwxxFhyIdVyv6uJofTTb08K
-	 33vH57vBqaj0917TqM0Bt6McNEHVj7UUHlC16yjjrpj9BfJdIL8bJXNX4y6+wZ2tLJw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796696814;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=JyPeJdbU58ExsPB2XC5xfAp8Pl1i2iHQqssfdzgQMaY=;
-	b=HFQN3Y1XlBP+r0VUSNkejtGLuavx/qTASnLU7C2dfOfMCsUeeGFfbjXCmx6WUHclFF6W
-	 sfCEulR5jhD5yiLMatdFkbUa2CWwvanz47ArsizF3XsK7mMDINV4UVUAGYIjLDltHaMiT
-	 FqlxwLJr1MkbRYZGmBgvfpYFz9KmEbvctU78pKGGFEeIctHhHDVQrHfCSG9/I0Jv8mN8s
-	 DJFHdu7hskTXZzhdwXh5+kYKQeM8d5fF7JkebV51rF2WBnbfJ0itjWBKKXs6kyVmKVOpT
-	 TKEA09TnQRg3NNjtl/UChObjUZwkoJkQKsdNgTM0ZNfo7SMXuvADuKyArJ4Zt1MpKrQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=otU3gX9+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.33
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796696815;
+	b=Rx/AEeYttzu1s49sIHm2YBd51SDS1qxQGcLK+exl6RBe/QwULDsn6+MrIGS6WuEo2laV
+	 0hNyYwBdZS9SLP9NFeLl8AhhsBH80reo53NCMzqJS9XBtJKA4SdbHlAetkju2+PRm53ck
+	 59MWoUwwelOvJyqvMlU5jy0m+uFOSKcKlkoSpW5R30coynFKwlDctZqaKod4q8gM/wQUj
+	 xj8wCjB/eY85aW1RRPfrW7Z820KD7+NfInGTV5DKksUuPO5ivv3TBvabSdV8e7pK6NyYK
+	 FWemjhz1ZFizJl5u3WvPHShLbPedp+n5a38/p+NQP/yHOcjTZQXygfkvHlU+Np2Z8Jg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796696815;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
+	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Sae4IZgz4ZVrRsTG3P84BxfNGJywg9AugWkyNvdrKXg=;
+	b=rJlWLx+ZT6UftQpRgD7yc5j0G7zxxA2tgBhiu7IKe4ZQGODPZ0O86HX3Rqn7kizCHNf+
+	 dW2lanVo0cmaJbhte+N8iRCsn6fOmEkwyGEWPz2aKWXBtTYA7wHvlyuUwfYkX6THzNlDA
+	 9D3rmjT/I3SGsP40oNc1FfQZCKkxCu7GmrsXVHAj02EMNK0QxhxGlhti65mOxB+whQ1zt
+	 2aeKiEMz40/K+UL79QB6t2ivIejAVNeQ2ucNn8S6MDycxwssSVSlgd2x5H43/6+WguCH8
+	 OJgWUucvirr2h48TzKAs2aBtZucRWsUJBb7P0BOiAvnddR+JPu0KjGMBF/zihpq4qYw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=le5Y3+WT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.33
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013033.outbound.protection.outlook.com [40.107.162.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91A51606A31D;
-	Tue,  8 Dec 2026 02:26:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C645606A31D
+	for <imx@lists.linux.dev>; Tue,  8 Dec 2026 02:26:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C645606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=otU3gX9+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E67751F0092B;
-	Tue,  8 Dec 2026 02:26:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796696814;
-	bh=JyPeJdbU58ExsPB2XC5xfAp8Pl1i2iHQqssfdzgQMaY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=otU3gX9+tj9Fgbo2WClOCP6oPErmIxzUDf0Tsf2V/Y+jdS/XqCq1mSc3JU76pABVl
-	 bP/hap+WDQI1HbXa1O/tQxhMrIforEFq3Pd28OQris2EZVRBIQvkZi4dmEOplx9YGB
-	 m7iUCUP70o5Y/T127Y5cL2+qqJRK4xRG4YGPuCS0wKVXpNufCod1WMvkrciQ6I5AZk
-	 GIbXCfW1iT3iO6O98M/xUAVzmIWSEcKgXpqcLcPqmkRNRrWepA9xrtWidHKie/5shP
-	 S7ksZw+zaxtqI+4sB4ixUhmneS/w5dlXf9+EbIt0WkkGAOUd6imWlPkk4TbErydorJ
-	 bx6rcLvjjaIvA==
-Message-ID: <sashiko-outbox-255633@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 06/11] media: chips-media: wave6: Add Wave6 encoder
- firmware interface
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nas Chung" <nas.chung@chipsnmedia.com>
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <450062dcd87822184e1da9338ce43baf53342897.1796632836.git.nas.chung@chipsnmedia.com>
-References: <cover.1796632836.git.nas.chung@chipsnmedia.com>
- <450062dcd87822184e1da9338ce43baf53342897.1796632836.git.nas.chung@chipsnmedia.com>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=le5Y3+WT
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=LE/Bgm7I0OJwS46HH0F36H5TOwI+LL82QpqL6ORUJ75wwAZ7oAvQ/4etp5iWgqYWaxII3ZBVlsk19+CdE3i8axf2ylvbpyYOluI32gDxTG1q5mr78MfiyaZAU1C9ZSRjoQ+/5qkEOtAMlwI58mgXI9+QCxotXSeIA5wnZU5XQqM1Ld9Mm1KoL9i6cPWX9gQG7sSpbRNEBmMFhsGdh7CvXIGqzCwro71swBLcvpLtezkprmnjRWH1L0kQiNzTbpUmrWbXwEZ/DDINzXi/QwpqfeewxGWC2aR/UcwYuYddz2ieVcs3hwmgZUNhJ9DFhNpoPzpneOFelGNWROot123jyQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Sae4IZgz4ZVrRsTG3P84BxfNGJywg9AugWkyNvdrKXg=;
+ b=VNRY/3zaRDT3ilhQjUdUyjLiIaPb1Qgqwud9X5Bd2VA9sTo1l9HIVeg7Csqv7Jv75ajSEM59J25WXWLFQfvznLWA8lGl5zi72nY7w5SCoXam+EOnaveXrE6WG2XSx03eS58eMN9ngjut2vfNMzlHUU4CfSj750Yw1QtCoj1k4KsiCryzZHea5TvLkC6p/rPWTHRDI691gYiWd57kLjd9OIolavbnJQiyFU86uLksrXoqhOzdY/Oa834IIhuFiWrdVpqB/EvgNUy1YrzZlkLW/AKnuY/epafnNLtAFOTIx4eUYHZAu/5j/8WrqtYUdqb0FdUBv72T+1BByJY8K3U2TA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Sae4IZgz4ZVrRsTG3P84BxfNGJywg9AugWkyNvdrKXg=;
+ b=le5Y3+WTqCdhO4GMTLVi9hhJAB/cwCixk1Y2W4HGhHe0uXWPOvkK+/zCxunyi3shCc4lEevCiiNgkLkV2NKVWHcIpPwqfYjjz4bPEp3aSG7kv/ZJ1shPgT6O9SB3f27vSZRukL9+vyUod172quKNx0GiMGpHzOFpuhSUBeVh8d378tgl2bsHjyPauGLkHIa09hqHCFoXiDd5xQ4ngaBAMu5rsXIsclELuG5xDdxF5YjoVcE2MuJuuT/jEDM1jC5yTfO+iqJvyg15Yvvu1liuVGz0GyayHeKEfOZO3J2C4jMLmoCn6i8IdwEmsadFzyirv0O9Xq1+9AClrXfM+bwrhg==
+Received: from AS4PR04MB9338.eurprd04.prod.outlook.com (2603:10a6:20b:4e6::17)
+ by DU2PR04MB8613.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
+ 02:26:51 +0000
+Received: from AS4PR04MB9338.eurprd04.prod.outlook.com
+ ([fe80::7c4c:9c56:8552:f680]) by AS4PR04MB9338.eurprd04.prod.outlook.com
+ ([fe80::7c4c:9c56:8552:f680%7]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 02:26:51 +0000
+From: Wei Fang <wei.fang@nxp.com>
+To: Yaohan Li <shunsheng1218@gmail.com>
+CC: Frank Li <frank.li@nxp.com>, Shenwei Wang <shenwei.wang@nxp.com>, Richard
+ Cochran <richardcochran@gmail.com>, "imx@lists.linux.dev"
+	<imx@lists.linux.dev>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Andrew Lunn
+	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>
+Subject: RE: [PATCH net v2 0/3] net: fec: ptp: guard disabled PTP clock with
+ tmreg_lock and preserve reload_period
+Thread-Topic: [PATCH net v2 0/3] net: fec: ptp: guard disabled PTP clock with
+ tmreg_lock and preserve reload_period
+Thread-Index: AQHdhkD99K8H6wR7mE6yRUG4hmrwK7dSaQrA
+Date: Tue, 8 Dec 2026 02:26:51 +0000
+Message-ID:
+ <AS4PR04MB93382205EAF1D4E20C6470AD88562@AS4PR04MB9338.eurprd04.prod.outlook.com>
+References: <20261207114906.2893788-1-shunsheng1218@gmail.com>
+In-Reply-To: <20261207114906.2893788-1-shunsheng1218@gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+x-ms-traffictypediagnostic: AS4PR04MB9338:EE_|DU2PR04MB8613:EE_
+x-ms-publictraffictype: Email
+client-request-id: 9b089619-d95c-4a2b-8664-fc670c683c66
+request-id: e4ee05a3-e095-427a-3f06-08df54d2b7cb
+x-ms-office365-filtering-correlation-id: e4ee05a3-e095-427a-3f06-08df54d2b7cb
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|19092799006|376014|1800799024|7416014|23010399003|366016|11063799006|22082099003|18002099003|10067099003|56012099006|261028144727099003|261009223027099003|261026121527099003|261026140227099003|261022105027099003|38070700021;
+x-microsoft-antispam-message-info:
+ f7BkBMB3LrMdV2bw+5QN/peNvFpm93mucgXzkIWXq6yOWe1EcAK10DALoVRhRtCVNWOKDX2G0FKL14wD5uJ4AHSawla0Wfz/g9TvoGNdPU78DyrI1FP+UjMQH4Lskt5JDygK/bgPa8r2qer2Ravlqgii9SDFbG9H44A2nmClOigA5SlG3jHf4fuVrsA19B/JJeSYyOoSmYrGjfR1TsPtQJ8EuIr+dGPr5rv0bfGSUlYRhj0huIwrXOHy8cIr1T8l9KFgYkUSETzgBB9Phl5gdlrMTF0EaCz19ZnX0VfTaBJ7Zt+S2qT/j6dDjB5Uhwy+by0+FE5dUBz/9fp2WdZqnzKT5pLiYyN1O9Wvq7FHLCF/RBuSqmHAmIDbNUQ8yY+F9dVUfxAIQjn1ERrWkxlKFfieKGcJIYZg61AoVKjgAf/1OEKC8KW/aE1XGhzHn6Oh43ZdSGBF/BfqYbz1DSx+br8udSWicoBu1BVhpSwptFZypmJ95bVfT/tBRQrBvkWON5fO2nmIqlA8X+XQiddvNcWKzZOsVRbFvC7p63mbhQP4OKepx71zBI6hZ0XhARkHRt425GHxwB6iUhVSH1/HJvTHjFW+4ouBcIiEoZtpz9b4NbBHUY4U45ObRksGDOtgjEEUG96KWeuUKBcDqqE3pDsqfEiaQdVVjutpQT1osZn5v3To8S6G0OxiPnsHB3Uq
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(1800799024)(7416014)(23010399003)(366016)(11063799006)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261009223027099003)(261026121527099003)(261026140227099003)(261022105027099003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?NKd1tsYdRDgW8osg7HAs0TtKegCFIQSwQ6F9AHBrrM3+LpN6Q/I34daNpz9T?=
+ =?us-ascii?Q?bWBJgNqiX8zDprp4nQC2fxP/06j+z02/oiivkr163Mg7RTfQY5YDpvw1kIAE?=
+ =?us-ascii?Q?m9vps6cj2jd+3Bk1zkGE0Zn6lu257ZZDL4r6NDSd5iK8/T2SFphNoUvfNera?=
+ =?us-ascii?Q?EJ3fS5drBNvX9DlezkkncX4PFbjOYnX4+sH6Xpy0DwilJMgDIbggnMcmdJ2B?=
+ =?us-ascii?Q?qRtrXNDjwKSeiWsxSK/CWs3rDsdmUHzB2ARgvCqgVXoFj3DP6W7NoyOnYfA4?=
+ =?us-ascii?Q?jBggcq2GHQAVK1oZwzfg3IDUKEtsSNZkgAyHeoJN8V97NIVtrLLEwZMMJrWa?=
+ =?us-ascii?Q?9yBgnaPACVl49gUm4G0gkF6dgGe0pUFp75EU0ViltiLlsrE7fkQCPjKkfvQb?=
+ =?us-ascii?Q?AOmQRkOEiqhPmz635Y/AcSIBeHkogDneizsITC+TukvnKB9hbHBFibVOsvV5?=
+ =?us-ascii?Q?vI842s9vmquEze7kXBLzKrFBnEcmSjC3rPLE0+6Km5EFi24+M/YuHQTS9BII?=
+ =?us-ascii?Q?cVVKqtjzW8qmIaKu0RxXGqPzLBp9QxSrtjZB2Vzex2Pz/u2tCZTHlvwSCrjf?=
+ =?us-ascii?Q?dEpz9tkYl4k/VHvaAT7N4H1tNCCBuugo+18aXsIc19ezkBOo5bvxvCTfxosK?=
+ =?us-ascii?Q?4MRSWHt9l2+IiJM4dpcagt5giSbQsqow1A1PbeseTNoWjm3HK/BF0ffhPKfA?=
+ =?us-ascii?Q?qONRCvViqbEifV5Ou2gYG4hU0cJ+Zemz5yV/9uacqy58WO45uxqL0HZo4jS3?=
+ =?us-ascii?Q?Y8+Acg7P4ijTw1Sc3NoU2LqGXPnCFbpLStOOm5WAHFUqmmX1GuldJ2r26YdV?=
+ =?us-ascii?Q?VE1gtVbIrx18Z/5W8BUC/1k6XbO39Ed1r4wumdSHtbVm+vm+8S/Y+AhrJlk4?=
+ =?us-ascii?Q?/JIT7DlwP8Wr/8FL9rcKI8IxDC0TToy6C8vdHE/Eea54TkdESNr9PWo/ma3F?=
+ =?us-ascii?Q?7l4DKeQTH9d7iq0YAUMeqWNwSPYxahEuQiGUhpkgQ9zhdEg8oFXVJYBR+hBx?=
+ =?us-ascii?Q?5U/Bk6njLU1ipctTaIs0sYcldjNKXqJ29jsWgotUrbxMT2C3zMC+L8huJr+X?=
+ =?us-ascii?Q?FTLo3UAtzUGINsTmpYhhn0S7zAY055Mf0a4o9ykgVLhAOCXzDIRLHY8CR/1i?=
+ =?us-ascii?Q?5GOhsCZrqzt8ptjmDUG7EW177OlU6a/FlzWDzPx/BX8Y+eAjFkAGSYXsbW/X?=
+ =?us-ascii?Q?U3jQqyPiQLLFSzTrMj8+tLzVaBiAtvPl1a1VDpNi8UPz+XTRKaNOnzJmCFBS?=
+ =?us-ascii?Q?ZiNhXmYSAZ5GJOCnSY6NObBEAtpxO+RaBM9kcGaGMm6acI4Tqv3XN9LhVcUt?=
+ =?us-ascii?Q?HCtMWkQezzSEp+qnMdFJKtHdJj20a5LMaZSrC9DX2KoBcd+Oq3Ter1gFxdQZ?=
+ =?us-ascii?Q?hOuv1SYnatKI1fAjw+cNKv1dmMUQeqVu5UnzxkbesuFhaVXF7QCXAz+QRUyf?=
+ =?us-ascii?Q?mgx+Z7vcBniXqr0QG/eT4FWwGiUyEHNMNfXd4EDusfr2IvkOViQ/ud9YU980?=
+ =?us-ascii?Q?z17Qah3/JEFtVp8uZuuavz74/goJLqyiNTMItW0xpJcebT1pWMf6WipQ8JBf?=
+ =?us-ascii?Q?E6zWS1dT1xSqbVDKynxuNRqwM02K6nh36v0xXc7zT5Av0VSSqxyAewtEqk/M?=
+ =?us-ascii?Q?nbqaT1VAuKhOQoTTB3A/BbzQOJXsjrSbeElyvefwg1PM74l+o9yXZZNKFNm8?=
+ =?us-ascii?Q?8i+vWBdBCUC5jQM6GLViD0+OanS0yiEA/TMIh7qBQr9JBEL8?=
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
@@ -61,269 +150,22 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 02:26:53 +0000
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9338.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e4ee05a3-e095-427a-3f06-08df54d2b7cb
+X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 02:26:51.2897
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: qisJAfpxlTRuPHsC4rF7wNtZ1WYBBJd282Wsx/+kUXRVB2nwmR3JmurxMQ/JgahEmIFgzYDK4YSZgWgc6BGU+g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU2PR04MB8613
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [Medium] media: wave6: avoid large by-value stack copies in encoder
-  register helpers
-- [Medium] media: wave6: update cached bitrate only after
-  W6_CMD_ENC_SET_PARAM succeeds
-- [Medium] media: wave6: unsynchronized triple-read race on
-  enc_ctrls.bitrate
-- [Medium] media: wave6: wave6_vpu_core_irq() drops coalesced completion
-  interrupts
-- [Medium] media: wave6: unsynchronized work_buffers_avail access in
-  hardirq
-- [Medium] media: wave6: order-3 kzalloc under hw_lock in
-  wave6_vpu_enc_open()
-- [Low] media: wave6: remove unused dev parameter in
-  wave6_vpu_build_up_enc_param()
---
+> This series fixes missing fep->ptp_clk_on guards in the FEC PTP driver
+> and preserves an active PEROUT reload_period when a competing PPS
+> request is rejected.
 
-commit 9a5d206e975e80f580f1c8334d6de11791ef627b
-Author: Nas Chung <nas.chung@chipsnmedia.com>
-
-media: chips-media: wave6: Add Wave6 encoder firmware interface
-
-This commit adds the low-level encoder firmware interface, register
-definitions, and API helpers for managing Wave6 encoder instances,
-parameters, frame buffers, and picture encoding.
-
-> diff --git a/drivers/media/platform/chips-media/wave6/wave6-hw.c b/driver=
-s/media/platform/chips-media/wave6/wave6-hw.c
-> index 847ec409c3d10..17c1514cbfd99 100644
-> --- a/drivers/media/platform/chips-media/wave6/wave6-hw.c
-> +++ b/drivers/media/platform/chips-media/wave6/wave6-hw.c
-> @@ -151,7 +151,9 @@ void wave6_vpu_enable_interrupt(struct vpu_core_devic=
-e *core)
-> =20
->  	lockdep_assert_held(&core->hw_lock);
-> =20
-> -	data =3D BIT(W6_INT_BIT_INIT_SEQ);
-> +	data =3D BIT(W6_INT_BIT_ENC_SET_PARAM);
-> +	data |=3D BIT(W6_INT_BIT_ENC_PIC);
-> +	data |=3D BIT(W6_INT_BIT_INIT_SEQ);
->  	data |=3D BIT(W6_INT_BIT_DEC_PIC);
->  	data |=3D BIT(W6_INT_BIT_BSBUF_ERROR);
->  	data |=3D BIT(W6_INT_BIT_REQ_WORK_BUF);
-
-[Severity: Medium]
-Can wave6_vpu_core_irq() drop coalesced completion interrupts when
-W6_INT_BIT_REQ_WORK_BUF is set alongside another interrupt bit?
-
-drivers/media/platform/chips-media/wave6/wave6-vpu-core.c:wave6_vpu_core_ir=
-q() {
-	...
-	vpu_write_reg(core, W6_VPU_VINT_REASON_CLEAR, irq_info.status);
-	vpu_write_reg(core, W6_VPU_VINT_CLEAR, VINT_CLEAR);
-
-	if (irq_info.status & BIT(W6_INT_BIT_REQ_WORK_BUF)) {
-		wave6_vpu_require_work_buffer(core->vpu, core->reg_base);
-
-		return IRQ_HANDLED;
-	}
-	...
-}
-
-Because all bits in irq_info.status are cleared in hardware before the early
-return, a co-occurring completion (such as W6_INT_BIT_ENC_SET_PARAM or
-W6_INT_BIT_ENC_PIC from another instance on the same core) is never queued =
-to
-core->irq_fifo and stalls that instance until W6_VPU_TIMEOUT_MS expires.
-Returning IRQ_HANDLED only when no other bits remain after masking off
-BIT(W6_INT_BIT_REQ_WORK_BUF) would avoid losing those completions.
-
-[Severity: Medium]
-Is vpu->work_buffers_avail accessed without synchronization across per-core
-hardirq handlers?
-
-wave6_vpu_create_cores() can register up to four cores sharing core->vpu,
-each with its own IRQ running wave6_vpu_core_irq() ->
-wave6_vpu_require_work_buffer():
-
-drivers/media/platform/chips-media/wave6/wave6-vpu.c:wave6_vpu_require_work=
-_buffer() {
-	...
-	if (WARN_ON(vpu->work_buffers_avail =3D=3D 0))
-		goto exit;
-
-	vpu->work_buffers_avail--;
-	vb =3D &vpu->work_buffers[vpu->work_buffers_avail];
-	...
-}
-
-If two cores handle W6_INT_BIT_REQ_WORK_BUF concurrently (for example during
-concurrent W6_CMD_CREATE_INSTANCE calls), both CPUs can hand out the same D=
-MA
-work buffer or both pass the zero check when one buffer remains, underflowi=
-ng
-work_buffers_avail and indexing vpu->work_buffers[] out of bounds in hardirq
-context.
-
-[ ... ]
-
-> +int wave6_vpu_build_up_enc_param(struct device *dev, struct vpu_instance=
- *inst,
-> +				 struct enc_open_param *param)
-
-[Severity: Low]
-This isn't a bug, but the leading dev parameter is unused in
-wave6_vpu_build_up_enc_param() and makes its signature inconsistent with
-wave6_vpu_build_up_dec_param(struct vpu_instance *inst, struct dec_open_par=
-am
-*param) in wave6-hw.h.
-
-[ ... ]
-
-> +static void wave6_gen_change_param_reg_common(struct vpu_instance *inst,
-> +					      struct enc_info *p_enc_info,
-> +					      struct enc_cmd_change_param_reg *reg)
-> +{
-> +	if (p_enc_info->open_param.codec_param.bitrate !=3D inst->enc_ctrls.bit=
-rate) {
-> +		reg->enable |=3D SET_PARAM_ENABLE_RC_TARGET_RATE;
-> +		reg->rc_target_rate =3D inst->enc_ctrls.bitrate;
-> +		p_enc_info->open_param.codec_param.bitrate =3D inst->enc_ctrls.bitrate;
-> +	}
-> +}
-
-[ ... ]
-
-> +int wave6_vpu_enc_issue_seq_change(struct vpu_instance *inst, bool *chan=
-ged)
-> +{
-> +	struct enc_cmd_change_param_reg reg =3D {};
-> +	struct enc_info *p_enc_info;
-> +	int ret;
-> +
-> +	guard(mutex)(&inst->dev->hw_lock);
-> +
-> +	p_enc_info =3D &inst->codec_info->enc_info;
-> +
-> +	wave6_gen_change_param_reg_common(inst, p_enc_info, &reg);
-> +
-> +	if (!reg.enable)
-> +		return 0;
-> +
-> +	vpu_write_reg_relaxed(inst->dev, W6_CMD_ENC_SET_PARAM_OPTION,
-> +			      W6_SET_PARAM_OPT_CHANGE_PARAM);
-> +	vpu_write_reg_relaxed(inst->dev, W6_CMD_ENC_SET_PARAM_ENABLE, reg.enabl=
-e);
-> +	vpu_write_reg_relaxed(inst->dev, W6_CMD_ENC_SET_PARAM_RC_TARGET_RATE, r=
-eg.rc_target_rate);
-> +
-> +	ret =3D wave6_send_command_sync(inst->dev, inst->id, inst->std, W6_CMD_=
-ENC_SET_PARAM, NULL);
-> +	if (ret)
-> +		return ret;
-> +
-> +	*changed =3D true;
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Should p_enc_info->open_param.codec_param.bitrate only be updated after
-wave6_send_command_sync() succeeds?
-
-If W6_CMD_ENC_SET_PARAM fails (for instance with -ETIMEDOUT or -EIO), the
-cached bitrate has already been overwritten.  Later frames then see no
-difference against inst->enc_ctrls.bitrate, skip retrying the command, and
-silently keep encoding at the stale hardware bitrate.
-
-[Severity: Medium]
-Can a concurrent VIDIOC_S_CTRL update to inst->enc_ctrls.bitrate be lost due
-to the unsynchronized triple read in wave6_gen_change_param_reg_common()?
-
-wave6_vpu_enc_issue_seq_change() holds only core->hw_lock, whereas control
-updates hold core->dev_lock and v4l2_ctrl_hdl.lock:
-
-CPU0 (device_run)                       CPU1 (VIDIOC_S_CTRL)
-wave6_vpu_enc_issue_seq_change()
-  mutex_lock(&core->hw_lock)
-  wave6_gen_change_param_reg_common()
-    codec_param.bitrate !=3D B1
-    reg->rc_target_rate =3D B1
-                                        wave6_vpu_enc_s_ctrl()
-                                          inst->enc_ctrls.bitrate =3D B2
-    codec_param.bitrate =3D B2  <-- hardware gets B1, cache records B2
-
-Subsequent frames then see codec_param.bitrate =3D=3D inst->enc_ctrls.bitra=
-te and
-never program B2 into hardware.  Snapshotting READ_ONCE(inst->enc_ctrls.bit=
-rate)
-once into a local variable and updating the cached bitrate from that snapsh=
-ot
-after the command succeeds would avoid the data race.
-
-[ ... ]
-
-> +static void wave6_gen_enc_pic_reg(struct enc_info *p_enc_info, bool cbcr=
-_interleave, bool nv21,
-> +				  struct enc_param *opt, struct enc_cmd_enc_pic_reg *reg)
-> +{
-> +	struct enc_open_param open =3D p_enc_info->open_param;
-> +	struct enc_codec_param param =3D open.codec_param;
-
-[Severity: Medium]
-Can these by-value copies be replaced with pointers to avoid putting ~1.6 KB
-of structs onto the kernel stack on every frame?
-
-struct enc_open_param (~824 bytes) and struct enc_codec_param (768 bytes) a=
-re
-both copied onto the stack here just to read a few scalar fields, and
-inlining into wave6_vpu_enc_start_one_frame() combines them with its
-116-byte reg local (~1,708 bytes total).  wave6_update_enc_info() similarly
-copies struct enc_open_param by value into wave6_vpu_enc_issue_seq_init()
-alongside its 416-byte reg local (~1,240 bytes total).
-
-On 32-bit COMPILE_TEST builds (where CONFIG_FRAME_WARN defaults to 1024-1280
-bytes) or KASAN/KMSAN builds, this risks -Wframe-larger-than warnings and
-excessive stack usage.  Using pointers as in wave6_gen_set_param_reg_common=
-()
-avoids both the stack frame growth and the per-frame copies.
-
-> diff --git a/drivers/media/platform/chips-media/wave6/wave6-vpuapi.c b/dr=
-ivers/media/platform/chips-media/wave6/wave6-vpuapi.c
-> index e5e67a0a42afc..ba35eb8a672cd 100644
-> --- a/drivers/media/platform/chips-media/wave6/wave6-vpuapi.c
-> +++ b/drivers/media/platform/chips-media/wave6/wave6-vpuapi.c
-> @@ -200,3 +200,134 @@ void wave6_vpu_dec_reset_frame_buffer_info(struct v=
-pu_instance *inst)
->  		wave6_vdi_free_dma(&inst->aux_vbuf[AUX_BUF_FBC_C_TBL][i]);
->  	}
->  }
-> +
-> +int wave6_vpu_enc_open(struct vpu_instance *inst, struct enc_open_param =
-*pop)
-> +{
-> +	struct vpu_core_device *core =3D inst->dev;
-> +	struct enc_info *p_enc_info;
-> +	int ret;
-> +
-> +	guard(mutex)(&core->hw_lock);
-> +
-> +	if (!wave6_vpu_is_init(core))
-> +		return -ENODEV;
-> +
-> +	inst->codec_info =3D kzalloc_obj(*inst->codec_info);
-
-[Severity: Medium]
-Can inst->codec_info be sized to struct enc_info and allocated before taking
-core->hw_lock?
-
-Because struct vpu_instance puts the ~896-byte struct enc_info in a union
-with the ~20.8 KiB struct dec_info, kzalloc_obj(*inst->codec_info) performs=
- a
-GFP_KERNEL order-3 (32 KiB) contiguous allocation for every encoder instanc=
-e,
-wasting ~31 KiB per instance.  Doing this while holding core->hw_lock means
-direct reclaim or compaction under memory pressure stalls active streams on
-the same core, since wave6_vpu_core_irq_thread() and per-frame submission
-both contend on core->hw_lock, risking frame drops or W6_VPU_TIMEOUT_MS
-timeouts.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796632836.gi=
-t.nas.chung@chipsnmedia.com?part=3D6
+Please do not repost a new version within 24 hours. See
+https://elixir.bootlin.com/linux/v7.4-rc2/source/Documentation/process/main=
+tainer-netdev.rst#L487
