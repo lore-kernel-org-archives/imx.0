@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796717303;
-	b=3draA3HL8lyD4nJsnQ0mRvM7ByD0/BZxJWATn/uMCTM8C8nCPHz6mB8j2W+Q8KvR5DW5
-	 vQK24ijV9JMUwWEVcFugGe+H44jLk3jQUzod5zdCexeMv0mKPlwwE07KLigykxbhhcPqs
-	 FMXHlXi1ohP65BWg1g9Fi4tjgcmS/8Nrn9aSbCd2FJLqs/3ja3QflVGGQLLedyixtRzYL
-	 r3THS7v6Gip6gegA7Z+qcjKtcE73fLnQKp4XjMVCp+GS3JYHfGnwdgvsrPSSd26NqhkVq
-	 K9RCPEzf34IHBTqCro87OaG4VchWJKA88FuZM+OP/BY3lffa+JR/eLUiiyjOkG5/F0w==
+	t=1796717693;
+	b=I11/vZXfFsgUgSKmwbeG5s2ocrOiix3Sq+bWI69oiv3adYZAYyi0DkAalrceZvWpr5GU
+	 pMK+6FRIzL6p2PHCg+N2dGNvg3hmi61fuA+vuaW9C9BvzsMd4RLdnbAo1lPnMbbR4aL0F
+	 JUhTl+SAg67BO21HNfZhTm4kajyAvyyZro8MwmaRMaKhvnxEu5ouiq7rYFwNdDC8uyu5b
+	 Dqr+Q0EzFGg3EBDRXrGW0SkU3eR79cEMS7dYhWRCcFSlt0/f5odoNuOy2jm2ggUAIdMkK
+	 2FsgyiExX0J6I3Pthl0KRlC77gkY41hTHj142bXeGNbhNXcRGv+Z1DlVwXCxIY+g0Kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796717303;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796717693;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=CYqyShMHBVv3zFz0HmEs8SqEdRbHeIp1owAcjFEpVyc=;
-	b=n9POrXvx7EdYwHk1IZfVUNM1HIoFvg6pp6Sx6QGtvMe0z3v8Ho/atTU74aa2VSGiZtcV
-	 TvFPrl7sYeizag4ZKXyEL0OCt7EVjOvr8Wi7pLeGODRkLcZK+B0CcMMTY8e1LmmfGreJS
-	 vScnrFfjh6sud7hrrLEI4uI6X59LfUZD53xKW+KtJFsOKLKskunp2JZgUgPX5VYp5npFh
-	 dBgdUcV1WOD/nP7HxYkW1Fyo8r+x5M1t71fzLaJbRcP1jgDrAdX2u4ZTp3r4/snDZ8fPS
-	 PbJJ2hq9f5UWTqN4tD07l6sP6E3iWCYvz5DLFlKgrucCorznE1Xki4nuRQPV5xQpgnw==
+	bh=mS1tpNfUHtuTaR7q3MXk5k0Qua5Y9ZvlczIwJtcAj04=;
+	b=ILz5xZABHM9qe8DTmbdWnDM8fFLQ/0QIeq5g37CYkNgKi4WhT6O/TvjnSjJTweImBlih
+	 vKNcfFy5+R7BT5nqEaDCVQ9FJJrtijCFpbN/Qa4cvgcuWSDRr+GI2+ZOwIfDfhmxdAtq4
+	 IhNB6Ej7N2Yv6U+nBPwXKRxGXxIP3uqu4Xhu9ZSztgp8QKZlEYe0HupsvE156148ks6XS
+	 /WQqm9OqICc9t6xOIekEaDilZGH106hhAseZMUnG34eHsRV2DbUNyXYEBODpptJ8Z+bGl
+	 qODJBTh6MFGQdeWK1fDaPnz0Ge1rEwxti03VY5FMZ52cO3/1f2owQ8pqZriJQqzU7SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q2+1yR+U;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JgW9IO2b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D6DA606A31D;
-	Tue,  8 Dec 2026 08:08:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96EE4606A32D;
+	Tue,  8 Dec 2026 08:14:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q2+1yR+U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB60E1F0092B;
-	Tue,  8 Dec 2026 08:08:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JgW9IO2b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1A691F00936;
+	Tue,  8 Dec 2026 08:14:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796717303;
-	bh=CYqyShMHBVv3zFz0HmEs8SqEdRbHeIp1owAcjFEpVyc=;
+	s=k20260515; t=1796717693;
+	bh=mS1tpNfUHtuTaR7q3MXk5k0Qua5Y9ZvlczIwJtcAj04=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Q2+1yR+UxDbQoumw3z96mElJrvK3tsKFwfaE2yc0m05X0ilX2l+p3fjq8sTL15bo5
-	 vUsbe/DhmTouaiI6u+n0aADIs/CJeySlsTB9GgkVGBCumHmebNzsdZC6dfA/8SVUi8
-	 8Wz0XfguACGA4KTeDoP/wiwEygGN+UAoQDl0mP04RL3FTwARdYEIZCe5lzs9BgDuwV
-	 BBDT6EtLaFyoM5HGGlAz4stC+qDoeFUMk67JA7+pPm28F0hgvztySHV/o8rRlzd9uo
-	 YnRndUAVxlLjn7UjQd6lOvOQ74XsL42McWn/PW/lPXUpIQ+ehXhOIlM8YePqade6DY
-	 E90tkHJNEtJIA==
-Message-ID: <sashiko-outbox-255965@kernel.org>
+	b=JgW9IO2b1pFt/LmNlxq9mzo3EHQvYftSQvme9XA4fAjN5HbHjowUNI75KGm6hno/F
+	 cLMuJ8i8l0WX8ABVAl5kK3qd+hz8iUeOI/AAstcL6pvTzjPtVVyfzmr1Fkd/fmN8uB
+	 BCncVVie1tsXn0FjyiK8VSsi3g5N3ocivX1JgJ450nJv92K1reAPY7UR7Qj/GkPO3v
+	 bMtv32xouIAGyQXPcMPbdqjqgwNl7HaGAtjTGE+c9HywbCA7sEaXhXQP3NpiLKVrsz
+	 WDPpFLLbebcFtsQ8QOOb95hJO0m1hvFb96vYwDV1JCS99c4gVK2vEulRHEw9V4mami
+	 AN189aqyZB51w==
+Message-ID: <sashiko-outbox-255968@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] arm64: dts: imx8mp: phytec: Set VIDEO_PLL1 for
- PH128800T006 panel
+Subject: Re: [PATCH 1/3] drm/panel: simple: Use datasheet timings for
+ POWERTIP PH128800T006-ZHC01
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Andrej Picej" <andrej.picej@norik.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261208075341.1718159-3-andrej.picej@norik.com>
+In-Reply-To: <20261208075341.1718159-2-andrej.picej@norik.com>
 References: <20261208075341.1718159-1-andrej.picej@norik.com>
- <20261208075341.1718159-3-andrej.picej@norik.com>
+ <20261208075341.1718159-2-andrej.picej@norik.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
@@ -61,75 +61,89 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 08:08:22 +0000
+Date: Tue, 08 Dec 2026 08:14:52 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] arm64: dts: imx8mp: bidirectional DT/kernel ABI break on
-  VIDEO_PLL1 update
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/panel: simple: pixel clock change breaks i.MX8MP LVDS DT
+  compatibility
+- [Low] drm/panel: simple: missing Fixes trailer for PH128800T006-ZHC01
+  timing fix
 --
 
-commit 5c2c1fc151f84ceae14ebb0eb1f7b6a1e3fba261
+commit 672f50aa7fc37b17109cca2fc21ad2e0e545c2cd
 Author: Andrej Picej <andrej.picej@norik.com>
 
-arm64: dts: imx8mp: phytec: Set VIDEO_PLL1 for PH128800T006 panel
+> drm/panel: simple: Use datasheet timings for POWERTIP PH128800T006-ZHC01
+>
+> The PH128800T006-ZHC01 mode runs at 66.5 MHz with 1368x824 total, which
+> is below the minimum values of the panel datasheet [1] (Ed.003):
+> 70.0/72.4/76.6 MHz pixel clock, 1410/1440/1470 horizontal and
+> 828/838/868 vertical total.
+>
+> Describe the panel with a display_timing using the datasheet values. The
+> datasheet gives only the totals, so the porch and sync lengths are the
+> ones of the EDT ETML1010G3DRA, which has the same totals. With a
+> display_timing, panel-simple also accepts a panel-timing node in the
+> device tree.
+>
+> [1] https://www.tme.eu/Document/cc3eeaa0c96a5ed98ea714eb7a1bab84/PH128800=
+T006-ZHC01+%281%29.pdf
+>
+> Signed-off-by: Andrej Picej <andrej.picej@norik.com>
 
-This commit updates the assigned IMX8MP_VIDEO_PLL1 rate from 465.5 MHz to
-506.8 MHz in the three PH128800T006-ZHC01 LVDS display overlays for the
-phyBOARD-Pollux and Libra RDK FPSC boards.
+[Severity: Low]
+This fixes the out-of-spec timings introduced with the panel entry.
+Should it include:
 
-> diff --git a/arch/arm64/boot/dts/freescale/imx8mp-libra-rdk-fpsc-lvds-ph1=
-28800t006-zhc01.dtso b/arch/arm64/boot/dts/freescale/imx8mp-libra-rdk-fpsc-=
-lvds-ph128800t006-zhc01.dtso
-> index 418c8536e791c..ef1b2b855f4c7 100644
-> --- a/arch/arm64/boot/dts/freescale/imx8mp-libra-rdk-fpsc-lvds-ph128800t0=
-06-zhc01.dtso
-> +++ b/arch/arm64/boot/dts/freescale/imx8mp-libra-rdk-fpsc-lvds-ph128800t0=
-06-zhc01.dtso
-> @@ -26,11 +26,11 @@ &lvds_bridge {
->  	assigned-clocks =3D <&clk IMX8MP_CLK_MEDIA_LDB>, <&clk IMX8MP_VIDEO_PLL=
-1>;
->  	assigned-clock-parents =3D <&clk IMX8MP_VIDEO_PLL1_OUT>;
->  	/*
-> -	 * The LVDS panel uses 66.5 MHz pixel clock, set IMX8MP_VIDEO_PLL1 to
-> -	 * 66.5 * 7 =3D 465.5 MHz so the LDB serializer and LCDIFv3 scanout
-> -	 * engine can reach accurate pixel clock of exactly 66.5 MHz.
-> +	 * The LVDS panel uses 72.4 MHz pixel clock, set IMX8MP_VIDEO_PLL1 to
-> +	 * 72.4 * 7 =3D 506.8 MHz so the LDB serializer and LCDIFv3 scanout
-> +	 * engine can reach accurate pixel clock of exactly 72.4 MHz.
->  	 */
-> -	assigned-clock-rates =3D <0>, <465500000>;
-> +	assigned-clock-rates =3D <0>, <506800000>;
->  	status =3D "okay";
+  Fixes: fd6aa8f2dcb7 ("drm/panel: simple: Add POWERTIP PH128800T006-ZHC01 =
+panel entry")
+
+> diff --git a/drivers/gpu/drm/panel/panel-simple.c b/drivers/gpu/drm/panel=
+/panel-simple.c
+> index a944c34642dcc..3447c63f54c5a 100644
+> --- a/drivers/gpu/drm/panel/panel-simple.c
+> +++ b/drivers/gpu/drm/panel/panel-simple.c
+> @@ -4189,22 +4189,23 @@ static const struct panel_desc powertip_ph128800t=
+004_zza01 =3D {
+>  	.connector_type =3D DRM_MODE_CONNECTOR_LVDS,
 >  };
+> =20
+> -static const struct drm_display_mode powertip_ph128800t006_zhc01_mode =
+=3D {
+> -	.clock =3D 66500,
+> -	.hdisplay =3D 1280,
+> -	.hsync_start =3D 1280 + 12,
+> -	.hsync_end =3D 1280 + 12 + 20,
+> -	.htotal =3D 1280 + 12 + 20 + 56,
+> -	.vdisplay =3D 800,
+> -	.vsync_start =3D 800 + 1,
+> -	.vsync_end =3D 800 + 1 + 3,
+> -	.vtotal =3D 800 + 1 + 3 + 20,
+> -	.flags =3D DRM_MODE_FLAG_PHSYNC | DRM_MODE_FLAG_PVSYNC,
+> +static const struct display_timing powertip_ph128800t006_zhc01_timing =
+=3D {
+> +	.pixelclock =3D { 70000000, 72400000, 76600000 },
 
-[Severity: High]
-Does changing the assigned IMX8MP_VIDEO_PLL1 rate to 506.8 MHz create a
-bidirectional DT/kernel ABI break across all three overlays?
+[Severity: Medium]
+Does changing the typical pixel clock from 66.5 MHz to 72.4 MHz break LVDS
+output on i.MX8MP boards with existing DTBs?
 
-If one of these 506.8 MHz DTBs boots on a kernel without commit
-"drm/panel: simple: Use datasheet timings for POWERTIP PH128800T006-ZHC01"
-(66.5 MHz pixel clock), lcdif_crtc_atomic_enable() calls clk_set_rate()
-before fsl_ldb_atomic_enable().
+Existing i.MX8MP overlays for this panel (phyBOARD-Pollux and Libra RDK
+FPSC) assign IMX8MP_VIDEO_PLL1 to 465.5 MHz (66.5 MHz * 7).  During
+modeset, lcdif_crtc_atomic_enable() requests 72.4 MHz on
+IMX8MP_CLK_MEDIA_DISP2_PIX, which has CLK_SET_RATE_PARENT.
 
-Because 506.8 MHz is not an integer multiple of 66.5 MHz and
-IMX8MP_CLK_MEDIA_DISP2_PIX has CLK_SET_RATE_PARENT, clk_divider_bestdiv()
-reprograms VIDEO_PLL1 down to 66.5 MHz.
+Because 465.5 MHz is not an integer multiple of 72.4 MHz,
+clk_divider_bestdiv() reprograms IMX8MP_VIDEO_PLL1 down to 72.4 MHz.
+fsl_ldb_atomic_enable() then requests 506.8 MHz on IMX8MP_CLK_MEDIA_LDB,
+which lacks CLK_SET_RATE_PARENT, leaving the LVDS serializer 7x too slow.
 
-IMX8MP_CLK_MEDIA_LDB lacks CLK_SET_RATE_PARENT, so fsl_ldb_atomic_enable()
-cannot raise VIDEO_PLL1 back to 465.5 MHz.  The LDB stays at 66.5 MHz,
-triggering the fsl-ldb clock mismatch warning and flickering vertical bars.
-
-Existing 465.5 MHz DTBs break symmetrically once the panel commit switches
-the pixel clock to 72.4 MHz.  Since panel-simple.c and i.MX DT overlays
-merge through separate trees, merging them asynchronously breaks LVDS
-output in either order, and git bisect breaks between the two commits.
-
-Avoiding this flag-day coupling would require dynamic VIDEO_PLL1
-coordination in the i.MX8MP clock, LCDIF, and LDB drivers before changing
-the panel's default pixel clock, or keeping the existing compatible's
-default timing intact alongside coordinated tree merging.
+Commit "arm64: dts: imx8mp: phytec: Set VIDEO_PLL1 for PH128800T006 panel"
+updates the in-tree overlays to 506.8 MHz, but deployed DTBs will still
+break on kernel upgrade.  Applying this DRM patch separately from the
+arm64 DTS patch, or bisecting between them, also breaks those boards.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208075341.1718=
-159-1-andrej.picej@norik.com?part=3D2
+159-1-andrej.picej@norik.com?part=3D1
