@@ -1,102 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743330;
-	b=Y8z5swAhjhjLwQvhAQrdgGvClfcormxrL26kKT7MjI8Qpnors4IWDQwDWmoU9Xuo36pz
-	 8wJPEGx3RnkCPngWI68TbdqeJBUDw7MPRR2o/ghMHFHSQRII4/04ImJuziiygTMBbPbke
-	 1PGphVQBFvghxrUBPkNY7i2m4GfDA5AUvIAHWfaAdP+a3pQTfAL/PZuWoEMQXX1pS5CyP
-	 lVdKF+O21v/1z+mAWrTyH2TtV28Py3TKvG/LSyFTia6A3yothD8YxzkMGlpuwmXVMqSVs
-	 mOBpkHkXPRkgYku8YivJ+VwdQdNE+9lQPoNQJRxO601brWe42u+xiU/RCuzmw6YGQ0A==
+	t=1796743915;
+	b=yAgTe3qswSBFzY3+aBvpsKa5Jus7ZxIIxxWadX2tjf5O40XNZ/byvKSBzCtCQ9la9Xhg
+	 XtMIHSzxExi1qMF0wOFzW5GtX0EhbC3sXvmQFdCyuBXiwiiPHtl+hrCXtPb8zqqTj3j7y
+	 xnm4A7BMlbgIJlQrvbojOPmKVrsj90XuXBN9QF2fqmhVhN6g+LzBjGa25X7cZ2sxKbJPO
+	 X5BPInvOFdFXRn/TGmIuE30n49clZD6KYtibpEXvDXOWrH1GkpnWAwmCrGPq19Rz8SJtR
+	 d9IpJffc2Rio/fzRprC0YnG3CnmbJMjcQ1nYDKguOftCEGyLzCxGuSdap2u1NcwRkMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743330;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=maoOcSKP22gJgWEexyiXieci6Yp9S68qNolnVXjVeD4=;
-	b=ar56gO89a2xaRcYt+JR8V9hCuKVeNB5TAkuYhZpBYxSf11LzDMeyvab1qEcNLaa+vD0p
-	 Tz/dy9HzgtiqvYhDXD0M5Uqi/2VjCSqAmu38xSFQQcfVLaKeQl+LR0ixzItqhtMAEW3XS
-	 0PXP9vT+J3/9dtHyXNJmWEFt6sWcSvnSGI7yHBEDeHEGm+hXAxPOgGQxnh9N5XQQScWY2
-	 Z/zEzL4QhyjpG8tgoe4UhzeEiL4zKTzW2/lrqampiuW/EZE9AbiRoeZNSdF03nLBMRWVU
-	 GqR7+n0oI+4UksyeRcZIPX94aR3fQ/HW16n3modwHo6VLIR5B0aJGnJDXQWgykNWgdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743915;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=dBXrwOsiFinPDQjHLxdAsuFrMkK6uSPKpXupWQffCuQ=;
+	b=bcMMCwyYvN1DZZlNMwVc13RPbNWg9f0tItoueuxDXyfuGiGFSSUPIgX14lFzi7cFRNar
+	 sx5jfeV8fzk0TcJhrX/pspjnEt/C/wEeMxiprkftQFvU31fpCMaX5SVrwCwMFSS5qoEMa
+	 KKhINKkxZxG+RK/TEQ2xG4HnHdq2E1Y1Mx/aYcMTj1J8c6QWHnBxRxJfiuzOL//zP8pWp
+	 /3xxVunNlIjb0P2C9KiakWo81R6M59e9oynoFUa40tNGiWNHEmljGTDJFquUvTvGRsJbq
+	 tQ1YrVa66KWiOmZS7CBAGtVP8aFwSQX2/O152tTwj55Ro8gbCWw9ohIPVS058pP6GRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LK9qwbH+;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JF3diF+G;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99F32606A68F
-	for <imx@lists.linux.dev>; Tue,  8 Dec 2026 15:22:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99F32606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4483606A31D;
+	Tue,  8 Dec 2026 15:31:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LK9qwbH+
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f05bc71e01so29387555ad.0
-        for <imx@lists.linux.dev>; Tue, 08 Dec 2026 07:22:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796743329; x=1797348129; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=maoOcSKP22gJgWEexyiXieci6Yp9S68qNolnVXjVeD4=;
-        b=LK9qwbH+Oj/MU1HiNYyS64WkwJxAUL3xaeisJ3I3ijhJfrFnkee3T814TEHsn/82m2
-         yzx5GnhP8sxLYh+ppEN9VV61uH7TzVNE+MwiX83VH0O3rbjExie0Fx7cQR7SVII9oHAb
-         knj64tAvku2Az3l8P+NRom+Q5fE9VAg+NBHa0cZer5AMXG/Yn9Q+jUoBYWgcgzrVhDGy
-         IYmkz7EDOqgf2HKDPVcmdCsjHuA2AOifp03fGdabgieSsgdE+lNbLYTqXENVjeo1YJxG
-         TTkniiAW5aLpbMzqQDohmgw1rhleGIwBadw007Z9vOkEnbJ2FZYAFWfK++LTCWKlgGB3
-         ZBiw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796743329; x=1797348129;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=maoOcSKP22gJgWEexyiXieci6Yp9S68qNolnVXjVeD4=;
-        b=H6mkx+j5YxZww8+GclDLfLhVxNHd0DF1PP5dwo87VdZBT+VAZ/Hkw2DogBlofv6VyR
-         y7o3wVlhkwEu8MMSdYZeM0FwTv2NXhybp+jOzOlqKA7yF/gTsK5lGpqO9ApcQqhMAUx0
-         TMcgr15kndYnBiSkU1QwNBEWod6/6/IbggeIEbnSq5VJu1e/otwNWkIQ/1Xkyc4kuOLt
-         Yc0/2IrHkl8YJnVSECnEYr4lk5Qy7x7fSSsHX1ObWXWaMNatZXaOflYAKDAlWuziVN3J
-         RUrEqMEWFSTdKljnLZyrDQ7Pg7iewj+kk8hw84Th6aA8IyWICmY/V4zvG3PhEmOQSy3Y
-         c8EQ==
-X-Forwarded-Encrypted: i=1; AL+hErFZ/kZVlsxn+E6JhMXS9Qg8AyHUtl8ka/x/KOwT/fRfaAwc9QSVWBG6BZW0rxeDAvYC3AE=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHnUzMApunwrILus9Hyc8/UZlYbGvsRPJ+dWGvLNPofyTF4T8cY
-	MwfSfTXljciqTdOjDEQeFrfRJUQE3TNs8dkwrTUdVlBVZ5fpJC44WZIv
-X-Gm-Gg: AZFdTZec6xQREoHkBANUa4rFKyawod1SdLy+JoYZK9e8WYvyTjJVC8XnzaCdjmhUR41
-	dcLb9V10ePRnfo7iR4hpYNnO52Up82dBAeGRC1YuHflEDvH6BmGjhkZ2PQxJRNfCP87ErG7cPR4
-	3Z0uauX5LL7JkMnN8VrM7tM1AYZE8JAqWLv8y0axNHI1EO52a/H+E7ErTR+5EL6gz08IcCNBFbG
-	Du7S3CTENYWFWsOxRNpTlvW2YnFg4dHSyxWl6d22VFu/koHp2tet1qLSrhxHAWItECdIEUbyBRO
-	8ceXVln3dU7b+3BQTaTY8l4fMbaS/lBGSivqz4HE4HC7IeoNh29PFMeguuY3tF8tlSa4CCIFokl
-	LtZIou2hBs7GdOPYPUKfLP3oSgYATxGXTWglb0FvD/iR+07a711JYSFXPgCH3lZ49aT44ZgJ4SI
-	xHoSD35GgCYIH0+gRzFR8nZVoWMxyXW8eFJJ9Gc0oULwklWsPhjSU7vXm2/MHLAbch6hhO8GgvD
-	tQJFc0U7R4nd9Hvoa5x/DWLK8fQHLylLeAaA1iF9ECVY1QbcT93xRb0DagA54gt3JUoJ6x2IUvm
-	3TxTXsqR+rvXH6jcj3D5gtpILHbxuCE=
-X-Received: by 2002:a17:90b:2804:b0:3b3:b92a:aff9 with SMTP id 98e67ed59e1d1-3b5e063ecadmr13882889a91.56.1796743328905;
-        Tue, 08 Dec 2026 07:22:08 -0800 (PST)
-Received: from cryptic.lan ([2001:569:7077:be00:9ec1:8c50:6c3c:d1d2])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f821229sm2396735a91.2.2026.12.08.07.22.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 07:22:08 -0800 (PST)
-From: Allen Pais <allen.lkml@gmail.com>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Allen Pais <allen.lkml@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	dmaengine@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Frank Li <Frank.Li@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JF3diF+G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49C8B1F0092B;
+	Tue,  8 Dec 2026 15:31:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796743914;
+	bh=dBXrwOsiFinPDQjHLxdAsuFrMkK6uSPKpXupWQffCuQ=;
+	h=From:To:Cc:Subject:Date;
+	b=JF3diF+GfqBfj/bB6TjsWSzL2Sbsj49hgf6rNaS7egrC9+pApE5tGtP/j8H2Qujn4
+	 hmEK4BnUNy4JYDN8YqzY0074sRAJH1tXSys5Y0CyPU2QGF/pAzZI8apgRCumtAlKYH
+	 Lsw97wG1LE201g4cZfmcvRZ68q8ts5LY/mxFlLgfidcswAF1mDSkjs5h9/0fJ/EitM
+	 mQ3sLDQqYvBbuXq6QkS1g+K9gRxV8WLxHUUQlNESmro12wsiV7M4sFZ0xFnAY0NIWo
+	 +HQSMHqVnuFGxKzhhTy/65Kri8o4GNONOpcO605Sc6oepQ+AEPhVITB7gWTcAZU6F/
+	 rxtoItAEbF9PQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20=28The=20Capable=20Hub=29?= <u.kleine-koenig@baylibre.com>,
+	"Vineetha G. Jaya Kumaran" <vineetha.g.jaya.kumaran@intel.com>,
+	Alexander Sverdlin <alex@sverdlin.org>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Andy Shevchenko <andy.shevchenko@gmail.com>,
+	Antonio Borneo <antonio.borneo@foss.st.com>,
+	Dmitry Osipenko <digetx@gmail.com>,
+	Dong Aisheng <aisheng.dong@nxp.com>,
+	Fabien Dessenne <fabien.dessenne@foss.st.com>,
 	Fabio Estevam <festevam@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Gary Bisson <gary.bisson@boundarydevices.com>,
+	Gregory Bean <gbean@codeaurora.org>,
+	Haojian Zhuang <haojian.zhuang@linaro.org>,
+	Husaini Zulkifli <muhammad.husaini.zulkifli@intel.com>,
 	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v5 14/30] dmaengine: mxs-dma: use dmaengine BH scheduling
-Date: Tue,  8 Dec 2026 07:19:31 -0800
-Message-ID: <c80122efcf0da16b2941db350ee52a94874728fe.1796741956.git.allen.lkml@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1796741955.git.allen.lkml@gmail.com>
-References: <cover.1796741955.git.allen.lkml@gmail.com>
+	Jacky Bai <ping.bai@nxp.com>,
+	Jacky Huang <ychuang3@nuvoton.com>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-gpio@vger.kernel.org,
+	linux-omap@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-tegra@vger.kernel.org,
+	Lokesh Vutla <lokeshvutla@ti.com>,
+	Mark Gross <mgross@linux.intel.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Nishanth Menon <nm@ti.com>,
+	NXP S32 Linux Team <s32@nxp.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Shan-Chun Hung <schung@nuvoton.com>,
+	Shawn Guo <shawn.guo@linaro.org>,
+	Sowjanya D <lakshmi.sowjanya.d@intel.com>,
+	Sowjanya Komatineni <skomatineni@nvidia.com>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Tony Lindgren <tony@atomide.com>,
+	Vijayakannan Ayyathurai <vijayakannan.ayyathurai@intel.com>
+Subject: [PATCH v2 00/11] pinctrl: Fix 11 critical and high bugs across pinctrl drivers (batch 3)
+Date: Tue,  8 Dec 2026 15:30:14 +0000
+Message-ID: <20261208153145.1241156-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -106,62 +97,92 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replace the per-channel tasklet with the shared dmaengine BH helper.
-The handler continues to run in softirq context while dmaengine owns
-the common scheduling and teardown mechanism.
+These issues were reported by Sashiko.
 
-Signed-off-by: Allen Pais <allen.lkml@gmail.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
----
- drivers/dma/mxs-dma.c | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+v1 => v2:
+ - Rebase onto next-20261207
+ - Drop pinctrl: sunxi patch to avoid conflicting with Yang Siyuan's earlier in-flight submission
+ - Rework pinctrl: imx group parse error handling to preserve non-fatal malformed DT behaviour while preventing uninitialised group_desc insertion
+ - Clarify why pinctrl: stm32 must retain pctl->irqmux_lock with hwspin_lock_timeout_in_atomic()
+ - Collect Reviewed-by tags from Antonio Borneo, Bartosz Golaszewski, Frank Li, Ju Nan, and Neil Armstrong
 
-diff --git a/drivers/dma/mxs-dma.c b/drivers/dma/mxs-dma.c
-index 7acb3d29dad30..149ac402f7b4b 100644
---- a/drivers/dma/mxs-dma.c
-+++ b/drivers/dma/mxs-dma.c
-@@ -109,7 +109,6 @@ struct mxs_dma_chan {
- 	struct mxs_dma_engine		*mxs_dma;
- 	struct dma_chan			chan;
- 	struct dma_async_tx_descriptor	desc;
--	struct tasklet_struct		tasklet;
- 	unsigned int			chan_irq;
- 	struct mxs_dma_ccw		*ccw;
- 	dma_addr_t			ccw_phys;
-@@ -300,9 +299,9 @@ static dma_cookie_t mxs_dma_tx_submit(struct dma_async_tx_descriptor *tx)
- 	return dma_cookie_assign(tx);
- }
- 
--static void mxs_dma_tasklet(struct tasklet_struct *t)
-+static void mxs_dma_tasklet(struct dma_chan *chan)
- {
--	struct mxs_dma_chan *mxs_chan = from_tasklet(mxs_chan, t, tasklet);
-+	struct mxs_dma_chan *mxs_chan = to_mxs_dma_chan(chan);
- 
- 	dmaengine_desc_get_callback_invoke(&mxs_chan->desc, NULL);
- }
-@@ -386,8 +385,8 @@ static irqreturn_t mxs_dma_int_handler(int irq, void *dev_id)
- 		dma_cookie_complete(&mxs_chan->desc);
- 	}
- 
--	/* schedule tasklet on this channel */
--	tasklet_schedule(&mxs_chan->tasklet);
-+	/* schedule BH on this channel */
-+	dmaengine_schedule_bh(&mxs_chan->chan);
- 
- 	return IRQ_HANDLED;
- }
-@@ -781,7 +780,7 @@ static int mxs_dma_probe(struct platform_device *pdev)
- 		mxs_chan->chan.device = &mxs_dma->dma_device;
- 		dma_cookie_init(&mxs_chan->chan);
- 
--		tasklet_setup(&mxs_chan->tasklet, mxs_dma_tasklet);
-+		dmaengine_init_bh(&mxs_chan->chan, mxs_dma_tasklet);
- 
- 
- 		/* Add the channel to mxs_chan list */
+Cc: "Uwe Kleine-König (The Capable Hub)" <u.kleine-koenig@baylibre.com>
+Cc: "Vineetha G. Jaya Kumaran" <vineetha.g.jaya.kumaran@intel.com>
+Cc: Alexander Sverdlin <alex@sverdlin.org>
+Cc: Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: Andy Shevchenko <andy.shevchenko@gmail.com>
+Cc: Antonio Borneo <antonio.borneo@foss.st.com>
+Cc: Dmitry Osipenko <digetx@gmail.com>
+Cc: Dong Aisheng <aisheng.dong@nxp.com>
+Cc: Fabien Dessenne <fabien.dessenne@foss.st.com>
+Cc: Fabio Estevam <festevam@gmail.com>
+Cc: Frank Li <Frank.Li@nxp.com>
+Cc: Gary Bisson <gary.bisson@boundarydevices.com>
+Cc: Gregory Bean <gbean@codeaurora.org>
+Cc: Haojian Zhuang <haojian.zhuang@linaro.org>
+Cc: Husaini Zulkifli <muhammad.husaini.zulkifli@intel.com>
+Cc: imx@lists.linux.dev
+Cc: Jacky Bai <ping.bai@nxp.com>
+Cc: Jacky Huang <ychuang3@nuvoton.com>
+Cc: Jonathan Hunter <jonathanh@nvidia.com>
+Cc: Kees Cook <kees+treewide@kernel.org>
+Cc: Linus Walleij <linusw@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-gpio@vger.kernel.org
+Cc: linux-omap@vger.kernel.org
+Cc: linux-stm32@st-md-mailman.stormreply.com
+Cc: linux-tegra@vger.kernel.org
+Cc: Lokesh Vutla <lokeshvutla@ti.com>
+Cc: Mark Gross <mgross@linux.intel.com>
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Nishanth Menon <nm@ti.com>
+Cc: NXP S32 Linux Team <s32@nxp.com>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>
+Cc: Rob Herring <robh@kernel.org>
+Cc: Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Shan-Chun Hung <schung@nuvoton.com>
+Cc: Shawn Guo <shawn.guo@linaro.org>
+Cc: Sowjanya D <lakshmi.sowjanya.d@intel.com>
+Cc: Sowjanya Komatineni <skomatineni@nvidia.com>
+Cc: Thierry Reding <thierry.reding@kernel.org>
+Cc: Tony Lindgren <tony@atomide.com>
+Cc: Vijayakannan Ayyathurai <vijayakannan.ayyathurai@intel.com>
+
+Lee Jones (11):
+  pinctrl: stm32: Validate npins against STM32_GPIO_PINS_PER_BANK
+  pinctrl: imx: Validate pin_id in imx_pinctrl_parse_pin_mmio()
+  pinctrl: single: Protect group and function updates with
+    pctldev->mutex
+  pinctrl: imx: Avoid inserting uninitialised pin groups on parse error
+  pinctrl: tegra: Require at least one register bank in
+    tegra_pinctrl_probe()
+  pinctrl: imx: Serialise MMIO register updates with a spinlock
+  pinctrl: nuvoton: ma35: Avoid double free of shared pin configs
+  pinctrl: keembay: Check src before calling keembay_find_free_slot()
+  pinctrl: ti: iodelay: Protect generic group addition with
+    pctldev->mutex
+  pinctrl: stm32: Protect irqmux restore with irqmux_lock and hwspinlock
+    during resume
+  pinctrl: sx150x: Register threaded IRQ after adding GPIO chip
+
+ drivers/pinctrl/freescale/pinctrl-imx.c     | 88 +++++++++++++++------
+ drivers/pinctrl/freescale/pinctrl-imx.h     |  2 +
+ drivers/pinctrl/freescale/pinctrl-imx7ulp.c |  3 +
+ drivers/pinctrl/freescale/pinctrl-imx8ulp.c |  3 +
+ drivers/pinctrl/freescale/pinctrl-vf610.c   |  3 +
+ drivers/pinctrl/nuvoton/pinctrl-ma35.c      | 21 ++++-
+ drivers/pinctrl/pinctrl-keembay.c           |  6 +-
+ drivers/pinctrl/pinctrl-single.c            | 12 +--
+ drivers/pinctrl/pinctrl-sx150x.c            | 12 +--
+ drivers/pinctrl/stm32/pinctrl-stm32.c       | 33 +++++++-
+ drivers/pinctrl/tegra/pinctrl-tegra.c       |  2 +
+ drivers/pinctrl/ti/pinctrl-ti-iodelay.c     |  7 +-
+ 12 files changed, 154 insertions(+), 38 deletions(-)
+
 -- 
-2.43.0
+2.56.1.987.g2ec0ab4260-goog
 
