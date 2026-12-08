@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796692071;
-	b=RLdrBt0O/TpPe81RFQl/ByvM3Rdul+R99EucFXnKl7RtXr/rorHtLbztAcs4Qe2ou7P6
-	 I6w4Vgo+LcDZbGbxSvQjIxlw7ocF7ilYIR1pd97ymp3H+wwEHHQDJq+zvOmC+Ao656xSl
-	 zuTFTaKRMdRygTIu2v3WRDpOv+/Fq6A8OdD1hDWi5dPmhtK7OrkM48MK4+Mb9eRYc5KLb
-	 u+SLLDJR3j9+Em2IbW1tK3laM+4CXva1/oRIwi4+PHNdFAu9nFSr1qoWQaxdhprT79aX9
-	 jZwUl6OrhBbXzzClEHq1f3Mk4C+zrey2ctREsJx9peWpXcjI0G2zjOtfSiXMOKTPsPw==
+	t=1796692143;
+	b=GM7eA1LZDB/XOF3in5DfC5olXZnUPRjuofoO6BzFQzTlVxva5QTwf1k5ILLE54BYLXQ9
+	 QoIjUDF7xlTn5pAolHgSpm9HqDHtxWKSIcn84Fs+KGV2kxNgMzPnlyT2UbNG+7f7ozPo5
+	 JnKO0f3cxIA/xndaXGYwNTMi4TDTy+25jKlpZ0NHd9fAiy8wUp0O+cd0RwS75lR7+6K+d
+	 RNcEEb6m/f1yyMchq/A2MJ8vEiyMn2AEupaZWr6l+f6r/JphjNKmX2Qkb+iQhDmxcis3T
+	 OZJnNcYlLhLT5vaw5H32V6H5IA0QZ0iRyaX9fdXOpTOtBe82rYFSpF92AIXe+LxC1dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796692071;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796692143;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=p0KtWeeQVXx31GkS1fxdPAYBzSwX5jjDNC0KIGD5W1Q=;
-	b=vQFC5KRpmSmxpoQboV6LroTTjRT2YzMCXFvDg8ZcCLB8HVCDnGnATXqkz7lzSud1q3L9
-	 9B2qvu7rnqLjbGVWmwmpJyIT5shM28lemBvutcJbIXlWlp3L9/4UT2AYoxk0OgKXU0aOn
-	 RFAC8GyhWhyXev/ZxWhEBMBQ4uY4pqLtaLjarO6UDsCO5Jvz/Re+LruqdVlUXwu7X1L/U
-	 4SBL9LQljjL9B5zL6tsc8elVduOEYbIxYU36OtGZBl+4BP6Cx9GpFBoiT5gXgfqeMa31T
-	 vfycL4MzfncjExsoCeUaH3g48EhkGNk35d3vKSsS7KVupynC/AiupVxfXNbBjVp9vqg==
+	bh=/uFWf5j+qOWWHtAlhVIbxju5NntBaq/n25ZaSgFZUds=;
+	b=tnMjEEgDvzaKGUXWcqYfJnZfRIiQrdEaiv2RMGxpOhpfPjvTXMtHysqGKvP7ejECVnGW
+	 9c9OcmyKMAtnTfReP9Cw9LKtZR0EQ5hr16vN3CwkRn7gD9gNVQY6K91Ln1UhINaz85yQh
+	 9lbVirWPoqTbX+spCbv28fArFNnYZ8OMPht7SDcMR6SEzBbImDw3gN7NaWS+JGndXVvEG
+	 KbP3KsCc/RM78IueU5T1t4qhi2U4femspZh5Sm+qb/OXYULDV7H5c+bZ+Ni5aJJZYqqH+
+	 Rn/DiKBUGwS1eZO4wwU+bX6WL7liXuYZWg5YVELLbM8NtxIaODsGCHZWqXla6TlVkqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LSgQ2Xxn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Mry/w3Er";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFA83606A31D;
-	Tue,  8 Dec 2026 01:07:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE780606A31D;
+	Tue,  8 Dec 2026 01:09:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LSgQ2Xxn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E04B1F0092B;
-	Tue,  8 Dec 2026 01:07:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mry/w3Er
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 112E61F0092B;
+	Tue,  8 Dec 2026 01:09:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796692070;
-	bh=p0KtWeeQVXx31GkS1fxdPAYBzSwX5jjDNC0KIGD5W1Q=;
+	s=k20260515; t=1796692143;
+	bh=/uFWf5j+qOWWHtAlhVIbxju5NntBaq/n25ZaSgFZUds=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LSgQ2XxnZDuhNnTBgQ1PvBjrCZs+Yt33PFLfa39VJbH8CaWPVRDKFqSpubS3BV22X
-	 FHzgjFvKDdPqjBlsC9NRC+02TE64JVh24TmopI888I30wT9KCSzkdBKrgC2J3yD2E8
-	 ezVuURAyo7/x9hstydbpijoQ8qfT66ImVBdxc1vD68g6E4o/isABsE7LSL3ioc38xH
-	 8T1SQPg+8cZRi3z7zBYimrV6lIAbWyuyUXL3keapgMRlubK26Mwk5h7yiReQVT1/z6
-	 wsWvKLuLphuIEyRZQf+Jf8P00k9HNqGoewQbomSsyJ5HAhBYYIP0+c/bpVVKmugPzl
-	 wFWAnnlAFNYYQ==
-Message-ID: <sashiko-outbox-255509@kernel.org>
+	b=Mry/w3Er69ScKdApEDUdeqKt0/uYmMjPmtd4SPN0A/oX5TQFA/hmS91tQPNIy9yXF
+	 lsOCyqmehNdZjD4HhMFRfZWZ0MV91pk6xde0dMve1RQWHwu+Efb42Z+ujpiaryhBsc
+	 s2ZXZb3lFE4VhaIhtADpOQDERZTJnbU9su9e1pwuYc58vkbAyLm5GJlN0JU0SAtHuG
+	 /SgWfG1fJVBvfuIVYk3HVKw1kS+lqY7fMOpgRA9BxZHUpQddqUCjebQ4sIbKIKY0FQ
+	 h5Mw2yBqojXyiCFS9JCSvmbP9Ps3qBQJ0cOjamosPofQ1iFameyzErYoLQFuPf+2tV
+	 wHTtybLEp1OvA==
+Message-ID: <sashiko-outbox-255512@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 02/11] media: chips-media: wave6: Add Wave6 control
- driver
+Subject: Re: [PATCH v9 04/11] media: chips-media: wave6: Add Wave6 decoder
+ firmware interface
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nas Chung" <nas.chung@chipsnmedia.com>
 Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <17d114b1eaaec96dd2fbd95941f9bce9ca4d9c06.1796632836.git.nas.chung@chipsnmedia.com>
+In-Reply-To: <a194a42985639eef254459cab29b12d0d74a5b3b.1796632836.git.nas.chung@chipsnmedia.com>
 References: <cover.1796632836.git.nas.chung@chipsnmedia.com>
- <17d114b1eaaec96dd2fbd95941f9bce9ca4d9c06.1796632836.git.nas.chung@chipsnmedia.com>
+ <a194a42985639eef254459cab29b12d0d74a5b3b.1796632836.git.nas.chung@chipsnmedia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 08 Dec 2026 01:07:49 +0000
+Date: Tue, 08 Dec 2026 01:09:02 +0000
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -61,329 +61,292 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 13 potential
+Thank you for your contribution! Sashiko AI review found 8 potential
 issues to consider:
-- [Medium] media: wave6: deadlock holding vpu->lock across core
-  register/unregister
-- [Medium] media: wave6: unaligned code buffer size leaves firmware tail
-  unmapped
-- [Medium] media: wave6: wave6_vpu_check_result() masks failures with
-  zero reason
-- [Medium] media: wave6: ignored dma_set_mask_and_coherent() return in
-  probe
-- [Medium] media: wave6: race on work_buffers_avail in
-  wave6_vpu_require_work_buffer()
-- [Medium] media: wave6: stale addr ack and WARN_ON in
-  wave6_vpu_require_work_buffer()
-- [Medium] media: wave6: wave6_vpu_probe() pre-allocates 48 MiB before
-  firmware loads
-- [Low] media: wave6: wave6_vpu_release() skips dma_unmap_phys() for
-  address 0
-- [Low] media: wave6: fixed child platform device IDs break multi-VPU
-  systems
-- [Low] media: wave6: wrong format specifier and limit logged on
-  oversized fw
-- [Low] media: wave6: log spam on -EPROBE_DEFER in
-  wave6_vpu_attach_pm_domains()
-- [Low] media: wave6: wave6_vpu_detach_pm_domains() misuses
-  pm_runtime_force_suspend()
-- [Low] media: wave6: wave6_vpu_attach_pm_domains() logs dev_err() on
-  -EPROBE_DEFER
+- [Medium] media: wave6: get_chroma_format_idc() maps
+  FORMAT_YUV444_24BIT to YUV400
+- [Medium] media: wave6: order-3 GFP_KERNEL alloc under hw_lock in
+  wave6_vpu_dec_open()
+- [Low] media: wave6: stale disp_pic_width/height in
+  wave6_vpu_dec_get_output_info()
+- [Low] media: wave6: duplicate POC branches in
+  wave6_vpu_dec_get_output_info()
+- [Low] media: wave6: unqueried W6_RET_DEC_BS_RD_PTR read in
+  wave6_vpu_dec_get_rd_ptr()
+- [Low] media: wave6: dec_output_info ctu_size bitfield truncates CTU
+  size to 0
+- [Low] media: wave6: wave6_dec_get_display_buffer() matches empty slots
+  on zero addr
+- [Low] media: wave6: signed int size in
+  wave6_vpu_dec_update_bitstream_buffer()
 --
 
-commit fc31f88919084c7e9e228446324e9fe8207eb329
+commit 5bf9eb29072dec318b3afd956399986323d78935
 Author: Nas Chung <nas.chung@chipsnmedia.com>
 
-media: chips-media: wave6: Add Wave6 control driver
+media: chips-media: wave6: Add Wave6 decoder firmware interface
 
-This commit adds the control driver for the Chips&Media Wave6 video
-codec IP, managing firmware loading, shared memory buffers, power
-domains, and child core platform devices.
+This commit adds the low-level firmware interface layer for the Wave6 video
+decoder, including MMIO register definitions, error codes, and helper
+functions for instance lifecycle, sequence initialization, frame buffer
+registration, and picture decoding.
 
-> diff --git a/drivers/media/platform/chips-media/wave6/wave6-vpu.c b/drive=
-rs/media/platform/chips-media/wave6/wave6-vpu.c
+> diff --git a/drivers/media/platform/chips-media/wave6/wave6-hw.c b/driver=
+s/media/platform/chips-media/wave6/wave6-hw.c
+> index 1c6ac5292d9a5..847ec409c3d10 100644
+> --- a/drivers/media/platform/chips-media/wave6/wave6-hw.c
+> +++ b/drivers/media/platform/chips-media/wave6/wave6-hw.c
+
+[ ... ]
+
+> +static int wave6_dec_get_display_buffer(struct vpu_instance *inst, dma_a=
+ddr_t addr)
+> +{
+> +	struct dec_info *p_dec_info =3D &inst->codec_info->dec_info;
+> +
+> +	for (int i =3D 0; i < WAVE6_MAX_FBS; i++) {
+> +		if (p_dec_info->disp_buf[i].buf_y =3D=3D addr)
+> +			return i;
+> +	}
+> +
+> +	return -1;
+> +}
+
+[Severity: Low]
+Can wave6_dec_get_display_buffer() return an empty slot when addr is 0?
+
+wave6_dec_set_display_buffer() and wave6_dec_remove_display_buffer() use
+buf_y =3D=3D 0 as the empty-slot sentinel.  If W6_RET_DEC_DECODED_ADDR or
+W6_RET_DEC_DISPLAY_ADDR is 0 while its flag is set (for example on a decode
+error), this matches the first unused slot instead of returning -1 and
+overwrites or reads stale metadata in dec_out_info[].  Returning -1 when
+!addr avoids the collision.
+
+[ ... ]
+
+> +	case FORMAT_444:
+> +	case FORMAT_444_P10_16BIT_MSB:
+> +	case FORMAT_444_P10_16BIT_LSB:
+> +	case FORMAT_444_P10_32BIT_MSB:
+> +	case FORMAT_444_P10_32BIT_LSB:
+> +		return C_FMT_IDC_YUV444;
+> +	case FORMAT_400:
+> +	case FORMAT_400_P10_16BIT_MSB:
+> +	case FORMAT_400_P10_16BIT_LSB:
+> +	case FORMAT_400_P10_32BIT_MSB:
+> +	case FORMAT_400_P10_32BIT_LSB:
+> +	case FORMAT_YUV444_24BIT:
+> +		return C_FMT_IDC_YUV400;
+
+[Severity: Medium]
+Should FORMAT_YUV444_24BIT return C_FMT_IDC_YUV444 instead of
+C_FMT_IDC_YUV400?
+
+In commit "media: chips-media: wave6: Add Wave6 m2m encoder", V4L2_PIX_FMT_=
+NV24
+and V4L2_PIX_FMT_NV42 both use FORMAT_YUV444_24BIT.  In commit "media:
+chips-media: wave6: Add Wave6 encoder firmware interface",
+wave6_gen_enc_pic_reg() relies on get_chroma_format_idc() returning
+C_FMT_IDC_YUV444 to double stride_c when downsampling to 4:2:0 and to progr=
+am
+ENC_PIC_SRC_FMT_C_FMT_IDC.
+
+Returning C_FMT_IDC_YUV400 skips that stride_c adjustment and programs the
+source chroma format as monochrome unless the firmware specifically expects
+C_FMT_IDC_YUV400 for this format.
+
+[ ... ]
+
+> +	if (inst->std =3D=3D W_HEVC_DEC) {
+> +		info->decoded_poc =3D -1;
+> +		info->display_poc =3D -1;
+> +		if (decoded_idx >=3D 0)
+> +			info->decoded_poc =3D vpu_read_reg_relaxed(inst->dev, W6_RET_DEC_PIC_=
+POC);
+> +	} else if (inst->std =3D=3D W_AVC_DEC) {
+> +		info->decoded_poc =3D -1;
+> +		info->display_poc =3D -1;
+> +		if (decoded_idx >=3D 0)
+> +			info->decoded_poc =3D vpu_read_reg_relaxed(inst->dev, W6_RET_DEC_PIC_=
+POC);
+> +	}
+
+[Severity: Low]
+This isn't a bug, but both branches here are identical and can be combined
+into a single check for W_HEVC_DEC or W_AVC_DEC.
+
+[ ... ]
+
+> +	if (decoded_idx >=3D 0 && decoded_idx < WAVE6_MAX_FBS)
+> +		p_dec_info->dec_out_info[decoded_idx].decoded_poc =3D info->decoded_po=
+c;
+> +
+> +	if (disp_idx >=3D 0 && disp_idx < WAVE6_MAX_FBS) {
+> +		info->display_poc =3D p_dec_info->dec_out_info[disp_idx].decoded_poc;
+> +		info->disp_pic_width =3D p_dec_info->dec_out_info[disp_idx].dec_pic_wi=
+dth;
+> +		info->disp_pic_height =3D p_dec_info->dec_out_info[disp_idx].dec_pic_h=
+eight;
+> +	}
+> +
+> +	info->sequence_no =3D p_dec_info->seq_info.sequence_no;
+> +	if (decoded_idx >=3D 0 && decoded_idx < WAVE6_MAX_FBS)
+> +		p_dec_info->dec_out_info[decoded_idx] =3D *info;
+
+[Severity: Low]
+Are info->disp_pic_width and info->disp_pic_height stale when disp_idx equa=
+ls
+decoded_idx?
+
+When a frame is decoded and displayed immediately (such as an initial IDR or
+zero-reorder stream), p_dec_info->dec_out_info[decoded_idx] only has
+decoded_poc updated before disp_idx is read, so dec_pic_width and
+dec_pic_height are still 0 or left over from a prior frame.  Those values a=
+re
+then copied into info and cached back into dec_out_info[decoded_idx].
+
+In addition, wave6_vpu_dec_reset_frame_buffer_info() clears disp_buf[] with=
+out
+clearing dec_out_info[], leaving stale dimensions across resolution changes.
+
+> diff --git a/drivers/media/platform/chips-media/wave6/wave6-vpuapi.c b/dr=
+ivers/media/platform/chips-media/wave6/wave6-vpuapi.c
 > new file mode 100644
-> index 0000000000000..2466507b4986c
+> index 0000000000000..e5e67a0a42afc
 > --- /dev/null
-> +++ b/drivers/media/platform/chips-media/wave6/wave6-vpu.c
+> +++ b/drivers/media/platform/chips-media/wave6/wave6-vpuapi.c
 
 [ ... ]
 
-> +static int wave6_vpu_check_result(void __iomem *core_base)
+> +int wave6_vpu_dec_open(struct vpu_instance *inst, struct dec_open_param =
+*pop)
 > +{
-> +	if (wave6_vdi_readl(core_base, W6_RET_SUCCESS))
-> +		return 0;
+> +	struct vpu_core_device *core =3D inst->dev;
+> +	struct dec_info *p_dec_info;
+> +	int ret;
 > +
-> +	return wave6_vdi_readl(core_base, W6_RET_FAIL_REASON);
+> +	guard(mutex)(&core->hw_lock);
+> +
+> +	if (!wave6_vpu_is_init(core))
+> +		return -ENODEV;
+> +
+> +	inst->codec_info =3D kzalloc_obj(*inst->codec_info);
+> +	if (!inst->codec_info)
+> +		return -ENOMEM;
+
+[Severity: Medium]
+Can this kzalloc_obj() under core->hw_lock stall active streams and the
+threaded IRQ handler?
+
+Because struct dec_info embeds dec_out_info[WAVE6_MAX_FBS] (31 full 616-byte
+struct dec_output_info entries), sizeof(*inst->codec_info) is around 20 KB =
+on
+64-bit platforms, requiring an order-3 physically contiguous GFP_KERNEL
+allocation.  Under memory pressure or fragmentation, direct reclaim and
+compaction while holding core->hw_lock blocks all active instances on that
+core as well as wave6_vpu_core_irq_thread(), risking frame drops and watchd=
+og
+timeouts.
+
+Only decoded_poc, dec_pic_width, and dec_pic_height are ever read back from
+dec_out_info[], so storing just those fields per slot or allocating outside
+core->hw_lock avoids both the order-3 allocation and holding the lock across
+reclaim.
+
+[ ... ]
+
+> +void wave6_vpu_dec_get_bitstream_buffer(struct vpu_instance *inst,
+> +					dma_addr_t *p_rd_ptr,
+> +					dma_addr_t *p_wr_ptr)
+> +{
+> +	struct dec_info *p_dec_info =3D &inst->codec_info->dec_info;
+> +	dma_addr_t rd_ptr;
+> +	dma_addr_t wr_ptr;
+> +
+> +	guard(mutex)(&inst->dev->hw_lock);
+> +
+> +	rd_ptr =3D wave6_vpu_dec_get_rd_ptr(inst);
+> +	wr_ptr =3D p_dec_info->stream_wr_ptr;
+> +
+> +	if (p_rd_ptr)
+> +		*p_rd_ptr =3D rd_ptr;
+> +	if (p_wr_ptr)
+> +		*p_wr_ptr =3D wr_ptr;
 > +}
 
-[Severity: Medium]
-What happens if W6_RET_SUCCESS is 0 and W6_RET_FAIL_REASON also reads 0?
+[Severity: Low]
+Could wave6_vpu_dec_get_bitstream_buffer() return clobbered register data in
+*p_rd_ptr?
 
-All four callers (wave6_vpu_init_work_buf(), wave6_vpu_init_vpu(),
-wave6_vpu_sleep(), and wave6_vpu_wakeup()) check if (ret) and treat 0 as
-success, so a failure with a zero reason (or zeroed MMIO reads after a
-clock/reset fault) silently advances vpu->state and desynchronizes it
-from the hardware.  Returning -EIO whenever W6_RET_SUCCESS is 0 would
-avoid masking those failures.
+wave6_vpu_dec_get_rd_ptr() reads W6_RET_DEC_BS_RD_PTR (offset 0x30C) direct=
+ly
+without issuing a W6_QUERY_OPT_GET_RESULT query for inst.  Offset 0x30C is
+shared with other commands and instances (such as W6_CMD_DEC_SET_DISP_Y_BASE
+and W6_CMD_DEC_PIC_SEC_AXI), so calling this outside a GET_RESULT query
+returns unrelated register contents.
 
-> +static u32 wave6_vpu_get_code_buf_size(struct wave6_vpu_device *vpu)
+Similarly, wave6_vpu_dec_complete_seq_init() still calls
+wave6_vpu_dec_get_rd_ptr() and overwrites p_dec_info->seq_info even when
+wave6_vpu_dec_get_seq_info() fails before completing the query.
+
+> +
+> +int wave6_vpu_dec_update_bitstream_buffer(struct vpu_instance *inst, int=
+ size)
 > +{
-> +	return min(vpu->code_buf.size, W6_MAX_CODE_BUF_SIZE);
-> +}
+> +	struct dec_info *p_dec_info =3D &inst->codec_info->dec_info;
+> +	dma_addr_t wr_ptr;
+> +	dma_addr_t rd_ptr;
 > +
-> +static void wave6_vpu_remap_code_buf(struct wave6_vpu_device *vpu)
-> +{
-> +	dma_addr_t code_base =3D vpu->code_buf.dma_addr;
-> +	u32 reg_val;
+> +	wr_ptr =3D p_dec_info->stream_wr_ptr;
+> +	rd_ptr =3D p_dec_info->stream_rd_ptr;
 > +
-> +	for (u32 i =3D 0; i < wave6_vpu_get_code_buf_size(vpu) / W6_MAX_REMAP_P=
-AGE_SIZE; i++) {
-
-[Severity: Medium]
-Can wave6_vpu_remap_code_buf() leave the tail of the firmware unmapped
-when the reserved memory region is not a multiple of 1 MiB?
-
-wave6_vpu_init_firmware() validates fw->size + W6_EXTRA_CODE_BUF_SIZE
-against the unaligned wave6_vpu_get_code_buf_size(vpu), while this loop
-truncates the count by integer division with W6_MAX_REMAP_PAGE_SIZE.
-Rounding down in wave6_vpu_get_code_buf_size() (or remapping the partial
-trailing page) keeps validation and remapping consistent.
-
-In addition, wave6_vpu_init_firmware() does not reject an empty firmware
-file (fw->size =3D=3D 0), which would create child cores and boot from
-uninitialized reserved memory.
-
-[ ... ]
-
-> +void wave6_vpu_require_work_buffer(struct wave6_vpu_device *vpu,
-> +				   void __iomem *core_base)
-> +{
-> +	struct vpu_buf *vb;
-> +	u32 size;
+> +	if (size > 0) {
+> +		if (wr_ptr < rd_ptr && rd_ptr <=3D wr_ptr + size)
+> +			return -EINVAL;
 > +
-> +	size =3D wave6_vdi_readl(core_base, W6_CMD_SET_WORK_BUF_SIZE);
-> +	if (!size)
-> +		return;
+> +		wr_ptr +=3D size;
 > +
-> +	if (WARN_ON(size > W637DEC_WORKBUF_SIZE_FOR_CQ))
-> +		goto exit;
+> +		p_dec_info->stream_wr_ptr =3D wr_ptr;
+> +		p_dec_info->stream_rd_ptr =3D rd_ptr;
+> +	}
 > +
-> +	if (WARN_ON(vpu->work_buffers_avail =3D=3D 0))
-> +		goto exit;
+> +	p_dec_info->stream_end =3D size =3D=3D 0;
 > +
-> +	vpu->work_buffers_avail--;
-> +	vb =3D &vpu->work_buffers[vpu->work_buffers_avail];
-
-[Severity: Medium]
-Is vpu->work_buffers_avail safe against concurrent hardirq calls from
-multiple child cores?
-
-wave6_vpu_create_cores() registers up to four independent core devices
-sharing one struct wave6_vpu_device, and each core calls this function
-from its own IRQ handler without a spinlock or atomic operation.  Two
-concurrent requests can hand out the same work buffer twice, or both
-pass the zero check when work_buffers_avail is 1 and underflow it to
-0xffffffff, reading out of bounds from vpu->work_buffers[].
-
-> +	wave6_vdi_writel(core_base, W6_CMD_SET_WORK_BUF_ADDR, vb->daddr);
-> +
-> +exit:
-> +	wave6_vdi_writel(core_base, W6_CMD_SET_WORK_BUF_SIZE, SET_WORK_BUF_SIZE=
-_ACK);
+> +	return 0;
 > +}
 
-[Severity: Medium]
-Does jumping to exit on error acknowledge the work buffer request with a
-stale DMA address left in W6_CMD_SET_WORK_BUF_ADDR?
+[Severity: Low]
+Should the size parameter be unsigned (such as size_t or u32) instead of in=
+t?
 
-Because wave6_vpu_allocate_work_buffers() treats partial or complete
-allocation failure as non-fatal and nothing caps active instances to
-work_buffers_alloc, userspace can reach vpu->work_buffers_avail =3D=3D 0
-during normal operation.  That triggers WARN_ON() in hardirq context
-(panicking systems with panic_on_warn=3D1) and hands the previously
-written DMA address back to the firmware.  Clearing
-W6_CMD_SET_WORK_BUF_ADDR on error and using dev_err_ratelimited()
-instead of WARN_ON() would avoid both problems.
+Because wave6_update_pix_fmt() does not cap plane_fmt[0].sizeimage for
+compressed OUTPUT formats, an unsigned payload larger than INT_MAX passed
+from wave6_handle_bitstream_buffer() wraps to a negative size here.  That
+skips advancing stream_wr_ptr, clears stream_end, and silently returns 0 so
+firmware receives an empty range.
+
+> diff --git a/drivers/media/platform/chips-media/wave6/wave6-vpuapi.h b/dr=
+ivers/media/platform/chips-media/wave6/wave6-vpuapi.h
+> index ea3ebdbb69eb3..d01b714f572bc 100644
+> --- a/drivers/media/platform/chips-media/wave6/wave6-vpuapi.h
+> +++ b/drivers/media/platform/chips-media/wave6/wave6-vpuapi.h
 
 [ ... ]
 
-> +		info.name =3D WAVE6_VPU_CORE_PLATFORM_DRIVER_NAME;
-> +		info.id =3D num_cores;
+> +	u32 release_disp_frame_num: 5;
+> +	u32 disp_frame_num: 5;
+> +	u32 ctu_size: 2;
 
 [Severity: Low]
-Will fixed 0-based platform device IDs collide on systems with more than
-one Wave6 VPU controller?
+Does the 2-bit ctu_size bitfield unconditionally truncate info->ctu_size to=
+ 0?
 
-Platform device names share a global namespace on platform_bus_type, so
-a second controller's child cores would fail registration with -EEXIST.
-Using PLATFORM_DEVID_AUTO avoids the collision.
-
-[ ... ]
-
-> +static void wave6_vpu_release(void *data)
-> +{
-> +	struct wave6_vpu_device *vpu =3D data;
-> +
-> +	guard(mutex)(&vpu->lock);
-> +
-> +	wave6_vpu_destroy_cores(vpu);
-
-[Severity: Medium]
-Can holding vpu->lock across wave6_vpu_destroy_cores() cause an ABBA
-deadlock with child core power management?
-
-platform_device_unregister() acquires device_lock(core_dev) and calls
-pm_runtime_get_sync()/pm_runtime_put_sync() on each child core, while
-child runtime PM and system sleep callbacks acquire vpu->lock via
-wave6_vpu_get() and wave6_vpu_put():
-
-CPU0                              CPU1
-----                              ----
-lock(&vpu->lock)
-                                  lock(device_lock(core_dev))
-lock(device_lock(core_dev))
-                                  lock(&vpu->lock)
-
- *** DEADLOCK ***
-
-CPU0: wave6_vpu_release() -> wave6_vpu_destroy_cores() ->
-      platform_device_unregister() -> __device_release_driver()
-CPU1: device_suspend() -> wave6_vpu_core_suspend() ->
-      pm_runtime_force_suspend() -> wave6_vpu_put()
-
-wave6_vpu_init_firmware() similarly holds vpu->lock across
-wave6_vpu_create_cores().  Since wave6_vpu_remove() waits for
-vpu->fw_done before devres invokes wave6_vpu_release(), neither
-registration nor unregistration needs vpu->lock held.
-
-[ ... ]
-
-> +	if (vpu->code_buf.dma_addr)
-> +		dma_unmap_phys(vpu->dev,
-> +			       vpu->code_buf.dma_addr,
-> +			       vpu->code_buf.size,
-> +			       DMA_BIDIRECTIONAL,
-> +			       DMA_ATTR_SKIP_CPU_SYNC);
-
-[Severity: Low]
-Could this skip dma_unmap_phys() if dma_map_phys() validly returns DMA
-address 0?
-
-0 is a valid dma_addr_t value; checking vpu->code_buf.vaddr (as done for
-vpu->sram_buf.vaddr above) or unmapping unconditionally avoids leaking
-the mapping.
-
-[ ... ]
-
-> +	if (fw->size + W6_EXTRA_CODE_BUF_SIZE > wave6_vpu_get_code_buf_size(vpu=
-)) {
-> +		dev_err(vpu->dev, "firmware size (%zd > %zd) is too big\n",
-> +			fw->size, vpu->code_buf.size);
-> +		return;
-> +	}
-
-[Severity: Low]
-Should this log use %zu for unsigned size_t arguments and print the
-values actually compared in the condition?
-
-Because W6_EXTRA_CODE_BUF_SIZE and the W6_MAX_CODE_BUF_SIZE cap are
-omitted from the message, it can print a smaller number on the left than
-on the right.
-
-[ ... ]
-
-> +static void wave6_vpu_detach_pm_domains(void *data)
-> +{
-> +	struct wave6_vpu_device *vpu =3D data;
-> +
-> +	if (!vpu->num_pm_domains)
-> +		return;
-> +
-> +	for (int i =3D 0; i < vpu->num_pm_domains; i++) {
-> +		struct device *pd_dev =3D vpu->pd_list->pd_devs[i];
-> +
-> +		if (!IS_ERR_OR_NULL(pd_dev) && !pm_runtime_suspended(pd_dev))
-> +			pm_runtime_force_suspend(pd_dev);
-> +	}
-> +
-> +	dev_pm_domain_detach_list(vpu->pd_list);
-
-[Severity: Low]
-Is pm_runtime_force_suspend() appropriate here during driver teardown?
-
-pm_runtime_force_suspend() is intended for system-wide sleep transitions
-paired with pm_runtime_force_resume(), and genpd_dev_pm_detach() already
-disables runtime PM on virtual genpd devices before unregistering them.
-Using devm_pm_domain_attach_list() in wave6_vpu_attach_pm_domains()
-would remove both this call and the custom devm action.
-
-[ ... ]
-
-> +	if (vpu->num_pm_domains < 0) {
-> +		dev_err(vpu->dev, "No power domains defined for vpu node\n");
-> +		return vpu->num_pm_domains;
-> +	}
-
-[Severity: Low]
-Does logging dev_err() here duplicate the error already printed by
-dev_err_probe() in wave6_vpu_probe()?
-
-The same applies to the dev_pm_domain_attach_list() error path below,
-which also logs on -EPROBE_DEFER.
-
-[ ... ]
-
-> +	ret =3D dev_pm_domain_attach_list(vpu->dev, NULL, &vpu->pd_list);
-> +	if (ret < 0) {
-> +		dev_err(vpu->dev, "Can't attach pm domains, ret =3D %d\n", ret);
-> +		return ret;
-> +	}
-
-[Severity: Low]
-Can dev_pm_domain_attach_list() return -EPROBE_DEFER when a power domain
-provider has not probed yet?
-
-Logging dev_err() here produces spurious error messages during normal
-deferred probing and defeats dev_err_probe() in wave6_vpu_probe().
-
-[ ... ]
-
-> +	dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(32));
-
-[Severity: Medium]
-Should wave6_vpu_probe() check the return value of
-dma_set_mask_and_coherent()?
-
-Every DMA address register in this driver is 32 bits wide and written
-with wave6_vdi_writel(), so continuing if setting the 32-bit mask fails
-risks silently truncating DMA addresses above 4 GiB.
-
-[ ... ]
-
-> +	wave6_vpu_allocate_work_buffers(vpu);
-> +
-> +	init_completion(&vpu->fw_done);
-> +	ret =3D firmware_request_nowait_nowarn(THIS_MODULE,
-> +					     vpu->res->fw_name,
-> +					     &pdev->dev,
-> +					     GFP_KERNEL,
-> +					     vpu,
-> +					     wave6_vpu_load_firmware);
-
-[Severity: Medium]
-Does calling wave6_vpu_allocate_work_buffers() here permanently pin
-48 MiB of coherent DMA memory even when firmware fails to load or the
-VPU is never used?
-
-Because wave6_vpu_probe() returns 0 before asynchronous firmware loading
-runs, any failure in wave6_vpu_init_firmware() leaves the 32 x 1.5 MiB
-work buffers allocated until driver removal (and suppress_bind_attrs is
-true).  Deferring allocation until first cold boot in
-wave6_vpu_init_vpu() (or at least after firmware validation succeeds,
-freeing on core creation failure) would avoid pinning that memory
-unnecessarily.
+DEC_PIC_TYPE_CTU_SIZE() in wave6-regdefine.h shifts 16 left by a 2-bit fiel=
+d,
+producing 16, 32, 64, or 128, all of which have 0 in their low 2 bits.
+Assigning that value to ctu_size in wave6_vpu_dec_get_output_info() always
+stores 0.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796632836.gi=
-t.nas.chung@chipsnmedia.com?part=3D2
+t.nas.chung@chipsnmedia.com?part=3D4
