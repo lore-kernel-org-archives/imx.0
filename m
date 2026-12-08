@@ -1,57 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796740827;
-	b=MaRiyiyJwAJ7nc3MQM8UmrLwrTKsLETwIuRSP+xZjQn2PQaqB0Inh2ZD1Bp4KYNaEb8s
-	 p8ZLzCE6n7yJE6dzgo1a+Ea253M5aaGuOpt8ef8WQk4nAf7sIYQjK37FdbxYpgovfYe5U
-	 DsEuoOYhxh0FYkpI4ieNcl1V/UutGt5Hw4rI3djo4T8UHQ82OKwjFhVvH3+vZ1w/h88QS
-	 jBfmZmdJKCLe6QJGjgO1k7HUlM0v5odZMhh9ZFEWuwBs2nHk/dMNO+WeY0msupPsjF/HY
-	 gAZ9hJMbjt838aUe7K1na8Br+P+6O7xwFADKDjS5fgoVwd041W4z4zSF0HJfhc60Cfw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796740827;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=u/FOJ3wQbCeaJzeG4QkaZHok4GtE87xd5UbtjEkwSrs=;
-	b=QHyt7ZqmrEyl7v5OuFB36NH2SKVs9+1sYw5EEcKPCDjl8FG0UN8qWpEji18rHvQ4XZN+
-	 rg9waRlgxm07ZEv5flBEhwF4iTLhSsYcxh7iW3ycdHhIcue4l43K0UYdA5kM94PbV5l4c
-	 ce7nEbQc/XS3q/P7oscHwsaOHxh9fIEaUr7fQXjQ+wXnfi/wa1kBTyZRlMltcwdrDSn5K
-	 R6IZkWyfpfBQjTqi5286Gjp3ZzKL8wxybguchAte+lO3nL3DR8tR5j+W+EtHTbaMCy3Fr
-	 UxsiQnNKHm8/HZY9GRuCAB2HcJIPjmP9hvzRgsoPkuRKZISM/5vFSYPFpa1ssNeJRyg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q5oNTqrr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.55
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796741877;
+	b=uCU/cuk+PS4Az5otme8waEByXnRZlocU8T+2KU/qGs2kJjW6YCzHbSGEwhXCjSZKDyKs
+	 mr3qbyA2EvvscElr1VbVEc+vXzVNYLLwlTTCzOVz/U+DNdcv24dFtU0X6cIQR4/nvGgSQ
+	 lR9T5G2WgtB6v9bPnrtVHS4sRzXAM8JaSWVJsIg43m/nXX0/VggumugMIokmM1aSsou42
+	 pYnNqPtUwgDOOUTmsqgspF/hRuLFmFcB0V0jRRM2sVr7TUOLuXq6GqJuQYcxW8bA57DIX
+	 a28V8VGbKBXs+kO54q303e0+8tqqPqd0CJJSbRb0ucIthdhrxz9Dg3uGOcDxTfm5X5g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741877;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=rKEydtGSrkZ6WWz87J9ErHpXyzpaFxB+mV/BqPiEp5U=;
+	b=ithyg2YfjOrDM2mVARYLwe6SziFsGR5LJcPT03aW/iWdUT4Gw+81MYa3Qj33/83wYVPl
+	 hUnd9AgG9WgkRPk4jdtsyKH6vUYQjN22wvpIUbbzdgHwkmxF15iVTjd131irJk4iE09xQ
+	 dNj2G+GjNsAOS4411ZZdiIju740tMlKNK+1r/6irM9/dBAhVcWoPdCzbMlDIh6Bvj5wz9
+	 WM8csEhaWFsUdUbQC4f5wY78SVAC2/ywwG8lky9mHPmMFpWBce0Ymqylrab69CXHuH7Qp
+	 yf1U70FFanjKyrslxgGl/ocl1hyrjTjnfLKE2l00au/qn1brJ9fYm3Sx91Wr+CPMbnQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=GZ36AXae;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.55
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013055.outbound.protection.outlook.com [40.107.162.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 760F0606A32D;
-	Tue,  8 Dec 2026 14:40:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC9D560A262D
+	for <imx@lists.linux.dev>; Tue,  8 Dec 2026 14:57:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC9D560A262D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q5oNTqrr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F61C1F0092B;
-	Tue,  8 Dec 2026 14:40:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796740827;
-	bh=u/FOJ3wQbCeaJzeG4QkaZHok4GtE87xd5UbtjEkwSrs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Q5oNTqrrCWIvnhbErAVnQrlARYU+bjZL67hPW28v57fPdTXqxxPTazHqM4EivAXFF
-	 ugaN0mY5EPLBjGmmOaZZIt0aEaYkDuvnlcamQQqJiI4B5L471GIHtxe7zEVzex5G4F
-	 oxe3VHnrdMBeM5AKRMzutnwWrb1NIO0yuoQccZ2RygKaoumbXDPkBNEkkZ5r8h6Fow
-	 8F+5gRk3UB2ocvVDY6On2AG3GyCUC9JSwKVzfnR2q8SXWqWZSkih3//xKGOo46vF9e
-	 OgDOpoM1a/KW84j1c+U1ktiV55DN2fmrw6Bfsrxz9MZWEIW+iQrhcwCNGiPxdkhL3z
-	 1KCu2oNzsAgfg==
-Message-ID: <sashiko-outbox-256770@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] ARM: dts: imx6qdl-icore: fix 'clocks' /
- 'clock-names' mismatch
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Roland Hieber" <rhi@pengutronix.de>
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261207-dts-imx6qdl-icore-v1-1-60c8aebe9891@pengutronix.de>
-References: <20261207-dts-imx6qdl-icore-v1-0-60c8aebe9891@pengutronix.de>
- <20261207-dts-imx6qdl-icore-v1-1-60c8aebe9891@pengutronix.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=GZ36AXae
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ysEEe0rhMycqXLCg2uNRKM3/Xtqkx69w0jja0tZzn2WX5Tl97NQ8Mp7TT0nWcRL1KCTZGJVGUO+2jEMuHwTDIv6gQbLGuG0TE/ijYg4STbWEg2AzBdDevujeN+77+eWDGZkl00yfoLuiKycJf246lbuiuJbXpfSTatNxR2zrz7sW05qwFWUI3fvxjNaY32ZPza8mtCprhkDapnO/8eTQaw/dTqtkOC58MVNxBJ9uAbYvnXgdrGhW7kq0vUbIwapxNbVtPl1vzqfi6xaacdQ06/DePgU+kOYWMex+xoHN3p3vAzXT+dThj9ACp2dD4waB5Ldc6E/AJ8vqogrMeN9+aw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=rKEydtGSrkZ6WWz87J9ErHpXyzpaFxB+mV/BqPiEp5U=;
+ b=T7Br3AfOWBYUQ7QHmbkYjMvHeQMgwusjltHcNPrhLslcOroeKwLI+gOJTrHVhjjkFineQ26CLH/WCDDX4mqSiibW7OHl2iXM1w5yMKKDX4G8Q+JoH5TgSQLUJ1SntOLXGJt5YHOXM43SYP+5GRbDOGjt1DGAW8o6ToNGDtE/4y9AgmFGzhmzhO7ww7sPAfjs8l1QaTJjJHNh70A0YI8R1n+iTS3jJHSnuWpk/EIzx8ABPYPV/4fYGDuyb9H16evA5SnlCLo/ia9FAfZexBLDHIIbvYPMrheQlWT7T9/+a0rRuMy8KqIjj/5vpbrSSJnzZp8ZT4YXI2pYiLgo5rrq2A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=rKEydtGSrkZ6WWz87J9ErHpXyzpaFxB+mV/BqPiEp5U=;
+ b=GZ36AXaeZ1Vk2jeNHQ/Ad/NlDpnHPkZZwFQ3EPpAPwqH1HWjtmvd4XW/7vdRnM+nsy74DmOjr1M12a8Ttq5MATnBuynfSnSB5zWx/NadPlUW0dLiX9EKLufUe+ij4qSmpmAeqyTtAqTvKox5iA3rCYmbzgT7Px54KmpEbSXLwmWicYitZGgJkUrZVsa9jOWjtinS7wxTG8xy+8NodyE5vgDpP1lr7+tgvtw/aWhuUM2qSyfm5GC2H1PRiaz1yc3WfuyJwpTcDf99qb2aitwhVZM8s9jp3rNWtwbzhuF8TyTKx+5sqgyzyYV58r+fdC10lwLHjc6peNW0oYaCEoWd8g==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by MA9PR04MB186684.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec
+ 2026 14:57:54 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 14:57:53 +0000
+Date: Tue, 8 Dec 2026 08:57:43 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Lee Jones <lee@kernel.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, Peng Fan <peng.fan@nxp.com>,
+	Pengfei Li <pengfei.li_1@nxp.com>, linux-pm@vger.kernel.org,
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2 7/7] thermal/drivers/imx91: Return -EAGAIN when
+ disabled and hold runtime PM in imx91_tmu_get_temp()
+Message-ID: <axga55mUg5MA566Q@SMW015318>
+References: <20261208134006.225299-1-lee@kernel.org>
+ <20261208134006.225299-8-lee@kernel.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208134006.225299-8-lee@kernel.org>
+X-ClientProxiedBy: PH7P220CA0037.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:510:32b::18) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -61,90 +102,144 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 14:40:26 +0000
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|MA9PR04MB186684:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 65e40f44-f813-4da1-86c4-25e44d96d20d
+request-id: 3f973217-fe50-4cf4-d120-08df553ba305
+X-MS-Office365-Filtering-Correlation-Id: 3f973217-fe50-4cf4-d120-08df553ba305
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|19092799006|22082099003|18002099003|261022105027099003|10067099003|56012099006|261026140227099003|261028144727099003|261102123227099003|261021121427099003|261009223027099003|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	aC8ETKxBW5D1uxZUMmL/Zruatq9rKOLkCPF7s5x8Usjhsq2JXgt78ddEDKlogHn3MwVw720UXTG+/K17fgfmZcMqV2rkZc5/Ji83UalOoUvAGol+kKPAV4jNHgmLU9IB2M8xCOKZazftHC2wpdwEKa/NoQqcYJ8BU//cVLSH0wdJj6+ujorWzdMVgPEOkSr8zCBzgze8W5CALTLPBghS+oY38ALZ6wGZ38mN/ee6SpYpMOA2s5zkBHVUFCxK9Kjd13ZGSP1cgbF7t4gHAa885BXQI3DJy1sYM/Z3w1jgE52OfXHiqXI0AN1FmL3L2qgy6N8hHElPxOrClMAb2m67Iqh9+NLsCXDI+Jj5mWtavqLEPRK+P/ctNL24GBix+abidU5M/jq+QbhDHkdbspRpZFWDDPPQs6Iz58ZIZONxmomkfz7Ihm8v/h0huJB/y/yrlOf/xFDSvSRq/kn4cg4n/9RD0eR5G6MthlYeQjeMXGoD+QjKsbIrQv5rB9sxWZKpFr9ZaqlnYKFr0k6MqNV9LuWT6mD59eDDT7ynOjdAUvcw4Wvv/hJHoegPP25Dg/UhIQoLDW9vDOfkg2TbUYthkETTYS6JWQhzKTyuN+ShB2U=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(19092799006)(22082099003)(18002099003)(261022105027099003)(10067099003)(56012099006)(261026140227099003)(261028144727099003)(261102123227099003)(261021121427099003)(261009223027099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?BV+nDTpIHijB9tVjRFujDhI2k6vJBsDoiHb5gWxsU7MitbjRVTdENDBd+BEf?=
+ =?us-ascii?Q?dc+JBSP0VFnvnGFTS7fOYgKysPsXAcfQTyfe10E3vDk1V7cyjTlyPR9IbBTq?=
+ =?us-ascii?Q?TPwoM1BBm5tsmULf4I4QHZuuWx4RLfqTiZ+0USooecSsmLL4xEkq5fTb6FHy?=
+ =?us-ascii?Q?DAmFhJPdgemwq6oiu6eoQCIsO+ykh0EEV1T+KtvKQ26bDp/XePfIjoIQw6BQ?=
+ =?us-ascii?Q?RY6ZuWORa9H0v+KvJNxB10fj2Y+5KIYhNx54IREGTvtkunizqIj+5yOAaZpd?=
+ =?us-ascii?Q?bDGGRFr5Q5LCgKviK7lhkOph+qJ6m2sfAHfyhEVK+boJ9hjHjUHpsLiQX3Zq?=
+ =?us-ascii?Q?oZ3BZ/whiwwXDMMuXdbwaLPfFdxSPI5wT0r+lsQnoWA11k5VqvtjgWJxwpYW?=
+ =?us-ascii?Q?HAXMoRuiWe3odnG2HckatyH73nByIjH06yLyD2igNJOelAHG3I9riX6WJKzV?=
+ =?us-ascii?Q?hzSUWrVNjK3wsck0xslPmJtWDKEph38w074K6L8rkM9JcgMz31kV993C52GU?=
+ =?us-ascii?Q?b7FNd/7RGD/M70Baj35ijvmvj77asfFM4tIgfoVhzc5aS8yJwdZxC2ShCUhh?=
+ =?us-ascii?Q?MHo8rdamyEE0mlhcbjsCPrIkitJbdei89U2n0oAtV7GUCDarZuZmlk1n6j2U?=
+ =?us-ascii?Q?lw06tt3RCwwb5B/Q6HYE2qzyYJ7KjWSfj9YG4XhsixcDLQfxSvTazzbeRDPT?=
+ =?us-ascii?Q?1D8Y/Ystzff/jywNt76EmVXDbe8prHJsWN0/i/uUF2jAGEwvS5DckHwqVkjB?=
+ =?us-ascii?Q?K9co90gs05xPUWXMTBCfVL2j75EHNUW4ePImogMCiLZni0Hw/4Y8TrgC5MjI?=
+ =?us-ascii?Q?3eJ5DLi8sH0LeAfGQ+JTAcDoCkqtpKJ/UqTUxOqxzS7t8QDrC0Y8czQ9eno4?=
+ =?us-ascii?Q?HGan6q+JKlj3yyl2P6UL3dT41KwC3k9Qv46OKMhLGRg7s32cbhcfXR6ltAwR?=
+ =?us-ascii?Q?dJandLKzDRbeUU6n+tIAQqBjfUkeLIyQoNpyOBw1ln6UpLSP/yJTw/kK3MjN?=
+ =?us-ascii?Q?5Fx/ewItlAktIzjZeP9KQ4vbowZhYFEFSMvE4Ct0VDGf0kSxiHUjeOVq9fEl?=
+ =?us-ascii?Q?pNZIWGQsn7Wn7Kn5tR2p1y7X1sU7j24UtEkBRusPNO6GwSt9ewc114nmd5Ap?=
+ =?us-ascii?Q?9FJGDIl9J6xojyhcwOBivjJCBB/9PMeurdrX4tdok6LrugcgHUrTioNCRDTg?=
+ =?us-ascii?Q?tNahodwJrdQfe01Xh5rzFiTgmOV2pj7xTvEKKUqqPXsPo1+Ovt7DXfEYBGa9?=
+ =?us-ascii?Q?oUYHKMfw31JTceQcm8B+kg3j4O/l9c5c+BpDlGAI0ke2neDtUZUIvlEKdyeu?=
+ =?us-ascii?Q?XLF6S39pt5GVVJPNUJ1N0yLAxxp5F5Q9Vx6RD8OOj8R2BE+FhK2jDPd9KXmA?=
+ =?us-ascii?Q?6KDbvfVDYUdllUThm3jUfyZp3yOnqh8VBtQkWU3U5hJMDQJmw3O00PV3UxqV?=
+ =?us-ascii?Q?AVciV8f5eVdQAotxSmszUhSFv9ocYRpTU5OkRbec0n+QVGQswsjHzgmEOGz2?=
+ =?us-ascii?Q?iTnEdDh5I49fqWe+g9+1ANsviTUrFgRjD3T53MfGWOqYxhi9i/rVtnkRjC/O?=
+ =?us-ascii?Q?cHTz+AoFoDBGSlstkPABCyKJbwCpbEGf3VO61v93w8xlaK5wp6jzLnhFM4sA?=
+ =?us-ascii?Q?AZYNf8PCv7BDkadtt2arCe2MekUk8lWyvPjTJTiCm/2RgzXWzf13P8gjRS06?=
+ =?us-ascii?Q?yhFoSIrWBn94fUxMLAZ5MntrATlDhlyE0uk6RjBqICc8X+V0f0WoAcPA00xk?=
+ =?us-ascii?Q?fKSDuK7d1tJIyyOzM+CWgLt+ObIlnpRM504LmkvPYp6sJp/9idKa?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3f973217-fe50-4cf4-d120-08df553ba305
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 14:57:53.8767
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: vXlchPRcu8LbCXXV/Fqhdcf9l9Bk2qnRY13R3/Ky08rnRDhlr3jfO/nXR2z2rE+CzFqF0RWIkjWm8BQs5jNTs2pCToYWN322NnqCq52uuY5xsfCN8BPob0z+5SJlCQmb
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MA9PR04MB186684
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] ARM: dts: imx6qdl-icore: RMII external clock selection broken
-  in fec node
-- [Low] ARM: dts: imx6qdl-icore: commit message misstates f3e7dae323ab
-  clock history
-- [Low] ARM: dts: imx6qdl-icore: missing Fixes trailer for f3e7dae323ab
---
-
-commit 6fdc5ea41c560efe7d9efabb28e633febf71cefe
-Author: Roland Hieber <rhi@pengutronix.de>
-
-> ARM: dts: imx6qdl-icore: fix 'clocks' / 'clock-names' mismatch
+On Tue, Dec 08, 2026 at 01:39:08PM +0000, Lee Jones wrote:
+> When the thermal zone is disabled via imx91_tmu_change_mode(), the TMU
+> stops measurements and drops its runtime PM reference, gating the clock.
+> A subsequent imx91_tmu_get_temp() call from sysfs or hwmon then reads
+> IMX91_TMU_DATA0 while unclocked, causing a bus fault, or returns stale
+> data if the device is resumed without active measurements.
 >
-> Kernel commit f3e7dae323ab ("ARM: dts: imx6qdl: add enet_out clk
-> support") (merged in v5.10-rc1) added the 'ptp' clock as the third item
-> in imx6qdl.dtsi, and thereby moved the 'enet_clk_ref' to the fourth
-> item. Make sure that imx6qdl-icore.dtsi follows suit, using the
-> 'enet-ref' clock as a suitable provider for 'ptp' like in imx6qdl.dtsi,
-> and therefore make sure that the number of 'clocks' items matches the
-> number of 'clock-names' items.
+> Track the active thermal zone mode in struct imx91_tmu, return -EAGAIN
+> from imx91_tmu_get_temp() when the zone is not enabled, and acquire a
+> runtime PM reference across the IMX91_TMU_DATA0 read.
+>
+> Fixes: c411d8bf0699 ("thermal/drivers/imx91: Add support for i.MX91 thermal monitoring unit")
+> Closes: https://sashiko.dev/#/bug/linux-366503cb-0dfd-43b0-9c97-f75af5382e66
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+> ---
+>
+> v1 => v2:
+>  - Track tmu->mode and return -EAGAIN from imx91_tmu_get_temp() when the thermal zone is disabled
+>
+>  drivers/thermal/imx91_thermal.c | 14 ++++++++++++++
+>  1 file changed, 14 insertions(+)
+>
+> diff --git a/drivers/thermal/imx91_thermal.c b/drivers/thermal/imx91_thermal.c
+> index 081e9f812886..872955198f07 100644
+> --- a/drivers/thermal/imx91_thermal.c
+> +++ b/drivers/thermal/imx91_thermal.c
+> @@ -78,6 +78,7 @@ struct imx91_tmu {
+>  	struct clk *clk;
+>  	struct device *dev;
+>  	struct thermal_zone_device *tzd;
+> +	enum thermal_device_mode mode;
+>  };
+>
+>  static void imx91_tmu_start(struct imx91_tmu *tmu, bool start)
+> @@ -110,11 +111,21 @@ static int imx91_tmu_get_temp(struct thermal_zone_device *tz, int *temp)
+>  {
+>  	struct imx91_tmu *tmu = thermal_zone_device_priv(tz);
+>  	s16 data;
+> +	int ret;
+> +
+> +	if (tmu->mode != THERMAL_DEVICE_ENABLED)
+> +		return -EAGAIN;
+> +
+> +	ret = pm_runtime_resume_and_get(tmu->dev);
+> +	if (ret < 0)
+> +		return ret;
 
-[Severity: Low]
-Is this description of commit f3e7dae323ab ("ARM: dts: imx6qdl: add
-enet_out clk support") accurate?
+Check enable should be enough.  when mode is enabled, runtime pm already
+get.
 
-imx6qdl.dtsi already had ptp as the third clock before that commit.  It
-added enet_out as the fourth entry, and commit 006ab3142f31 ("ARM: dts:
-imx6qdl: use enet_clk_ref instead of enet_out for the FEC node") later
-replaced it with enet_clk_ref pointing to IMX6QDL_CLK_ENET_REF_SEL.
+Frank
 
 >
-> Signed-off-by: Roland Hieber <rhi@pengutronix.de>
-
-[Severity: Low]
-This fixes the clocks/clock-names mismatch on &fec introduced by commit
-f3e7dae323ab ("ARM: dts: imx6qdl: add enet_out clk support").  Should
-this include:
-
-  Fixes: f3e7dae323ab ("ARM: dts: imx6qdl: add enet_out clk support")
-
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6qdl-icore.dtsi b/arch/arm/boot=
-/dts/nxp/imx/imx6qdl-icore.dtsi
-> index 9975b6ee433d1..104b4c897c53a 100644
-> --- a/arch/arm/boot/dts/nxp/imx/imx6qdl-icore.dtsi
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6qdl-icore.dtsi
-> @@ -150,7 +150,10 @@ &clks {
->  &fec {
->  	pinctrl-names =3D "default";
->  	pinctrl-0 =3D <&pinctrl_enet>;
-> -	clocks =3D <&clks IMX6QDL_CLK_ENET>, <&clks IMX6QDL_CLK_ENET>, <&rmii_c=
-lk>;
-> +	clocks =3D <&clks IMX6QDL_CLK_ENET>,
-> +		<&clks IMX6QDL_CLK_ENET>,
-> +		<&clks IMX6QDL_CLK_ENET_REF>,
-> +		<&rmii_clk>;
->  	phy-mode =3D "rmii";
->  	phy-handle =3D <&eth_phy>;
->  	status =3D "okay";
-
-[Severity: High]
-Does moving rmii_clk to the fourth slot (enet_clk_ref) break RMII
-Ethernet on i.CoreM6 v1.0 boards?
-
-imx6q_clocks_init() sets IMX6QDL_CLK_ENET_REF_SEL to IMX6QDL_CLK_ENET_REF
-at boot, setting IOMUXC_GPR1[21] to IMX6Q_GPR1_ENET_CLK_SEL_ANATOP.
-Previously, imx6q_1588_init() failed to find enet_clk_ref, checked the
-third clock (rmii_clk), and cleared IOMUXC_GPR1[21] to the pad input.
-
-With four clocks present, of_clk_get_by_name(np, "enet_clk_ref") in
-imx6q_1588_init() succeeds and returns early without touching
-IOMUXC_GPR1.  Because &clks never reparents IMX6QDL_CLK_ENET_REF_SEL to
-rmii_clk, IOMUXC_GPR1[21] stays set to the internal ANATOP clock.
-
-The SoC then drives its internal clock onto GPIO_16 in contention with
-the external RMII source, and without the SION bit in pinctrl_enet, the
-FEC MAC receives no reference clock and Ethernet breaks on boot.
-
-To fix this regression, either wire rmii_clk as enet_ref_pad in &clks to
-reparent IMX6QDL_CLK_ENET_REF_SEL (dropping the &fec clocks override) or
-keep the three-clock layout with an explicit clock-names property.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-dts-imx6qd=
-l-icore-v1-0-60c8aebe9891@pengutronix.de?part=3D1
+>  	/* DATA0 is 16bit signed number */
+>  	data = readw_relaxed(tmu->base + IMX91_TMU_DATA0);
+>  	*temp = imx91_tmu_to_mcelsius(data);
+>
+> +	pm_runtime_put(tmu->dev);
+> +
+>  	return 0;
+>  }
+>
+> @@ -222,6 +233,8 @@ static int imx91_tmu_change_mode(struct thermal_zone_device *tz, enum thermal_de
+>  		pm_runtime_put(tmu->dev);
+>  	}
+>
+> +	tmu->mode = mode;
+> +
+>  	return 0;
+>  }
+>
+> @@ -244,6 +257,7 @@ static int imx91_tmu_probe(struct platform_device *pdev)
+>  		return -ENOMEM;
+>
+>  	tmu->dev = dev;
+> +	tmu->mode = THERMAL_DEVICE_DISABLED;
+>
+>  	tmu->base = devm_platform_ioremap_resource(pdev, 0);
+>  	if (IS_ERR(tmu->base))
+> --
+> 2.56.1.987.g2ec0ab4260-goog
+>
+>
