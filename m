@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.43.104
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.42.81
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796690636;
-	b=rwcnS3EU29HgXgKzpsikpkbxcf3hidkwY7q1Mi9Lzjfc3A3y5YMEUEx6Re1KsL/7Ch1S
-	 AaNHNz3KM9Q6hC6GJBIA7FGpsUZlG3GGd3Sy3vZGZURxmipNJeTnpfOdrZE+e7Ze63KFY
-	 8f3ptpvDCQccOv8LecAVnPX4IBRuTU4+fJx6N8sKq+Sss8hAO5/JGMfon0eLb/7eICFz3
-	 Jtk0/P2qMbSUYFAB7A0O+zTSycAqiYOaoc5LIbp09MidOyj1NIWSQ2BZ3rOo1gSOLgzm3
-	 6Vpy2guKxRyNmTKXQTH4wg1uqOE638Mv0ZIWby9yvZLhPzVeg45jcd5ch+cuBN5+CKA==
+	t=1796690637;
+	b=XJjgHhK7mTfxgnYfZrxbj2vQ2BvMnFirhUYe6HjM0xr7KPKNz4lqisO0JWcPbShHGUvt
+	 IKRZ1mRgLqiT/Tk3r65+8b8lG1U6SY5cC7qAleKUZ4GQJfpT+J0JFICAqFN00WlgbfYGQ
+	 jZ88ajyKjc2J4+3gCWHiyKNrSxpQ0jiYZqDZJlpaM5vcavJ9vvZqB+63yPCKV9vXUpKUU
+	 1yv1Ihf6UsP+DbZvBml4MbvOeL7RTQ03ZRZjOFVML4gcJCQCiQuYyAHHLdAg8jUKierbP
+	 jh1ZQ3QpehQorWfagR/eneYE7cAa/KcbjTLjOLP69dWedYiI9wjh2YtcWMJl7MqWJfg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796690636;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796690637;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
@@ -24,54 +24,54 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=9iN/Bd62CuOdd0QZkdZDUWIwCcquSBnpzklKZAoqBDA=;
-	b=lFH7lqv+9VsiO85fVwuAInSLp38iONwzalXZhLRxGyBtfjfDL5JMsrFtZ3DKaBVcn5Eg
-	 6FF+XikgS2BWdS2AK2Wj8HLDKzlxHcJxrlhC3Ff+U0FOtDywVzEJyb/FNaxLfyGNsLxim
-	 /vXpPbaQHEujCS4EL8/LxyFY+DwN4eghjNJUNn8ys2PheaqT8T5Vai7PuDBBb8KXDOCtL
-	 9kMiZkZi5eF70gH+N7j4cdC6yBydMBvsWnXVU7ANhyai9rC5Waf9hTU0vhOrlkslbd5Fe
-	 Jv6nHtP4NDvlimQeEahtkWNWTTn8pUHL/99OXXRZG784zycL2CK/eflJG0sriNbWRSg==
+	bh=tv3CuCNgTspa5+gdGED4xzzny5i/81cn5qPAOo9dpFo=;
+	b=Df7NrsFI69319R7du4C5Br1TALUfH8oYjNglzPy1xuaLf1qfn9L+Mlkc0VXbw3I7FqMr
+	 UEKAvn4KnVIsszJktrtAlfrwo4OhR5Cpt9GgHzAzEZH2nneR7KqKILHYiGasPcm1mXDG9
+	 3DL1xhx8iy2efyd6g6R8AJVC6dxq7RD8OixcqJ2QoITpvat3elAKwuEzhsVZxagEsSedG
+	 VYpV5Fwe/vum64JrUcY5tV8xfxxhCGPIlxmkTOA5Xb8iYixJfc0iYBERfPk0AkWDvOays
+	 yqmpPL7bFtEoHoqKCDof8/jI1GiSuMPAOWFKxyG+0PJqMhQyg6p4BdL/1eyGggb4BNg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chipsnmedia.com;
 	spf=fail smtp.mailfrom=chipsnmedia.com;
-	dkim=pass header.d=chipsnmedia.com header.i=@chipsnmedia.com header.a=rsa-sha256 header.s=selector2 header.b=hu6REhcd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.43.104
-Received: from SEVP216CU002.outbound.protection.outlook.com (mail-koreacentralazon11022104.outbound.protection.outlook.com [40.107.43.104])
+	dkim=pass header.d=chipsnmedia.com header.i=@chipsnmedia.com header.a=rsa-sha256 header.s=selector2 header.b=I9DdJwLW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.42.81
+Received: from SLXP216CU001.outbound.protection.outlook.com (mail-koreacentralazon11021081.outbound.protection.outlook.com [40.107.42.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6646606A6AD
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 517B6606A6A6
 	for <imx@lists.linux.dev>; Tue,  8 Dec 2026 00:43:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6646606A6AD
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 517B6606A6A6
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chipsnmedia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=chipsnmedia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chipsnmedia.com header.i=@chipsnmedia.com header.a=rsa-sha256 header.s=selector2 header.b=hu6REhcd
+	dkim=pass (2048-bit key, unprotected) header.d=chipsnmedia.com header.i=@chipsnmedia.com header.a=rsa-sha256 header.s=selector2 header.b=I9DdJwLW
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=VOYesh167O8gnZr5bfEbGZsrrhyWi66LlZYjcbIHjAlxXwBmLG7uPlMDfq8rdDq5Cln/xYwEgmtMEfvNCYz6PCOFiGN0iF7TuywG38yAWRuwpdcGb8LdZAGZdtc0HT+wgXhXfvQssFhET+ypczwI2iLWz7RvJKfJLUo6YQkXpsANrZlR7q32EKb66r6rD567wCpD6AWTtyzkpUgO4Y9D44GjO5sDVx16lCRAsrhu2Th521/skSLp2KXQ1MEKL/rD11gUj1sGXWX0g7yjG1ETUYTcuUw2HmQ5SMXvaFyMP4BJn09jNtKg6ExDVDJiESRVGhvud0BA5DVUAPG5hsv+WQ==
+ b=iMZglZ2urcUnA/w/Lo96j+ZWCMuO187TfQREk/jPTLxS8ChV/0ZHSHCB3nNTKuPQdz1fUb9aQit6fPbfj1gzQzvFM3ZJ+UnhLRP6f0M/6CucYEY/XlX8eAhvb+/d2YNMJEcrl/NOu55qytbFhGW/Lzb675oWOBQg0nxQz73kwFyeqimjgr8d8CA52BIRd/StmmIWIczJ77fe2rKBK5H4Ts3xtNRee2GNA85u90v39Op5gD1vWUglMDIPsurSIA9L+gxmUtv2Rz0TX7y5zUiS9cChl2PtoWTZ4YhhR7dToi0PEWPEscFLAdqiGv+xs0hnoF2YtHTCIiGn+bmABP6jKQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=9iN/Bd62CuOdd0QZkdZDUWIwCcquSBnpzklKZAoqBDA=;
- b=qmHGg8XVEa967fDK//sRyY3rDuOmViTXwPIkiwo7bW1y4MkXmuhZSxl1XmEaOLkoDwNSTOJOztkMn+yLfmgm+9d0AqNKdUcLnt9d890QnPFEIBYl/7i9meM1N8KlJAs+Oj6MymoGTYR3GY/3O5WhPZeD1su2eeHEWa8sdhZKEr6gqDqbJmxeYKB5ylswyxU6xSj/fpTZSc4xR4AEMQfTpqLs0uLiqf16Yt+QMkJJ/ggIeTJX/P7w3tnCooij7Ph5FQUgU+uZVYw2QDcM7nWX8kqK88cfsOSy54H6U1eYkSE2976IlBDsebEM+pajmDOwGRKtRHTNHBqOSMMErv6Xdg==
+ bh=tv3CuCNgTspa5+gdGED4xzzny5i/81cn5qPAOo9dpFo=;
+ b=XspX/oarp/d+0BtwFBmJSpxnkgdbt4PQpJKqvJgey/ZsVH0YfF5a0gEc/1Oe4b4gj/DnFGOYkoPaouPhUvy8Oy47ipIUWl5BIPbrZ7lgojlrV7ILMsrnVl+aQ7So284dcYb2GwfRVORN2QZ5yLQfrrh7c+OL7S7O6GeB/juibq3+OBttMSVgsUUG4iWOO+QoEMkYWOPlR0EE2EiirHYLGzXFGW11lMxF8awE/LlYiVWOOsYUwlOVAm+oyejukbx64WxRtrEqnuTkqhj/PEz7VU5jtWan9YwRDGKJvCjy3UrFzi9an2V970DrhnDa9Ldr32aX4yMUYQitDpA3QlLsdg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=chipsnmedia.com; dmarc=pass action=none
  header.from=chipsnmedia.com; dkim=pass header.d=chipsnmedia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=chipsnmedia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=9iN/Bd62CuOdd0QZkdZDUWIwCcquSBnpzklKZAoqBDA=;
- b=hu6REhcdT+kNn8r33utsR3GWFwgYMSyYtM8YbiH8OHaiITL0aJqhf6AUoqcSoD4ZjH7TwhmEgg9T9XvEGzeMQmwR1vZ9xUQaUFnbcH40A9mR3rCg4JcyV8mxRsYT48dokscdVEC4C6sPaobR12MI+qUVKjfdZzklUBFja77JR3MmHBQUaJA4SEvvNFsa9UG79NNiV7H/H4eiFhjzomMV0xuwbhynmCYkFKc9lWOHmrYTkmpvJD7InudhCT7MhSeYQEUvdMxkNytjoZCKQ4MYopS1dLuv2iJY59p9Pl8INNaOTIdoZiuHkJOSmLrPF9Qj0S15HxYXh4M4V0h6Qi/1RQ==
+ bh=tv3CuCNgTspa5+gdGED4xzzny5i/81cn5qPAOo9dpFo=;
+ b=I9DdJwLWcYzdHU+a4ClkQ1pXxylnILvcrufOD7uOw11ncoNVaauXhv54mlQPlkq+lsQdnomjsbZk2IXDGA5jKwKU+vioA5FPryVci6IeT3Ez7h4Oc6pMXAbnaI4SiqXItvm5j2UjNTCyAhNqroKq5ru9T/BBCnbAVdon0Txv5OJdyodzrtrRBoSDPXa/CdjIiPcy4/Jm+l5AN2q1uVUSFlYW7+raG1Q1zIerNJepffvAcHiFrLZoOe7Qja8fgoBmcaIJExZwl+0Xicn5x6jUQ1u+FRDbKtO5Sqy2iWSmeoSf5lvRlOAybuPWd4AyMf1KJxAPK259FFsCWL5OEDl8DQ==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=chipsnmedia.com;
 Received: from SL2P216MB2441.KORP216.PROD.OUTLOOK.COM (2603:1096:101:1b9::8)
  by SE2P216MB2851.KORP216.PROD.OUTLOOK.COM (2603:1096:101:28e::8) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 00:43:47 +0000
+ 2026 00:43:46 +0000
 Received: from SL2P216MB2441.KORP216.PROD.OUTLOOK.COM
  ([fe80::f234:3bc6:9197:8232]) by SL2P216MB2441.KORP216.PROD.OUTLOOK.COM
  ([fe80::f234:3bc6:9197:8232%6]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 00:43:47 +0000
+ 00:43:46 +0000
 From: Nas Chung <nas.chung@chipsnmedia.com>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>,
 	Hans Verkuil <hverkuil@kernel.org>,
@@ -93,9 +93,9 @@ Cc: linux-media@vger.kernel.org,
 	Jackson Lee <jackson.lee@chipsnmedia.com>,
 	lafley.kim@chipsnmedia.com,
 	Nas Chung <nas.chung@chipsnmedia.com>
-Subject: [PATCH v9 08/11] media: chips-media: wave6: Add trace and debugfs
-Date: Tue,  8 Dec 2026 09:43:20 +0900
-Message-ID: <7b852aa799f4cf0d42f83029f8762147a3556788.1796632836.git.nas.chung@chipsnmedia.com>
+Subject: [PATCH v9 07/11] media: chips-media: wave6: Add Wave6 m2m encoder
+Date: Tue,  8 Dec 2026 09:43:19 +0900
+Message-ID: <2a79d537856c65d03f4cfffc0be33446854a4a83.1796632836.git.nas.chung@chipsnmedia.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1796632836.git.nas.chung@chipsnmedia.com>
 References: <cover.1796632836.git.nas.chung@chipsnmedia.com>
@@ -115,998 +115,3055 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: SL2P216MB2441:EE_|SE2P216MB2851:EE_
-X-MS-Office365-Filtering-Correlation-Id: 00fa4ca2-ab54-4c47-e0b1-08df54c45197
+X-MS-Office365-Filtering-Correlation-Id: 9996b8fd-e4cc-4859-1ca7-08df54c45146
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|52116014|38350700014|10067099003|261102123227099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261022075727099003|261021123027099003|261021121427099003|261009223027099003|22082099003|18002099003|6133799003|3023799007;
+	BCL:0;ARA:13230040|1800799024|366016|4022899009|23010399003|376014|7416014|52116014|38350700014|10067099003|261102123227099003|56012099006|261026121527099003|261022115727099003|261026140227099003|261028144727099003|261022105027099003|261022113327099003|261022075727099003|261009221727099003|261021123027099003|261021121427099003|261009223327099003|261009223027099003|261009221227099003|261009220027099003|22082099003|18002099003|6133799003|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	noRyLr5UzwNbZFVRYV3VLkqnNqb+iKWOeubYyR26mquuUcmPMek6CMFxZRmk2i+N7DvOnDulBsPoRxPFlS1MuoUYg/sLywUMD7+HMqsDyw8N591dO7FZiOJUQy/2tyTXEkFxhHkMSTcmODEDV7WPUwX6SUbSEbFLFf0bdWO2lJQIkbpkndpcbguMq5JmWfKvKWk7nKIT74Teay3UpTVAML3NW3e/9AGh/k3blkG0BNyb/aY+sUe52DUiGoKhq1DzYSm6xdQzkiwZCbunyEvSBzxT0W5G961smaG49LdDjbto12QCa7js12qjyV9xj3FX1AoNm6SFgNs77p6uimEun3xklIZ22UVG1LjymMw9QPsMNL/qhSA0iVP+5BSRExoaA+nHPLEWsLdpvQNUqwXqES97Xhr2fZM1xUblx87Wr0zPl9sJbrM5vfWZxlFpYgZQ7Va5IWJowV0fxbGDSnfzpkYu7XhZlpnN5jWV3abxYEj7agBjcE/2M/2BqunqzXs9VpCP94VFJbFq8lhA8jrtJkoeVMjah1WDCQxsBEPezNxV6L+6FMTBLBTEZMf8cnn95G9MFWhbGkFvJ3o2Yfnnm4La2prXpcewTZ3SyAIPO/RVorIjAxr8BAqySfaTNUcLjzwnmH/nA16KsmBHcDhASVEy736VX7h65TFJewJxEejeI1ebxLgXgQmr6SKeA9rkSVOOSH8DGeGcNRDH1KWWMpWKKgar8urQ8uPdID7Zg7w=
+	MwvQwI0QVf9dLHyRMQocLI4qRvAtG8wnR/wHkEE5mQrCaO4cdzAqnuTkYdXynUjAAPpN+UCJfxGBqI5WsqLPAJfiWuAyGM37n0vDRdBVSlUovKN/302uoHoAvR5YgJ6rfRttQyjQPmScIBJq3DhvHf31h0gadnH4lkSnB5zwIK3eg2IUnAI8xDnPb1zoDYhpOVFgATTgQ5Il68dy85zJyNMVYDWAY/0eD/H8sXArQWEQRC4PDGCjZrHQwbXwy4qiJktj39ExAw5TeQDbb2VmDR6I0b/sVdPpiq4K7Z4JyFHwF0kJ5/r88BkkubmnPeFMS4RJVc3yGYq2PVBHxjlPNPLF1K+Ahj9ENHTGkoFQPz3UYYqbLY1Ub1ff/jvjRX279fVxXI09ZxGJh4iQJr1h6XX0OmDcrPilzM4VXBXMUP12WVbVPShnrFLKOn5vndDW9CwuQlxLKwf5q/fYzRi7amBUZe01skIzFTe1cYlWKGoYEqryXox1tewD267NianGIfQwGSbawe/NELyzH1msTXhXT4NtuDJKPe6pVbQPP/09SHCaHoFYBK0dtyh1QdGD7p+hjmPKTcVvAQPukJimd2pgNjZakVQHyaDHazs8p5CUDvWHQvWa6LJpyRf3OmWG1I1pIoHPt+cQQ0htbF2hlVz70DxnV83ZM7I7HavVGrFmjThRau9bNTWCZdziSzXs1LpdFALoT1SSKv4CcIft7s7cBCvrWY5YtXzxYpSh45w=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SL2P216MB2441.KORP216.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(52116014)(38350700014)(10067099003)(261102123227099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261022075727099003)(261021123027099003)(261021121427099003)(261009223027099003)(22082099003)(18002099003)(6133799003)(3023799007);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SL2P216MB2441.KORP216.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(4022899009)(23010399003)(376014)(7416014)(52116014)(38350700014)(10067099003)(261102123227099003)(56012099006)(261026121527099003)(261022115727099003)(261026140227099003)(261028144727099003)(261022105027099003)(261022113327099003)(261022075727099003)(261009221727099003)(261021123027099003)(261021121427099003)(261009223327099003)(261009223027099003)(261009221227099003)(261009220027099003)(22082099003)(18002099003)(6133799003)(3023799007);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?18FucR2PPCE4mfuqxMyaZiNstHKbIVFRHKGiF0edXNEeQpC3vZ29TXsngglI?=
- =?us-ascii?Q?KoZX6OF7OVG95Wp7ZTqOmHKtssfv9wzZ0RmfS+hka3gOPUbq2YbszXaIB8v9?=
- =?us-ascii?Q?u90gXxvPJa9UpZLUZwD6Bxom/K/xv5fPIv800+CYD7OwaqwXzzbmp9+A57KD?=
- =?us-ascii?Q?Q6dW5x9unIlJGV7HmfZDa97zem0wX7dmhDqSYImx2sIOYvQLOL2H6/etM/rg?=
- =?us-ascii?Q?ywxB0MH0XZFLfhLEt15kkNtgR6J4ZflelyjS4qYpFc/Z3YuS5zTzG2XAR5sI?=
- =?us-ascii?Q?cNIP9VZEeyd+in7wIJcIxeGhivfPWXCONB3RGcZSjNTYIib4u0a8wq8E0GA2?=
- =?us-ascii?Q?G4szJCYkAETm1TXCyiSUhGC/X32UgXhwA49SUS/hErJubY07VuuxzyfKBkzy?=
- =?us-ascii?Q?WM2z1u65V5GmVcY+toLJhwCcZ6WSnM+7mTAn91SSrVPx5clRd4gcnXOBc3Y/?=
- =?us-ascii?Q?V/3XC9VMaJ6dTEVkLSx16wsZHHIyr40OFUEE0ttskPTFbCerY7zPKJQFI888?=
- =?us-ascii?Q?FZUBFh5j3b5o3+pCZ9+3OEQmFzGpmssw+0NTSPWFo3gXKB0cS6J96ycFC5Mj?=
- =?us-ascii?Q?6bRQvpcNZrIsZTKjMVpzEUzmGSvULqz8ZtKv4oM5mYE3Wwva5/n1APeJaDUA?=
- =?us-ascii?Q?lvJecCe4DVbz5d+xt5Uqmlm+Ot4aaFNBqrG3je81PyW8iWfkp/7tZiES4pOx?=
- =?us-ascii?Q?YT9y85X8qnhUi6JGl6K5E0KqYS++M1kqTYZHcz2d7utbu7o2pxEUTlsH5m3m?=
- =?us-ascii?Q?r/JfcRpBBMWPIqNsyEiX4D5KXS+GrxrBBjmBg5MiKThl2vqKJXs2j3F0pdRF?=
- =?us-ascii?Q?eXOITHtAoS+2l3CuU5LoscHqa4QMUh/7vW7qjOqfIqleX3UbyLqb4EFeC47I?=
- =?us-ascii?Q?SX9CZjK7kelVXv7aKEtCqyv1URPhjnboc23yreLadpVr5qCPX5LPUM2zMyYF?=
- =?us-ascii?Q?yEiaXQx7ocumtcJHcBNMvrj8OfrzRx6GybTXLJispEIEa/T+viU6HbFc/6zu?=
- =?us-ascii?Q?v1JZRI3ocxboY61Vl0FuwuwhID07lEEIuON9FzgZ1XauhjiUXEGp3QZ+Xr6d?=
- =?us-ascii?Q?nZACkV5c+mSaQ4teOkN2c6Y/yd/VcEa7eLQGlTfRzlh7x+4z5gzPY0RS34S5?=
- =?us-ascii?Q?QOxKneU0BPJigCmQSNINyKfVLL7x+GHCt7pNoBfzNrEP2TUPnBkmvf2ADo00?=
- =?us-ascii?Q?t5TAtxZVh38kiHQoY34FtrGse71Y4kG3WXo5bSMeENNzYy7smkDn+8FAXfPk?=
- =?us-ascii?Q?6PpnevEtuVuBEORt2HRtsaUVzf6/CllnwiMcUXct8/6wZ2WGy0bqt5yPaZih?=
- =?us-ascii?Q?0X+U8C9mD4ft5THNMgSSzIA/HT08lEm+3WGfUlHHKujMglRjX0EBqxM88vAa?=
- =?us-ascii?Q?fWzE0lLD7e3/LFYlqtoTN2brHJswnDSoIpASJVo5vh/P+O7K2d8OHGvZk8yf?=
- =?us-ascii?Q?nFJRI4k3lC61zTOjRpnZQGCbZevxQg8Z96Z/U9vfGslC8UYPWu+hlbNmLUVP?=
- =?us-ascii?Q?ry2jmoBb+rLuriiJrhHoeyQ+V+KPalUcLc0TOu9ROoF+cAPd54A20Wi6VGM/?=
- =?us-ascii?Q?USTcV3eHFYYdtQKHfKT5f2I6/1Tf+7e3ZN7EgehzDk9qNMRNtT0Qg/Q0/skD?=
- =?us-ascii?Q?avAYxskCYfpqrDRiaJxN6Ielk9yONwpFGSpApJURf15HH+k8QRdYm9Kwl3GG?=
- =?us-ascii?Q?PJD2MOWugPR48cW9DEiWBrArSPNvJ/u+4dLAUYuuXSYHGUaF8JZFAoQ+tmPN?=
- =?us-ascii?Q?oTtGBt9mQP7MtoNtMIAUnp1q1woJmto=3D?=
+	=?us-ascii?Q?tQfowh8wZDovGYHU/PJCyQPoH1i+8Wk+fa0IG3mJ/JZmTLuiWqsUSI18FBAB?=
+ =?us-ascii?Q?qElplfOEU1cPXJMfXaZpWNJBpGdsqlgBz89N65qErQ87HkaeFHjog412tXX2?=
+ =?us-ascii?Q?Ai3Z3LCS7G6Yc/BAAWIzvzJV0Z0edp8YvBgywfaZ4QiE+ToM1HUKub3BbgB/?=
+ =?us-ascii?Q?Ny0kZ/0sp6z5MCjvHSNkQyghQkElndzIF8e2Y3nWcNRZwlrUGuCgpNiZYqtg?=
+ =?us-ascii?Q?RHFOKwelPeelZchQfOtIzm3qaNPK+BB1hZDBlcBUDHgBHRIXCjgrixpJ05LR?=
+ =?us-ascii?Q?9ZK7wqaqJYcLmldTZ3Tdh3L6LjlN0+nk/xWL79d78brn8Vop2hrURBjgE5y3?=
+ =?us-ascii?Q?q+XfAidKeu6OJ/Wc9EeTvU/p27yZ5WKEhEvnG9CKGnjrJqkOouqqY7Z4Zf2F?=
+ =?us-ascii?Q?+vR8GNvX5PQ7F2h3Q/jnQ0jd6V9DQmrXm6HQMLElERF+Y5XuyAfsavaMcdCW?=
+ =?us-ascii?Q?5LU3p724iseHk22VJzlunVRZgLEt+JenEou6TB+TaGEaa1mAvd6Zi3YP3J49?=
+ =?us-ascii?Q?9XpvrdvEiQ5kvnutSMJtDF47v6FByiGSzYzbn5qTNTsll8MCCRaEpfXjfKfu?=
+ =?us-ascii?Q?Vo5k0i5Rq8ektUBK4extDqfXj+TsKqr++v4QXOihA1s3KyqIhy4lL9JSfKzH?=
+ =?us-ascii?Q?dikZd1jiQTWij/zSm4icV2S5Y+XZtGZPB7W0dDYCndAsjoO8mSVGY3pKUUSM?=
+ =?us-ascii?Q?vVulplYNNeJKX49fs7N07Dhz28SQ6EOYd8mqRGiD/YJOS0+FYD6v0t2XE9+t?=
+ =?us-ascii?Q?pS4Uw/WawUF8ETkjR5TcQkbf+AK6W+KehafmPSEB/ozCoBTCWDBU1O6exJhf?=
+ =?us-ascii?Q?wf0EDKXZRZhHLZ+HuaabZtBbQFqRcvkIWvjNVLGK8eXfW1WYduwgqgnE5oyw?=
+ =?us-ascii?Q?+csK7RW2SQulW3wSbQfRffwbwhexuiMFNFRzrG05K61N2hi9qg8UamcikQwx?=
+ =?us-ascii?Q?ovAwj+S9i8kCsRXO4cnPPns/KDzCfJK9tFz6IxwO1EB81Zio72pnBuqhkH8k?=
+ =?us-ascii?Q?rKC+XRiboyKK5yPS8tqN2vmdqTB5i0Pqwutk450zKjvXN3qtu+loxha/s0Qu?=
+ =?us-ascii?Q?XKfbupzOI5B8Qeq4K9lt76GOQXHqit8j2hBkvOCy9H8h0TVjGoa1H6SfD053?=
+ =?us-ascii?Q?t4cvtCocxNL2nnj5DTaR6bLGqnKSopGx4rInmY1LL+0ZbxtvVBPLZPYDYTHt?=
+ =?us-ascii?Q?T7NOVIVqapT1sN0RtekPsbK9YBOlNsEx+ZLDoiBkjOuNMeCHVb8vuOCAlbh/?=
+ =?us-ascii?Q?j86tGdQgJAKz8Y8XbptpXi8+vdpGEaT42HISlvyW8+toyWPa5humvpfq3sm+?=
+ =?us-ascii?Q?sIOKSohlGkpnc6CKOoPQjMwcVH5MGu+TtyBoR4Ovwq5gUrFqD8+EJ1cDHiEn?=
+ =?us-ascii?Q?vT1t7AIPIRBk3yEi4VvsGAOD/ScNxuzxKtvr3f1XClxrM1V/Q1+H2Z1ffHmA?=
+ =?us-ascii?Q?B3xjE7Lj7Ziankx3hJnfwqSDUIdLR/3VEeFChaxD+0QAiMyhe7Oze/6hNznW?=
+ =?us-ascii?Q?yZi+brodS0Idw+5A28i4kHjfWTELDziy8q/tXxNmcsZmZBohUoi3NLwZ4R0S?=
+ =?us-ascii?Q?Df94vuhy/O+J1LKIcmnO7tBWaUGHWEBEv+VxpyIj+6+39GMDRmXrcdO87UdA?=
+ =?us-ascii?Q?VBXk58l3WjGcFNX13j1QzbW3s4stO+fCIxTr01d6ErAnyldp26+j0Y9A7yBZ?=
+ =?us-ascii?Q?g937zHMCsyC0Ug0bVYjZMZ4l0ZqHYcsiSE0dWHe1cQajE47iiOBbzVkGCO6Y?=
+ =?us-ascii?Q?76jlKN5+LaQTVx/iWyfBC18Fom6gABE=3D?=
 X-OriginatorOrg: chipsnmedia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 00fa4ca2-ab54-4c47-e0b1-08df54c45197
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9996b8fd-e4cc-4859-1ca7-08df54c45146
 X-MS-Exchange-CrossTenant-AuthSource: SL2P216MB2441.KORP216.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 00:43:47.0270
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 00:43:46.5227
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 4d70c8e9-142b-4389-b7f2-fa8a3c68c467
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 94OZ7DRNgFKZDyuDj6PqiTG0a7lT6QJXUnR5HHxc7J6KOulOgXkrYnlBYsMoW9umFWssdmHkU2vVXPhFH+DUCTMSc3XexxxHL/iH8y1WnWg=
+X-MS-Exchange-CrossTenant-UserPrincipalName: oCOQwOlmGh0VQRWGhPlXiyCICnUwMY1CEtVYx8sq+cn+8Sq9UESrWwvnVKvb4SiYlQMtsEVzKfWwBSGa/94VxXfcKMegViegAYw9l2oyOrA=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: SE2P216MB2851
 
-Add debugfs entries and trace events to provide detailed
-debugging information.
+Add the V4L2 m2m stateful encoder for the Chips&Media Wave6 video codec
+IP.
 
-Help diagnose issues and improve debugging capabilities for the
-Wave6 core driver.
+The encoder supports the following features and formats:
+- Supported codecs: AVC, HEVC (8-bit streams only)
+- Supported raw (OUTPUT) formats:
+  * V4L2_PIX_FMT_YUV420/NV12/NV21
+  * V4L2_PIX_FMT_YUV420M/NV12M/NV21M
+  * V4L2_PIX_FMT_YUV422P/NV16/NV61
+  * V4L2_PIX_FMT_YUV422M/NV16M/NV61M
+  * V4L2_PIX_FMT_YUYV
+  * V4L2_PIX_FMT_YUV24/NV24/NV42
+  * V4L2_PIX_FMT_P010
+  * V4L2_PIX_FMT_RGB24
+  * V4L2_PIX_FMT_ARGB32/XRGB32/RGBA32/RGBX32
+  * V4L2_PIX_FMT_ARGB2101010
+- Although 10-bit raw formats are accepted (P010, ARGB2101010), the
+  encoded stream is limited to 8-bit
+- Supports crop
+- Supports rotation and horizontal/vertical flip, except for YUV 4:4:4
+  and RGB input
+- Supports the V4L2 encoder controls
 
-Print a readable reason for the known firmware system errors instead
-of only the raw fail reason code.
+While other versions of the Wave6 IP may support AV1 encoding, it is
+not implemented or validated in this driver at this time.
 
 Tested-by: Ming Qian <ming.qian@oss.nxp.com>
 Tested-by: Marek Vasut <marek.vasut@mailbox.org>
 Signed-off-by: Nas Chung <nas.chung@chipsnmedia.com>
 ---
- .../media/platform/chips-media/wave6/Makefile |   4 +
- .../platform/chips-media/wave6/wave6-hw.c     |  48 ++-
- .../platform/chips-media/wave6/wave6-trace.h  | 284 ++++++++++++++++++
- .../chips-media/wave6/wave6-vpu-core.c        |  14 +
- .../chips-media/wave6/wave6-vpu-dbg.c         | 147 +++++++++
- .../chips-media/wave6/wave6-vpu-dbg.h         |  14 +
- .../chips-media/wave6/wave6-vpu-dec.c         |  25 +-
- .../chips-media/wave6/wave6-vpu-enc.c         |  27 +-
- .../chips-media/wave6/wave6-vpu-v4l2.c        |   3 +
- .../platform/chips-media/wave6/wave6-vpuapi.h |   5 +
- 10 files changed, 560 insertions(+), 11 deletions(-)
- create mode 100644 drivers/media/platform/chips-media/wave6/wave6-trace.h
- create mode 100644 drivers/media/platform/chips-media/wave6/wave6-vpu-dbg.c
- create mode 100644 drivers/media/platform/chips-media/wave6/wave6-vpu-dbg.h
+ .../media/platform/chips-media/wave6/Kconfig  |    2 +-
+ .../media/platform/chips-media/wave6/Makefile |    1 +
+ .../chips-media/wave6/wave6-vpu-core.c        |   20 +-
+ .../chips-media/wave6/wave6-vpu-core.h        |   12 +
+ .../chips-media/wave6/wave6-vpu-enc.c         | 2769 +++++++++++++++++
+ .../chips-media/wave6/wave6-vpu-v4l2.c        |   22 +
+ .../platform/chips-media/wave6/wave6-vpuapi.h |    2 +
+ 7 files changed, 2826 insertions(+), 2 deletions(-)
+ create mode 100644 drivers/media/platform/chips-media/wave6/wave6-vpu-enc.c
 
+diff --git a/drivers/media/platform/chips-media/wave6/Kconfig b/drivers/media/platform/chips-media/wave6/Kconfig
+index 29e68d2cf367..242c3919abd3 100644
+--- a/drivers/media/platform/chips-media/wave6/Kconfig
++++ b/drivers/media/platform/chips-media/wave6/Kconfig
+@@ -11,7 +11,7 @@ config VIDEO_WAVE6_VPU
+ 	select GENERIC_ALLOCATOR
+ 	help
+ 	  Chips&Media Wave6 stateful codec driver.
+-	  It provides decoding capabilities for H.264, HEVC,
++	  It provides encoding and decoding capabilities for H.264, HEVC,
+ 	  and other video formats.
+ 	  To compile this driver as a module, choose M here: the
+ 	  module will be called wave6.
 diff --git a/drivers/media/platform/chips-media/wave6/Makefile b/drivers/media/platform/chips-media/wave6/Makefile
-index 53ee91b88bed..426af279af6f 100644
+index 9bfb8b45d091..53ee91b88bed 100644
 --- a/drivers/media/platform/chips-media/wave6/Makefile
 +++ b/drivers/media/platform/chips-media/wave6/Makefile
-@@ -1,8 +1,12 @@
- # SPDX-License-Identifier: GPL-2.0
- 
-+# tell define_trace.h where to find the trace header
-+CFLAGS_wave6-vpu-core.o := -I$(src)
-+
- wave6-objs += wave6-vpu.o \
- 	      wave6-vpu-core.o \
+@@ -5,5 +5,6 @@ wave6-objs += wave6-vpu.o \
  	      wave6-vpu-v4l2.o \
-+	      wave6-vpu-dbg.o \
  	      wave6-vpuapi.o \
  	      wave6-vpu-dec.o \
- 	      wave6-vpu-enc.o \
-diff --git a/drivers/media/platform/chips-media/wave6/wave6-hw.c b/drivers/media/platform/chips-media/wave6/wave6-hw.c
-index 17c1514cbfd9..0fd57524f4dc 100644
---- a/drivers/media/platform/chips-media/wave6/wave6-hw.c
-+++ b/drivers/media/platform/chips-media/wave6/wave6-hw.c
-@@ -10,31 +10,71 @@
- #include "wave6-vpu-core.h"
- #include "wave6-hw.h"
- #include "wave6-regdefine.h"
-+#include "wave6-trace.h"
- 
- void wave6_vpu_writel(struct vpu_core_device *core, u32 addr, u32 data)
- {
- 	wave6_vdi_writel(core->reg_base, addr, data);
-+	trace_wave6_vpu_writel(core->dev, addr, data);
- }
- 
- u32 wave6_vpu_readl(struct vpu_core_device *core, u32 addr)
- {
--	return wave6_vdi_readl(core->reg_base, addr);
-+	u32 data;
-+
-+	data = wave6_vdi_readl(core->reg_base, addr);
-+	trace_wave6_vpu_readl(core->dev, addr, data);
-+
-+	return data;
- }
- 
- void wave6_vpu_writel_relaxed(struct vpu_core_device *core, u32 addr, u32 data)
- {
- 	wave6_vdi_writel_relaxed(core->reg_base, addr, data);
-+	trace_wave6_vpu_writel(core->dev, addr, data);
- }
- 
- u32 wave6_vpu_readl_relaxed(struct vpu_core_device *core, u32 addr)
- {
--	return wave6_vdi_readl_relaxed(core->reg_base, addr);
-+	u32 data;
-+
-+	data = wave6_vdi_readl_relaxed(core->reg_base, addr);
-+	trace_wave6_vpu_readl(core->dev, addr, data);
-+
-+	return data;
- }
- 
- static void wave6_print_reg_err(struct vpu_core_device *core, u32 cmd,
- 				u32 fail_reason)
- {
--	dev_err(core->dev, "cmd 0x%x: failure: 0x%x\n", cmd, fail_reason);
-+	struct device *dev = core->dev;
-+
-+	switch (fail_reason) {
-+	case WAVE6_SYSERR_QUEUEING_FAIL:
-+		dev_err(dev, "cmd 0x%x: queueing failure 0x%x\n", cmd, fail_reason);
-+		break;
-+	case WAVE6_SYSERR_RESULT_NOT_READY:
-+		dev_err(dev, "cmd 0x%x: result not ready 0x%x\n", cmd, fail_reason);
-+		break;
-+	case WAVE6_SYSERR_ACCESS_VIOLATION_HW:
-+		dev_err(dev, "cmd 0x%x: access violation 0x%x\n", cmd, fail_reason);
-+		break;
-+	case WAVE6_SYSERR_WATCHDOG_TIMEOUT:
-+		dev_err(dev, "cmd 0x%x: watchdog timeout 0x%x\n", cmd, fail_reason);
-+		break;
-+	case WAVE6_SYSERR_BUS_ERROR:
-+		dev_err(dev, "cmd 0x%x: bus error 0x%x\n", cmd, fail_reason);
-+		break;
-+	case WAVE6_SYSERR_DOUBLE_FAULT:
-+		dev_err(dev, "cmd 0x%x: double fault 0x%x\n", cmd, fail_reason);
-+		break;
-+	case WAVE6_SYSERR_VPU_STILL_RUNNING:
-+		dev_err(dev, "cmd 0x%x: still running 0x%x\n", cmd, fail_reason);
-+		break;
-+	default:
-+		dev_err(dev, "cmd 0x%x: failure: 0x%x\n", cmd, fail_reason);
-+		break;
-+	}
- }
- 
- static void wave6_dec_set_display_buffer(struct vpu_instance *inst, struct frame_buffer fb)
-@@ -181,6 +221,8 @@ static void wave6_send_command(struct vpu_core_device *core, u32 id, u32 std, u3
- 	vpu_write_reg_relaxed(core, W6_VPU_BUSY_STATUS, BUSY_STATUS_SET);
- 	vpu_write_reg_relaxed(core, W6_COMMAND, cmd);
- 	vpu_write_reg(core, W6_VPU_HOST_INT_REQ, HOST_INT_REQ_ON);
-+
-+	trace_wave6_vpu_send_command(core, id, std, cmd);
- }
- 
- static int wave6_send_command_sync(struct vpu_core_device *core, u32 id,
-diff --git a/drivers/media/platform/chips-media/wave6/wave6-trace.h b/drivers/media/platform/chips-media/wave6/wave6-trace.h
-new file mode 100644
-index 000000000000..430f0847310d
---- /dev/null
-+++ b/drivers/media/platform/chips-media/wave6/wave6-trace.h
-@@ -0,0 +1,284 @@
-+/* SPDX-License-Identifier: (GPL-2.0 OR BSD-3-Clause) */
-+/*
-+ * Wave6 series multi-standard codec IP - wave6 driver tracer
-+ *
-+ * Copyright (C) 2026 CHIPS&MEDIA INC
-+ */
-+
-+#undef TRACE_SYSTEM
-+#define TRACE_SYSTEM wave6
-+
-+#if !defined(__WAVE6_TRACE_H__) || defined(TRACE_HEADER_MULTI_READ)
-+#define __WAVE6_TRACE_H__
-+
-+#include <linux/tracepoint.h>
-+
-+DECLARE_EVENT_CLASS(wave6_vpu_register_access,
-+		    TP_PROTO(struct device *dev, u32 addr, u32 value),
-+		    TP_ARGS(dev, addr, value),
-+		    TP_STRUCT__entry(__string(name, dev_name(dev))
-+				     __field(u32, addr)
-+				     __field(u32, value)),
-+		    TP_fast_assign(__assign_str(name);
-+				   __entry->addr = addr;
-+				   __entry->value = value;),
-+		    TP_printk("%s:0x%03x 0x%08x",
-+			      __get_str(name), __entry->addr, __entry->value));
-+
-+DEFINE_EVENT(wave6_vpu_register_access, wave6_vpu_writel,
-+	     TP_PROTO(struct device *dev, u32 addr, u32 value),
-+	     TP_ARGS(dev, addr, value));
-+DEFINE_EVENT(wave6_vpu_register_access, wave6_vpu_readl,
-+	     TP_PROTO(struct device *dev, u32 addr, u32 value),
-+	     TP_ARGS(dev, addr, value));
-+
-+TRACE_EVENT(wave6_vpu_send_command,
-+	    TP_PROTO(struct vpu_core_device *core, u32 id, u32 std, u32 cmd),
-+	    TP_ARGS(core, id, std, cmd),
-+	    TP_STRUCT__entry(__string(name, dev_name(core->dev))
-+			     __field(u32, id)
-+			     __field(u32, std)
-+			     __field(u32, cmd)),
-+	    TP_fast_assign(__assign_str(name);
-+			   __entry->id = id;
-+			   __entry->std = std;
-+			   __entry->cmd = cmd;),
-+	    TP_printk("%s: inst id %d, std 0x%x, cmd 0x%x",
-+		      __get_str(name), __entry->id,
-+		      __entry->std, __entry->cmd));
-+
-+TRACE_EVENT(wave6_vpu_irq,
-+	    TP_PROTO(struct vpu_core_device *core, u32 irq, u32 idc),
-+	    TP_ARGS(core, irq, idc),
-+	    TP_STRUCT__entry(__string(name, dev_name(core->dev))
-+			     __field(u32, irq)
-+			     __field(u32, idc)),
-+	    TP_fast_assign(__assign_str(name);
-+			   __entry->irq = irq;
-+			   __entry->idc = idc;),
-+	    TP_printk("%s: irq 0x%x, idc 0x%x",
-+		      __get_str(name), __entry->irq, __entry->idc));
-+
-+TRACE_EVENT(wave6_vpu_set_state,
-+	    TP_PROTO(struct vpu_instance *inst, u32 state),
-+	    TP_ARGS(inst, state),
-+	    TP_STRUCT__entry(__string(name, dev_name(inst->dev->dev))
-+			     __field(u32, id)
-+			     __string(cur_state, wave6_vpu_instance_state_name(inst->state))
-+			     __string(nxt_state, wave6_vpu_instance_state_name(state))),
-+	    TP_fast_assign(__assign_str(name);
-+			   __entry->id = inst->id;
-+			   __assign_str(cur_state);
-+			   __assign_str(nxt_state);),
-+	    TP_printk("%s: inst[%d] set state %s -> %s",
-+		      __get_str(name), __entry->id,
-+		      __get_str(cur_state), __get_str(nxt_state)));
-+
-+DECLARE_EVENT_CLASS(wave6_vpu_inst_internal,
-+		    TP_PROTO(struct vpu_instance *inst, bool is_out),
-+		    TP_ARGS(inst, is_out),
-+		    TP_STRUCT__entry(__string(name, dev_name(inst->dev->dev))
-+				     __field(u32, id)
-+				     __string(type, is_out ? "output" : "capture")
-+				     __field(u32, pixelformat)
-+				     __field(u32, width)
-+				     __field(u32, height)
-+				     __field(u32, buf_cnt_src)
-+				     __field(u32, buf_cnt_dst)
-+				     __field(u32, processed_cnt)
-+				     __field(u32, error_cnt)),
-+		    TP_fast_assign(__assign_str(name);
-+				   __entry->id = inst->id;
-+				   __assign_str(type);
-+				   __entry->pixelformat = is_out ? inst->src_fmt.pixelformat :
-+								   inst->dst_fmt.pixelformat;
-+				   __entry->width = is_out ? inst->src_fmt.width :
-+							     inst->dst_fmt.width;
-+				   __entry->height = is_out ? inst->src_fmt.height :
-+							      inst->dst_fmt.height;
-+				   __entry->buf_cnt_src = inst->queued_src_buf_num;
-+				   __entry->buf_cnt_dst = inst->queued_dst_buf_num;
-+				   __entry->processed_cnt = inst->processed_buf_num;
-+				   __entry->error_cnt = inst->error_buf_num;),
-+		    TP_printk("%s: inst[%d] %s %c%c%c%c %dx%d, input %d, %d, process %d, error %d",
-+			      __get_str(name), __entry->id, __get_str(type),
-+			      __entry->pixelformat,
-+			      __entry->pixelformat >> 8,
-+			      __entry->pixelformat >> 16,
-+			      __entry->pixelformat >> 24,
-+			      __entry->width, __entry->height,
-+			      __entry->buf_cnt_src, __entry->buf_cnt_dst,
-+			      __entry->processed_cnt, __entry->error_cnt));
-+
-+DEFINE_EVENT(wave6_vpu_inst_internal, wave6_vpu_start_streaming,
-+	     TP_PROTO(struct vpu_instance *inst, bool is_out),
-+	     TP_ARGS(inst, is_out));
-+
-+DEFINE_EVENT(wave6_vpu_inst_internal, wave6_vpu_stop_streaming,
-+	     TP_PROTO(struct vpu_instance *inst, bool is_out),
-+	     TP_ARGS(inst, is_out));
-+
-+TRACE_EVENT(wave6_vpu_dec_pic,
-+	    TP_PROTO(struct vpu_instance *inst, u32 srcidx, u32 size),
-+	    TP_ARGS(inst, srcidx, size),
-+	    TP_STRUCT__entry(__string(name, dev_name(inst->dev->dev))
-+			     __field(u32, id)
-+			     __field(u32, srcidx)
-+			     __field(u32, start)
-+			     __field(u32, size)),
-+	    TP_fast_assign(__assign_str(name);
-+			   __entry->id = inst->id;
-+			   __entry->srcidx = srcidx;
-+			   __entry->start = inst->codec_info->dec_info.stream_rd_ptr;
-+			   __entry->size = size;),
-+	    TP_printk("%s: inst[%d] src[%2d] %8x, %d",
-+		      __get_str(name), __entry->id,
-+		      __entry->srcidx, __entry->start, __entry->size));
-+
-+TRACE_EVENT(wave6_vpu_source_change,
-+	    TP_PROTO(struct vpu_instance *inst, struct dec_seq_info *info),
-+	    TP_ARGS(inst, info),
-+	    TP_STRUCT__entry(__string(name, dev_name(inst->dev->dev))
-+			     __field(u32, id)
-+			     __field(u32, width)
-+			     __field(u32, height)
-+			     __field(u32, profile)
-+			     __field(u32, level)
-+			     __field(u32, tier)
-+			     __field(u32, min_fb_cnt)
-+			     __field(u32, disp_delay)
-+			     __field(u32, quantization)
-+			     __field(u32, colorspace)
-+			     __field(u32, xfer_func)
-+			     __field(u32, ycbcr_enc)),
-+	    TP_fast_assign(__assign_str(name);
-+			   __entry->id = inst->id;
-+			   __entry->width = info->pic_width;
-+			   __entry->height = info->pic_height;
-+			   __entry->profile = info->profile;
-+			   __entry->level = info->level;
-+			   __entry->tier = info->tier;
-+			   __entry->min_fb_cnt = info->min_frame_buffer_count;
-+			   __entry->disp_delay = info->frame_buf_delay;
-+			   __entry->quantization = inst->quantization;
-+			   __entry->colorspace = inst->colorspace;
-+			   __entry->xfer_func = inst->xfer_func;
-+			   __entry->ycbcr_enc = inst->ycbcr_enc;),
-+	    TP_printk("%s: inst[%d] %dx%d profile %d %d %d min_fb %d delay %d color %d %d %d %d",
-+		      __get_str(name), __entry->id,
-+		      __entry->width, __entry->height,
-+		      __entry->profile, __entry->level, __entry->tier,
-+		      __entry->min_fb_cnt, __entry->disp_delay,
-+		      __entry->quantization, __entry->colorspace,
-+		      __entry->xfer_func, __entry->ycbcr_enc));
-+
-+TRACE_EVENT(wave6_vpu_dec_done,
-+	    TP_PROTO(struct vpu_instance *inst, struct dec_output_info *info),
-+	    TP_ARGS(inst, info),
-+	    TP_STRUCT__entry(__string(name, dev_name(inst->dev->dev))
-+			     __field(u32, id)
-+			     __field(u32, dec_flag)
-+			     __field(u32, dec_poc)
-+			     __field(u32, disp_flag)
-+			     __field(u32, disp_cnt)
-+			     __field(u32, rel_cnt)
-+			     __field(u32, src_ch)
-+			     __field(u32, eos)
-+			     __field(u32, error)
-+			     __field(u32, warn)),
-+	    TP_fast_assign(__assign_str(name);
-+			   __entry->id = inst->id;
-+			   __entry->dec_flag = info->frame_decoded;
-+			   __entry->dec_poc = info->decoded_poc;
-+			   __entry->disp_flag = info->frame_display;
-+			   __entry->disp_cnt = info->disp_frame_num;
-+			   __entry->rel_cnt = info->release_disp_frame_num;
-+			   __entry->src_ch = info->notification_flags & DEC_NOTI_FLAG_SEQ_CHANGE;
-+			   __entry->eos = info->stream_end;
-+			   __entry->error = info->error_reason;
-+			   __entry->warn = info->warn_info;),
-+	    TP_printk("%s: inst[%d] dec %d %d disp %d(%d) rel %d src_ch %d eos %d error 0x%x 0x%x",
-+		      __get_str(name), __entry->id,
-+		      __entry->dec_flag, __entry->dec_poc,
-+		      __entry->disp_flag, __entry->disp_cnt,
-+		      __entry->rel_cnt,
-+		      __entry->src_ch, __entry->eos,
-+		      __entry->error, __entry->warn));
-+
-+TRACE_EVENT(wave6_vpu_enc_pic,
-+	    TP_PROTO(struct vpu_instance *inst, struct enc_param *param),
-+	    TP_ARGS(inst, param),
-+	    TP_STRUCT__entry(__string(name, dev_name(inst->dev->dev))
-+			     __field(u32, id)
-+			     __field(u32, srcidx)
-+			     __field(u64, buf_y)
-+			     __field(u64, buf_cb)
-+			     __field(u64, buf_cr)
-+			     __field(u32, stride)
-+			     __field(u64, buf_strm)
-+			     __field(u32, size_strm)
-+			     __field(u32, force_type_enable)
-+			     __field(u32, force_type)),
-+	    TP_fast_assign(__assign_str(name);
-+			   __entry->id = inst->id;
-+			   __entry->srcidx = param->src_idx;
-+			   __entry->buf_y = param->source_frame->buf_y;
-+			   __entry->buf_cb = param->source_frame->buf_cb;
-+			   __entry->buf_cr = param->source_frame->buf_cr;
-+			   __entry->stride = param->source_frame->stride;
-+			   __entry->buf_strm = param->pic_stream_buffer_addr;
-+			   __entry->size_strm = param->pic_stream_buffer_size;
-+			   __entry->force_type_enable = param->force_pic;
-+			   __entry->force_type = param->force_pic_type;),
-+	    TP_printk("%s: inst[%d] src[%2d] %8llx %8llx %8llx(%d) dst %8llx(%d) force type %d(%d)",
-+		      __get_str(name), __entry->id, __entry->srcidx,
-+		      __entry->buf_y, __entry->buf_cb, __entry->buf_cr,
-+		      __entry->stride, __entry->buf_strm, __entry->size_strm,
-+		      __entry->force_type_enable, __entry->force_type));
-+
-+TRACE_EVENT(wave6_vpu_enc_done,
-+	    TP_PROTO(struct vpu_instance *inst, struct enc_output_info *info),
-+	    TP_ARGS(inst, info),
-+	    TP_STRUCT__entry(__string(name, dev_name(inst->dev->dev))
-+			     __field(u32, id)
-+			     __field(u32, srcidx)
-+			     __field(u32, frmidx)
-+			     __field(u32, size)
-+			     __field(u32, type)
-+			     __field(u32, avg_qp)),
-+	    TP_fast_assign(__assign_str(name);
-+			   __entry->id = inst->id;
-+			   __entry->srcidx = info->enc_src_idx;
-+			   __entry->frmidx = info->recon_frame_index;
-+			   __entry->size = info->bitstream_size;
-+			   __entry->type = info->pic_type;
-+			   __entry->avg_qp = info->avg_ctu_qp;),
-+	    TP_printk("%s: inst[%d] src %d, frame %d, size %d, type %d, qp %d",
-+		      __get_str(name), __entry->id,
-+		      __entry->srcidx, __entry->frmidx,
-+		      __entry->size, __entry->type, __entry->avg_qp));
-+
-+TRACE_EVENT(wave6_vpu_s_ctrl,
-+	    TP_PROTO(struct vpu_instance *inst, struct v4l2_ctrl *ctrl),
-+	    TP_ARGS(inst, ctrl),
-+	    TP_STRUCT__entry(__string(name, dev_name(inst->dev->dev))
-+			     __field(u32, id)
-+			     __string(ctrl_name, ctrl->name)
-+			     __field(u32, val)),
-+	    TP_fast_assign(__assign_str(name);
-+			   __entry->id = inst->id;
-+			   __assign_str(ctrl_name);
-+			   __entry->val = ctrl->val;),
-+	    TP_printk("%s: inst[%d] %s = %d",
-+		      __get_str(name), __entry->id,
-+		      __get_str(ctrl_name), __entry->val));
-+
-+#endif /* __WAVE6_TRACE_H__ */
-+
-+#undef TRACE_INCLUDE_PATH
-+#define TRACE_INCLUDE_PATH .
-+#undef TRACE_INCLUDE_FILE
-+#define TRACE_INCLUDE_FILE wave6-trace
-+
-+/* This part must be outside protection */
-+#include <trace/define_trace.h>
++	      wave6-vpu-enc.o \
+ 	      wave6-hw.o
+ obj-$(CONFIG_VIDEO_WAVE6_VPU) += wave6.o
 diff --git a/drivers/media/platform/chips-media/wave6/wave6-vpu-core.c b/drivers/media/platform/chips-media/wave6/wave6-vpu-core.c
-index 023d1485524f..9bb72afab929 100644
+index 4db37c037094..023d1485524f 100644
 --- a/drivers/media/platform/chips-media/wave6/wave6-vpu-core.c
 +++ b/drivers/media/platform/chips-media/wave6/wave6-vpu-core.c
-@@ -5,6 +5,7 @@
-  * Copyright (C) 2026 CHIPS&MEDIA INC
-  */
+@@ -186,6 +186,11 @@ static void wave6_vpu_core_unregister_dec(void *data)
+ 	wave6_vpu_dec_unregister_device(data);
+ }
  
-+#include <linux/debugfs.h>
- #include <linux/interrupt.h>
- #include <linux/iopoll.h>
- #include <linux/kernel.h>
-@@ -16,6 +17,11 @@
- #include "wave6-vpuconfig.h"
- #include "wave6-hw.h"
- 
-+#define CREATE_TRACE_POINTS
-+#include "wave6-trace.h"
++static void wave6_vpu_core_unregister_enc(void *data)
++{
++	wave6_vpu_enc_unregister_device(data);
++}
 +
-+#define WAVE6_VPU_DEBUGFS_DIR "wave6"
-+
- static irqreturn_t wave6_vpu_core_irq(int irq, void *dev_id)
+ static int wave6_vpu_core_probe(struct platform_device *pdev)
  {
- 	struct vpu_core_device *core = dev_id;
-@@ -31,6 +37,8 @@ static irqreturn_t wave6_vpu_core_irq(int irq, void *dev_id)
- 	vpu_write_reg(core, W6_VPU_VINT_REASON_CLEAR, irq_info.status);
- 	vpu_write_reg(core, W6_VPU_VINT_CLEAR, VINT_CLEAR);
- 
-+	trace_wave6_vpu_irq(core, irq_info.status, irq_info.inst_idc);
+ 	const struct wave6_vpu_resource *res;
+@@ -283,8 +288,21 @@ static int wave6_vpu_core_probe(struct platform_device *pdev)
+ 		if (ret)
+ 			return ret;
+ 	}
++	if (core->res->codec_types & WAVE6_IS_ENC) {
++		ret = wave6_vpu_enc_register_device(core);
++		if (ret) {
++			dev_err(&pdev->dev,
++				"failed to register video_dev_enc: %d\n", ret);
++			return ret;
++		}
 +
- 	if (irq_info.status & BIT(W6_INT_BIT_REQ_WORK_BUF)) {
- 		wave6_vpu_require_work_buffer(core->vpu, core->reg_base);
++		ret = devm_add_action_or_reset(&pdev->dev, wave6_vpu_core_unregister_enc, core);
++		if (ret)
++			return ret;
++	}
  
-@@ -272,6 +280,12 @@ static int wave6_vpu_core_probe(struct platform_device *pdev)
- 	if (ret)
- 		return ret;
+-	dev_dbg(&pdev->dev, "Added wave6 driver with caps %s\n",
++	dev_dbg(&pdev->dev, "Added wave6 driver with caps %s %s\n",
++		core->res->codec_types & WAVE6_IS_ENC ? "'ENCODE'" : "",
+ 		core->res->codec_types & WAVE6_IS_DEC ? "'DECODE'" : "");
  
-+	core->debugfs = debugfs_lookup(WAVE6_VPU_DEBUGFS_DIR, NULL);
-+	if (!IS_ERR_OR_NULL(core->debugfs))
-+		dput(core->debugfs);
-+	else
-+		core->debugfs = debugfs_create_dir(WAVE6_VPU_DEBUGFS_DIR, NULL);
-+
- 	ret = devm_pm_runtime_enable(&pdev->dev);
- 	if (ret)
- 		return ret;
-diff --git a/drivers/media/platform/chips-media/wave6/wave6-vpu-dbg.c b/drivers/media/platform/chips-media/wave6/wave6-vpu-dbg.c
+ 	return 0;
+diff --git a/drivers/media/platform/chips-media/wave6/wave6-vpu-core.h b/drivers/media/platform/chips-media/wave6/wave6-vpu-core.h
+index a3ba93f2835c..4a06923f6df5 100644
+--- a/drivers/media/platform/chips-media/wave6/wave6-vpu-core.h
++++ b/drivers/media/platform/chips-media/wave6/wave6-vpu-core.h
+@@ -27,6 +27,12 @@ struct vpu_buffer {
+ 	bool consumed;
+ 	bool used;
+ 	bool error;
++	bool force_key_frame;
++	bool force_frame_qp;
++	u32 force_i_frame_qp;
++	u32 force_p_frame_qp;
++	u32 force_b_frame_qp;
++	u32 average_qp;
+ };
+ 
+ enum vpu_fmt_type {
+@@ -36,6 +42,9 @@ enum vpu_fmt_type {
+ 
+ #define VPU_FMT_FLAG_CBCR_INTERLEAVED	BIT(0)
+ #define VPU_FMT_FLAG_CRCB_ORDER		BIT(1)
++#define VPU_FMT_FLAG_10BIT		BIT(2)
++#define VPU_FMT_FLAG_RGB		BIT(3)
++#define VPU_FMT_FLAG_SUPPORT_ROT_MIR	BIT(4)
+ 
+ struct vpu_format {
+ 	unsigned int v4l2_pix_fmt;
+@@ -46,6 +55,7 @@ struct vpu_format {
+ 	unsigned int num_planes;
+ 	enum frame_buffer_format fb_fmt;
+ 	enum wave6_endian_mode endian;
++	enum csc_format_order csc_fmt_order;
+ 	unsigned int flags;
+ };
+ 
+@@ -94,6 +104,8 @@ void wave6_vpu_set_instance_state(struct vpu_instance *inst,
+ int wave6_vpu_wait_interrupt(struct vpu_instance *inst, unsigned int timeout_ms);
+ int wave6_vpu_dec_register_device(struct vpu_core_device *core);
+ void wave6_vpu_dec_unregister_device(struct vpu_core_device *core);
++int wave6_vpu_enc_register_device(struct vpu_core_device *core);
++void wave6_vpu_enc_unregister_device(struct vpu_core_device *core);
+ void wave6_vpu_device_run_timeout(struct work_struct *work);
+ void wave6_vpu_finish_job(struct vpu_instance *inst);
+ int wave6_vpu_init_m2m_dev(struct vpu_core_device *core);
+diff --git a/drivers/media/platform/chips-media/wave6/wave6-vpu-enc.c b/drivers/media/platform/chips-media/wave6/wave6-vpu-enc.c
 new file mode 100644
-index 000000000000..2d894d94c426
+index 000000000000..f27bed2a2065
 --- /dev/null
-+++ b/drivers/media/platform/chips-media/wave6/wave6-vpu-dbg.c
-@@ -0,0 +1,147 @@
++++ b/drivers/media/platform/chips-media/wave6/wave6-vpu-enc.c
+@@ -0,0 +1,2769 @@
 +// SPDX-License-Identifier: (GPL-2.0 OR BSD-3-Clause)
 +/*
-+ * Wave6 series multi-standard codec IP - debug interface
++ * Wave6 series multi-standard codec IP - v4l2 stateful encoder interface
 + *
 + * Copyright (C) 2026 CHIPS&MEDIA INC
 + */
 +
-+#include <linux/debugfs.h>
-+#include <linux/types.h>
++#include <linux/math64.h>
++#include <linux/pm_runtime.h>
 +
 +#include "wave6-vpu-core.h"
-+#include "wave6-vpu-dbg.h"
 +
-+static int wave6_vpu_dbg_instance(struct seq_file *s, void *data)
++#define VPU_ENC_DEV_NAME "C&M Wave6 VPU encoder"
++#define VPU_ENC_DRV_NAME "wave6-enc"
++
++static const struct vpu_format wave6_vpu_enc_fmt_list[2][23] = {
++	[VPU_FMT_TYPE_CODEC] = {
++		{
++			.v4l2_pix_fmt = V4L2_PIX_FMT_HEVC,
++			.max_width = W6_MAX_ENC_PIC_WIDTH,
++			.min_width = W6_MIN_ENC_PIC_WIDTH,
++			.max_height = W6_MAX_ENC_PIC_HEIGHT,
++			.min_height = W6_MIN_ENC_PIC_HEIGHT,
++			.num_planes = 1,
++		},
++		{
++			.v4l2_pix_fmt = V4L2_PIX_FMT_H264,
++			.max_width = W6_MAX_ENC_PIC_WIDTH,
++			.min_width = W6_MIN_ENC_PIC_WIDTH,
++			.max_height = W6_MAX_ENC_PIC_HEIGHT,
++			.min_height = W6_MIN_ENC_PIC_HEIGHT,
++			.num_planes = 1,
++		},
++	},
++	[VPU_FMT_TYPE_RAW] = {
++		{
++			.v4l2_pix_fmt = V4L2_PIX_FMT_YUV420,
++			.max_width = W6_MAX_ENC_PIC_WIDTH,
++			.min_width = W6_MIN_ENC_PIC_WIDTH,
++			.max_height = W6_MAX_ENC_PIC_HEIGHT,
++			.min_height = W6_MIN_ENC_PIC_HEIGHT,
++			.num_planes = 1,
++			.fb_fmt = FORMAT_420,
++			.endian = VPU_SOURCE_ENDIAN,
++			.flags = VPU_FMT_FLAG_SUPPORT_ROT_MIR,
++		},
++		{
++			.v4l2_pix_fmt = V4L2_PIX_FMT_NV12,
++			.max_width = W6_MAX_ENC_PIC_WIDTH,
++			.min_width = W6_MIN_ENC_PIC_WIDTH,
++			.max_height = W6_MAX_ENC_PIC_HEIGHT,
++			.min_height = W6_MIN_ENC_PIC_HEIGHT,
++			.num_planes = 1,
++			.fb_fmt = FORMAT_420,
++			.endian = VPU_SOURCE_ENDIAN,
++			.flags = VPU_FMT_FLAG_CBCR_INTERLEAVED |
++				 VPU_FMT_FLAG_SUPPORT_ROT_MIR,
++		},
++		{
++			.v4l2_pix_fmt = V4L2_PIX_FMT_NV21,
++			.max_width = W6_MAX_ENC_PIC_WIDTH,
++			.min_width = W6_MIN_ENC_PIC_WIDTH,
++			.max_height = W6_MAX_ENC_PIC_HEIGHT,
++			.min_height = W6_MIN_ENC_PIC_HEIGHT,
++			.num_planes = 1,
++			.fb_fmt = FORMAT_420,
++			.endian = VPU_SOURCE_ENDIAN,
++			.flags = VPU_FMT_FLAG_CBCR_INTERLEAVED |
++				 VPU_FMT_FLAG_CRCB_ORDER |
++				 VPU_FMT_FLAG_SUPPORT_ROT_MIR,
++		},
++		{
++			.v4l2_pix_fmt = V4L2_PIX_FMT_YUV422P,
++			.max_width = W6_MAX_ENC_PIC_WIDTH,
++			.min_width = W6_MIN_ENC_PIC_WIDTH,
++			.max_height = W6_MAX_ENC_PIC_HEIGHT,
++			.min_height = W6_MIN_ENC_PIC_HEIGHT,
++			.num_planes = 1,
++			.fb_fmt = FORMAT_422,
++			.endian = VPU_SOURCE_ENDIAN,
++			.flags = VPU_FMT_FLAG_SUPPORT_ROT_MIR,
++		},
++		{
++			.v4l2_pix_fmt = V4L2_PIX_FMT_NV16,
++			.max_width = W6_MAX_ENC_PIC_WIDTH,
++			.min_width = W6_MIN_ENC_PIC_WIDTH,
++			.max_height = W6_MAX_ENC_PIC_HEIGHT,
++			.min_height = W6_MIN_ENC_PIC_HEIGHT,
++			.num_planes = 1,
++			.fb_fmt = FORMAT_422,
++			.endian = VPU_SOURCE_ENDIAN,
++			.flags = VPU_FMT_FLAG_CBCR_INTERLEAVED |
++				 VPU_FMT_FLAG_SUPPORT_ROT_MIR,
++		},
++		{
++			.v4l2_pix_fmt = V4L2_PIX_FMT_NV61,
++			.max_width = W6_MAX_ENC_PIC_WIDTH,
++			.min_width = W6_MIN_ENC_PIC_WIDTH,
++			.max_height = W6_MAX_ENC_PIC_HEIGHT,
++			.min_height = W6_MIN_ENC_PIC_HEIGHT,
++			.num_planes = 1,
++			.fb_fmt = FORMAT_422,
++			.endian = VPU_SOURCE_ENDIAN,
++			.flags = VPU_FMT_FLAG_CBCR_INTERLEAVED |
++				 VPU_FMT_FLAG_CRCB_ORDER |
++				 VPU_FMT_FLAG_SUPPORT_ROT_MIR,
++		},
++		{
++			.v4l2_pix_fmt = V4L2_PIX_FMT_YUYV,
++			.max_width = W6_MAX_ENC_PIC_WIDTH,
++			.min_width = W6_MIN_ENC_PIC_WIDTH,
++			.max_height = W6_MAX_ENC_PIC_HEIGHT,
++			.min_height = W6_MIN_ENC_PIC_HEIGHT,
++			.num_planes = 1,
++			.fb_fmt = FORMAT_YUYV,
++			.endian = VPU_SOURCE_ENDIAN,
++			.flags = VPU_FMT_FLAG_SUPPORT_ROT_MIR,
++		},
++		{
++			.v4l2_pix_fmt = V4L2_PIX_FMT_YUV24,
++			.max_width = W6_MAX_ENC_PIC_WIDTH,
++			.min_width = W6_MIN_ENC_PIC_WIDTH,
++			.max_height = W6_MAX_ENC_PIC_HEIGHT,
++			.min_height = W6_MIN_ENC_PIC_HEIGHT,
++			.num_planes = 1,
++			.fb_fmt = FORMAT_YUV444_24BIT_PACKED,
++			.endian = VPU_SOURCE_ENDIAN,
++			.flags = VPU_FMT_FLAG_CBCR_INTERLEAVED,
++		},
++		{
++			.v4l2_pix_fmt = V4L2_PIX_FMT_NV24,
++			.max_width = W6_MAX_ENC_PIC_WIDTH,
++			.min_width = W6_MIN_ENC_PIC_WIDTH,
++			.max_height = W6_MAX_ENC_PIC_HEIGHT,
++			.min_height = W6_MIN_ENC_PIC_HEIGHT,
++			.num_planes = 1,
++			.fb_fmt = FORMAT_YUV444_24BIT,
++			.endian = VPU_SOURCE_ENDIAN,
++			.flags = VPU_FMT_FLAG_CBCR_INTERLEAVED,
++		},
++		{
++			.v4l2_pix_fmt = V4L2_PIX_FMT_NV42,
++			.max_width = W6_MAX_ENC_PIC_WIDTH,
++			.min_width = W6_MIN_ENC_PIC_WIDTH,
++			.max_height = W6_MAX_ENC_PIC_HEIGHT,
++			.min_height = W6_MIN_ENC_PIC_HEIGHT,
++			.num_planes = 1,
++			.fb_fmt = FORMAT_YUV444_24BIT,
++			.endian = VPU_SOURCE_ENDIAN,
++			.flags = VPU_FMT_FLAG_CBCR_INTERLEAVED |
++				 VPU_FMT_FLAG_CRCB_ORDER,
++		},
++		{
++			.v4l2_pix_fmt = V4L2_PIX_FMT_YUV420M,
++			.max_width = W6_MAX_ENC_PIC_WIDTH,
++			.min_width = W6_MIN_ENC_PIC_WIDTH,
++			.max_height = W6_MAX_ENC_PIC_HEIGHT,
++			.min_height = W6_MIN_ENC_PIC_HEIGHT,
++			.num_planes = 3,
++			.fb_fmt = FORMAT_420,
++			.endian = VPU_SOURCE_ENDIAN,
++			.flags = VPU_FMT_FLAG_SUPPORT_ROT_MIR,
++		},
++		{
++			.v4l2_pix_fmt = V4L2_PIX_FMT_NV12M,
++			.max_width = W6_MAX_ENC_PIC_WIDTH,
++			.min_width = W6_MIN_ENC_PIC_WIDTH,
++			.max_height = W6_MAX_ENC_PIC_HEIGHT,
++			.min_height = W6_MIN_ENC_PIC_HEIGHT,
++			.num_planes = 2,
++			.fb_fmt = FORMAT_420,
++			.endian = VPU_SOURCE_ENDIAN,
++			.flags = VPU_FMT_FLAG_CBCR_INTERLEAVED |
++				 VPU_FMT_FLAG_SUPPORT_ROT_MIR,
++		},
++		{
++			.v4l2_pix_fmt = V4L2_PIX_FMT_NV21M,
++			.max_width = W6_MAX_ENC_PIC_WIDTH,
++			.min_width = W6_MIN_ENC_PIC_WIDTH,
++			.max_height = W6_MAX_ENC_PIC_HEIGHT,
++			.min_height = W6_MIN_ENC_PIC_HEIGHT,
++			.num_planes = 2,
++			.fb_fmt = FORMAT_420,
++			.endian = VPU_SOURCE_ENDIAN,
++			.flags = VPU_FMT_FLAG_CBCR_INTERLEAVED |
++				 VPU_FMT_FLAG_CRCB_ORDER |
++				 VPU_FMT_FLAG_SUPPORT_ROT_MIR,
++		},
++		{
++			.v4l2_pix_fmt = V4L2_PIX_FMT_YUV422M,
++			.max_width = W6_MAX_ENC_PIC_WIDTH,
++			.min_width = W6_MIN_ENC_PIC_WIDTH,
++			.max_height = W6_MAX_ENC_PIC_HEIGHT,
++			.min_height = W6_MIN_ENC_PIC_HEIGHT,
++			.num_planes = 3,
++			.fb_fmt = FORMAT_422,
++			.endian = VPU_SOURCE_ENDIAN,
++			.flags = VPU_FMT_FLAG_SUPPORT_ROT_MIR,
++		},
++		{
++			.v4l2_pix_fmt = V4L2_PIX_FMT_NV16M,
++			.max_width = W6_MAX_ENC_PIC_WIDTH,
++			.min_width = W6_MIN_ENC_PIC_WIDTH,
++			.max_height = W6_MAX_ENC_PIC_HEIGHT,
++			.min_height = W6_MIN_ENC_PIC_HEIGHT,
++			.num_planes = 2,
++			.fb_fmt = FORMAT_422,
++			.endian = VPU_SOURCE_ENDIAN,
++			.flags = VPU_FMT_FLAG_CBCR_INTERLEAVED |
++				 VPU_FMT_FLAG_SUPPORT_ROT_MIR,
++		},
++		{
++			.v4l2_pix_fmt = V4L2_PIX_FMT_NV61M,
++			.max_width = W6_MAX_ENC_PIC_WIDTH,
++			.min_width = W6_MIN_ENC_PIC_WIDTH,
++			.max_height = W6_MAX_ENC_PIC_HEIGHT,
++			.min_height = W6_MIN_ENC_PIC_HEIGHT,
++			.num_planes = 2,
++			.fb_fmt = FORMAT_422,
++			.endian = VPU_SOURCE_ENDIAN,
++			.flags = VPU_FMT_FLAG_CBCR_INTERLEAVED |
++				 VPU_FMT_FLAG_CRCB_ORDER |
++				 VPU_FMT_FLAG_SUPPORT_ROT_MIR,
++		},
++		{
++			.v4l2_pix_fmt = V4L2_PIX_FMT_P010,
++			.max_width = W6_MAX_ENC_PIC_WIDTH,
++			.min_width = W6_MIN_ENC_PIC_WIDTH,
++			.max_height = W6_MAX_ENC_PIC_HEIGHT,
++			.min_height = W6_MIN_ENC_PIC_HEIGHT,
++			.num_planes = 1,
++			.fb_fmt = FORMAT_420_P10_16BIT_MSB,
++			.endian = VDI_128BIT_LE_BYTE_SWAP,
++			.flags = VPU_FMT_FLAG_CBCR_INTERLEAVED |
++				 VPU_FMT_FLAG_10BIT |
++				 VPU_FMT_FLAG_SUPPORT_ROT_MIR,
++		},
++		{
++			.v4l2_pix_fmt = V4L2_PIX_FMT_RGB24,
++			.max_width = W6_MAX_ENC_PIC_WIDTH,
++			.min_width = W6_MIN_ENC_PIC_WIDTH,
++			.max_height = W6_MAX_ENC_PIC_HEIGHT,
++			.min_height = W6_MIN_ENC_PIC_HEIGHT,
++			.num_planes = 1,
++			.fb_fmt = FORMAT_RGB_24BIT_PACKED,
++			.endian = VPU_SOURCE_ENDIAN,
++			.csc_fmt_order = CSC_FMT_ORDER_RGB,
++			.flags = VPU_FMT_FLAG_CBCR_INTERLEAVED |
++				 VPU_FMT_FLAG_RGB,
++		},
++		{
++			.v4l2_pix_fmt = V4L2_PIX_FMT_ARGB32,
++			.max_width = W6_MAX_ENC_PIC_WIDTH,
++			.min_width = W6_MIN_ENC_PIC_WIDTH,
++			.max_height = W6_MAX_ENC_PIC_HEIGHT,
++			.min_height = W6_MIN_ENC_PIC_HEIGHT,
++			.num_planes = 1,
++			.fb_fmt = FORMAT_RGB_32BIT_PACKED,
++			.endian = VPU_SOURCE_ENDIAN,
++			.csc_fmt_order = CSC_FMT_ORDER_ARGB,
++			.flags = VPU_FMT_FLAG_CBCR_INTERLEAVED |
++				 VPU_FMT_FLAG_RGB,
++		},
++		{
++			.v4l2_pix_fmt = V4L2_PIX_FMT_XRGB32,
++			.max_width = W6_MAX_ENC_PIC_WIDTH,
++			.min_width = W6_MIN_ENC_PIC_WIDTH,
++			.max_height = W6_MAX_ENC_PIC_HEIGHT,
++			.min_height = W6_MIN_ENC_PIC_HEIGHT,
++			.num_planes = 1,
++			.fb_fmt = FORMAT_RGB_32BIT_PACKED,
++			.endian = VPU_SOURCE_ENDIAN,
++			.csc_fmt_order = CSC_FMT_ORDER_ARGB,
++			.flags = VPU_FMT_FLAG_CBCR_INTERLEAVED |
++				 VPU_FMT_FLAG_RGB,
++		},
++		{
++			.v4l2_pix_fmt = V4L2_PIX_FMT_RGBA32,
++			.max_width = W6_MAX_ENC_PIC_WIDTH,
++			.min_width = W6_MIN_ENC_PIC_WIDTH,
++			.max_height = W6_MAX_ENC_PIC_HEIGHT,
++			.min_height = W6_MIN_ENC_PIC_HEIGHT,
++			.num_planes = 1,
++			.fb_fmt = FORMAT_RGB_32BIT_PACKED,
++			.endian = VPU_SOURCE_ENDIAN,
++			.csc_fmt_order = CSC_FMT_ORDER_RGBA,
++			.flags = VPU_FMT_FLAG_CBCR_INTERLEAVED |
++				 VPU_FMT_FLAG_RGB,
++		},
++		{
++			.v4l2_pix_fmt = V4L2_PIX_FMT_RGBX32,
++			.max_width = W6_MAX_ENC_PIC_WIDTH,
++			.min_width = W6_MIN_ENC_PIC_WIDTH,
++			.max_height = W6_MAX_ENC_PIC_HEIGHT,
++			.min_height = W6_MIN_ENC_PIC_HEIGHT,
++			.num_planes = 1,
++			.fb_fmt = FORMAT_RGB_32BIT_PACKED,
++			.endian = VPU_SOURCE_ENDIAN,
++			.csc_fmt_order = CSC_FMT_ORDER_RGBA,
++			.flags = VPU_FMT_FLAG_CBCR_INTERLEAVED |
++				 VPU_FMT_FLAG_RGB,
++		},
++		{
++			.v4l2_pix_fmt = V4L2_PIX_FMT_ARGB2101010,
++			.max_width = W6_MAX_ENC_PIC_WIDTH,
++			.min_width = W6_MIN_ENC_PIC_WIDTH,
++			.max_height = W6_MAX_ENC_PIC_HEIGHT,
++			.min_height = W6_MIN_ENC_PIC_HEIGHT,
++			.num_planes = 1,
++			.fb_fmt = FORMAT_RGB_P10_32BIT_PACKED,
++			.endian = VDI_128BIT_LE_WORD_BYTE_SWAP,
++			.csc_fmt_order = CSC_FMT_ORDER_ARGB,
++			.flags = VPU_FMT_FLAG_CBCR_INTERLEAVED |
++				 VPU_FMT_FLAG_RGB |
++				 VPU_FMT_FLAG_10BIT,
++		},
++	}
++};
++
++static const struct vpu_format *wave6_find_vpu_fmt(unsigned int v4l2_pix_fmt,
++						   enum vpu_fmt_type type)
 +{
-+	struct vpu_instance *inst = s->private;
-+	struct vb2_queue *vq;
++	for (int i = 0; i < ARRAY_SIZE(wave6_vpu_enc_fmt_list[type]); i++) {
++		if (wave6_vpu_enc_fmt_list[type][i].v4l2_pix_fmt == v4l2_pix_fmt)
++			return &wave6_vpu_enc_fmt_list[type][i];
++	}
 +
-+	if (!inst->v4l2_fh.m2m_ctx)
-+		return 0;
++	return NULL;
++}
 +
-+	seq_printf(s, "[%s]\n",
-+		   inst->type == VPU_INST_TYPE_DEC ? "Decoder" : "Encoder");
++static const struct vpu_format *wave6_find_vpu_fmt_by_idx(unsigned int idx,
++							  enum vpu_fmt_type type)
++{
++	if (idx >= ARRAY_SIZE(wave6_vpu_enc_fmt_list[type]))
++		return NULL;
 +
-+	seq_printf(s, "%s : product 0x%x, fw_ver %d.%d.%d(r%d), hw_ver 0x%x\n",
-+		   dev_name(inst->dev->dev),
-+		   inst->dev->attr.product_code,
-+		   FW_VERSION_MAJOR(inst->dev->attr.fw_version),
-+		   FW_VERSION_MINOR(inst->dev->attr.fw_version),
-+		   FW_VERSION_REL(inst->dev->attr.fw_version),
-+		   inst->dev->attr.fw_revision,
-+		   inst->dev->attr.hw_version);
++	if (!wave6_vpu_enc_fmt_list[type][idx].v4l2_pix_fmt)
++		return NULL;
 +
-+	seq_printf(s, "state = %s\n",
-+		   wave6_vpu_instance_state_name(inst->state));
++	return &wave6_vpu_enc_fmt_list[type][idx];
++}
 +
-+	vq = v4l2_m2m_get_src_vq(inst->v4l2_fh.m2m_ctx);
-+	seq_printf(s, "output (%2d, %2d): fmt = %c%c%c%c %d x %d, %d;\n",
-+		   vb2_is_streaming(vq),
-+		   vb2_get_num_buffers(vq),
-+		   inst->src_fmt.pixelformat,
-+		   inst->src_fmt.pixelformat >> 8,
-+		   inst->src_fmt.pixelformat >> 16,
-+		   inst->src_fmt.pixelformat >> 24,
-+		   inst->src_fmt.width,
-+		   inst->src_fmt.height,
-+		   vq->last_buffer_dequeued);
++static u32 wave6_cpb_size_msec(u32 cpb_size_kb, u32 bitrate)
++{
++	u64 cpb_size_msec;
++	u64 cpb_size_bit;
 +
-+	vq = v4l2_m2m_get_dst_vq(inst->v4l2_fh.m2m_ctx);
-+	seq_printf(s, "capture(%2d, %2d): fmt = %c%c%c%c %d x %d, %d;\n",
-+		   vb2_is_streaming(vq),
-+		   vb2_get_num_buffers(vq),
-+		   inst->dst_fmt.pixelformat,
-+		   inst->dst_fmt.pixelformat >> 8,
-+		   inst->dst_fmt.pixelformat >> 16,
-+		   inst->dst_fmt.pixelformat >> 24,
-+		   inst->dst_fmt.width,
-+		   inst->dst_fmt.height,
-+		   vq->last_buffer_dequeued);
++	cpb_size_bit = (u64)cpb_size_kb * 1000 * BITS_PER_BYTE;
++	cpb_size_msec = div_u64(cpb_size_bit * 1000, bitrate);
 +
-+	seq_printf(s, "crop: (%d, %d) %d x %d\n",
-+		   inst->crop.left,
-+		   inst->crop.top,
-+		   inst->crop.width,
-+		   inst->crop.height);
++	if (cpb_size_msec < MIN_CPB_SIZE || cpb_size_msec > MAX_CPB_SIZE)
++		cpb_size_msec = DEFAULT_CPB_SIZE;
 +
-+	if (inst->scaler_info.enable)
-+		seq_printf(s, "scale: %d x %d\n",
-+			   inst->scaler_info.width, inst->scaler_info.height);
++	return cpb_size_msec;
++}
 +
-+	seq_printf(s, "queued src %d, dst %d, process %d, sequence %d, error %d, stopped %d\n",
-+		   inst->queued_src_buf_num,
-+		   inst->queued_dst_buf_num,
-+		   inst->processed_buf_num,
-+		   inst->sequence,
-+		   inst->error_buf_num,
-+		   v4l2_m2m_has_stopped(inst->v4l2_fh.m2m_ctx));
++static void wave6_vpu_enc_release_fb(struct vpu_instance *inst)
++{
++	for (int i = 0; i < WAVE6_MAX_FBS; i++) {
++		wave6_vdi_free_dma(&inst->frame_vbuf[i]);
++		memset(&inst->frame_buf[i], 0, sizeof(struct frame_buffer));
++		wave6_vdi_free_dma(&inst->aux_vbuf[AUX_BUF_FBC_Y_TBL][i]);
++		wave6_vdi_free_dma(&inst->aux_vbuf[AUX_BUF_FBC_C_TBL][i]);
++		wave6_vdi_free_dma(&inst->aux_vbuf[AUX_BUF_MV_COL][i]);
++		wave6_vdi_free_dma(&inst->aux_vbuf[AUX_BUF_SUB_SAMPLE][i]);
++	}
++}
 +
-+	if (inst->type == VPU_INST_TYPE_DEC) {
-+		seq_printf(s, "%s order\n",
-+			   inst->disp_mode == DISP_MODE_DISP_ORDER ? "display" : "decode");
-+	} else {
-+		struct enc_info *p_enc_info = &inst->codec_info->enc_info;
-+		struct enc_codec_param *param = &p_enc_info->open_param.codec_param;
++static void wave6_vpu_enc_destroy_instance(struct vpu_instance *inst)
++{
++	u32 fail_res = 0;
++	int ret;
 +
-+		seq_printf(s, "profile %d, level %d, tier %d\n",
-+			   param->profile, param->level, param->tier);
++	wave6_vpu_disable_instance(inst);
 +
-+		seq_printf(s, "frame_rate %d, idr_period %d, intra_period %d\n",
-+			   param->frame_rate, param->idr_period, param->intra_period);
++	ret = wave6_vpu_enc_close(inst, &fail_res);
++	if (ret) {
++		dev_err(inst->dev->dev, "failed destroy instance: %d (%d)\n",
++			ret, fail_res);
++	}
 +
-+		seq_printf(s, "rc %d, mode %d, bitrate %d\n",
-+			   param->en_rate_control,
-+			   param->rc_mode,
-+			   param->bitrate);
++	scoped_guard(spinlock, &inst->dev->inst_lock)
++		list_del_init(&inst->list);
++	wave6_vpu_enc_release_fb(inst);
++	wave6_vdi_free_dma(&inst->ar_vbuf);
++	wave6_vpu_set_instance_state(inst, VPU_INST_STATE_NONE);
 +
-+		seq_printf(s, "qp %d, i_qp [%d, %d], p_qp [%d, %d], b_qp [%d, %d]\n",
-+			   param->qp,
-+			   param->min_qp_i, param->max_qp_i,
-+			   param->min_qp_p, param->max_qp_p,
-+			   param->min_qp_b, param->max_qp_b);
++	pm_runtime_put_sync(inst->dev->dev);
++	wave6_vpu_core_deactivate(inst->dev);
++}
++
++static struct vb2_v4l2_buffer *wave6_get_valid_src_buf(struct vpu_instance *inst)
++{
++	struct vb2_v4l2_buffer *vb2_v4l2_buf;
++	struct v4l2_m2m_buffer *v4l2_m2m_buf;
++	struct vpu_buffer *vpu_buf = NULL;
++
++	v4l2_m2m_for_each_src_buf(inst->v4l2_fh.m2m_ctx, v4l2_m2m_buf) {
++		vb2_v4l2_buf = &v4l2_m2m_buf->vb;
++		vpu_buf = wave6_to_vpu_buf(vb2_v4l2_buf);
++
++		if (!vpu_buf->consumed) {
++			dev_dbg(inst->dev->dev, "no consumed src idx : %d\n",
++				vb2_v4l2_buf->vb2_buf.index);
++			return vb2_v4l2_buf;
++		}
++	}
++
++	return NULL;
++}
++
++static struct vb2_v4l2_buffer *wave6_get_valid_dst_buf(struct vpu_instance *inst)
++{
++	struct vb2_v4l2_buffer *vb2_v4l2_buf;
++	struct v4l2_m2m_buffer *v4l2_m2m_buf;
++	struct vpu_buffer *vpu_buf;
++
++	v4l2_m2m_for_each_dst_buf(inst->v4l2_fh.m2m_ctx, v4l2_m2m_buf) {
++		vb2_v4l2_buf = &v4l2_m2m_buf->vb;
++		vpu_buf = wave6_to_vpu_buf(vb2_v4l2_buf);
++
++		if (!vpu_buf->consumed) {
++			dev_dbg(inst->dev->dev, "no consumed dst idx : %d\n",
++				vb2_v4l2_buf->vb2_buf.index);
++			return vb2_v4l2_buf;
++		}
++	}
++
++	return NULL;
++}
++
++static void wave6_set_csc(struct vpu_instance *inst, struct enc_param *pic_param)
++{
++	const struct vpu_format *vpu_fmt;
++	bool is_10bit;
++
++	vpu_fmt = wave6_find_vpu_fmt(inst->src_fmt.pixelformat, VPU_FMT_TYPE_RAW);
++	if (!vpu_fmt)
++		return;
++
++	if (!(vpu_fmt->flags & VPU_FMT_FLAG_RGB))
++		return;
++
++	is_10bit = !!(vpu_fmt->flags & VPU_FMT_FLAG_10BIT);
++	pic_param->csc.fmt_order = vpu_fmt->csc_fmt_order;
++
++	if (inst->ycbcr_enc == V4L2_YCBCR_ENC_DEFAULT ||
++	    inst->ycbcr_enc == V4L2_YCBCR_ENC_601) {
++		if (inst->quantization == V4L2_QUANTIZATION_FULL_RANGE) {
++			/*
++			 * Y   0.299(R)    0.587(G)    0.114(B)
++			 * Cb -0.16874(R) -0.33126(G)  0.5(B)
++			 * Cr  0.5(R)     -0.41869(G) -0.08131(B)
++			 */
++			pic_param->csc.coef_ry = 0x099;
++			pic_param->csc.coef_gy = 0x12d;
++			pic_param->csc.coef_by = 0x03a;
++			pic_param->csc.coef_rcb = 0xffffffaa;
++			pic_param->csc.coef_gcb = 0xffffff56;
++			pic_param->csc.coef_bcb = 0x100;
++			pic_param->csc.coef_rcr = 0x100;
++			pic_param->csc.coef_gcr = 0xffffff2a;
++			pic_param->csc.coef_bcr = 0xffffffd6;
++			pic_param->csc.offset_y = 0x0;
++			pic_param->csc.offset_cb = (is_10bit) ? 0x200 : 0x80;
++			pic_param->csc.offset_cr = (is_10bit) ? 0x200 : 0x80;
++		} else {
++			/*
++			 * Y   0.258(R)   0.504(G)   0.098(B)
++			 * Cb -0.1484(R) -0.2891(G)  0.4375(B)
++			 * Cr  0.4375(R) -0.3672(G) -0.0703(B)
++			 */
++			pic_param->csc.coef_ry = 0x084;
++			pic_param->csc.coef_gy = 0x102;
++			pic_param->csc.coef_by = 0x032;
++			pic_param->csc.coef_rcb = 0xffffffb4;
++			pic_param->csc.coef_gcb = 0xffffff6c;
++			pic_param->csc.coef_bcb = 0x0e0;
++			pic_param->csc.coef_rcr = 0x0e0;
++			pic_param->csc.coef_gcr = 0xffffff44;
++			pic_param->csc.coef_bcr = 0xffffffdc;
++			pic_param->csc.offset_y = (is_10bit) ? 0x40 : 0x10;
++			pic_param->csc.offset_cb = (is_10bit) ? 0x200 : 0x80;
++			pic_param->csc.offset_cr = (is_10bit) ? 0x200 : 0x80;
++		}
++	} else if (inst->ycbcr_enc == V4L2_YCBCR_ENC_709) {
++		if (inst->quantization == V4L2_QUANTIZATION_FULL_RANGE) {
++			/*
++			 * Y   0.2126(R)   0.7152(G)   0.0722(B)
++			 * Cb -0.11457(R) -0.38543(G)  0.5(B)
++			 * Cr  0.5(R)     -0.45415(G) -0.04585(B)
++			 */
++			pic_param->csc.coef_ry = 0x06d;
++			pic_param->csc.coef_gy = 0x16e;
++			pic_param->csc.coef_by = 0x025;
++			pic_param->csc.coef_rcb = 0xffffffc5;
++			pic_param->csc.coef_gcb = 0xffffff3b;
++			pic_param->csc.coef_bcb = 0x100;
++			pic_param->csc.coef_rcr = 0x100;
++			pic_param->csc.coef_gcr = 0xffffff17;
++			pic_param->csc.coef_bcr = 0xffffffe9;
++			pic_param->csc.offset_y = 0x0;
++			pic_param->csc.offset_cb = (is_10bit) ? 0x200 : 0x80;
++			pic_param->csc.offset_cr = (is_10bit) ? 0x200 : 0x80;
++		} else {
++			pic_param->csc.coef_ry = 0x05e;
++			pic_param->csc.coef_gy = 0x13b;
++			pic_param->csc.coef_by = 0x020;
++			pic_param->csc.coef_rcb = 0xffffffcc;
++			pic_param->csc.coef_gcb = 0xffffff53;
++			pic_param->csc.coef_bcb = 0x0e1;
++			pic_param->csc.coef_rcr = 0x0e1;
++			pic_param->csc.coef_gcr = 0xffffff34;
++			pic_param->csc.coef_bcr = 0xffffffeb;
++			pic_param->csc.offset_y = (is_10bit) ? 0x40 : 0x10;
++			pic_param->csc.offset_cb = (is_10bit) ? 0x200 : 0x80;
++			pic_param->csc.offset_cr = (is_10bit) ? 0x200 : 0x80;
++		}
++	} else if (inst->ycbcr_enc == V4L2_YCBCR_ENC_BT2020) {
++		if (inst->quantization == V4L2_QUANTIZATION_FULL_RANGE) {
++			/*
++			 * Y   0.2627(R)   0.678(G)    0.0593(B)
++			 * Cb -0.13963(R) -0.36037(G)  0.5(B)
++			 * Cr  0.5(R)     -0.45979(G) -0.04021(B)
++			 */
++			pic_param->csc.coef_ry = 0x087;
++			pic_param->csc.coef_gy = 0x15b;
++			pic_param->csc.coef_by = 0x01e;
++			pic_param->csc.coef_rcb = 0xffffffb9;
++			pic_param->csc.coef_gcb = 0xffffff47;
++			pic_param->csc.coef_bcb = 0x100;
++			pic_param->csc.coef_rcr = 0x100;
++			pic_param->csc.coef_gcr = 0xffffff15;
++			pic_param->csc.coef_bcr = 0xffffffeb;
++			pic_param->csc.offset_y = 0x0;
++			pic_param->csc.offset_cb = (is_10bit) ? 0x200 : 0x80;
++			pic_param->csc.offset_cr = (is_10bit) ? 0x200 : 0x80;
++		} else {
++			pic_param->csc.coef_ry = 0x074;
++			pic_param->csc.coef_gy = 0x12a;
++			pic_param->csc.coef_by = 0x01a;
++			pic_param->csc.coef_rcb = 0xffffffc1;
++			pic_param->csc.coef_gcb = 0xffffff5e;
++			pic_param->csc.coef_bcb = 0x0e1;
++			pic_param->csc.coef_rcr = 0x0e1;
++			pic_param->csc.coef_gcr = 0xffffff31;
++			pic_param->csc.coef_bcr = 0xffffffee;
++			pic_param->csc.offset_y = (is_10bit) ? 0x40 : 0x10;
++			pic_param->csc.offset_cb = (is_10bit) ? 0x200 : 0x80;
++			pic_param->csc.offset_cr = (is_10bit) ? 0x200 : 0x80;
++		}
++	} else if (inst->ycbcr_enc == V4L2_YCBCR_ENC_SMPTE240M) {
++		if (inst->quantization == V4L2_QUANTIZATION_FULL_RANGE) {
++			/*
++			 * Y   0.2122(R)  0.7013(G)  0.0865(B)
++			 * Cb -0.1161(R) -0.3839(G)  0.5(B)
++			 * Cr  0.5(R)    -0.4451(G) -0.0549(B)
++			 */
++			pic_param->csc.coef_ry = 0x06d;
++			pic_param->csc.coef_gy = 0x167;
++			pic_param->csc.coef_by = 0x02c;
++			pic_param->csc.coef_rcb = 0xffffffc5;
++			pic_param->csc.coef_gcb = 0xffffff3b;
++			pic_param->csc.coef_bcb = 0x100;
++			pic_param->csc.coef_rcr = 0x100;
++			pic_param->csc.coef_gcr = 0xffffff1c;
++			pic_param->csc.coef_bcr = 0xffffffe4;
++			pic_param->csc.offset_y = 0x0;
++			pic_param->csc.offset_cb = (is_10bit) ? 0x200 : 0x80;
++			pic_param->csc.offset_cr = (is_10bit) ? 0x200 : 0x80;
++		} else {
++			pic_param->csc.coef_ry = 0x05d;
++			pic_param->csc.coef_gy = 0x134;
++			pic_param->csc.coef_by = 0x026;
++			pic_param->csc.coef_rcb = 0xffffffcc;
++			pic_param->csc.coef_gcb = 0xffffff53;
++			pic_param->csc.coef_bcb = 0x0e1;
++			pic_param->csc.coef_rcr = 0x0e1;
++			pic_param->csc.coef_gcr = 0xffffff38;
++			pic_param->csc.coef_bcr = 0xffffffe7;
++			pic_param->csc.offset_y = (is_10bit) ? 0x40 : 0x10;
++			pic_param->csc.offset_cb = (is_10bit) ? 0x200 : 0x80;
++			pic_param->csc.offset_cr = (is_10bit) ? 0x200 : 0x80;
++		}
++	} else if (inst->ycbcr_enc == V4L2_YCBCR_ENC_XV601) {
++		if (inst->quantization == V4L2_QUANTIZATION_LIM_RANGE) {
++			/*
++			 * Y   0.2558(R)  0.5021(G)  0.0975(B)
++			 * Cb -0.1476(R) -0.2899(G)  0.4375(B)
++			 * Cr  0.4375(R) -0.3664(G) -0.0711(B)
++			 */
++			pic_param->csc.coef_ry = 0x083;
++			pic_param->csc.coef_gy = 0x101;
++			pic_param->csc.coef_by = 0x032;
++			pic_param->csc.coef_rcb = 0xffffffb4;
++			pic_param->csc.coef_gcb = 0xffffff6c;
++			pic_param->csc.coef_bcb = 0x0e0;
++			pic_param->csc.coef_rcr = 0x0e0;
++			pic_param->csc.coef_gcr = 0xffffff44;
++			pic_param->csc.coef_bcr = 0xffffffdc;
++			pic_param->csc.offset_y = (is_10bit) ? 0x40 : 0x10;
++			pic_param->csc.offset_cb = 0x0;
++			pic_param->csc.offset_cr = 0x0;
++		}
++	} else if (inst->ycbcr_enc == V4L2_YCBCR_ENC_XV709) {
++		if (inst->quantization == V4L2_QUANTIZATION_LIM_RANGE) {
++			/*
++			 * Y   0.1819(R)  0.6118(G)  0.0618(B)
++			 * Cb -0.1003(R) -0.3372(G)  0.4375(B)
++			 * Cr  0.4375(R) -0.3974(G) -0.0401(B)
++			 */
++			pic_param->csc.coef_ry = 0x05d;
++			pic_param->csc.coef_gy = 0x139;
++			pic_param->csc.coef_by = 0x020;
++			pic_param->csc.coef_rcb = 0xffffffcd;
++			pic_param->csc.coef_gcb = 0xffffff53;
++			pic_param->csc.coef_bcb = 0x0e0;
++			pic_param->csc.coef_rcr = 0x0e0;
++			pic_param->csc.coef_gcr = 0xffffff35;
++			pic_param->csc.coef_bcr = 0xffffffeb;
++			pic_param->csc.offset_y = (is_10bit) ? 0x40 : 0x10;
++			pic_param->csc.offset_cb = 0x0;
++			pic_param->csc.offset_cr = 0x0;
++		}
++	}
++}
++
++static void wave6_update_crop_info(struct vpu_instance *inst,
++				   u32 left, u32 top, u32 width, u32 height)
++{
++	u32 enc_pic_width, enc_pic_height;
++
++	inst->crop.left = left;
++	inst->crop.top = top;
++	inst->crop.width = width;
++	inst->crop.height = height;
++
++	inst->codec_rect.left = round_down(left, W6_ENC_CROP_X_POS_STEP);
++	inst->codec_rect.top = round_down(top, W6_ENC_CROP_Y_POS_STEP);
++
++	enc_pic_width = width + left - inst->codec_rect.left;
++	inst->codec_rect.width = round_up(enc_pic_width, W6_ENC_PIC_SIZE_STEP);
++
++	enc_pic_height = height + top - inst->codec_rect.top;
++	inst->codec_rect.height = round_up(enc_pic_height, W6_ENC_PIC_SIZE_STEP);
++}
++
++static int wave6_allocate_aux_buffer(struct vpu_instance *inst,
++				     enum aux_buffer_type type,
++				     unsigned int width,
++				     unsigned int height,
++				     int num)
++{
++	struct aux_buffer_size_info size_info;
++	unsigned int size;
++	int ret;
++
++	size_info.width = width;
++	size_info.height = height;
++	size_info.type = type;
++
++	ret = wave6_vpu_enc_get_aux_buffer_size(inst, size_info, &size);
++	if (ret) {
++		dev_err(inst->dev->dev, "%s: Get size fail (type %d)\n", __func__, type);
++		return ret;
++	}
++
++	for (int i = 0; i < num; i++) {
++		inst->aux_vbuf[type][i].size = size;
++		ret = wave6_vdi_alloc_dma(inst->dev->dev, &inst->aux_vbuf[type][i]);
++		if (ret) {
++			dev_err(inst->dev->dev, "%s: Alloc fail (type %d)\n", __func__, type);
++			return ret;
++		}
 +	}
 +
 +	return 0;
 +}
 +
-+static int wave6_vpu_dbg_open(struct inode *inode, struct file *filp)
++static void wave6_update_frame_buf_addr(struct vpu_instance *inst,
++					struct frame_buffer *frame_buf)
 +{
-+	return single_open(filp, wave6_vpu_dbg_instance, inode->i_private);
++	u32 stride = inst->src_fmt.plane_fmt[0].bytesperline;
++	const struct v4l2_format_info *fmt_info;
++	u32 offset;
++
++	fmt_info = v4l2_format_info(inst->src_fmt.pixelformat);
++	if (!fmt_info)
++		return;
++
++	offset = inst->codec_rect.top * stride + inst->codec_rect.left * fmt_info->bpp[0];
++	frame_buf->buf_y += offset;
++
++	stride = DIV_ROUND_UP(stride, fmt_info->bpp[0]) * fmt_info->bpp[1];
++	offset = inst->codec_rect.top * stride / fmt_info->vdiv / fmt_info->hdiv
++			+ inst->codec_rect.left * fmt_info->bpp[1] / fmt_info->hdiv;
++	frame_buf->buf_cb += offset;
++	frame_buf->buf_cr += offset;
 +}
 +
-+static const struct file_operations wave6_vpu_dbg_fops = {
-+	.owner = THIS_MODULE,
-+	.open = wave6_vpu_dbg_open,
-+	.release = single_release,
-+	.read = seq_read,
-+	.llseek = seq_lseek,
-+};
-+
-+int wave6_vpu_create_dbgfs_file(struct vpu_instance *inst)
++static int wave6_update_seq_param(struct vpu_instance *inst)
 +{
-+	char name[64];
++	struct enc_seq_info seq_info;
++	bool changed = false;
++	int ret;
 +
-+	if (WARN_ON(!inst || !inst->dev))
-+		return -EINVAL;
++	ret = wave6_vpu_enc_issue_seq_change(inst, &changed);
++	if (ret) {
++		dev_err(inst->dev->dev, "seq change fail %d\n", ret);
++		return ret;
++	}
 +
-+	if (IS_ERR_OR_NULL(inst->dev->debugfs))
++	if (!changed)
 +		return 0;
 +
-+	scnprintf(name, sizeof(name), "instance.%d", inst->id);
-+	inst->debugfs = debugfs_create_file((const char *)name,
-+					    0444,
-+					    inst->dev->debugfs,
-+					    inst,
-+					    &wave6_vpu_dbg_fops);
++	ret = wave6_vpu_wait_interrupt(inst, W6_VPU_TIMEOUT_MS);
++	if (ret) {
++		dev_err(inst->dev->dev, "seq change timeout\n");
++		return ret;
++	}
++
++	ret = wave6_vpu_enc_complete_seq_init(inst, &seq_info);
++	if (ret) {
++		dev_err(inst->dev->dev, "seq change error\n");
++		return ret;
++	}
 +
 +	return 0;
 +}
 +
-+void wave6_vpu_remove_dbgfs_file(struct vpu_instance *inst)
++static void wave6_calc_source_frame_info(struct vpu_instance *inst,
++					 u32 *stride, u32 *luma_size,
++					 u32 *stride_c, u32 *chroma_size)
 +{
-+	if (!inst || !inst->debugfs)
++	const struct v4l2_format_info *info = v4l2_format_info(inst->src_fmt.pixelformat);
++	u32 height = inst->src_fmt.height;
++
++	*stride = inst->src_fmt.plane_fmt[0].bytesperline;
++	*luma_size = *stride * height;
++
++	if (WARN_ON_ONCE(!info) || info->comp_planes < 2) {
++		*stride_c = 0;
++		*chroma_size = 0;
++		return;
++	}
++
++	*stride_c = DIV_ROUND_UP(*stride, info->bpp[0]);
++	*stride_c = DIV_ROUND_UP(*stride_c, info->hdiv) * info->bpp[1];
++	*chroma_size = *stride_c * DIV_ROUND_UP(height, info->vdiv);
++}
++
++static int wave6_vpu_enc_start_encode(struct vpu_instance *inst)
++{
++	struct vb2_v4l2_buffer *src_buf = NULL;
++	struct vb2_v4l2_buffer *dst_buf = NULL;
++	struct vpu_buffer *src_vbuf = NULL;
++	struct vpu_buffer *dst_vbuf = NULL;
++	struct frame_buffer frame_buf;
++	struct enc_param pic_param;
++	u32 fail_res = 0;
++	u32 chroma_size;
++	u32 luma_size;
++	u32 stride_c;
++	u32 stride;
++	int ret;
++
++	memset(&pic_param, 0, sizeof(struct enc_param));
++	memset(&frame_buf, 0, sizeof(struct frame_buffer));
++
++	wave6_calc_source_frame_info(inst, &stride, &luma_size,
++				     &stride_c, &chroma_size);
++
++	src_buf = wave6_get_valid_src_buf(inst);
++	dst_buf = wave6_get_valid_dst_buf(inst);
++
++	if (!src_buf || !dst_buf) {
++		dev_dbg(inst->dev->dev, "no valid src or dst buf\n");
++		return 0;
++	}
++
++	dst_vbuf = wave6_to_vpu_buf(dst_buf);
++	dst_vbuf->consumed = true;
++	dst_vbuf->used = true;
++	pic_param.pic_stream_buffer_addr = wave6_get_dma_addr(dst_buf, 0);
++	pic_param.pic_stream_buffer_size = vb2_plane_size(&dst_buf->vb2_buf, 0);
++
++	src_vbuf = wave6_to_vpu_buf(src_buf);
++	src_vbuf->consumed = true;
++	if (inst->src_fmt.num_planes == 1) {
++		frame_buf.buf_y = wave6_get_dma_addr(src_buf, 0);
++		frame_buf.buf_cb = frame_buf.buf_y + luma_size;
++		frame_buf.buf_cr = frame_buf.buf_cb + chroma_size;
++	} else if (inst->src_fmt.num_planes == 2) {
++		frame_buf.buf_y = wave6_get_dma_addr(src_buf, 0);
++		frame_buf.buf_cb = wave6_get_dma_addr(src_buf, 1);
++		frame_buf.buf_cr = frame_buf.buf_cb + chroma_size;
++	} else if (inst->src_fmt.num_planes == 3) {
++		frame_buf.buf_y = wave6_get_dma_addr(src_buf, 0);
++		frame_buf.buf_cb = wave6_get_dma_addr(src_buf, 1);
++		frame_buf.buf_cr = wave6_get_dma_addr(src_buf, 2);
++	}
++	wave6_update_frame_buf_addr(inst, &frame_buf);
++	frame_buf.stride = stride;
++	frame_buf.stride_c = stride_c;
++	pic_param.source_frame = &frame_buf;
++	pic_param.src_idx = src_buf->vb2_buf.index;
++	if (src_vbuf->force_key_frame || inst->error_recovery) {
++		pic_param.force_pic = true;
++		pic_param.force_pic_type = ENC_FORCE_PIC_TYPE_IDR;
++		inst->error_recovery = false;
++	}
++	if (src_vbuf->force_frame_qp) {
++		pic_param.force_pic_qp = true;
++		pic_param.force_pic_qp_i = src_vbuf->force_i_frame_qp;
++		pic_param.force_pic_qp_p = src_vbuf->force_p_frame_qp;
++		pic_param.force_pic_qp_b = src_vbuf->force_b_frame_qp;
++	}
++	wave6_set_csc(inst, &pic_param);
++
++	ret = wave6_vpu_enc_start_one_frame(inst, &pic_param, &fail_res);
++	if (ret) {
++		dev_err(inst->dev->dev, "[%d] %s: fail %d\n", inst->id, __func__, ret);
++		wave6_vpu_set_instance_state(inst, VPU_INST_STATE_ERROR);
++		vb2_queue_error(v4l2_m2m_get_src_vq(inst->v4l2_fh.m2m_ctx));
++		vb2_queue_error(v4l2_m2m_get_dst_vq(inst->v4l2_fh.m2m_ctx));
++
++		dst_buf = v4l2_m2m_dst_buf_remove(inst->v4l2_fh.m2m_ctx);
++		if (dst_buf) {
++			dst_buf->sequence = inst->sequence;
++			v4l2_m2m_buf_done(dst_buf, VB2_BUF_STATE_ERROR);
++		}
++
++		src_buf = v4l2_m2m_src_buf_remove(inst->v4l2_fh.m2m_ctx);
++		if (src_buf) {
++			v4l2_m2m_buf_done(src_buf, VB2_BUF_STATE_ERROR);
++			inst->sequence++;
++			inst->processed_buf_num++;
++			inst->error_buf_num++;
++		}
++	} else {
++		dev_dbg(inst->dev->dev, "%s: success\n", __func__);
++	}
++
++	return ret;
++}
++
++static void wave6_handle_encoded_frame(struct vpu_instance *inst,
++				       struct enc_output_info *info)
++{
++	struct vb2_v4l2_buffer *src_buf;
++	struct vb2_v4l2_buffer *dst_buf;
++	struct vpu_buffer *dst_vpu_buf;
++	enum vb2_buffer_state state;
++	struct vpu_buffer *vpu_buf;
++
++	guard(mutex)(&inst->lock);
++
++	state = info->encoding_success ? VB2_BUF_STATE_DONE : VB2_BUF_STATE_ERROR;
++
++	dst_buf = wave6_get_dst_buf_by_addr(inst, info->bitstream_buffer);
++	if (!dst_buf) {
++		dev_err(inst->dev->dev, "[%d] encoder can't find dst buffer\n", inst->id);
++		return;
++	}
++
++	src_buf = v4l2_m2m_src_buf_remove_by_idx(inst->v4l2_fh.m2m_ctx,
++						 info->enc_src_idx);
++	if (!src_buf) {
++		dev_err(inst->dev->dev, "[%d] encoder can't find src buffer\n", inst->id);
++		return;
++	}
++
++	vpu_buf = wave6_to_vpu_buf(src_buf);
++	if (!vpu_buf->consumed) {
++		dev_err(inst->dev->dev, "[%d] src buffer is not consumed\n", inst->id);
++		v4l2_m2m_buf_done(src_buf, VB2_BUF_STATE_ERROR);
++		return;
++	}
++
++	dst_vpu_buf = wave6_to_vpu_buf(dst_buf);
++
++	dst_vpu_buf->average_qp = info->avg_ctu_qp;
++
++	if (v4l2_m2m_is_last_draining_src_buf(inst->v4l2_fh.m2m_ctx, src_buf)) {
++		dst_buf->flags |= V4L2_BUF_FLAG_LAST;
++		v4l2_m2m_mark_stopped(inst->v4l2_fh.m2m_ctx);
++	}
++
++	v4l2_m2m_buf_copy_metadata(src_buf, dst_buf);
++	v4l2_m2m_buf_done(src_buf, state);
++
++	vb2_set_plane_payload(&dst_buf->vb2_buf, 0, info->bitstream_size);
++	dst_buf->sequence = inst->sequence++;
++	dst_buf->field = V4L2_FIELD_NONE;
++	if (info->pic_type == PIC_TYPE_I)
++		dst_buf->flags |= V4L2_BUF_FLAG_KEYFRAME;
++	else if (info->pic_type == PIC_TYPE_P)
++		dst_buf->flags |= V4L2_BUF_FLAG_PFRAME;
++	else if (info->pic_type == PIC_TYPE_B)
++		dst_buf->flags |= V4L2_BUF_FLAG_BFRAME;
++
++	v4l2_m2m_dst_buf_remove_by_buf(inst->v4l2_fh.m2m_ctx, dst_buf);
++	if (state == VB2_BUF_STATE_ERROR) {
++		dev_dbg(inst->dev->dev, "[%d] error frame %d\n", inst->id, inst->sequence);
++		inst->error_recovery = true;
++		inst->error_buf_num++;
++	}
++	v4l2_m2m_buf_done(dst_buf, state);
++	inst->processed_buf_num++;
++}
++
++static void wave6_vpu_enc_finish_encode(struct vpu_instance *inst, bool error)
++{
++	struct enc_output_info info;
++	int ret;
++
++	if (error) {
++		vb2_queue_error(v4l2_m2m_get_src_vq(inst->v4l2_fh.m2m_ctx));
++		vb2_queue_error(v4l2_m2m_get_dst_vq(inst->v4l2_fh.m2m_ctx));
++
++		wave6_vpu_set_instance_state(inst, VPU_INST_STATE_ERROR);
++
++		goto finish_encode;
++	}
++
++	memset(&info, 0, sizeof(info));
++
++	ret = wave6_vpu_enc_get_output_info(inst, &info);
++	if (ret) {
++		dev_dbg(inst->dev->dev, "vpu_enc_get_output_info fail %d\n", ret);
++		goto finish_encode;
++	}
++
++	if (info.enc_src_idx >= 0 && info.recon_frame_index >= 0)
++		wave6_handle_encoded_frame(inst, &info);
++
++finish_encode:
++	wave6_vpu_finish_job(inst);
++}
++
++static int wave6_vpu_enc_querycap(struct file *file, void *fh, struct v4l2_capability *cap)
++{
++	strscpy(cap->driver, VPU_ENC_DRV_NAME, sizeof(cap->driver));
++	strscpy(cap->card, VPU_ENC_DRV_NAME, sizeof(cap->card));
++	strscpy(cap->bus_info, "platform:" VPU_ENC_DRV_NAME, sizeof(cap->bus_info));
++
++	return 0;
++}
++
++static int wave6_vpu_enc_enum_framesizes(struct file *f, void *fh, struct v4l2_frmsizeenum *fsize)
++{
++	const struct vpu_format *vpu_fmt;
++
++	if (fsize->index)
++		return -EINVAL;
++
++	vpu_fmt = wave6_find_vpu_fmt(fsize->pixel_format, VPU_FMT_TYPE_CODEC);
++	if (!vpu_fmt) {
++		vpu_fmt = wave6_find_vpu_fmt(fsize->pixel_format, VPU_FMT_TYPE_RAW);
++		if (!vpu_fmt)
++			return -EINVAL;
++	}
++
++	fsize->type = V4L2_FRMSIZE_TYPE_STEPWISE;
++	fsize->stepwise.min_width = vpu_fmt->min_width;
++	fsize->stepwise.max_width = vpu_fmt->max_width;
++	fsize->stepwise.step_width = W6_ENC_PIC_SIZE_STEP;
++	fsize->stepwise.min_height = vpu_fmt->min_height;
++	fsize->stepwise.max_height = vpu_fmt->max_height;
++	fsize->stepwise.step_height = W6_ENC_PIC_SIZE_STEP;
++
++	return 0;
++}
++
++static int wave6_vpu_enc_enum_fmt_cap(struct file *file, void *fh, struct v4l2_fmtdesc *f)
++{
++	struct vpu_instance *inst = wave6_file_to_vpu_inst(file);
++	const struct vpu_format *vpu_fmt;
++
++	dev_dbg(inst->dev->dev, "index : %d\n", f->index);
++
++	vpu_fmt = wave6_find_vpu_fmt_by_idx(f->index, VPU_FMT_TYPE_CODEC);
++	if (!vpu_fmt)
++		return -EINVAL;
++
++	f->pixelformat = vpu_fmt->v4l2_pix_fmt;
++	f->flags = 0;
++
++	return 0;
++}
++
++static int wave6_vpu_enc_try_fmt_cap(struct file *file, void *fh, struct v4l2_format *f)
++{
++	struct vpu_instance *inst = wave6_file_to_vpu_inst(file);
++	struct v4l2_pix_format_mplane *pix_mp = &f->fmt.pix_mp;
++	const struct vpu_format *vpu_fmt;
++	int width, height;
++
++	dev_dbg(inst->dev->dev, "%s: 4cc %d w %d h %d plane %d colorspace %d\n",
++		__func__, pix_mp->pixelformat, pix_mp->width, pix_mp->height,
++		pix_mp->num_planes, pix_mp->colorspace);
++
++	if (!V4L2_TYPE_IS_CAPTURE(f->type))
++		return -EINVAL;
++
++	vpu_fmt = wave6_find_vpu_fmt(pix_mp->pixelformat, VPU_FMT_TYPE_CODEC);
++	if (!vpu_fmt) {
++		width = inst->dst_fmt.width;
++		height = inst->dst_fmt.height;
++		pix_mp->pixelformat = inst->dst_fmt.pixelformat;
++		pix_mp->num_planes = inst->dst_fmt.num_planes;
++	} else {
++		width = pix_mp->width;
++		height = pix_mp->height;
++		pix_mp->pixelformat = vpu_fmt->v4l2_pix_fmt;
++		pix_mp->num_planes = vpu_fmt->num_planes;
++	}
++
++	wave6_update_pix_fmt(pix_mp, width, height);
++	pix_mp->colorspace = inst->colorspace;
++	pix_mp->ycbcr_enc = inst->ycbcr_enc;
++	pix_mp->quantization = inst->quantization;
++	pix_mp->xfer_func = inst->xfer_func;
++
++	return 0;
++}
++
++static int wave6_vpu_enc_s_fmt_cap(struct file *file, void *fh, struct v4l2_format *f)
++{
++	struct vpu_instance *inst = wave6_file_to_vpu_inst(file);
++	struct v4l2_pix_format_mplane *pix_mp = &f->fmt.pix_mp;
++	struct vb2_queue *q;
++	int ret;
++
++	dev_dbg(inst->dev->dev, "%s: 4cc %d w %d h %d plane %d colorspace %d\n",
++		__func__, pix_mp->pixelformat, pix_mp->width, pix_mp->height,
++		pix_mp->num_planes, pix_mp->colorspace);
++
++	q = v4l2_m2m_get_vq(inst->v4l2_fh.m2m_ctx, f->type);
++	if (vb2_is_busy(q))
++		return -EBUSY;
++
++	ret = wave6_vpu_enc_try_fmt_cap(file, fh, f);
++	if (ret)
++		return ret;
++
++	inst->std = wave6_to_codec_std(inst->type, pix_mp->pixelformat);
++	if (inst->std == STD_UNKNOWN) {
++		dev_err(inst->dev->dev, "unsupported pixelformat: %.4s\n",
++			(char *)&pix_mp->pixelformat);
++		return -EINVAL;
++	}
++
++	inst->dst_fmt.width = pix_mp->width;
++	inst->dst_fmt.height = pix_mp->height;
++	inst->dst_fmt.pixelformat = pix_mp->pixelformat;
++	inst->dst_fmt.field = pix_mp->field;
++	inst->dst_fmt.flags = pix_mp->flags;
++	inst->dst_fmt.num_planes = pix_mp->num_planes;
++	for (int i = 0; i < inst->dst_fmt.num_planes; i++) {
++		inst->dst_fmt.plane_fmt[i].bytesperline = pix_mp->plane_fmt[i].bytesperline;
++		inst->dst_fmt.plane_fmt[i].sizeimage = pix_mp->plane_fmt[i].sizeimage;
++	}
++
++	return 0;
++}
++
++static int wave6_vpu_enc_g_fmt_cap(struct file *file, void *fh, struct v4l2_format *f)
++{
++	struct vpu_instance *inst = wave6_file_to_vpu_inst(file);
++	struct v4l2_pix_format_mplane *pix_mp = &f->fmt.pix_mp;
++
++	pix_mp->width = inst->dst_fmt.width;
++	pix_mp->height = inst->dst_fmt.height;
++	pix_mp->pixelformat = inst->dst_fmt.pixelformat;
++	pix_mp->field = inst->dst_fmt.field;
++	pix_mp->flags = inst->dst_fmt.flags;
++	pix_mp->num_planes = inst->dst_fmt.num_planes;
++	for (int i = 0; i < pix_mp->num_planes; i++) {
++		pix_mp->plane_fmt[i].bytesperline = inst->dst_fmt.plane_fmt[i].bytesperline;
++		pix_mp->plane_fmt[i].sizeimage = inst->dst_fmt.plane_fmt[i].sizeimage;
++	}
++
++	pix_mp->colorspace = inst->colorspace;
++	pix_mp->ycbcr_enc = inst->ycbcr_enc;
++	pix_mp->quantization = inst->quantization;
++	pix_mp->xfer_func = inst->xfer_func;
++
++	return 0;
++}
++
++static int wave6_vpu_enc_enum_fmt_out(struct file *file, void *fh, struct v4l2_fmtdesc *f)
++{
++	struct vpu_instance *inst = wave6_file_to_vpu_inst(file);
++	const struct vpu_format *vpu_fmt;
++
++	dev_dbg(inst->dev->dev, "%s: index %d\n", __func__, f->index);
++
++	vpu_fmt = wave6_find_vpu_fmt_by_idx(f->index, VPU_FMT_TYPE_RAW);
++	if (!vpu_fmt)
++		return -EINVAL;
++
++	f->pixelformat = vpu_fmt->v4l2_pix_fmt;
++	f->flags = 0;
++
++	return 0;
++}
++
++static int wave6_vpu_enc_try_fmt_out(struct file *file, void *fh, struct v4l2_format *f)
++{
++	struct vpu_instance *inst = wave6_file_to_vpu_inst(file);
++	struct v4l2_pix_format_mplane *pix_mp = &f->fmt.pix_mp;
++	const struct vpu_format *vpu_fmt;
++	int width, height;
++
++	dev_dbg(inst->dev->dev, "%s: 4cc %d w %d h %d plane %d colorspace %d\n",
++		__func__, pix_mp->pixelformat, pix_mp->width, pix_mp->height,
++		pix_mp->num_planes, pix_mp->colorspace);
++
++	if (!V4L2_TYPE_IS_OUTPUT(f->type))
++		return -EINVAL;
++
++	vpu_fmt = wave6_find_vpu_fmt(pix_mp->pixelformat, VPU_FMT_TYPE_RAW);
++	if (!vpu_fmt) {
++		width = inst->src_fmt.width;
++		height = inst->src_fmt.height;
++		pix_mp->pixelformat = inst->src_fmt.pixelformat;
++		pix_mp->num_planes = inst->src_fmt.num_planes;
++	} else {
++		width = clamp(pix_mp->width,
++			      vpu_fmt->min_width, vpu_fmt->max_width);
++		height = clamp(pix_mp->height,
++			       vpu_fmt->min_height, vpu_fmt->max_height);
++
++		pix_mp->pixelformat = vpu_fmt->v4l2_pix_fmt;
++		pix_mp->num_planes = vpu_fmt->num_planes;
++	}
++
++	wave6_update_pix_fmt(pix_mp,
++			     round_up(width, W6_ENC_PIC_SIZE_STEP),
++			     round_up(height, W6_ENC_PIC_SIZE_STEP));
++
++	if (pix_mp->ycbcr_enc == V4L2_YCBCR_ENC_BT2020_CONST_LUM)
++		pix_mp->ycbcr_enc = V4L2_YCBCR_ENC_BT2020;
++	if (pix_mp->ycbcr_enc == V4L2_YCBCR_ENC_XV601 ||
++	    pix_mp->ycbcr_enc == V4L2_YCBCR_ENC_XV709) {
++		if (pix_mp->quantization == V4L2_QUANTIZATION_FULL_RANGE)
++			pix_mp->quantization = V4L2_QUANTIZATION_LIM_RANGE;
++	}
++
++	return 0;
++}
++
++static int wave6_vpu_enc_s_fmt_out(struct file *file, void *fh, struct v4l2_format *f)
++{
++	struct vpu_instance *inst = wave6_file_to_vpu_inst(file);
++	struct v4l2_pix_format_mplane *pix_mp = &f->fmt.pix_mp;
++	const struct vpu_format *vpu_fmt;
++	struct vb2_queue *q;
++	int ret;
++
++	dev_dbg(inst->dev->dev, "%s: 4cc %d w %d h %d plane %d colorspace %d\n",
++		__func__, pix_mp->pixelformat, pix_mp->width, pix_mp->height,
++		pix_mp->num_planes, pix_mp->colorspace);
++
++	q = v4l2_m2m_get_vq(inst->v4l2_fh.m2m_ctx, f->type);
++	if (vb2_is_busy(q))
++		return -EBUSY;
++
++	ret = wave6_vpu_enc_try_fmt_out(file, fh, f);
++	if (ret)
++		return ret;
++
++	vpu_fmt = wave6_find_vpu_fmt(pix_mp->pixelformat, VPU_FMT_TYPE_RAW);
++	if (!vpu_fmt)
++		return -EINVAL;
++
++	inst->src_fmt.width = pix_mp->width;
++	inst->src_fmt.height = pix_mp->height;
++	inst->src_fmt.pixelformat = pix_mp->pixelformat;
++	inst->src_fmt.field = pix_mp->field;
++	inst->src_fmt.flags = pix_mp->flags;
++	inst->src_fmt.num_planes = pix_mp->num_planes;
++	for (int i = 0; i < inst->src_fmt.num_planes; i++) {
++		inst->src_fmt.plane_fmt[i].bytesperline = pix_mp->plane_fmt[i].bytesperline;
++		inst->src_fmt.plane_fmt[i].sizeimage = pix_mp->plane_fmt[i].sizeimage;
++	}
++
++	inst->cbcr_interleave = !!(vpu_fmt->flags & VPU_FMT_FLAG_CBCR_INTERLEAVED);
++	inst->nv21 = !!(vpu_fmt->flags & VPU_FMT_FLAG_CRCB_ORDER);
++	inst->colorspace = pix_mp->colorspace;
++	inst->ycbcr_enc = pix_mp->ycbcr_enc;
++	inst->quantization = pix_mp->quantization;
++	inst->xfer_func = pix_mp->xfer_func;
++
++	wave6_update_pix_fmt(&inst->dst_fmt, pix_mp->width, pix_mp->height);
++	wave6_update_crop_info(inst, 0, 0, pix_mp->width, pix_mp->height);
++
++	return 0;
++}
++
++static int wave6_vpu_enc_g_fmt_out(struct file *file, void *fh, struct v4l2_format *f)
++{
++	struct vpu_instance *inst = wave6_file_to_vpu_inst(file);
++	struct v4l2_pix_format_mplane *pix_mp = &f->fmt.pix_mp;
++
++	pix_mp->width = inst->src_fmt.width;
++	pix_mp->height = inst->src_fmt.height;
++	pix_mp->pixelformat = inst->src_fmt.pixelformat;
++	pix_mp->field = inst->src_fmt.field;
++	pix_mp->flags = inst->src_fmt.flags;
++	pix_mp->num_planes = inst->src_fmt.num_planes;
++	for (int i = 0; i < pix_mp->num_planes; i++) {
++		pix_mp->plane_fmt[i].bytesperline = inst->src_fmt.plane_fmt[i].bytesperline;
++		pix_mp->plane_fmt[i].sizeimage = inst->src_fmt.plane_fmt[i].sizeimage;
++	}
++
++	pix_mp->colorspace = inst->colorspace;
++	pix_mp->ycbcr_enc = inst->ycbcr_enc;
++	pix_mp->quantization = inst->quantization;
++	pix_mp->xfer_func = inst->xfer_func;
++
++	return 0;
++}
++
++static int wave6_vpu_enc_g_selection(struct file *file, void *fh, struct v4l2_selection *s)
++{
++	struct vpu_instance *inst = wave6_file_to_vpu_inst(file);
++
++	dev_dbg(inst->dev->dev, "%s: type %d target %d\n",
++		__func__, s->type, s->target);
++
++	if (!V4L2_TYPE_IS_OUTPUT(s->type))
++		return -EINVAL;
++
++	switch (s->target) {
++	case V4L2_SEL_TGT_CROP_DEFAULT:
++	case V4L2_SEL_TGT_CROP_BOUNDS:
++		s->r.left = 0;
++		s->r.top = 0;
++		s->r.width = inst->src_fmt.width;
++		s->r.height = inst->src_fmt.height;
++		break;
++	case V4L2_SEL_TGT_CROP:
++		s->r = inst->crop;
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	return 0;
++}
++
++static int wave6_vpu_enc_adjust_crop(s64 *pos, s64 *size, s64 src_size,
++				     s64 min_size, u32 flags)
++{
++	s64 start = *pos;
++	s64 end = *pos + *size;
++
++	switch (flags & (V4L2_SEL_FLAG_GE | V4L2_SEL_FLAG_LE)) {
++	case 0:
++		end = clamp(round_down(*size, W6_ENC_CROP_STEP),
++			    min_size, src_size);
++		start = clamp(round_down(start, W6_ENC_CROP_STEP),
++			      0, src_size - end);
++		end += start;
++		break;
++	case V4L2_SEL_FLAG_GE:
++		start = round_down(start, W6_ENC_CROP_STEP);
++		end = round_up(end, W6_ENC_CROP_STEP);
++		if (start < 0 || end > src_size)
++			return -ERANGE;
++		if (end - start < min_size) {
++			end = min(start + min_size, src_size);
++			start = end - min_size;
++		}
++		break;
++	case V4L2_SEL_FLAG_LE:
++		start = round_up(max(start, 0), W6_ENC_CROP_STEP);
++		end = round_down(min(end, src_size), W6_ENC_CROP_STEP);
++		if (end - start < min_size)
++			return -ERANGE;
++		break;
++	default: /* V4L2_SEL_FLAG_GE | V4L2_SEL_FLAG_LE */
++		if (!IS_ALIGNED(*size, W6_ENC_CROP_STEP) ||
++		    *size < min_size || *size > src_size)
++			return -ERANGE;
++		start = clamp(round_down(start, W6_ENC_CROP_STEP),
++			      0, src_size - *size);
++		end = start + *size;
++		break;
++	}
++
++	*pos = start;
++	*size = end - start;
++
++	return 0;
++}
++
++static int wave6_vpu_enc_s_selection(struct file *file, void *fh, struct v4l2_selection *s)
++{
++	struct vpu_instance *inst = wave6_file_to_vpu_inst(file);
++	struct v4l2_m2m_ctx *m2m_ctx = inst->v4l2_fh.m2m_ctx;
++	s64 left, top, width, height;
++	int ret;
++
++	if (!V4L2_TYPE_IS_OUTPUT(s->type))
++		return -EINVAL;
++
++	if (s->target != V4L2_SEL_TGT_CROP)
++		return -EINVAL;
++
++	if (vb2_is_streaming(v4l2_m2m_get_src_vq(m2m_ctx)) ||
++	    vb2_is_streaming(v4l2_m2m_get_dst_vq(m2m_ctx)))
++		return -EBUSY;
++
++	left = s->r.left;
++	width = s->r.width;
++	ret = wave6_vpu_enc_adjust_crop(&left, &width, inst->src_fmt.width,
++					W6_MIN_ENC_PIC_WIDTH, s->flags);
++	if (ret)
++		return ret;
++
++	top = s->r.top;
++	height = s->r.height;
++	ret = wave6_vpu_enc_adjust_crop(&top, &height, inst->src_fmt.height,
++					W6_MIN_ENC_PIC_HEIGHT, s->flags);
++	if (ret)
++		return ret;
++
++	s->r.left = left;
++	s->r.top = top;
++	s->r.width = width;
++	s->r.height = height;
++
++	wave6_update_pix_fmt(&inst->dst_fmt, s->r.width, s->r.height);
++	wave6_update_crop_info(inst, s->r.left, s->r.top, s->r.width, s->r.height);
++
++	dev_dbg(inst->dev->dev, "V4L2_SEL_TGT_CROP %dx%dx%dx%d\n",
++		s->r.left, s->r.top, s->r.width, s->r.height);
++
++	return 0;
++}
++
++static int wave6_vpu_enc_encoder_cmd(struct file *file, void *fh, struct v4l2_encoder_cmd *ec)
++{
++	struct vpu_instance *inst = wave6_file_to_vpu_inst(file);
++	struct v4l2_m2m_ctx *m2m_ctx = inst->v4l2_fh.m2m_ctx;
++	int ret;
++
++	dev_dbg(inst->dev->dev, "%s: cmd %d\n", __func__, ec->cmd);
++
++	ret = v4l2_m2m_ioctl_try_encoder_cmd(file, fh, ec);
++	if (ret)
++		return ret;
++
++	if (!wave6_vpu_both_queues_are_streaming(inst))
++		return 0;
++
++	scoped_guard(mutex, &inst->lock)
++		ret = v4l2_m2m_ioctl_encoder_cmd(file, fh, ec);
++	if (ret)
++		return ret;
++
++	if (ec->cmd == V4L2_ENC_CMD_START) {
++		vb2_clear_last_buffer_dequeued(v4l2_m2m_get_dst_vq(m2m_ctx));
++		v4l2_m2m_try_schedule(m2m_ctx);
++	}
++
++	return 0;
++}
++
++static int wave6_vpu_enc_g_parm(struct file *file, void *fh, struct v4l2_streamparm *a)
++{
++	struct vpu_instance *inst = wave6_file_to_vpu_inst(file);
++
++	dev_dbg(inst->dev->dev, "%s: type %d\n", __func__, a->type);
++
++	if (!V4L2_TYPE_IS_OUTPUT(a->type))
++		return -EINVAL;
++
++	a->parm.output.capability = V4L2_CAP_TIMEPERFRAME;
++	a->parm.output.timeperframe.numerator = 1;
++	a->parm.output.timeperframe.denominator = inst->enc_ctrls.frame_rate;
++
++	dev_dbg(inst->dev->dev, "%s: numerator : %d | denominator : %d\n",
++		__func__,
++		a->parm.output.timeperframe.numerator,
++		a->parm.output.timeperframe.denominator);
++
++	return 0;
++}
++
++static int wave6_vpu_enc_s_parm(struct file *file, void *fh, struct v4l2_streamparm *a)
++{
++	struct vpu_instance *inst = wave6_file_to_vpu_inst(file);
++	struct enc_controls *ctrls = &inst->enc_ctrls;
++
++	dev_dbg(inst->dev->dev, "%s: type %d\n", __func__, a->type);
++
++	if (!V4L2_TYPE_IS_OUTPUT(a->type))
++		return -EINVAL;
++
++	a->parm.output.capability = V4L2_CAP_TIMEPERFRAME;
++	if (a->parm.output.timeperframe.denominator &&
++	    a->parm.output.timeperframe.numerator) {
++		ctrls->frame_rate = DIV_ROUND_CLOSEST(a->parm.output.timeperframe.denominator,
++						      a->parm.output.timeperframe.numerator);
++		ctrls->frame_rate = clamp(ctrls->frame_rate,
++					  MIN_FRAME_RATE, MAX_FRAME_RATE);
++	} else {
++		a->parm.output.timeperframe.numerator = 1;
++		a->parm.output.timeperframe.denominator = ctrls->frame_rate;
++	}
++
++	dev_dbg(inst->dev->dev, "%s: numerator : %d | denominator : %d\n",
++		__func__,
++		a->parm.output.timeperframe.numerator,
++		a->parm.output.timeperframe.denominator);
++
++	return 0;
++}
++
++static const struct v4l2_ioctl_ops wave6_vpu_enc_ioctl_ops = {
++	.vidioc_querycap = wave6_vpu_enc_querycap,
++	.vidioc_enum_framesizes = wave6_vpu_enc_enum_framesizes,
++
++	.vidioc_enum_fmt_vid_cap = wave6_vpu_enc_enum_fmt_cap,
++	.vidioc_s_fmt_vid_cap_mplane = wave6_vpu_enc_s_fmt_cap,
++	.vidioc_g_fmt_vid_cap_mplane = wave6_vpu_enc_g_fmt_cap,
++	.vidioc_try_fmt_vid_cap_mplane = wave6_vpu_enc_try_fmt_cap,
++
++	.vidioc_enum_fmt_vid_out = wave6_vpu_enc_enum_fmt_out,
++	.vidioc_s_fmt_vid_out_mplane = wave6_vpu_enc_s_fmt_out,
++	.vidioc_g_fmt_vid_out_mplane = wave6_vpu_enc_g_fmt_out,
++	.vidioc_try_fmt_vid_out_mplane = wave6_vpu_enc_try_fmt_out,
++
++	.vidioc_g_selection = wave6_vpu_enc_g_selection,
++	.vidioc_s_selection = wave6_vpu_enc_s_selection,
++
++	.vidioc_g_parm = wave6_vpu_enc_g_parm,
++	.vidioc_s_parm = wave6_vpu_enc_s_parm,
++
++	.vidioc_reqbufs = v4l2_m2m_ioctl_reqbufs,
++	.vidioc_querybuf = v4l2_m2m_ioctl_querybuf,
++	.vidioc_create_bufs = v4l2_m2m_ioctl_create_bufs,
++	.vidioc_prepare_buf = v4l2_m2m_ioctl_prepare_buf,
++	.vidioc_qbuf = v4l2_m2m_ioctl_qbuf,
++	.vidioc_expbuf = v4l2_m2m_ioctl_expbuf,
++	.vidioc_dqbuf = v4l2_m2m_ioctl_dqbuf,
++	.vidioc_streamon = v4l2_m2m_ioctl_streamon,
++	.vidioc_streamoff = v4l2_m2m_ioctl_streamoff,
++
++	.vidioc_try_encoder_cmd = v4l2_m2m_ioctl_try_encoder_cmd,
++	.vidioc_encoder_cmd = wave6_vpu_enc_encoder_cmd,
++
++	.vidioc_subscribe_event = wave6_vpu_subscribe_event,
++	.vidioc_unsubscribe_event = v4l2_event_unsubscribe,
++};
++
++static int wave6_vpu_enc_s_ctrl(struct v4l2_ctrl *ctrl)
++{
++	struct vpu_instance *inst = wave6_ctrl_to_vpu_inst(ctrl);
++	struct enc_controls *p = &inst->enc_ctrls;
++
++	dev_dbg(inst->dev->dev, "%s: name %s value %d\n",
++		__func__, ctrl->name, ctrl->val);
++
++	switch (ctrl->id) {
++	case V4L2_CID_HFLIP:
++		if (ctrl->val)
++			p->mirror_direction |= MIR_HOR;
++		else
++			p->mirror_direction &= ~MIR_HOR;
++		break;
++	case V4L2_CID_VFLIP:
++		if (ctrl->val)
++			p->mirror_direction |= MIR_VER;
++		else
++			p->mirror_direction &= ~MIR_VER;
++		break;
++	case V4L2_CID_ROTATE:
++		p->rotation_angle = ctrl->val;
++		break;
++	case V4L2_CID_MIN_BUFFERS_FOR_OUTPUT:
++		break;
++	case V4L2_CID_MPEG_VIDEO_GOP_SIZE:
++		p->gop_size = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_MULTI_SLICE_MODE:
++		p->slice_mode = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_MULTI_SLICE_MAX_MB:
++		p->slice_max_mb = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_BITRATE_MODE:
++		p->bitrate_mode = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_BITRATE:
++		p->bitrate = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_FRAME_RC_ENABLE:
++		p->frame_rc_enable = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_MB_RC_ENABLE:
++		p->mb_rc_enable = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_FORCE_KEY_FRAME:
++		p->force_key_frame = true;
++		break;
++	case V4L2_CID_MPEG_VIDEO_PREPEND_SPSPPS_TO_IDR:
++		p->prepend_spspps_to_idr = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_INTRA_REFRESH_PERIOD_TYPE:
++		break;
++	case V4L2_CID_MPEG_VIDEO_INTRA_REFRESH_PERIOD:
++		p->intra_refresh_period = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_FRAME_SKIP_MODE:
++		p->frame_skip_mode = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_HEVC_PROFILE:
++		p->hevc.profile = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_HEVC_LEVEL:
++		p->hevc.level = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_HEVC_MIN_QP:
++		p->hevc.min_qp = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_HEVC_MAX_QP:
++		p->hevc.max_qp = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_HEVC_I_FRAME_QP:
++		p->hevc.i_frame_qp = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_HEVC_P_FRAME_QP:
++		p->hevc.p_frame_qp = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_HEVC_B_FRAME_QP:
++		p->hevc.b_frame_qp = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_HEVC_LOOP_FILTER_MODE:
++		p->hevc.loop_filter_mode = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_HEVC_LF_BETA_OFFSET_DIV2:
++		p->hevc.lf_beta_offset_div2 = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_HEVC_LF_TC_OFFSET_DIV2:
++		p->hevc.lf_tc_offset_div2 = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_HEVC_REFRESH_TYPE:
++		p->hevc.refresh_type = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_HEVC_REFRESH_PERIOD:
++		p->hevc.refresh_period = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_HEVC_CONST_INTRA_PRED:
++		p->hevc.const_intra_pred = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_HEVC_STRONG_SMOOTHING:
++		p->hevc.strong_smoothing = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_HEVC_TMV_PREDICTION:
++		p->hevc.tmv_prediction = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_H264_PROFILE:
++		p->h264.profile = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_H264_LEVEL:
++		p->h264.level = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_H264_MIN_QP:
++		p->h264.min_qp = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_H264_MAX_QP:
++		p->h264.max_qp = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_H264_I_FRAME_QP:
++		p->h264.i_frame_qp = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_H264_P_FRAME_QP:
++		p->h264.p_frame_qp = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_H264_B_FRAME_QP:
++		p->h264.b_frame_qp = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_H264_LOOP_FILTER_MODE:
++		p->h264.loop_filter_mode = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_H264_LOOP_FILTER_BETA:
++		p->h264.loop_filter_beta = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_H264_LOOP_FILTER_ALPHA:
++		p->h264.loop_filter_alpha = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_H264_8X8_TRANSFORM:
++		p->h264._8x8_transform = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_H264_CONSTRAINED_INTRA_PREDICTION:
++		p->h264.constrained_intra_prediction = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_H264_CHROMA_QP_INDEX_OFFSET:
++		p->h264.chroma_qp_index_offset = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_H264_ENTROPY_MODE:
++		p->h264.entropy_mode = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_H264_I_PERIOD:
++		p->h264.i_period = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_H264_VUI_SAR_ENABLE:
++		p->h264.vui_sar_enable = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_H264_VUI_SAR_IDC:
++		p->h264.vui_sar_idc = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_H264_VUI_EXT_SAR_WIDTH:
++		p->h264.vui_ext_sar_width = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_H264_VUI_EXT_SAR_HEIGHT:
++		p->h264.vui_ext_sar_height = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_H264_CPB_SIZE:
++		p->h264.cpb_size = ctrl->val;
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	return 0;
++}
++
++static const struct v4l2_ctrl_ops wave6_vpu_enc_ctrl_ops = {
++	.s_ctrl = wave6_vpu_enc_s_ctrl,
++};
++
++static u32 to_video_full_range_flag(enum v4l2_quantization quantization)
++{
++	switch (quantization) {
++	case V4L2_QUANTIZATION_FULL_RANGE:
++		return 1;
++	case V4L2_QUANTIZATION_LIM_RANGE:
++	default:
++		return 0;
++	}
++}
++
++static u32 to_colour_primaries(enum v4l2_colorspace colorspace)
++{
++	switch (colorspace) {
++	case V4L2_COLORSPACE_SMPTE170M:
++		return 6;
++	case V4L2_COLORSPACE_REC709:
++	case V4L2_COLORSPACE_SRGB:
++	case V4L2_COLORSPACE_JPEG:
++		return 1;
++	case V4L2_COLORSPACE_BT2020:
++		return 9;
++	case V4L2_COLORSPACE_DCI_P3:
++		return 11;
++	case V4L2_COLORSPACE_SMPTE240M:
++		return 7;
++	case V4L2_COLORSPACE_470_SYSTEM_M:
++		return 4;
++	case V4L2_COLORSPACE_470_SYSTEM_BG:
++		return 5;
++	case V4L2_COLORSPACE_RAW:
++	default:
++		return 2;
++	}
++}
++
++static u32 to_transfer_characteristics(enum v4l2_colorspace colorspace,
++				       enum v4l2_xfer_func xfer_func)
++{
++	if (xfer_func == V4L2_XFER_FUNC_DEFAULT)
++		xfer_func = V4L2_MAP_XFER_FUNC_DEFAULT(colorspace);
++
++	switch (xfer_func) {
++	case V4L2_XFER_FUNC_709:
++		if (colorspace == V4L2_COLORSPACE_SMPTE170M)
++			return 6;
++		else if (colorspace == V4L2_COLORSPACE_BT2020)
++			return 14;
++		else
++			return 1;
++	case V4L2_XFER_FUNC_SRGB:
++		return 13;
++	case V4L2_XFER_FUNC_SMPTE240M:
++		return 7;
++	case V4L2_XFER_FUNC_NONE:
++		return 8;
++	case V4L2_XFER_FUNC_SMPTE2084:
++		return 16;
++	case V4L2_XFER_FUNC_DCI_P3:
++	default:
++		return 2;
++	}
++}
++
++static u32 to_matrix_coeffs(enum v4l2_colorspace colorspace,
++			    enum v4l2_ycbcr_encoding ycbcr_enc)
++{
++	if (ycbcr_enc == V4L2_YCBCR_ENC_DEFAULT)
++		ycbcr_enc = V4L2_MAP_YCBCR_ENC_DEFAULT(colorspace);
++
++	switch (ycbcr_enc) {
++	case V4L2_YCBCR_ENC_601:
++	case V4L2_YCBCR_ENC_XV601:
++		if (colorspace == V4L2_COLORSPACE_SMPTE170M)
++			return 6;
++		else
++			return 5;
++	case V4L2_YCBCR_ENC_709:
++	case V4L2_YCBCR_ENC_XV709:
++		return 1;
++	case V4L2_YCBCR_ENC_BT2020:
++		return 9;
++	case V4L2_YCBCR_ENC_BT2020_CONST_LUM:
++		return 10;
++	case V4L2_YCBCR_ENC_SMPTE240M:
++		return 7;
++	default:
++		return 2;
++	}
++}
++
++static void wave6_set_enc_h264_param(struct enc_codec_param *output,
++				     struct h264_enc_controls *ctrls)
++{
++	switch (ctrls->profile) {
++	case V4L2_MPEG_VIDEO_H264_PROFILE_BASELINE:
++	case V4L2_MPEG_VIDEO_H264_PROFILE_CONSTRAINED_BASELINE:
++		output->profile = H264_PROFILE_BP;
++		output->internal_bit_depth = 8;
++		break;
++	case V4L2_MPEG_VIDEO_H264_PROFILE_MAIN:
++		output->profile = H264_PROFILE_MP;
++		output->internal_bit_depth = 8;
++		break;
++	case V4L2_MPEG_VIDEO_H264_PROFILE_EXTENDED:
++		output->profile = H264_PROFILE_EXTENDED;
++		output->internal_bit_depth = 8;
++		break;
++	case V4L2_MPEG_VIDEO_H264_PROFILE_HIGH:
++		output->profile = H264_PROFILE_HP;
++		output->internal_bit_depth = 8;
++		break;
++	default:
++		break;
++	}
++	switch (ctrls->level) {
++	case V4L2_MPEG_VIDEO_H264_LEVEL_1_0:
++		output->level = 10;
++		break;
++	case V4L2_MPEG_VIDEO_H264_LEVEL_1B:
++		output->level = 9;
++		break;
++	case V4L2_MPEG_VIDEO_H264_LEVEL_1_1:
++		output->level = 11;
++		break;
++	case V4L2_MPEG_VIDEO_H264_LEVEL_1_2:
++		output->level = 12;
++		break;
++	case V4L2_MPEG_VIDEO_H264_LEVEL_1_3:
++		output->level = 13;
++		break;
++	case V4L2_MPEG_VIDEO_H264_LEVEL_2_0:
++		output->level = 20;
++		break;
++	case V4L2_MPEG_VIDEO_H264_LEVEL_2_1:
++		output->level = 21;
++		break;
++	case V4L2_MPEG_VIDEO_H264_LEVEL_2_2:
++		output->level = 22;
++		break;
++	case V4L2_MPEG_VIDEO_H264_LEVEL_3_0:
++		output->level = 30;
++		break;
++	case V4L2_MPEG_VIDEO_H264_LEVEL_3_1:
++		output->level = 31;
++		break;
++	case V4L2_MPEG_VIDEO_H264_LEVEL_3_2:
++		output->level = 32;
++		break;
++	case V4L2_MPEG_VIDEO_H264_LEVEL_4_0:
++		output->level = 40;
++		break;
++	case V4L2_MPEG_VIDEO_H264_LEVEL_4_1:
++		output->level = 41;
++		break;
++	case V4L2_MPEG_VIDEO_H264_LEVEL_4_2:
++		output->level = 42;
++		break;
++	case V4L2_MPEG_VIDEO_H264_LEVEL_5_0:
++		output->level = 50;
++		break;
++	case V4L2_MPEG_VIDEO_H264_LEVEL_5_1:
++		output->level = 51;
++		break;
++	case V4L2_MPEG_VIDEO_H264_LEVEL_5_2:
++		output->level = 52;
++		break;
++	default:
++		break;
++	}
++	output->qp = ctrls->i_frame_qp;
++	output->min_qp_i = ctrls->min_qp;
++	output->max_qp_i = ctrls->max_qp;
++	output->min_qp_p = ctrls->min_qp;
++	output->max_qp_p = ctrls->max_qp;
++	output->min_qp_b = ctrls->min_qp;
++	output->max_qp_b = ctrls->max_qp;
++	switch (ctrls->loop_filter_mode) {
++	case V4L2_MPEG_VIDEO_H264_LOOP_FILTER_MODE_DISABLED:
++		output->en_dbk = 0;
++		output->en_lf_slice_boundary = 0;
++		break;
++	case V4L2_MPEG_VIDEO_H264_LOOP_FILTER_MODE_ENABLED:
++		output->en_dbk = 1;
++		output->en_lf_slice_boundary = 1;
++		break;
++	case V4L2_MPEG_VIDEO_H264_LOOP_FILTER_MODE_DISABLED_AT_SLICE_BOUNDARY:
++		output->en_dbk = 1;
++		output->en_lf_slice_boundary = 0;
++		break;
++	default:
++		break;
++	}
++	output->intra_period = ctrls->i_period;
++	output->beta_offset_div2 = ctrls->loop_filter_beta;
++	output->tc_offset_div2 = ctrls->loop_filter_alpha;
++	if (output->profile >= H264_PROFILE_HP)
++		output->en_transform8x8 = ctrls->_8x8_transform;
++	output->en_const_intra_pred = ctrls->constrained_intra_prediction;
++	output->cb_qp_offset = ctrls->chroma_qp_index_offset;
++	output->cr_qp_offset = ctrls->chroma_qp_index_offset;
++	if (output->profile >= H264_PROFILE_MP)
++		output->en_cabac = ctrls->entropy_mode;
++}
++
++static void wave6_set_enc_hevc_param(struct enc_codec_param *output,
++				     struct hevc_enc_controls *ctrls)
++{
++	switch (ctrls->profile) {
++	case V4L2_MPEG_VIDEO_HEVC_PROFILE_MAIN:
++		output->profile = HEVC_PROFILE_MAIN;
++		output->internal_bit_depth = 8;
++		break;
++	case V4L2_MPEG_VIDEO_HEVC_PROFILE_MAIN_STILL_PICTURE:
++		output->profile = HEVC_PROFILE_STILLPICTURE;
++		output->internal_bit_depth = 8;
++		output->en_still_picture = true;
++		break;
++	default:
++		break;
++	}
++	switch (ctrls->level) {
++	case V4L2_MPEG_VIDEO_HEVC_LEVEL_1:
++		output->level = 10 * 3;
++		break;
++	case V4L2_MPEG_VIDEO_HEVC_LEVEL_2:
++		output->level = 20 * 3;
++		break;
++	case V4L2_MPEG_VIDEO_HEVC_LEVEL_2_1:
++		output->level = 21 * 3;
++		break;
++	case V4L2_MPEG_VIDEO_HEVC_LEVEL_3:
++		output->level = 30 * 3;
++		break;
++	case V4L2_MPEG_VIDEO_HEVC_LEVEL_3_1:
++		output->level = 31 * 3;
++		break;
++	case V4L2_MPEG_VIDEO_HEVC_LEVEL_4:
++		output->level = 40 * 3;
++		break;
++	case V4L2_MPEG_VIDEO_HEVC_LEVEL_4_1:
++		output->level = 41 * 3;
++		break;
++	case V4L2_MPEG_VIDEO_HEVC_LEVEL_5:
++		output->level = 50 * 3;
++		break;
++	case V4L2_MPEG_VIDEO_HEVC_LEVEL_5_1:
++		output->level = 51 * 3;
++		break;
++	default:
++		break;
++	}
++	output->qp = ctrls->i_frame_qp;
++	output->min_qp_i = ctrls->min_qp;
++	output->max_qp_i = ctrls->max_qp;
++	output->min_qp_p = ctrls->min_qp;
++	output->max_qp_p = ctrls->max_qp;
++	output->min_qp_b = ctrls->min_qp;
++	output->max_qp_b = ctrls->max_qp;
++	switch (ctrls->loop_filter_mode) {
++	case V4L2_MPEG_VIDEO_HEVC_LOOP_FILTER_MODE_DISABLED:
++		output->en_dbk = 0;
++		output->en_sao = 0;
++		output->en_lf_slice_boundary = 0;
++		break;
++	case V4L2_MPEG_VIDEO_HEVC_LOOP_FILTER_MODE_ENABLED:
++		output->en_dbk = 1;
++		output->en_sao = 1;
++		output->en_lf_slice_boundary = 1;
++		break;
++	case V4L2_MPEG_VIDEO_HEVC_LOOP_FILTER_MODE_DISABLED_AT_SLICE_BOUNDARY:
++		output->en_dbk = 1;
++		output->en_sao = 1;
++		output->en_lf_slice_boundary = 0;
++		break;
++	default:
++		break;
++	}
++	switch (ctrls->refresh_type) {
++	case V4L2_MPEG_VIDEO_HEVC_REFRESH_NONE:
++		output->decoding_refresh_type = DEC_REFRESH_TYPE_NON_IRAP;
++		break;
++	case V4L2_MPEG_VIDEO_HEVC_REFRESH_IDR:
++		output->decoding_refresh_type = DEC_REFRESH_TYPE_IDR;
++		break;
++	default:
++		break;
++	}
++	output->intra_period = ctrls->refresh_period;
++	if (output->idr_period) {
++		output->decoding_refresh_type = DEC_REFRESH_TYPE_IDR;
++		output->intra_period = output->idr_period;
++		output->idr_period = 0;
++	}
++	if (output->profile == HEVC_PROFILE_STILLPICTURE) {
++		output->gop_preset_idx = PRESET_IDX_ALL_I;
++		output->decoding_refresh_type = DEC_REFRESH_TYPE_IDR;
++		output->intra_period = 0;
++		output->idr_period = 0;
++	}
++	output->beta_offset_div2 = ctrls->lf_beta_offset_div2;
++	output->tc_offset_div2 = ctrls->lf_tc_offset_div2;
++	output->en_const_intra_pred = ctrls->const_intra_pred;
++	output->en_intra_smooth = ctrls->strong_smoothing;
++	output->en_temporal_mvp = ctrls->tmv_prediction;
++	output->num_ticks_poc_diff_one = DEFAULT_NUM_TICKS_POC_DIFF;
++	output->intra_4x4 = DEFAULT_INTRA_4X4;
++}
++
++static void wave6_set_enc_open_param(struct enc_open_param *open_param,
++				     struct vpu_instance *inst)
++{
++	u32 ctu_size = (inst->std == W_AVC_ENC) ? 16 : 64;
++	u32 num_ctu_col = (ALIGN(inst->codec_rect.width, ctu_size) / ctu_size);
++	u32 num_ctu_row = (ALIGN(inst->codec_rect.height, ctu_size) / ctu_size);
++	u64 max_pic_bit = (u64)inst->dst_fmt.plane_fmt[0].sizeimage * 8;
++	struct enc_codec_param *output = &open_param->codec_param;
++	struct enc_controls *ctrls = &inst->enc_ctrls;
++	const struct vpu_format *vpu_fmt;
++
++	vpu_fmt = wave6_find_vpu_fmt(inst->src_fmt.pixelformat, VPU_FMT_TYPE_RAW);
++	if (!vpu_fmt)
 +		return;
 +
-+	debugfs_remove(inst->debugfs);
-+	inst->debugfs = NULL;
++	open_param->src_fmt = vpu_fmt->fb_fmt;
++	open_param->source_endian = vpu_fmt->endian;
++	if (vpu_fmt->flags & VPU_FMT_FLAG_SUPPORT_ROT_MIR) {
++		open_param->mir_dir = inst->enc_ctrls.mirror_direction;
++		open_param->rot_angle = inst->enc_ctrls.rotation_angle;
++	}
++	open_param->inst_buffer.temp_base = inst->dev->temp_vbuf.daddr;
++	open_param->inst_buffer.temp_size = inst->dev->temp_vbuf.size;
++	open_param->inst_buffer.ar_base = inst->ar_vbuf.daddr;
++	open_param->pic_width = inst->codec_rect.width;
++	open_param->pic_height = inst->codec_rect.height;
++
++	output->gop_preset_idx = PRESET_IDX_IPP_SINGLE;
++	output->temp_layer_cnt = DEFAULT_TEMP_LAYER_CNT;
++	output->rc_initial_level = DEFAULT_RC_INITIAL_LEVEL;
++	output->pic_rc_max_dqp = DEFAULT_PIC_RC_MAX_DQP;
++	output->rc_initial_qp = DEFAULT_RC_INITIAL_QP;
++	output->qround_inter = DEFAULT_QROUND_INTER;
++	output->qround_intra = DEFAULT_QROUND_INTRA;
++
++	output->frame_rate = ctrls->frame_rate;
++	output->idr_period = ctrls->gop_size;
++	output->rc_mode = ctrls->bitrate_mode;
++	output->rc_update_speed = (ctrls->bitrate_mode) ? DEFAULT_RC_UPDATE_SPEED_CBR :
++							  DEFAULT_RC_UPDATE_SPEED_VBR;
++	output->en_rate_control = ctrls->frame_rc_enable;
++	output->en_cu_level_rate_control = ctrls->mb_rc_enable;
++	output->max_intra_pic_bit = min(max_pic_bit, MAX_INTRA_INTER_PIC_BIT);
++	output->max_inter_pic_bit = min(max_pic_bit, MAX_INTRA_INTER_PIC_BIT);
++	output->bitrate = ctrls->bitrate;
++	output->cpb_size = wave6_cpb_size_msec(ctrls->h264.cpb_size, ctrls->bitrate);
++	output->slice_mode = ctrls->slice_mode;
++	output->slice_arg = ctrls->slice_max_mb;
++	if (output->slice_mode == V4L2_MPEG_VIDEO_MULTI_SLICE_MODE_MAX_MB) {
++		if (inst->std == W_AVC_ENC)
++			output->slice_arg = clamp(ctrls->slice_max_mb,
++						  AVC_MIN_SLICE_MAX_MB,
++						  num_ctu_col * num_ctu_row);
++		else
++			output->slice_arg = min(ctrls->slice_max_mb,
++						num_ctu_col * num_ctu_row);
++	}
++	output->forced_idr_header = ctrls->prepend_spspps_to_idr;
++	output->en_skip_frame = (ctrls->frame_skip_mode) ? 1 : 0;
++	if (ctrls->intra_refresh_period) {
++		output->intra_refresh_mode = INTRA_REFRESH_ROW;
++		if (ctrls->intra_refresh_period < num_ctu_row) {
++			output->intra_refresh_arg = (num_ctu_row + ctrls->intra_refresh_period - 1)
++						    / ctrls->intra_refresh_period;
++		} else {
++			output->intra_refresh_arg = 1;
++		}
++	}
++	output->sar.enable = ctrls->h264.vui_sar_enable;
++	output->sar.idc = ctrls->h264.vui_sar_idc;
++	if (output->sar.idc == V4L2_MPEG_VIDEO_H264_VUI_SAR_IDC_EXTENDED)
++		output->sar.idc = H264_VUI_SAR_IDC_EXTENDED;
++	output->sar.width = ctrls->h264.vui_ext_sar_width;
++	output->sar.height = ctrls->h264.vui_ext_sar_height;
++	output->color.color_range = to_video_full_range_flag(inst->quantization);
++	output->color.color_primaries = to_colour_primaries(inst->colorspace);
++	output->color.transfer_characteristics = to_transfer_characteristics(inst->colorspace,
++									     inst->xfer_func);
++	output->color.matrix_coefficients = to_matrix_coeffs(inst->colorspace, inst->ycbcr_enc);
++	output->conf_win.left = inst->crop.left - inst->codec_rect.left;
++	output->conf_win.top = inst->crop.top - inst->codec_rect.top;
++	output->conf_win.right = inst->codec_rect.width
++					- inst->crop.width - output->conf_win.left;
++	output->conf_win.bottom = inst->codec_rect.height
++					- inst->crop.height - output->conf_win.top;
++
++	switch (inst->std) {
++	case W_AVC_ENC:
++		wave6_set_enc_h264_param(output, &ctrls->h264);
++		break;
++	case W_HEVC_ENC:
++		wave6_set_enc_hevc_param(output, &ctrls->hevc);
++		break;
++	default:
++		break;
++	}
 +}
-diff --git a/drivers/media/platform/chips-media/wave6/wave6-vpu-dbg.h b/drivers/media/platform/chips-media/wave6/wave6-vpu-dbg.h
-new file mode 100644
-index 000000000000..53a0d8a2f5f1
---- /dev/null
-+++ b/drivers/media/platform/chips-media/wave6/wave6-vpu-dbg.h
-@@ -0,0 +1,14 @@
-+/* SPDX-License-Identifier: (GPL-2.0 OR BSD-3-Clause) */
-+/*
-+ * Wave6 series multi-standard codec IP - debug interface
-+ *
-+ * Copyright (C) 2026 CHIPS&MEDIA INC
-+ */
 +
-+#ifndef __WAVE6_VPU_DBG_H__
-+#define __WAVE6_VPU_DBG_H__
++static int wave6_vpu_enc_create_instance(struct vpu_instance *inst)
++{
++	struct enc_open_param open_param;
++	int ret;
 +
-+int wave6_vpu_create_dbgfs_file(struct vpu_instance *inst);
-+void wave6_vpu_remove_dbgfs_file(struct vpu_instance *inst);
++	memset(&open_param, 0, sizeof(struct enc_open_param));
 +
-+#endif /* __WAVE6_VPU_DBG_H__ */
-diff --git a/drivers/media/platform/chips-media/wave6/wave6-vpu-dec.c b/drivers/media/platform/chips-media/wave6/wave6-vpu-dec.c
-index 87372bce4749..3b8562feba3e 100644
---- a/drivers/media/platform/chips-media/wave6/wave6-vpu-dec.c
-+++ b/drivers/media/platform/chips-media/wave6/wave6-vpu-dec.c
-@@ -8,6 +8,8 @@
- #include <linux/pm_runtime.h>
- 
- #include "wave6-vpu-core.h"
-+#include "wave6-vpu-dbg.h"
-+#include "wave6-trace.h"
- 
- #define VPU_DEC_DEV_NAME "C&M Wave6 VPU decoder"
- #define VPU_DEC_DRV_NAME "wave6-dec"
-@@ -135,13 +137,16 @@ static void wave6_vpu_dec_release_fb(struct vpu_instance *inst)
- 	}
- }
- 
--static void wave6_vpu_dec_destroy_instance(struct vpu_instance *inst)
-+static void wave6_vpu_dec_destroy_instance(struct vpu_instance *inst, bool remove_dbgfs)
- {
- 	u32 fail_res = 0;
- 	int ret;
- 
- 	wave6_vpu_disable_instance(inst);
- 
-+	if (remove_dbgfs)
-+		wave6_vpu_remove_dbgfs_file(inst);
++	wave6_vpu_core_activate(inst->dev);
++	ret = pm_runtime_resume_and_get(inst->dev->dev);
++	if (ret) {
++		dev_err(inst->dev->dev, "runtime_resume failed %d\n", ret);
++		goto error_deactivate;
++	}
 +
- 	ret = wave6_vpu_dec_close(inst, &fail_res);
- 	if (ret) {
- 		dev_err(inst->dev->dev, "failed destroy instance: %d (%d)\n",
-@@ -190,6 +195,8 @@ static void wave6_handle_bitstream_buffer(struct vpu_instance *inst,
- 		wave6_vpu_dec_set_rd_ptr(inst, wr, true);
- 	}
- 
-+	trace_wave6_vpu_dec_pic(inst, src_buf ? src_buf->vb2_buf.index : -1, src_size);
++	inst->ar_vbuf.size = ALIGN(W6_ARBUF_SIZE, 4096);
++	ret = wave6_vdi_alloc_dma(inst->dev->dev, &inst->ar_vbuf);
++	if (ret) {
++		dev_err(inst->dev->dev, "alloc ar of size %zu failed\n",
++			inst->ar_vbuf.size);
++		goto error_pm;
++	}
 +
- 	ret = wave6_vpu_dec_update_bitstream_buffer(inst, src_size);
- 	if (ret) {
- 		dev_dbg(inst->dev->dev, "%s: Update bitstream buffer fail %d\n",
-@@ -769,6 +776,8 @@ static void wave6_vpu_dec_handle_source_change(struct vpu_instance *inst)
- 				 info->pic_width, info->pic_height,
- 				 true);
- 
-+	trace_wave6_vpu_source_change(inst, info);
++	wave6_set_enc_open_param(&open_param, inst);
 +
- 	v4l2_event_queue_fh(&inst->v4l2_fh, &vpu_event_src_ch);
- }
- 
-@@ -795,6 +804,8 @@ static void wave6_vpu_dec_finish_decode(struct vpu_instance *inst, bool error)
- 	if (ret)
- 		goto finish_decode;
- 
-+	trace_wave6_vpu_dec_done(inst, &info);
++	ret = wave6_vpu_enc_open(inst, &open_param);
++	if (ret) {
++		dev_err(inst->dev->dev, "failed create instance : %d\n", ret);
++		goto error_open;
++	}
 +
- 	dev_dbg(inst->dev->dev, "dec %d dis %d noti_flag %d stream_end %d\n",
- 		info.frame_decoded, info.frame_display,
- 		info.notification_flags, info.stream_end);
-@@ -1353,6 +1364,8 @@ static int wave6_vpu_dec_s_ctrl(struct v4l2_ctrl *ctrl)
- {
- 	struct vpu_instance *inst = wave6_ctrl_to_vpu_inst(ctrl);
- 
-+	trace_wave6_vpu_s_ctrl(inst, ctrl);
++	dev_dbg(inst->dev->dev, "[%d] encoder\n", inst->id);
 +
- 	dev_dbg(inst->dev->dev, "%s: name %s value %d\n",
- 		__func__, ctrl->name, ctrl->val);
- 
-@@ -1419,6 +1432,7 @@ static int wave6_vpu_dec_create_instance(struct vpu_instance *inst)
- 	scoped_guard(spinlock, &inst->dev->inst_lock)
- 		list_add_tail(&inst->list, &inst->dev->instances);
- 	wave6_vpu_enable_instance(inst);
-+	wave6_vpu_create_dbgfs_file(inst);
- 	wave6_vpu_set_instance_state(inst, VPU_INST_STATE_OPEN);
- 
- 	return 0;
-@@ -1471,7 +1485,7 @@ static int wave6_vpu_dec_queue_setup(struct vb2_queue *q, unsigned int *num_buff
- 	}
- 
- 	if (V4L2_TYPE_IS_OUTPUT(q->type) && inst->state == VPU_INST_STATE_SEEK)
--		wave6_vpu_dec_destroy_instance(inst);
-+		wave6_vpu_dec_destroy_instance(inst, true);
- 
- 	return 0;
- }
-@@ -1604,6 +1618,8 @@ static int wave6_vpu_dec_start_streaming(struct vb2_queue *q, unsigned int count
- 	struct v4l2_pix_format_mplane *fmt;
- 	int ret = 0;
- 
-+	trace_wave6_vpu_start_streaming(inst, V4L2_TYPE_IS_OUTPUT(q->type));
++	scoped_guard(spinlock, &inst->dev->inst_lock)
++		list_add_tail(&inst->list, &inst->dev->instances);
++	wave6_vpu_enable_instance(inst);
++	wave6_vpu_set_instance_state(inst, VPU_INST_STATE_OPEN);
 +
- 	if (V4L2_TYPE_IS_OUTPUT(q->type)) {
- 		fmt = &inst->src_fmt;
- 		if (inst->state == VPU_INST_STATE_NONE) {
-@@ -1644,6 +1660,8 @@ static void wave6_vpu_dec_stop_streaming(struct vb2_queue *q)
- 	struct vpu_instance *inst = vb2_get_drv_priv(q);
- 	struct v4l2_m2m_ctx *m2m_ctx = inst->v4l2_fh.m2m_ctx;
- 
-+	trace_wave6_vpu_stop_streaming(inst, V4L2_TYPE_IS_OUTPUT(q->type));
++	return 0;
 +
- 	dev_dbg(inst->dev->dev, "[%d] %s, input %d, decode %d error %d\n",
- 		inst->id, V4L2_TYPE_IS_OUTPUT(q->type) ? "output" : "capture",
- 		inst->queued_src_buf_num, inst->processed_buf_num, inst->error_buf_num);
-@@ -1876,10 +1894,11 @@ static int wave6_vpu_dec_release(struct file *filp)
- {
- 	struct vpu_instance *inst = wave6_file_to_vpu_inst(filp);
- 
-+	wave6_vpu_remove_dbgfs_file(inst);
- 	v4l2_m2m_ctx_release(inst->v4l2_fh.m2m_ctx);
- 
- 	if (inst->state != VPU_INST_STATE_NONE)
--		wave6_vpu_dec_destroy_instance(inst);
-+		wave6_vpu_dec_destroy_instance(inst, false);
- 
- 	v4l2_ctrl_handler_free(&inst->v4l2_ctrl_hdl);
- 	v4l2_fh_del(&inst->v4l2_fh, filp);
-diff --git a/drivers/media/platform/chips-media/wave6/wave6-vpu-enc.c b/drivers/media/platform/chips-media/wave6/wave6-vpu-enc.c
-index f27bed2a2065..9f7a573d03af 100644
---- a/drivers/media/platform/chips-media/wave6/wave6-vpu-enc.c
-+++ b/drivers/media/platform/chips-media/wave6/wave6-vpu-enc.c
-@@ -9,6 +9,8 @@
- #include <linux/pm_runtime.h>
- 
- #include "wave6-vpu-core.h"
-+#include "wave6-vpu-dbg.h"
-+#include "wave6-trace.h"
- 
- #define VPU_ENC_DEV_NAME "C&M Wave6 VPU encoder"
- #define VPU_ENC_DRV_NAME "wave6-enc"
-@@ -366,13 +368,16 @@ static void wave6_vpu_enc_release_fb(struct vpu_instance *inst)
- 	}
- }
- 
--static void wave6_vpu_enc_destroy_instance(struct vpu_instance *inst)
-+static void wave6_vpu_enc_destroy_instance(struct vpu_instance *inst, bool remove_dbgfs)
- {
- 	u32 fail_res = 0;
- 	int ret;
- 
- 	wave6_vpu_disable_instance(inst);
- 
-+	if (remove_dbgfs)
-+		wave6_vpu_remove_dbgfs_file(inst);
++error_open:
++	wave6_vdi_free_dma(&inst->ar_vbuf);
++error_pm:
++	pm_runtime_put_sync(inst->dev->dev);
++error_deactivate:
++	wave6_vpu_core_deactivate(inst->dev);
 +
- 	ret = wave6_vpu_enc_close(inst, &fail_res);
- 	if (ret) {
- 		dev_err(inst->dev->dev, "failed destroy instance: %d (%d)\n",
-@@ -817,6 +822,8 @@ static int wave6_vpu_enc_start_encode(struct vpu_instance *inst)
- 	}
- 	wave6_set_csc(inst, &pic_param);
- 
-+	trace_wave6_vpu_enc_pic(inst, &pic_param);
++	return ret;
++}
 +
- 	ret = wave6_vpu_enc_start_one_frame(inst, &pic_param, &fail_res);
- 	if (ret) {
- 		dev_err(inst->dev->dev, "[%d] %s: fail %d\n", inst->id, __func__, ret);
-@@ -931,6 +938,8 @@ static void wave6_vpu_enc_finish_encode(struct vpu_instance *inst, bool error)
- 		goto finish_encode;
- 	}
- 
-+	trace_wave6_vpu_enc_done(inst, &info);
++static int wave6_vpu_enc_initialize_instance(struct vpu_instance *inst)
++{
++	struct enc_seq_info seq_info;
++	struct v4l2_ctrl *ctrl;
++	int ret;
 +
- 	if (info.enc_src_idx >= 0 && info.recon_frame_index >= 0)
- 		wave6_handle_encoded_frame(inst, &info);
- 
-@@ -1463,6 +1472,8 @@ static int wave6_vpu_enc_s_ctrl(struct v4l2_ctrl *ctrl)
- 	struct vpu_instance *inst = wave6_ctrl_to_vpu_inst(ctrl);
- 	struct enc_controls *p = &inst->enc_ctrls;
- 
-+	trace_wave6_vpu_s_ctrl(inst, ctrl);
++	ret = wave6_vpu_enc_issue_seq_init(inst);
++	if (ret) {
++		dev_err(inst->dev->dev, "seq init fail %d\n", ret);
++		return ret;
++	}
 +
- 	dev_dbg(inst->dev->dev, "%s: name %s value %d\n",
- 		__func__, ctrl->name, ctrl->val);
- 
-@@ -2077,6 +2088,7 @@ static int wave6_vpu_enc_create_instance(struct vpu_instance *inst)
- 	scoped_guard(spinlock, &inst->dev->inst_lock)
- 		list_add_tail(&inst->list, &inst->dev->instances);
- 	wave6_vpu_enable_instance(inst);
-+	wave6_vpu_create_dbgfs_file(inst);
- 	wave6_vpu_set_instance_state(inst, VPU_INST_STATE_OPEN);
- 
- 	return 0;
-@@ -2341,6 +2353,8 @@ static int wave6_vpu_enc_start_streaming(struct vb2_queue *q, unsigned int count
- 	struct vpu_instance *inst = vb2_get_drv_priv(q);
- 	int ret = 0;
- 
-+	trace_wave6_vpu_start_streaming(inst, V4L2_TYPE_IS_OUTPUT(q->type));
++	ret = wave6_vpu_wait_interrupt(inst, W6_VPU_TIMEOUT_MS);
++	if (ret) {
++		dev_err(inst->dev->dev, "seq init timeout\n");
++		return ret;
++	}
 +
- 	v4l2_m2m_update_start_streaming_state(inst->v4l2_fh.m2m_ctx, q);
- 
- 	if (inst->state == VPU_INST_STATE_NONE) {
-@@ -2352,7 +2366,7 @@ static int wave6_vpu_enc_start_streaming(struct vb2_queue *q, unsigned int count
- 	if (inst->state == VPU_INST_STATE_OPEN) {
- 		ret = wave6_vpu_enc_initialize_instance(inst);
- 		if (ret) {
--			wave6_vpu_enc_destroy_instance(inst);
-+			wave6_vpu_enc_destroy_instance(inst, true);
- 			goto exit;
- 		}
- 	}
-@@ -2360,7 +2374,7 @@ static int wave6_vpu_enc_start_streaming(struct vb2_queue *q, unsigned int count
- 	if (inst->state == VPU_INST_STATE_INIT_SEQ) {
- 		ret = wave6_vpu_enc_prepare_fb(inst);
- 		if (ret) {
--			wave6_vpu_enc_destroy_instance(inst);
-+			wave6_vpu_enc_destroy_instance(inst, true);
- 			goto exit;
- 		}
- 	}
-@@ -2376,6 +2390,8 @@ static void wave6_vpu_enc_stop_streaming(struct vb2_queue *q)
- {
- 	struct vpu_instance *inst = vb2_get_drv_priv(q);
- 
-+	trace_wave6_vpu_stop_streaming(inst, V4L2_TYPE_IS_OUTPUT(q->type));
++	ret = wave6_vpu_enc_complete_seq_init(inst, &seq_info);
++	if (ret) {
++		dev_err(inst->dev->dev, "seq init error\n");
++		return ret;
++	}
 +
- 	dev_dbg(inst->dev->dev, "[%d] %s, input %d, encode %d\n",
- 		inst->id, V4L2_TYPE_IS_OUTPUT(q->type) ? "output" : "capture",
- 		inst->queued_src_buf_num, inst->sequence);
-@@ -2393,7 +2409,7 @@ static void wave6_vpu_enc_stop_streaming(struct vb2_queue *q)
- 	}
- 
- 	if (V4L2_TYPE_IS_CAPTURE(q->type) && inst->state != VPU_INST_STATE_NONE)
--		wave6_vpu_enc_destroy_instance(inst);
-+		wave6_vpu_enc_destroy_instance(inst, true);
- 
- exit:
- 	wave6_vpu_return_buffers(inst, q->type, VB2_BUF_STATE_ERROR);
-@@ -2710,10 +2726,11 @@ static int wave6_vpu_enc_release(struct file *filp)
- {
- 	struct vpu_instance *inst = wave6_file_to_vpu_inst(filp);
- 
-+	wave6_vpu_remove_dbgfs_file(inst);
- 	v4l2_m2m_ctx_release(inst->v4l2_fh.m2m_ctx);
- 
- 	if (inst->state != VPU_INST_STATE_NONE)
--		wave6_vpu_enc_destroy_instance(inst);
-+		wave6_vpu_enc_destroy_instance(inst, false);
- 
- 	v4l2_ctrl_handler_free(&inst->v4l2_ctrl_hdl);
- 	v4l2_fh_del(&inst->v4l2_fh, filp);
++	dev_dbg(inst->dev->dev, "min_fb_cnt : %d | min_src_cnt : %d\n",
++		seq_info.min_frame_buffer_count,
++		seq_info.min_src_frame_count);
++
++	ctrl = v4l2_ctrl_find(&inst->v4l2_ctrl_hdl,
++			      V4L2_CID_MIN_BUFFERS_FOR_OUTPUT);
++	if (ctrl)
++		v4l2_ctrl_s_ctrl(ctrl, seq_info.min_src_frame_count);
++
++	wave6_vpu_set_instance_state(inst, VPU_INST_STATE_INIT_SEQ);
++
++	return 0;
++}
++
++static int wave6_vpu_enc_prepare_fb(struct vpu_instance *inst)
++{
++	struct enc_open_param *open_param = &inst->codec_info->enc_info.open_param;
++	struct enc_seq_info *seq_info = &inst->codec_info->enc_info.seq_info;
++	unsigned int fb_stride, fb_stride_c;
++	unsigned int chroma_size;
++	unsigned int fb_height;
++	unsigned int luma_size;
++	unsigned int fb_num;
++	unsigned int mv_num;
++	int ret;
++
++	fb_num = seq_info->min_frame_buffer_count;
++	mv_num = seq_info->req_mv_buffer_count;
++
++	fb_stride = ALIGN(inst->codec_rect.width, W6_FBC_BUF_ALIGNMENT);
++	fb_height = ALIGN(inst->codec_rect.height, W6_FBC_BUF_ALIGNMENT);
++	if (open_param->rot_angle == ROT_90 || open_param->rot_angle == ROT_270) {
++		fb_stride = ALIGN(inst->codec_rect.height, W6_FBC_BUF_ALIGNMENT);
++		fb_height = ALIGN(inst->codec_rect.width, W6_FBC_BUF_ALIGNMENT);
++	}
++	luma_size = fb_stride * fb_height;
++
++	fb_stride_c = ALIGN(fb_stride / 2, W6_FBC_BUF_ALIGNMENT);
++	chroma_size = fb_stride_c * fb_height;
++
++	for (unsigned int i = 0; i < fb_num; i++) {
++		struct frame_buffer *frame = &inst->frame_buf[i];
++		struct vpu_buf *vframe = &inst->frame_vbuf[i];
++
++		vframe->size = luma_size + chroma_size;
++		ret = wave6_vdi_alloc_dma(inst->dev->dev, vframe);
++		if (ret) {
++			dev_err(inst->dev->dev, "alloc FBC buffer fail : %zu\n",
++				vframe->size);
++			goto error;
++		}
++
++		frame->buf_y = vframe->daddr;
++		frame->buf_cb = vframe->daddr + luma_size;
++		frame->buf_cr = (dma_addr_t)-1;
++		frame->stride = fb_stride;
++		frame->stride_c = fb_stride_c;
++		frame->height = fb_height;
++		frame->map_type = COMPRESSED_FRAME_MAP;
++	}
++
++	ret = wave6_allocate_aux_buffer(inst, AUX_BUF_FBC_Y_TBL,
++					fb_stride, fb_height, fb_num);
++	if (ret)
++		goto error;
++
++	ret = wave6_allocate_aux_buffer(inst, AUX_BUF_FBC_C_TBL,
++					fb_stride, fb_height, fb_num);
++	if (ret)
++		goto error;
++
++	ret = wave6_allocate_aux_buffer(inst, AUX_BUF_MV_COL,
++					fb_stride, fb_height, mv_num);
++	if (ret)
++		goto error;
++
++	ret = wave6_allocate_aux_buffer(inst, AUX_BUF_SUB_SAMPLE,
++					fb_stride, fb_height, fb_num);
++	if (ret)
++		goto error;
++
++	ret = wave6_vpu_enc_register_frame_buffer(inst);
++	if (ret) {
++		dev_err(inst->dev->dev, "register frame buffer fail %d\n", ret);
++		goto error;
++	}
++
++	wave6_vpu_set_instance_state(inst, VPU_INST_STATE_PIC_RUN);
++
++	return 0;
++
++error:
++	wave6_vpu_enc_release_fb(inst);
++
++	return ret;
++}
++
++static int wave6_vpu_enc_queue_setup(struct vb2_queue *q, unsigned int *num_buffers,
++				     unsigned int *num_planes, unsigned int sizes[],
++				     struct device *alloc_devs[])
++{
++	struct vpu_instance *inst = vb2_get_drv_priv(q);
++	struct v4l2_pix_format_mplane inst_format =
++		(V4L2_TYPE_IS_OUTPUT(q->type)) ? inst->src_fmt : inst->dst_fmt;
++
++	dev_dbg(inst->dev->dev, "%s: num_buffers %d num_planes %d type %d\n",
++		__func__, *num_buffers, *num_planes, q->type);
++
++	if (*num_planes) {
++		if (inst_format.num_planes != *num_planes)
++			return -EINVAL;
++
++		for (unsigned int i = 0; i < *num_planes; i++) {
++			if (sizes[i] < inst_format.plane_fmt[i].sizeimage)
++				return -EINVAL;
++		}
++	} else {
++		*num_planes = inst_format.num_planes;
++		for (unsigned int i = 0; i < *num_planes; i++) {
++			sizes[i] = inst_format.plane_fmt[i].sizeimage;
++			dev_dbg(inst->dev->dev, "size[%d] : %d\n", i, sizes[i]);
++		}
++
++		if (V4L2_TYPE_IS_OUTPUT(q->type)) {
++			unsigned int min_src_frame_count = 0;
++			struct v4l2_ctrl *ctrl;
++
++			ctrl = v4l2_ctrl_find(&inst->v4l2_ctrl_hdl,
++					      V4L2_CID_MIN_BUFFERS_FOR_OUTPUT);
++			if (ctrl)
++				min_src_frame_count = v4l2_ctrl_g_ctrl(ctrl);
++
++			*num_buffers = max(*num_buffers, min_src_frame_count);
++		}
++	}
++
++	return 0;
++}
++
++static int wave6_vpu_enc_buf_prepare(struct vb2_buffer *vb)
++{
++	struct vpu_instance *inst = vb2_get_drv_priv(vb->vb2_queue);
++
++	if (V4L2_TYPE_IS_CAPTURE(vb->type))
++		return 0;
++
++	for (unsigned int i = 0; i < vb->num_planes; i++) {
++		unsigned int size = inst->src_fmt.plane_fmt[i].sizeimage;
++		unsigned int offset = vb->planes[i].data_offset;
++
++		if (offset > vb2_plane_size(vb, i) ||
++		    vb2_plane_size(vb, i) - offset < size) {
++			dev_dbg(inst->dev->dev,
++				"plane %u: offset %u size %u length %lu\n",
++				i, offset, size, vb2_plane_size(vb, i));
++			return -EINVAL;
++		}
++	}
++
++	return 0;
++}
++
++static void wave6_vpu_enc_buf_queue(struct vb2_buffer *vb)
++{
++	struct vpu_instance *inst = vb2_get_drv_priv(vb->vb2_queue);
++	struct vb2_v4l2_buffer *vbuf = to_vb2_v4l2_buffer(vb);
++	struct vpu_buffer *vpu_buf = wave6_to_vpu_buf(vbuf);
++
++	dev_dbg(inst->dev->dev, "type %4d index %4d size[0] %4ld size[1] : %4ld | size[2] : %4ld\n",
++		vb->type, vb->index, vb2_plane_size(&vbuf->vb2_buf, 0),
++		vb2_plane_size(&vbuf->vb2_buf, 1), vb2_plane_size(&vbuf->vb2_buf, 2));
++
++	vpu_buf->consumed = false;
++	vpu_buf->used = false;
++	if (V4L2_TYPE_IS_OUTPUT(vb->type)) {
++		vbuf->sequence = inst->queued_src_buf_num++;
++
++		vpu_buf->force_key_frame = inst->enc_ctrls.force_key_frame;
++		inst->enc_ctrls.force_key_frame = false;
++		vpu_buf->force_frame_qp = !inst->enc_ctrls.frame_rc_enable;
++		if (vpu_buf->force_frame_qp) {
++			if (inst->std == W_AVC_ENC) {
++				vpu_buf->force_i_frame_qp = inst->enc_ctrls.h264.i_frame_qp;
++				vpu_buf->force_p_frame_qp = inst->enc_ctrls.h264.p_frame_qp;
++				vpu_buf->force_b_frame_qp = inst->enc_ctrls.h264.b_frame_qp;
++			} else if (inst->std == W_HEVC_ENC) {
++				vpu_buf->force_i_frame_qp = inst->enc_ctrls.hevc.i_frame_qp;
++				vpu_buf->force_p_frame_qp = inst->enc_ctrls.hevc.p_frame_qp;
++				vpu_buf->force_b_frame_qp = inst->enc_ctrls.hevc.b_frame_qp;
++			}
++		}
++	} else {
++		inst->queued_dst_buf_num++;
++
++		if (vb2_is_streaming(vb->vb2_queue) &&
++		    v4l2_m2m_dst_buf_is_last(inst->v4l2_fh.m2m_ctx)) {
++			vb2_set_plane_payload(vb, 0, 0);
++			vbuf->field = V4L2_FIELD_NONE;
++			v4l2_m2m_last_buffer_done(inst->v4l2_fh.m2m_ctx, vbuf);
++			return;
++		}
++	}
++
++	v4l2_m2m_buf_queue(inst->v4l2_fh.m2m_ctx, vbuf);
++}
++
++static void wave6_vpu_enc_buf_finish(struct vb2_buffer *vb)
++{
++	struct vpu_instance *inst = vb2_get_drv_priv(vb->vb2_queue);
++	struct vb2_v4l2_buffer *vbuf = to_vb2_v4l2_buffer(vb);
++	struct vpu_buffer *vpu_buf = wave6_to_vpu_buf(vbuf);
++	struct v4l2_ctrl *ctrl;
++
++	if (V4L2_TYPE_IS_OUTPUT(vb->type))
++		return;
++
++	ctrl = v4l2_ctrl_find(inst->v4l2_fh.ctrl_handler, V4L2_CID_MPEG_VIDEO_AVERAGE_QP);
++	if (ctrl)
++		v4l2_ctrl_s_ctrl(ctrl, vpu_buf->average_qp);
++}
++
++static int wave6_vpu_enc_start_streaming(struct vb2_queue *q, unsigned int count)
++{
++	struct vpu_instance *inst = vb2_get_drv_priv(q);
++	int ret = 0;
++
++	v4l2_m2m_update_start_streaming_state(inst->v4l2_fh.m2m_ctx, q);
++
++	if (inst->state == VPU_INST_STATE_NONE) {
++		ret = wave6_vpu_enc_create_instance(inst);
++		if (ret)
++			goto exit;
++	}
++
++	if (inst->state == VPU_INST_STATE_OPEN) {
++		ret = wave6_vpu_enc_initialize_instance(inst);
++		if (ret) {
++			wave6_vpu_enc_destroy_instance(inst);
++			goto exit;
++		}
++	}
++
++	if (inst->state == VPU_INST_STATE_INIT_SEQ) {
++		ret = wave6_vpu_enc_prepare_fb(inst);
++		if (ret) {
++			wave6_vpu_enc_destroy_instance(inst);
++			goto exit;
++		}
++	}
++
++exit:
++	if (ret)
++		wave6_vpu_return_buffers(inst, q->type, VB2_BUF_STATE_QUEUED);
++
++	return ret;
++}
++
++static void wave6_vpu_enc_stop_streaming(struct vb2_queue *q)
++{
++	struct vpu_instance *inst = vb2_get_drv_priv(q);
++
++	dev_dbg(inst->dev->dev, "[%d] %s, input %d, encode %d\n",
++		inst->id, V4L2_TYPE_IS_OUTPUT(q->type) ? "output" : "capture",
++		inst->queued_src_buf_num, inst->sequence);
++
++	if (inst->state == VPU_INST_STATE_NONE)
++		goto exit;
++
++	if (V4L2_TYPE_IS_OUTPUT(q->type)) {
++		inst->queued_src_buf_num = 0;
++		inst->processed_buf_num = 0;
++		inst->error_buf_num = 0;
++		inst->sequence = 0;
++	} else {
++		inst->queued_dst_buf_num = 0;
++	}
++
++	if (V4L2_TYPE_IS_CAPTURE(q->type) && inst->state != VPU_INST_STATE_NONE)
++		wave6_vpu_enc_destroy_instance(inst);
++
++exit:
++	wave6_vpu_return_buffers(inst, q->type, VB2_BUF_STATE_ERROR);
++	v4l2_m2m_update_stop_streaming_state(inst->v4l2_fh.m2m_ctx, q);
++}
++
++static const struct vb2_ops wave6_vpu_enc_vb2_ops = {
++	.queue_setup = wave6_vpu_enc_queue_setup,
++	.buf_prepare = wave6_vpu_enc_buf_prepare,
++	.buf_queue = wave6_vpu_enc_buf_queue,
++	.buf_finish = wave6_vpu_enc_buf_finish,
++	.start_streaming = wave6_vpu_enc_start_streaming,
++	.stop_streaming = wave6_vpu_enc_stop_streaming,
++};
++
++static void wave6_set_default_format(struct v4l2_pix_format_mplane *src_fmt,
++				     struct v4l2_pix_format_mplane *dst_fmt)
++{
++	const struct vpu_format *vpu_fmt;
++
++	vpu_fmt = wave6_find_vpu_fmt_by_idx(0, VPU_FMT_TYPE_RAW);
++	if (vpu_fmt) {
++		src_fmt->pixelformat = vpu_fmt->v4l2_pix_fmt;
++		src_fmt->num_planes = vpu_fmt->num_planes;
++		wave6_update_pix_fmt(src_fmt,
++				     W6_DEF_ENC_PIC_WIDTH, W6_DEF_ENC_PIC_HEIGHT);
++	}
++
++	vpu_fmt = wave6_find_vpu_fmt_by_idx(0, VPU_FMT_TYPE_CODEC);
++	if (vpu_fmt) {
++		dst_fmt->pixelformat = vpu_fmt->v4l2_pix_fmt;
++		dst_fmt->num_planes = vpu_fmt->num_planes;
++		wave6_update_pix_fmt(dst_fmt,
++				     W6_DEF_ENC_PIC_WIDTH, W6_DEF_ENC_PIC_HEIGHT);
++	}
++}
++
++static int wave6_vpu_enc_queue_init(void *priv, struct vb2_queue *src_vq, struct vb2_queue *dst_vq)
++{
++	struct vpu_instance *inst = priv;
++	int ret;
++
++	src_vq->type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE;
++	src_vq->io_modes = VB2_MMAP | VB2_DMABUF;
++	src_vq->mem_ops = &vb2_dma_contig_memops;
++	src_vq->ops = &wave6_vpu_enc_vb2_ops;
++	src_vq->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_COPY;
++	src_vq->buf_struct_size = sizeof(struct vpu_buffer);
++	src_vq->drv_priv = inst;
++	src_vq->lock = &inst->dev->dev_lock;
++	src_vq->dev = inst->dev->v4l2_dev.dev;
++	ret = vb2_queue_init(src_vq);
++	if (ret)
++		return ret;
++
++	dst_vq->type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
++	dst_vq->io_modes = VB2_MMAP | VB2_DMABUF;
++	dst_vq->mem_ops = &vb2_dma_contig_memops;
++	dst_vq->ops = &wave6_vpu_enc_vb2_ops;
++	dst_vq->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_COPY;
++	dst_vq->buf_struct_size = sizeof(struct vpu_buffer);
++	dst_vq->drv_priv = inst;
++	dst_vq->lock = &inst->dev->dev_lock;
++	dst_vq->dev = inst->dev->v4l2_dev.dev;
++	ret = vb2_queue_init(dst_vq);
++	if (ret)
++		return ret;
++
++	return 0;
++}
++
++static const struct vpu_instance_ops wave6_vpu_enc_inst_ops = {
++	.prepare_process = wave6_update_seq_param,
++	.start_process = wave6_vpu_enc_start_encode,
++	.finish_process = wave6_vpu_enc_finish_encode,
++};
++
++static int wave6_vpu_open_enc(struct file *filp)
++{
++	struct vpu_core_device *core = video_drvdata(filp);
++	struct video_device *vdev = video_devdata(filp);
++	struct v4l2_ctrl_handler *v4l2_ctrl_hdl;
++	struct vpu_instance *inst = NULL;
++	int ret;
++
++	inst = kzalloc_obj(*inst);
++	if (!inst)
++		return -ENOMEM;
++	v4l2_ctrl_hdl = &inst->v4l2_ctrl_hdl;
++
++	init_completion(&inst->irq_done);
++	INIT_DELAYED_WORK(&inst->task_timer, wave6_vpu_device_run_timeout);
++	mutex_init(&inst->lock);
++	inst->dev = core;
++	inst->type = VPU_INST_TYPE_ENC;
++	inst->ops = &wave6_vpu_enc_inst_ops;
++
++	v4l2_fh_init(&inst->v4l2_fh, vdev);
++	filp->private_data = &inst->v4l2_fh;
++	v4l2_fh_add(&inst->v4l2_fh, filp);
++
++	inst->v4l2_fh.m2m_ctx =
++		v4l2_m2m_ctx_init(core->m2m_dev, inst, wave6_vpu_enc_queue_init);
++	if (IS_ERR(inst->v4l2_fh.m2m_ctx)) {
++		ret = PTR_ERR(inst->v4l2_fh.m2m_ctx);
++		goto free_inst;
++	}
++
++	v4l2_ctrl_handler_init(v4l2_ctrl_hdl, 50);
++	v4l2_ctrl_new_std_menu(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			       V4L2_CID_MPEG_VIDEO_HEVC_PROFILE,
++			       V4L2_MPEG_VIDEO_HEVC_PROFILE_MAIN_STILL_PICTURE, 0,
++			       V4L2_MPEG_VIDEO_HEVC_PROFILE_MAIN);
++	v4l2_ctrl_new_std_menu(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			       V4L2_CID_MPEG_VIDEO_HEVC_LEVEL,
++			       V4L2_MPEG_VIDEO_HEVC_LEVEL_5_1, 0,
++			       V4L2_MPEG_VIDEO_HEVC_LEVEL_5);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MPEG_VIDEO_HEVC_MIN_QP,
++			  0, 51, 1, 8);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MPEG_VIDEO_HEVC_MAX_QP,
++			  0, 51, 1, 51);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MPEG_VIDEO_HEVC_I_FRAME_QP,
++			  0, 51, 1, 30);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MPEG_VIDEO_HEVC_P_FRAME_QP,
++			  0, 51, 1, 30);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MPEG_VIDEO_HEVC_B_FRAME_QP,
++			  0, 51, 1, 30);
++	v4l2_ctrl_new_std_menu(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			       V4L2_CID_MPEG_VIDEO_HEVC_LOOP_FILTER_MODE,
++			       V4L2_MPEG_VIDEO_HEVC_LOOP_FILTER_MODE_DISABLED_AT_SLICE_BOUNDARY, 0,
++			       V4L2_MPEG_VIDEO_HEVC_LOOP_FILTER_MODE_ENABLED);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MPEG_VIDEO_HEVC_LF_BETA_OFFSET_DIV2,
++			  -6, 6, 1, 0);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MPEG_VIDEO_HEVC_LF_TC_OFFSET_DIV2,
++			  -6, 6, 1, 0);
++	v4l2_ctrl_new_std_menu(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			       V4L2_CID_MPEG_VIDEO_HEVC_REFRESH_TYPE,
++			       V4L2_MPEG_VIDEO_HEVC_REFRESH_IDR,
++			       BIT(V4L2_MPEG_VIDEO_HEVC_REFRESH_CRA),
++			       V4L2_MPEG_VIDEO_HEVC_REFRESH_IDR);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MPEG_VIDEO_HEVC_REFRESH_PERIOD,
++			  0, 2047, 1, 0);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MPEG_VIDEO_HEVC_CONST_INTRA_PRED,
++			  0, 1, 1, 0);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MPEG_VIDEO_HEVC_STRONG_SMOOTHING,
++			  0, 1, 1, 1);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MPEG_VIDEO_HEVC_TMV_PREDICTION,
++			  0, 1, 1, 1);
++	v4l2_ctrl_new_std_menu(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			       V4L2_CID_MPEG_VIDEO_H264_PROFILE,
++			       V4L2_MPEG_VIDEO_H264_PROFILE_HIGH, 0,
++			       V4L2_MPEG_VIDEO_H264_PROFILE_HIGH);
++	v4l2_ctrl_new_std_menu(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			       V4L2_CID_MPEG_VIDEO_H264_LEVEL,
++			       V4L2_MPEG_VIDEO_H264_LEVEL_5_2, 0,
++			       V4L2_MPEG_VIDEO_H264_LEVEL_5_0);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MPEG_VIDEO_H264_MIN_QP,
++			  0, 51, 1, 8);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MPEG_VIDEO_H264_MAX_QP,
++			  0, 51, 1, 51);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MPEG_VIDEO_H264_I_FRAME_QP,
++			  0, 51, 1, 30);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MPEG_VIDEO_H264_P_FRAME_QP,
++			  0, 51, 1, 30);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MPEG_VIDEO_H264_B_FRAME_QP,
++			  0, 51, 1, 30);
++	v4l2_ctrl_new_std_menu(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			       V4L2_CID_MPEG_VIDEO_H264_LOOP_FILTER_MODE,
++			       V4L2_MPEG_VIDEO_H264_LOOP_FILTER_MODE_DISABLED_AT_SLICE_BOUNDARY, 0,
++			       V4L2_MPEG_VIDEO_H264_LOOP_FILTER_MODE_ENABLED);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MPEG_VIDEO_H264_LOOP_FILTER_ALPHA,
++			  -6, 6, 1, 0);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MPEG_VIDEO_H264_LOOP_FILTER_BETA,
++			  -6, 6, 1, 0);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MPEG_VIDEO_H264_8X8_TRANSFORM,
++			  0, 1, 1, 1);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MPEG_VIDEO_H264_CONSTRAINED_INTRA_PREDICTION,
++			  0, 1, 1, 0);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MPEG_VIDEO_H264_CHROMA_QP_INDEX_OFFSET,
++			  -12, 12, 1, 0);
++	v4l2_ctrl_new_std_menu(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			       V4L2_CID_MPEG_VIDEO_H264_ENTROPY_MODE,
++			       V4L2_MPEG_VIDEO_H264_ENTROPY_MODE_CABAC, 0,
++			       V4L2_MPEG_VIDEO_H264_ENTROPY_MODE_CABAC);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MPEG_VIDEO_H264_I_PERIOD,
++			  0, 2047, 1, 0);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MPEG_VIDEO_H264_VUI_SAR_ENABLE, 0, 1, 1, 0);
++	v4l2_ctrl_new_std_menu(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			       V4L2_CID_MPEG_VIDEO_H264_VUI_SAR_IDC,
++			       V4L2_MPEG_VIDEO_H264_VUI_SAR_IDC_EXTENDED, 0,
++			       V4L2_MPEG_VIDEO_H264_VUI_SAR_IDC_UNSPECIFIED);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MPEG_VIDEO_H264_VUI_EXT_SAR_WIDTH,
++			  0, 0xFFFF, 1, 0);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MPEG_VIDEO_H264_VUI_EXT_SAR_HEIGHT,
++			  0, 0xFFFF, 1, 0);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_HFLIP,
++			  0, 1, 1, 0);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_VFLIP,
++			  0, 1, 1, 0);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_ROTATE,
++			  0, 270, 90, 0);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MPEG_VIDEO_H264_CPB_SIZE,
++			  0, 18750000, 1, 0);
++	v4l2_ctrl_new_std_menu(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			       V4L2_CID_MPEG_VIDEO_BITRATE_MODE,
++			       V4L2_MPEG_VIDEO_BITRATE_MODE_CBR, 0,
++			       V4L2_MPEG_VIDEO_BITRATE_MODE_CBR);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MPEG_VIDEO_BITRATE,
++			  1000, 240000000, 1, 2097152);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MPEG_VIDEO_FRAME_RC_ENABLE,
++			  0, 1, 1, 1);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MPEG_VIDEO_MB_RC_ENABLE,
++			  0, 1, 1, 1);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MPEG_VIDEO_GOP_SIZE,
++			  0, 2047, 1, 30);
++	v4l2_ctrl_new_std_menu(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			       V4L2_CID_MPEG_VIDEO_MULTI_SLICE_MODE,
++			       V4L2_MPEG_VIDEO_MULTI_SLICE_MODE_MAX_MB, 0,
++			       V4L2_MPEG_VIDEO_MULTI_SLICE_MODE_SINGLE);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MPEG_VIDEO_MULTI_SLICE_MAX_MB,
++			  1, 0x3FFFF, 1, 1);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MPEG_VIDEO_FORCE_KEY_FRAME,
++			  0, 1, 1, 0);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MPEG_VIDEO_PREPEND_SPSPPS_TO_IDR,
++			  0, 1, 1, 1);
++	v4l2_ctrl_new_std_menu(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			       V4L2_CID_MPEG_VIDEO_INTRA_REFRESH_PERIOD_TYPE,
++			       V4L2_CID_MPEG_VIDEO_INTRA_REFRESH_PERIOD_TYPE_CYCLIC,
++			       BIT(V4L2_CID_MPEG_VIDEO_INTRA_REFRESH_PERIOD_TYPE_RANDOM),
++			       V4L2_CID_MPEG_VIDEO_INTRA_REFRESH_PERIOD_TYPE_CYCLIC);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MPEG_VIDEO_INTRA_REFRESH_PERIOD,
++			  0, 2160, 1, 0);
++	v4l2_ctrl_new_std_menu(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			       V4L2_CID_MPEG_VIDEO_FRAME_SKIP_MODE,
++			       V4L2_MPEG_VIDEO_FRAME_SKIP_MODE_BUF_LIMIT,
++			       BIT(V4L2_MPEG_VIDEO_FRAME_SKIP_MODE_LEVEL_LIMIT),
++			       V4L2_MPEG_VIDEO_FRAME_SKIP_MODE_DISABLED);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, &wave6_vpu_enc_ctrl_ops,
++			  V4L2_CID_MIN_BUFFERS_FOR_OUTPUT, 1, 32, 1, 1);
++	v4l2_ctrl_new_std(v4l2_ctrl_hdl, NULL,
++			  V4L2_CID_MPEG_VIDEO_AVERAGE_QP, 0, 51, 1, 0);
++
++	if (v4l2_ctrl_hdl->error) {
++		ret = -ENODEV;
++		goto err_m2m_release;
++	}
++
++	inst->v4l2_fh.ctrl_handler = v4l2_ctrl_hdl;
++	ret = v4l2_ctrl_handler_setup(v4l2_ctrl_hdl);
++	if (ret)
++		goto err_m2m_release;
++
++	wave6_set_default_format(&inst->src_fmt, &inst->dst_fmt);
++	inst->std = wave6_to_codec_std(inst->type, inst->dst_fmt.pixelformat);
++	wave6_update_crop_info(inst, 0, 0, inst->dst_fmt.width, inst->dst_fmt.height);
++	inst->colorspace = V4L2_COLORSPACE_DEFAULT;
++	inst->ycbcr_enc = V4L2_YCBCR_ENC_DEFAULT;
++	inst->quantization = V4L2_QUANTIZATION_DEFAULT;
++	inst->xfer_func = V4L2_XFER_FUNC_DEFAULT;
++	inst->enc_ctrls.frame_rate = DEFAULT_FRAME_RATE;
++
++	return 0;
++
++err_m2m_release:
++	v4l2_m2m_ctx_release(inst->v4l2_fh.m2m_ctx);
++	v4l2_ctrl_handler_free(v4l2_ctrl_hdl);
++free_inst:
++	v4l2_fh_del(&inst->v4l2_fh, filp);
++	v4l2_fh_exit(&inst->v4l2_fh);
++	mutex_destroy(&inst->lock);
++	kfree(inst);
++
++	return ret;
++}
++
++static int wave6_vpu_enc_release(struct file *filp)
++{
++	struct vpu_instance *inst = wave6_file_to_vpu_inst(filp);
++
++	v4l2_m2m_ctx_release(inst->v4l2_fh.m2m_ctx);
++
++	if (inst->state != VPU_INST_STATE_NONE)
++		wave6_vpu_enc_destroy_instance(inst);
++
++	v4l2_ctrl_handler_free(&inst->v4l2_ctrl_hdl);
++	v4l2_fh_del(&inst->v4l2_fh, filp);
++	v4l2_fh_exit(&inst->v4l2_fh);
++	mutex_destroy(&inst->lock);
++	kfree(inst);
++
++	return 0;
++}
++
++static const struct v4l2_file_operations wave6_vpu_enc_fops = {
++	.owner = THIS_MODULE,
++	.open = wave6_vpu_open_enc,
++	.release = wave6_vpu_enc_release,
++	.unlocked_ioctl = video_ioctl2,
++	.poll = v4l2_m2m_fop_poll,
++	.mmap = v4l2_m2m_fop_mmap,
++};
++
++int wave6_vpu_enc_register_device(struct vpu_core_device *core)
++{
++	struct video_device *vdev_enc;
++	int ret;
++
++	vdev_enc = video_device_alloc();
++	if (!vdev_enc)
++		return -ENOMEM;
++
++	strscpy(vdev_enc->name, VPU_ENC_DEV_NAME, sizeof(vdev_enc->name));
++	vdev_enc->fops = &wave6_vpu_enc_fops;
++	vdev_enc->ioctl_ops = &wave6_vpu_enc_ioctl_ops;
++	vdev_enc->release = video_device_release;
++	vdev_enc->v4l2_dev = &core->v4l2_dev;
++	vdev_enc->vfl_dir = VFL_DIR_M2M;
++	vdev_enc->device_caps = V4L2_CAP_VIDEO_M2M_MPLANE | V4L2_CAP_STREAMING;
++	vdev_enc->lock = &core->dev_lock;
++	video_set_drvdata(vdev_enc, core);
++
++	ret = video_register_device(vdev_enc, VFL_TYPE_VIDEO, -1);
++	if (ret) {
++		video_device_release(vdev_enc);
++		return ret;
++	}
++
++	core->video_dev_enc = vdev_enc;
++
++	return 0;
++}
++
++void wave6_vpu_enc_unregister_device(struct vpu_core_device *core)
++{
++	video_unregister_device(core->video_dev_enc);
++}
 diff --git a/drivers/media/platform/chips-media/wave6/wave6-vpu-v4l2.c b/drivers/media/platform/chips-media/wave6/wave6-vpu-v4l2.c
-index 81bc79891bae..7f6b017e2786 100644
+index 8dee4c43ec89..81bc79891bae 100644
 --- a/drivers/media/platform/chips-media/wave6/wave6-vpu-v4l2.c
 +++ b/drivers/media/platform/chips-media/wave6/wave6-vpu-v4l2.c
-@@ -7,6 +7,7 @@
- 
- #include "wave6-vpu.h"
- #include "wave6-vpu-core.h"
-+#include "wave6-trace.h"
- 
- void wave6_update_pix_fmt(struct v4l2_pix_format_mplane *pix_mp,
- 			  unsigned int width,
-@@ -217,6 +218,8 @@ void wave6_vpu_set_instance_state(struct vpu_instance *inst,
- 	if (!wave6_vpu_valid_instance_transition(inst, state))
- 		return;
- 
-+	trace_wave6_vpu_set_state(inst, state);
-+
- 	dev_dbg(inst->dev->dev, "[%d] %s -> %s\n",
- 		inst->id,
- 		wave6_vpu_instance_state_name(inst->state),
+@@ -131,6 +131,12 @@ static bool wave6_vpu_valid_instance_transition(struct vpu_instance *inst,
+ 			    next == VPU_INST_STATE_INIT_SEQ ||
+ 			    next == VPU_INST_STATE_SEEK)
+ 				return true;
++		} else {
++			/* to NONE: instance destroyed */
++			/* to INIT_SEQ: encoder parameter configured */
++			if (next == VPU_INST_STATE_NONE ||
++			    next == VPU_INST_STATE_INIT_SEQ)
++				return true;
+ 		}
+ 		break;
+ 	case VPU_INST_STATE_INIT_SEQ:
+@@ -142,6 +148,12 @@ static bool wave6_vpu_valid_instance_transition(struct vpu_instance *inst,
+ 			    next == VPU_INST_STATE_PIC_RUN ||
+ 			    next == VPU_INST_STATE_SEEK)
+ 				return true;
++		} else {
++			/* to NONE: instance destroyed */
++			/* to PIC_RUN: frame buffers registered */
++			if (next == VPU_INST_STATE_NONE ||
++			    next == VPU_INST_STATE_PIC_RUN)
++				return true;
+ 		}
+ 		break;
+ 	case VPU_INST_STATE_PIC_RUN:
+@@ -155,6 +167,12 @@ static bool wave6_vpu_valid_instance_transition(struct vpu_instance *inst,
+ 			    next == VPU_INST_STATE_SEEK ||
+ 			    next == VPU_INST_STATE_ERROR)
+ 				return true;
++		} else {
++			/* to NONE: instance destroyed */
++			/* to ERROR: encode command failed, encode frame failed */
++			if (next == VPU_INST_STATE_NONE ||
++			    next == VPU_INST_STATE_ERROR)
++				return true;
+ 		}
+ 		break;
+ 	case VPU_INST_STATE_SEEK:
+@@ -177,6 +195,10 @@ static bool wave6_vpu_valid_instance_transition(struct vpu_instance *inst,
+ 			if (next == VPU_INST_STATE_NONE ||
+ 			    next == VPU_INST_STATE_SEEK)
+ 				return true;
++		} else {
++			/* to NONE: instance destroyed */
++			if (next == VPU_INST_STATE_NONE)
++				return true;
+ 		}
+ 		break;
+ 	}
 diff --git a/drivers/media/platform/chips-media/wave6/wave6-vpuapi.h b/drivers/media/platform/chips-media/wave6/wave6-vpuapi.h
-index dddb013cff20..6fd5caf6fc9b 100644
+index fccb5ec09c7d..dddb013cff20 100644
 --- a/drivers/media/platform/chips-media/wave6/wave6-vpuapi.h
 +++ b/drivers/media/platform/chips-media/wave6/wave6-vpuapi.h
-@@ -793,6 +793,7 @@ struct vpu_irq {
-  * @irq_buffer:		Buffer used by @irq_fifo
-  * @irq:		Interrupt number
-  * @res:		Device compatible data
-+ * @debugfs:		Debugfs entry
-  * @active_count:	Number of decoder/encoder instances using the core
-  * @vpu_held:		Core holds a reference taken by wave6_vpu_get()
-  */
-@@ -819,6 +820,7 @@ struct vpu_core_device {
- 	int irq;
- 
- 	const struct wave6_vpu_resource *res;
-+	struct dentry *debugfs;
- 	atomic_t active_count;
- 	bool vpu_held;
- };
-@@ -875,6 +877,7 @@ struct vpu_instance_ops {
-  * @error_recovery:	Error recovery flag
-  * @disp_mode:		Display mode for decoder V4L2 control
-  * @enc_ctrls:		Encoder V4L2 control and streaming parameters
-+ * @debugfs:		Debugfs entry
-  */
- struct vpu_instance {
- 	struct list_head list;
-@@ -933,6 +936,8 @@ struct vpu_instance {
- 
- 	enum display_mode disp_mode;
- 	struct enc_controls enc_ctrls;
-+
-+	struct dentry *debugfs;
- };
- 
- void wave6_vpu_writel(struct vpu_core_device *core, u32 addr, u32 data);
+@@ -783,6 +783,7 @@ struct vpu_irq {
+  * @instances:		List of VPU instances
+  * @inst_lock:		Spinlock protecting instance list
+  * @video_dev_dec:	Video device node for decoder
++ * @video_dev_enc:	Video device node for encoder
+  * @dev_lock:		Mutex protecting video_device, src, dst vb2_queue
+  * @hw_lock:		Mutex protecting register access
+  * @attr:		Hardware attributes retrieved after boot
+@@ -803,6 +804,7 @@ struct vpu_core_device {
+ 	struct list_head instances;
+ 	spinlock_t inst_lock; /* Protects instance list */
+ 	struct video_device *video_dev_dec;
++	struct video_device *video_dev_enc;
+ 	struct mutex dev_lock; /* Protects video_device, src, dst vb2_queue */
+ 	struct mutex hw_lock; /* Protects register access */
+ 	struct vpu_attr	attr;
 -- 
 2.53.0
 
