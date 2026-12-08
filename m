@@ -1,65 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796763714;
-	b=HVjwjOIXr8+/LWZYE08OntZMhkhVl8m/H/6ubGLVWQXbONt8PtjwE1hjXG1d/vEJ9rzi
-	 aFKE5OPImAxYMwv6+w1/wvGQyrruZuFYj8xBVFZ4hYjQ3zBiSEVL+Z6+pNRFvEoZrp+tu
-	 8Q8uFYHZx04WhP+M7jia/TaH1emapHNm/695WSV6P9tYbWHNjVVVpwIr79yptRpcd23yg
-	 bHTisrFZg6VaGOipnqjd1DkgMDpaD9nDYE4Ei6a7+uDAf6cWty7o3/JT11CHf7qweHxIQ
-	 /BEcc3BtbiWSDlFv5hqv76XT1V7oR0XIGROvLRcbHShEB42Xm3M2CzrsoEKaAzuUnCQ==
+	t=1796764604;
+	b=tGo5j+KFfZ6QWvV4athokrBe4ecEyt6uEYGe3sHRawsBzSC/oDdDd/6DYyAAolaZOFRQ
+	 nsX10jnNGEC/8iOnioU0XGxpz4CKtstvG6wHwB50CnFMdJyfP9/EWcfSJPYSBpMHjfSKB
+	 Nnbzc5qT0BALiFCCqX3sVkiLzxuwiViiRLZz/q6ckE/ZJCFaj7hUJZ/4bkx78gDtVuG0/
+	 wYHIp4J6YYX+NeIO9dAx3pbyFwtugdHfcdzXHppcUcKWXgCbuLZ8gPvPd6X9dDchMslPD
+	 WKCb+GyUQPoD4lx3lust42dLbK+XcKmv4imfWB4jH2Qr6nn+IgO/aT6rv5A4clhFqaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796763714;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=58cK/INw8bjy3G2pYfJvzcrGbTiOzjIz4Y4S/m6P2Hw=;
-	b=hh6ZzfLhT/bu2BUMWtlThn2Kda03oqC4eRqBKPEAasuDJ4jtRTzgiMUPWmrA/hkwklWm
-	 PgUamU18u6lJ5FQ1p7POfVizt9rihgVzmf3M8IgsPWVCo+KOgtQFZoWPTSTeHkr7yF4+u
-	 OwS9UWs2GJUYGBMPKm0lMsxQ17YdhhQvFJUjdNL5qA8z3tIHn7NXDLo+bcfv4A3PjweTg
-	 zz5S4LDXW8tRYHQ2vvoY2EDWCCSt06SPqjwgRhhsTQC/kLswEsUHRwETqb9bP89zKTOaw
-	 N0U+//e5KjdN/OZQzfvia4uvB/hZPq5myyX2YLZ8olImSkD0jVgv3S8zJm7fRL+knBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796764604;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Organization:Content-Type:
+	 User-Agent:MIME-Version;
+	bh=a86Agmos2yl6tQVQFGCjp/8TeL/74SBK6rSOJI7mh4E=;
+	b=3erPUiwwQYutEvKMAQizO9/ImpExdPcrXO7jmDvOG5lPI8nLuUUYKCCKB1B/OJy1thi8
+	 qDm9Z28ZXiGaBWeGrIGrpx0DpqbeEB6Yk1lHnZvFu7v8bzZ9xZh3nSv4zqMgqWrKAB9tJ
+	 avR2aB4bJjbo6eKsR7+7CiIXcbGMMW7uWCssylP2j0gIMUmZzUgA0ofTS1SMcuvOKpI39
+	 LVMAmdFQww9ym5Jx2DibdRqU3IDS5JGslZgQVfoB9MZH+GyHkt5z4CXeEJxPg+o2Zp4LM
+	 7HhxCNG/2+UzjPQebgUR4pd4tLQYhmR783EGiN2Egdhfv9lUDmZzXKy1OLKcKIM/sEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ALUIeSme;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=H4q2723a;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BA0A606A31D;
-	Tue,  8 Dec 2026 21:01:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81A25606A334
+	for <imx@lists.linux.dev>; Tue,  8 Dec 2026 21:16:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81A25606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ALUIeSme
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2FB41F0092B;
-	Tue,  8 Dec 2026 21:01:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796763713;
-	bh=58cK/INw8bjy3G2pYfJvzcrGbTiOzjIz4Y4S/m6P2Hw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ALUIeSmeS3YvZfUfrbL3xgMzv3GBprkAD1BNsnfdbglap/KF8OeazF5u5hv2AeBzg
-	 Yyxu5PMNJlZHaoJ88G/X3cfhGSkLvn7uLMmhMbQPkogGptl5W2wEPXaQcbZZJ/C50x
-	 BrYrpsMcRZXcA9H0QF280drbKB7w//JTRW2rWapv/xgwcN3mT6ZjnVvnwUWCOM2DaU
-	 4vnP6zpAzMmYx2e9/Igbta2LJQRNCG72ytalsJ9cpIydYCMyKaXa0Gm/SNGXU7evaM
-	 QKQpFPDzFRmBEnuKyr+Upi6AhvSkc+0YLivKoy+twnvaiHJGt6chyjrMfVwtcka7gj
-	 d59uumszmgo4w==
-Message-ID: <sashiko-outbox-257465@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/4] md/raid5: replace async_tx with synchronous
- xor/pq operations
-Reply-To: sashiko-reviews@lists.linux.dev
-To: Frank.Li@oss.nxp.com, "Alasdair Kergon" <agk@redhat.com>, "Mike Snitzer" <snitzer@kernel.org>, "Mikulas
- Patocka" <mpatocka@redhat.com>, "Benjamin Marzinski" <bmarzins@redhat.com>, "Song
- Liu" <song@kernel.org>, "Yu Kuai" <yukuai@fygo.io>, "Li Nan" <magiclinan@didiglobal.com>, "Xiao
- Ni" <xiao@kernel.org>, "Dan Williams" <djbw@kernel.org>, "Herbert Xu" <herbert@gondor.apana.org.au>, "David
- S. Miller" <davem@davemloft.net>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>
-Cc: dm-devel@lists.linux.dev, linux-raid@vger.kernel.org, linux-crypto@vger.kernel.org, "Anatolij
- Gustschin" <agust@denx.de>, "Saeed Bishara" <saeed@marvell.com>, "Rameshwar
- Prasad Sahu" <rsahu@apm.com>, "Thomas Petazzoni" <thomas.petazzoni@free-electrons.com>, "Anup
- Patel" <anup.patel@broadcom.com>, imx@lists.linux.dev, "Frank Li" <Frank.Li@nxp.com>, Frank.Li@kernel.org
-In-Reply-To: <20261208-asycn_tx_remove-v2-3-5378f7c78431@nxp.com>
-References: <20261208-asycn_tx_remove-v2-0-5378f7c78431@nxp.com>
- <20261208-asycn_tx_remove-v2-3-5378f7c78431@nxp.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=H4q2723a
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796764601;
+	bh=a86Agmos2yl6tQVQFGCjp/8TeL/74SBK6rSOJI7mh4E=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
+	b=H4q2723aDwygt+E8MWO5DBv62mxKvkf0TS9Agfsi+oZoS41qJvPiw8Nwo0ZBTMsAC
+	 t4EWalN6nUE8MUnzvzSuT8te+kJO6veKAA69oZoL62WTNTqVgO6MqQICwXECKoDUDK
+	 /fSODEd5DCZ3x0BgpMIatMJpK+c7pXGRnnpqWrr4+AdUb2WDHdR6WJnn69XAzukT2B
+	 GczkjpncqVFJQO4NT9WaybNYieQdxR+9N44vNGRJTetETtK6ONIzYtOFvBBrOoGM5G
+	 Hu+x7rT+1NT+N7hGLaqC1AHJTfgb+bwbeKa4ElT3a9OCorLfGaEZ6QYZtUTHhjMHwk
+	 NBvUzzcIRYjzg==
+Received: from [100.64.0.214] (unknown [100.64.0.214])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: nicolas)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id B689117E0035;
+	Tue, 08 Dec 2026 22:16:39 +0100 (CET)
+Message-ID: <5d341fa23b85b653efff853f2d241285cfa2f86d.camel@collabora.com>
+Subject: Re: [PATCH v1 1/4] media: verisilicon: g1: rework VP8 codec
+From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+To: Frank Li <Frank.li@oss.nxp.com>, Benjamin Gaignard
+	 <benjamin.gaignard@collabora.com>
+Cc: p.zabel@pengutronix.de, mchehab@kernel.org, Frank.Li@nxp.com, 
+	s.hauer@pengutronix.de, kernel@pengutronix.de, festevam@gmail.com, 
+	linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, imx@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, kernel@collaboar.com
+Date: Tue, 08 Dec 2026 16:16:37 -0500
+In-Reply-To: <axhjzQESlCqvTVr-@SMW015318>
+References: <20261208165810.58657-1-benjamin.gaignard@collabora.com>
+	 <20261208165810.58657-2-benjamin.gaignard@collabora.com>
+	 <axhjzQESlCqvTVr-@SMW015318>
+Autocrypt: addr=nicolas.dufresne@collabora.com; prefer-encrypt=mutual;
+ keydata=mDMEaCN2ixYJKwYBBAHaRw8BAQdAM0EHepTful3JOIzcPv6ekHOenE1u0vDG1gdHFrChD
+ /e0J05pY29sYXMgRHVmcmVzbmUgPG5pY29sYXNAbmR1ZnJlc25lLmNhPoicBBMWCgBEAhsDBQsJCA
+ cCAiICBhUKCQgLAgQWAgMBAh4HAheABQkJZfd1FiEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrjo
+ CGQEACgkQ2UGUUSlgcvQlQwD/RjpU1SZYcKG6pnfnQ8ivgtTkGDRUJ8gP3fK7+XUjRNIA/iXfhXMN
+ abIWxO2oCXKf3TdD7aQ4070KO6zSxIcxgNQFtDFOaWNvbGFzIER1ZnJlc25lIDxuaWNvbGFzLmR1Z
+ nJlc25lQGNvbGxhYm9yYS5jb20+iJkEExYKAEECGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4
+ AWIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaCyyxgUJCWX3dQAKCRDZQZRRKWBy9ARJAP96pFmLffZ
+ smBUpkyVBfFAf+zq6BJt769R0al3kHvUKdgD9G7KAHuioxD2v6SX7idpIazjzx8b8rfzwTWyOQWHC
+ AAS0LU5pY29sYXMgRHVmcmVzbmUgPG5pY29sYXMuZHVmcmVzbmVAZ21haWwuY29tPoiZBBMWCgBBF
+ iEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrGYCGwMFCQll93UFCwkIBwICIgIGFQoJCAsCBBYCAw
+ ECHgcCF4AACgkQ2UGUUSlgcvRObgD/YnQjfi4+L8f4fI7p1pPMTwRTcaRdy6aqkKEmKsCArzQBAK8
+ bRLv9QjuqsE6oQZra/RB4widZPvphs78H0P6NmpIJ
+Organization: Collabora Canada
+Content-Type: multipart/signed; micalg="pgp-sha512";
+	protocol="application/pgp-signature"; boundary="=-TQe7KWdvkX5fYb+4ztJt"
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -69,164 +91,64 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 21:01:52 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Critical] md/raid5: NULL P pointer passed to raid6_gen_syndrome()
-- [Critical] md/raid5: NULL source pointers passed to raid6 helpers
-  instead of ZERO_PAGE
-- [High] md/raid5: NULL deref via page_address() on HIGHMEM skip_copy
-  bio pages
-- [Low] md/raid5: commit message contradicts DROP_DST handling and raid6
-  recov names
---
+--=-TQe7KWdvkX5fYb+4ztJt
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-commit 97b0eda95ed9bb9b3cbbf9efd8381095faca241a
-Author: Frank Li <Frank.Li@nxp.com>
+Le mardi 08 d=C3=A9cembre 2026 =C3=A0 14:08 -0600, Frank Li a =C3=A9crit=C2=
+=A0:
+> On Tue, Dec 08, 2026 at 05:58:07PM +0100, Benjamin Gaignard wrote:
+> > The codecs implemented for G1 hardware do not use the `hantro_reg`
+> > structure to describe registers bitflieds, unlike the codecs
+> > developed later for G2.
+>=20
+> And empty line between paragraph
+>=20
+> > This patch changes how hardware bitfields are described to unify
+> > the coding style across the Verisilicon driver.
+> > It also introduces a new way of programming the hardware: all values
+> > are first written to memory and then copied to the hardware in a
+> > single operation.
+>=20
+> Are you sure that tolerate difference write order to register?
 
-md/raid5: replace async_tx with synchronous xor/pq operations
+The ip only tolerate raster order for the register writing, this has been a
+common source of bug, similar to skipping a register, even if not useful
+for the specific codec used in the current operation.
 
-This commit removes async_tx usage from drivers/md/raid5.c and replaces the
-parity, syndrome, recovery, and copy operations with synchronous CPU-based
-equivalents.
+>=20
+> > This new approach will be used in the next generation of hardware
+> > to improve performance.
+>=20
+> why? I suppose should be similar if use writel_relaxed().
 
-> - async_xor_offs() DROP_DST -> xor_gen() (dest included in src ptrs)
-> - async_gen_syndrome()  -> raid6_gen_syndrome()
-> - async_gen_syndrome() PQ_XOR_DST -> raid6_xor_syndrome()
-> - async_raid6_datap_recov() -> raid6_datap_recov()
-> - async_raid6_2data_recov() -> raid6_2data_recov()
+I guess we don't know what we are doing, and the doc says use that only if
+you know what you are doing. But to be fair, for codec we really want to go
+the shadow buffer direction as it open up bunch of optimization, including
+programming the register in ram ahead of the completion IRQ.
 
-[Severity: Low]
-Are these descriptions in the commit message accurate?
+Nicolas
 
-ops_run_prexor5() and ops_run_reconstruct5() exclude dest (entry 0) from
-ptrs rather than including it, since xor_gen() computes dst ^=3D srcs[].
-Also, ops_run_compute6_2() calls raid6_recov_datap() and
-raid6_recov_2data(), not raid6_datap_recov() and raid6_2data_recov().
+>=20
+> Frank
+>=20
+> _______________________________________________
+> Linux-rockchip mailing list
+> Linux-rockchip@lists.infradead.org
+> http://lists.infradead.org/mailman/listinfo/linux-rockchip
 
-> diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-> index 3243f2168aa2f..01511bf935994 100644
-> --- a/drivers/md/raid5.c
-> +++ b/drivers/md/raid5.c
+--=-TQe7KWdvkX5fYb+4ztJt
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+Content-Transfer-Encoding: 7bit
 
-[ ... ]
+-----BEGIN PGP SIGNATURE-----
 
-> @@ -1698,14 +1682,19 @@ ops_run_compute6_1(struct stripe_head *sh, struct=
- raid5_percpu *percpu)
->  	if (target =3D=3D qd_idx) {
->  		count =3D set_syndrome_sources(blocks, offs, sh, SYNDROME_SRC_ALL);
->  		blocks[count] =3D NULL; /* regenerating p is not necessary */
-> -		BUG_ON(blocks[count+1] !=3D dest); /* q should already be set */
-> -		init_async_submit(&submit, ASYNC_TX_FENCE, NULL,
-> -				  ops_complete_compute, sh,
-> -				  to_addr_conv(sh, percpu, 0));
-> -		tx =3D async_gen_syndrome(blocks, offs, count+2,
-> -				RAID5_STRIPE_SIZE(sh->raid_conf), &submit);
-> +		/* q should already be set */
-> +		WARN_ON_ONCE(blocks[count + 1] !=3D dest);
-> +		for (i =3D 0; i < count + 2; i++) {
-> +			if (blocks[i])
-> +				ptrs[i] =3D page_address(blocks[i]) + offs[i];
-> +			else
-> +				ptrs[i] =3D NULL;
-> +		}
-> +		raid6_gen_syndrome(count + 2, len, ptrs);
+iHUEABYKAB0WIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaxhztQAKCRDZQZRRKWBy
+9Ce/AP47i7+4b6wY1KaBkkN7d6I06AZBUTP3Z0T7n5nKgcNajgEAwNatqhUyj2YX
++EVIgiugqQWeQ29SyFw8SrzpFK0Y4wE=
+=sReH
+-----END PGP SIGNATURE-----
 
-[Severity: Critical]
-Will passing ptrs[count] =3D NULL to raid6_gen_syndrome() cause an immediate
-NULL pointer dereference?
-
-raid6_gen_syndrome() unconditionally writes P parity to ptrs[disks - 2]
-without checking for NULL (async_gen_syndrome() previously substituted
-pq_scribble_page when P was omitted).  Every RAID-6 single-Q reconstruction
-will crash here.
-
-ops_run_check_pq() has the same regression when validating Q
-(srcs[count] =3D NULL).  While ops_run_compute6_1() can redirect P to
-percpu->spare_page, ops_run_check_pq() already uses percpu->spare_page for
-Q and must keep sh->dev[pd_idx].page intact, so it needs a second scratch
-page.
-
-[ ... ]
-
-> +static void ops_run_prexor6(struct stripe_head *sh, struct raid5_percpu =
-*percpu)
->  {
-
-[ ... ]
-
-> +	/* PQ_XOR_DST: use xor_syndrome to fold in only the changed disks */
-> +	for (i =3D 0; i < count; i++) {
-> +		if (blocks[i]) {
-> +			if (start < 0)
-> +				start =3D i;
-> +			stop =3D i;
-> +		}
-> +		if (blocks[i])
-> +			ptrs[i] =3D page_address(blocks[i]) + offs[i];
-> +		else
-> +			ptrs[i] =3D NULL;
-> +	}
-> +	/* P slot */
-> +	ptrs[count] =3D blocks[count] ? page_address(blocks[count]) + offs[coun=
-t] : NULL;
-> +	/* Q slot */
-> +	ptrs[count + 1] =3D blocks[count + 1] ?
-> +			  page_address(blocks[count + 1]) + offs[count + 1] : NULL;
-> +
-> +	if (start >=3D 0 && raid6_can_xor_syndrome())
-> +		raid6_xor_syndrome(count + 2, start, stop, len, ptrs);
-> +	else
-> +		raid6_gen_syndrome(count + 2, len, ptrs);
-
-[Severity: Critical]
-Can raid6_xor_syndrome() dereference a NULL slot in ptrs[] here?
-
-raid6_xor_syndrome() reads every pointer from start through stop and
-requires unchanged data slots to point to page_address(ZERO_PAGE(0)), which
-do_sync_gen_syndrome() previously substituted.  A RAID-6 RMW write updating
-two non-adjacent data disks leaves a NULL hole between start and stop and
-crashes the kernel.
-
-The same missing ZERO_PAGE(0) substitution in ops_run_reconstruct6(),
-ops_run_compute6_1(), ops_run_compute6_2(), and ops_run_check_pq() also
-crashes on DDF-layout RAID-6 arrays, where raid6_idx_to_slot() leaves NULL
-holes in the data slots for P and Q.
-
-[ ... ]
-
-> @@ -2113,45 +2116,58 @@ ops_run_reconstruct5(struct stripe_head *sh, stru=
-ct raid5_percpu *percpu,
-
-[ ... ]
-
-> +	{
-> +		void **ptrs =3D (void **)xor_srcs;
-> +		void *dst =3D page_address(xor_dest) + off_dest;
-> +
-> +		if (unlikely(count =3D=3D 1)) {
-> +			/*
-> +			 * With prexor the only source is the destination
-> +			 * itself, so there is nothing to do.
-> +			 */
-> +			if (!prexor)
-> +				memcpy(dst, page_address(xor_srcs[0]) + off_srcs[0], len);
-
-[Severity: High]
-Can page_address(xor_srcs[0]) return NULL here when skip_copy is enabled on
-a CONFIG_HIGHMEM kernel?
-
-sync_copy_data() aliases a full-stripe bio_page directly into dev->page
-without checking !PageHighMem(bio_page).  On a 2-disk RAID-4/5 array
-(count =3D=3D 1), async_memcpy() previously used kmap_atomic() and handled
-highmem pages safely, whereas page_address() returns NULL and triggers a
-NULL pointer dereference.
-
-Guarding the skip_copy alias in sync_copy_data() with
-!PageHighMem(bio_page) or mapping xor_srcs[0] with kmap_local_page() avoids
-the crash.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-asycn_tx_r=
-emove-v2-0-5378f7c78431@nxp.com?part=3D3
+--=-TQe7KWdvkX5fYb+4ztJt--
