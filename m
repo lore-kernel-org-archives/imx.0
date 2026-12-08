@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.19.12.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796716455;
-	b=er0T2L8g18RSh8J4HcsIrWfivbaYs2fcRLcvdW7sDl8ADmj1tPNsVnga4zR8vZl9V893
-	 ZMeztrhQP6QeUj4t8rr8xpcBukxm/BUjMCxtRX/FXqIEAFmRu3APZqyuh1IUlqhmFsIUK
-	 QUtKy7GZ4ynNlZelNtyei2uC/PCSkwNctK7/FYmFtySEdsl1hxwbeCX3MpEM4aXyVaQse
-	 gBISZauobzZVMgLKxESMnsdBhJ29liX7jC5BjgCtaWXnfQhYyx2Y9Unsjn8/GvDO8UHAO
-	 a+VSqm3c6gWxr0CIPFmMDD9KjSNK4iHgu2uAKrQcBcv9SH3rA6RnZ1lFm2+jTQOT3dA==
+	b=tvjOKLnlGUUf7gNG6GnssuWZ8CQWBLRt8GpgPoZp3SwuNwUOuu5ipSsHCY+qg+6B4mKc
+	 Mb1AtOkNh21Oo/7fbRtCi0N1ubKZXQTCo2WB8KAF7orzFdioImgpj9//5VlE9YWAccbIk
+	 sHJj/Yq78S5I4J0Fe8z8LSyWj1i5yJH9KX9kbQT64sPN/FPaFPoVdEcBMf0sjDDS6Yied
+	 ApO7ycvhSgG0Z7foLLw8GKmOabO812PdvJQ15QCsh0ypGH/SSyM+SddjSehUBqbQg1V4E
+	 /TvTGM6emW8cYizzXd5NEoZwpM6H/2ctv+zsaD16BILJuF0/7GU1I5Psx8mHICNxZ6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796716455;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-Get-Message-Sender-Via:
-	 X-Authenticated-Sender:X-Source:X-Source-Args:X-Source-Dir;
-	bh=W56Re8tyBGBJKkCXKvNv+zr/OeGoctP6yBDiAaWlZjw=;
-	b=p1+yqLabPdwW8pfMvTFFZROW1CVJBEODW4yscZact+cnGFtF1ulxZQMW4YN7QRz+C+Kz
-	 u7r5EXx0B1WHl3y4zoUb5/bsODzGHN03WQqwDnFQ6C3T3Y9ND8FuA2iu2iEUBWewZET8C
-	 AOho21oqnnwJkx/hsaNb/VEiI3bWqDJEn+XF92+y4FxLS7NiNjNoeh+E3GdA/p2qyv40I
-	 fM9NfecQRM+S4rLYJMRAnW30JZV3sEQ6hVR2knriHxt7f16ipXrnffwWAal2HYMIO0Nia
-	 FZS7tVm/zLe4RY+0xo4wXG58/jDnrltcIPam89MOd9VFBBo7v1AqWvo4Nt2++S80vLQ==
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-Get-Message-Sender-Via:X-Authenticated-Sender:X-Source:
+	 X-Source-Args:X-Source-Dir;
+	bh=hkJGFBJHoDbxvkYHZ+UkRZURoLf7RTHjT4OFBns+y78=;
+	b=FweHpIbuLkI7oJQcRWWcLHD9F5J0k7MOhDjvBDdl0cET5DIz/YNRaBmWNvyFT5Yff18q
+	 nhO99YVM/X+QbYHqvhmQ0calVze2k7/c363uXeDZB1ngeoZY7tNxV7UmRrj4o+uF5IEeU
+	 YS5bvpEHC5tpv7+LNOtv1FOnlTRy0/epbidELl8ubd/MKscxRRnh6VA9wo7oYPMWl2r4B
+	 Tl/MXcuMryHCCJTnunePX/YUR2fxVzdr47t5f7TOJ3FDLTBzcUGg/oVAYglGX5nGNQp7k
+	 hiqe2a4TUNhaSKNbPl1UUrZydM6hi9V+TW0LJCLZqqRjNSbRALKy3Pm7W8k3FwdPULg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=norik.com;
 	spf=pass smtp.mailfrom=norik.com;
-	dkim=pass header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=jrCuwwco;
+	dkim=pass header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=HKr7PA2K;
 	arc=none smtp.remote-ip=46.19.12.180
 Received: from cp2.siel.si (cp2.siel.si [46.19.12.180])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EA2B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EBF1606A32F
 	for <imx@lists.linux.dev>; Tue,  8 Dec 2026 07:54:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EA2B606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EBF1606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=norik.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=norik.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=jrCuwwco
+	dkim=pass (2048-bit key) header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=HKr7PA2K
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=norik.com;
-	s=default; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
-	Message-Id:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
-	List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=W56Re8tyBGBJKkCXKvNv+zr/OeGoctP6yBDiAaWlZjw=; b=jrCuwwcobp3IjFn6RSYq3Q7qSx
-	D6Tnsm3Ad2hlVy4Vn6nfJR5E5WgUSnitUyQQwjs5k1yKnRNeh8SwG2uWy9B1kQNjPdi7E8VT/Xnun
-	ZFtGgirZYyVkDNvFGENNH5ej1qy/AaxDz9EMoQRCSYBIxgQBS8HGVLAaeCVLJaZ51c5VvBw6a1/Mp
-	dys3vB4vDbYtqhRsi6QWWcSD+1O0qf+PNPs1TbO7m12Dcs9x2PpZlDWYi6UAX/sBlk8ls9OXbhztS
-	+HfsY66NzBjluPKMpFt8Wx9HBV2nN2hkA+rYEYRyNo1wPYYj+2cBN6lHMsI5ttml1QRUqhKSdVany
-	D69DpbcA==;
+	s=default; h=Content-Transfer-Encoding:MIME-Version:Message-Id:Date:Subject:
+	Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=hkJGFBJHoDbxvkYHZ+UkRZURoLf7RTHjT4OFBns+y78=; b=HKr7PA2KibThkNJ7SBycAzsQ8m
+	cdq+1sttp/6MlDlM22UPIy5Fo9FeRKFzXQKEo8lO1wpFMuVoy0kW5W+QTmXRH4qWkHQQm03casNsC
+	OLA+Oft6xg9HjrwhEgIu4zlW7KFMtgztIs0XSd4UyXjnrOoRaXxJtpfPMYmHDo1P6Pzd285aVCfI6
+	gu964XvdHDdMlzhyDAe5S6Vu1041SAthBuHUdKAuZDy51IQYDZWEM9DFexman1/ZpijpPeDtXEQ9j
+	Cv+nYaDH/WZGkISW0naNs8CmIgP64s3+yd0g7bXchn5BtQGVbPz6ObUZH8H4CLqRLkOyyH3pgdqQc
+	LiC2zZ2g==;
 Received: from 89-212-21-243.static.t-2.net ([89.212.21.243]:37664 helo=and-HP-Z4..)
 	by cp2.siel.si with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <andrej.picej@norik.com>)
-	id 1xaq1X-0000000GtRY-23Ov;
+	id 1xaq1X-0000000GtRY-1HQK;
 	Tue, 08 Dec 2026 08:54:05 +0100
 From: Andrej Picej <andrej.picej@norik.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
@@ -78,12 +78,10 @@ Cc: Jessica Zhang <jesszhan0024@gmail.com>,
 	linux-kernel@vger.kernel.org,
 	upstream@lists.phytec.de,
 	Andrej Picej <andrej.picej@norik.com>
-Subject: [PATCH 1/3] drm/panel: simple: Use datasheet timings for POWERTIP PH128800T006-ZHC01
-Date: Tue,  8 Dec 2026 08:53:39 +0100
-Message-Id: <20261208075341.1718159-2-andrej.picej@norik.com>
+Subject: [PATCH 0/3] drm/panel: simple: Use datasheet timings for POWERTIP PH128800T006-ZHC01
+Date: Tue,  8 Dec 2026 08:53:38 +0100
+Message-Id: <20261208075341.1718159-1-andrej.picej@norik.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261208075341.1718159-1-andrej.picej@norik.com>
-References: <20261208075341.1718159-1-andrej.picej@norik.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -105,65 +103,37 @@ X-Source:
 X-Source-Args: 
 X-Source-Dir: 
 
-The PH128800T006-ZHC01 mode runs at 66.5 MHz with 1368x824 total, which
-is below the minimum values of the panel datasheet [1] (Ed.003):
-70.0/72.4/76.6 MHz pixel clock, 1410/1440/1470 horizontal and
-828/838/868 vertical total.
+The panel-simple mode of the POWERTIP PH128800T006-ZHC01 (66.5 MHz,
+1368x824 total) is below the minimum values of the panel datasheet.
+Patch 1 switches it to the datasheet timings (72.4 MHz typical).
 
-Describe the panel with a display_timing using the datasheet values. The
-datasheet gives only the totals, so the porch and sync lengths are the
-ones of the EDT ETML1010G3DRA, which has the same totals. With a
-display_timing, panel-simple also accepts a panel-timing node in the
-device tree.
+The i.MX8MP overlays pin VIDEO_PLL1 to 7 times the old pixel clock, so
+patch 2 sets it to 7 x 72.4 MHz. Patch 3 fixes display glitches of this
+panel on the phyBOARD-Polis, the same way as for the ETML1010G3DRA.
 
-[1] https://www.tme.eu/Document/cc3eeaa0c96a5ed98ea714eb7a1bab84/PH128800T006-ZHC01+%281%29.pdf
+Patches 2 and 3 depend on patch 1.
 
-Signed-off-by: Andrej Picej <andrej.picej@norik.com>
----
- drivers/gpu/drm/panel/panel-simple.c | 27 ++++++++++++++-------------
- 1 file changed, 14 insertions(+), 13 deletions(-)
+Tested on phyBOARD-Polis i.MX8MM, phyBOARD-Pollux i.MX8MP (both
+overlays) and phyBOARD-Izar AM68. The Libra RDK FPSC i.MX8MP overlay
+is not tested; it gets the same VIDEO_PLL1 rate as its ETML1010G3DRA
+overlay already uses.
 
-diff --git a/drivers/gpu/drm/panel/panel-simple.c b/drivers/gpu/drm/panel/panel-simple.c
-index a944c34642dc..3447c63f54c5 100644
---- a/drivers/gpu/drm/panel/panel-simple.c
-+++ b/drivers/gpu/drm/panel/panel-simple.c
-@@ -4189,22 +4189,23 @@ static const struct panel_desc powertip_ph128800t004_zza01 = {
- 	.connector_type = DRM_MODE_CONNECTOR_LVDS,
- };
- 
--static const struct drm_display_mode powertip_ph128800t006_zhc01_mode = {
--	.clock = 66500,
--	.hdisplay = 1280,
--	.hsync_start = 1280 + 12,
--	.hsync_end = 1280 + 12 + 20,
--	.htotal = 1280 + 12 + 20 + 56,
--	.vdisplay = 800,
--	.vsync_start = 800 + 1,
--	.vsync_end = 800 + 1 + 3,
--	.vtotal = 800 + 1 + 3 + 20,
--	.flags = DRM_MODE_FLAG_PHSYNC | DRM_MODE_FLAG_PVSYNC,
-+static const struct display_timing powertip_ph128800t006_zhc01_timing = {
-+	.pixelclock = { 70000000, 72400000, 76600000 },
-+	.hactive = { 1280, 1280, 1280 },
-+	.hfront_porch = { 42, 72, 102 },
-+	.hback_porch = { 86, 86, 86 },
-+	.hsync_len = { 2, 2, 2 },
-+	.vactive = { 800, 800, 800 },
-+	.vfront_porch = { 5, 15, 45 },
-+	.vback_porch = { 21, 21, 21 },
-+	.vsync_len = { 2, 2, 2 },
-+	.flags = DISPLAY_FLAGS_HSYNC_HIGH | DISPLAY_FLAGS_VSYNC_HIGH |
-+		 DISPLAY_FLAGS_DE_HIGH,
- };
- 
- static const struct panel_desc powertip_ph128800t006_zhc01 = {
--	.modes = &powertip_ph128800t006_zhc01_mode,
--	.num_modes = 1,
-+	.timings = &powertip_ph128800t006_zhc01_timing,
-+	.num_timings = 1,
- 	.bpc = 8,
- 	.size = {
- 		.width = 216,
+Andrej Picej (3):
+  drm/panel: simple: Use datasheet timings for POWERTIP
+    PH128800T006-ZHC01
+  arm64: dts: imx8mp: phytec: Set VIDEO_PLL1 for PH128800T006 panel
+  arm64: dts: imx8mm-phyboard-polis-peb-av-10-ph128800t006: Fix display
+    glitches
+
+ ...phyboard-polis-peb-av-10-ph128800t006.dtso | 38 +++++++++++++++++++
+ ...ibra-rdk-fpsc-lvds-ph128800t006-zhc01.dtso |  8 ++--
+ ...hyboard-pollux-peb-av-10-ph128800t006.dtso |  8 ++--
+ .../imx8mp-phyboard-pollux-ph128800t006.dtso  |  6 +--
+ drivers/gpu/drm/panel/panel-simple.c          | 27 ++++++-------
+ 5 files changed, 63 insertions(+), 24 deletions(-)
+
+
+base-commit: ee632742ae09863a6c0f2d6b12c3d20fd93fa255
 -- 
 2.34.1
 
