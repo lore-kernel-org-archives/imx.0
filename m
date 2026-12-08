@@ -1,146 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796700630;
-	b=b8mjXPpXysgfI9LuMMGzaeEC9yJmtB/8fBMqVMaBnPjzy/XCI2ae7OX0rb0+O8X5Mezq
-	 WGMJIaxjH1tdzhUekidtHc6MshtbWL7DGz5uOJPK4gmRPvYr1ejVhVE7M6bccTJzD0aLn
-	 Ca3mgVyBKDTST2xtaAHvSZoP/U5OQ5zNGDn8ofuSl+Sl6vAlGokMpYsrafHPtQ8bNWtA0
-	 wQxFPVerMyciKvlXvWFUMgNT2vOMH2BQ6qq+L3hEY8RBFopjo0v2RUmd9yE5IUDy8mc4V
-	 cyKipOhYi6mXvabmjGccfiUa1H2C0nkOkGR6t83zvEBamjBjtW+GAkMWS1IBrM+byAA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796700630;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=NRcujFWZRFO98Ldd2QniLRAyYMQ85axNPZGTgQEz064=;
-	b=2+FycdQhvDIFtRUsJPkETTBsQwzTocQCoRtemLZzrJTP3gv4YSZzzQI4/ztKwanXOBPV
-	 xwswfELucpO8OfELm43ePleXWCalrR3ugJFPpehTpMDMoW5KYTuWiSYBzNVLF+NKXByN+
-	 dZl/czQc/bC0/L9grD28CzOtxj9zJWSlJhLHCLne4vxSc0mjsm09/GNAv99Z3K0rjcJZz
-	 KmJvS/+VgPuhBOi0IJTPnk6BYy0yGa1lY3/6lfEkGHQV72WySEQdG1ovjMYbj2XYfLDSl
-	 WxlLvExXghcY6p6ppuzG0gkP3OY7mWvaWNrzA8H2qOBLasqL3VnTYLyW0L4c/p1jZtA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=Ppu3pDEh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.49
-Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013049.outbound.protection.outlook.com [40.107.162.49])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796701223;
+	b=lScRVelGr5CFT7MTp3EouxDa/deoM5YTeLJoVauFaNZSaO9AVdJW22JbkHdGFHqJ2pcU
+	 TnBJCjKh6359xtJaOz/V/y175DCEWTksABzlY8JS6WZdUCj0z/tT+EtqdI1iVZucTtu+b
+	 vqlZEcQPS62lt3Fz4gQCKAYr5aLYD7jndLA2peUFYBSkeLV9csA2g+IIrl2YSWEoVs9Nn
+	 /uj/d89U38YrnH+8KT7pfsQd9OyxbXNvdO5mr5OuRX6IabuTcwpKiuFHwU/fGVVNXRlza
+	 mvUYdO3Qwi2szf+OwbCDkf5eNFpfD3/xKBU+2FPr1y3MgVrXtvFmX+nmN14Fm+G284g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796701223;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=9RfdnlsG9pmcAcdZANV1+gzk0L/U+EK8N++AAxMFltU=;
+	b=YbINEEutf8fS2gpy1ZBUokL7gtwp5V+W3rSv1KR96ocjPxiVEo6FQtbFgSIxK3nQWCP4
+	 +hrjlj6Ru1VsuDF+ZFqW1gbvX7gl5gsgIkhxD9aP6E/WWguNykn7zgmJ7We10qjTFC6gH
+	 5KgBhsNk1KUurNpBKTN7uQq1fT/NSfdmveY3VdaPxi72Jbw7aGsRFMczZ+j6MxRnXRNd4
+	 UsAdvqvvYq+F3BejqqhgYZ46BXp6taF1F8r65KYVYaQ4I96gCCsbwtc5OHWvQQRRc8QE9
+	 JaKT3xjyOeeJ6fQ5lCPG8kt1uEIuH9tkpZqwu5XtoxY/hCpcg7yM9GGrCaASMvfj4LA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m4OJ6V+q;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D32B8606A31D
-	for <imx@lists.linux.dev>; Tue,  8 Dec 2026 03:30:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D32B8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58F0F606A31D;
+	Tue,  8 Dec 2026 03:40:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=Ppu3pDEh
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=O03x9DT+d/fOiyn6+wMKmkW63Sruu95fdYS7ADk4wxyWOuBZuR2L8WmfJajI4CQSgQZ87IYobk6za+D1Tsss3Ldyn+jLEcfglDte4D4Oz4outCX9rAMRLuuw53dedFrmvrRd9ORQ6rKZDMB757vpdqxrgnpEYrMkeUiNsWOj2kmEQhLnJ48Hdw2oSpjZVng8DWKlgf/ywJObD6Q6224Q0YJkDGt7o7MuJaYAXEq2RgvFS0o+OH9WwpsZey6iI8U1djrF9UD8HlghFUwNhWlK4zudbsuVXzFzZi3rgFY/3n4+MGoNRKOVdbeBZcF8UuNkBFhSy+QTcAu0F10BIdP+UQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=NRcujFWZRFO98Ldd2QniLRAyYMQ85axNPZGTgQEz064=;
- b=XLLcWD9eJlbbYn8vRTH4jPBb09dZQpgfLli8w7Q3XQpci6WzmqIOeJ7ddkJJko30RvJ68bp2724hc9pMvQRw8mTma//W+VgLeNWp75dh+/Inw1Q+nX7WC+PVYHVvWW7P/+WnnGFLM5zoHu38OML2LuREJ0YGyTqfgGPEWZVeZKBLY/FSRV4h0HsI2Fi9ce+8nw73HaVidl2Wi26pQ9K/be8gE0WReKdMOWuzJh86vhlbNZwRaq1mK/2DJ+DTlG7xD9hvnbGFQW0JyCrcQpSHr7JgYGUxV3qOvtdNBiNROt+nZ49HvT9/xTIb3p6GyD+DwwIeLYzVVmkt6au7eS1o3g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=NRcujFWZRFO98Ldd2QniLRAyYMQ85axNPZGTgQEz064=;
- b=Ppu3pDEhlgFwVMQ8CQZ9C5y1URyFgq3Z265D7jaSqv7P3vNjabuONoRP8O9cAxAOWE0+4dLKQoVCnoGoAK2egEkD9rlEu9MMKFVfnVpTDL9FBf7UYRxwv/c4UzSnN76spS+eqSt8xNEfes/D0lo5j7FCqk8lSJzUXYS9yr+V+fv/VmduZ6SLIeYK9XJ6C924D2jmPDa1kCZ9N5CsA1s3TpTUYUlKTlqrW+UiiUDr0oMClDkjXZ8+k5+zFpaL/3J2uwUnjyUzdQkrRUuP2AeAuMmTmnmeBvGEk3QhweSdMTURQqNQHLy626/tgFJ4m0Tolav0iq0ys66vm7kb7WhOFg==
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com (2603:10a6:20b:4e6::17)
- by PAXPR04MB8621.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
- 03:30:26 +0000
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680]) by AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680%7]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 03:30:26 +0000
-From: Wei Fang <wei.fang@nxp.com>
-To: Yaohan Li <shunsheng1218@gmail.com>
-CC: Frank Li <frank.li@nxp.com>, Shenwei Wang <shenwei.wang@nxp.com>, Richard
- Cochran <richardcochran@gmail.com>, "imx@lists.linux.dev"
-	<imx@lists.linux.dev>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Andrew Lunn
-	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>
-Subject: RE: [PATCH net v2 2/3] net: fec: ptp: guard PTP register accesses
- when PTP clock is disabled
-Thread-Topic: [PATCH net v2 2/3] net: fec: ptp: guard PTP register accesses
- when PTP clock is disabled
-Thread-Index: AQHdhkED4IWTSVtABUaF0vAO11bu/LdSdPDw
-Date: Tue, 8 Dec 2026 03:30:25 +0000
-Message-ID:
- <AS4PR04MB9338FAA812F9E34DE6F4266588562@AS4PR04MB9338.eurprd04.prod.outlook.com>
-References: <20261207114906.2893788-1-shunsheng1218@gmail.com>
- <20261207114906.2893788-3-shunsheng1218@gmail.com>
-In-Reply-To: <20261207114906.2893788-3-shunsheng1218@gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-x-ms-traffictypediagnostic: AS4PR04MB9338:EE_|PAXPR04MB8621:EE_
-x-ms-publictraffictype: Email
-client-request-id: fe93ea65-a01f-4c34-979e-d9ae6613d85f
-request-id: 0306fab8-ab7c-4d8a-d71d-08df54db9987
-x-ms-office365-filtering-correlation-id: 0306fab8-ab7c-4d8a-d71d-08df54db9987
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|19092799006|23010399003|366016|1800799024|7416014|376014|11063799006|4143699003|3023799007|22082099003|18002099003|56012099006|261026121527099003|10067099003|38070700021;
-x-microsoft-antispam-message-info:
- 8DTm/cdzsp+4mK2nRWUzBoP1HPCgCbyOYYyjydEREqC8eGy6N3zEG2ECx5a7/V/x/aHNNXRdawrI/9lNAGHWeqmlm8hMQGf0nBafbpIMJ6tHGajvcWxY/bIKc6NlprPHigiC74YDmOCZiu7/FOk6eONQ63X5caAqYmeyoQRrq8ggNyQj4MJXu8CljIAEvrCzGsRlHWdM4rrfriYtxWaEj1Gt1ahdnz5F41z0rxcPREDgD5MgUvtY15MCu87NMEZhmCz1K0wx+ayRGdN/tL6PphSic4t3g4Glat8N84PFbCVQvH6GHO47s2v9oCsTwFGXywOB/Bs5HM8y4NDnSOhPPgWYAz7QRSWhILjg4071bafj+ZvC/3oRPJWNlDJ7TjBfgBR50z6aV6xtXKAo+hLIjEYlfuxYjs/EtdF19ZQtUbRaS3UYf/aaE+Z7OSnjLT8cGQ4eRlXFluqdutow+OaLzAOZLXjdcld+/26LVcUm6YutFFQMh6carF5dfn7SHgFs3aPMam9ZL2phKfVEj5c9brmYRjIp+9YEiY9cwUSe+Q93EeHC3W8+xA8zRfc+ZPEcQGLU1naZKD/y4g32GaMnHfcqUjXqiBzIAAExtLvK78QDR8RqhPkXW5onWh9y4r88XiKjQicAGysQ7T2T7NzpYYORzOLl79qL6YV68OCnN72//M30qhwaxDNzTFzfj0R4kd+nVORv3/6Kgi7o5y+q/QWkgroUcgmekAy16o58wXI=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(366016)(1800799024)(7416014)(376014)(11063799006)(4143699003)(3023799007)(22082099003)(18002099003)(56012099006)(261026121527099003)(10067099003)(38070700021);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?LheRZppsHqwVCJXPAr2rwW2Xx4a3GqWakbWxv+KBFDjiS16isgBMURO9U290?=
- =?us-ascii?Q?UE/3NDzbypPyfU3LHiR6/ml+RcsHOHD6IFtXoHZ3ipul7aFghtQ+bpq0DkW8?=
- =?us-ascii?Q?PBhwNJqUBmzXkZAmXThzoyRqUiLvlDh0PptZDvHFW71bBQTXz8CgCrzaEnxO?=
- =?us-ascii?Q?/loyrdVeFG7HGn3CFcypJ2VsMQqH6w869Z5O7uvp4FR9X2k5FOXlv/0stoNx?=
- =?us-ascii?Q?IVS9WQWrcM9qEKzzZD/t/W2odC9K3iUVitg0dYbrI7UOL7GXSyRMIwVNLReX?=
- =?us-ascii?Q?kS4wUt0qJLibfiy4IMsfRZ4Yi9u3/DsSVQakIKBUOlhq7eKXfraqXGJhkWiT?=
- =?us-ascii?Q?AxQOxUQNfZJ6y+Rn/+BAKJMk9O857ZeEeQ1oyVF47PFblmxA70XgAJxL68nL?=
- =?us-ascii?Q?Z0xnckoY4ka9TCjb/vLOiZCMj4LeQPiEMFNXECcNwNwgD4SNmZOtzyRnVW2M?=
- =?us-ascii?Q?jhnudo8ZbNOzFxwyp6zZknw1C9R+MCCG4bZn6dMuzXdIQbqFRMfogVQsXWjJ?=
- =?us-ascii?Q?NvFPdcr5zsLlMRVVfjNQV1gvLu4lcN+qqbmYZ+9Ot+M5xxCt6XjAE9LhCmUQ?=
- =?us-ascii?Q?FFPPtCjSCz67t4QV54pj8PV6qS3JVkESIJuowfiPw6Zv6yACFs4shec20YUy?=
- =?us-ascii?Q?Mis8IfCHVbV/rsk3xthB7TG1aSYYvrimK6Mt1RScapOjAVjhD4j3L+Sh5poB?=
- =?us-ascii?Q?tY+vJR5W9A4O+hT3PEjxI5a+43X9z77oHnvRQiaCYorsu2sOoDv5URVU0/aG?=
- =?us-ascii?Q?ZH1Ox0AFOz9BJMum4TbcFGXO4gJizS4v8uIkRyJ1Ph6C3/CruIKqqm7tlhgP?=
- =?us-ascii?Q?QLdVfohjhpgmreRMKZ+GRdg+SNEF8wirfnF8sthiYo/Fdz3b5OICosYEnc6k?=
- =?us-ascii?Q?rNrKhZq7q60Xo4V5i8iQFUd0lAf39b2C0/O95sKs+gf5kO6cCw8zdBSY7KD0?=
- =?us-ascii?Q?fUMgR4CER/AvjR8JEY7Dlw9MDzHLVDjSjhvbYXEOdK8E+tSWRatm8ywe4wjn?=
- =?us-ascii?Q?GBU1xDTby0Ky7NY5JyuH9ZaALYVKzqyeJ92PuTl3F1i6BfgoxYtbWmLX2Uun?=
- =?us-ascii?Q?/mk6UzOpCScycoKRGyNlvZEf1rMMeMO1u9nt1XvlSoU8JTEHqgHOIxy4l0BL?=
- =?us-ascii?Q?psBhNl4EX3SU0aMXja2QAzNvfZ8A6ziNUWov41mCGPQYGzb07bcpAn4P5Elf?=
- =?us-ascii?Q?379i7DncKP4cpcMAe/9ZNhNUZ2810ZWdf7C8DNZIVtAb5PudDjjP+9QkbHOw?=
- =?us-ascii?Q?vyc9Nfalc1mijS0wYSxwFCWC1PR5F49No3FAhQujxNkvazl98IQ6ynEyt+7W?=
- =?us-ascii?Q?u+VcL2qOemhl/3MYLV/rgrSYiPDN2Ny63MKo8k0extegvcrc6PuCkuOeQdIP?=
- =?us-ascii?Q?RjWo1TJIOgjbeRQviQM28zoByfRh7zWI9Ib/pGPeWwRLp0WqPfZYGluez3W9?=
- =?us-ascii?Q?rXQ/Wct9ov3FHuSYoZCmCBpyRY4CUss2MzYCOaCBYIiYtFA50GR7fwMcJMKZ?=
- =?us-ascii?Q?W2ic/ZPnvbFUQGWAxa1ADV3wXT3893fCiFm1/JyUmKg2ElBgLXA/prGzkSLG?=
- =?us-ascii?Q?OvIldnPdpO+eg2OrUtUE/vgOl2myio1Ku6H6fgiHe5jFaEAOwohtMa4QuiOg?=
- =?us-ascii?Q?WZu7Bh7moNaexwc0XZq6STwlZIL0WIPYvdoECZkPI0QXIZKz3XqODHRIkTih?=
- =?us-ascii?Q?qEkJmFnMFFI2xIwCH7sYkX8MeB/s7g2IZNPvN+5N6/jpSdC8?=
-Content-Type: text/plain; charset="us-ascii"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m4OJ6V+q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE9211F00936;
+	Tue,  8 Dec 2026 03:40:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796701223;
+	bh=9RfdnlsG9pmcAcdZANV1+gzk0L/U+EK8N++AAxMFltU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=m4OJ6V+qzCXDYcgPlR6lspPNDJbimVmIYvs1S0SbnCbfFNBOEqzAZcDaA6GJ2GPE/
+	 CSWdpNQGQu3t3MgZmDJlCP+C1WeqDJRlfIGWIhm6oMEWWYuK3ywXkOr7RLHgBdSt40
+	 sLsVpSFItGpSz/ZKAjgDaScdev+mA8rxYEAHqBx04XzStM47nCw9DpXmIIDGvgr9D0
+	 ubiu/jPA2LFOOOcq3mgusyTUwApmjL+pV3KHyf1w5oA43bJ5YB95ACgIES2/YOo1AG
+	 GXSw+NCuD1QfiEYwu8hiDormNDVXIRCgmqHFnP8yr5Gvx5uOJiL89VggznFJeX9NM4
+	 sV17cPm9hlXHQ==
+Message-ID: <sashiko-outbox-255699@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v9 09/11] media: chips-media: wave6: Add Wave6 thermal
+ cooling device
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Nas Chung" <nas.chung@chipsnmedia.com>
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <f3ab8eea516504ab9e527ce22ef8ba812f2ecb8a.1796632836.git.nas.chung@chipsnmedia.com>
+References: <cover.1796632836.git.nas.chung@chipsnmedia.com>
+ <f3ab8eea516504ab9e527ce22ef8ba812f2ecb8a.1796632836.git.nas.chung@chipsnmedia.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
@@ -151,114 +61,187 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9338.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0306fab8-ab7c-4d8a-d71d-08df54db9987
-X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 03:30:25.9835
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: Vl/HC0JQ8F1MBeFApu8HsMzBg4sox9V3GFdHapmPqWiobiEvn+GJBWZMWMqzAJaZEZ+zC8+HDfhI5otW6pOlwA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR04MB8621
+Date: Tue, 08 Dec 2026 03:40:22 +0000
 
-> @@ -499,9 +514,28 @@ static int fec_ptp_pps_disable(struct
-> fec_enet_private *fep, uint channel)
->  {
->  	unsigned long flags;
->=20
-> +	spin_lock_irqsave(&fep->tmreg_lock, flags);
-> +	if (!fep->ptp_clk_on) {
-> +		spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> +		return -EOPNOTSUPP;
-> +	}
-> +	if (fep->pps_enable) {
-> +		spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> +		return -EBUSY;
-> +	}
-> +	spin_unlock_irqrestore(&fep->tmreg_lock, flags);
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] media: wave6: missing state bounds check in
+  wave6_vpu_cooling_set_cur_state()
+- [Low] media: wave6: unconditional thermal cooling init without Kconfig
+  guards
+- [Low] media: wave6: incomplete cleanup on non-fatal
+  wave6_vpu_cooling_init() errors
+- [Low] media: wave6: unsynchronized thermal_event access in cooling
+  state ops
+--
+
+commit caba4a0363b46d6bedd2bf3f6c44cc3790dd6316
+Author: Nas Chung <nas.chung@chipsnmedia.com>
+
+media: chips-media: wave6: Add Wave6 thermal cooling device
+
+This commit adds a thermal cooling device for the Wave6 VPU using the OPP
+table of the "perf" power domain, and registers it from wave6_vpu_probe().
+
+> diff --git a/drivers/media/platform/chips-media/wave6/wave6-vpu-thermal.c=
+ b/drivers/media/platform/chips-media/wave6/wave6-vpu-thermal.c
+> new file mode 100644
+> index 0000000000000..a952fbfdfdf7a
+> --- /dev/null
+> +++ b/drivers/media/platform/chips-media/wave6/wave6-vpu-thermal.c
+> @@ -0,0 +1,133 @@
+
+[ ... ]
+
+> +static int wave6_vpu_thermal_cooling_update(struct vpu_thermal_cooling *=
+thermal,
+> +					    int state)
+> +{
+> +	unsigned int level;
+> +	int ret;
 > +
->  	hrtimer_cancel(&fep->perout_timer);
->=20
->  	spin_lock_irqsave(&fep->tmreg_lock, flags);
-> +	if (!fep->ptp_clk_on) {
-> +		spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> +		return -EOPNOTSUPP;
-> +	}
-> +	if (fep->pps_enable) {
-> +		spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> +		return -EBUSY;
-> +	}
+> +	level =3D thermal->level_table[state];
 
-There are two identical code blocks in this function, and I think the first=
-=20
-one is unnecessary.
+[ ... ]
 
-In addition, fec_ptp_pps_disable() should always return 0. It just no
-needs to touch the FEC_TCSR reg when the ptp_clock is off. Because
-fec_restart() always do a MAC reset.
-
->  	fep->perout_enable =3D false;
->  	writel(0, fep->hwp + FEC_TCSR(channel));
->  	spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> @@ -615,7 +649,7 @@ static int fec_ptp_enable(struct ptp_clock_info *ptp,
->  				return fec_ptp_pps_perout(fep);
->  			}
->  		} else {
-> -			fec_ptp_pps_disable(fep, fep->pps_channel);
-> +			return fec_ptp_pps_disable(fep, fep->pps_channel);
->  		}
->=20
->  		return 0;
-> @@ -687,9 +721,17 @@ static irqreturn_t fec_pps_interrupt(int irq, void
-> *dev_id)
->  {
->  	struct net_device *ndev =3D dev_id;
->  	struct fec_enet_private *fep =3D netdev_priv(ndev);
-> -	u32 val;
->  	u8 channel =3D fep->pps_channel;
->  	struct ptp_clock_event event;
-> +	unsigned long flags;
-> +	bool pps_enable;
-> +	u32 val;
+> +static int wave6_vpu_cooling_get_cur_state(struct thermal_cooling_device=
+ *cdev,
+> +					   unsigned long *state)
+> +{
+> +	struct vpu_thermal_cooling *thermal =3D cdev->devdata;
 > +
-> +	spin_lock_irqsave(&fep->tmreg_lock, flags);
+> +	*state =3D thermal->thermal_event;
+> +
+> +	return 0;
+> +}
+> +
+> +static int wave6_vpu_cooling_set_cur_state(struct thermal_cooling_device=
+ *cdev,
+> +					   unsigned long state)
+> +{
+> +	struct vpu_thermal_cooling *thermal =3D cdev->devdata;
+> +	int ret;
+> +
+> +	ret =3D wave6_vpu_thermal_cooling_update(thermal, state);
 
-No need to use spin_lock_irqsave() in hard IRQ handler. You can directly
-use spin_lock() here.
+[Severity: Medium]
+Can this read out of bounds on thermal->level_table?
 
-> +	if (!fep->ptp_clk_on) {
-> +		spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> +		return IRQ_NONE;
-> +	}
->=20
->  	val =3D readl(fep->hwp + FEC_TCSR(channel));
->  	if (val & FEC_T_TF_MASK) {
-> @@ -704,14 +746,17 @@ static irqreturn_t fec_pps_interrupt(int irq, void
-> *dev_id)
->  		/* Update the counter; */
->  		fep->next_counter =3D (fep->next_counter + fep-
-> >reload_period) &
->  				fep->cc.mask;
-> +		pps_enable =3D fep->pps_enable;
-> +		spin_unlock_irqrestore(&fep->tmreg_lock, flags);
->=20
-> -		if (fep->pps_enable) {
-> +		if (pps_enable) {
->  			event.type =3D PTP_CLOCK_PPS;
->  			ptp_clock_event(fep->ptp_clock, &event);
+wave6_vpu_cooling_set_cur_state() passes state straight to
+wave6_vpu_thermal_cooling_update(), which narrows it to int and indexes
+thermal->level_table[state] without checking state > thermal->thermal_max.
+
+The thermal core does not clamp state on every path.  With the fair_share
+governor, fair_share_throttle() computes instance->target without clamping
+to cdev->max_state, and a large or negative weight from weight_store() can
+wrap its 32-bit divisor.
+
+That target reaches set_cur_state() via thermal_cdev_update_nocheck() ->
+thermal_cdev_set_cur_state(), where an out-of-range or negative index can
+oops or pass a bogus performance level to
+dev_pm_genpd_set_performance_state().
+
+Checking state > thermal->thermal_max (returning -EINVAL) and taking
+unsigned long state in wave6_vpu_thermal_cooling_update() would prevent
+this.
+
+> +	if (ret)
+> +		return ret;
+> +
+> +	thermal->thermal_event =3D state;
+> +
+> +	return 0;
+> +}
+
+[Severity: Low]
+Is there a data race on thermal->thermal_event between
+wave6_vpu_cooling_set_cur_state() and wave6_vpu_cooling_get_cur_state()?
+
+The thermal core holds cdev->lock when calling set_cur_state(), but
+cur_state_show() calls get_cur_state() without cdev->lock:
+
+CPU0                                CPU1
+cur_state_store()                   cur_state_show()
+  guard(cooling_dev)(cdev)
+  wave6_vpu_cooling_set_cur_state()   wave6_vpu_cooling_get_cur_state()
+    thermal->thermal_event =3D state;     *state =3D thermal->thermal_event;
+                                          <-- data race
+
+Both plain accesses are unmarked, which KCSAN will flag as a data race.
+Using READ_ONCE()/WRITE_ONCE() (or a mutex) would serialize the access.
+
+[ ... ]
+
+> +	thermal->level_table =3D devm_kcalloc(dev, num_opps,
+> +					    sizeof(*thermal->level_table),
+> +					    GFP_KERNEL);
+> +	if (!thermal->level_table)
+> +		return -ENOMEM;
+
+[ ... ]
+
+> +	if (!thermal->thermal_max)
+> +		return -EINVAL;
+> +
+> +	thermal->thermal_event =3D 0;
+> +	thermal->cooling =3D devm_thermal_of_child_cooling_device_register(dev,
+> +									 dev->of_node,
+> +									 dev_name(thermal->dev),
+> +									 thermal,
+> +									 &wave6_cooling_ops);
+> +	if (IS_ERR(thermal->cooling))
+> +		return dev_err_probe(dev, PTR_ERR(thermal->cooling),
+> +				     "register cooling device failed\n");
+
+[Severity: Low]
+Should these error paths free thermal->level_table and clear partial state?
+
+Because wave6_vpu_probe() ignores errors from wave6_vpu_cooling_init() and
+keeps the device bound, devres will not reclaim thermal->level_table until
+driver unbind unless it is freed with devm_kfree() here.
+
+Leaving the error return as-is also stores an ERR_PTR in thermal->cooling
+alongside a populated thermal->thermal_max.  In addition, dev_err_probe()
+is intended for errors propagated out of probe(), and wave6_vpu_probe()
+already logs a second dev_err() on failure.
+
+[ ... ]
+
+> diff --git a/drivers/media/platform/chips-media/wave6/wave6-vpu.c b/drive=
+rs/media/platform/chips-media/wave6/wave6-vpu.c
+> index 42b14772bcb49..7666e8dfa12d7 100644
+> --- a/drivers/media/platform/chips-media/wave6/wave6-vpu.c
+> +++ b/drivers/media/platform/chips-media/wave6/wave6-vpu.c
+
+[ ... ]
+
+> @@ -691,6 +706,13 @@ static int wave6_vpu_probe(struct platform_device *p=
+dev)
 >  		}
->=20
->  		return IRQ_HANDLED;
-
-The lock is not freed here.
-
 >  	}
-> +	spin_unlock_irqrestore(&fep->tmreg_lock, flags);
->=20
->  	return IRQ_NONE;
->  }
-> --
-> 2.34.1
+> =20
+> +	vpu->thermal.dev =3D wave6_vpu_get_performance_dev(vpu);
+> +	if (vpu->thermal.dev) {
+> +		ret =3D wave6_vpu_cooling_init(vpu->dev, &vpu->thermal);
+> +		if (ret)
+> +			dev_err(&pdev->dev, "failed to initialize thermal cooling, %d\n", ret=
+);
+> +	}
 
+[Severity: Low]
+Should wave6_vpu_cooling_init() be gated on CONFIG_THERMAL_OF and
+CONFIG_PM_OPP?
+
+VIDEO_WAVE6_VPU in Kconfig does not depend on THERMAL_OF or PM_OPP.  With
+CONFIG_PM_OPP=3Dy and CONFIG_THERMAL_OF=3Dn, wave6_vpu_cooling_init() alloc=
+ates
+level_table and hits the -ENODEV stub, logging two errors on every boot and
+retaining the unused allocation.
+
+When CONFIG_PM_OPP=3Dn (or when optional #cooling-cells or OPP entries are
+absent), dev_pm_opp_get_opp_count() returns 0 and logs the same pair of
+errors on every probe.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796632836.gi=
+t.nas.chung@chipsnmedia.com?part=3D9
