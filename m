@@ -1,97 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796728355;
-	b=kwkogiPuYcoyE58uV4FJGPxNSKI4S2xoiZV7EHNW4Hxml6w0d2juyqDeIuFkg/JpkZ9l
-	 nuODAF+z331gmuKggc+vWdJxWqkT8AX5vzrdHfqr3nWbWBRX1XzduqIC+Ie7oWV+tSfDK
-	 C0wlki+XrT3aedgOFuRN307vdaybdxtgzbDPdss0ilwSc+ISrCCerKcyHb6PeMrwDnJNU
-	 YKGw64g8qLaSVMwfcx6sLfpj+57lj3GiAW+W0uQ1wz2xVx0+qLEKs2xTwVQl6x46T5XKN
-	 yGVCl87tD6zl+JjzFPuJp3odkLEUfhUFE+2BESRFC21ImtR/CRwFPrfpC7PZNgfsw4g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796728355;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796728433;
+	b=YFoZEZFRwblzXO2U9yKaefBLEnekGxEJmAdv1VrLf0WsE03knapn0yk7K++MbZwH6xZH
+	 YiM3y/iUzESnncLkkN+38fHk56mfLYF7igmTJJ/+NNfqZYZPIRxVGQCRRbKKHCpD3mUeO
+	 DwcZFWmd790hcMZ7o2stGLYLUsjq6jNzDvlwC+iEW8kSJvDpcFdXJqyPwJSEhccjl0n7B
+	 3pRZgcDG1agY1EkJiEBICqBhA0FI5H0goH2M+8Vg8BYekLxxmLAPRMygZmUOyytv9dOPn
+	 ggkjMqVwg2hf3SOJswg1zuAtExnmcUD7C6w6bA3PSOtZU+cBPMbfHsX+QjOw9A55rSw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796728433;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=CkjZPWw+mlvJ5WT58bR2x4qJjNMUv5iOdpEPvHHjDIM=;
-	b=IBSBy+/N2iW2f91F0DdDzRv0EfD+5ipiQoLiWIP0sdGfg4IxXWlBWViYN3ipAXpuU7au
-	 CxowL5eTCbiJC9CFoMO2ZMYP0VCJ/MeZsvBSld19XsCDxa6cM8DNwCCyVAojxY/w+Orj9
-	 vQVjfYTYLiKq7Z/dfol/wYNfsMwvxZ0Z46as98PTNUKVwkSUpFBlYtosqDBzAojbpgPoo
-	 xxQyqCu9WJGVv2er1BTctwQwuwINRLXXcm6d39ns/eZZoiB2E6nuM28Hlv4g5YvDw7O+A
-	 YyUVVES8tbS5dRNTZumm864QxiDEwt9nxYsuoZbJtzh/p56vrSsl/ep46Glj5NRzHrA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=EGA6HXxO4vm1XSnu5JnlILIapx0/LTD6qxlJdnHTJsM=;
+	b=OsDV350ZACA2dDVf7+jxo+Uxu8bBPOVOF69/jRLCvjYwNKDbKVTnI7cUj/dQd3ww+0YK
+	 FliQbaNWPd24xRAnAWViYhpwmCkd3cYROl75YBC9dHOKwKjfu4p3sv85LPC2cF81lQc/u
+	 Hqxei/BQXrL0Webz5K6aojWKVwiCaAmnwMxXr1KMfHEdtnlu/m1OnMec0khYbZk4/DSVH
+	 zlHuzurypJrtQMqDH8MTxgs+SZJ8J2eAqMQazGHaHseimt3ZVyK5+PQIC2E9/Lye50pFH
+	 qFIUEhXQtCNHnqNE9Z2+wRraPteK3V19XrWMv1d5/QrcRf4htDSdj7+qFyKAmlMPIFg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HW0RTwJu;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WEgTv6v6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.54
+Received: from mail-lf1-f54.google.com (mail-lf1-f54.google.com [209.85.167.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6595606A336
-	for <imx@lists.linux.dev>; Tue,  8 Dec 2026 11:12:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6595606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E05A1606A68A
+	for <imx@lists.linux.dev>; Tue,  8 Dec 2026 11:13:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E05A1606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HW0RTwJu
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-386c336eab8so889593eec.0
-        for <imx@lists.linux.dev>; Tue, 08 Dec 2026 03:12:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WEgTv6v6
+Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c3a2d1c96dso984333e87.2
+        for <imx@lists.linux.dev>; Tue, 08 Dec 2026 03:13:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796728431; cv=none;
+        d=google.com; s=arc-20260327;
+        b=cxI0o9m24TRi8U6a0/egahaCn6pXERqN7vpncV+dkVenZlegYGFH8Bm7vT+a+naTNR
+         W0Imbs9gBysuO3OWtAxddKc8zsClwq6NPWYKkXOJDcC4uiXAujjZEu7gV5HCr3AIJx05
+         TaY/HBp8vMkxQ7rA4BfH+Lbm+dUpwDpPadrdyfOE3KxlsUeS9kVkE4udQnHlFlUUna7/
+         N8ko+WTzhkNTZbk9zoAv2yZOqanpphUth6dizdn3R3kOUN8ZjVYuKeEO60iwkH/knIM1
+         6LncQcwwBP9Z8dVCatwkNY7jH5HK+xVRlK/gh2pIX3yFbC8i5++4mExL4CU0nwKAvIqm
+         0FNA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=EGA6HXxO4vm1XSnu5JnlILIapx0/LTD6qxlJdnHTJsM=;
+        fh=KPRNVfUDZivDVu+N3oOS/No2/LoHEmqQmnWnn6RimTY=;
+        b=WSOdcfyZA7dVmTaQEmwB+eYgFOezb//LWqzqtZMjxcul/DKmXQ29jCqc1luYC8Ke1J
+         nfGYKc7MMxRk34x0DqS+azknJqkPKfISALVyvXwZWlz94XuWGZFPeASz5OC9HBpLRSPp
+         e5dvFpR/WfhmiDUqDbpXIio4SRMRZPEdmfHrLbUt5aaPFdzalHGUecnRn2EVCJor5pDp
+         RFveLK/c8BOrUpXQe4ppj3EI+A/zyJO16J8rAnSkrPVMeeGBV+VyxFc9NJNtJ29/4Oug
+         RM7wKGhMsARYdy5ATySRr24iypglFnuOPYbDfKiGnRG2QBmQnUQnIgoe0J+UhQFk7C6+
+         Ls3g==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796728354; x=1797333154; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CkjZPWw+mlvJ5WT58bR2x4qJjNMUv5iOdpEPvHHjDIM=;
-        b=HW0RTwJusAZQlDonJlbciqgFCKE6ayd8/Ta8txsGdMs9uNnb5V7GpeYV7R/jdHX40I
-         4Nd8AEdiqVNfM7+JL3B9bSsVWVR27x8/fA03oufu08lMku4M2/U+e7QhOf2N3RiJmgfd
-         FQKPN9Uh4vlkwOSA7S5XDT4riDeBRhChLNY89Q5DO/+o97nIqoEIHRqLbu/hmGUznzBa
-         dCx5N558oWswIWa3z1t9zGYTlKYcrcwKqJYAYw0DzyfFgj3Y833FuwFz2mt1tMAm+po+
-         ojDGs4RuPaA0rNZdpmMzqeceNQ0QvuDgbNfV9p9nwLI2jsp3GEpng9/LGuZE1+Y15ll2
-         h7Sg==
+        d=gmail.com; s=20260707; t=1796728431; x=1797333231; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=EGA6HXxO4vm1XSnu5JnlILIapx0/LTD6qxlJdnHTJsM=;
+        b=WEgTv6v6ubwhyuozU7neJbAsZRB8Uj/LMCw5tnA0HMNWxXSLw2UoLPVZ6mVWBCDrhj
+         uySxBjwC6HSWhiTzk6DjN6x10h68LluG+OOA+mZEYbEpHoTauJODFHBGlptiajK4BptJ
+         lWFE4gfHIWcQA8DmKJvE4lfTbmlASvnSxGuOElRRFAeOc10yKd22KcoCj0RMU+uW8jvI
+         9KKEkxXjYY4QhwjEUx/SLcdzto3KIqhmdv6m2PemDM1cMTfwtDN+rqZ0s+hEI0k+JWZE
+         l6snbJz3OTllas/KF3HyPO8fvry3RwGrrsdhqND+gNUzJNZmuF1Nr3rHEwkSP0xNwxxK
+         mqmQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796728354; x=1797333154;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CkjZPWw+mlvJ5WT58bR2x4qJjNMUv5iOdpEPvHHjDIM=;
-        b=cg3wxVQBhLtWKBrjMCq4IglWV5bFbjLHEz7Xzt1rBNKhKZJp0sEUP7IW6VNBGlKZ8H
-         GPBfziLlL54eRX5BqH02XgTGQXh90PBrh0cEsebICzMpgTnMiiNQ+pnM0wPmZDChIlHd
-         bh+iP2BOqJjWfd6k8ZAlHkMTp2HwB3jIPrY13756hF863E+4KKlpzexfbr3mcBMsavQP
-         ODxZRmDLVQVysP10BjxkfexzKWSbZu2RZetlk9Rovp4unmA0v5NWKrFCnybA+zX0r6ZZ
-         4K0dm3wUvGHkHA0QdlQhs/hdGdsScbl/L/nPXoCizEgy1lsrugvE6PlfhjgFgaiq0qgm
-         UcvQ==
-X-Forwarded-Encrypted: i=1; AL+hErFcwFz8AmutRofFXAMh5clcZPzGeX+cuaLOK/DJ3+/O9ZWcFp/9LpHw/sCDZVnsnWmS+Ws=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEcWR7YrLMUyHe2seenLok+yB+bFk0ZD/4HixahyNkjVmVn78oQ
-	aNsT1GhRuVb2EIfGRmoSmt60EfvvtyG83Li/hqVpbZJ308KHEPnBf+sTQPizsw==
-X-Gm-Gg: AZFdTZcrLPiWBLdtohRVtHOwQzeSV8MKuGjBWAnjQAoNB/u8zY2Q4tkWxlJ37SAt3JO
-	9aRG1CCbPu2TFS4+2MbklOTB2T0+tj8UiCdTCayWjhNgU7reyvhEM1FIzRcLjWC+PUe96u0fgo3
-	QKSanczkMDJhbhmvmqMKLH9bDqAoA+LPX6YQGTsxa/2tQQvlemUChd21/PUXygQIUYJz7V+FpDg
-	2Mj83HNItYUwNcdPIIkmtVdSeq0sB772n50s4Ep7+4OKGpTWApCCd/kTmCX1if+yx44/hMm8NEF
-	e/UpfNRKdbPZLh0o8b32PvnQd0QDLmwQ0yhoX6snawZ71wfsDxpbdI27YgCbWYPbD21uSY5bjqf
-	iHLlIHuhF0I30OewKUC4MrhJSw+vt0RM/1b8no2cYv/NTOv0e9LIGhLKVEugQw8Ns/6dDPe5vJN
-	FQDVwRl6RPnPN3ZyMxg8/b4upg5GBTfeZkB8aPvC2hEB/5FawJrRNFGbWmz3iMJjCUEjj37lQO/
-	G4DAXfsdR/GJJZKCCaeTpOhGz/EVzPdchEkgR8nD7BusukMt8ZKf3QlSqb3zBtuqwTY5Z0ZH5iF
-	3XO0PuJGfeHGz/n7K9q8BGyqeWLhgDld0j1toPWcrN/LnofCzOV9IFlAE979YNunkfwI6l97zSN
-	11ojNF1/dMxo4OQZm8bPzO2+yCKoTFUT2HkwzO8Q3hBtd
-X-Received: by 2002:a05:7301:7509:b0:386:ebd4:c0e4 with SMTP id 5a478bee46e88-389abfe45cemr2409826eec.16.1796728353579;
-        Tue, 08 Dec 2026 03:12:33 -0800 (PST)
-Received: from fabio-X870-EAGLE-WIFI7.tail2bb604.ts.net ([2804:1b3:a800:6177:222d:bdaf:9fa3:36fe])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38751f0f658sm59450984eec.0.2026.12.08.03.12.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 03:12:33 -0800 (PST)
-From: Fabio Estevam <festevam@gmail.com>
-To: Frank.Li@nxp.com
-Cc: robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	bisson.gary@gmail.com,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	Fabio Estevam <festevam@gmail.com>
-Subject: [PATCH v2] ARM: dts: imx6qdl-sabrelite: Remove undocumented 'gp-gpios'
-Date: Tue,  8 Dec 2026 08:12:24 -0300
-Message-ID: <20261208111224.7630-1-festevam@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1796728431; x=1797333231;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EGA6HXxO4vm1XSnu5JnlILIapx0/LTD6qxlJdnHTJsM=;
+        b=Lg6mKhKjeYuTwB0aQvQFdhWPMlw54BlGTfIPAmBlCEFo+Xl3axZs9x4R4+OU63CnTA
+         a2PYObxkPqWKK22YfiZmklSWVo9Nq2kv++ySwHby4k3OCN2eBhEG1cG/ps9tvydptq3d
+         edVT0yamI1oxMRMd9AOEQmytZRI8+5QYVeYk2f8PcyqVDWqAJMfeF34WxBfkSxFWYLED
+         Rau7Cmshd/RvblNphz1G5UGTWDa7CRkImn8VlPPeO3CJducAUc88kykb0XXwuN/KxXXA
+         TkTG0iGhoUuejufAoXNTBniNubTzyxF2+V7vTQJjG2/5AYUW0JXyjn4cs+68WFemUegl
+         mpKA==
+X-Forwarded-Encrypted: i=1; AL+hErF/ZtoOyutIAZa6zhyC/HyyQehzFkGnpupcIx+s0jX/HHg2barMnN3ptJWmNy65aK/xXNs=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEuVNcQVI6if3L1BOxX4g0sGaRbocZ/4uwiBee2+eMaeGPrtUKr
+	WIqSNtxNL6n+NdfYhqLep1htg15gZWRl3nzV+haYkF7HU6lCdn4GlViKSQ7lJD3vLKIUi1I0DKs
+	rSklqrUN1KKmcbEbMrB0bqFlyh8TaCsk=
+X-Gm-Gg: AZFdTZerYsOcOEjIuRVwYO9sWoiusnzcl3yfGyZTviM06wnr5IQC9PlCqzkCN3eGbkE
+	BlbCFOgtXKaj4GnlLkB+qwt2pVFvStixWGKDmZ7yNK2qS/UVDCimMfaLndPyxFoDR9HJWyvfY7x
+	lhzkfjnMaLaG6nlv1CPJ+E4M2ffTJPfuYRcQ1/sNnoK96QOJVH720DIx6WMVhETsZGyJ2Co0Bpl
+	AHHHEJ9wNMS0ArWN2sPW/GPRpZ0k34Er6ybNKH6lBmEv8V22ZJjjZMOUkyRxyaDuwQ4sjsrQbEo
+	+ervfd1n8e2uzapzE5FfM8aJe03IdRQgZRe5rg0p9f3qt+vLGDysI2ElBsfl1CdsOePdCvXwPrn
+	qZjAcERv8t66YNKXHeUke8bCcsPdToMDxzAufk7jZh0IBYR1dLVFOt9tRAbnb8Q9v56m3pG1bAH
+	2FO5Bybe5mNJgwKyCcEXaIJN2VBQ==
+X-Received: by 2002:a05:6512:1095:b0:5c1:ace3:131a with SMTP id
+ 2adb3069b0e04-5c3861efdffmr3031228e87.48.1796728430757; Tue, 08 Dec 2026
+ 03:13:50 -0800 (PST)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -101,38 +105,36 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261207193010.158276-1-festevam@gmail.com> <axcRKv8CICV28Zgz@SMW015318>
+ <CAOMZO5Bk1+kgr3Kfn=oeJMHC=QqLYRqvL9vq0yX0LLMd+zSBxg@mail.gmail.com> <axfMG-xfzK9O_ePQ@owl5>
+In-Reply-To: <axfMG-xfzK9O_ePQ@owl5>
+From: Fabio Estevam <festevam@gmail.com>
+Date: Tue, 8 Dec 2026 08:13:39 -0300
+X-Gm-Features: Aa3M54rbIc7s33PColT_fm-I03wEk5qIqG7rTAu_J1DJOithUJvSseCZIdJtdiU
+Message-ID: <CAOMZO5CyjSbzF8fS2BwKBUT4K0wyP-17qeV2qEcmTeGNtAWStQ@mail.gmail.com>
+Subject: Re: [PATCH] ARM: dts: imx6qdl-sabrelite: Remove undocumented 'gp-gpios'
+To: Gary Bisson <bisson.gary@gmail.com>
+Cc: Frank Li <Frank.li@oss.nxp.com>, Eric Nelson <eric@nelint.com>, Frank.Li@nxp.com, 
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	devicetree@vger.kernel.org, imx@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The 'gp-gpios' property is not document in ovti,ov5642.yaml.
+Hi Gary,
 
-As clarified by Gary Bisson, GPIO1_IO16 is connected via pin 33 of
-the J5 connector to pin 1 of the KLT JAL-OV5642 V2.0 camera module,
-which is the strobe signal.
+On Tue, Dec 8, 2026 at 6:21=E2=80=AFAM Gary Bisson <bisson.gary@gmail.com> =
+wrote:
 
-Neither the driver nor the firmware supports the strobe signal.
+> The camera module was a KLT JAL-OV5642 V2.0 module, with a daugher board
+> adapting from J5 to the KLT connector. That J5-33 is actually going to
+> pin1 of the module.
+>
+> According to the module pinout, this is the strobe signal, which is why
+> it can be removed as neither the driver nor the firmware support it.
 
-Remove it to avoid the following dt-schema warning:
+Thanks for the clarification.
 
-'gp-gpios' does not match any of the regexes: '^pinctrl-[0-9]+$'
+I have sent v2 with your explanation and Acked-by.
 
-Signed-off-by: Fabio Estevam <festevam@gmail.com>
-Acked-by: Gary Bisson <bisson.gary@gmail.com>
----
- arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi b/arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi
-index 308db8af7371..a94428e3c25f 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi
-+++ b/arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi
-@@ -366,7 +366,6 @@ ov5642: camera@42 {
- 		reg = <0x42>;
- 		reset-gpios = <&gpio1 8 GPIO_ACTIVE_LOW>;
- 		powerdown-gpios = <&gpio1 6 GPIO_ACTIVE_HIGH>;
--		gp-gpios = <&gpio1 16 GPIO_ACTIVE_HIGH>;
- 		status = "disabled";
- 
- 		port {
--- 
-2.43.0
-
+Thanks
