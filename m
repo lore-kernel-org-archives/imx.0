@@ -1,17 +1,17 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.9
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.43.104
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796690008;
-	b=DJs6z6SuLCJFlJ9/vF9bG4TSqda2tK0WpBYjncxikC7bCGE+RjClJxqMD5leEhrx26Wy
-	 u4baQ2JebaPMJwNkphx5uCeTe3oYWpaCVoqs2QzStItZoe8XSiswlPsk1vZUYvOuGUdlN
-	 s//Ue6VwMVdXCZa8RSePu7Tp0WtFd1jCQtJyx5AuxJFhQ5Yb4fztv58AgW3puMCh49NHz
-	 vJ8cS9eCcEO7u8krR/f9TKj2bc8erOaXHpoZBCPs6x+PS/ITAJEgGxmmNdnLErqjxP629
-	 0DIJIXmQ7Z7Y/WDDtWbVj/NeiOUPjToksPjzSdg0/+CjcG82/3erdUwN/kcnjA+VnhQ==
+	t=1796690629;
+	b=hJhYQ5fX9wD6Iq3c/gUarjxvmOc5VC9cf8muU6/XYqa2DuxnrqPOgz8XFIqD1OUwC5SP
+	 d9Zwiln2elGKTfZxQFBecSmouK6AamHzlNcw+zKV0wAF92RW5lQMpUOSV2hweqnyd3BFK
+	 rVB1UOi9v8qNvYCaHy7mRxg4FfYJ8OiAzi8CpX/uDB8HX+F5MGlvFE5ac5R9BrVzK0BM7
+	 ODP/H6jbaiEold9R5w9IAnu8H/0lI4ZB/fi/tIMHWUn5n6YtRWei0e3F0YeErISJAFEJJ
+	 1HSaM0/tPYbNGcPKMJ0YaonZ7kexD5sgjNMg6IQqxBCcE0Qr8aDMBDSfy+v88pbjDww==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796690008;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796690629;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
 	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
 	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
@@ -24,117 +24,87 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=goL7+cFXgsFXyZhizhx7Gu3wjHPEl2wUJsY59wOMSIU=;
-	b=fSwl8ygTaR1JSpLsQiecHZZlkxjdR4PawR/hEII3Trr06Bdbq+F+7qIbg1mlzv5GsuRV
-	 QmcDRMXFkflU6SkbUg4BjeS4FXO5Y9TJHAEKAKBmAjrOkJgO4e7CJCi+3q4M9kRDg18HF
-	 +ob9dzvskJsXGruQeRVyBMCgOO06tbJ/kCt34uyygDamrGyVBoTthdZxhEMT537zQy8k3
-	 IQtQCCiigJJ6ZHEFQFRtRrUTJL09LqyyZIsrOia1zAfg5slRCkRqLa6Zzpj+ygzI50VVP
-	 trJlnLVzjZ1jS5RVqqFOZ41epcUGDiK+T64ba2HV+dD2GJ8/JGtRUuOPSYo/qRUTviQ==
+	bh=MkAn6jg5O0PcwwTFLdzbiuvkZ9w3GPgvwfvZJQB3x9g=;
+	b=gGykOWmSTOoA99EvI3pvvjjfN1jEUTSxjgAAT76quM4ydzo50EoJKOYfEQozzV4LaTSL
+	 WR31Uh0mjUuEBa+MT81NU3k1ZLqYtWn2PX2M5eY7Ug10c/FNyuvKubGqq+ORsRXBUQ7Rl
+	 Jri7angxLjoGKyP1dpCnIk+V4eHM5eMtjTbHeBDzH3K8KgxqSrJhvKRgJoOkr2LxfZ6XX
+	 eQ9BrrQJRiHqzRqmJZs+07DoTV//yiMLG0r9OmGndlpqfcTm1u2jD4OTTsvarQSBKy2YI
+	 rQ55ZVtl7XI3K++EQap+BCPKEWRjSIolrHzzxZwwU+quN5Lwy4fw0ziH3G+IEzd1LQw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=GUg8Kl+L;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.9
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013009.outbound.protection.outlook.com [52.101.83.9])
+	dmarc=pass header.from=chipsnmedia.com;
+	spf=fail smtp.mailfrom=chipsnmedia.com;
+	dkim=pass header.d=chipsnmedia.com header.i=@chipsnmedia.com header.a=rsa-sha256 header.s=selector2 header.b=Xw7TZOll;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.43.104
+Received: from SEVP216CU002.outbound.protection.outlook.com (mail-koreacentralazon11022104.outbound.protection.outlook.com [40.107.43.104])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 628C4606A69E;
-	Tue,  8 Dec 2026 00:33:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 628C4606A69E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C512E606A31D
+	for <imx@lists.linux.dev>; Tue,  8 Dec 2026 00:43:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C512E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chipsnmedia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=chipsnmedia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=GUg8Kl+L
+	dkim=pass (2048-bit key, unprotected) header.d=chipsnmedia.com header.i=@chipsnmedia.com header.a=rsa-sha256 header.s=selector2 header.b=Xw7TZOll
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=V8HG2yek5xyz1EolHzzxmgd7OY3Xyd/Jcf34ouiCvXbta3E/CLW9qj8ZXn6UYhKrwFBdzvUvbO6/TO67rerX5PG08BYGgr1dZv/lYWarQ1dRjXWqrxKbFQnaMfO7QuMuUixUNdIGe3DKc1oadtr6M+urQzdw1xoiAkILS+3E2WHnziMNqrH9HZGT8B0wSgNu6fOYXynNfpPnR2jAeCKgSbLKOerxliwV2l21c+zhiyTPedhQn0aXlt3p4fxXZJiKejXYLrWYeZX5Rn8nMKgpFlsI79oNl8Ll3dIsuHetwmBsUvimmLvSrENu7z+1wgi0p1XhPEtkqCUafqItLlyoUw==
+ b=i5V/zpEGwV3u03EjqSD0Lj5+5ICtM8u/Hr67svoxl/bvWDcedZyQJjOWCmHyFrfG6xd0AL1VsCbXcsrBnOelgABjKs4ojkLzB0CBY9/hon+aaM4pp9IQVZSESAgg810I73ARpjnTSl9GNqW9UlafQMYhbSrmL6P4tE3k7Yv4wEmhxYTBPP3gTvl4Ljdr/Ky4L1JNRFMqSGx7JJ2dWTc9Ath4wniN8OvtpXga5pPKCmUhPqpD979F4/NTvyqmYxiyUMYd6VCEl8Io+RRhAIGzXwC9og6pI4TB0e/g1qGCXIcVwqI1a8C9kguIiD3nZHolqVIM6rQ+0KpX8v3ni2iXNw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=goL7+cFXgsFXyZhizhx7Gu3wjHPEl2wUJsY59wOMSIU=;
- b=k6OxskJng5+KkzzPemEUYroP/mYrh7np8TVxF5XJexxKIu0Rq5/xIy2C2gPlqv0jCrO9A/uwTbUZXgWYjplavd5r9Imd3vlt1nARHtnWetfsDc7291NwW6+99fsY7z0chp79B6ZsrCYC/KLfiGfVuJDKLGqHix+ZPMABemZNgxtLAvcC4yAyKcA/9/cdPJyr93KnginoUuVbd0uU3Dvkbi0QWGC77ldsbn/0hcDoKtEdJMPTS+ugFMBVtsOZkUr2dZ3JQjEUzOLv6/tn+Hb1hqlvTvk+KUJSQSC7BOOaKGciEdmD1eFYiWrRifMn7fCaOiz2iaqZ+BCSm77UAR8/4w==
+ bh=MkAn6jg5O0PcwwTFLdzbiuvkZ9w3GPgvwfvZJQB3x9g=;
+ b=Pmr19zKUo126UWgRIlgDfzjXTCf5wSE5/1LmXkmZC2+zOwIt0EnE0ONTLEz8IkKl7IuympE8elWW/vPqbQGlDz2rTnbCPJ2Gj8dFPnkEDhd9JVbzYvJ5e70mGF7eUy4VHk/NgwocgKHO8yG48xPyhgA4011fBzJAkk3u5KQ6RCn7IKAvhnwiM/RGbX2OM/cOcMXB68zeRQWbUqV9UL47zWpEo3VAWp60Jn4TeVE4nwyLKO+JBAwvf1mFhOfuOT6oinDdfPueubOKAPSqIR8mf4UAJme6nh4sqKj1YeXE2AwMJFzQmrIpZTODzxH6CPMK9+9g4p2zacJ/09/tEEg3qA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
+ smtp.mailfrom=chipsnmedia.com; dmarc=pass action=none
+ header.from=chipsnmedia.com; dkim=pass header.d=chipsnmedia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=chipsnmedia.com;
+ s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=goL7+cFXgsFXyZhizhx7Gu3wjHPEl2wUJsY59wOMSIU=;
- b=GUg8Kl+Lx0i2hF9F6JjyUvutHbws/rtHgxRhB3UA6nNRgXFbPaKuI47WvDqjSKPHz8tnYp6fKw/cnerlfMTTUwh/iD8twDM6oWmODZ88jQfiRfQJdTpievaO/Amwzw4dMWFW0S5cFlgA8KZ6VwDtU6tBZIv4CyQaXRe5andip8BX4nqzZ65ls/CMrix/aWMlZ9GpPL3njGXViBnckS9hpcgbGFInkwZHNKOcrcTc1Wg7KpL2AbZt/8YmWQgPWvhE3g6ZZP0BxzcDBr9b1HVvcjnPfqEJUdajiwL32XVEcaKUIIPMl2++7nba4zCkmkEJ3zZucjjbbHWAgpNX13cfGQ==
+ bh=MkAn6jg5O0PcwwTFLdzbiuvkZ9w3GPgvwfvZJQB3x9g=;
+ b=Xw7TZOllkUK3l09MgJKu2Mg3NAlNMGl3ZJQjCWySnAFyJI5dm4Z18kVBMH5NZCOPYFulTFj2bU8+qeF3Js/O8DaB2xaHn+5yT0ie2apOGUdWFiWR5CJmJ/A9aWZ3OznTnHgGNQ1KYAcmEkUbbEymFnWgWPI5my3ucVZ6LVVmAugB+mQISGATjc5Rro/4DRH8cQesxrzdmhR26uLYcEUOu2TSJ5oQr6YfEGfTDexiYQQxokycjjs16/RASi3hU62s2LWm/Gv+1BYze1NqfuW4ZzZvC7xNq35xKunxohrIyc6+/IgiRtjtk9f1zgholt01O5oIwUcbBalsVZxltMo3Bg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from AM8PR04MB7874.eurprd04.prod.outlook.com (2603:10a6:20b:24d::9)
- by PA4PR04MB9223.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
- 00:33:12 +0000
-Received: from AM8PR04MB7874.eurprd04.prod.outlook.com
- ([fe80::ac38:1699:6f18:c5d9]) by AM8PR04MB7874.eurprd04.prod.outlook.com
- ([fe80::ac38:1699:6f18:c5d9%5]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 00:33:12 +0000
-Date: Tue, 8 Dec 2026 08:38:26 +0800
-From: Peng Fan <peng.fan@oss.nxp.com>
-To: Konrad Dybcio <konradybcio@kernel.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
-	Ryan Chen <ryan_chen@aspeedtech.com>, Joel Stanley <joel@jms.id.au>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
-	Tan Siewert <tan.siewert@9elements.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	Taichi Sugaya <sugaya.taichi@socionext.com>,
-	Takao Orito <orito.takao@socionext.com>,
-	Duje =?utf-8?Q?Mihanovi=C4=87?= <duje@dujemihanovic.xyz>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Gregory Clement <gregory.clement@bootlin.com>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>,
-	Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>,
-	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
+ header.d=none;dmarc=none action=none header.from=chipsnmedia.com;
+Received: from SL2P216MB2441.KORP216.PROD.OUTLOOK.COM (2603:1096:101:1b9::8)
+ by SE2P216MB2851.KORP216.PROD.OUTLOOK.COM (2603:1096:101:28e::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
+ 2026 00:43:44 +0000
+Received: from SL2P216MB2441.KORP216.PROD.OUTLOOK.COM
+ ([fe80::f234:3bc6:9197:8232]) by SL2P216MB2441.KORP216.PROD.OUTLOOK.COM
+ ([fe80::f234:3bc6:9197:8232%6]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 00:43:44 +0000
+From: Nas Chung <nas.chung@chipsnmedia.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>
+Cc: linux-media@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
 	Fabio Estevam <festevam@gmail.com>,
-	Santosh Shilimkar <ssantosh@kernel.org>,
-	Martin Tuma <martin.tuma@digiteqautomotive.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Lee Jones <lee@kernel.org>, Jiawen Wu <jiawenwu@trustnetic.com>,
-	Mengyuan Lou <mengyuanlou@net-swift.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>,
-	Chanwoo Choi <cw00.choi@samsung.com>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>, Nishanth Menon <nm@ti.com>,
-	linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org,
-	linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
-	imx@lists.linux.dev, linux-media@vger.kernel.org,
-	mfd@lists.linux.dev, netdev@vger.kernel.org,
-	linux-gpio@vger.kernel.org, linux-tegra@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org,
-	linux-samsung-soc@vger.kernel.org,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: [PATCH RFT 11/19] clk: imx: Pass struct device * in clock
- registration
-Message-ID: <axdRgpptABbVUdj9@shlinux89>
-References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
- <20261207-topic-clk_chore_nulldev-v1-11-c6e928b44ea4@oss.qualcomm.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-11-c6e928b44ea4@oss.qualcomm.com>
-X-ClientProxiedBy: SI2PR02CA0016.apcprd02.prod.outlook.com
- (2603:1096:4:194::9) To AM8PR04MB7874.eurprd04.prod.outlook.com
- (2603:10a6:20b:24d::9)
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	Ming Qian <ming.qian@oss.nxp.com>,
+	Marek Vasut <marek.vasut@mailbox.org>,
+	Jackson Lee <jackson.lee@chipsnmedia.com>,
+	lafley.kim@chipsnmedia.com,
+	Nas Chung <nas.chung@chipsnmedia.com>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: [PATCH v9 01/11] dt-bindings: media: nxp: Add Wave6 video codec device
+Date: Tue,  8 Dec 2026 09:43:13 +0900
+Message-ID: <1ccea15272f1e5ea8dee41339dba205d5633b741.1796632836.git.nas.chung@chipsnmedia.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1796632836.git.nas.chung@chipsnmedia.com>
+References: <cover.1796632836.git.nas.chung@chipsnmedia.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SEWP216CA0139.KORP216.PROD.OUTLOOK.COM
+ (2603:1096:101:2c0::7) To SL2P216MB2441.KORP216.PROD.OUTLOOK.COM
+ (2603:1096:101:1b9::8)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -144,87 +114,269 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM8PR04MB7874:EE_|PA4PR04MB9223:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: cc3c2b05-94bf-4ee7-9c68-94cd3d77d7de
-request-id: 1ab3242d-bcb3-41d7-973d-08df54c2d752
-X-MS-Office365-Filtering-Correlation-Id: 1ab3242d-bcb3-41d7-973d-08df54c2d752
+X-MS-TrafficTypeDiagnostic: SL2P216MB2441:EE_|SE2P216MB2851:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9cd46d36-aca4-46e0-80bc-08df54c44faf
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|23010399003|19092799006|376014|7416014|22082099003|18002099003|10067099003|56012099006|261102123227099003|261021121427099003|261009223027099003|11063799006|4143699003|6133799003;
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|52116014|38350700014|10067099003|261102123227099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261022075727099003|261021121427099003|261009223027099003|22082099003|18002099003|6133799003|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	tsQKbeAvWSgjwSzu0F/SOCXSn3IzQClFdHOIng4EWgGdzVjuUV+hDNmgZ5YJPAPEQSUfupIwED/bQNxsKNQ3YTNWQX03JUut71MAuRtgWVZhb1fSQeDfOxXVhmrzBp5MwBHqCmgknnwSWAgtS++M3UcBe1ieboyexF7yuDoBniyHjSwocrl5lfrmzqFQBJgPuimvHYi9iMCuG6Bcx/XGnvlJLOU5ztA28MfSA3er9HLi2FVxBzzC+B92zZvSiOymNukiCsVfgAnDYuHeMTBYXEi+DCkmdPJcgZH/KbC8aoMubCS+hyQCbuialT7HQMWqHaPPlrWehCuJ220z37e6RJJec115Z59TrxV4pMHTWu8l60fCA/DMxvKOTJ7v7D31rXVSks3N2F0GoPvkfyHCrpi0EzE1XqqbuHjP0JrHW4b2TYcRZh1LWn0bxzeyMphwT4pQDMPscFcBN6UmzHr/+FfwZElZtBLht/yGoOLmcuuaGD6hb8l96/7M0X2zaE4164vUWocP6HLwbxTMhYDeLWFga+aZRhRMOZlGHnTO/Vr7sCNbCDdsaRucDmyS2pT2R9VaVIvE1yNQT4lT32b2Ld+tbRhOIG3Xj6hCecWNrIHlh7dzfdLB/Q6HRf9NfZKxC7iSfSaPgMr97Hu/wWXKEQ==
+	3gq9PgWB7wLr2sp8mMRPSsf+HDghqD9hx00IqX7lwb6eBwExMPkj2zR+5Vy1wnfURN5wGSzeGeR+XS7BQuZJF/ukDvc+LGoRKoiMRhHQ8pxmPGtoSt2MdoM08YcHJ5jfOlgiO4e0emMdsrTD7uGZYi+/+vnrteuSE5E8A6buz3T4ozIQHELgbP7+BnlRa4ySlWm6twWkBrykFHCBksnNodE8swQxX/3nVTlxz+lPc+RVSm5OmZxGey41LAN1nqvMd0N54YhauXtwFRhcECxPL5xhIQcRCnzrMzA9OBgNtt7iK3VwBJgIHAdBMus6HXK8JJc4YlP4PGHAidzBShdIxS7ZeeFo5o63anRpYK12zfhozmVYe1rc/nXRvoKsJDRwLkV+Y4FmK0xeUxB3bIkqItrXqe9XXdJtCZM/sX4gwrrzL3rXUfkpxk/1yYtOSUvPBq7kdVQYrmIeGv5kkgrHSh6U+Rik/C62n+XS90KxjXfIxtv2qZTp/2qJftVlt8fv9jOc5TSfYZgINbBn8jf2CWK23b8yVD9ELsDoFOcwlM9t+gkS3DKunOGicRkTvagI3rAUKivM2SOsqoyNn4r78f/XUlMVZkzg94VjXmd2UB3Axl8geng3kVTjXEpAR97JCwV8eW7SE/Gd1MhXl9IYT1HXQqq0GI0L0yiJXMvU2aU=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(19092799006)(376014)(7416014)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261009223027099003)(11063799006)(4143699003)(6133799003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SL2P216MB2441.KORP216.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(52116014)(38350700014)(10067099003)(261102123227099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261022075727099003)(261021121427099003)(261009223027099003)(22082099003)(18002099003)(6133799003)(3023799007);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?oGNNH7chYtCjoS4b95lXs3O9elCubD3l/tcmUwbx4JcDTWIM3Lh25QsecI3P?=
- =?us-ascii?Q?nHr49xBvzizfUIfBEhdUBCxuADj2PQe3A5Cg/B2CC2UI1j4gfhBPF7aaKvkx?=
- =?us-ascii?Q?hvm+7jU03JhPjDg8G1425VIBtC2tKlSgHr6QB2YHKgrFRcv3NwzB8wy3vkeg?=
- =?us-ascii?Q?zrvTiCikxkfT+BfYk/G9TPEIyAtIt/HKQx/tHugVuyFeCt/FBQRBNnh0GlYc?=
- =?us-ascii?Q?8GA0NBYlQKfIK0lBB0dXhxvsGPI224ItgXAfHw2mIUDBrYyMtzBlzTbsgQ8g?=
- =?us-ascii?Q?MacX42b/uuG0tLH8pqoGgaCEzqE+Z8M5eH7LL2tRyRMtc6+spNk5mCEFYPMp?=
- =?us-ascii?Q?dFROphrnRpvtF2QcRhBIhFw+iMGLLYvaNFWPkiEhSQbIhE8Rn+kQS8ZVMqAl?=
- =?us-ascii?Q?WhmJ784XWN7qdjpCEpU12lqdu1PWMq9G6a+d/C5euy06cx++GSTypWlLiOK6?=
- =?us-ascii?Q?sFMHlOba/5yR1B2LfhaiiID0PLa9sTAxrOObB9/fsqm2qp4Z+2/miQ3bfUZc?=
- =?us-ascii?Q?1Hjrrpcp7AzWSb5WCqJMGCMCcNLWIm8GCNiaKW31nTKyvT1cWrcTCHx57rZ6?=
- =?us-ascii?Q?A3+JKV8HwUWUMRhQJaEGaLJPlqMXpazqsDJ7WEORclL8kMGxJWPMbp2eh4zi?=
- =?us-ascii?Q?zEXvp5W7vWYGjExPjzDVHUEeQVz5fZY6bOqOVD/XQmqTONgkFbEFIRzicUvH?=
- =?us-ascii?Q?aSXSIkCVeI2EW875up2XA9wX2x94PqtRqpLabQS7Rp+eQK6wyEYpJvLByG16?=
- =?us-ascii?Q?rcaqCMw116mVRh7b1nR3SN//lo9aYb9aTacwsuM02x0RyE426DNPaZGrEsIL?=
- =?us-ascii?Q?ULE6K9eSuUp7qtT6R+nktjYgT5pImQL85d7bSugzjxKrb3E+nIhQU4J5F0Lq?=
- =?us-ascii?Q?eGNaWYbG+5kbVVuniu/tBRw3dl4mBGhRzcZpwmIpi4q7KAKhZUPcClWpRBxk?=
- =?us-ascii?Q?d9KaSvx39mr2fccjgJnnGQqPbpqweT0ZkhWwL8+mAaLnnFx7+uBxbBXnBgwm?=
- =?us-ascii?Q?qkuMg3JuJk0z8Lp56UMoBaYfS5JVZGf+z00f4X3AWz6/xgj3czlnjhTRAQgx?=
- =?us-ascii?Q?UbYf+Po9mbUk5VPlVzz0laAsjW5m6uZlWtrw8BcS2H9hR1qrO+k5t5kB0FSg?=
- =?us-ascii?Q?CpFPMMNT/n+z2oTTSgcRYH5GVo86lChl93NYhlWnvKjKBQFmYDeapfgd/yJ0?=
- =?us-ascii?Q?P4JnmQWNb6esVPikwAA8G1Gyl3ufDdx02EhWC8JMoTY6lI2Nec9qgSSsMIFX?=
- =?us-ascii?Q?/D7DLZXhgGQzf0RbTg86d8xDRyn54DlwPDZm6PAL9NOR94cfUQGKGMxFvdok?=
- =?us-ascii?Q?goZlTjrGFdm/LLWmm7dB/w4HRDtMfM3VFq+RrOmPk71pmpAom/05+dY77PHm?=
- =?us-ascii?Q?AocZMffeIui1/x3LPyACjZYJUecwT6/wEkoY77GXwytkePYdTuW4ks2dPxYE?=
- =?us-ascii?Q?/8S3slMCAF/MuBaFRG6uy9yMo3AhCSev+kPcUWR3GQyICrprnmhv9eCF8yRE?=
- =?us-ascii?Q?8CwpBVcGNq05ECfRV7HnLKJH9/ZKMnrug573sFIIssZVzEXtgm/YoObeP9rB?=
- =?us-ascii?Q?WoI5NZWBCs3LLJuFyEBW/IsuzJA5FLoL+OBqGLToOYYz/PznPLAO0PRzj8lS?=
- =?us-ascii?Q?r8ypPv/npwCo4KjuFKbSPir8qFWWI0tvxyuRdJe7WRDtqaaZ6+RASlbK3/jx?=
- =?us-ascii?Q?CKML9UFBQ5n9MNx+FduIDXKLxT5vbfgyvEvdWooeehNiJ6BKfmy7QnghHQ9c?=
- =?us-ascii?Q?ioUxvQ9u0Lp6iurgEBcsMS1FEfGHpL48VaZGrWEgzCm3yBV1vsCV?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1ab3242d-bcb3-41d7-973d-08df54c2d752
-X-MS-Exchange-CrossTenant-AuthSource: AM8PR04MB7874.eurprd04.prod.outlook.com
+	=?us-ascii?Q?fYxw3j+5yRMS4XPMBzFNo/D0C+2+z/t1/rL3Lh2zrJ9zz4gIZYH4TRZ6Rn5B?=
+ =?us-ascii?Q?3rDi7vDYi7Ma2rCV+T63Ejl/MwN8+k6UEO7KY4XSZD1zV/eEpSpXDb68pO5q?=
+ =?us-ascii?Q?d+bVrZDUSv0sSTQyzD8fHoAiy53ajpyexhLbZdIbFvVsRMJJ8RSFgdLFqfI0?=
+ =?us-ascii?Q?3KNhA5dhKWuWurMF2W+pY/cFLI66K9wNEwMRWs2AiK14mXC7K8dXW6vSjOYO?=
+ =?us-ascii?Q?xKmR0K4CJC6xIioNm63Fds3TSWfORpzPXF/mF7JqvOG4qP/84IOHo3t96ne5?=
+ =?us-ascii?Q?mK7jqe1G4a2GwYT0Yn7YORy07YehWD67cJedJhLUuz+IFQ/RNk+Wn2FdpW6l?=
+ =?us-ascii?Q?AG8q6nX3AQTe9Xj1arO8Q6r4tpvtfHOhJhek5uIFgMtZnA0GQhKGKxMPZ66T?=
+ =?us-ascii?Q?qJjPt+9sGXFHR0bW23Act+XbWlshrOA2oWPwufFfkS2hQT1GTeMh9eJcgJp3?=
+ =?us-ascii?Q?/LTuhewEcHFbSYJKX1VikskmKBzb+I0KBDB8A3mPitNK/g8qayW9wIqDla40?=
+ =?us-ascii?Q?cWEO+oGGvfnXEfXTZhI1TXlvQKXOVZGPJPgJQWM4JoCOEqj6rwrxGxXIGySx?=
+ =?us-ascii?Q?QPo1ZtAjMapWCkG6nbjw4SAvGgOUh5YYaDnQSq2O753oeJ5jMXwWUgiLOSRj?=
+ =?us-ascii?Q?hUGlghl0A1sDQ9+AdVsndWfgyg77MBe/A02cZv7XfkF4Gf5SsRubQmLwu5rF?=
+ =?us-ascii?Q?sB9Bw30BQhpyODYZQ93b8UMdpDaC7c/FvExtUlYpkUgHxrs4KFQcSU5HZxs/?=
+ =?us-ascii?Q?2FXDJhrnuSfPnjmPsXZOHDDyvmSGT6MKpafRPqkVftEjH/Qm7m8uA3ry1EUO?=
+ =?us-ascii?Q?QJjqHV9VMRWK2qIyEJHJlij9kCYctWs3MM+UuiNAS0sBTO2SlGUxThfzSxP1?=
+ =?us-ascii?Q?QTYt8tOV7huMkcjAtbP5q1t6FWvxEyagd4/CgYOxibeZ1rMgiOxQ+OgfZubv?=
+ =?us-ascii?Q?A92Rskq+BxcO0vyp3h5haWy3GK+cjRT0i8Zc42dcZ3c6YZ02PQJMFKG/pGX2?=
+ =?us-ascii?Q?Uc04ZGIVE7l1wMgmo7uDiSjmCvak/LuG27MoS7NO6wel371KMCWuFW4k7Stc?=
+ =?us-ascii?Q?Ij/bAYMD4NS2gRSGKg2SnV7PJUgAQqzQx7PNA/x/cHzFoQT7wQywWf0D0z0j?=
+ =?us-ascii?Q?E19MQcQLnyEF2pLOW1bC70nsk6oOIIwzfgqMoozeycm/em/5KN4qmc/YcMpM?=
+ =?us-ascii?Q?AlMpd1L5rY+8J2BEuqV8731zuEz77QjRuQELpZ/wtnrx4Y1h1DUqiwz790tn?=
+ =?us-ascii?Q?7ULu7UuEIRQEk46v4oLgtsryyMm/LufPnBf32+IMDY6WNgyJdLDdI844uSoq?=
+ =?us-ascii?Q?oATYyWXTs6AFpa/JMP2gyvmv3MvGvil/EpqdwpGxtQP7yMGkQHEYVW33ZptV?=
+ =?us-ascii?Q?vSq7lsc7bkI94f7OfSZFwnAebKr9chggC2JcRExcemA6N5/y3ljeaNtUthZu?=
+ =?us-ascii?Q?upmLBHnlGcJRM9J6yYkirhUM82nYlgwN3G54MLpiIlwvsSUyWqJEc+ISQE0+?=
+ =?us-ascii?Q?s3bxkxa5SJUFlPp5BTGyy9sNLcKUgTI3zPnnH9bQAg9H42JBmG5IxYc0l5os?=
+ =?us-ascii?Q?M6CYvZ7QiREFw6t89BvBgnH2GWg1Tm27VH6Hpnq/smBWMw7KtnJwiit43zH8?=
+ =?us-ascii?Q?i2H58OOL1sxC94SeWyYg7SXVEHaY0BPGBbKdVvu0ay/Fpr/h9sp97LOV2LSq?=
+ =?us-ascii?Q?ijMFoVUZ4/JjsBXZx4SDBDCon6HQyqVB0MfWOvndi6FoxIG2mp9RO/RDlEjG?=
+ =?us-ascii?Q?6k+Ub/lMD8eDgir16wmR2xhOUnK4O+E=3D?=
+X-OriginatorOrg: chipsnmedia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9cd46d36-aca4-46e0-80bc-08df54c44faf
+X-MS-Exchange-CrossTenant-AuthSource: SL2P216MB2441.KORP216.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 00:33:12.4281
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 00:43:43.8712
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-Id: 4d70c8e9-142b-4389-b7f2-fa8a3c68c467
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: CVASnHraYBjfyWIBX0ZV/SzZCRqsQ/YZmOZ38RWPjU82tnW25pdDTwbCU8kd5CVifKI//3pL1uFT2rqb0Qj52GHwsUXJxF+RmjhR8ZZne//D8kLLL3OBscO74ZQF97MB
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA4PR04MB9223
+X-MS-Exchange-CrossTenant-UserPrincipalName: e4ejRVzHhx60yu2Yo74KhJQpdsILd5jTLGN/JVmgpLJ9BcqLYDZ6VQ+KtSO/dUuoq238sG1bdlPlEQJOXP2EM2OCSbOrUv6SuT0DohNmLJE=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SE2P216MB2851
 
-On Mon, Dec 07, 2026 at 05:40:48PM +0100, Konrad Dybcio wrote:
->From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
->
->Clock registration functions allow the clocks to be associated with
->their provider, e.g. to track their runtime PM state. Pass the nearby
+Add documentation for the Chips&Media Wave6 video codec on NXP i.MX SoCs.
 
-For the SoCs listed below, there is no runtime for clock generator, they
-are always on when SoC is powered up.
+The hardware contains one control register region and four interface
+register regions for a shared video processing engine. The control region
+manages shared resources such as firmware memory, while each interface
+region has its own MMIO range and interrupt.
 
-Not sure whether there are other benifits.
+The control region and each interface region are distinct DMA requesters
+and can be associated with separate IOMMU stream IDs. Represent the
+control region as the parent node and the interface register regions as
+child nodes to describe these resources.
 
->struct device ptr to enable that.
->
->Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
->---
-> drivers/clk/imx/clk-composite-93.c | 10 +++++-----
-> drivers/clk/imx/clk-frac-pll.c     |  7 +++----
-> drivers/clk/imx/clk-fracn-gppll.c  | 18 +++++++++---------
-> drivers/clk/imx/clk-imx8mm.c       | 24 ++++++++++++++++--------
-> drivers/clk/imx/clk-imx8mn.c       | 24 ++++++++++++++++--------
-> drivers/clk/imx/clk-imx8mp.c       | 30 ++++++++++++++++++++----------
-> drivers/clk/imx/clk-imx8mq.c       | 28 +++++++++++++++++++---------
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: Nas Chung <nas.chung@chipsnmedia.com>
+---
+ .../bindings/media/nxp,imx95-vpu.yaml         | 162 ++++++++++++++++++
+ MAINTAINERS                                   |   8 +
+ 2 files changed, 170 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/media/nxp,imx95-vpu.yaml
 
-For i.MX8M, seems composite clks are not handled in your changes.
+diff --git a/Documentation/devicetree/bindings/media/nxp,imx95-vpu.yaml b/Documentation/devicetree/bindings/media/nxp,imx95-vpu.yaml
+new file mode 100644
+index 000000000000..aa7dd8838af0
+--- /dev/null
++++ b/Documentation/devicetree/bindings/media/nxp,imx95-vpu.yaml
+@@ -0,0 +1,162 @@
++# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/media/nxp,imx95-vpu.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Chips&Media Wave6 Series multi-standard codec IP on NXP i.MX SoCs
++
++maintainers:
++  - Nas Chung <nas.chung@chipsnmedia.com>
++  - Jackson Lee <jackson.lee@chipsnmedia.com>
++
++description:
++  The Chips&Media Wave6 codec IP is a multi-standard video encoder/decoder.
++  On NXP i.MX SoCs, the Wave6 codec IP exposes one control register region and
++  four interface register regions for a shared video processing engine.
++  The parent node describes the control region, which has its own MMIO range and
++  manages shared resources such as firmware memory. The child nodes describe the
++  interface register regions. Each interface region has its own MMIO range and
++  interrupt.
++  The control region and the interface regions are distinct DMA requesters.
++  The control region and each interface region can be associated with separate
++  IOMMU stream IDs, allowing DMA isolation between them.
++
++properties:
++  compatible:
++    enum:
++      - nxp,imx95-vpu
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    items:
++      - description: VPU core clock
++      - description: VPU associated block clock
++
++  clock-names:
++    items:
++      - const: core
++      - const: vpublk
++
++  power-domains:
++    items:
++      - description: Main VPU power domain
++      - description: Performance power domain
++
++  power-domain-names:
++    items:
++      - const: vpu
++      - const: perf
++
++  memory-region:
++    maxItems: 1
++
++  sram:
++    maxItems: 1
++    description:
++      Used to store reference data, reducing DMA memory bandwidth.
++
++  iommus:
++    maxItems: 1
++
++  "#cooling-cells":
++    const: 2
++
++  "#address-cells":
++    const: 2
++
++  "#size-cells":
++    const: 2
++
++  ranges: true
++
++patternProperties:
++  "^interface@[0-9a-f]+$":
++    type: object
++    description:
++      An interface register region within the Chips&Media Wave6 codec IP.
++      Each region has its own MMIO range and interrupt and can be associated
++      with a separate IOMMU stream ID for DMA isolation.
++    additionalProperties: false
++
++    properties:
++      reg:
++        maxItems: 1
++
++      interrupts:
++        maxItems: 1
++
++      iommus:
++        maxItems: 1
++
++    required:
++      - reg
++      - interrupts
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - clock-names
++  - power-domains
++  - power-domain-names
++  - memory-region
++  - "#address-cells"
++  - "#size-cells"
++  - ranges
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/clock/nxp,imx95-clock.h>
++
++    soc {
++      #address-cells = <2>;
++      #size-cells = <2>;
++
++      video-codec@4c4c0000 {
++        compatible = "nxp,imx95-vpu";
++        reg = <0x0 0x4c4c0000 0x0 0x10000>;
++        clocks = <&scmi_clk 115>,
++                 <&vpu_blk_ctrl IMX95_CLK_VPUBLK_WAVE>;
++        clock-names = "core", "vpublk";
++        power-domains = <&scmi_devpd 21>,
++                        <&scmi_perf 10>;
++        power-domain-names = "vpu", "perf";
++        memory-region = <&vpu_boot>;
++        sram = <&sram1>;
++        iommus = <&smmu 0x32>;
++        #cooling-cells = <2>;
++        #address-cells = <2>;
++        #size-cells = <2>;
++        ranges;
++
++        interface@4c480000 {
++          reg = <0x0 0x4c480000 0x0 0x10000>;
++          interrupts = <GIC_SPI 299 IRQ_TYPE_LEVEL_HIGH>;
++          iommus = <&smmu 0x33>;
++        };
++
++        interface@4c490000 {
++          reg = <0x0 0x4c490000 0x0 0x10000>;
++          interrupts = <GIC_SPI 300 IRQ_TYPE_LEVEL_HIGH>;
++          iommus = <&smmu 0x34>;
++        };
++
++        interface@4c4a0000 {
++          reg = <0x0 0x4c4a0000 0x0 0x10000>;
++          interrupts = <GIC_SPI 301 IRQ_TYPE_LEVEL_HIGH>;
++          iommus = <&smmu 0x35>;
++        };
++
++        interface@4c4b0000 {
++          reg = <0x0 0x4c4b0000 0x0 0x10000>;
++          interrupts = <GIC_SPI 302 IRQ_TYPE_LEVEL_HIGH>;
++          iommus = <&smmu 0x36>;
++        };
++      };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index ba4249428e52..e68aa894c055 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -30140,6 +30140,14 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/media/cnm,wave521c.yaml
+ F:	drivers/media/platform/chips-media/wave5/
+ 
++WAVE6 VPU CODEC DRIVER
++M:	Nas Chung <nas.chung@chipsnmedia.com>
++M:	Jackson Lee <jackson.lee@chipsnmedia.com>
++L:	linux-media@vger.kernel.org
++L:	imx@lists.linux.dev
++S:	Maintained
++F:	Documentation/devicetree/bindings/media/nxp,imx95-vpu.yaml
++
+ WHISKEYCOVE PMIC GPIO DRIVER
+ M:	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>
+ L:	linux-gpio@vger.kernel.org
+-- 
+2.53.0
 
-Thanks
-Peng
