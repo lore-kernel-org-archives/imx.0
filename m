@@ -1,78 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796719194;
-	b=fYXLPkvrDFCy+DdXjJ42hxsk1cFddt1L/MeO68Zbe6C7fpZl2Sl33z81PEUGbbkSGAxO
-	 AEseUQTVTzr0k36GvGKW3TTWASTm3l08TORis7qxcTMeTL8Xbmo5ifLkqc5pGNCELavui
-	 QdKEMkikGvb7QXQZ0wdeU3b/Wx6AanI3JBlNVva9U0VAHRDfx1WSn0VEKKnRaOcS6IrJ2
-	 VwtMowQgnjt1V+zCUqHWxi+xhp2mM6besdaiyDmp/2jwngpde3lADMvztdMqnQaoYzzh0
-	 QcTqU9re6EKXrSlTJFz3h1mji+1DsYzD74fWsXxyR6Lf7QCiF3Pza0E4rB7A9AGBIGg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796719194;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=P/SRnDImaktSxyFvSiWyKCl2jCD+iJWHEjJdsn0JdQ0=;
-	b=xULZ+wLU7IybnlRTCNmTOQRtMPciJ3KmjgsupNU2EhPsbDzSJwWdNs3IeLa2ZatSZPuo
-	 eBDB1jJLHkipIpIfprRQUdmOrtmB3eZTlQ6K2ZyoMRiRZwC14icFrM9zeUVsk1qbYHots
-	 Iv6IVcVepiCSII82gOVL8jkp3rrG6iGpYPofKLMK+JoTMt9Q5fyBJUgYAp4UgcGcVC0nk
-	 KDA/0poFj51knQmez+ymV7CqiJ1xCtKxwQgeEmWOZgCwQ7d8zFTECpVLPL7kxYQCc6rTN
-	 e1e26xEw+AWpuzXgZpSXrUDmW/s4epeFbU15wkDBzgRWHVAlxlkNp2GUr/p1kk7DOUg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=PPy1UVT4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796719286;
+	b=rnhePZYpOYh5GIQhEhUGzMN9ubN7JuajJV3OlKwb7APPTjEbC4m3RbcydHz3SeiMm/gH
+	 8UyPro4KwzwuPNW5lC53Ejv7CEXvEt3SntVrjRSk9ZiJJ6iarn984+6BULP6wx94GzBBP
+	 w6bVa9JIAFg277Iyw9x7tS311jK3/8RRUsV/z+mwNI0YH2iO6HvVk9hLXSN7dyHQ77zgq
+	 j1GQTKiDj3Qn7A4cZWWplXiHcE0q7b2ieYrs3EcS4hw5cccacmY+j93dYmKzKY7ijBIL4
+	 QZNSE+1/TykK/F3qnXsfG8YwrpwFeZsjQN0xghK63M0TUW84IXyxBjqUhAbDANQqOnQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796719286;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=opYZOxOYwotpZTdaWTCCBAuwEMF1bwZdZkvLp33TOkQ=;
+	b=fqFcuituV93/oSgMzyKUcxa1YVSS7ShTL2JjshbsiNpP3cEHtg6Bf5wEzsF7OPU8Pflb
+	 N2v7RPjdSXT2oNk2RIyXEBQzhm/0b4JAp/mz2ufd3Cb42qi7hC8qXBGwo0Skb4tyL8xjG
+	 SNQijDrMysRMlRqqiNDwr17iuVETfRHrUqYIpUCr3XLUyRdSk9+JWvf524KvncEnvT2iA
+	 gssIR4GwnRrcQUe6V49wM0d9+RWh7D+/WbJ7O5n97yuvfioxCqauUlSlnHNVtC6bnnzxW
+	 DNu3fAlG75fNAJVb+/tzfxh6PNkpX3AvE1QmPLIywMZM43iw5AdX7JNn4CSgovjWWwQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=KONuUldV;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A5AE606A68A
-	for <imx@lists.linux.dev>; Tue,  8 Dec 2026 08:39:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A5AE606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7E97606A687
+	for <imx@lists.linux.dev>; Tue,  8 Dec 2026 08:41:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7E97606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=PPy1UVT4
-Received: from [0.0.0.0] (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: afa@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id E4B36205C5E;
-	Tue, 08 Dec 2026 09:39:50 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796719191;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=P/SRnDImaktSxyFvSiWyKCl2jCD+iJWHEjJdsn0JdQ0=;
-	b=PPy1UVT4kCGDioto/yKsldFFZJYWYPIoq7KMaqNKTlBjm/GVWUwY9aKlgxeNufluc06oMM
-	AhERTJ3km0ugM9LqR5jYzykV3WkVFUdogscWM6G9eanpD2TP5RywGOdHDh1sR8HKhWDIV9
-	kZnrGAYPsRwfKu4I4t41Z9K1d2TrPhiXfEnaW8f/K4qGcVx+JWmdcH0LZORgE2avop3uOZ
-	+Efs28jWRVtcUXfrVwDZXOhkRST3GWCj1vUVs13TuK8sm16shMqqZEqr+vWqBcic4kTcXt
-	7Sw0fL7F05VcaSoDlM8E0Zfkb30NceTbx1sANgOcnxc5gEn4CdUVMaQUcw4XQA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796719191;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=P/SRnDImaktSxyFvSiWyKCl2jCD+iJWHEjJdsn0JdQ0=;
-	b=JbwQaMtTuu+rTuVXCp7kNrkE9VA2+HsRG6fgwI3lusUv+q7keeiNRuzMxvc+/7QgSqNtdr
-	vhggivkVFrisP8lE/Ma+oFxEatbO5U/poPhZPLe6u0sCjUizBn+bny8zAx8Y2rPNZJuVA/
-	A4a9Pxrvcd14MTnXGctyefJ7xRWsXuC1XnpBTswKPPCaPV5hhunfn0GLemaeCxeTcWkyLG
-	Onn8nIbtoId8arF82HXoCvK07hUPimMkKt8HCbEcju6qwfJpRGQcVvy8BkPZ/BPFUkRtr0
-	va/jqv5/OSt4Bx0v9p+KRdTsKj957voVoJvEpU2gSV8++cMHhj0vKhRtNO8rCg==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=afa@pengutronix.de smtp.mailfrom=a.fatoum@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796719191; a=rsa-sha256;
-	cv=none;
-	b=UT3Pm8MKe4K4bd9FyKY0oJQ7w1T2SwVRflCKulzSUk3MzNmuEsiKI41Ark6abcDnHJClcw
-	Vkcr6VdkC+pt9qrmxaTD2uy+X61JJ6mw/ZH38aT8lrZ4hlW37XftWZfRYLKAkr8yFbsnwh
-	zI79vytvlITxYE4AtpTt2UOBUeom2yybg52hK0xXVcCZKNXjU82ZgkxHjDypPGMv6aBMON
-	7Yxyu+nd2dasYtOvg9o8Jisyj6neY1iJcJiomAJUNgVfKFHnZeiTembQLwwny73osirHTO
-	ZXdHQl9KzfXJKWL+JRbpaGA1flgAEiC0NPwPy2YlnzbwPQ2V6mPT1COjcaQ3cg==
-Message-ID: <e54ccb54-214b-4f1e-936a-e892a21173d1@pengutronix.de>
-Date: Tue, 8 Dec 2026 09:39:50 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=KONuUldV
+Received: from lgs.. (unknown [101.76.249.61])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7022d3b6d;
+	Tue, 8 Dec 2026 16:41:19 +0800 (GMT+08:00)
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+To: stable@vger.kernel.org
+Cc: abelvesa@kernel.org,
+	peng.fan@nxp.com,
+	shengjiu.wang@nxp.com,
+	mturquette@baylibre.com,
+	sboyd@kernel.org,
+	linux-clk@vger.kernel.org,
+	imx@lists.linux.dev
+Subject: [PATCH 6.12.y 6.18.y] clk: imx: audiomix: Prevent a double free on reset device add failure
+Date: Tue,  8 Dec 2026 16:41:18 +0800
+Message-ID: <20261208084118.2613916-1-liguangshuo@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -82,70 +58,45 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/3] ARM/arm64: dts: imx: Fix stale board level PCIe Root
- Port nodes
-To: "Sherry Sun (OSS)" <sherry.sun@oss.nxp.com>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>,
- Sascha Hauer <s.hauer@pengutronix.de>,
- Pengutronix Kernel Team <kernel@pengutronix.de>,
- Fabio Estevam <festevam@gmail.com>
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- sherry.sun@nxp.com
-References: <20261021-imx-pcie-rp-stale-nodes-v1-0-db6590e972b6@nxp.com>
-From: Ahmad Fatoum <a.fatoum@pengutronix.de>
-Content-Language: en-US, de-DE, de-BE
-In-Reply-To: <20261021-imx-pcie-rp-stale-nodes-v1-0-db6590e972b6@nxp.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa254d07b9103a1kunm668dbd3b155b47
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSUgaVklCH01PThodGB8fGlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
+	NDVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=KONuUldVHM2WvJ04q5X3qemtMuVYYsdAaPG6n7vU7++U0+FmyRYRA2O3+rskYZ7odQ/aiRSX9gg7Fudhd2uDizGRYCCe1I4n/G4nKahvgBmhgzYHgxKtxHeNPAsQztyJf+toe2mP/kD2Fhf3geaRg4AQ745oxSNepr6PAl5GRYY=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=opYZOxOYwotpZTdaWTCCBAuwEMF1bwZdZkvLp33TOkQ=;
+	h=date:mime-version:subject:message-id:from;
 
-Hello Sherry,
+[ Upstream commit 9d97a2fe48ae77976baff441edd5b30ea4e179c0 ]
 
-On 10/21/26 11:04 AM, Sherry Sun (OSS) wrote:
-> Commits 9dc39532172c ("ARM: dts: imx6qdl: Add Root Port node and PERST
-> property"), 37f53f50b36f ("arm64: dts: imx8mm: Add Root Port node and
-> PERST property") and 396fbe9a028d ("arm64: dts: imx8mp: Add Root Port
-> node and PERST property") added a Root Port node pcie@0 to the SoC
-> level host bridge. However, several boards already described the Root
-> Port in their board DT under a different node name:
->   ZII RDU2 (imx6q/imx6qp):               host@0
->   GE B450v3/B650v3/B850v3 (imx6q):       root@0,0 (label pci_root)
->   Gateworks Venice (imx8mm/imx8mp):      pcie@0,0
->   SolidRun HummingBoard Pulse (imx8mp):  root@0,0
+If auxiliary_device_add() fails, auxiliary_device_uninit() drops the
+device reference and the release callback frees the reset device. The
+scope cleanup also frees the same allocation on return.
 
-[snip]
+Upstream uses devm_auxiliary_device_create(), which is unavailable in
+6.12.y. Both 6.12.y and 6.18.y still use the original registration
+sequence. Pass no_free_ptr(adev) to auxiliary_device_uninit() so only
+the release callback frees the device.
 
+Fixes: 6f0e817175c5 ("clk: imx: clk-audiomix: Add reset controller")
+Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+---
+ drivers/clk/imx/clk-imx8mp-audiomix.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Thanks for fixing!
-
-> Note that the ZII RDU2 i210 node has no alias in the kernel DT, so
-> the barebox fixup on that board is the most likely to rely on a full
-> path.
->
-> Ahmad, could you please confirm how barebox finds the i210 node on
-> ZII RDU2 to fix up the MAC address? If it uses a hard-coded path,
-> barebox needs to be updated to the new path above.
-
-barebox looks up the node to fix up in the kernel device tree by
-"reproducible" name, which is a name that factors in the reg addresses
-of the node and its parents, but not the node name.
-
-Of course when there are duplicate nodes it won't work as intended, but
-once your fix is merged (I see Frank picked it already, thanks!) and
-synchronized to barebox, it should just resume working with no further
-change necessary.
-
-Given that v7.3 is likely to stay with us for a while, I think these
-patches should be backported to stable when they are mainline.
-
-Cheers,
-Ahmad
-
--- 
-Pengutronix e.K.                  |                             |
-Steuerwalder Str. 21              | http://www.pengutronix.de/  |
-31137 Hildesheim, Germany         | Phone: +49-5121-206917-0    |
-Amtsgericht Hildesheim, HRA 2686  | Fax:   +49-5121-206917-5555 |
-
+diff --git a/drivers/clk/imx/clk-imx8mp-audiomix.c b/drivers/clk/imx/clk-imx8mp-audiomix.c
+index 775f62d..e8eab3c 100644
+--- a/drivers/clk/imx/clk-imx8mp-audiomix.c
++++ b/drivers/clk/imx/clk-imx8mp-audiomix.c
+@@ -268,7 +268,7 @@ static int clk_imx8mp_audiomix_reset_controller_register(struct device *dev,
+ 
+ 	ret = auxiliary_device_add(adev);
+ 	if (ret) {
+-		auxiliary_device_uninit(adev);
++		auxiliary_device_uninit(no_free_ptr(adev));
+ 		return ret;
+ 	}
+ 
