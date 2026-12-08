@@ -1,73 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=161.97.139.27
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.201.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796724996;
-	b=cb8XGo+mnffMPuZGBMNuwoMAJ8tfNanqiH7SjBqbB5zxZlI9h5oYE+KhyIJC466jUPxd
-	 MlwFaemDX/VsPWs3D/GCN7+tbvjI9B0TiEpkQaRPJPGnXvRF7S1Hx59cuUoB8wX2zJQa+
-	 57JfMJUiywOrNqBDhahtSLqZIz8BpwFes21E8a6lFENtzwyGrlHv9E4Py27oq3RiBnK0g
-	 GF6wWfKy+0xaxKn3BnNu95QciLZei5NRTVULo73gLaP7zSb0mgZikhSHx/4FoMMVrEq53
-	 XzUtlcRVXFyxWH+i+G1OvFD/engDOkOGwKHCdX6EO0fSOmULvoLCQgyodufN4D64YXg==
+	t=1796727151;
+	b=KawligOfDEcYpc6eKKC7AzFog25/ar6YVIEj+dYpkSM0Rdbffblpw9H0gzKNn8GufiZ0
+	 8XtcltUCKyv7B042bCfE9GXIshggzFxCSD448ZBo74RgKFqRb+N4zsPSjlOfQez+gmOD9
+	 med7iv/Sq7JAjCNGwJYSps7XD6dP/w41KUZsJIGcDG0cHyG9nE79pmnwv8mlyCe3r1AYY
+	 lMQc74DO79LBMWY0b7FrLglSSUqaNSvfk/HbSojnyr5Uz3xj+y3FKoB+GLetnpg+PbmAv
+	 p4wrzmW8RJrR4XIlQTOhpJm+p+idME6CyWKZK3gP0ayqPiAWGbz62p+TReSp1c/UJ1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796724996;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=PWjm1aTaZy+ryK4x2cwRQ7SWrBU7ECUvhbCprTXAEGs=;
-	b=b/NO96AcRn9Syv+5t8G71gsZX75kTX2W7wzeRLJFGDJMVtzOVsPy8VBYWCZz8iTNggJU
-	 nOLdQg7AgzegBtipqd1CgGMcCzFsdDxVgYDbfO7G9eX/RXSS+EN+iVK+yG9e0D32D8+1c
-	 Vn2ZWj/VrxzJAL1y9LwMil3ynpIprKVjcmm/eUheuqoDPCJHh2lrMB65CBwDKCik/qC5q
-	 j7faE69pBabuKKuQOXtp1IsO5U1ayifip6D4C1MMLd4CDJYiRh04WBF0atfcf6yRrLClC
-	 C45+ZyJDaDsm3KiAS6sVIQpkjbXaFKUGCURKv7hbH9qqfCjHh0vGlJpX/9qDmHCTdCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796727151;
+	h=DMARC-Filter:Received:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:From:To:X-Mailer:References:
+	 In-Reply-To;
+	bh=ZLMpGHuTghejLeuQ5qQ90xtPJTqT/pX4NONT+lU7FQM=;
+	b=aOwdKin62mTkIkFl/GalX+7tRzDbT8n7doipRrP7oJ6S7sKNH1lulnqlg2ddoLZmHEA6
+	 UrgANYUjrveH4DGv60jyq7oW6cBRHk5wkK1xiIq1ph+skEWnpzVyY7gvHJHJ5SM3+0mYx
+	 ti87GsNQAf/wwVJuLggxLh1dcHw6K3S5BF7ttuM6m5zAgyHk/n3+RYZYH0fDzF98RmyKH
+	 CbShMCec49tbtLvtMu4kMKOPM+1GEAsIyTvkcx2KOylVbKgC6qGo2IvZIMAwmdix/aaxm
+	 x6npbVPBOzCV8GP39qbvoFQ5HYAw2JF+c9LBXGUHn9Q0NxvgaIMpteEdfnvI1NfFW6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=9YIEYkm4;
-	arc=none smtp.remote-ip=161.97.139.27
-Received: from mail2.andi.de1.cc (vmd64148.contaboserver.net [161.97.139.27])
+	dmarc=fail header.from=kernel.org;
+	spf=pass smtp.mailfrom=walle.cc;
+	arc=none smtp.remote-ip=159.69.201.130
+Received: from 0001.3ffe.de (0001.3ffe.de [159.69.201.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0952606A339
-	for <imx@lists.linux.dev>; Tue,  8 Dec 2026 10:16:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0952606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=9YIEYkm4
-Received: from mail.andi.de1.cc ([2a02:c205:3004:2154::1])
-	by mail2.andi.de1.cc with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <andreas@kemnade.info>)
-	id 1xasFG-00000004Q6S-2Ryv
-	for imx@lists.linux.dev;
-	Tue, 08 Dec 2026 11:16:26 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=PWjm1aTaZy+ryK4x2cwRQ7SWrBU7ECUvhbCprTXAEGs=; t=1796724986; x=1797934586; 
-	b=9YIEYkm4/S/Wa3562NjIqBiUxOYHlnf/oKuNRjSrfJuDAiSbc5sCZmt9gfv2DxW19RoW//bJXur
-	hwx9SdLCmk8zz4wrGJdI3iAsZa+yJ/iidDzMH8xUK1VaNvwzv7e6fYVPdlcyxcg2dQVO7Kk1Oiccf
-	Tc62FmIZWl1rTBS7FZ3wxbHyv2+mfHU2X25lmj8yatDjLAblRW9afAYWY3GB73nyarnIdHS3WGmxt
-	3ARo6LEledvbHD1e0tY2DF0p3dzxPh6Pup8c0kaOFS2mm4BLjn9QbXbvoBXfRuBVg6irP7IAL2ZFl
-	seDcd+VCCBpr/n4/4HdtC7mz4nuyNAO/wnUw==;
-Date: Tue, 8 Dec 2026 11:15:58 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Russell King <linux@armlinux.org.uk>, Frank Li <Frank.Li@nxp.com>,
- Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team
- <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, Daniel Lezcano
- <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, linux-arm-kernel@lists.infradead.org,
- imx@lists.linux.dev, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux@yoavmoshe.com
-Subject: Re: [PATCH v2 2/3] timer-imx-gpt: Allow 32K clock to be used as a
- clock source
-Message-ID: <20261208111558.76b93876@kemnade.info>
-In-Reply-To: <awhkwx0O9MPwJxdt@SMW015318>
-References: <20261126-imx6-idlestop-v2-0-c6987e7a392f@kemnade.info>
-	<20261126-imx6-idlestop-v2-2-c6987e7a392f@kemnade.info>
-	<awhkwx0O9MPwJxdt@SMW015318>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22391606A330
+	for <imx@lists.linux.dev>; Tue,  8 Dec 2026 10:52:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22391606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=kernel.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=walle.cc
+Received: from localhost (unknown [IPv6:2a02:810b:4320:1000:4685:ff:fe12:5967])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.3ffe.de (Postfix) with ESMTPSA id C8A8619F;
+	Tue,  8 Dec 2026 11:52:22 +0100 (CET)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -76,59 +44,42 @@ List-Subscribe: <mailto:imx+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 08 Dec 2026 11:52:22 +0100
+Message-Id: <DNFAM6E6I98Z.151QOHTLHFT62@kernel.org>
+Subject: Re: [PATCH 1/2] i2c: imx-lpi2c: fix SMBus block read with PEC
+Cc: "Carlos Song" <carlos.song@nxp.com>, "Wolfram Sang"
+ <wsa+renesas@sang-engineering.com>, <linux-i2c@vger.kernel.org>,
+ <imx@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
+ <linux-kernel@vger.kernel.org>
+From: "Michael Walle" <mwalle@kernel.org>
+To: "Michael Walle" <mwalle@kernel.org>, "Dong Aisheng"
+ <aisheng.dong@nxp.com>, "Andi Shyti" <andi.shyti@kernel.org>, "Frank Li"
+ <Frank.Li@nxp.com>, "Sascha Hauer" <s.hauer@pengutronix.de>, "Pengutronix
+ Kernel Team" <kernel@pengutronix.de>, "Fabio Estevam" <festevam@gmail.com>
+X-Mailer: aerc 0.20.0
+References: <20261104121108.659820-1-mwalle@kernel.org>
+In-Reply-To: <20261104121108.659820-1-mwalle@kernel.org>
 
-On Thu, 26 Nov 2026 10:56:35 -0600
-Frank Li <Frank.li@oss.nxp.com> wrote:
+Hi,
 
-> On Thu, Nov 26, 2026 at 12:00:55PM +0100, Andreas Kemnade wrote:
-> > To avoid depending on PLL infrastructure for timekeeping, prepare for
-> > using the 32K clock by configuring the clock source accordingly.
-> >
-> > Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
-> > ---
-> >  drivers/clocksource/timer-imx-gpt.c | 17 ++++++++++++-----
-> >  1 file changed, 12 insertions(+), 5 deletions(-)
-> >
-> > diff --git a/drivers/clocksource/timer-imx-gpt.c b/drivers/clocksource/timer-imx-gpt.c
-> > index 8335bd7f8c6ce..85fd36fe1c760 100644
-> > --- a/drivers/clocksource/timer-imx-gpt.c
-> > +++ b/drivers/clocksource/timer-imx-gpt.c
-> > @@ -50,8 +50,10 @@ enum imx_gpt_type {
-> >
-> >  /* MX31, MX35, MX25, MX5, MX6 */
-> >  #define V2_TCTL_WAITEN		(1 << 3) /* Wait enable mode */
-> > +#define V2_TCTL_STOPEN		(1 << 5) /* Stop enable mode */
-> >  #define V2_TCTL_CLK_IPG		(1 << 6)
-> >  #define V2_TCTL_CLK_PER		(2 << 6)
-> > +#define V2_TCTL_CLK_32K		(4 << 6)
-> >  #define V2_TCTL_CLK_OSC_DIV8	(5 << 6)
-> >  #define V2_TCTL_FRR		(1 << 9)
-> >  #define V2_TCTL_24MEN		(1 << 10)
-> > @@ -271,6 +273,7 @@ static irqreturn_t mxc_timer_interrupt(int irq, void *dev_id)
-> >  static int __init mxc_clockevent_init(struct imx_timer *imxtm)
-> >  {
-> >  	struct clock_event_device *ced = &imxtm->ced;
-> > +	unsigned long rate = clk_get_rate(imxtm->clk_per);
-> >
-> >  	ced->name = "mxc_timer1";
-> >  	ced->features = CLOCK_EVT_FEAT_ONESHOT | CLOCK_EVT_FEAT_DYNIRQ;
-> > @@ -281,8 +284,7 @@ static int __init mxc_clockevent_init(struct imx_timer *imxtm)
-> >  	ced->rating = 200;
-> >  	ced->cpumask = cpumask_of(0);
-> >  	ced->irq = imxtm->irq;
-> > -	clockevents_config_and_register(ced, clk_get_rate(imxtm->clk_per),
-> > -					0xff, 0xfffffffe);
-> > +	clockevents_config_and_register(ced, rate, rate == 32768 ? 3 : 0xff, 0xfffffffe);  
-> 
-> Check 32768 is not good enough, in case board use 32000 osc. Add optional
-> clock osc? Or check clk_per is NULL?  OSC clk should always existing.
-> 
-set GPT_CR to 0x768. led triggered by timer stops blinking upon
-entering that new deep idle. I will first send a verison using both 32000
-and 1<<15. Probably this DIV8 thing here also needs some brush.
+On Wed Nov 4, 2026 at 1:10 PM CET, Michael Walle wrote:
+> If PEC is enabled, the I2C core sets msgs->len to 2 instead of 1. The
+> length calculation for the second receive command assumes it's always
+> 1. This will lead to a short read and eventually a timeout because the
+> PEC byte is never received.
+>
+> Take msgs->len into account when calculating the remaining bytes.
+>
+> This was tested on a board which uses an IPMI SSIF BMC.
+>
+> Fixes: efdc383d1cc2 ("i2c: imx-lpi2c: fix SMBus block read NACK after byt=
+e count")
+> Signed-off-by: Michael Walle <mwalle@kernel.org>
 
-Regards,
-Andreas
+is there something missing for this series? Or is it just the lack
+of time?
+
+-michael
