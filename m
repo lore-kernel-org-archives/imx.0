@@ -1,57 +1,140 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796686809;
-	b=kJA6Ng/TXNrwNgah3anXCPPeWo5mzQEf+7gmozPyNI9int9AwItWpNRcQ8wgMpKa4FVl
-	 cbKNvcU+tkJUgef+Z8bzlyRcpjxUeE7213qJU88JIuMoyc5GhmXceWv7WEYWUnRORjgQx
-	 ETXRgHtykW8VHlCcDYXJ7sdm0AFGIkb68/kZglB62wc241jfRfZ0PxbQz0dzTx36vFXvb
-	 wltyA4oZROqp4LvuGykrq9p7S0mEyc6p1S7kBjyOfmXFHpV3hvcwYPyAHf98ZVN26c8bR
-	 tP8p2HRkQiy9G8LObWTtERizijcOAxCdxXWXb1K+QitCCkg/vR9FFjg7APQl790hPBA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796686809;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=XrqgkdHag5fA+ChcOr8iE4oVpVDyKPtzez8uMicZocU=;
-	b=v+3D4q5f1G5U0ISPF4VhQUlreEx0HRDF7eq2VYEmOD8Zaotc498yqem3q7M7es62c7qp
-	 087s7p/TIV8ooq6FpdGuKdrVh4jrs0RhBhoIf1KycLOhgZeDTqNhwf2RA9fooXHxrZSkI
-	 5nHkrZYGrsw503wHrlVZIeqvb2ptC2CM2EAfAd0pdCpbwKPyAs+g69nrs9F9Urd0qPbn5
-	 d0A/gcYbFDQQ77aR1Aq+tG/t2CxPOl4MHmAjATT4cp8znPUl1NaEiUTGRM3CqQzRscKXg
-	 G+P2F6MREACI8HhGyoN2iTHt0nWBqp7QYzMLtXoanPCohlnVnBRTENk223v7o4xSuIA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3GAXdVd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.9
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796690008;
+	b=DJs6z6SuLCJFlJ9/vF9bG4TSqda2tK0WpBYjncxikC7bCGE+RjClJxqMD5leEhrx26Wy
+	 u4baQ2JebaPMJwNkphx5uCeTe3oYWpaCVoqs2QzStItZoe8XSiswlPsk1vZUYvOuGUdlN
+	 s//Ue6VwMVdXCZa8RSePu7Tp0WtFd1jCQtJyx5AuxJFhQ5Yb4fztv58AgW3puMCh49NHz
+	 vJ8cS9eCcEO7u8krR/f9TKj2bc8erOaXHpoZBCPs6x+PS/ITAJEgGxmmNdnLErqjxP629
+	 0DIJIXmQ7Z7Y/WDDtWbVj/NeiOUPjToksPjzSdg0/+CjcG82/3erdUwN/kcnjA+VnhQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796690008;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=goL7+cFXgsFXyZhizhx7Gu3wjHPEl2wUJsY59wOMSIU=;
+	b=fSwl8ygTaR1JSpLsQiecHZZlkxjdR4PawR/hEII3Trr06Bdbq+F+7qIbg1mlzv5GsuRV
+	 QmcDRMXFkflU6SkbUg4BjeS4FXO5Y9TJHAEKAKBmAjrOkJgO4e7CJCi+3q4M9kRDg18HF
+	 +ob9dzvskJsXGruQeRVyBMCgOO06tbJ/kCt34uyygDamrGyVBoTthdZxhEMT537zQy8k3
+	 IQtQCCiigJJ6ZHEFQFRtRrUTJL09LqyyZIsrOia1zAfg5slRCkRqLa6Zzpj+ygzI50VVP
+	 trJlnLVzjZ1jS5RVqqFOZ41epcUGDiK+T64ba2HV+dD2GJ8/JGtRUuOPSYo/qRUTviQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=GUg8Kl+L;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.9
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013009.outbound.protection.outlook.com [52.101.83.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 520D5606A330;
-	Mon,  7 Dec 2026 23:40:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 628C4606A69E;
+	Tue,  8 Dec 2026 00:33:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 628C4606A69E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3GAXdVd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 022661F0093B;
-	Mon,  7 Dec 2026 23:40:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796686809;
-	bh=XrqgkdHag5fA+ChcOr8iE4oVpVDyKPtzez8uMicZocU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=U3GAXdVd5eGvVLSb4b5xoCCSVCUep5H0aPtSL1JxPNWbnTRHpvTN/QiHAhrG0vhKz
-	 DrPYcrJTBtHS5nc7gdpC+NV2CwJzLEKnzPM1PGA5xt9TfnM0lvhWFgMKgHC4zL61Hk
-	 ntz3zt9od8PXsCRogHplbgWR9IXsSGkYeFijGu1Lz+BhFtNs7kA5+NSyocSIEzJIub
-	 KG+rEl0k/ocewChjZYTaFjZaZmJwT9xKn4iZPRDWkwKQnrpAwQMJTMeoeo9x4u3Y6c
-	 LO1RUQfwZlpBE969wlthFulEVZZSPWUwFgWQma3Eb4cy39D4DjkHsC6kIdNKwV59jv
-	 G2e0yCmjkYdzA==
-Message-ID: <sashiko-outbox-255401@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v15 8/8] serial: 8250: retain DMA resources when
- termination fails
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Hilliard" <james.hilliard1@gmail.com>
-Cc: linux-serial@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261207-submit-serial-8250-dma-cancel-v1-v15-8-89aa2d4c614c@gmail.com>
-References: <20261207-submit-serial-8250-dma-cancel-v1-v15-0-89aa2d4c614c@gmail.com>
- <20261207-submit-serial-8250-dma-cancel-v1-v15-8-89aa2d4c614c@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 23:40:08 +0000
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=GUg8Kl+L
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=V8HG2yek5xyz1EolHzzxmgd7OY3Xyd/Jcf34ouiCvXbta3E/CLW9qj8ZXn6UYhKrwFBdzvUvbO6/TO67rerX5PG08BYGgr1dZv/lYWarQ1dRjXWqrxKbFQnaMfO7QuMuUixUNdIGe3DKc1oadtr6M+urQzdw1xoiAkILS+3E2WHnziMNqrH9HZGT8B0wSgNu6fOYXynNfpPnR2jAeCKgSbLKOerxliwV2l21c+zhiyTPedhQn0aXlt3p4fxXZJiKejXYLrWYeZX5Rn8nMKgpFlsI79oNl8Ll3dIsuHetwmBsUvimmLvSrENu7z+1wgi0p1XhPEtkqCUafqItLlyoUw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=goL7+cFXgsFXyZhizhx7Gu3wjHPEl2wUJsY59wOMSIU=;
+ b=k6OxskJng5+KkzzPemEUYroP/mYrh7np8TVxF5XJexxKIu0Rq5/xIy2C2gPlqv0jCrO9A/uwTbUZXgWYjplavd5r9Imd3vlt1nARHtnWetfsDc7291NwW6+99fsY7z0chp79B6ZsrCYC/KLfiGfVuJDKLGqHix+ZPMABemZNgxtLAvcC4yAyKcA/9/cdPJyr93KnginoUuVbd0uU3Dvkbi0QWGC77ldsbn/0hcDoKtEdJMPTS+ugFMBVtsOZkUr2dZ3JQjEUzOLv6/tn+Hb1hqlvTvk+KUJSQSC7BOOaKGciEdmD1eFYiWrRifMn7fCaOiz2iaqZ+BCSm77UAR8/4w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=goL7+cFXgsFXyZhizhx7Gu3wjHPEl2wUJsY59wOMSIU=;
+ b=GUg8Kl+Lx0i2hF9F6JjyUvutHbws/rtHgxRhB3UA6nNRgXFbPaKuI47WvDqjSKPHz8tnYp6fKw/cnerlfMTTUwh/iD8twDM6oWmODZ88jQfiRfQJdTpievaO/Amwzw4dMWFW0S5cFlgA8KZ6VwDtU6tBZIv4CyQaXRe5andip8BX4nqzZ65ls/CMrix/aWMlZ9GpPL3njGXViBnckS9hpcgbGFInkwZHNKOcrcTc1Wg7KpL2AbZt/8YmWQgPWvhE3g6ZZP0BxzcDBr9b1HVvcjnPfqEJUdajiwL32XVEcaKUIIPMl2++7nba4zCkmkEJ3zZucjjbbHWAgpNX13cfGQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from AM8PR04MB7874.eurprd04.prod.outlook.com (2603:10a6:20b:24d::9)
+ by PA4PR04MB9223.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
+ 00:33:12 +0000
+Received: from AM8PR04MB7874.eurprd04.prod.outlook.com
+ ([fe80::ac38:1699:6f18:c5d9]) by AM8PR04MB7874.eurprd04.prod.outlook.com
+ ([fe80::ac38:1699:6f18:c5d9%5]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 00:33:12 +0000
+Date: Tue, 8 Dec 2026 08:38:26 +0800
+From: Peng Fan <peng.fan@oss.nxp.com>
+To: Konrad Dybcio <konradybcio@kernel.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
+	Ryan Chen <ryan_chen@aspeedtech.com>, Joel Stanley <joel@jms.id.au>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Tan Siewert <tan.siewert@9elements.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Taichi Sugaya <sugaya.taichi@socionext.com>,
+	Takao Orito <orito.takao@socionext.com>,
+	Duje =?utf-8?Q?Mihanovi=C4=87?= <duje@dujemihanovic.xyz>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Gregory Clement <gregory.clement@bootlin.com>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>,
+	Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Santosh Shilimkar <ssantosh@kernel.org>,
+	Martin Tuma <martin.tuma@digiteqautomotive.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Lee Jones <lee@kernel.org>, Jiawen Wu <jiawenwu@trustnetic.com>,
+	Mengyuan Lou <mengyuanlou@net-swift.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>,
+	Chanwoo Choi <cw00.choi@samsung.com>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>, Nishanth Menon <nm@ti.com>,
+	linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org,
+	linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
+	imx@lists.linux.dev, linux-media@vger.kernel.org,
+	mfd@lists.linux.dev, netdev@vger.kernel.org,
+	linux-gpio@vger.kernel.org, linux-tegra@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	linux-samsung-soc@vger.kernel.org,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: Re: [PATCH RFT 11/19] clk: imx: Pass struct device * in clock
+ registration
+Message-ID: <axdRgpptABbVUdj9@shlinux89>
+References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
+ <20261207-topic-clk_chore_nulldev-v1-11-c6e928b44ea4@oss.qualcomm.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-11-c6e928b44ea4@oss.qualcomm.com>
+X-ClientProxiedBy: SI2PR02CA0016.apcprd02.prod.outlook.com
+ (2603:1096:4:194::9) To AM8PR04MB7874.eurprd04.prod.outlook.com
+ (2603:10a6:20b:24d::9)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -60,100 +143,88 @@ List-Subscribe: <mailto:imx+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+X-MS-TrafficTypeDiagnostic: AM8PR04MB7874:EE_|PA4PR04MB9223:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: cc3c2b05-94bf-4ee7-9c68-94cd3d77d7de
+request-id: 1ab3242d-bcb3-41d7-973d-08df54c2d752
+X-MS-Office365-Filtering-Correlation-Id: 1ab3242d-bcb3-41d7-973d-08df54c2d752
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|19092799006|376014|7416014|22082099003|18002099003|10067099003|56012099006|261102123227099003|261021121427099003|261009223027099003|11063799006|4143699003|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	tsQKbeAvWSgjwSzu0F/SOCXSn3IzQClFdHOIng4EWgGdzVjuUV+hDNmgZ5YJPAPEQSUfupIwED/bQNxsKNQ3YTNWQX03JUut71MAuRtgWVZhb1fSQeDfOxXVhmrzBp5MwBHqCmgknnwSWAgtS++M3UcBe1ieboyexF7yuDoBniyHjSwocrl5lfrmzqFQBJgPuimvHYi9iMCuG6Bcx/XGnvlJLOU5ztA28MfSA3er9HLi2FVxBzzC+B92zZvSiOymNukiCsVfgAnDYuHeMTBYXEi+DCkmdPJcgZH/KbC8aoMubCS+hyQCbuialT7HQMWqHaPPlrWehCuJ220z37e6RJJec115Z59TrxV4pMHTWu8l60fCA/DMxvKOTJ7v7D31rXVSks3N2F0GoPvkfyHCrpi0EzE1XqqbuHjP0JrHW4b2TYcRZh1LWn0bxzeyMphwT4pQDMPscFcBN6UmzHr/+FfwZElZtBLht/yGoOLmcuuaGD6hb8l96/7M0X2zaE4164vUWocP6HLwbxTMhYDeLWFga+aZRhRMOZlGHnTO/Vr7sCNbCDdsaRucDmyS2pT2R9VaVIvE1yNQT4lT32b2Ld+tbRhOIG3Xj6hCecWNrIHlh7dzfdLB/Q6HRf9NfZKxC7iSfSaPgMr97Hu/wWXKEQ==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(19092799006)(376014)(7416014)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261009223027099003)(11063799006)(4143699003)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?oGNNH7chYtCjoS4b95lXs3O9elCubD3l/tcmUwbx4JcDTWIM3Lh25QsecI3P?=
+ =?us-ascii?Q?nHr49xBvzizfUIfBEhdUBCxuADj2PQe3A5Cg/B2CC2UI1j4gfhBPF7aaKvkx?=
+ =?us-ascii?Q?hvm+7jU03JhPjDg8G1425VIBtC2tKlSgHr6QB2YHKgrFRcv3NwzB8wy3vkeg?=
+ =?us-ascii?Q?zrvTiCikxkfT+BfYk/G9TPEIyAtIt/HKQx/tHugVuyFeCt/FBQRBNnh0GlYc?=
+ =?us-ascii?Q?8GA0NBYlQKfIK0lBB0dXhxvsGPI224ItgXAfHw2mIUDBrYyMtzBlzTbsgQ8g?=
+ =?us-ascii?Q?MacX42b/uuG0tLH8pqoGgaCEzqE+Z8M5eH7LL2tRyRMtc6+spNk5mCEFYPMp?=
+ =?us-ascii?Q?dFROphrnRpvtF2QcRhBIhFw+iMGLLYvaNFWPkiEhSQbIhE8Rn+kQS8ZVMqAl?=
+ =?us-ascii?Q?WhmJ784XWN7qdjpCEpU12lqdu1PWMq9G6a+d/C5euy06cx++GSTypWlLiOK6?=
+ =?us-ascii?Q?sFMHlOba/5yR1B2LfhaiiID0PLa9sTAxrOObB9/fsqm2qp4Z+2/miQ3bfUZc?=
+ =?us-ascii?Q?1Hjrrpcp7AzWSb5WCqJMGCMCcNLWIm8GCNiaKW31nTKyvT1cWrcTCHx57rZ6?=
+ =?us-ascii?Q?A3+JKV8HwUWUMRhQJaEGaLJPlqMXpazqsDJ7WEORclL8kMGxJWPMbp2eh4zi?=
+ =?us-ascii?Q?zEXvp5W7vWYGjExPjzDVHUEeQVz5fZY6bOqOVD/XQmqTONgkFbEFIRzicUvH?=
+ =?us-ascii?Q?aSXSIkCVeI2EW875up2XA9wX2x94PqtRqpLabQS7Rp+eQK6wyEYpJvLByG16?=
+ =?us-ascii?Q?rcaqCMw116mVRh7b1nR3SN//lo9aYb9aTacwsuM02x0RyE426DNPaZGrEsIL?=
+ =?us-ascii?Q?ULE6K9eSuUp7qtT6R+nktjYgT5pImQL85d7bSugzjxKrb3E+nIhQU4J5F0Lq?=
+ =?us-ascii?Q?eGNaWYbG+5kbVVuniu/tBRw3dl4mBGhRzcZpwmIpi4q7KAKhZUPcClWpRBxk?=
+ =?us-ascii?Q?d9KaSvx39mr2fccjgJnnGQqPbpqweT0ZkhWwL8+mAaLnnFx7+uBxbBXnBgwm?=
+ =?us-ascii?Q?qkuMg3JuJk0z8Lp56UMoBaYfS5JVZGf+z00f4X3AWz6/xgj3czlnjhTRAQgx?=
+ =?us-ascii?Q?UbYf+Po9mbUk5VPlVzz0laAsjW5m6uZlWtrw8BcS2H9hR1qrO+k5t5kB0FSg?=
+ =?us-ascii?Q?CpFPMMNT/n+z2oTTSgcRYH5GVo86lChl93NYhlWnvKjKBQFmYDeapfgd/yJ0?=
+ =?us-ascii?Q?P4JnmQWNb6esVPikwAA8G1Gyl3ufDdx02EhWC8JMoTY6lI2Nec9qgSSsMIFX?=
+ =?us-ascii?Q?/D7DLZXhgGQzf0RbTg86d8xDRyn54DlwPDZm6PAL9NOR94cfUQGKGMxFvdok?=
+ =?us-ascii?Q?goZlTjrGFdm/LLWmm7dB/w4HRDtMfM3VFq+RrOmPk71pmpAom/05+dY77PHm?=
+ =?us-ascii?Q?AocZMffeIui1/x3LPyACjZYJUecwT6/wEkoY77GXwytkePYdTuW4ks2dPxYE?=
+ =?us-ascii?Q?/8S3slMCAF/MuBaFRG6uy9yMo3AhCSev+kPcUWR3GQyICrprnmhv9eCF8yRE?=
+ =?us-ascii?Q?8CwpBVcGNq05ECfRV7HnLKJH9/ZKMnrug573sFIIssZVzEXtgm/YoObeP9rB?=
+ =?us-ascii?Q?WoI5NZWBCs3LLJuFyEBW/IsuzJA5FLoL+OBqGLToOYYz/PznPLAO0PRzj8lS?=
+ =?us-ascii?Q?r8ypPv/npwCo4KjuFKbSPir8qFWWI0tvxyuRdJe7WRDtqaaZ6+RASlbK3/jx?=
+ =?us-ascii?Q?CKML9UFBQ5n9MNx+FduIDXKLxT5vbfgyvEvdWooeehNiJ6BKfmy7QnghHQ9c?=
+ =?us-ascii?Q?ioUxvQ9u0Lp6iurgEBcsMS1FEfGHpL48VaZGrWEgzCm3yBV1vsCV?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1ab3242d-bcb3-41d7-973d-08df54c2d752
+X-MS-Exchange-CrossTenant-AuthSource: AM8PR04MB7874.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 00:33:12.4281
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: CVASnHraYBjfyWIBX0ZV/SzZCRqsQ/YZmOZ38RWPjU82tnW25pdDTwbCU8kd5CVifKI//3pL1uFT2rqb0Qj52GHwsUXJxF+RmjhR8ZZne//D8kLLL3OBscO74ZQF97MB
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA4PR04MB9223
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] serial: 8250: unbounded retry in serial8250_terminate_dma()
-  wedges locks/PM
---
+On Mon, Dec 07, 2026 at 05:40:48PM +0100, Konrad Dybcio wrote:
+>From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+>
+>Clock registration functions allow the clocks to be associated with
+>their provider, e.g. to track their runtime PM state. Pass the nearby
 
-commit 0a0494c8eadb44aba7c14322b0b197cce74742fd
-Author: James Hilliard <james.hilliard1@gmail.com>
+For the SoCs listed below, there is no runtime for clock generator, they
+are always on when SoC is powered up.
 
-serial: 8250: retain DMA resources when termination fails
+Not sure whether there are other benifits.
 
-This commit adds serial8250_terminate_dma() to retry
-dmaengine_terminate_sync() for both RX and TX channels with exponential
-backoff until both succeed, before serial8250_release_dma() releases DMA
-buffers and channels.
+>struct device ptr to enable that.
+>
+>Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+>---
+> drivers/clk/imx/clk-composite-93.c | 10 +++++-----
+> drivers/clk/imx/clk-frac-pll.c     |  7 +++----
+> drivers/clk/imx/clk-fracn-gppll.c  | 18 +++++++++---------
+> drivers/clk/imx/clk-imx8mm.c       | 24 ++++++++++++++++--------
+> drivers/clk/imx/clk-imx8mn.c       | 24 ++++++++++++++++--------
+> drivers/clk/imx/clk-imx8mp.c       | 30 ++++++++++++++++++++----------
+> drivers/clk/imx/clk-imx8mq.c       | 28 +++++++++++++++++++---------
 
-> diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250=
-/8250_dma.c
-> index 7681938457346..fad00d510652a 100644
-> --- a/drivers/tty/serial/8250/8250_dma.c
-> +++ b/drivers/tty/serial/8250/8250_dma.c
-> @@ -577,6 +577,51 @@ int serial8250_request_dma(struct uart_8250_port *p)
->  }
->  EXPORT_SYMBOL_GPL(serial8250_request_dma);
-> =20
-> +static void serial8250_terminate_dma(struct uart_8250_port *p)
-> +{
-> +	struct uart_8250_dma *dma =3D p->dma;
-> +	unsigned int delay_us =3D 1 * USEC_PER_MSEC;
-> +	ktime_t start =3D 0, last_report =3D 0;
-> +	bool first =3D true;
-> +	int rx_ret =3D 0, tx_ret =3D 0;
-> +
-> +	/*
-> +	 * Shutdown cannot return while DMA owns storage or callback state:
-> +	 * serial core frees the TX FIFO afterwards, and removal frees the port.
-> +	 * Retain both channels and retry outside the port lock. A permanently
-> +	 * failed DMA engine therefore prevents teardown from completing.
-> +	 */
-> +	do {
-> +		if (first || rx_ret)
-> +			rx_ret =3D dmaengine_terminate_sync(dma->rxchan);
-> +		if (first || tx_ret)
-> +			tx_ret =3D dmaengine_terminate_sync(dma->txchan);
-> +		if (rx_ret || tx_ret) {
-> +			ktime_t now =3D ktime_get();
-> +
-> +			if (first) {
-> +				start =3D now;
-> +				last_report =3D now;
-> +				first =3D false;
-> +				dev_err(p->port.dev,
-> +					"DMA termination failed: RX %d, TX %d; teardown blocked\n",
-> +					rx_ret, tx_ret);
-> +			} else if (ktime_ms_delta(now, last_report) >=3D 5 * MSEC_PER_SEC) {
-> +				dev_err(p->port.dev,
-> +					"DMA termination still failing after %lld ms: RX %d, TX %d\n",
-> +					ktime_ms_delta(now, start), rx_ret, tx_ret);
-> +				last_report =3D now;
-> +			}
-> +			fsleep(delay_us);
-> +			/* Retry promptly at first, then limit sustained retry activity. */
-> +			delay_us =3D min(delay_us * 2, 1 * USEC_PER_SEC);
-> +		}
-> +	} while (rx_ret || tx_ret);
+For i.MX8M, seems composite clks are not handled in your changes.
 
-[Severity: Medium]
-As reported by Raul E Rangel on v8 [1], can this unbounded retry loop
-deadlock global serial locks and system suspend when a DMA provider
-returns a persistent error?
-
-In-tree providers supporting pause and terminate can return non-retryable
-errors from device_terminate_all(), such as at_xdmac_device_terminate_all()
-returning a runtime PM error once dev->power.runtime_error is set.
-
-Because serial8250_release_dma() runs under caller locks, hanging here
-affects more than the failing port:
-
-- serial8250_unregister_port() -> serial_core_unregister_port() holds the
-  global serial_mutex and port_mutex across ops->shutdown(), deadlocking
-  registration and removal of all unrelated 8250 and serial_core UARTs.
-- uart_suspend_port() calls ops->shutdown() under port->mutex during
-  dpm_suspend() (without freeing xmit_buf or the port), wedging system
-  suspend or triggering a panic via dpm_watchdog_handler().
-- uart_hangup() runs on system_wq under tty_lock and port->mutex, pinning
-  a worker and blocking tty_flush_works() on close.
-
-Bounding the retry loop and retaining the affected DMA buffers and
-channels on permanent failure would avoid holding these locks
-indefinitely.
-
-[1] https://lore.kernel.org/r/20261029222734.3086943-2-rrangel@chromium.org
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-submit-ser=
-ial-8250-dma-cancel-v1-v15-0-89aa2d4c614c@gmail.com?part=3D8
+Thanks
+Peng
