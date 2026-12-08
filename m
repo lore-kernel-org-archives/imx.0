@@ -1,94 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796762814;
-	b=aOgxCtVb69lGAmud9G7uYTkJP4t97qWy6JG97Ns85H4nN4bXbESVTUzcOzfDo8yVj5Oq
-	 uRaGDS99BxCOIlz+V50zgSemofpB5G56UF6TV/kBfyJqjtREgl3sNAfqEzQZkR7nxm171
-	 iYU7esKMrSBxpkL0XzzbY2fZFs9FGI0BJTJmRaAA7a3v1U1XIjJg4vjWmq2MmnEFXO+1N
-	 5Nu7vGpa92Kj5nJoRW6L3ozhb/JbiQi6OzvUh0nxiEl7ph91Fu6hFE8G2IzzX0Kl40uSq
-	 kMuZMDFJZSQJBdAxZOYkQrzvCbuJUq6ktVkEYX5xtDcwq20Grd8nDE7ZZmVmIr0G2JQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796762814;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=O2MUlkyMAlgOYI7bvb0c+QWMGwU4CfhyAtIn3MrsnjQ=;
-	b=Ox3NKS6FqALN2S4j8d/hBc2dJUrUkcHvyPrdKOFHuEZUjyXi8XVo352+h7ja7f23LobE
-	 A3Ht8pRxUecZ3sAo3zR5gEbo6a+NatNYHiyBKsvEt3EpT9hMMdR61D6LYSp9G4EXzs6qb
-	 lbCyfGBTZlQNAqk2lUNj+OHnSxVukDjz1EEVYWFpEIoBrBut9/9Si74bu4QFs+R0m2+eM
-	 MvgXnvA7THXceARxBShI+FaReNo41PuOF9wAMdCw/AExOchSODSw055hP6bj+c2EUFGcE
-	 DX5Nrg1Hm/JgJBznjGgaslDUnDBWWeAkQrYVWq4kuXlDBa/NeHuyzJOfisM7eRlvljA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=kDhvF9gE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.53
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012053.outbound.protection.outlook.com [52.101.66.53])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796763213;
+	b=sDKwILRPWX+FKlCvzWB6AA+1MpcblGegUZhpgogjt/0tGds8zIa1xN7xf5Cz5sTCL81z
+	 TcGura/OqpXH8ilkb1vd8ULWD4izTLzvGpC2Zu1DOchzcvuYirlMou4fprCQotCrjOtv2
+	 pFB+a7Qnan6SFMAqO+Aqys7KHVE3A73jhiJ5/0ViiKl4DwbsbgrwcoFj7djxZb0nkzRWp
+	 8hJLPWRu8XZKh+hSJ1b5GVqpfOzzc11UVj33PScLmuufjNG3zhtLkK9U++fQ9cow4dqbl
+	 wXVWs8Nzvh1CWlsL02CLN+ZB95xZweUm/y6p6SruxBo+AIQ8ZWq3mRX4TKbwv90xzLA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796763213;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=l14vRWxgbUZR2QzoxcMWhH9U7AUrXXYbVL9WCMomwRE=;
+	b=lYCuuXIieAW4l1VeQQHnU51mooK/DF0qCPN+yv1O2V5nx9WpiGAHuUlkpKhS9JldjIcF
+	 eM8c6JhIj2F/3jpXnEm0Zk0ftytE7hm1gfS83+ZV6fxSoFI2eZuh9qvxCz1EkR5ZBQgwM
+	 ZkXOco7OIpm+F2a0rWRlff+vY7uu7rLdQF3EGWyXBlmQbWalOG99pv3oTenS8uVoBOyUs
+	 we6JM2q2H0bLJo+UYR0TBYJK3PnRrtt59SLNALziM9unqqW71IHbXTKyUUFCydXHEOY1V
+	 jUc3pOwV/sVJt55r/tv361eujKwoGXfVrdjhVVWBxyIc+XqhVqPCuOdJywvb/TCt3/w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VuqLsG+8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F3CF606A32D
-	for <imx@lists.linux.dev>; Tue,  8 Dec 2026 20:46:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F3CF606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89C24606A31D;
+	Tue,  8 Dec 2026 20:53:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=kDhvF9gE
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=TsB5nRfBRp4qibetzDtM57f1TNwwWbXpGmECZel3Y7AEJhWiNYb7xwejXFP/fm2cHBpKav7TPTr5U9vurBfqXTsuB+6iuVnBwO8GhCRPtv4xelevAHYMY2R9xjtElPAm4D+gMopT9tkWi9Y850cRd38WzNMcT7VpAHZOErJ7KqHZL0qtAGw/V36cYvRCV+Reffi0Doh9MUeFmjy84jVftXIualp819eRIPujxO1UaailKWybPIfJgEpzXprN1SvoGohkA/PRVf+GvZrcTOauyn3bMus1TmPMx3QzIZvB/FkBUMNqgVnGZGCWZiW6psmVcBC5WsvRWaq5S5UhlKoS1w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=O2MUlkyMAlgOYI7bvb0c+QWMGwU4CfhyAtIn3MrsnjQ=;
- b=evhD3Hpd7eiQ74Oz09eCpP+LMF4pazM++zrzkAl6XPFM6aiFa3521eBrinWbazdiMB0WnKA1d1iw2nn1lVy11FEq+obNcyRwHEpHbILKJYAxk767ONQFFM+ZFY9nUgnFWVYjFR9/tPvvOYaAcjYwT/p3+6Iz5Mn5afXHGigH7vtIPajIELBLWV3z5NeTF5xWd+3zgvSwyO73yAUVHLpZmL9d+QX7nEkYNclKGauSkpH/S/XxuT0oGMydOInn1RPObX497MOIUS5H0KqYB8JXjo3oxuD8FqfBgt7MEXtrxhEKaPvm/EwkRaFuJLxN8kPW2nZbYNKv0kVoHAHohWxbDA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=O2MUlkyMAlgOYI7bvb0c+QWMGwU4CfhyAtIn3MrsnjQ=;
- b=kDhvF9gE+zSHZrnJ0BvU5fnJqjfAeR0S7O1ldlrlews6ZPXVqS9581pfpfBfpc5NP8Ky8DMqvai4GxnzDFeCk/GY0fer965ks9uLXJdq4c9z4neHU3OzZk8XkAaB14HiM8DmwMVnWfZlIq9Wy2O0nLt7vLAMCH3KVF0kEBYmF6ymcwcir4QEd+Rq6iXNwuIkrh9K4DaQxeiZ0beqt+TDMIgr1KHHw5WZwpa7qR4NzVRBH9KholtAbTQtsokPSqbDFprRH2/m2KxFbleS4NMEKmWFY0yDIQPwzdGwVZ/k/rT7CpXxnNmlD6hJbHmWGni0tjgyDzUM5vjKcpNkuYTASA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by AS1PR04MB9333.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
- 20:46:50 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 20:46:49 +0000
-Date: Tue, 8 Dec 2026 14:46:40 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Angelo Dureghello <angelo@kernel-space.org>
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>,
-	Greg Ungerer <gerg@linux-m68k.org>, Vinod Koul <vkoul@kernel.org>,
-	Frank Li <Frank.Li@kernel.org>, Frank Li <Frank.Li@nxp.com>,
-	linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org,
-	dmaengine@vger.kernel.org, imx@lists.linux.dev,
-	Sashiko AI Review <sashiko-bot@kernel.org>
-Subject: Re: [PATCH v2 10/11] dmaengine: mcf-edma: fix wrong error handling
-Message-ID: <axhssFaoyMTrr_5S@SMW015318>
-References: <20261208-wip-ks-stmark2-dma-fix-v2-0-0256b3500e53@kernel-space.org>
- <20261208-wip-ks-stmark2-dma-fix-v2-10-0256b3500e53@kernel-space.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208-wip-ks-stmark2-dma-fix-v2-10-0256b3500e53@kernel-space.org>
-X-ClientProxiedBy: PH8P221CA0043.NAMP221.PROD.OUTLOOK.COM
- (2603:10b6:510:346::23) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VuqLsG+8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D9011F00936;
+	Tue,  8 Dec 2026 20:53:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796763213;
+	bh=l14vRWxgbUZR2QzoxcMWhH9U7AUrXXYbVL9WCMomwRE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VuqLsG+8MF/912wOBk/oWmq1N3K7PeYZ2DEw8D6L4CzAZdftStG30IzTgaJamvIq3
+	 R/e2AqiK0TzNUX+1Nbvyk7+Wu9j2YIC52LjcWvBA20SLVt+4V9PMHSc9KcJ8pqgybb
+	 x+qMnjJlSHVPogXsH7+HytRnmuPIgK2n/yCw6CPj1Yni/eObp9kSf3jv2qhzDq9l1D
+	 jWasOzdDXUNLvPgQxOFQiEUhOVQynlEO8FLtI6DKijnNc8A1KbcvPr8MORx9WJErc8
+	 H7Yuv0SkvprV4CnSnKcvTHXv9CqKKFxhvcTWy8lvD3pAzuGvpjhDkwMdGOjoVfo9Qx
+	 3op/Apklj2YVg==
+Message-ID: <sashiko-outbox-257453@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 4/4] crypto: remove async_tx framework
+Reply-To: sashiko-reviews@lists.linux.dev
+To: Frank.Li@oss.nxp.com, "Alasdair Kergon" <agk@redhat.com>, "Mike Snitzer" <snitzer@kernel.org>, "Mikulas
+ Patocka" <mpatocka@redhat.com>, "Benjamin Marzinski" <bmarzins@redhat.com>, "Song
+ Liu" <song@kernel.org>, "Yu Kuai" <yukuai@fygo.io>, "Li Nan" <magiclinan@didiglobal.com>, "Xiao
+ Ni" <xiao@kernel.org>, "Dan Williams" <djbw@kernel.org>, "Herbert Xu" <herbert@gondor.apana.org.au>, "David
+ S. Miller" <davem@davemloft.net>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>
+Cc: dm-devel@lists.linux.dev, linux-raid@vger.kernel.org, linux-crypto@vger.kernel.org, "Anatolij
+ Gustschin" <agust@denx.de>, "Saeed Bishara" <saeed@marvell.com>, "Rameshwar
+ Prasad Sahu" <rsahu@apm.com>, "Thomas Petazzoni" <thomas.petazzoni@free-electrons.com>, "Anup
+ Patel" <anup.patel@broadcom.com>, imx@lists.linux.dev, "Frank Li" <Frank.Li@nxp.com>, Frank.Li@kernel.org
+In-Reply-To: <20261208-asycn_tx_remove-v2-4-5378f7c78431@nxp.com>
+References: <20261208-asycn_tx_remove-v2-0-5378f7c78431@nxp.com>
+ <20261208-asycn_tx_remove-v2-4-5378f7c78431@nxp.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -98,124 +68,143 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AS1PR04MB9333:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: f5e6ab2b-c7d5-424d-b5c2-7953950950ad
-request-id: 5d60719c-4121-4b19-2cfc-08df556c61d5
-X-MS-Office365-Filtering-Correlation-Id: 5d60719c-4121-4b19-2cfc-08df556c61d5
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|1800799024|23010399003|366016|376014|19092799006|56012099006|10067099003|261022075727099003|261009223027099003|261102123227099003|261021123027099003|261021121427099003|261028144727099003|261026140227099003|261022105027099003|22082099003|18002099003|4143699003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	X6ifBFLO6FFXzLu3PA7rPDaOLMxNkoCO5lmPEDLU2ZwL5Da827mKlJf9tDiUqvAbpIFbHOuK5HiMKvOto6EbRCXfKV6Z66ZzlgQnOiWAWV9VZgNXq/udPf9b156da5qnwCdZ4StOCZic4s2kpXxnswP54Z+cKXQuGIwCFDnJGhNFfG96Fdm9vpdpSdePCYze2QBYDgXABZaFO9znidjnTT+2xpQe4YMjUpByG0ue6qgQel1KqzGZhyI8k43fLWVZMULJxNXwY5kFaxs4wSMcAXSU3/iCnQ30+77Ghy2A4rxflIxaKOPZLS5t97hPKyQFB05uy3Rl/+0leUjq4AFHqav/vOrl3vMe5gtBlD2Z7oKMjIfnkeHJzrhhj6AbL4xEbSXq3QZsjY1rdPEzevS7iT0Kuz/0ERfy6xC5sKSyRqscNy32dxN7NMnfN1PmSV6j3eN5qIyzoeWIsRQKCF9jYQ3dpxiGaFjTa+ZKP3GsbkrAA14xOi7YaoGJ6/cDXlximb3Ae6BwnfzMPb4jIrG8tauAoc4iyHQpsv3/t1FMSzflRpBzyPBFHAljj8si1CmOL3E2RLl7pE/sUklJZEzST6GM9gi1QpmurHyCw5OWbnk=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(1800799024)(23010399003)(366016)(376014)(19092799006)(56012099006)(10067099003)(261022075727099003)(261009223027099003)(261102123227099003)(261021123027099003)(261021121427099003)(261028144727099003)(261026140227099003)(261022105027099003)(22082099003)(18002099003)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?O5RkrU3eiFt9//gStrl84f0ilzFeMtiBO9uqXc7AKsQ1CXJQky1r0aJaW6oa?=
- =?us-ascii?Q?e78ZmzoOkP3yRax90WZWgrY6U2lJaznaDxixdt0AoW16NHETKd/BvjpTMkcq?=
- =?us-ascii?Q?NE3r+6okA7lv2/XkF6Rq18A8n4BFVt1ukS8izBO8jxvqjNi6e8TwCnbDajBj?=
- =?us-ascii?Q?Q00YkXn9XRG3pPAAteRclEXzJYKnBcfq4B6iOQdlomHaA5eMsh8RNaTgUx3/?=
- =?us-ascii?Q?Hj1JxW7wQZFoBdycwiy9o9m6lGy0UU1eSuzGzlm9OMwJ2vmXpYdIAWTGzDbm?=
- =?us-ascii?Q?09TShTbWnz99VLipdWtWF3mxOZsOloInH0F7fAb3jOXsmAIBl0SEZy4MYkOi?=
- =?us-ascii?Q?53b5fro1GK8rmPZAQMa9VY6itp/ZsJWYxaKwZMVHTA28E1smY/Glw66QkRdz?=
- =?us-ascii?Q?aLubQmHkdD7LPZZNXQk47nojxRB/CsFgjJ3tVpbPdNjUGkpJ5XCbcOzSJeqt?=
- =?us-ascii?Q?OQOnAFlOo2RcaP7b4uKFMfgIyPVesJVE7LZk5wQP5mRKPueKddZuQpIgsEO3?=
- =?us-ascii?Q?kt0FtRGlVFkQCIf+7zLmFDoXUvhHm012QlcESDpFK1sn85cwPGRj7pcE+Fsd?=
- =?us-ascii?Q?GBGkiobzmVCb7x5LDtGdrJf7NgPIZ95ZEnN5h6FiHATRYY4A9LBAULTVhyO4?=
- =?us-ascii?Q?JvSnEmfql/VeVqR/SZFYIlPZ7kCXBysGSTTWavNVQdVi9HhZ53x2GvwPEDcv?=
- =?us-ascii?Q?HIQa6SnyvJ8RqiUF516zGn5s5v357ELiSZqt2l5282eSX6YqW6qrD0UkAzA/?=
- =?us-ascii?Q?eCkGF3NV+w2sWxZKNbcEk8T9dFg6yVkHYiJU02lpQsFmncHqpTkn7d9PEsfg?=
- =?us-ascii?Q?Fyem6imGNCMYwT7zjINPj/YJns82m2djkiUiKhjJo65jkqxMlbUkoALmCDrH?=
- =?us-ascii?Q?8mcyUC/kXC0VOREReXFTlKYdjxH0im+uM3Yc/zNelBep5hK+0XPO1haoWIV6?=
- =?us-ascii?Q?09HqcevoPliGxzjLvgg8HW/U3PHDL10ghs+wE3MgBaxjPYbytImFRdwEwUWo?=
- =?us-ascii?Q?ONFvCtZRewjMyzCvo+Z/eQPiUBAILOHtJBRHnNaAx+tM8UyJnRnRRa9UWt5t?=
- =?us-ascii?Q?5R9UoEBbLqZNatYTny00V+w5EGG6jWb6poo9wcTT9nA49KQnu2vtSc6Y7HvM?=
- =?us-ascii?Q?X/7z+4OJGlRKqoOC/0Hbu1dYCzE/ec9aL8L11buEkTAX9LOvDHdY+CtVik+9?=
- =?us-ascii?Q?Rj977v5uQQ6JX6nyLNs+Gl6JJzlStYdVjG9ELtfPLKmuBRZWhqNkPlqqVYHw?=
- =?us-ascii?Q?zLChttjuYy6Nwb9xl4FrnEcQ8O4Q6QX/I0oeSm7o0WHY3n8Utuej/UfmQf6C?=
- =?us-ascii?Q?Yjm5mWt8U4S7JF54H8CnyfzUcgKevt98pkiKvqgoqMdWyR59S5T4C9KsxY26?=
- =?us-ascii?Q?+qZbHMIydtYCHtHpmaCCn2+kzCwkFbaATqefjLPLvKs660JOWyyl4ZnDomuU?=
- =?us-ascii?Q?o5m6b5d6lr7dpn5WReaeQh85cR+iBxmsP0sx75vUo80fCQzLRfT3MJAgPtUC?=
- =?us-ascii?Q?Iy3zvUrRKmqhgBVUUzmAu01Dc+4EjyyZ516wCTNFM3BLDHS4UJdv7VFbp8+u?=
- =?us-ascii?Q?q56UHSL1sMXT63pk2xk84F+eZSO/6s2+LtHhHRQ+jzGrZdB3cxwIR0U1X4bd?=
- =?us-ascii?Q?64WDVGuf15KRr+zg2GGrh7kadRERd9A7UYzQF7lRhVc3jVU/Jlgqqs5qgzId?=
- =?us-ascii?Q?qu4puhDKnvHwXUWTG7ApL7MMYU2njUEnfrr4uHKLeigGG14AMz4WOInRVMY9?=
- =?us-ascii?Q?P60ZTw6ZfrQUjOiO3n7zuSuZbth7ywxQVnYHF7E9rONKgH4qahaq?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5d60719c-4121-4b19-2cfc-08df556c61d5
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 20:46:49.8405
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: fPM8TpLGAnnfMCUbt0otZz3Hp9ZMLHiwpi38CiHnoc2ziiRaXrb2S8vNlzP7B7VWL9Hae2QlQwWybnou2/0Q0jSLmTa+lcmY4IIZKtpqzKcHlp4tu8ZxcDZujeZqNJMG
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS1PR04MB9333
+Date: Tue, 08 Dec 2026 20:53:31 +0000
 
-On Tue, Dec 08, 2026 at 09:35:14PM +0100, Angelo Dureghello wrote:
-> Fix wrong error handling on error interrupt.
->
-> In the usual case of no errors in "errl" register, previous code was
-> returning IRQ_NONE, skipping the check of the "errh" register.
->
-> The fix simplifies the check with a single iteration over all 64 channels.
->
-> Reported-by: Sashiko AI Review <sashiko-bot@kernel.org>
-> Link: https://sashiko.dev/#/patchset/20260907134037.1855408-4-gerg@linux-m68k.org?part=1
-> Fixes: e7a3ff92eaf1 ("dmaengine: fsl-edma: add ColdFire mcf5441x edma support")
-> Signed-off-by: Angelo Dureghello <angelo@kernel-space.org>
-> ---
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] dmaengine: ppc4xx: deleting linux/async_tx.h breaks adma.c
+  build
+- [Low] crypto: dangling Kconfig references after deleting
+  crypto/async_tx/Kconfig
+- [Low] crypto: stale MAINTAINERS entry and dmaengine docs for deleted
+  async_tx
+--
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+commit 7e2522ca16f40aef2c25b9874fc129088c04bd55
+Author: Frank Li <Frank.Li@nxp.com>
 
->  drivers/dma/mcf-edma-main.c | 23 +++++++----------------
->  1 file changed, 7 insertions(+), 16 deletions(-)
->
-> diff --git a/drivers/dma/mcf-edma-main.c b/drivers/dma/mcf-edma-main.c
-> index 82fadfe4552b..7465ca969441 100644
-> --- a/drivers/dma/mcf-edma-main.c
-> +++ b/drivers/dma/mcf-edma-main.c
-> @@ -42,29 +42,20 @@ static irqreturn_t mcf_edma_err_handler(int irq, void *dev_id)
->  {
->  	struct fsl_edma_engine *mcf_edma = dev_id;
->  	struct edma_regs *regs = &mcf_edma->regs;
-> -	unsigned int err, ch;
+crypto: remove async_tx framework
+
+This commit removes the async_tx framework, including crypto/async_tx/,
+include/linux/async_tx.h, and Documentation/crypto/async-tx-api.rst.
+
+> diff --git a/Documentation/crypto/async-tx-api.rst b/Documentation/crypto=
+/async-tx-api.rst
+> deleted file mode 100644
+> index 49fcfc66314ac..0000000000000
+> --- a/Documentation/crypto/async-tx-api.rst
+> +++ /dev/null
+> @@ -1,270 +0,0 @@
+> -.. SPDX-License-Identifier: GPL-2.0
 > -
-> -	err = ioread32be(regs->errl);
-> -	if (!err)
-> -		return IRQ_NONE;
+> -=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> -Asynchronous Transfers/Transforms API
+> -=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+[Severity: Low]
+Should the MAINTAINERS entry and dmaengine documentation references to
+Documentation/crypto/async-tx-api.rst be removed as well?
+
+The "ASYNCHRONOUS TRANSFERS/TRANSFORMS (IOAT) API" section in MAINTAINERS
+still lists Documentation/crypto/async-tx-api.rst, crypto/async_tx/, and
+include/linux/async_tx.h, all of which are deleted here, causing
+scripts/get_maintainer.pl --self-test=3Dpatterns to fail.
+
+Documentation/driver-api/dmaengine/client.rst and
+Documentation/driver-api/dmaengine/provider.rst also still point readers
+to Documentation/crypto/async-tx-api.rst.
+
+[ ... ]
+
+> diff --git a/crypto/async_tx/Kconfig b/crypto/async_tx/Kconfig
+> deleted file mode 100644
+> index 89bafa2efc300..0000000000000
+> --- a/crypto/async_tx/Kconfig
+> +++ /dev/null
+> @@ -1,28 +0,0 @@
+> -# SPDX-License-Identifier: GPL-2.0
+> -config ASYNC_CORE
+> -	tristate
 > -
-> -	for (ch = 0; ch < (EDMA_CHANNELS / 2); ch++) {
-> -		if (err & BIT(ch)) {
-> -			fsl_edma_disable_request(&mcf_edma->chans[ch]);
-> -			iowrite8(EDMA_CERR_CERR(ch), regs->cerr);
-> -			fsl_edma_err_chan_handler(&mcf_edma->chans[ch]);
-> -		}
-> -	}
-> +	unsigned int ch;
-> +	u64 err;
->
->  	err = ioread32be(regs->errh);
-> +	err <<= 32;
-> +	err |= ioread32be(regs->errl);
->  	if (!err)
->  		return IRQ_NONE;
->
-> -	for (ch = (EDMA_CHANNELS / 2); ch < EDMA_CHANNELS; ch++) {
-> -		if (err & (BIT(ch - (EDMA_CHANNELS / 2)))) {
-> +	for (ch = 0; ch < EDMA_CHANNELS; ch++) {
-> +		if (err & BIT_U64(ch)) {
->  			fsl_edma_disable_request(&mcf_edma->chans[ch]);
->  			iowrite8(EDMA_CERR_CERR(ch), regs->cerr);
-> -			mcf_edma->chans[ch].status = DMA_ERROR;
-> +			fsl_edma_err_chan_handler(&mcf_edma->chans[ch]);
->  		}
->  	}
->
->
-> --
-> 2.56.1
->
+> -config ASYNC_MEMCPY
+> -	tristate
+> -	select ASYNC_CORE
+> -
+> -config ASYNC_XOR
+> -	tristate
+> -	select ASYNC_CORE
+> -	select XOR_BLOCKS
+> -
+> -config ASYNC_PQ
+> -	tristate
+> -	select ASYNC_CORE
+> -
+> -config ASYNC_RAID6_RECOV
+> -	tristate
+> -	select ASYNC_CORE
+> -	select ASYNC_PQ
+> -	select ASYNC_XOR
+> -
+> -config ASYNC_TX_DISABLE_PQ_VAL_DMA
+> -	bool
+> -
+> -config ASYNC_TX_DISABLE_XOR_VAL_DMA
+> -	bool
+
+[Severity: Low]
+Does removing crypto/async_tx/Kconfig leave dangling Kconfig references in
+lib/Kconfig.debug, drivers/dma/Kconfig, and drivers/dma/dmaengine.c?
+
+lib/Kconfig.debug still defines ASYNC_RAID6_TEST (depending on
+ASYNC_RAID6_RECOV and selecting ASYNC_MEMCPY) even though
+crypto/async_tx/raid6test.c and its Makefile rule are deleted.
+
+drivers/dma/Kconfig still selects ASYNC_TX_DISABLE_XOR_VAL_DMA and
+ASYNC_TX_DISABLE_PQ_VAL_DMA under BCM_SBA_RAID, and still exposes the
+user-visible ASYNC_TX_DMA option.
+
+In drivers/dma/dmaengine.c, device_has_all_tx_types() still tests
+CONFIG_ASYNC_MEMCPY, CONFIG_ASYNC_XOR, CONFIG_ASYNC_PQ, and the
+DISABLE_*_VAL_DMA symbols, silently compiling out all capability checks.
+These dangling symbols also fail scripts/checkkconfigsymbols.py.
+
+[ ... ]
+
+> diff --git a/include/linux/async_tx.h b/include/linux/async_tx.h
+> deleted file mode 100644
+> index 1ca9f9e05f4f1..0000000000000
+> --- a/include/linux/async_tx.h
+> +++ /dev/null
+> @@ -1,203 +0,0 @@
+> -/* SPDX-License-Identifier: GPL-2.0-only */
+> -/*
+> - * Copyright =C2=A9 2006, Intel Corporation.
+> - */
+> -#ifndef _ASYNC_TX_H_
+> -#define _ASYNC_TX_H_
+> -#include <linux/dmaengine.h>
+
+[Severity: High]
+Will deleting include/linux/async_tx.h break the build of
+drivers/dma/ppc4xx/adma.c when CONFIG_AMCC_PPC440SPE_ADMA is enabled?
+
+drivers/dma/ppc4xx/adma.c still has #include <linux/async_tx.h>.  Simply
+dropping that include is not enough because adma.c includes adma.h before
+../dmaengine.h, and adma.h embeds struct dma_device and struct dma_chan
+without including linux/dmaengine.h itself.
+
+ppc440spe_async_tx_find_best_channel() in drivers/dma/ppc4xx/adma.c also
+now has no callers and loses its only prototype from
+arch/powerpc/include/asm/async_tx.h (previously included via
+linux/async_tx.h), triggering -Wmissing-prototypes.
+
+In addition, arch/powerpc/include/asm/async_tx.h is left orphaned with
+declarations referencing the deleted struct async_submit_ctl and
+__async_tx_find_channel(), and drivers/dma/Kconfig still defines and
+selects the dead ARCH_HAS_ASYNC_TX_FIND_CHANNEL symbol.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-asycn_tx_r=
+emove-v2-0-5378f7c78431@nxp.com?part=3D4
