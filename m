@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744918;
-	b=UyL1nb726lUDuSKjweo4ApOGhHFOE2f8Z5GeI7PQK3TMZ/WOokk9OxHK19Xpq16uxjlx
-	 2JtsLRsNNdoiFQ3CkfR821iS0AY2GVkX7CkvzTQnNK6MrccSEB6dQh95TVnpEy6tcCYR7
-	 oEbqiBFeNQUss4K2+DT/+CbnH9QtbUo5GDt0VSIvA/vLRS6XFEmW06RPblR2abB8ZNs4A
-	 ti2N6wgO0jhcyXCnZK/9CrBwqelHDDGKMESZTjiCzl3ehWsGGgswlY6L5VmgtyYHlk7ST
-	 AVXeSYKABeoh4CX6GWyYJbM3vnteM6zH365OsgRiuRRBCRozlNf33a9z80NWyaDZ4mw==
+	t=1796744944;
+	b=qffAdNXPv2VsW42Bzfk3iFzmzzfnlaG2fqzA68jcO5NVdNE4uC3uVAb12x7JnNhXehWq
+	 t1MJL2V19m3BXjJcpJzp4cBRcEwr5MHH5w8sB+R1HSDrTSLBBcarq5UdZJdk4ovAsOU+1
+	 BwR6Gy9I9nXD1/Hkx3DVKrslfQ2oL7FxstjHDrV+hKQE2c1Uir+kZ9j1xn7+wKZGFg1v/
+	 CiNUaBQrnR1Q07PE2K0cqpXpoU/FpjbafNAFUwex7YcVcy83PO2yKppu5NznyprKcdIW/
+	 UzxExXN8b5QytLrioBESD/X+xpJxQtwgX8pPDxQmddnBx1LrThNfhmhCW9zKHRCjY4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744918;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744944;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=0quh83l+FzVo9gii08ewKFIxHn963ngnqyOk4w9uCKg=;
-	b=YICwNaHJTvM1q5px1/H43GS2qsZ+wnhdcScQ/ogQH1hGOPR39H++I2iGLpRbkkujEAuL
-	 0oWUsHoZ8Qe35i4UKgyEs7RV7MRKKyXAzSRcNwjXCL/IkCHyyUDnVQmvnozgGVb/ZHWdr
-	 VOX3PmqBb18W4fKQvE4ZoR/6db1TDF+wMlI+8E/kwWlZfpc+lXr3e+Z2oUMx7LKt8sYBW
-	 4y6UbeZDsTLJr/cPVfjAKPofUHqDPKc3yOoSYX54urTx9y/5UxSCf+9xXmfIiV0LWLbPg
-	 NmvmVcGMBdDeSBThuTcnKwKuyc+07OhgpE1ScrBqn+GK+zyKx7DGbDV5qkjVHkXdEXw==
+	bh=YhPIoRBPSiWJ80atLxxRijCheoO2WfNSropUE3zPWg8=;
+	b=3ALKVx97qs7qo+g7nrvs85gYFncE0+BaQsfiugMACHHZd4K6VB6L7RvXXRYOboW85HGU
+	 ZjNEy7XhpMFsyDru3C5KGqEwNrmrcDv2zUs/bUl6Z4kcJdAtpywHAy8px1/YhI9XERbBs
+	 w7ihSDdXh9NRVwsEtrVD/5WJhxe7b+pBqtrOKbE+gDZy/8HORpSioVszUP3fCK4vyqgaq
+	 DbJqcBnyOYyOV23ZqWvgbeJ12QpbEW1MvDmf5rFQzPmxtyl0CSJMBLMNf55bBijrjZCQf
+	 F+MvtmTstOML7FwYDbqjxT7Qa93B9MzuE6egCkmjWznZu5Xm84w8bol7MNH3Qk4BVYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJDoK4Y4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=enGKuBIu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC27606A31D;
-	Tue,  8 Dec 2026 15:48:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24FF3606A31D;
+	Tue,  8 Dec 2026 15:49:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJDoK4Y4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3FB51F0092B;
-	Tue,  8 Dec 2026 15:48:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=enGKuBIu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C03B1F00A07;
+	Tue,  8 Dec 2026 15:49:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796744918;
-	bh=0quh83l+FzVo9gii08ewKFIxHn963ngnqyOk4w9uCKg=;
+	s=k20260515; t=1796744943;
+	bh=YhPIoRBPSiWJ80atLxxRijCheoO2WfNSropUE3zPWg8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EJDoK4Y4pBBcJB2ZGe0Ff9lLWrpS9bKzWRudRl9VA9SI3GOvKW2liJTYKRK6kixF2
-	 sZXZkoNnBOnqbqlAvP3dFP77/0A1okGkf6dI1uOCujU7Rl32A+zuWiFCki7/ZUfq3h
-	 BXZbpfWuLtbAvYQg3VAn9OKVM+fB/8T2AbsGixYMBnps86iUQc1XbzCE0JjoWCm9Sl
-	 d57QdC4L0hKX+dBOdxhWYc7fnK7DdvGS7cJhITq4l20sFdzD+aFi5+OzoWTccHbq6S
-	 F9nnb+kuOz/Dc2ADYAE8q79b5EeE1USVatyqcTpm+MQLsS42OWPzb+WhdaRnY5c6gg
-	 Hng8/v0nYfgrg==
-Message-ID: <sashiko-outbox-256938@kernel.org>
+	b=enGKuBIuNx2PKrXxTSC5rMw9l1S50okQUmBceSZwJGS3w8u+PBn+QvMfWsq4DWL0V
+	 L6keZyY+fypfbbOx6LvEXuLDf5kn60BKyTW0GanqPh2NRxmrBsWKnktyLKC1T1wSFQ
+	 cql6ve5PicBNe+kjWsUZI1s5xfnA9IH4agsoTbynpZV+b5Axm5vNFMTm7du6k0Fucu
+	 vtF83wMnbjxOGz+MlJDNjESN41kzRHptBRHkdxJUUqOujYXGd+rkSa8ucfhVOPR942
+	 LTZq6JZ2UNfOlOlgRxRegXlYGT1ArLjfyPImO3dIKzGD4bojeUcH66lGnmXzhYPVha
+	 2qep4n2ThYNzQ==
+Message-ID: <sashiko-outbox-256939@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 04/11] pinctrl: imx: Avoid inserting uninitialised
- pin groups on parse error
+Subject: Re: [PATCH v5 09/30] dmaengine: imx-dma: flip per-chan tasklet to
+ dmaengine BH
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lee Jones" <lee@kernel.org>, linux-gpio@vger.kernel.org, imx@lists.linux.dev
-Cc: Frank.Li@kernel.org
-In-Reply-To: <20261208153145.1241156-5-lee@kernel.org>
-References: <20261208153145.1241156-1-lee@kernel.org>
- <20261208153145.1241156-5-lee@kernel.org>
+To: "Allen Pais" <allen.lkml@gmail.com>
+Cc: dmaengine@vger.kernel.org, imx@lists.linux.dev, vkoul@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <763838c7a347989abac3c47358b5ec3050d470c5.1796741956.git.allen.lkml@gmail.com>
+References: <cover.1796741955.git.allen.lkml@gmail.com>
+ <763838c7a347989abac3c47358b5ec3050d470c5.1796741956.git.allen.lkml@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
@@ -61,47 +61,47 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 15:48:37 +0000
+Date: Tue, 08 Dec 2026 15:49:03 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] pinctrl: imx: missing devm_kfree() in
-  imx_pinctrl_parse_functions()
+- [Low] dmaengine: imx-dma: imxdma_tasklet() duplicates to_imxdma_chan()
+  helper
 --
 
-commit 218a664bf317ebe8ad43546fa56baff6e96064c7
-Author: Lee Jones <lee@kernel.org>
+commit 228eefa20ece6aacb664f2d6c1fd8779a349cf60
+Author: Allen Pais <allen.lkml@gmail.com>
 
-pinctrl: imx: Avoid inserting uninitialised pin groups on parse error
+dmaengine: imx-dma: flip per-chan tasklet to dmaengine BH
 
-This commit parses each pin group before inserting it into
-pctl->pin_group_tree and only registers a pin function with the groups that
-parsed cleanly, freeing failed per-group allocations on malformed DT entries
-while propagating -ENOMEM to abort probe.
+This commit replaces the per-channel tasklet in the i.MX DMA driver with
+the shared dmaengine bottom-half helper.
 
-> diff --git a/drivers/pinctrl/freescale/pinctrl-imx.c b/drivers/pinctrl/fr=
-eescale/pinctrl-imx.c
-> index 0a825f58448f9..1f127b1b91d36 100644
-> --- a/drivers/pinctrl/freescale/pinctrl-imx.c
-> +++ b/drivers/pinctrl/freescale/pinctrl-imx.c
-> @@ -664,14 +664,6 @@ static int imx_pinctrl_parse_functions(struct device=
-_node *np,
->  	group_names =3D devm_kzalloc_objs(ipctl->dev, *group_names, func->ngrou=
-ps);
->  	if (!group_names)
->  		return -ENOMEM;
+> diff --git a/drivers/dma/imx-dma.c b/drivers/dma/imx-dma.c
+> index 81c6276436f81..308fe407fe161 100644
+> --- a/drivers/dma/imx-dma.c
+> +++ b/drivers/dma/imx-dma.c
 
 [ ... ]
 
-> +	if (!i)
-> +		return -EINVAL;
+> @@ -592,9 +591,10 @@ static int imxdma_xfer_desc(struct imxdma_desc *d)
+>  	return 0;
+>  }
+> =20
+> -static void imxdma_tasklet(struct tasklet_struct *t)
+> +static void imxdma_tasklet(struct dma_chan *chan)
+>  {
+> -	struct imxdma_channel *imxdmac =3D from_tasklet(imxdmac, t, dma_tasklet=
+);
+> +	struct imxdma_channel *imxdmac =3D container_of(chan, struct imxdma_cha=
+nnel,
+> +						      chan);
 
 [Severity: Low]
-Does this early return leak group_names and func?  When all child groups in
-a function node fail parsing with a non-ENOMEM error, imx_pinctrl_probe_dt()
-ignores -EINVAL and lets probe succeed, leaving both devm allocations pinned
-on ipctl->dev for the lifetime of the pinctrl device.
+Could this use the existing to_imxdma_chan(chan) helper instead of
+open-coding container_of()?  The rest of the driver uses to_imxdma_chan()
+for converting struct dma_chan to struct imxdma_channel.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208153145.1241=
-156-1-lee@kernel.org?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796741955.gi=
+t.allen.lkml@gmail.com?part=3D9
