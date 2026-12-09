@@ -1,54 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796807263;
-	b=HkyHFLLGrBnYrJzYb8WaxsoLXxxkzUI2+JqGr0XOvZ2Kz6v8FZrAQb23k6hh4mbzoYyw
-	 GcXV4yBVdBmzdB0o8y3qHgVvkEq6tpkhEEtIMGIFeyrjb/LJM+30JR1vyJPQJPaOWVg0p
-	 wSFxYNSUi3JdjMB27QFc+YdqICZPG/IEFLVwBLZ6hzTK6KPye4OEsmZYJRE2ye7qk0WdR
-	 sRqUeJPHfPq3fr4jMS+tPd4QvKTpF1xhF3LYgm20cv5jWtRkimA26QUHeC1H5+nSjOqVt
-	 qTnKrRQaz2Vldm065X6KUWvPINJrdV072RepOeF+6H37R9PmwOwlGywJpvGPnEF4orQ==
+	t=1796808586;
+	b=LX/re9ulY37eqsLO8P6sZ40K4AoQjwb8rPQabsMR0hOMGicAbRIxCrC+r51EtN0vd804
+	 UtspIw7qrwObyplqR7zx73gYPLysW4XiZbNmJE3fFcxgY1f9pQID0N0ys6ErI2KnYfZi0
+	 bxg1NerqSU9PqolPbddQoPXwQyCv6Lb3mwns0C1k1zaKNAtRIz0UBNkKRg7tl5wh7GXQH
+	 OLMJQDShsmwjBDN3O6HfQ4FLYXdM8LI1c/GY+N8tRdd0spQ3I3aqLwvn1lGkC0XYcuXfK
+	 z42iwb61ftRF7rL6B3LU43S7Hw2gRXdJmn80hPVEwW8UbX/BVpgq4X+GpgxQoS7HntQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796807263;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=5mZvvOYNfkpm96fJXKD+FV11Fy9f19bWz1NJTJ0Mcp0=;
-	b=gJd8KDbP2jxl7vNG3ysRvyqSIESd7bKHqpC9vmC/Cka6KO3uY9kDHoczx64MHhxc+k/A
-	 uTvAfW/Nm04U7p+V8x9KrBfnkyUeFj3QxWb0gtuyQJuFZAJgnvU35mg8o8ZcMesidBYHR
-	 uDo3lt2O41HDH9S80MBXiISv3v8c795koHRytNd7vmCbwx9P3GqIBlVxLwFfQdv2IfBGq
-	 k8PEiFFJJWFHYWrmttXdoaXjEj1CTzD/8AE8RJ1I+Gf0FukgdEB/tgj28LJv0tNjJ867H
-	 JHi8HF38U3RdmOMLa5oiCF74qN2XpPqaqgx1HlO5BU8mBTGkzzTpZEzUoyAEbIXOtIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808586;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=ykz7t/9cRHyuRyLxYoliIsrxq4uui0cLYCHMRtWcNhM=;
+	b=Azl1PO6Hb+QY9WmElViNAl+SHf19gQa/+r0QKLqaM/ScXxtgUzdPtrTGcELtenkICn8Q
+	 hu4pGAqCUsEwqXQpgjKDl1d1inwtwR1VRz8S05D3o20FED/6EaocALVHV1WpwCHHmPjhS
+	 Fn3cZ6jHbLXUSIRtIol8yW9hrRZLW1otCWp9dfqkc4zTa07ld377UCATYlJCsIWb3l4n8
+	 eqOzUp4pZu1j42rYsr+kKQYzUN3C/U/eO1BegDXGAM4YI8PqRM6yz8MTxdcG9gXPYZFDW
+	 IVmZ8cWQBPsblUVYc8Eo/NQArDe9+ebjV76fLcCnCZvvvjoSUkpfIwQuhvxquEg7XNw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=V4HufmaF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=NBFZf1YO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDB18606A31D
-	for <imx@lists.linux.dev>; Wed,  9 Dec 2026 09:07:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDB18606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09A28606A31D
+	for <imx@lists.linux.dev>; Wed,  9 Dec 2026 09:29:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09A28606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=V4HufmaF
-ARC-Seal: i=1; a=rsa-sha256; t=1796807210; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=IzQUpOhSi75HgUxlWfS3kbcTJwrPhmUDp7+pZtwl8xNubRMhKnA8rv7dT20MrRBzmK9eyMaexGLdtowctfTjuoM3v7WAyY6cyvhMkAZctI0LD5RI9vcx1Xn1+LPRf9odNCkDpWxILp1L00TcyM0KY2pc7vnJcIF1BWoIK7OT8pE=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796807210; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=5mZvvOYNfkpm96fJXKD+FV11Fy9f19bWz1NJTJ0Mcp0=; 
-	b=LPIzBPzCoX6xgr62Ajbo6svAqm+g1VWWTLgiCPp+RzpIraq4wuocc5ggtwjdvxHUDrH+I7JKHTd5RFTVF0D/s1Jblou2baNj16W4gjjn8bZpaJT1CHxNcNy6ae2wdc/8bEhmpDYwR8aHS00azn5IVPadWqRegmfDz/SRcL9AmUY=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=benjamin.gaignard@collabora.com;
-	dmarc=pass header.from=<benjamin.gaignard@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=V4HufmaF49uEdfQt6gBYaIIOm6lIolpv33azjfgE8+TpbjNjQtXio1NcnT0t1hMC/8sd/K7ECGxyTMpUM4WluHkqB3BvuRbI+NY5vl7F3WxDhRpWqPTokln334FEiy56H9ydV/6fZBY5eu23vJqnwFnANvuZWB62S5CkuMxjcI4=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=5mZvvOYNfkpm96fJXKD+FV11Fy9f19bWz1NJTJ0Mcp0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796807207063256.1217252527555;
-	Wed, 9 Dec 2026 01:06:47 -0800 (PST)
-Message-ID: <3e61b292-8ec0-4b49-8c38-67122ae89bdc@collabora.com>
-Date: Wed, 9 Dec 2026 10:06:41 +0100
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=NBFZf1YO
+Received: from localhost (unknown [IPv6:2a0a:edc0:0:701:f9a:93b4:6dbd:54b1])
+	(Authenticated sender: fdi@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 97C7020025B;
+	Wed, 09 Dec 2026 10:29:42 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796808582;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ykz7t/9cRHyuRyLxYoliIsrxq4uui0cLYCHMRtWcNhM=;
+	b=NBFZf1YOdy2xgFRdQSJ+lJ3CFkCYca1/emE90mQwJn57IPGEtfB7ZjMvZXpE2wAmokQAgp
+	Ja1p49NPAUatBOl250ZUKy2rrnqL9d+4bBLOXH3EdYiTHaOcr0Bh3coJ/jgj8UvQ8piEWS
+	6BboQepCZDaPENsiJkcbVXPpRDl6BnIweU1rhNIQfjzsKoJOdp8WlDzhMjgJrVlGpFq3VQ
+	cIg2t3VF3l3Q8lQ9WOw0DC5awTpJjd+w+epmVG2UUEVVpxgs6VmZcv3HRAPPEZmwJR1qwD
+	6wsradW9RZLBDbw+4bObBigVqSoq3FFikTki+71XsgkrZl/CWIxWq6uigvG2dQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796808582;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ykz7t/9cRHyuRyLxYoliIsrxq4uui0cLYCHMRtWcNhM=;
+	b=Q2MVPgRZTKviYs0PlKB/EpiF0hRLdOrPGjBjKpat3J1tsyf7/3c2+RPABRD09IvERT2Syf
+	noMNYeL7PXo/vUMIrP/vFq9RWOes6chk+Qc3hqEOZNrJ6MYGLANRJsIROfOL5d5+KV7Ctf
+	mcB6Xs1TMzDU4CbLsI992lSAsZRQsDHk/NxFRZ5V8dKYthfGQ4jTG+pDuoBD+VTTPR7qb0
+	5P4bXGpirGa9WkF3nVn8UEhAeAuXlAMiBvbmVvpZfhe4oyJFs0gpoJ6qxXTmZnA0qlBTfS
+	pXfbPxdFprnnIY9NhhekK/vLfE7MJ2dmJ0YiCCJP56I729NKpOje4NAG2QemXA==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=fdi@pengutronix.de smtp.mailfrom=f.diener@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796808582; a=rsa-sha256;
+	cv=none;
+	b=La/zADmcXZWy2fkD0DMUDeEhr3b2u38eP27ryHuECOaPecjkIwyl/SNg7CRFLvL7vbzQiz
+	GZ3oLIDTpAZOj23hTf4Z7VVBbFDBXCQnKlJVoyfuVOwEBcgFSBe7ImKTWBmUjU/5wiDtTQ
+	obf927NLt0AIC289QlDHKKTBzhquMZPMAQYoxqPhsk6W7lbK0kyD5NKxLAFXvmfzNJyWsw
+	eJQFxCOkom/+x6SwzzK4eiPgg2m/qj4/vdj67D0FYrqYWdUhWT7l3bz9e7qGftgkyyTQWu
+	q3A+n1SylHca1OZjpxjUX1XwA5BIDtg7AZTKozNeIwCgA4Wul4/yg/l31WEQfQ==
+From: Freimut Diener <f.diener@pengutronix.de>
+To: Francesco Valla <francesco@valla.it>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, Sascha
+ Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team
+ <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, Shawn Guo
+ <shawnguo@kernel.org>, Francesco Valla <francesco@valla.it>,
+ devicetree@vger.kernel.org, imx@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Marco
+ Felsch <m.felsch@pengutronix.de>
+Subject: Re: [PATCH v3 1/3] arm64: dts: freescale: imx93-11x11-frdm-common:
+ Enable I2C level shifter
+In-Reply-To: <179675526494.223001.11882690463236409236.b4-review@b4>
+References: <20261208-imx93-frdm-fixes-v3-0-5e42fe477166@pengutronix.de>
+ <20261208-imx93-frdm-fixes-v3-1-5e42fe477166@pengutronix.de>
+ <179675526494.223001.11882690463236409236.b4-review@b4>
+Date: Wed, 09 Dec 2026 10:29:42 +0100
+Message-ID: <877bhipzsp.fsf@theta.mail-host-address-is-not-set>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -58,63 +95,26 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 1/4] media: verisilicon: g1: rework VP8 codec
-To: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
- Frank Li <Frank.li@oss.nxp.com>
-Cc: p.zabel@pengutronix.de, mchehab@kernel.org, Frank.Li@nxp.com,
- s.hauer@pengutronix.de, kernel@pengutronix.de, festevam@gmail.com,
- linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org,
- linux-kernel@vger.kernel.org, imx@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, kernel@collaboar.com
-References: <20261208165810.58657-1-benjamin.gaignard@collabora.com>
- <20261208165810.58657-2-benjamin.gaignard@collabora.com>
- <axhjzQESlCqvTVr-@SMW015318>
- <5d341fa23b85b653efff853f2d241285cfa2f86d.camel@collabora.com>
-Content-Language: en-US
-From: Benjamin Gaignard <benjamin.gaignard@collabora.com>
-In-Reply-To: <5d341fa23b85b653efff853f2d241285cfa2f86d.camel@collabora.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
+Francesco Valla <francesco@valla.it> writes:
 
-Le 08/12/2026 à 22:16, Nicolas Dufresne a écrit :
-> Le mardi 08 décembre 2026 à 14:08 -0600, Frank Li a écrit :
->> On Tue, Dec 08, 2026 at 05:58:07PM +0100, Benjamin Gaignard wrote:
->>> The codecs implemented for G1 hardware do not use the `hantro_reg`
->>> structure to describe registers bitflieds, unlike the codecs
->>> developed later for G2.
->> And empty line between paragraph
+>> Without the PMIC's I2C level translator enabled, probing the GPIO
+>> expander fails with input/output error:
+>> 
+>>        pca953x 0-0020: failed writing register: -5
+>>        pca953x 0-0020: probe with driver pca953x failed with error -5
 >>
->>> This patch changes how hardware bitfields are described to unify
->>> the coding style across the Verisilicon driver.
->>> It also introduces a new way of programming the hardware: all values
->>> are first written to memory and then copied to the hardware in a
->>> single operation.
->> Are you sure that tolerate difference write order to register?
-> The ip only tolerate raster order for the register writing, this has been a
-> common source of bug, similar to skipping a register, even if not useful
-> for the specific codec used in the current operation.
-
-Yes it works very well on the hardware.
-I have fully test it on imx8mq.
-
-Benjamin
-
 >
->>> This new approach will be used in the next generation of hardware
->>> to improve performance.
->> why? I suppose should be similar if use writel_relaxed().
-> I guess we don't know what we are doing, and the doc says use that only if
-> you know what you are doing. But to be fair, for codec we really want to go
-> the shadow buffer direction as it open up bunch of optimization, including
-> programming the register in ram ahead of the completion IRQ.
->
-> Nicolas
->
->> Frank
->>
->> _______________________________________________
->> Linux-rockchip mailing list
->> Linux-rockchip@lists.infradead.org
->> http://lists.infradead.org/mailman/listinfo/linux-rockchip
+> I assume you are booting using Barebox? I did not see this with U-Boot,
+> but there the board setup code manually enables the level shifter.
+
+Yes, indeed, I encountered this when booting from unpatched barebox.
+
+While including this in the respective barebox devicetree makes the
+error go away, I did not submit a separate patch to barebox, as this
+change will arrive there through the linux devicetree sync once this is
+merged.
+
+Best,
+Freimut
