@@ -1,69 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796798218;
-	b=VXcA1Hl2MpSzUduPBJHiSJpYN3uyChZjaMu4gBC2K4iLhUvAf65VxUauhdRTD8yZdqQ9
-	 I0OU4sPHLbW3Io2yyIygRC5oUnEG1VCmNGTJO/xoERiuA6cSG4eOoNCCfuxuebOOxBZJU
-	 wqwsy0Qk1+1glCj9oU7CH8vc5WeUkBQdzb3LFiPSXfRMSIJl2Kcl93s/M8abKIQbz6DHW
-	 Qnho3JfiSnHd/+YXA+KyCeH6T7QftiMloIKpL6NFqjDL0j3pzsaAM57tC2+/cujENaM9x
-	 lDg+LRRxg2EPhtR7ntWyDwWNXF1tNHE+n7oGK9CwIp+xTdBy2k2ll8LJThcHAd4eKCg==
+	t=1796799718;
+	b=1GF4heaXTvf7hyUUxVA+wyC1eFLX236MPlvL7kzcrpNERSMz41EL7J0ZYwbmXeMLGd6D
+	 5Vr5Amb7ZLbzFmmhxMZ/9el2aGI1j2aDnSB90oBrn1QlQQ6Rwv4mTH7jC98qFrxH2eCEx
+	 nz6BCa022k3Q2OY+mL0lI+32pl1bKi/Nj9MRGqhk6WOQ5303nGUcei8tvBbsCmat+nsoH
+	 1o8Fx005NJ+XfmuN1hNZd5ysCyyUAlZ4Grm6q4DZMwRTTBDHhlYCz9QuoCVtw6sdSYUa3
+	 O9iQIBKDSOb+9iV/MbxyZDaowcBnZHSQ/ONlNZGimpARwc0OiV7seMLg3702XN7tlig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796798218;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=O3gWdMasMjkD1q9wOBBdJsPa/XTKdKDMJO5gvR+6f2k=;
-	b=Mi1XyvOVEZrlgEjQrRWYsPRuCR2jmOZcVQW2cLzv4HTcVBqSIOj8cpPNtgVK1f1/BVy/
-	 A0VaiQognUP6dpg7r4+8Yj6/6GsnZI+fZqglMcg93q/jHOqj1pAueFqoMiLI50M2xqGEf
-	 SM7hMlp4mHjZo2izlJwLtjg+Uu7AmWfF0XM/O+gjyL+G0zyeV0+kzD6dFSv1xeRVjkHZE
-	 Nm/YMi7e340efrF91of9UeBRQTNjjLRwAlSkogJR84V81Is/SUYb3YPVyRzwsmXIImn+x
-	 KagDeugjNXZ9V1eopUZdNKe3EFnO8Qyvh/3gbdSpxCXwAEct1YzXVcU5T/m/z3+IYMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796799718;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=nTHO0KbOGzethN8TYF9cKxlJMyXafk5kJ6JBKYLkUj8=;
+	b=P3AVt0OHwLnB6TUxotxubPH8pdgYWJ9i0g+V+oTCP35B80oxMbuE4gkVS+R4yVsPftlM
+	 f1Y5R7lJ4c1fO9q4uUdB+unAeevmLvKKSsNt4RoxOAHTlouEMy1a2oDhKP37Rk8LilSjZ
+	 wuPFYeLmkSHO7HG417ZljWdU7cDe6ynd6oCe6AQt5QsX5eTzMgtxC7l642WRN8sR5EuNE
+	 xFGu9YgF3RT2VJiinCSSPpo/VdoTdMLuzt7sN6/KeSpin/sYlL1PJq8JYd5cGgKCvYC/R
+	 39zgQUfw+dnFEdhLHGy7oHN6CyIPQEqxAPR+hySWYblysRkyzth0BdVSgILsRStu3Gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JXkjNC/n";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=iscas.ac.cn;
+	spf=pass smtp.mailfrom=iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.81
+Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65F42606A31D;
-	Wed,  9 Dec 2026 06:36:58 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXkjNC/n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41FB51F0092B;
-	Wed,  9 Dec 2026 06:36:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796798218;
-	bh=O3gWdMasMjkD1q9wOBBdJsPa/XTKdKDMJO5gvR+6f2k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JXkjNC/ngyXMhQJQSyAQagA2GnjWOrDChO9PwSg/wpNsHlhlbVsFYFRiw1mx/MPGu
-	 6u0Wjv3v4FJpbkVe48eIYGxDiqS+1hyNZS6iFhCySsln20WRd6jZ2J24nmRoKcySle
-	 o9dfM8QUGhqgE+krIGOlQz/uPTfJ5MJ1KCRsOtieM4foC1wvcsPvPzMDh1vsHjwPDN
-	 nlcpFUm36NFILFaiDhtEQVLSm3rMq19NILy57WcqwxFZL2s0Zo6Kj34Z8DZhCITpFg
-	 tNJeEFyNdx5H1ivF7ZTyghyVnIK4Q1tTyqhlJ0SXg1Zewwj6btwMh2eN2rNgtuhhUu
-	 pgz0b2QRO5/+A==
-Date: Tue, 8 Dec 2026 22:36:55 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Frank.Li@oss.nxp.com
-Cc: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>,
-	Li Nan <magiclinan@didiglobal.com>, Xiao Ni <xiao@kernel.org>,
-	Dan Williams <djbw@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-raid@vger.kernel.org,
-	linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
-	Anatolij Gustschin <agust@denx.de>,
-	Saeed Bishara <saeed@marvell.com>,
-	Rameshwar Prasad Sahu <rsahu@apm.com>,
-	Thomas Petazzoni <thomas.petazzoni@free-electrons.com>,
-	Anup Patel <anup.patel@broadcom.com>, imx@lists.linux.dev,
-	Frank Li <Frank.Li@nxp.com>
-Subject: Re: [PATCH v2 0/4] async_tx/md: Remove async_tx framework
-Message-ID: <20261209063655.GH2380@sol>
-References: <20261208-asycn_tx_remove-v2-0-5378f7c78431@nxp.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43E60606A31D;
+	Wed,  9 Dec 2026 07:01:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43E60606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
+Received: from [192.168.0.103] (unknown [123.116.51.226])
+	by APP-03 (Coremail) with SMTP id rQCowACnt5i2_BhrZd+tAg--.19238S2;
+	Wed, 09 Dec 2026 15:01:11 +0800 (CST)
+Message-ID: <b1f1fdbe-515a-444f-8278-e9153dcdf987@iscas.ac.cn>
+Date: Wed, 9 Dec 2026 15:01:10 +0800
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -73,105 +45,159 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208-asycn_tx_remove-v2-0-5378f7c78431@nxp.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next] dt-bindings: net: Move nvmem-cells into the
+ bindings that use them
+To: joseph@telaak.dev, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Kevin Hilman <khilman@baylibre.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?=
+ <rafal@milecki.pl>, Vladimir Oltean <olteanv@gmail.com>,
+ Claudiu Manoil <claudiu.manoil@nxp.com>, Wei Fang <wei.fang@nxp.com>,
+ Clark Wang <xiaoning.wang@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+ Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
+ Heiko Stuebner <heiko@sntech.de>, Yixun Lan <dlan@kernel.org>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Parthiban Veerasooran <parthiban.veerasooran@microchip.com>,
+ Inochi Amaoto <inochiama@gmail.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, Frank Li <frank.li@nxp.com>,
+ Shenwei Wang <shenwei.wang@nxp.com>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Fabio Estevam <festevam@gmail.com>,
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+ Maxime Ripard <mripard@kernel.org>, Florian Fainelli <f.fainelli@gmail.com>,
+ Nicolas Ferre <nicolas.ferre@microchip.com>,
+ Claudiu Beznea <claudiu.beznea@microchip.com>,
+ Paul Cercueil <paul@crapouillou.net>,
+ Gerhard Engleder <gerhard@engleder-embedded.com>,
+ Po-Yu Chuang <ratbert@faraday-tech.com>, Shawn Guo <shawnguo@kernel.org>,
+ NXP Linux Team <linux-imx@nxp.com>, Marcin Wojtas
+ <marcin.s.wojtas@gmail.com>, Lorenzo Bianconi <lorenzo@kernel.org>,
+ Felix Fietkau <nbd@nbd.name>, Oleksij Rempel <o.rempel@pengutronix.de>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, David Wu <david.wu@rock-chips.com>,
+ Christophe Roullier <christophe.roullier@foss.st.com>,
+ Stefan Wahren <wahrenst@gmx.net>, Alexey Charkov <alchark@flipper.net>,
+ Michal Gorlas <michal.gorlas@9elements.com>,
+ Marcello Sylvester Bauer <marcello.bauer@9elements.com>,
+ netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, linux-amlogic@lists.infradead.org,
+ imx@lists.linux.dev, linux-arm-msm@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, linux-riscv@lists.infradead.org,
+ spacemit@lists.linux.dev, linux-mediatek@lists.infradead.org
+References: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
+Content-Language: en-US
+From: Vivian Wang <wangruikang@iscas.ac.cn>
+In-Reply-To: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:rQCowACnt5i2_BhrZd+tAg--.19238S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxJF47ur1kZrykXr13GrW8Xrb_yoW7Jr1fpF
+	WfCF1ftr1ktr1xW39aqw48CrnxXrnYya1UKFn2v347KFs8GFySqr4a9rn8XF1UCw48Wayj
+	qF4j9F1rKFyDA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvEb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4
+	vEx4A2jsIEc7CjxVAFwI0_Cr1j6rxdM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVAC
+	Y4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJV
+	W8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkI
+	wI1lc7CjxVAaw2AFwI0_ZF0_GFyUMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r
+	1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CE
+	b7AF67AKxVWrXVW8Jr1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42
+	IY6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI
+	42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWI
+	evJa73UjIFyTuYvjxUyPr4UUUUU
+X-CM-SenderInfo: pzdqw2pxlnt03j6l2u1dvotugofq/
 
-Hi Frank,
+On 12/9/26 11:47, Joseph Telaak via B4 Relay wrote:
+> From: Joseph Telaak <joseph@telaak.dev>
+>
+> ethernet-controller.yaml defines nvmem-cells and nvmem-cell-names for a
+> single mac-address cell, and every Ethernet binding includes it. A
+> device with a cell of its own, such as the factory calibration of the
+> RGMII delay lines on the Siflower SF19A2890 GMAC, cannot add it: the
+> common schema rejects any other name, and loosening it would let every
+> binding that does not narrow the properties accept any cell.
+>
+> Define the properties in each binding that uses them, and drop them
+> from the common schema. Those are the 16 bindings with nodes that take
+> their MAC address from nvmem, in net-next or queued in linux-next,
+> ethernet-switch-port.yaml for the switch ports that do, and four
+> bindings that listed the properties as "true", leaving the constraint
+> to the common schema. Each allows the single mac-address cell, as
+> before. The users were found by running dtbs_check on both trees, on
+> arm, arm64, mips and riscv, the only architectures whose device trees
+> use nvmem cells, without the properties in the common schema.
+>
+> A binding that does not list the properties no longer allows them, so a
+> board can take its MAC address from nvmem only where its controller's
+> binding does.
+>
+> Suggested-by: Rob Herring <robh@kernel.org>
+> Link: https://lore.kernel.org/r/20261208160129.GA411475-robh@kernel.org
+> Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+> ---
+> Rob suggested this on the Siflower SF19A2890 GMAC series [1], whose
+> binding needs a second nvmem cell for the factory calibration of its
+> RGMII delay lines. That series will be based on this patch.
+>
+> With this patch, dtbs_check with CONFIG_OF_ALL_DTBS on arm, arm64, mips
+> and riscv, and dt_binding_check, report nothing new on net-next or on
+> next-20261208. One warning goes away: the dm9000 node of ingenic/ci20,
+> whose name fails ethernet-controller.yaml, no longer also reports its
+> nvmem cells as unevaluated.
+>
+> Two of the bindings have users only in linux-next so far:
+> microchip,lan8650 (imx93-charge-control-y, from the i.MX tree) and
+> spacemit,k3-dwmac (the K3 CoM260 boards, from the SpacemiT tree).
+>
+> Two series in review also use these properties. Alexey Charkov's [2]
+> adds a "unique-id" name to the common definition; with this patch, the
+> bindings of the controllers that use it would list that name instead.
+> Michal Gorlas's HPE GXP UMAC binding [3] uses a mac-address cell in its
+> example, so it would list the properties itself. Whichever lands second
+> needs the change, and I can rebase on either.
+>
+> [1] https://lore.kernel.org/r/20261201-sf19a2890-gmac-v2-1-8d2c513db496@telaak.dev
+> [2] https://lore.kernel.org/r/20261125-rk3576-otp-cpuid-mac-v5-0-b3125c9a5fc8@flipper.net
+> [3] https://lore.kernel.org/r/20261205-umac-v1-3-0796aa6e51c7@9elements.com
+> ---
+>  .../devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml        | 6 ++++++
+>  Documentation/devicetree/bindings/net/amlogic,meson-dwmac.yaml    | 6 ++++++
+>  Documentation/devicetree/bindings/net/brcm,amac.yaml              | 6 ++++++
+>  Documentation/devicetree/bindings/net/brcm,bcm4908-enet.yaml      | 6 ++++++
+>  Documentation/devicetree/bindings/net/cdns,macb.yaml              | 6 ++++++
+>  Documentation/devicetree/bindings/net/davicom,dm9000.yaml         | 6 ++++++
+>  Documentation/devicetree/bindings/net/engleder,tsnep.yaml         | 6 ++++--
+>  Documentation/devicetree/bindings/net/ethernet-controller.yaml    | 8 --------
+>  Documentation/devicetree/bindings/net/ethernet-switch-port.yaml   | 6 ++++++
+>  Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml      | 6 ++++++
+>  Documentation/devicetree/bindings/net/fsl,enetc.yaml              | 6 ++++++
+>  Documentation/devicetree/bindings/net/fsl,fec.yaml                | 6 ++++--
+>  .../devicetree/bindings/net/marvell,armada-370-neta.yaml          | 6 ++++++
+>  Documentation/devicetree/bindings/net/mediatek,net.yaml           | 6 ++++++
+>  Documentation/devicetree/bindings/net/microchip,lan8650.yaml      | 6 ++++++
+>  Documentation/devicetree/bindings/net/microchip,lan95xx.yaml      | 6 ++++--
+>  Documentation/devicetree/bindings/net/nxp,dwmac-imx.yaml          | 6 ++++--
+>  Documentation/devicetree/bindings/net/qcom,ethqos.yaml            | 6 ++++++
+>  Documentation/devicetree/bindings/net/rockchip-dwmac.yaml         | 6 ++++++
+>  Documentation/devicetree/bindings/net/spacemit,k1-emac.yaml       | 6 ++++++
+>  Documentation/devicetree/bindings/net/spacemit,k3-dwmac.yaml      | 6 ++++++
+>  Documentation/devicetree/bindings/net/stm32-dwmac.yaml            | 6 ++++++
+>  22 files changed, 118 insertions(+), 16 deletions(-)
 
-On Tue, Dec 08, 2026 at 03:40:49PM -0500, Frank.Li@oss.nxp.com wrote:
-> This RFC is collecting more feedbacks to device when is good time to remove
-> whole async_tx framework and how to remove it safely. And is overall
-> direction correction.
-> 
-> Little to no real hardware acceleration usage:
->   Most systems run RAID5/6 parity calculations on the CPU using optimized
->   XOR/PQ implementations, while DMAEngine-backed async_tx acceleration is
->   rarely present or exercised.
-> 
-> Added abstraction and maintenance cost:
->   async_tx introduces an extra layer between MD RAID and parity operations,
->   making the code harder to understand, debug, and maintain.
-> 
-> Modern CPUs outperform DMA offload:
->   SIMD implementations (SSE/AVX/NEON and architecture-specific RAID
->   routines) often provide better performance than DMA descriptor setup and
->   completion handling overhead.
-> 
-> Obsolete hardware dependencies:
->   Many async_tx acceleration backends were designed for older DMA/XOR
->   engines that are no longer common in contemporary systems.
-> 
-> Complex asynchronous execution model:
->   Dependency chains, callback handling, and DMA transaction management
->   increase code complexity without corresponding performance benefits on
->   typical deployments.Simplifies RAID code paths: Removing async_tx allows
->   direct use of synchronous XOR/PQ helpers, reducing indirection in raid5.c
->   source code [linux/drivers/md/raid5.c].
-> 
-> Reduces testing burden:
->   Eliminates rarely used code paths that are difficult to validate and more
->   likely to accumulate latent bugs.
-> 
-> Aligns implementation with actual usage:
->   The vast majority of MD RAID deployments already rely on software parity
->   generation rather than DMA offload.
-> 
-> Current dmaengine support xor is
-> 
-> Driver File		Driver Name			First Added Date
-> ==========================================================================
-> mv_xor.c		Marvell XOR Engine (mv_xor)	2008-07-08
-> ppc4xx/adma.c		ppc440spe ADMA (PPC4xx)		2009-12-11
-> fsl_raid.c		Freescale RAID Engine (fsl_re)	2015-03-03
-> xgene-dma.c		APM X-Gene DMA			2015-03-18
-> ioat/init.c		Intel IOAT DMA (ioatdma)	2015-08-11
-> mv_xor_v2.c		Marvell XOR Engine v2		2016-06-16
-> bcm-sba-raid.c		BCM SBA RAID (Broadcom)		2017-05-15
+Acked-by: Vivian Wang <wangruikang@iscas.ac.cn> # spacemit,k1-emac
 
-This looks great from a design / architecture perspective.
-
-The actual patches could use some work, at least to fix the Sashiko
-comments (it found quite a few issues).
-
-There is also debris that should be cleaned up as part of these patches:
-
-- drivers/dma/ppc4xx/adma.c:20: #include <linux/async_tx.h> (build
-  break), plus the now-unused ppc440spe_async_tx_find_best_channel()
-  (drivers/dma/ppc4xx/adma.c:1368-1414).
-
-- arch/powerpc/include/asm/async_tx.h: Entire file (only included by
-  include/linux/async_tx.h).
-
-- lib/Kconfig.debug:2481-2492: config ASYNC_RAID6_TEST (references
-  deleted ASYNC_RAID6_RECOV, ASYNC_MEMCPY, and
-  crypto/async_tx/raid6test.c).
-
-- drivers/dma/Kconfig:145-146: select ASYNC_TX_DISABLE_XOR_VAL_DMA and
-  select ASYNC_TX_DISABLE_PQ_VAL_DMA in BCM_SBA_RAID (both symbols were
-  deleted).
-
-- MAINTAINERS:4296-4302: ASYNCHRONOUS TRANSFERS/TRANSFORMS (IOAT) API
-  entry pointing to the deleted files.
-
-- Documentation/driver-api/dmaengine/client.rst:7-8 and
-  Documentation/driver-api/dmaengine/provider.rst:98: Broken references
-  to deleted Documentation/crypto/async-tx-api.rst.
-
-- arch/m68k/configs/*_defconfig (12 files) and
-  arch/powerpc/configs/ppc64_defconfig: CONFIG_ASYNC_RAID6_TEST=m.
-
-- Stale comments in drivers/md/ referencing async_gen_syndrome,
-  ASYNC_TX_XOR_DROP_DST, ASYNC_TX_XOR_ZERO_DST, async_tx.
-
-Those fall within the scope of these patches, IMO.
-
-Follow-up patches should remove:
-
-- The dead async_tx plumbing in dmaengine
-
-- The leftover async scaffolding in drivers/md/raid5.c
-
-- Likely CONFIG_XGENE_DMA, CONFIG_AMCC_PPC440SPE_ADMA,
-  CONFIG_BCM_SBA_RAID, CONFIG_FSL_RAID, CONFIG_MV_XOR, CONFIG_MV_XOR_V2,
-  as well as parts of CONFIG_INTEL_IOATDMA.
