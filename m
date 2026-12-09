@@ -1,58 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796857788;
-	b=fUM0BxkOZMIDsyYKK48FLmz1bY5rJSBn/P1G1dywgnNBUQ2qI8i0llJjVWXbzkbuY851
-	 13LthdtdINeC71HyYaTM22Ln/rcb0TxJL6LmJrNauGJA4vs2qbNfY99jlDQ79VLCPyaio
-	 5XJokSml1cDl89Mpl3BUT6NMAUrJQydoD3WF15Hu04zMaSUelVrvNdBoSVMV5DZoLIZR+
-	 bvQUyPEppEQq6AjvpNu4ViIz2kww/TmbY9VWLwbT61Hshs4W0i0lZenEX5IyplQVqI6k7
-	 Tg86NrCuF+Zf3KduHNUsgVN4qOXg2G0IrYS7SXxyOiqoiP32C7XrWqg6z/uabWURQWw==
+	t=1796858456;
+	b=KbeeQ6vO7qI+/mHElSCw6fdvdCZOqvDWMjpnRGyfOtiWz0hkepns3jR7qJTkXdTaOjzL
+	 +zyEqS/gpXeChXFPSA817Xw+I+sNiDgdS94SnGKnguXASRDQXJ4p8Khx3N1S3VaNZejht
+	 LyRe97dlaVUwXM40PejcL4wOIdn/S+oLDQRzRA41n0pKOgkLOl2Zv0xb+nMjiYOwycx4j
+	 w/2JJJ9JyT1De3F+0EeZCzZbF2Ecl6lfJaRrm14UqXkxzVvUxcCcsPNdZhtavhi0xSxN0
+	 XQBTseFv8zPnFjOXEbfDnWtl7FF41d1O7l/YVLqWX4Xmjnl/b3V8lwacD6uRwpDq5gA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796857788;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796858456;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=aay4LDDChO71MIXAjMfmsUbnCetWD1DcuzoGHsWHEPI=;
-	b=pZjJuUEl9fm6k3fPj8rnd9hvzksKoWH9GCMcqe/hXJWBpofPcO/ui7aq5JZHQkj6jshV
-	 l+S9cFITS3AsMvtPXAdggsh3klFDZTuDn6GZquEEa71H7vi8M8lX5EFKSVR/NX6HFSQjQ
-	 WAjySlbjaH3WiDvNzeXBnsru5qBrLsuSeC/cqzOgRaB0edVlXQMHzdud+e3qM2Bc4q6/g
-	 VjOGK6rYgWoyJRwXQMO+q6w27F60SVG7fGUO/wqF16rxPZ/mGGyXYsqKLNoJVRY+Q4uLp
-	 M6aIr1tAwsLt5ncLIx5sSz3TkeVxjbyYNmm8ES9qN6Pgt09CFkjTiuYLzbA+9zU66tw==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Yuxz7jv/Jb7K+RqAZpI03TApoxdU61nsvuLajJnoP5U=;
+	b=tMN+fVmeVKbIwNHJxAVQi5kLnFTWcBJHompwXdUzNMuHbwQK13/Sl9fuJ6N+4dFPHIJb
+	 7H1ZI1Mv556NfWX1KUgRjty3NxeFK7oBa5Nbku0tw5XiJfcrXd2QT1ej8RFwlJaNGjBoB
+	 i2FIQR3vE6ti+nDvUvHNbaMuAs/t6MxShlJoUQs2YFv1KsSJdogXIaFOA0oIV2sJwOHNZ
+	 Gu5UjJYtVlvmxwFi1r2/HtfCloS82fyDU/NV1sasZ0IzaK7HSsSChr7IdfFmtJIJs9IOP
+	 cZ7k1uUfRQDOjIZRirAUskmzk/5DkS7iYlDFyxAj5rzptBktBgl1WX1TUULghDkjqzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LMNkIKCW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oygBm6Ja;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E16A606A692;
-	Wed,  9 Dec 2026 23:09:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C31B8606A31A;
+	Wed,  9 Dec 2026 23:20:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LMNkIKCW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 510A81F00A04;
-	Wed,  9 Dec 2026 23:09:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oygBm6Ja
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 262431F0092B;
+	Wed,  9 Dec 2026 23:20:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796857787;
-	bh=aay4LDDChO71MIXAjMfmsUbnCetWD1DcuzoGHsWHEPI=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=LMNkIKCWl7wl0qff9F2RpVUPf52KAoKYq0n26RP9j0UICsp6GzLRcr5PccjU1NNrA
-	 M4eYjCvZU7AZ2+I0yGPMLCoXnhqyGC+1L+8osEsM2lC6/tQXzOiDY5exTHcMk1fLv2
-	 3HSOi1Nyst7rChILGrEci++s8obMaUfNa/3on99k/fYB9YTgqoD1IefkM1Tjf/o62V
-	 z9jiNaMc9DGyD6STIse7wFT3vVWDdn3FW48vBM+1te6WcMbALElEjKIMSNO1KqWjZ5
-	 /iFHkcRFvjl+ZCRR2ICpyrXJcO8f8UPQLMec4DQRJVaU4Wdr2qjW1qifXixfzYWXMx
-	 mj8vELPvklqtw==
-Date: Wed, 9 Dec 2026 23:09:45 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Fabio Estevam <festevam@gmail.com>
-Cc: lee@kernel.org, andy@kernel.org, mfd@lists.linux.dev,
- imx@lists.linux.dev, Frank.Li@nxp.com, Jonathan Cameron
- <jonathan.cameron@oss.qualcomm.com>
-Subject: Re: [PATCH v7 2/2] mfd: mxs-lradc: Convert to
- devm_clk_get_enabled()
-Message-ID: <20261209230945.5588b789@jic23-hlaptop>
-In-Reply-To: <20261209172634.330445-2-festevam@gmail.com>
-References: <20261209172634.330445-1-festevam@gmail.com>
-	<20261209172634.330445-2-festevam@gmail.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1796858456;
+	bh=Yuxz7jv/Jb7K+RqAZpI03TApoxdU61nsvuLajJnoP5U=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oygBm6JaviqTcwLGfkXGOItARpV086/VvbRF1jeQvRrWxjItzy32ou4Rj/Q4YydVf
+	 ZWAxZ+FzV5cEe3cWhnVfFf5VczGKA+6K4+KQ8ZF5KZioP7ErU1Q9T0MaMkOzo7inIX
+	 Pjgw16eLfM6+5Se966RdMiIlezCWd+m9uCtn8AHR73hUCSyTSc971CJZFk6vA9tOPn
+	 UrGVh6nqbJlGf6p1WynQtEPzxPyXuoadnWsV3fJW5peWJcpYWQzLir+oZrgLtkykwq
+	 6Dj760ps0afLmUiB85V4y9T5E2zU/zNBPRUZPelyehpvdFMu4e+4Nz6m2Si1H99CJw
+	 fYdWOKIThkAsg==
+Date: Thu, 10 Dec 2026 00:20:52 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Lee Jones <lee@kernel.org>
+Cc: Sumit Semwal <sumit.semwal@linaro.org>, 
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, linux-media@vger.kernel.org, 
+	dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org, linux-kernel@vger.kernel.org, 
+	=?utf-8?Q?Cl=C3=A9ment?= Le Goffic <clement.legoffic@foss.st.com>, 
+	Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>, Akash Asthana <akashast@codeaurora.org>, 
+	Alain Volmat <alain.volmat@foss.st.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+	Antti Laakso <antti.laakso@linux.intel.com>, Asmaa Mnebhi <asmaa@nvidia.com>, 
+	Bakulchandra Shah <Nehal-bakulchandra.shah@amd.com>, Carlos Munoz <carlos@kenati.com>, 
+	Carlos Song <carlos.song@nxp.com>, Cedric Madianga <cedric.madianga@gmail.com>, 
+	Dong Aisheng <aisheng.dong@nxp.com>, Elie Morisse <syniurge@gmail.com>, 
+	Enrico Zanda <e.zanda1@gmail.com>, Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
+	Gao Pan <pandy.gao@nxp.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Hans de Goede <hansg@kernel.org>, imx@lists.linux.dev, 
+	Israel Cepeda <israel.a.cepeda.lopez@intel.com>, Johan Hovold <johan@kernel.org>, 
+	Khalil Blaiech <kblaiech@nvidia.com>, linux-arm-kernel@lists.infradead.org, 
+	linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
+	linux-stm32@st-md-mailman.stormreply.com, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+	Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>, Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>, 
+	Pengutronix Kernel Team <kernel@pengutronix.de>, Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>, 
+	Piyush Malgujar <pmalgujar@marvell.com>, Robert Richter <rric@kernel.org>, 
+	Roja Rani Yarubandi <rojay@codeaurora.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Shyam Sundar S K <shyam-sundar.s-k@amd.com>, 
+	Siemens Networks <michael.lawnick.ext@nsn.com>, Suneel Garapati <sgarapati@marvell.com>, 
+	Vadim Pasternak <vadimp@mellanox.com>, Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>, 
+	Wolfram Sang <wsa+renesas@sang-engineering.com>
+Subject: Re: [PATCH v2 0/9] i2c: Fix 9 critical and high bugs across I2C bus
+ drivers
+Message-ID: <axniCDnkOnPp2RCj@zenone.zhora.eu>
+References: <20261208163248.1658285-1-lee@kernel.org>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -62,116 +80,32 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208163248.1658285-1-lee@kernel.org>
 
-On Wed,  9 Dec 2026 14:26:34 -0300
-Fabio Estevam <festevam@gmail.com> wrote:
+Hi Lee,
 
-> The LRADC clock is acquired with a managed helper but enabled and
-> disabled manually.
-> 
-> Acquire the LRADC clock with devm_clk_get_enabled() instead of a bare
-> devm_clk_get() followed by a manual clk_prepare_enable(), so it is
-> prepared/enabled for the device lifetime and released on unbind.
-> 
-> This conversion makes the code simpler.
-> 
-> Suggested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-> Signed-off-by: Fabio Estevam <festevam@gmail.com>
+meanwhile...
 
-LGTM though you could make more use of dev_err_probe() in here
-to simplify things a little more.  Either way:
+> Lee Jones (9):
+>   i2c: imx-lpi2c: Clear rx_cmd_buf pointer after freeing in
+>     lpi2c_imx_dma_xfer()
+>   i2c: qcom-geni: Clear dma_buf pointer after releasing DMA buffer
 
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+... I pushed these first two patches to i2c/i2c-fixes while we
+sort out the reviews elsewhere.
 
-> ---
-> Changes since v6:
-> - Rebased against 7.4-rc2
-> 
->  drivers/mfd/mxs-lradc.c | 35 +++++++----------------------------
->  1 file changed, 7 insertions(+), 28 deletions(-)
-> 
-> diff --git a/drivers/mfd/mxs-lradc.c b/drivers/mfd/mxs-lradc.c
-> index aa55f88399ef..c3dd2d80e7f1 100644
-> --- a/drivers/mfd/mxs-lradc.c
-> +++ b/drivers/mfd/mxs-lradc.c
-> @@ -160,17 +160,10 @@ static int mxs_lradc_probe(struct platform_device *pdev)
->  	if (IS_ERR(lradc->base))
->  		return PTR_ERR(lradc->base);
->  
-> -	lradc->clk = devm_clk_get(&pdev->dev, NULL);
-> -	if (IS_ERR(lradc->clk)) {
-> -		dev_err(dev, "Failed to get the delay unit clock\n");
-> -		return PTR_ERR(lradc->clk);
-> -	}
-> -
-> -	ret = clk_prepare_enable(lradc->clk);
-> -	if (ret) {
-> -		dev_err(dev, "Failed to enable the delay unit clock\n");
-> -		return ret;
-> -	}
-> +	lradc->clk = devm_clk_get_enabled(dev, NULL);
-> +	if (IS_ERR(lradc->clk))
-> +		return dev_err_probe(dev, PTR_ERR(lradc->clk),
-> +				     "Failed to get and enable the delay unit clock\n");
->  
->  	ret = of_property_read_u32(node, "fsl,lradc-touchscreen-wires",
->  					 &ts_wires);
-> @@ -193,8 +186,7 @@ static int mxs_lradc_probe(struct platform_device *pdev)
->  			dev_err(&pdev->dev,
->  				"Unsupported number of touchscreen wires (%d)\n"
->  				, ts_wires);
-> -			ret = -EINVAL;
-> -			goto err_clk;
-> +			return -EINVAL;
-Less clear it is worth doing here, but I'd probably still use
-			return dev_err_probe().
+Thanks,
+Andi
 
-
->  		}
->  	} else {
->  		lradc->buffer_vchans = BUFFER_VCHANS_ALL;
-> @@ -204,29 +196,17 @@ static int mxs_lradc_probe(struct platform_device *pdev)
->  
->  	ret = mxs_lradc_get_irqs(pdev, lradc, data);
->  	if (ret)
-> -		goto err_clk;
-> +		return ret;
->  
->  	num_cells = lradc->touchscreen_wire ? ARRAY_SIZE(mxs_lradc_cells) : 1;
->  	ret = devm_mfd_add_devices(dev, PLATFORM_DEVID_NONE,
->  				   mxs_lradc_cells, num_cells, NULL, 0, NULL);
->  	if (ret) {
->  		dev_err(dev, "Failed to add subdevices\n");
-> -		goto err_clk;
-> +		return ret;
-		return dev_err_probe().
-
->  	}
->  
->  	return 0;
-> -
-> -err_clk:
-> -	clk_disable_unprepare(lradc->clk);
-> -
-> -	return ret;
-> -}
-> -
-> -static void mxs_lradc_remove(struct platform_device *pdev)
-> -{
-> -	struct mxs_lradc *lradc = platform_get_drvdata(pdev);
-> -
-> -	clk_disable_unprepare(lradc->clk);
->  }
->  
->  static struct platform_driver mxs_lradc_driver = {
-> @@ -235,7 +215,6 @@ static struct platform_driver mxs_lradc_driver = {
->  		.of_match_table = mxs_lradc_dt_ids,
->  	},
->  	.probe = mxs_lradc_probe,
-> -	.remove = mxs_lradc_remove,
->  };
->  module_platform_driver(mxs_lradc_driver);
->  
-
+>   i2c: sh_mobile: Terminate DMA before freeing bounce buffer in
+>     sh_mobile_xfer()
+>   i2c: stm32f7: Prevent duplicate execution of
+>     stm32f7_i2c_dma_callback()
+>   i2c: stm32f7: Allocate smbus_buf separately for DMA safety
+>   i2c: usbio: Validate full reply length in split-read loop
+>   i2c: amd-mp2: Synchronise IRQ completion with command timeout
+>   i2c: mlxbf: Reject zero-length SMBus reads to prevent stack overflow
+>   i2c: octeon: Guard to_pci_dev() with dev_is_pci() in
+>     octeon_i2c_set_clock()
