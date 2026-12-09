@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796850627;
-	b=kfNMaC/a6wQnSUnerw+K+SkNF+lW6FIyHAHGIQ8fFzDmEJxSmNwGLNZj4ePLDgdn1weH
-	 eHrk1pnq+W2fThAU0o9SIC7DNAcyPWCzLMro4cysO9AZQeGMY939H8eRW/MMUshe7Jb1B
-	 r58MjoYq0iZLV3ZkvgTTBFMd7G2Z7pG2A9EWf7H/7WZiKR6uNmHClObRHafpNwwfhBZSz
-	 QEelp6qa7La2bS/kq4uvFRndJiyv82JhFWQAN8sHsSmsylUqyo1Frx64ikmEqK+PEHZC7
-	 jChkMbp+Vdu1X+O+fPDOQdlTr6o6puhiQMhWPWiTn/T4viyiLxe4AAVFzP3XaNZ5YWA==
+	t=1796850817;
+	b=ODufAOcuRQ737AL71lZPERa4yChbxQ3KtRfHeYHmRQGLDmEDMAxFVwPgBHIW9pBQKPQ+
+	 VRJJ7+0/8gBUdKSZeLEY97Fif6LjDfoWu8x7j6YJfwhJ8nOTuofC0fdnCEqRnnYmpWXM8
+	 P5dmE6Hzo3Tg8quxIJksgPE1w5mm3XSneFI/SZVA2UXK5b13VB71TfdVPU/4xz1ZvqjPQ
+	 N6ol5Vi+FxL7KXbySQkorRkilO32CmFqrnpERhdyL14rKb02tSWzWxtxqCXY8P23eJLkK
+	 a8OCvM8e9SI8VCf0bZmUmoSiuKzv34AT7JEunqpmNtShQmUcEsFG2BEGrx1OfaW++Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796850627;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796850817;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=VhACjOcH6ZGIft/Y7f2XPiDxm8sOD/oEZBR5BCXH+Wo=;
-	b=cd0aWja7zEFlBwbYgOE9TW0OIFZv4T5lcpMnf0cjlvcRhtTTvdOalSvKa6irCInIgYHj
-	 H0EGejsuOQ77S6hDzY76VB50VDt+j7f9EEcFEOMGMV+wEI40oXwZtBWPlfw2Lp4aYAALJ
-	 BRvWORh+Frz1qhr90FpTaS8TqaXYqK592w9zaiV/BWbs8K1HinIrd9AwwCNmPpHTYyGto
-	 bOK//4f22fy8elxrWuV/wYXzP8HYmxd/SwA7WJzlvL78VAe6HXkAnxX9M6c4i+PVPiafm
-	 TJ+4pGEtotqvbFVGk0pR5RgdK/Ip2I3CmezpklxpmnJYUAEItqPmCRQ3s0woXwhbM1A==
+	bh=2Vvsjv8XD1fuwnYAXVo8wNCQ12/9kR5g1yQbIbFLaNo=;
+	b=3utdV+OIs6JepQ5/6bqOPS+dNM01ihK0kuHTBncn29cf285VvExJeipn0P9NbAYrDCU1
+	 wkXZfem2K2y5WTNeDT/GbJ0edZToOnnxYa1lwnsbI66Cjh5UZ5SC7OID5dEtoeH/r5lKt
+	 G5smaFmnbDZ6EG+leKMWCL0S6P4azKIFIR0vRhu+oLJmU5in6h1VN8CE+0Dr5AnMvgNd1
+	 EAwWVdZvWXzlM818UvvIWXEzO9L7RCDhy1BoWWOq8dWoSsFv2N7jWhSFGSuWQJSveeHAr
+	 LnQ9rC5T2EslD6ct7t9fGgIeJL5DcGAxFMA7nEL9Zyy1C5fEurxr+bA0kxx3yoRVhsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oBG3FQHA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AW+PoFYc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F04AB606A31A;
-	Wed,  9 Dec 2026 21:10:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCAC4606A31D;
+	Wed,  9 Dec 2026 21:13:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oBG3FQHA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 530A01F00936;
-	Wed,  9 Dec 2026 21:10:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AW+PoFYc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22A071F0092B;
+	Wed,  9 Dec 2026 21:13:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796850626;
-	bh=VhACjOcH6ZGIft/Y7f2XPiDxm8sOD/oEZBR5BCXH+Wo=;
+	s=k20260515; t=1796850817;
+	bh=2Vvsjv8XD1fuwnYAXVo8wNCQ12/9kR5g1yQbIbFLaNo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oBG3FQHAnyn/SQlugU1hvjYFaIYYJ2IiOm6LxAuGPHLGST07XN6/se7lQxWZpvosK
-	 Kvg3EvXZ8iVCB4STIUiTbnGvGz7xOYC38yMhUN7dNI4JLum2hpb5YU6DmAnlKECnKE
-	 2ffk4kMC1kpTd7DOMDT4aQzh0M6O0Q2okCoIYAfzSJhjNROIjvbNkA+Xs/7mF6XaMI
-	 tkJcwTZWmL84fg3zHBB/pI5yVXV2LzCUXkkkuIiHOD1E6EgFFJfO93K0Mlv394lCvs
-	 oX62gxQnjih4NJ6mTFOnXx4PEscp+gQiEidviea/o366+PCrLzKY2xkbZQXEjwMkqH
-	 Aii6yE+Y0EOjQ==
-Message-ID: <sashiko-outbox-259697@kernel.org>
+	b=AW+PoFYcGZEy5LYN9KiYfO5y/n/Np5CK/JWw+6g+35o/UX9dzNBgDd1wOclY7Q9XX
+	 cxlX50cAa7/UD1sfeI5UUVcXEA0uwUZ1lF1UKWWfIMKFlyzK2IWPIU4LG+xN4qGZFI
+	 mEuckyiJCuOW2lOKSukOnq2D1wIxAajjOdbR+BDKpDFXpxRo6+cTPt9r4g0C/s3Quo
+	 oPWMaAy3TSjDMnnx/Cwd7aY4z7FO+BxUD+KnATqSp3DZVUcMb7KcjSZBA83x/pQnA0
+	 I3g0+5Es6bi4Bp2uhmePVEi53e05nwR9Yfji7lbgxtwjsEA71xYaQFMx+A4Hy6S7rC
+	 jrOT2Fk+0ev3A==
+Message-ID: <sashiko-outbox-259701@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 4/5] timer-imx-gpt: Allow 32K clock to be used as a
- clock source
+Subject: Re: [PATCH v3 5/5] ARM: dts: imx: kobo-clarahd: Use 32K clock for
+ the timer
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Andreas Kemnade" <andreas@kemnade.info>
 Cc: imx@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261209-imx6-idlestop-v3-4-802ae284208c@kemnade.info>
+In-Reply-To: <20261209-imx6-idlestop-v3-5-802ae284208c@kemnade.info>
 References: <20261209-imx6-idlestop-v3-0-802ae284208c@kemnade.info>
- <20261209-imx6-idlestop-v3-4-802ae284208c@kemnade.info>
+ <20261209-imx6-idlestop-v3-5-802ae284208c@kemnade.info>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
@@ -61,90 +61,71 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 21:10:25 +0000
+Date: Wed, 09 Dec 2026 21:13:36 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] clocksource: timer-imx-gpt accepts 32k clock on unsupported
-  GPT types
-- [Low] clocksource: timer-imx-gpt registers 32k clock as ARM delay
-  timer
+- [High] ARM: dts: imx: removing per clock on gpt1 breaks DTB
+  compatibility
+- [Medium] ARM: dts: imx: 32k gpt1 clock breaks delay timer in
+  mxc_clocksource_init()
 --
 
-commit 17a5063c54ca1ad30d6e786ad9291f1336541152
+commit 49c66f1a817c7f924053c0cd565f5fa8f47c82b8
 Author: Andreas Kemnade <andreas@kemnade.info>
 
-timer-imx-gpt: Allow 32K clock to be used as a clock source
+ARM: dts: imx: kobo-clarahd: Use 32K clock for the timer
 
-This commit adds support for using a 32 kHz clock as the clock source in
-the i.MX GPT timer driver, adjusting clockevent min_delta for low clock
-rates and configuring stop mode on i.MX6DL.
+This commit overrides the gpt1 timer node in the Kobo Clara HD device tree
+to replace the "per" clock with the 32K CKIL clock.
 
-> diff --git a/drivers/clocksource/timer-imx-gpt.c b/drivers/clocksource/ti=
-mer-imx-gpt.c
-> index 9637bc3551eb3..c0629e87cba5b 100644
-> --- a/drivers/clocksource/timer-imx-gpt.c
-> +++ b/drivers/clocksource/timer-imx-gpt.c
-
-[ ... ]
-
-> @@ -288,8 +297,7 @@ static int __init mxc_clockevent_init(struct imx_time=
-r *imxtm)
->  	if (ret)
->  		return ret;
+> diff --git a/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clarahd.dts b/arch/ar=
+m/boot/dts/nxp/imx/imx6sll-kobo-clarahd.dts
+> index 1000ee8b807aa..8baa58f914b85 100644
+> --- a/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clarahd.dts
+> +++ b/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clarahd.dts
+> @@ -46,6 +46,12 @@ &gpio_keys {
+>  	pinctrl-0 =3D <&pinctrl_gpio_keys>;
+>  };
 > =20
-> -	clockevents_config_and_register(ced, clk_get_rate(imxtm->clk_per),
-> -					0xff, 0xfffffffe);
-> +	clockevents_config_and_register(ced, rate, rate < 1000000 ? 3 : 0xff, 0=
-xfffffffe);
-> =20
->  	return 0;
->  }
+> +&gpt1 {
+> +	clock-names =3D "ipg", "32k";
+> +	clocks =3D <&clks IMX6SLL_CLK_GPT_BUS>,
+> +		 <&clks IMX6SLL_CLK_CKIL>;
+> +};
 
-[Severity: Low]
-Should mxc_clocksource_init() also skip register_current_timer_delay() when
-the clock rate is below 1 MHz?
+[Severity: High]
+Does dropping the "per" clock from &gpt1 break DTB backwards compatibility
+with older kernels?
 
-On CONFIG_ARM, mxc_clocksource_init() unconditionally passes the 32768 Hz
-clock rate to register_current_timer_delay().  In arch/arm/lib/delay.c,
-register_current_timer_delay() rejects any timer with resolution above
-1000 ns and logs a pr_err() on every boot.
+On i.MX6SLL, gpt1 is the only system timer, and kernels before commit
+"timer-imx-gpt: Allow 32K clock to be used as a clock source" only look up
+"osc_per" and "per" in mxc_timer_init_dt().  Without "per",
+_mxc_timer_init() fails with -ENOENT, leaving the board without a timer.
 
-[ ... ]
-
-> @@ -457,6 +470,14 @@ static int __init mxc_timer_init_dt(struct device_no=
-de *np,  enum imx_gpt_type t
->  	if (IS_ERR(imxtm->clk_per))
->  		imxtm->clk_per =3D of_clk_get_by_name(np, "per");
-> =20
-> +	if (!IS_ERR(imxtm->clk_per)) {
-> +		imxtm->clksrc =3D GPT_SRC_PER;
-> +	} else {
-> +		imxtm->clk_per =3D of_clk_get_by_name(np, "32k");
-> +		if (!IS_ERR(imxtm->clk_per))
-> +			imxtm->clksrc =3D GPT_SRC_32K;
-> +	}
-> +
->  	imxtm->type =3D type;
-> =20
->  	ret =3D _mxc_timer_init(imxtm);
+Both IMX6SLL_CLK_GPT_SERIAL and IMX6SLL_CLK_CKIL are wired on every
+i.MX6SLL board, so omitting "per" in a board DTS encodes a driver policy
+by dropping a wired clock.  Describing all wired clocks in imx6sll.dtsi
+while keeping "per" (as imx6qdl.dtsi does with "osc_per") preserves ABI.
 
 [Severity: Medium]
-Does this accept the 32k clock on GPT variants whose gpt_setup_tctl()
-ignores GPT_SRC_32K?
+Does switching &gpt1 to the 32768 Hz CKIL clock break the ARM delay timer
+and demote udelay() to loop delays?
 
-mxc_timer_init_dt() falls back to the 32k clock for every imx_gpt_type,
-matching the DT binding, but only imx6dl_gpt_setup_tctl() handles
-GPT_SRC_32K.  imx31_gpt_setup_tctl() and imx1_gpt_setup_tctl() ignore
-imxtm->clksrc and still select V2_TCTL_CLK_PER or MX1_2_TCTL_CLK_PCLK1.
+Under CONFIG_ARM, mxc_clocksource_init() unconditionally passes the GPT
+counter to register_current_timer_delay(), which rejects timers coarser
+than 1000 ns (30517 ns here).  That logs an error on every boot and leaves
+lpj_fine unset, falling back to calibrate_delay_converge() at boot.
 
-On a non-GPT_TYPE_IMX6DL SoC configured with the 32k clock, timekeeping
-registers at 32768 Hz while the hardware mux selects an unacquired
-peripheral clock, stalling the timer if gated or running it far too fast.
+At runtime, udelay() stays on loop delays while imx6q-cpufreq scales cpu0
+across 198-996 MHz.  On CONFIG_SMP=3Dn, adjust_jiffies() only rescales
+loops_per_jiffy on CPUFREQ_POSTCHANGE, so an IRQ or preempting task calling
+udelay() after imx6q_set_target() raises the clock can delay 5x too short.
 
-Unsupported variants should reject GPT_SRC_32K, or imx31_gpt_setup_tctl()
-should also program V2_TCTL_CLK_32K where supported.
+At minimum, mxc_clocksource_init() should skip
+register_current_timer_delay() when the rate is below 1 MHz (or clksrc is
+GPT_SRC_32K) to avoid the per-boot error.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-imx6-idles=
-top-v3-0-802ae284208c@kemnade.info?part=3D4
+top-v3-0-802ae284208c@kemnade.info?part=3D5
