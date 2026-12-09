@@ -1,86 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796806749;
-	b=LI1Fb/Cys7iiWfE6ufkKQ0E6dztFYX8fq1cqc5AbwrgNrSh/WNc9pKlH1grfMEfiP6jT
-	 8jj2vmoIhStRnmu/tOwaDp++M/IN1+ntPcRpaTHWi2ZjNd8t62yoTN2YLZrwLP6HZAEqe
-	 B4JIWxYo2+rvqLhblPTU0xvNIXF2CHEi2d6x/FtMbJ+98pO7WuLdzPJbsH741c47EqlKh
-	 xIBluBcCkddxzNYAcijzdyd3WPLBGL1vRxWkHDymTSftIwGkJIdV/lKXp+JWvsEcT98fd
-	 /iMueWF9BP9Ss6miEst2BmSoOtV10/owH8Dt0Hs0CUEV+DdWCMKg43ho8Xb2zjlzaIw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796806749;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=n9IyQOqeCp1yNIa9RKA0FIGYddEgu0+vEfb8tm8zM/M=;
-	b=gfsyf1EwEObkA/svR0ZOPORIaMcsRjh9yT3fVFbSpMVGBr/Q1K54Z+ZIFC7s5bvF5+R4
-	 zk/Xntu8dIUrIUpIqpfHi4vo89ct5QE+KmMKO6epPJRcX2Y/FUDGB2NtGx/CMcvgFtixp
-	 rCmgggw4lWKmcEqTP34G9t1X3SUr+uG0qKag0zNGQ+LTwE8H6A+a/93mIHpaF7aIrmXou
-	 OVsGoP7UTL/OLlMVrzMmiPVZDbSssH1cwqpo7byiubx+zJ5rXAO5c4FAJJHVrqwvdbPWs
-	 e/uVv5kLAelx9oA7z2oXmhSxQOvi8PKw/BHsaeN+Z0dBAsnzgrwpZsCttQjQlGVCvUg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=QVL7j0FS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796806767;
+	b=nhOBUSPjqlfSwTVfE8UiUVHlWNlXtJgqrzKeV6Zn/FVOWJdwmSBGHik1sunDeRoeZYeM
+	 aUcZXN/7Fqogz3QKjtR3W9JdX5GjEFcFjT2++3fl43lJX4ik50Z754J1yl2+O6/oDGtKS
+	 k52OR2x9JwptiKCAkWUgmdnQgE2WnbHKSd/XREVVwo5LAei07tLiLbUYmJvTSI9BKGbPf
+	 +g32YObx1MhOgV5o+KTRpK94NPasInXVEqvA7X45mfh4YaSD5nyIFE5I0iymekXwGxAMQ
+	 8FdtRAfeq2sWa06THKvz8S9+KWCGLzweeg25IPwcENA+Wx/5oVzQunBa0T+HOOo3eRg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796806767;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=VRwu7V71o1sMYXWrqBKa6Oo3y0u2Veq37E3LLSoiF8Y=;
+	b=oUIcaGsr7mek4qHL1f4+9UHG5CZ5fj2oolHPXh3qbxGrTkLKuvEuOIt/OyCi0AeVc2Ar
+	 1mVJYPOTbP0QNo3xeeYnMHjF3/t3dT3SNWOWmijzBRctogSm7rTuZYhKpaY8Bk4knHQmz
+	 4WKUi0wN9gtbp6p7waupuAx4EUhIh0z/CXhbktxMUu74hMLe7JO+IUDKJ/dvqEuHXXdPm
+	 7EqJhjzPsuD6p8pZuU0yOimw7yAubMBqo04rSA3Oe6jWxTy5/wGLUmpZlitpDfRnQ/xkX
+	 HyQor508tuf7a4hmGryZhcyLpYcbNCx1rv/P2HmZIFisczQcW/A2T58oJ2D5hwk4UAQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=feLFCWhz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D2B8606A336;
-	Wed,  9 Dec 2026 08:59:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D2B8606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF895606A31D;
+	Wed,  9 Dec 2026 08:59:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=QVL7j0FS
-Received: from localhost (unknown [IPv6:2a0a:edc0:0:701:ef1a:41a8:a6d8:b6b1])
-	(Authenticated sender: fdi@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 2306D20003B;
-	Wed, 09 Dec 2026 09:59:06 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796806746;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=n9IyQOqeCp1yNIa9RKA0FIGYddEgu0+vEfb8tm8zM/M=;
-	b=QVL7j0FS1JSHplgpksZS+0KOy+M57IQLCyoVF/2Nwt3hEmWCC3mzKHQHCz2YP0bDVoo50F
-	Lo7QK81wplal8vnjvkxzs/Nc9I8EmIjofFTwmOJ4Iwcrs4JPbr3kqD2F6ruLqAgIZ5b1Mq
-	V4/dSOtBUYnIycED7jVXKKQVBD6qK1Vo61OAbgEnqC+SF8PK2TjXSxPo4N7EOOuk/Z+1HS
-	UBZ1SCHPUn1u6bfJTWQ8M1CYkHBisDDxl3v3c3d2MZW4Cg9ySCHEeJJYu67lZmTQBogbvE
-	f08hdMnRWZaqIZjsYzx0hDA0TYR5HkHcNin3ZAjBvcTbSzl8GEV27Ts4ddmYMw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796806746;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=n9IyQOqeCp1yNIa9RKA0FIGYddEgu0+vEfb8tm8zM/M=;
-	b=KJI9FTL6exyzjFiVGL4kJoSqa23B5/AnuEsUadU6gBa4py/TNdlqz0miJGykG4VBsLSCzo
-	5uNgHgMGnF+AuNf0SSCUX7ZMMGAkntjZ/YlM5G3RfgcSgkA+mAsmJgPB1zEqRZyc4Zbgr8
-	AcefJb3QpZrVnQbqanbR4QUrzMh7JfwC/qOybEttmhAMo123ohL6srXMpoMoCgEc01305Q
-	JHT+BcK5KWSYp20KoZwOLyuKm+HurxoSD24bL842l1felr6IiKPvuLPJ15QNmQ21qJKhza
-	ETBK/lhwg/62dkZg2HrRwTWKnrXcUFP2aQ4wf41P1x/+62ndAMqn1Yw2oTo5YQ==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=fdi@pengutronix.de smtp.mailfrom=f.diener@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796806746; a=rsa-sha256;
-	cv=none;
-	b=fBH4XI19hghR0/OP9S3uIDt782ksYql82GYs0kvWAEzR506c2IhOIUMPR59O20QrA6ujjY
-	2hkABq8bHE9aAKpCEArc7dJlKNQkfTJ85l5NjGI/qYG+zMou0vb72K1PEYg8/g+YqUOdGY
-	IPMPvxicWSGbXCSIYctOkXtfguTg/shGgnFAWIggl9f0FXH0hV3xofP2QCQn2pABigQPvg
-	jpbuvAsEJQWQcI5aiK+37BO90sIr+V3WX0qUXffc4R3L+q7hMqOzdUxYsF0bgWGexdLYrM
-	eSwlpV70BbeRdP8kxMzV5GdLBv36H8CCOOBomZrrqTHWBxLbl97MHExQ91+2MA==
-From: Freimut Diener <f.diener@pengutronix.de>
-To: Frank Li <Frank.li@oss.nxp.com>, sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org,
- conor+dt@kernel.org, Frank.Li@kernel.org
-Subject: Re: [PATCH v2 2/5] arm64: dts: freescale: imx93-11x11-frdm-common:
- Describe PCAL6524 supply
-In-Reply-To: <87jym2mtzm.fsf@theta.mail-host-address-is-not-set>
-References: <20261123-imx93-frdm-fixes-v2-0-dd97c7fca4b1@pengutronix.de>
- <20261123-imx93-frdm-fixes-v2-2-dd97c7fca4b1@pengutronix.de>
- <sashiko-outbox-229145@kernel.org> <awRmrCk8tOd_F8MG@SMW015318>
- <87jym2mtzm.fsf@theta.mail-host-address-is-not-set>
-Date: Wed, 09 Dec 2026 09:59:00 +0100
-Message-ID: <87a4meq17v.fsf@theta.mail-host-address-is-not-set>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=feLFCWhz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD9B21F00936;
+	Wed,  9 Dec 2026 08:59:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796806767;
+	bh=VRwu7V71o1sMYXWrqBKa6Oo3y0u2Veq37E3LLSoiF8Y=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=feLFCWhzz9n+3YEmHOe6DOLIiB27KriZMZ7FASaHajL4roj0VUeia4Re2CHNIAFWo
+	 Hjo5YTTE1XRiEFhtbbP5MAn6bbIUY6iqshz4faHkoBsAnPEbjdTw4Zf8imWMLYtamq
+	 314pqmPMxhv+Fyny3khXQQGN6Mssrj5pstwXJtK3Oz82i+fywFq7rq6xhcPq+9H44Q
+	 pRypdjlvRBGDCfTkXEKyXLQzHivwbtTikzGQutSPtvKIA29uhS7XlxIml7kPCc9YXN
+	 ftyElfVmvRWbQi80eEo86R73MMaUHDy0vcXG/p0yeUONTBStvuRb8kozU/7dGsi5zV
+	 C//EnkkJl8dXA==
+Message-ID: <sashiko-outbox-258314@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] Input: imx_sc_key - add wakeup support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Stefan Ghetu" <stefan.ghetu@nxp.com>, linux-input@vger.kernel.org
+Cc: imx@lists.linux.dev, Frank.Li@kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261209081241.206089-1-stefan.ghetu@nxp.com>
+References: <20261209081241.206089-1-stefan.ghetu@nxp.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -90,82 +59,68 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Date: Wed, 09 Dec 2026 08:59:24 +0000
 
-Freimut Diener <f.diener@pengutronix.de> writes:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] Input: imx_sc_key: unmanaged device_init_wakeup() leaks
+  wakeup state
+- [Medium] Input: imx_sc_key: missing PM ops to gate SC_IRQ_BUTTON on
+  wakeup
+--
 
-> Frank Li <Frank.li@oss.nxp.com> writes:
->
->>> arm64: dts: freescale: imx93-11x11-frdm-common: Describe PCAL6524 supply
->>>
->>> This commit adds a fixed 3.3 V regulator node as a proxy for PMIC BUCK4
->>> and wires it to the PCAL6524 GPIO expander's vcc-supply to avoid a circular
->>> probe dependency between the PMIC and its interrupt parent.
->>>
->>> > diff --git a/arch/arm64/boot/dts/freescale/imx93-11x11-frdm-common.dtsi b/arch/arm64/boot/dts/freescale/imx93-11x11-frdm-common.dtsi
->>> > index b3dfe516b1d55..e81b2342c50dc 100644
->>> > --- a/arch/arm64/boot/dts/freescale/imx93-11x11-frdm-common.dtsi
->>> > +++ b/arch/arm64/boot/dts/freescale/imx93-11x11-frdm-common.dtsi
->>> > @@ -49,6 +49,19 @@ button-k3 {
->>> >  		};
->>> >  	};
->>> >
->>> > +	/*
->>> > +	 * PCAL6524 is powered by PMIC BUCK4, but the PMIC uses PCAL6524
->>> > +	 * as its interrupt controller. Model the supply with a fixed
->>> > +	 * regulator to avoid a circular device dependency.
->>> > +	 */
->>> > +	reg_pcal6524_vcc: regulator-pcal6524-vcc {
->>> > +		compatible = "regulator-fixed";
->>> > +		regulator-name = "VDD_3V3_PCAL6524";
->>> > +		regulator-min-microvolt = <3300000>;
->>> > +		regulator-max-microvolt = <3300000>;
->>> > +		regulator-always-on;
->>> > +	};
->>> > +
->>> >  	reg_usdhc2_vmmc: regulator-usdhc2 {
->>> >  		compatible = "regulator-fixed";
->>> >  		off-on-delay-us = <12000>;
->>> > @@ -207,8 +220,7 @@ pcal6524: gpio@22 {
->>> >  		gpio-controller;
->>> >  		pinctrl-0 = <&pinctrl_pcal6524>;
->>> >  		pinctrl-names = "default";
->>> > -		/* does not boot with supplier set, because it is the bucks interrupt parent */
->>> > -		/* vcc-supply = <&buck4>; */
->>> > +		vcc-supply = <&reg_pcal6524_vcc>;
->>> >  	};
->>>
->>> [Severity: Medium]
->>> Should reg_pcal6524_vcc be added to the Devicetree when no separate
->>> fixed regulator exists on the board?
->>>
->>> Devicetree describes the physical hardware topology rather than encoding
->>> workarounds for Linux driver probe ordering or dummy-regulator log
->>> messages.  Modeling BUCK4 as a standalone always-on regulator-fixed node
->>> misrepresents the board's power tree in the DT ABI and instantiates a
->>> redundant platform device duplicating the regulator core's dummy
->>> regulator.
->>>
->>> In Documentation/devicetree/bindings/gpio/gpio-pca95xx.yaml, vcc-supply
->>> is optional, and other i.MX91/i.MX93 boards with the same PCA9451A and
->>> PCAL6524 topology (such as imx93-11x11-evk-common.dtsi and
->>> imx91-11x11-frdm.dts) omit vcc-supply on pcal6524 until the cyclic
->>> dependency between PMIC IRQ resolution and expander supply lookup is
->>> handled in the kernel drivers.
->>
->> Look like you just need remove vcc-supply property.
->
-> This would mean dropping the entire patch and keeping the warning about
-> the dummy regulator:
->
->     pca953x 1-0022: supply vcc not found, using dummy regulator
->
-> Is that preferable?
+commit c54607b2e22db75fe87127dd83724c560498cac1
+Author: Abel Vesa <abelvesa@kernel.org>
 
-I dropped the patch now for v3, leaving the warning to stay.
+Input: imx_sc_key - add wakeup support
 
-Would you prefer another approach to handling that issue, or do you
-think a harmless warning is irrelevant enough to just persist?
+This commit calls device_init_wakeup() in imx_sc_key_probe() based on
+the "wakeup-source" device property so the SCU key device is marked as
+wakeup capable.
 
-Best,
-Freimut
+> diff --git a/drivers/input/keyboard/imx_sc_key.c b/drivers/input/keyboard=
+/imx_sc_key.c
+> index a575e4d787b07..d96215bfa9ce0 100644
+> --- a/drivers/input/keyboard/imx_sc_key.c
+> +++ b/drivers/input/keyboard/imx_sc_key.c
+> @@ -151,6 +151,9 @@ static int imx_sc_key_probe(struct platform_device *p=
+dev)
+>  	priv->input =3D input;
+>  	platform_set_drvdata(pdev, priv);
+> =20
+> +	device_init_wakeup(&pdev->dev,
+> +			   device_property_read_bool(&pdev->dev, "wakeup-source"));
+
+[Severity: Medium]
+Does this unmanaged device_init_wakeup() leak the wakeup_source on probe
+failure or driver unbind?
+
+imx_scu_irq_group_enable() right below can return -EPROBE_DEFER, and
+imx_sc_key_action() never disables wakeup on unbind.  That leaves the
+wakeup_source attached to the unbound device, and a later re-probe hits
+an ignored -EEXIST in device_wakeup_attach().
+
+Calling devm_device_init_wakeup(&pdev->dev) when "wakeup-source" is set
+and checking its return value would handle cleanup on both paths.
+
+> +
+>  	error =3D imx_scu_irq_group_enable(SC_IRQ_GROUP_WAKE, SC_IRQ_BUTTON,
+>  					 true);
+>  	if (error) {
+
+[Severity: Medium]
+Should imx_sc_key_driver add PM suspend/resume callbacks to gate
+SC_IRQ_BUTTON on device_may_wakeup()?
+
+imx_scu_irq_group_enable() arms SC_IRQ_BUTTON unconditionally, and
+imx_mu_isr() and imx_scu_irq_work_handler() call pm_system_wakeup() for
+any enabled SCU IRQ.  Pressing the button therefore still wakes the SoC
+even when "wakeup-source" is omitted or power/wakeup is disabled.
+
+Without suspend/resume callbacks to latch a wakeup press, a brief button
+tap released before DEBOUNCE_TIME expires is also dropped without
+reporting an EV_KEY event.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209081241.2060=
+89-1-stefan.ghetu@nxp.com?part=3D1
