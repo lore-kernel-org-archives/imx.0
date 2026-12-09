@@ -1,62 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796837615;
-	b=VxCiKACPZP/47ncUIbinI4VIgD3Yqu7nurKS2yYIwYWMv/C+qEj7Fw6tvha5zBp/pIGz
-	 PgJcw8Sw7cXAtZJcebQHel4CcbR/EvHQhMSjV5OZnoHYWO6LbMGZBNCRvMa3ppw4S2uql
-	 eWdZSqweE9Fnthml364Kq8QupQH918rpL0X4+vk2uUmDJBhh+24zL7YyB823eyTw8fciQ
-	 pzPsmOkBADEojmJxyFoGoC4REYjiFVIyo8FpW+cZV2lKfx1HWuOZr3qVh7Muc9h6FCjl+
-	 GzMsGRj+844kgAGK3GKECGOp7h2IUV6+oR3sJms2DTDuIr5Dx4uYELIleAioAAINDAA==
+	t=1796837953;
+	b=npnl5SFDkbuiUjM1AktGHG/OrZsDGObsYf83bKtrV8ze+AYOT0rkkcOqF6sQj0LCCxpc
+	 XqUP2R9dLJJrmgSl3Z75qMWRZjxU19NzWdoxlBG0w4O7A8KNtNGvy6NgPy9SwV9eqFP4h
+	 uP07RwCjbWtpkDV2vZgYfxWGQB7WhuqoNcZQ0Xgdv/mSFwmNPu10bsWBJ3vat0SMv63lC
+	 1LwmaeIIrR6u5OiRcEtSi7FdcloMsLUggcefDlQ37AKRvuf8Q2C1pmOGjYCHYuA/fz+Xu
+	 lUVNVt6e3noy01R4482b15gg8KY7NAJDi+Z6uJk8M3JMustRBhzibRn1Zb2hW8wWPpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837615;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=WTJ0ApbprO/S2KFiKFSVuGQAYcnyfbGeT3y+V1/+UFY=;
-	b=wCxSZxNs2N72QBF71duykiplvosdrkuOvHu+DbE7TCvOpUg3Pn1+TdOPlx60827a9VcS
-	 M6UsWzKm5gKooEoNM2mLMy3ESwXaoYRn/Vac8OlBHOR33B/A1iwQembCUfIvV9dp7DK91
-	 rHhF93jO8flTa0UvvdV9GokQ++HCWt1iOU8l2H6AbVG4Tx9cKU+fkUA4uX5XwjQ7Y00gi
-	 nExNDz3b3SkWoQBRr6Zq1i8t3l8no+SbbM2EZnOUp/M4vpfGk2g9k3YAIq/zp5cp7uJpm
-	 20dcxwyhaFlMeo3/sQs6CPEE3pIDT+0QrO+c2rTgL7Tm0ir0pX0p8k31SlzPdq+NQJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837953;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=AW6EiOnY7Xyn8AeO8V5UcMJEqO3QOb1Wu7cqTEqR08Q=;
+	b=wAab6FfiV0a0xJG9ktszynBQhZ+1CR3+P0zTxTrW06sGUeB9eWt21dTsfteS1UdTyj0N
+	 NvamA/rX+JKVbqJKYUwh96/6Oiiki0/Iz5uleECrXJmnbAfqSacn7F6TJtAyvPoixwlCF
+	 vLgiwTd/b0+TeUZBJKESSb5bujXrGeWk+LtV3u7mstam4jttwD8KY39BPRYP0SNbjYxV2
+	 8YKxvfTmJREdXWB33zblstVtX6gi6ZR5TVuyqV+5T7t9rDvWXl9CbOQggB8EHzcH/qcEA
+	 21ci3t1W2Zj0gUgSIiEu1sLC28bAJbSXC58zB5ot8RoZqVQywSxjXNN406Vy14ELX3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Xu/O04zV";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XKOJXQ7e;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C5C4606A69B;
-	Wed,  9 Dec 2026 17:33:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CF58606A686;
+	Wed,  9 Dec 2026 17:39:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xu/O04zV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EB5F1F00A04;
-	Wed,  9 Dec 2026 17:33:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XKOJXQ7e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17D161F0092B;
+	Wed,  9 Dec 2026 17:39:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796837614;
-	bh=WTJ0ApbprO/S2KFiKFSVuGQAYcnyfbGeT3y+V1/+UFY=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Xu/O04zVAs7zBelsVjdzqipEESfHlcRx2D8FPGPyClp1PtkWEZpmAjVdFcREQLUSE
-	 oOUK08NbzjAYCjKFDVMHbTRw5j0lT6c29Pdel4SA0KyBDl9oEsTSetzVjwNlzm7UxP
-	 fzDAAcLZh22xijFSVykM2JQaQrNaTd46Ig/BBS6hZ4ayf6ZYdLDOc2ZTC0yas8cj6d
-	 pZ5RPBJsilkJ7Ih6s1iHBmUgP4M1D2DcIz19zV2R9x09F8sKRzJzHrPEZglLk/wwO2
-	 crwtwTrqLGjp2Y2oWYt6ROFkJtEWJjDGG0A05ISaCcX8exhAu6c5u41Kx3I2V2Sx3Z
-	 w7sDdhegJ1lFA==
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: linux-pci@vger.kernel.org, Stefan Ghetu <stefan.ghetu@nxp.com>
-Cc: imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Richard Zhu <hongxing.zhu@nxp.com>, 
- Lucas Stach <l.stach@pengutronix.de>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Sahil Malhotra <sahil.malhotra@nxp.com>
-In-Reply-To: <20261124131432.695946-1-stefan.ghetu@nxp.com>
-References: <20261124131432.695946-1-stefan.ghetu@nxp.com>
-Subject: Re: [PATCH] PCI: imx6: Fix kernel oops on user-mode external
- aborts
-Message-Id: <179683760899.687900.13689136123313269106.b4-ty@b4>
-Date: Wed, 09 Dec 2026 23:03:28 +0530
+	s=k20260515; t=1796837953;
+	bh=AW6EiOnY7Xyn8AeO8V5UcMJEqO3QOb1Wu7cqTEqR08Q=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XKOJXQ7elWGu2CkpP/FCwjw5uMQ1prVRMi2F8qynPGeGcuYFcbtjyjpzOHZZ0lDY9
+	 6ABjrk1I5Tua3qPoBFNE6AzpaTKw24M5bNroUGheacMX63bv3lehEwr0qVr2FlCcYi
+	 B877he0ouzX6BBtGjxdTLXRvCjmjVpSDKBu7n34SXBavqBOnx+o79LifD2D3ycKAqr
+	 Lr+Pck8ZdbXxt/wpY6XkEcx4RQHUYrYx6qH5vk1aO+ZqFMAwqOwByeHQsU4Oejg087
+	 XZR8PlzzHYBb5IRPwsH8IWsZtgjn+oi1Iqh7588Nr4VhLGA+VnMYBJNGq2sFLz8RWd
+	 S6sF19CD4YFbA==
+Message-ID: <sashiko-outbox-259303@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 1/2] mfd: mxs-lradc: Pass parent IRQs to child
+ drivers
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Fabio Estevam" <festevam@gmail.com>
+Cc: mfd@lists.linux.dev, imx@lists.linux.dev, Frank.Li@kernel.org, lee@kernel.org
+In-Reply-To: <20261209172634.330445-1-festevam@gmail.com>
+References: <20261209172634.330445-1-festevam@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -66,28 +60,68 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.16.0
+Date: Wed, 09 Dec 2026 17:39:12 +0000
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mfd: mxs-lradc: Fixes tag cites a85a6c86c25b instead of
+  ead25133e935
+--
 
-On Tue, 24 Nov 2026 15:14:32 +0200, Stefan Ghetu wrote:
-> When a user-space process (e.g., memtool) accesses an OP-TEE protected
-> memory region, the SoC raises an external abort (FSR code 8). The
-> imx6q_pcie_abort_handler() registered for this fault code attempts to
-> decode the faulting instruction by directly dereferencing the saved PC:
-> 
->     unsigned long instr = *(unsigned long *)pc;
-> 
-> [...]
+commit 14ccb60825469e75a4ab6d9b94ff93899af76479
+Author: Fabio Estevam <festevam@gmail.com>
 
-Applied, thanks!
+> mfd: mxs-lradc: Pass parent IRQs to child drivers
+>
+> The MFD driver stores raw DT interrupt indices in IRQ resources but
+> registers its child devices without an IRQ domain or IRQ base. The child
+> drivers consequently receive the indices as if they were mapped Linux
+> IRQ numbers. IRQ index 0 triggers the platform_get_irq_byname() warning:
+>
+>   0 is an invalid IRQ number
+>
+> The children then try to recover the indices from their resources and
+> map them against the parent OF node. Besides duplicating IRQ names in
+> the parent and children, this relies on invalid platform IRQ resources
+> and fails when IRQ 0 is rejected.
+>
+> Resolve the interrupts with platform_get_irq() in the MFD parent and
+> store the mapped IRQs in the shared LRADC data. Drop the child IRQ
+> resources and duplicated name arrays, and have both child drivers
+> request the mapped IRQs directly. Map the MMIO region once in the
+> parent and share the mapping with both child drivers through
+> struct mxs_lradc, removing the child memory resources.
+>
+> Tested on an i.MX28 EVK. The mxs-lradc-ts driver probes successfully,
+> touch events are reported, and the touch-detect and LRADC channel 7
+> interrupt counters increase as expected.
+>
+> Cc: stable@vger.kernel.org
+> Suggested-by: Lee Jones <lee@kernel.org>
+> Closes: https://lore.kernel.org/linux-input/CAOMZO5CgTzo6GuXptD4mFTN=3DUs=
+JJqpkixDW1Q64gqZGrij8+uQ@mail.gmail.com/
+> Fixes: a85a6c86c25b ("driver core: platform: Clarify that IRQ 0 is invali=
+d")
+> Signed-off-by: Fabio Estevam <festevam@gmail.com>
+> Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+> Acked-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
-[1/1] PCI: imx6: Fix kernel oops on user-mode external aborts
-      commit: 7d85a7415b7b98dfc50eca7dfdfdd35fdec0e725
+[Severity: Low]
+Should the Fixes tag point to ead25133e935 ("mfd: mxs-lradc: Add support for
+mxs-lradc") instead of a85a6c86c25b ("driver core: platform: Clarify that I=
+RQ
+0 is invalid")?
 
-Best regards,
--- 
-மணிவண்ணன் சதாசிவம்
+That commit only added WARN() for IRQ 0 in drivers/base/platform.c, and
+returning -EINVAL came later in ce753ad1549c ("platform: finally disallow
+IRQ0 in platform_get_irq() and its ilk").  Neither introduced the mxs-lradc
+bug; they only enforced the existing platform IRQ contract.
 
+The raw DT interrupt index resources were introduced by ead25133e935 ("mfd:
+mxs-lradc: Add support for mxs-lradc"), paired with the child drivers in
+6dd112b9f85e ("iio: adc: mxs-lradc: Add support for ADC driver") and
+d81ca730e3e4 ("input: touchscreen: mxs-lradc: Add support for touchscreen").
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209172634.3304=
+45-1-festevam@gmail.com?part=3D1
