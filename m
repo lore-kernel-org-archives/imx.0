@@ -1,78 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796837548;
-	b=OJbgjEVpwkmD4xf/gXsUmGDSrBF/MWwRkr3yYsxGpY00EAg2hbeg8bfqfGLpSZsCQHe4
-	 K5CFvspOH+TAJsqA4TjLZDF/5DzG1pLagvSPFhEF2SI52M6pWIQSKnhNmsC7FnirEoDW2
-	 EuF635W54lOYKNFV9XU1b5HNXuiL5CF75VVRwurGHbIXbaY2oidrF2b76WzpP8j2AMOuz
-	 UojK+5n4ZIVIvY2TOsoNMs/SLnVM9x7SLXnI/j818bZ14ZrzBXIS53v22Vad01BlzdUSO
-	 XW+n527qtrR8O9X4jsXYc1s0XhLF6CE3b0T/gM5b6sPqkqpSnJq7Wz6LJhGMtc0ZfMg==
+	t=1796837615;
+	b=VxCiKACPZP/47ncUIbinI4VIgD3Yqu7nurKS2yYIwYWMv/C+qEj7Fw6tvha5zBp/pIGz
+	 PgJcw8Sw7cXAtZJcebQHel4CcbR/EvHQhMSjV5OZnoHYWO6LbMGZBNCRvMa3ppw4S2uql
+	 eWdZSqweE9Fnthml364Kq8QupQH918rpL0X4+vk2uUmDJBhh+24zL7YyB823eyTw8fciQ
+	 pzPsmOkBADEojmJxyFoGoC4REYjiFVIyo8FpW+cZV2lKfx1HWuOZr3qVh7Muc9h6FCjl+
+	 GzMsGRj+844kgAGK3GKECGOp7h2IUV6+oR3sJms2DTDuIr5Dx4uYELIleAioAAINDAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837548;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=ANnEbKy5ExRLYbji4AEQ/CWKfNU15i/wteinlTApV+Y=;
-	b=KYIWPgGCyGJ610diIpHH6b4mShsihHtcXZix0uOLTvnL6aA7Kuk2l6mU/pstJfDs22VU
-	 i6Ujyy/jxS29WpRJEvXTIzgWkfwmOE1UgoK9MCzrz3syb0BuQjQlrmzkS81npDlHgG663
-	 DfgBEN7kEn0DLbfbmls76JRx6S//wmsThpOYi1FNL5hMXOJ5Em/CwizW3S4BUZqiHrOEH
-	 W1FJE9OzbdW6O15t6Tlr60hgbgsx7IDovQZQFY4Y3x1v7+Bu7uR6rtaxpp1Z2kj8ahhmR
-	 4PSbaIX2lIlqIkQLUGpQ3L+qIvA6qwMlnV3BMxeV0FcwIzt6e4n/GSglHzWGDFO3dKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837615;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=WTJ0ApbprO/S2KFiKFSVuGQAYcnyfbGeT3y+V1/+UFY=;
+	b=wCxSZxNs2N72QBF71duykiplvosdrkuOvHu+DbE7TCvOpUg3Pn1+TdOPlx60827a9VcS
+	 M6UsWzKm5gKooEoNM2mLMy3ESwXaoYRn/Vac8OlBHOR33B/A1iwQembCUfIvV9dp7DK91
+	 rHhF93jO8flTa0UvvdV9GokQ++HCWt1iOU8l2H6AbVG4Tx9cKU+fkUA4uX5XwjQ7Y00gi
+	 nExNDz3b3SkWoQBRr6Zq1i8t3l8no+SbbM2EZnOUp/M4vpfGk2g9k3YAIq/zp5cp7uJpm
+	 20dcxwyhaFlMeo3/sQs6CPEE3pIDT+0QrO+c2rTgL7Tm0ir0pX0p8k31SlzPdq+NQJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=fejIX0RI;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Xu/O04zV";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 276D1606A685
-	for <imx@lists.linux.dev>; Wed,  9 Dec 2026 17:32:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 276D1606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C5C4606A69B;
+	Wed,  9 Dec 2026 17:33:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=fejIX0RI
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 2DF5A40E0244;
-	Wed,  9 Dec 2026 17:32:19 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id HlBIjnDcuYwC; Wed,  9 Dec 2026 17:32:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796837535; bh=ANnEbKy5ExRLYbji4AEQ/CWKfNU15i/wteinlTApV+Y=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=fejIX0RI/JEr2gp2YQNyfbo/0VEO0/a0QqOBWa9fL798nMD7mr6qKHhpl8EGafvLp
-	 9vr92P88qaQMGvZuhfE5algEde1xCZ1HMNASOCbwro2VnLKgTvUoetJzTjF4WEBz2e
-	 ExIuaEJV7n8AO6XtMAtGLRPj7PtAoEm14XtC0cIOltU4gvx3z+pO+38cOL7HVgvid4
-	 e1wTCR+oBU6YkyXJ4bTPNmlRmwLcN2czp5bLadWLH9af1eoTfIbvjh5wc0nYWLDr8j
-	 kJ31RUSdzly4jfkLk74UuCov629tybLDck+VJTpiEv3V8cwVxlgPLtDoooHMg96kP7
-	 g+2uwyhv+a03TJml4FvMapGegQ7r3aVI0qvMB5P/4i7Qql3qUgPYf5Ylkve7ksdKRf
-	 tlwldy+xePVw7iBgZia2MlN+6YG3JiBTCTiKkJpT9u1zlY/oxSrhXMa3sh5k1P/OgR
-	 HncrS3x/nzInKJVkncYvF7ECZ/4Ta7nM61PXTcaT81LtKrTgJAmVfxp6AGI+HJdi8E
-	 878zWWzMfkwvtjpnn5nDtIuaEBoiLZdIo29kCkgRxSjQhbmDovNyeCCRq2hOVr5QLm
-	 f/Mefpuu106YHOvLW6zBSJey86JJtH1pRsxRVGn0NP6UWms1rtIjLa8Rx4v2scZG8N
-	 022cYqSxUjnVfd/jVCkfxU/g=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 8914140E0268;
-	Wed,  9 Dec 2026 17:32:03 +0000 (UTC)
-Date: Wed, 9 Dec 2026 09:32:00 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Stefan Ghetu <stefan.ghetu@nxp.com>
-Cc: Tony Luck <tony.luck@intel.com>, linux-edac@vger.kernel.org,
-	Sherry Sun <sherry.sun@nxp.com>, Peng Fan <peng.fan@nxp.com>,
-	Frank Li <Frank.Li@nxp.com>, Ye Li <ye.li@nxp.com>,
-	LnxRevLi@nxp.com, imx@lists.linux.dev, stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] EDAC/layerscape: Allow building the driver for i.MX9
-Message-ID: <20261209173200.GBaxmQkPcqTr6djac5@fat_crate.local>
-References: <20261209150235.325472-1-stefan.ghetu@nxp.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xu/O04zV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EB5F1F00A04;
+	Wed,  9 Dec 2026 17:33:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796837614;
+	bh=WTJ0ApbprO/S2KFiKFSVuGQAYcnyfbGeT3y+V1/+UFY=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=Xu/O04zVAs7zBelsVjdzqipEESfHlcRx2D8FPGPyClp1PtkWEZpmAjVdFcREQLUSE
+	 oOUK08NbzjAYCjKFDVMHbTRw5j0lT6c29Pdel4SA0KyBDl9oEsTSetzVjwNlzm7UxP
+	 fzDAAcLZh22xijFSVykM2JQaQrNaTd46Ig/BBS6hZ4ayf6ZYdLDOc2ZTC0yas8cj6d
+	 pZ5RPBJsilkJ7Ih6s1iHBmUgP4M1D2DcIz19zV2R9x09F8sKRzJzHrPEZglLk/wwO2
+	 crwtwTrqLGjp2Y2oWYt6ROFkJtEWJjDGG0A05ISaCcX8exhAu6c5u41Kx3I2V2Sx3Z
+	 w7sDdhegJ1lFA==
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: linux-pci@vger.kernel.org, Stefan Ghetu <stefan.ghetu@nxp.com>
+Cc: imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Richard Zhu <hongxing.zhu@nxp.com>, 
+ Lucas Stach <l.stach@pengutronix.de>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Sahil Malhotra <sahil.malhotra@nxp.com>
+In-Reply-To: <20261124131432.695946-1-stefan.ghetu@nxp.com>
+References: <20261124131432.695946-1-stefan.ghetu@nxp.com>
+Subject: Re: [PATCH] PCI: imx6: Fix kernel oops on user-mode external
+ aborts
+Message-Id: <179683760899.687900.13689136123313269106.b4-ty@b4>
+Date: Wed, 09 Dec 2026 23:03:28 +0530
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -82,55 +66,28 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261209150235.325472-1-stefan.ghetu@nxp.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
 
-On Wed, Dec 09, 2026 at 05:02:35PM +0200, Stefan Ghetu wrote:
-> From: Sherry Sun <sherry.sun@nxp.com>
-> 
-> Commit ddb8a8a022b9 ("EDAC/fsl_ddr: Add support for i.MX9 DDR
-> controller") added the "nxp,imx9-memory-controller" compatible to the
-> layerscape EDAC driver, but EDAC_LAYERSCAPE still depends only on
-> ARCH_LAYERSCAPE || SOC_LS1021A. A kernel configured for i.MX platforms
-> only (ARCH_MXC without ARCH_LAYERSCAPE) therefore cannot enable the
-> driver, even though it supports the i.MX9 DDR controller.
-> 
-> Add ARCH_MXC to the dependency list, as done for EDAC_SYNOPSYS and
-> FSL_IMX9_DDR_PMU.
-> 
-> Fixes: ddb8a8a022b9 ("EDAC/fsl_ddr: Add support for i.MX9 DDR controller")
-> Signed-off-by: Sherry Sun <sherry.sun@nxp.com>
-> Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
-> ---
-> Changes in v2:
-> - Depend on ARCH_MXC instead of SOC_IMX9, to avoid COMPILE_TEST
->   enabling EDAC_LAYERSCAPE alongside EDAC_MPC85XX on PowerPC and to
->   not tie the driver to the tristate SOC_IMX9 option (Sashiko review)
-> - Add Fixes tag (Sashiko review)
-> 
->  drivers/edac/Kconfig | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/edac/Kconfig b/drivers/edac/Kconfig
-> index 4c70729..82f90c8 100644
-> --- a/drivers/edac/Kconfig
-> +++ b/drivers/edac/Kconfig
-> @@ -322,7 +322,7 @@ config EDAC_MPC85XX
->  
->  config EDAC_LAYERSCAPE
->  	tristate "Freescale Layerscape DDR"
-> -	depends on ARCH_LAYERSCAPE || SOC_LS1021A
-> +	depends on ARCH_LAYERSCAPE || SOC_LS1021A || ARCH_MXC
->  	help
->  	  Support for error detection and correction on Freescale memory
->  	  controllers on Layerscape SoCs.
-> -- 
 
-Applied, thanks.
+On Tue, 24 Nov 2026 15:14:32 +0200, Stefan Ghetu wrote:
+> When a user-space process (e.g., memtool) accesses an OP-TEE protected
+> memory region, the SoC raises an external abort (FSR code 8). The
+> imx6q_pcie_abort_handler() registered for this fault code attempts to
+> decode the faulting instruction by directly dereferencing the saved PC:
+> 
+>     unsigned long instr = *(unsigned long *)pc;
+> 
+> [...]
 
+Applied, thanks!
+
+[1/1] PCI: imx6: Fix kernel oops on user-mode external aborts
+      commit: 7d85a7415b7b98dfc50eca7dfdfdd35fdec0e725
+
+Best regards,
 -- 
-Regards/Gruss,
-    Boris.
+மணிவண்ணன் சதாசிவம்
 
-https://people.kernel.org/tglx/notes-about-netiquette
+
