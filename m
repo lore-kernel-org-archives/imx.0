@@ -1,96 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.9
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796828572;
-	b=qKQmuShwdGsVN2CcKC9tF6ezV6wsu3G3rMHkwR0P1s/3g9Pi1Pk0LAfh3yB4dyBTn5Xj
-	 vm6SukTABio10aUCgdy7yDwdttYB1VAcF3MnjlDjrvyMhVe5VI2LEFd3dVMtJ7wkbEURg
-	 kyglxeSckWReA1PIM294qWo/Kd06AUYZsiBSYc5j0wvJxr4zt1/Cn7OQQ+p+QrUHduamy
-	 qP7S4Jm4xAWZ13Oic1FJ05OcxZclk8B8rd9pe+4vRcygsoVvYk/AsPHMdswslqiQ7nD/p
-	 6Hua5cIt2pZ+xYNrFGr6sbC9K4Onf+vTb3Z4vDAqv/3bAmAoeggIPfCMasZNnIXBX5Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796828572;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=QFiqyTjCNuxhHKqorpnGZJwt04WaDZAtaItUO8oyt2E=;
-	b=r1URF2LhUQd+LpfaJI59c3nOPGMSziXtUxYMYvN9Qg656CpZYeynpKD12Ayj3qVmdvlC
-	 WP4LCQyuoqi94GZPGfH1WBlMzN1Y+n7bXv5V9dNsTzo/rvOeB0ROM5RRzFXJbfDjYdDT+
-	 FKTtiKBzcOGlS1rG7jBOFAZM+xF81ixgPOzd92EEeA+Uyi4np+NSn+l7EBmpToi4G/C3h
-	 FR0r61YdUDBD8+Qy+cqe1sdtoz1MfoYKzb/0Z9qDI9y9Qu5OAkYzrWs4UdYTHPTVVvbDJ
-	 hfIxVx8qKW52UzrRTWEkkRnFgDVOVbaFT/ZwmyEou502wpzmx21uDt3NcQ0BujXhkwA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=Bdd8X2Mb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.9
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013009.outbound.protection.outlook.com [52.101.72.9])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796829680;
+	b=VPyamdk5/qRxcHu1zjY4jhvOG8FdMNsFGEVo8ElyG4XN1yvaj7Vbg2rToOebGeZuUzk4
+	 1QU0PvCwl0Qg3IFZUfENnuUtS5DxbDN+VbzHh/1WDrA1Oie4tpy3zjmpuLiPW+90fwWht
+	 1CmMXU0gEedA1XrzGfnvKLbHVEVTIhwqxFIoYMa6BSbJmTpVF/m/bxJVsJbAjpWNB1BIn
+	 hgXwrMeUHWR6N8QsL7ZdLLMsXt2JzTgPsNfn10xf40Kz5KAQXID07GJEpJWAPCTHTmqYd
+	 2cGwwcLpqBI4aNicje+zRtvTlOdcio1RrfGn6nS93qYihjEPVtUtvS+Hode/rFDJ2+A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796829680;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=36YZDjCuPK0xKu2zNacq3psdAX13aHbWbSn3DZ5nlwM=;
+	b=AXDNcU7AkmrOOFJ/w0XARwxXWks/llQ5jsumXukpQBuXeafHnF51U1hZc95FZFm6E4lU
+	 Yo++8fMmzIdS/49OGgJdvwm5xMLGtL7gyblZ46pj/qKFl2PMgRekcVEvGX9Pn6kXa3PMR
+	 PzFsgtq28VLE/kDPxVeoJKuqTUuzl3Jq1IEDst/TXnDsNltidsbaRFrvA2cxgyohrsj67
+	 vuFgoLmhGnZt9+bRTE94SxVkfott5AnSJlNPRc+D0Rwl7YeJi0Yy8T8/vVQ/uTOkcx7Fm
+	 CKrGl5l7Z+MEa96Sj9tbsJZTJ/zOTMgmr0hZzLq0fUYkBp5XcWcgdI+7xctwnhZ8c5Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WCiaMz7B;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91A85606A33F
-	for <imx@lists.linux.dev>; Wed,  9 Dec 2026 15:02:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91A85606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0903606A32D;
+	Wed,  9 Dec 2026 15:21:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=Bdd8X2Mb
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=B1kxqZNTOeWVlxSkPZnspBgFxFhYndUZc7PW4uK9LjIzTFdcSTSw1fEWOS9aB1Ei35TtTGxlcevPHlE/wDBpCxXP7Gf1fxiydCn4MAiJ9XKKX5NZ1/lAU1qJb1bBVQ6D1cncxb5nLjL7rPzjo0BYT3Nc5XH4a1xTEvzCu9lpwlyWpVs/67GrfZQyWrbOAhXd/mAifywqVuiTgUqigFRH1rO+LykxexO8V2RNP2Td6vEL/zfe03iZa1X5qHVY7gx0Uwj5O6HrITkXH98F0UcMetVb8sSKxe4fG9LOplcN683yc+Cq2vRFtjpsFUZQP1/ghAboorooSey8fPvhrA2v0A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=QFiqyTjCNuxhHKqorpnGZJwt04WaDZAtaItUO8oyt2E=;
- b=RbzS7I1Sl2t2hCCd8N8lmHOZYy8cIzemuxk0A0jdfMgbUDtEPCWNn1ZdAWQFYS0PVP6+cLaROb0OCUNR993tFBYWK4X/0tWIcX/MzNI2P3qBwIyJ99EWvYzs0dTHkktjprX9lkigDGVbbLgnqqjYGh9qSWjggj2DhqpT7UOl4PFiyOGxrHPT4bknpJBxyxFiMEdX8O/pyQgMT9eUea6Ivde+ETZ+0sTTJB3FYbsm/CDPyiSkiYyg0fiqDMVG4Q7qih/UPOf2ANmZRfcyxJctMwzsoRqhimLhtC1ilbsVG8QxzKvmbmK+lEdtkr+p0nskwHAKYJBK13mHCN7KZMktlg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=QFiqyTjCNuxhHKqorpnGZJwt04WaDZAtaItUO8oyt2E=;
- b=Bdd8X2Mb0zb1Gueq3BVjw+kCliaUZg/12OKtzHqzUUPLgoCB7bEKWBCc0i2klSyS85HRBxp2M19rS6CihHnU9Q3OSJlC49zc69Lj/wncc+FtHhHmSAOvPRk52CCmmWaguPN6y5i4lOaKPFnKZ/6whFkLgre0qsPA7uVwxbvU6Qxe/j0qO4TQFKCpdGiFdbKYgXn8aEFdOViwwt61E/uzzJLbENQ7By1sHp8yDbqzbWuzCV+piZc0ACqn2gCPhlW4AlTELwYsnhHx+shJx0PRHj9swpUaC6AfPWnUjltBOc6xIpALFvq1OR1O3kfZ/U1Xito72KV9jBOFKDxQfjozZA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-Received: from AM6PR04MB4472.eurprd04.prod.outlook.com (2603:10a6:20b:23::20)
- by AS8PR04MB9127.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 9 Dec 2026
- 15:02:48 +0000
-Received: from AM6PR04MB4472.eurprd04.prod.outlook.com
- ([fe80::aed9:e8b9:c352:9ba0]) by AM6PR04MB4472.eurprd04.prod.outlook.com
- ([fe80::aed9:e8b9:c352:9ba0%6]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
- 15:02:48 +0000
-From: Stefan Ghetu <stefan.ghetu@nxp.com>
-To: Borislav Petkov <bp@alien8.de>,
-	Tony Luck <tony.luck@intel.com>,
-	linux-edac@vger.kernel.org
-Cc: Sherry Sun <sherry.sun@nxp.com>,
-	Peng Fan <peng.fan@nxp.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Ye Li <ye.li@nxp.com>,
-	LnxRevLi@nxp.com,
-	imx@lists.linux.dev,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Stefan Ghetu <stefan.ghetu@nxp.com>
-Subject: [PATCH v2] EDAC/layerscape: Allow building the driver for i.MX9
-Date: Wed,  9 Dec 2026 17:02:35 +0200
-Message-ID: <20261209150235.325472-1-stefan.ghetu@nxp.com>
-X-Mailer: git-send-email 2.53.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: AS4P190CA0031.EURP190.PROD.OUTLOOK.COM
- (2603:10a6:20b:5d1::6) To AM6PR04MB4472.eurprd04.prod.outlook.com
- (2603:10a6:20b:23::20)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WCiaMz7B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48AEE1F0092B;
+	Wed,  9 Dec 2026 15:21:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796829680;
+	bh=36YZDjCuPK0xKu2zNacq3psdAX13aHbWbSn3DZ5nlwM=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=WCiaMz7BfYJ/Lxos9hq2nKR6Xz5z5h2YLUzl33PlfRBc6sIXRLx1nckGZHIcK6eoV
+	 hDfjic8+DiVLgozI4KGiQbEMb4ZTTIpXgFfkajFbId+rDncMDEFBIhu7uP+oXj3Yix
+	 3HMFtwbLcrBPmJcO3bNIn49OGRWpnz5+1OQtQ1fQ5XkmpfDH2GJ82vpYTnN97ykYeh
+	 Z6R5or/tmgKkXOzNTnLMXiPv2xTaNVgbZ9yHQK91atwpYM9fvcZASXiM3CPuLH4fik
+	 RWBE4JBXEw8RKiwXQN6yzw51me/gPlVM7sWmBdVp7DeWrQyQZyN1r9YLrcBSFfEDpj
+	 zLsUP3aXeuC6w==
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Richard Zhu <hongxing.zhu@nxp.com>, 
+ Lucas Stach <l.stach@pengutronix.de>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, Stefan Ghetu <stefan.ghetu@nxp.com>
+Cc: Rob Herring <robh@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, linux-pci@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261123124110.563397-1-stefan.ghetu@nxp.com>
+References: <20261123124110.563397-1-stefan.ghetu@nxp.com>
+Subject: Re: [PATCH] PCI: imx6: Use dev_err_probe() when parsing Root Port
+ nodes
+Message-Id: <179682967483.651011.10934402957737964715.b4-ty@b4>
+Date: Wed, 09 Dec 2026 20:51:14 +0530
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -100,100 +67,28 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM6PR04MB4472:EE_|AS8PR04MB9127:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 21121932-9219-401c-80c2-2555b5d0119d
-request-id: 87d22f75-0143-45b5-3ff4-08df56057ce9
-X-MS-Office365-Filtering-Correlation-Id: 87d22f75-0143-45b5-3ff4-08df56057ce9
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|19092799006|18002099003|10067099003|56012099006|261026121527099003|261021121427099003|261102123227099003|261021123027099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	bmGcinc+anqTqlOdJE8zqm01838oW1RXWNuZf2jPUAhMHFOVT3TE+K566StupOklhxNGBFq3v4Bkk8uMon1rOVqru+qiro0eu0BWrD+uU/yI93K9ulG0o5JikijzRXREnx1/ZNpYf6SyW6ZPyOn7xI9LE6Cj0opWeJJGpV1qHxCNdPeE/8NLEVnZH4W+j+CnR49+VV5Ht7ibby/bBwLSslPqtjn8i7yiTepDGXRqIQtU76ly4YZyDURZIos6FePWl8AwNIxZ205gvqnzZxKj8OTEUuRUor/HI0+/1k0sm3TZivOCmshkPaUH/DDp0i3Z//lkfxtemJbE9tOsnUzVDOf0aJoGdilMEwsww819hr4FgKU1Ajnu4zQSH51yyB0kk3pkosBJfeJeDONjBOZy39vNo0aVAuYcUQ7i88Nd2ru3zGKIOst7td0WrJdnIyFNCx/J19ZDkGeCnjUOXkRLbfurUcGhcyz6EKOg6p0qCj/kpmtjfOy+VBOgzJWziZW/hFccwjWSI8QB8cesPIvhGEM5zhw6KpLCjxS3UGu0Q5XnTfCtkU6Ye1lDFT/dz+4+tmHYG4SVLdlqcW6ieYeq05cQRNy4XwQUeFoUL5Vq9Z1zScYqTdg+7pAlpupLsCV95bUV8uABekqtgIMgBHsQsjiVJJF0bBlNQ34bBcW1aEg=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(19092799006)(18002099003)(10067099003)(56012099006)(261026121527099003)(261021121427099003)(261102123227099003)(261021123027099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?NMT6vNdJjtnlCDpS1ViHaNPkxnsTCuDq/9hNNNNs4iFXXHObZm8MC0DwWkIJ?=
- =?us-ascii?Q?DgmCs2GnSyAhA6VbR+jvV7dS6JzvtxrY6R3jRC5oHVvJnDBDVK7dVxZoh5Qe?=
- =?us-ascii?Q?kFX2VI54IIgh0k/B+CEyF0quJv9qftP3nHOb+aI2JSYZhKwbrDSxWVedOp22?=
- =?us-ascii?Q?fEjwZHT9MnDT5UGMHz0j89n8eucsI3w9/eh9Q7CyNZPXIhiIOWNh7Zkjxu2c?=
- =?us-ascii?Q?tEBsI55HJsXFaWDwEPRVPwMEhCObzIpvfvGSWUxUNCYvWsKVt+eliypUVCdY?=
- =?us-ascii?Q?S9zFXxngJW8ypPIuFiVvMn+e+K/Gc3r5hQ6Z0SPBp8+suK66fJJOt6B5k6WR?=
- =?us-ascii?Q?wKd5FKZY6oc88O39TVL/b1Yo1DHr45Dqs5SC860oAAhqy3YFGPomBEJe5IRh?=
- =?us-ascii?Q?YVdGwYeRpRml9IlMpPUOvAUxZdsMuFpoKXI61wepal4YcW8V0qIHsU3Vs5eS?=
- =?us-ascii?Q?/YA1UUjCRKkvAnmLjHt3j8lbUd+t8HYj6mdy7smc3n0vohWBMaA0XSaUzjBE?=
- =?us-ascii?Q?Pl/vZ8fw27axpA+SsA/raelTIa8+wTotwXdZrKZgtoBy6IeN3qgxhLxahzdn?=
- =?us-ascii?Q?ZDMurrdoxlmIVIzR761jIOIsAxnuIH3QjcnMEjMObEx+C0xbYzE3G1RhzC4R?=
- =?us-ascii?Q?4zsYbu1ZsjM1zExfUrL1EbDhjC9H1XVDqseOQqwWKY0XXYZms/46cq4rZHcH?=
- =?us-ascii?Q?f3uO3BhTfRfP77NTrCHAcNeq4YvxmAxsRTN0MDpDxtne04vmdibekblymp8f?=
- =?us-ascii?Q?Gzm4xasodFPoQ6f3XTHtIR5jpF6hD6CA0cCh5O+PUfN5YD7its0JHsDZ4T7f?=
- =?us-ascii?Q?dqetA+2mwL8/QeNSgWbr2V4pRdpjP7CLXfMNNeCs8LYxmsdsimvmrh9RBubZ?=
- =?us-ascii?Q?WulY1RkEJVsskyNGZW8OvyLZI3podJbYjCg+667pJ37s4iOTLxJ0UAATp+cA?=
- =?us-ascii?Q?Qwp1Rcp60N8K+aBZNeBLgf01/PekeRJUC/fd32m1rjgRQp9yBww05sXTJCQ7?=
- =?us-ascii?Q?BHyry0hqnohgF6vdOFVMohW+IfKo4Jv2Tap9nvkBCC0d+vsXlTzlyZYxWAMF?=
- =?us-ascii?Q?wukOsBp7Har7ugjOGgXYIy16zK9AN5hgeL5P094q4O+HmgMGsQQnYiDjKhQ8?=
- =?us-ascii?Q?QuSuf7nyX8Ta06moiE6unTuhhW/SP+4nbvyEmmUbwFq52HSVfyrKogT18leG?=
- =?us-ascii?Q?6zYTb/sdXVFvRW/HIxvw9Cm+WFFyo9HbP0V1Gwzvjs+qyNqZit7YWMga4K6f?=
- =?us-ascii?Q?AaLBKcstT4WjYxXKpEaoJv2RrVIjUUCWVWgNhjx/iFU16r/lYRywfEdx8H4W?=
- =?us-ascii?Q?LWiU5ppiKp93xkro0P9y+967AmBmhxJKYX4s74qJLOLl8caxx3CHj8PLeHxu?=
- =?us-ascii?Q?7wSLi9T4iE5QJiXaEnTzIL9sJQdwVSwYy88N08w1SnyQAqAtXhBV9+/LYuOt?=
- =?us-ascii?Q?HPCzM+MGoMqvtCnoBlGEj1Zq+A6KZCyZjtVscl2+G6DYaRoNLk5Mc8sQcyvl?=
- =?us-ascii?Q?J0vP//W9HdEATVAlLg5DB19KlaxlVI9cq1dnR7Jpisgvxvp5p1hG+fYuLGLs?=
- =?us-ascii?Q?vlNu4Vu4tYR9O/OayTA3aTfq54gE2fgQ8nRIzDBEdGInLnPc8jxpi3aEbhA2?=
- =?us-ascii?Q?rBLn59OVaB9ltt74+zfSzO4RpKxIPRV3Bh0rjP1eaX2yNlnT796axpuwTFsI?=
- =?us-ascii?Q?w7dHXf9o6OO5yclkntUgprmwx5h9Pxr0xSinp1aoPjNRf7zT?=
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 87d22f75-0143-45b5-3ff4-08df56057ce9
-X-MS-Exchange-CrossTenant-AuthSource: AM6PR04MB4472.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 15:02:48.1947
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: j5R3VAB4JS8YGQo9m2HEAqAmyVcDe9uifT++hM8ljR0anbQjrdT5GGLi/lB/oiQY0h5eNP59QHaorn4VIN815Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR04MB9127
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
 
-From: Sherry Sun <sherry.sun@nxp.com>
 
-Commit ddb8a8a022b9 ("EDAC/fsl_ddr: Add support for i.MX9 DDR
-controller") added the "nxp,imx9-memory-controller" compatible to the
-layerscape EDAC driver, but EDAC_LAYERSCAPE still depends only on
-ARCH_LAYERSCAPE || SOC_LS1021A. A kernel configured for i.MX platforms
-only (ARCH_MXC without ARCH_LAYERSCAPE) therefore cannot enable the
-driver, even though it supports the i.MX9 DDR controller.
+On Mon, 23 Nov 2026 14:41:10 +0200, Stefan Ghetu wrote:
+> pci_host_common_parse_ports() returns -EPROBE_DEFER when the PERST#
+> GPIO of a Root Port node is provided by a GPIO controller that has not
+> probed yet, e.g. an I2C GPIO expander. imx_pcie_host_init() logs this
+> at error level on every probe attempt:
+> 
+>   imx6q-pcie 4c300000.pcie: Failed to parse Root Port nodes: -517
+> 
+> [...]
 
-Add ARCH_MXC to the dependency list, as done for EDAC_SYNOPSYS and
-FSL_IMX9_DDR_PMU.
+Applied, thanks!
 
-Fixes: ddb8a8a022b9 ("EDAC/fsl_ddr: Add support for i.MX9 DDR controller")
-Signed-off-by: Sherry Sun <sherry.sun@nxp.com>
-Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
----
-Changes in v2:
-- Depend on ARCH_MXC instead of SOC_IMX9, to avoid COMPILE_TEST
-  enabling EDAC_LAYERSCAPE alongside EDAC_MPC85XX on PowerPC and to
-  not tie the driver to the tristate SOC_IMX9 option (Sashiko review)
-- Add Fixes tag (Sashiko review)
+[1/1] PCI: imx6: Use dev_err_probe() when parsing Root Port nodes
+      (no commit info)
 
- drivers/edac/Kconfig | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/edac/Kconfig b/drivers/edac/Kconfig
-index 4c70729..82f90c8 100644
---- a/drivers/edac/Kconfig
-+++ b/drivers/edac/Kconfig
-@@ -322,7 +322,7 @@ config EDAC_MPC85XX
- 
- config EDAC_LAYERSCAPE
- 	tristate "Freescale Layerscape DDR"
--	depends on ARCH_LAYERSCAPE || SOC_LS1021A
-+	depends on ARCH_LAYERSCAPE || SOC_LS1021A || ARCH_MXC
- 	help
- 	  Support for error detection and correction on Freescale memory
- 	  controllers on Layerscape SoCs.
+Best regards,
 -- 
-2.53.0
+மணிவண்ணன் சதாசிவம்
+
 
