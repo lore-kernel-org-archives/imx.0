@@ -1,55 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796824935;
-	b=LQDMF9vDDROpbdKW9tv0Stmdnty2albXh5kXoIIvEIIZSlxgkkxZvgPJlZzNUlsEoAut
-	 BooVQxd3HIoZEC4AYndz5At83sMoPhceFMv0MdGOil2wdYhlDEkKR/LyPRN3pdUX6YNpi
-	 rqtUQVzdZsxLfbR4Z+UFvElewIqDzYRNd98W2Em71zp7SFj571lwZjtMaUDq5Uj9qdrkq
-	 d1lqSYZ2nl7Aq7GxBQYClHcxxMXOIivvbySd42cmpIn2oi9Nmo1Lh/Rbrd2ERXyJz/44q
-	 f+8VIvDNIv24FLxHtqyMxUN1f2F6HP+M6jnvo5yQmcV2a3m4jdFxWMPJSgOycydT0HA==
+	t=1796825711;
+	b=5Dt8BYRf7nA/eFsaKe2kVtAEkwh4ikTsSMg2P9EIH18d1r46Z4pLpq1sVIiUyEefb2qe
+	 nkSaxuKXWK9BLuj8DQ1tf7gkAnttQeQqPc5/EpU7AB1zHU6xxniSd5W4/1KjaOpIhXh3K
+	 gtCGvyzd1mLm2Id1AGtsF8pifANTZdl4K9hD2MLUpTk2PPm/2bCjyOsBAsVu96z//6+ZZ
+	 +sdg8jXqwzDCC85GLZDjdtlZQMqlCrbDaRUA7oLTaWmFUXXZBHBdTahCuoN0shJBgsU1i
+	 f2Lkz3RsophnfV4hhF5or02yBo/utbtaMkBhfueyrB/jYD6Jacv05pVtZyMN+pc7eeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796824935;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=lcRMirNmXnGvL4+2AuAXEJl9hOro1YULAJvx9X9sBt0=;
-	b=Dleo0F0Ez/njVFa3eQmnwihbTO7jRp4F/BzPL3JcLIjhpJmtK1BlhewkzI2RfrmmylgS
-	 CRDsu8LeICtl9dg4JwNY0auFdOgv+tF6oFka/UFkjdtyhMgAca8zJa0/wtIvX87glevhb
-	 U5OgeFLNCg16tToWyaMivf/Gi5tEI1h/MC1hMlxd9aX6HGDmVICruDvhIsFch8VxkctlW
-	 HhaXoFKi/AUMcLsiETCN6ab6rzUUKi1tzxArq9AxGIOMaw8/M02SX/rV/FcGOTGAzj12W
-	 y88CLPvPgrHsQMr0cjJh3ptS9l4nitipZ9IJKggZT7yUohsuBIRILsC51Wy3L0ihwyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796825711;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=6YjseDbzEGWZuFGnhrEXL305gK3yscjt6vbMNdsWvOI=;
+	b=0eP2xah/pBnX8I5umcrLGAniuY/3Ow4cSst+5mQSfAoY46e7iYw1jNjBRnAhDrkHhxHq
+	 dd/u2XxigiiyRcgz4extonFwYv7QTKiV5BsOdEDCSz4khBC5SAOdHWbtzKezI/GVP5ize
+	 /10NkWPKAIdtrFnYbBYzJD/Ggha76eliqrl9enVA07Bk7JHs69LoabQKUtQTQwWj9d1lL
+	 c/2d5VMPFIpr14LU+iBPpGK3baMz8t4QG3fvePz1n352Uh4EYLF49orGuN0njwSO4sSZ1
+	 KhzxD5FeQj0hZFYDGXhHlcYcyxllh30k2sFP0n0gzFoHMjZlnScwN644ss71eN1rx7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HxWFKuxr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oFk3dJAU;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8936606A31D
-	for <imx@lists.linux.dev>; Wed,  9 Dec 2026 14:02:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9472F606A681
+	for <imx@lists.linux.dev>; Wed,  9 Dec 2026 14:15:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9472F606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HxWFKuxr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44FF01F0092B;
-	Wed,  9 Dec 2026 14:02:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796824935;
-	bh=lcRMirNmXnGvL4+2AuAXEJl9hOro1YULAJvx9X9sBt0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HxWFKuxrlV06u4tRg8C59zVQJqCZprvCoDiR41b4qydPChxoA3nXp6MpIWabklw1V
-	 3/IcIjWRiieW2+h2Tsuw1jjLhd+caY/+JJQu3egZQq6ZXnl31McTkQZWoBFZWl9aFe
-	 xd5VLh1Vrh/zJaWqbqx9z9mMAJehNqjwWBxQNZQ2/adJ1y5CSjZu1556HKABKhfW3e
-	 ke7hDQImLw9ZF2wrqHvEehq4lBObwoR2ZtyLow5ckTzy3/wp9shfBshdw117jeIBXY
-	 5T7XwnQBp9HZhEvJ6SyEmfPjZXeMEa72wI4epqHbu3h4mMCGITw0gv5wXHAxK6+j/n
-	 cKgEtfAXaWbxQ==
-Message-ID: <sashiko-outbox-258869@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] EDAC/layerscape: Allow building the driver for i.MX9
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Stefan Ghetu" <stefan.ghetu@nxp.com>
-Cc: imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261209134536.296821-1-stefan.ghetu@nxp.com>
-References: <20261209134536.296821-1-stefan.ghetu@nxp.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oFk3dJAU
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b501791bb5so493916a91.1
+        for <imx@lists.linux.dev>; Wed, 09 Dec 2026 06:15:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796825711; x=1797430511; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6YjseDbzEGWZuFGnhrEXL305gK3yscjt6vbMNdsWvOI=;
+        b=oFk3dJAUUpSXvQfTKhIB6ABfryidVO7Khx4M0lmiTEZoFQuHtDySc40fvM7n/Asjc0
+         E+TM67pz8Mvrd4J2Vm7S5XCJq1Un1JIGZLsJ9LlNVhwvTWqQ4RUH3spgrreiwtBgfv03
+         iq8fxyLgRszfY+07GA2UDl3PGmjt2arLEK86g+RnCuE9w38Ly+WQAkuHinT0Z9dZ02SX
+         V6kMy98YfWgwPdbRCW2qSPTUV8UGvKEOcHjJSAq9DYoxNlESjHWbgCsOfn35XUNlgohs
+         oQCA3Yqcf3bu+UADyKKoE93HmJH8eMCyhhc/r6S17vFNsZWQVD+pEt+8Izm194fu0+wo
+         fNuQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796825711; x=1797430511;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6YjseDbzEGWZuFGnhrEXL305gK3yscjt6vbMNdsWvOI=;
+        b=aF4txJfQ9tzD78YFnYRD+c3e4KAh29qCshvjR/EapP1Yo2kgyq2SSiG/yM7/zoY0iS
+         mgWH6reen5tRSviqk4HlYJlOuO9qMukyb4hdymFlIQ1bmrx59i+LFSToBYaDsd2cchIj
+         k744D/ondlp2l3x9ZV6izzeniHQetOtjO4PrgqXujsBizVsgUmff9L9YnasrdtPapmTc
+         GmOvrehyMwlfoR3aW8Lkk23zbzJE2dfb1V50RlfP/NbhZSyYqWu65yc6VKwJycmZTT93
+         hC3twZ3B9/7Fxfpz9Y5Ef3aahFSr4nHxX4/DErhBtW90N7HbrcByjuGcoMFNWkabbI1f
+         ezQA==
+X-Forwarded-Encrypted: i=1; AL+hErHm67VXJ+JjZPI5FMwc4582mLVb0l5X7BlWvu/J/RKHMVj2lsqnAEsInJvQvduWoFCp9Yk=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFdF9RyNC6alqPIPilPz127RKT3GbRCBdreWOCGWH5QR76XO88Y
+	f3Hh/IBImz/fPgIi60Q18/L65/zsJZPweFcMKQScfhswWyrScUe6lb8y
+X-Gm-Gg: AZFdTZdXLVu3lOoJtEZjVLXMb1WBpqhll7g+2K02vAA6J3SBi+JwYre9EjIIfQDhPe9
+	QxPFgkmJdCiS13vKvQ3clIlLK9PXZbtJYjPIgi3IWl8YRCSXsbxFEQion62BA1sXNDL9O7HeByv
+	KsQ1DRvr/K7X/VtIdWiaACG5eSRmOeh0+EqHQrklyWp6nvHGgiAyDwk9ZARY/AtyUn6+tV1wbLB
+	GlI+nsPf+zUoZ0H4LvHuEVVx5iGjitz/tfOHn0K4XjqZjeObrK3rXJpYCzim2dQTUFTF98Z0bJI
+	sITvoqWp0WuaLlp73GUiVGeIaJp+3fiN/VsHQQOwr5drGdFvPFGNNCa5U//YBMqN0vCZ3ZcMnMh
+	9bdIh/duInFw9NwGQrR7almhjIpMD90CuI8Yilupa8FIhI/Es4Nnj5HlHapDPqPcnXdsq1jaX4F
+	4MJsVYDjCtuKS+91i2KV/vFbQKmmnqeVvv25XVePvDb6jQdUE+mV2IJZQ71lPSpB4ldha5JVBNj
+	uX39ar9E1JR0T6UdbNm9M51s4e4bjndsJZEPzMmK2BOGAYLy/rJUSQb355refTEFuDCv52bkBzz
+	vRw7auVS9bWQ9FmvuMJVQwX9Ur+dgDsVRTZGcov9cGRaDxxPDmhEEwDP9mHmN4IdM0ATt1zrA3W
+	IVSYPKN4It8KeIWxhW0x2oKPDOd3DD2qP/WCJT6npy/w=
+X-Received: by 2002:a17:90b:4c0d:b0:3a4:b0a1:c7ed with SMTP id 98e67ed59e1d1-3b86f596c33mr3046269a91.13.1796825710805;
+        Wed, 09 Dec 2026 06:15:10 -0800 (PST)
+Received: from NV-9MNJ414.nvidia.com (2001-b011-2005-7932-5069-162a-9c7d-6588.dynamic-ip6.hinet.net. [2001:b011:2005:7932:5069:162a:9c7d:6588])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fc864949sm1799680b3a.50.2026.12.09.06.15.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 06:15:10 -0800 (PST)
+From: Yiwei Lin <s921975628@gmail.com>
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Yiwei Lin <s921975628@gmail.com>,
+	Han Xu <han.xu@nxp.com>,
+	Haibo Chen <haibo.chen@nxp.com>,
+	Yogesh Gaur <yogeshgaur.83@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	linux-pm@vger.kernel.org,
+	linux-spi@vger.kernel.org,
+	imx@lists.linux.dev
+Subject: Re: [PATCH] spi: nxp-fspi: Fix runtime PM usage counter leak in exec_op
+Date: Wed,  9 Dec 2026 22:15:02 +0800
+Message-Id: <20261209141502.31465-1-s921975628@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <axcKiLF-Cu8Sm3Aj@SMW015318>
+References: 
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -59,84 +104,86 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 14:02:13 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] EDAC/layerscape: SOC_IMX9 pulls COMPILE_TEST, breaking
-  EDAC_MPC85XX build
-- [Medium] EDAC/layerscape: tristate SOC_IMX9 restricts built-in and
-  minimal i.MX9
-- [Low] EDAC/layerscape: missing Fixes trailer for commit ddb8a8a022b9
---
+On 2026/12/08 03:35, Frank Li wrote:
 
-commit d55a61e575719d88a4bc76736b0efbeda2139949
-Author: Sherry Sun <sherry.sun@nxp.com>
-
-> EDAC/layerscape: Allow building the driver for i.MX9
+> On Tue, Dec 08, 2026 at 01:48:05AM +0800, Yiwei Lin wrote:
+> > On 2026/12/08 01:30, Frank Li wrote:
+> >
+> > > On Tue, Dec 08, 2026 at 01:20:03AM +0800, Yiwei Lin wrote:
+> > >
+> > > Subject:  replace pm_runtime_get_sync() with pm_runtime_resume_and_get()
+> > >
+> > > >
+> > > > pm_runtime_get_sync() increments the usage counter even when it fails,
+> > > > and the error path here does not drop it. Use pm_runtime_resume_and_get()
+> > > > instead, which leaves the counter unchanged on failure.
+> > > >
+> > > > Signed-off-by: Yiwei Lin <s921975628@gmail.com>
+> > > > ---
+> > >
+> > > APIs pm_runtime_get_sync() should be removed after convert all. Can you
+> > > grep all for each subsystem to fix all instead fix one by one?
+> > >
+> >
+> > Hi Frank, for now, I have only addressed where `pm_runtime_get_sync()` was used
+> > without proper error handling(leaking the reference).
+> >
+> > While replacing all calls to `pm_runtime_get_sync()` with
+> > `pm_runtime_resume_and_get()` is a viable option, it would result in a many
+> > commits. Would you recommend applying these fixes on a subsystem-by-subsystem
+> > basis?
 >
-> Commit ddb8a8a022b9 ("EDAC/fsl_ddr: Add support for i.MX9 DDR
-> controller") added the "nxp,imx9-memory-controller" compatible to the
-> layerscape EDAC driver, but EDAC_LAYERSCAPE still depends only on
-> ARCH_LAYERSCAPE || SOC_LS1021A. On i.MX9 kernels the driver therefore
-> cannot be selected and the i.MX9 support is unreachable.
+> One patch for one subsystem. at lease for one pattern.
 >
-> Add SOC_IMX9 to the dependency list.
+> like this patch change.
 >
-> Signed-off-by: Sherry Sun <sherry.sun@nxp.com>
-> Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+> Some driver use
+>
+> if (pm_runtime_get_sync())
+> 	pm_runtime_put_noidle();
+>
+> Use another patch to simple codes with pm_runtime_resume_and_get().
+>
+> you may find other pattern, just group it and fix all.
+>
+> Frank
+>
 
-[Severity: Low]
-This fixes a bug where i.MX9 DDR EDAC support was left unreachable.
-Should it include a Fixes tag?
+This patch is now patch 1 of the spi series, please ignore this one:
+https://lore.kernel.org/all/20261209134249.28957-1-s921975628@gmail.com/
 
-  Fixes: ddb8a8a022b9 ("EDAC/fsl_ddr: Add support for i.MX9 DDR controller")
+I didn't convert all pm_runtime_get_sync() callers. Some ignore the
+return value and put unconditionally later, so pm_runtime_get_sync() is
+what keeps the usage counter balanced there. I only converted the ones
+I think are worth changing.
 
-> diff --git a/drivers/edac/Kconfig b/drivers/edac/Kconfig
-> index 63f263c4263d7..3efcaf609efa6 100644
-> --- a/drivers/edac/Kconfig
-> +++ b/drivers/edac/Kconfig
-> @@ -321,7 +321,7 @@ config EDAC_MPC85XX
-> =20
->  config EDAC_LAYERSCAPE
->  	tristate "Freescale Layerscape DDR"
-> -	depends on ARCH_LAYERSCAPE || SOC_LS1021A
-> +	depends on ARCH_LAYERSCAPE || SOC_LS1021A || SOC_IMX9
-
-[Severity: Medium]
-Can adding SOC_IMX9 here break PowerPC builds where EDAC_MPC85XX is
-enabled?
-
-SOC_IMX9 depends on ARCH_MXC || COMPILE_TEST and is sourced on all
-architectures, so PowerPC with COMPILE_TEST=3Dy can enable EDAC_MPC85XX=3Dy
-and EDAC_LAYERSCAPE=3Dm together.  In drivers/edac/Makefile, both
-mpc85xx_edac_mod-y and layerscape_edac_mod-y include fsl_ddr_edac.o.
-
-When EDAC_MPC85XX=3Dy and EDAC_LAYERSCAPE=3Dm, Kbuild compiles fsl_ddr_edac=
-.o
-with module flags (-DMODULE and PowerPC module flags) even though it is
-linked into vmlinux, and emits a W=3D1 shared-object warning.  Both drivers
-also match "fsl,qoriq-memory-controller" on QorIQ PowerPC systems.
-
-Depending on ARCH_MXC (or ARCH_MXC && ARM64) instead of SOC_IMX9 avoids
-pulling in COMPILE_TEST and preserves mutual exclusion with EDAC_MPC85XX.
-
-[Severity: Medium]
-Does depending on the tristate SOC_IMX9 option unnecessarily restrict
-EDAC_LAYERSCAPE on i.MX9 kernels?
-
-Unlike ARCH_LAYERSCAPE and SOC_LS1021A, SOC_IMX9 is a tristate driver
-option that builds imx93-src.o and soc-imx9.o, neither of which
-layerscape_edac depends on.
-
-On an i.MX9 kernel without ARCH_LAYERSCAPE, setting SOC_IMX9=3Dm prevents
-building EDAC_LAYERSCAPE=3Dy, and setting SOC_IMX9=3Dn makes EDAC_LAYERSCAPE
-unselectable (including on i.MX91, which uses "nxp,imx9-memory-controller"
-in devicetree even though soc-imx9.c does not match fsl,imx91).
-
-Sibling drivers such as EDAC_SYNOPSYS and FSL_IMX9_DDR_PMU depend on the
-boolean ARCH_MXC symbol instead.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209134536.2968=
-21-1-stefan.ghetu@nxp.com?part=3D1
+> > If you prefer this approach, I can follow up with the corresponding changes.
+> >
+> > > Frank
+> > >
+> > > > Found with a Coccinelle script that checks runtime PM get/put balance on
+> > > > error paths. The patch was prepared with the help of an AI coding
+> > > > assistant (Claude).
+> > > >
+> > > >  drivers/spi/spi-nxp-fspi.c | 2 +-
+> > > >  1 file changed, 1 insertion(+), 1 deletion(-)
+> > > >
+> > > > diff --git a/drivers/spi/spi-nxp-fspi.c b/drivers/spi/spi-nxp-fspi.c
+> > > > index 66cb58f95fdb1..814b4feefc8e6 100644
+> > > > --- a/drivers/spi/spi-nxp-fspi.c
+> > > > +++ b/drivers/spi/spi-nxp-fspi.c
+> > > > @@ -1136,7 +1136,7 @@ static int nxp_fspi_exec_op(struct spi_mem *mem, const struct spi_mem_op *op)
+> > > >
+> > > >         guard(mutex)(&f->lock);
+> > > >
+> > > > -       err = pm_runtime_get_sync(f->dev);
+> > > > +       err = pm_runtime_resume_and_get(f->dev);
+> > > >         if (err < 0) {
+> > > >                 dev_err(f->dev, "Failed to enable clock %d\n", __LINE__);
+> > > >                 return err;
+> > > > --
+> > > > 2.34.1
+> > > >
+> > > >
