@@ -1,149 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.37
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796787277;
-	b=FORx9AqzY/KxZE59CWFyYeryjcKLxR1jtGeSwFz+RDtM2EO+rATGQRFzqqZVDaSiLjPT
-	 u2VYe++6ygP+/4gwhmfKhlZiPSaDjOFWBQ20+ygd4wPEAlUwukVQpxYv3/4lVFf0yco1w
-	 X6bYlaedMvwVJ07wA1unQE6tOhemEA425YfJZIK0plhqEXruJuWM+Q2DpQIz88hk7Q6Tc
-	 x8vkdppayoMaz6M3RRvt1hWV0V4NkUHZxDzRCGTM88Qg5EdlFclSZ0pceie/euGxvHheg
-	 +gurkZG92c8Ic82q8Vp9gWSRhjK6WaKDdqOYiEDso+ZP5YYHqsor4/DUTkJIIwjXQPw==
+	t=1796788042;
+	b=gajWUKzII2Bx02ReDrYGjG8SW5QooZepaQlByy7HYdcrJ21u14JAbYbfk8kU+hfbo+j0
+	 Jy47q2l28yctCx0lKiEJcKOnAwruczTAUmZRySf4OTBcKZxOdK3HH6jErWfli4bMMt/xw
+	 RXiWF5vTiw7jRsQIYKom37QQ5KpMbhmrlDaJYBfUdfe3/JuPMW3UAH+9WYtZQni5uxH8w
+	 SpiNN1ZKOcDxH0W0inR6QqSk5yNw4TBmJD3bxI7+MKuuxVgigB+mFbDMme3zZ5GvuQLZM
+	 D882ETKUrZEKwcxGbGm9Xwegkpqpcz8C2oUbP3/sBzm6k3OVtkCVnA5F5DmT/cJEqGw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796787277;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-ld-processed:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=prQiYC6F44/6vVv16qlvWS6hOHUxDxh+rymN4dm8C5w=;
-	b=uY/LElzGAXLo0eY4xd61mPYu0zA4bRDSdy65UgxRyieNm5Zz2ULVibgp1BTKRqvWHUG0
-	 NV6t2kSoJmceN7wy+peXTPZM00c3PHkqYxBeTn7Y+bPuilPyBZu+AQOB4EKlT3Og8bdi5
-	 I5ql+6loJYuhwCn1BCDiL2Rf3bypkC1A0iZZYnFsv5Mc9XttRpba4wRb+KF0NelS5fdpC
-	 vpcPPWH2hT6mcYECND7nn8zeeJyjX+x0R5rawWQOk1OslEhKhN4NaSkHI6PRfimtTvuzb
-	 CVYtbYC/JbMVD7VJCiqtaUfQsXRj4I+xeM9FvNUzAuRnaYjKxYvTXcdyvJxnSizd42A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796788042;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8x5NfZn5PUtzrsBLPqult+//jr0G5FE8eiy7FqLdM7E=;
+	b=AcHKzPaItRxobKcpyLc9u/h5lU9FGehVY+p8bLh2oe5zLYOWerAR4/Udrg/4XT+U6xUC
+	 1lgAMntXG5Sb0GxxfJg4IHkfUTkiUBFsEctcqB7oB6JfOa+9Qc7ZOwnavUEhucx5hZEPB
+	 JF09rrcQPyKqHlNdFWecpOkrI8Xzl+8Zov6ahoTI52atxSI8796TblfacfQZmJZTTPhkJ
+	 MFyU+X5qYgWCrsMzS6QWtvIMz6geFC0GBGtIPM/alCQ+fCRX1k/e2LkY7l5U6cadO7cyx
+	 e6L7LoteIPe3mxApwAesX6QLyqiuM6U70neZnvmL+8c/26DxHxNzT5AoSKvKPSMQFWw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=Xcgd1K0i;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.37
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010037.outbound.protection.outlook.com [52.101.84.37])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T6LQIirN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB6B8606A31D
-	for <imx@lists.linux.dev>; Wed,  9 Dec 2026 03:34:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB6B8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82D0F606A336;
+	Wed,  9 Dec 2026 03:47:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=Xcgd1K0i
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=QcKGUYC6iIV557uo9IWj0zXe5ygZLRCVIBnRagFhJvWItrN0YR9aY/wPTyHVh8kghP1ISBYwOOwj/pf43uASFagx9qfY4DD3FQOn1Ay270iA2mY86+ytM0l9fazI6wAzLVx2VfaI90MS/4tKEjUWKDq9JRSE/9+QuGuGtdIfFM3HbyyxSUoNxwiRi0HWCZgSIvTYtKHNxtUe1vIksNHFSQ7e5hGI/dXOPdEYmX9wuehVSWXQHUit1Xac1k10Kp9JAKBL7DZ1KWr9Sz5FbD7P4s6E/w+G2DQIrvq3XIKbYRPPFPickekko5aid2tpAhdRQ+ZxvrTXvMhRFk8C6H9Tcg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=prQiYC6F44/6vVv16qlvWS6hOHUxDxh+rymN4dm8C5w=;
- b=zAZV+pDptHnVVC2V53cdiVmPISp2uRPWfmqFeDwOTHmyLWUyLDU8/eb7bDeHD6ynM+EaNdC83lOP72pE+O6lIGbpjtpSKxXh0/GCGJDqCuv6Xf6pomXRwCdAN0b5CrVcNYiOP7Ii9eEmzPxK7essfDaChD5Ec1yhlUFT/lYWF6gY+P7Nl+h6/z9IqcwMEilwjfT1YFYtstg4aKtniPvY9gG+Hd/xyfA42dn1yNDcRlj/rt9xSNUkBSwL5xjvPO8eS/k7gJscuatVu+3wIIeM71UE684cLZwaRrZ3qTVsFCrS5cLpWm62M08T4Jv3xRdfbYmbThRF5aucL4qWg0iL4Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=prQiYC6F44/6vVv16qlvWS6hOHUxDxh+rymN4dm8C5w=;
- b=Xcgd1K0iJ+1L9kQ0Y59dSuNN+s/+I6WWDy72OKUh4Ve7uyH1VjRXzGIHuN6WEmmxCQbPe4vBupwoHODljVBuKarzyBRolEWRabdHMsNyFqqv0bFPEXUX8KE+jt8c1dzMM3MZ6htMx3kWKJlTGdtWc2VHdtmC3BN/sW5B1Nc2lZlxIDSq696vJMcjg8Upnr1EAAP7724CphN8CyQv0DNZpqRkBQv8+ZND7g2h/pP4onN6t+dfD4hgS+luVo/N3JEZCqO2jbNAmjxsUAGWm5OnyoZOE9m7Hc99QiBVjhviA5r01VREe7QvsJdoy7YflWNfHdrCs6TmJuwbo6aOc0X6+g==
-Received: from AS8PR04MB8820.eurprd04.prod.outlook.com (2603:10a6:20b:42f::13)
- by PAXPR04MB8640.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 9 Dec 2026
- 03:34:33 +0000
-Received: from AS8PR04MB8820.eurprd04.prod.outlook.com
- ([fe80::35d2:bfbc:a06e:fcb]) by AS8PR04MB8820.eurprd04.prod.outlook.com
- ([fe80::35d2:bfbc:a06e:fcb%4]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
- 03:34:33 +0000
-From: Bough Chen <haibo.chen@nxp.com>
-To: Francesco Dolcini <francesco@dolcini.it>, Adrian Hunter
-	<adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>, Frank Li
-	<frank.li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel
- Team <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>
-CC: "francesco.dolcini@toradex.com" <francesco.dolcini@toradex.com>,
-	"linux-mmc@vger.kernel.org" <linux-mmc@vger.kernel.org>,
-	"imx@lists.linux.dev" <imx@lists.linux.dev>, dl-S32 <S32@nxp.com>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "stable@vger.kernel.org"
-	<stable@vger.kernel.org>, Luke Wang <ziniu.wang_1@nxp.com>
-Subject: RE: [PATCH] Revert "mmc: sdhci-esdhc-imx: remove duplicate HS400 bus
- width validation"
-Thread-Topic: [PATCH] Revert "mmc: sdhci-esdhc-imx: remove duplicate HS400 bus
- width validation"
-Thread-Index: AQHdhx+Khl4hcpMHxU+4UhPe4j8xX7dUDL7g
-Date: Wed, 9 Dec 2026 03:34:33 +0000
-Message-ID:
- <AS8PR04MB8820E6C86F3E51D20321F60490552@AS8PR04MB8820.eurprd04.prod.outlook.com>
-References: <20261208142201.19467-1-francesco@dolcini.it>
-In-Reply-To: <20261208142201.19467-1-francesco@dolcini.it>
-Accept-Language: en-US, zh-CN
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-x-ms-traffictypediagnostic: AS8PR04MB8820:EE_|PAXPR04MB8640:EE_
-x-ms-publictraffictype: Email
-client-request-id: 2a3af91d-ce70-4eef-850f-7f9a5261b48c
-request-id: d28a8ffc-8c9a-47b2-01fa-08df55a5578c
-x-ms-office365-filtering-correlation-id: d28a8ffc-8c9a-47b2-01fa-08df55a5578c
-x-ld-processed: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|19092799006|1800799024|23010399003|366016|7416014|376014|56012099006|11063799006|261009223027099003|22082099003|18002099003|261021121427099003|10067099003|261028144727099003|261102123227099003|261022075727099003|261022105027099003|261026140227099003|261026121527099003|38070700021;
-x-microsoft-antispam-message-info:
- k6b/6DmRJXJfe6R2MIOF/bYoevnrwdhz+79aHtZEmfn1fO3XcpeGM17fegEUWhtfU4ob5kub0OpkjFAM+wFH5vS39D9/rvyNbR+3rLGp8ScUdAVTIn5NJ6nDv2l1fNywsArDS5Uea9nR9Aqk0KaZulWipCnt4e/e7x8ZVRdwQHdgrFk7vFgHgfQua3+I7YsZTjJHO0t6ZAtN+r+26XIBUhBFLypUlhm14Q724ZZCWl9km4okdoT6rzfU3WA3gVTDKwxqbptrjnYs1Nap2MhDx9coGQnOzqNqRKAeSYCD1JXiDmMmwrevKcVjaJUbGBST27ioE2H7VXOQXlQZ/XtiVO4CYEuOtDYgachdNOTH21bc02FZwYdB7+M40T4CCnu0JkS/TM2jmZMJIhqgaCW+lAW0vy57cnsAFQZ4KroiRA5Bqzm0F9mYRATKr0fzvXWYdudR57t0fQX3z00AyE+Hd5XfxhgEUXjnGkwjm1Z08ZS322ybiGU3bLi2fOFB8IVZAEwAmv859iwAfCLe/49NLeHdbRJSurYdO53GrT9klctoHY2CjyNuFzdGPmHgNa0mhFnaXBbeDs0x1XJ9w7OhEMajp5/54KBt05U3evUgIRE/CakfyZ63fxe4YZp9CdoaG05sriavPdLi+1LKvNOt9zYF7/0cocjKn1Y3EsRXUmMlokpgEtcfNOgCGZd1umO6+xB6EgHymAiTNJ8IPcB/b0oVPGhlygtBn5Rlrhsj2xg=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(1800799024)(23010399003)(366016)(7416014)(376014)(56012099006)(11063799006)(261009223027099003)(22082099003)(18002099003)(261021121427099003)(10067099003)(261028144727099003)(261102123227099003)(261022075727099003)(261022105027099003)(261026140227099003)(261026121527099003)(38070700021);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?xgSwO20kgd3wp2jKqB51CeaeRu7sV2kdBF+1vuAP6Nb/gIm//h++VfynBEVr?=
- =?us-ascii?Q?y3YuV/xf1eGPUqrn1snT1m+foryjOnuFx/1p5bGSMzYo3PDXLSw+5KP9VSP/?=
- =?us-ascii?Q?0wzwa5ORj8dvaJG9NbtQF3CUE5+su8zosqU80KYgtfVAqi6fVcmEIy+bNkKU?=
- =?us-ascii?Q?q6c2tizvwFn/xX1/cjpMmte2/LCpicUk8IxamUKwzapYHh0zL8tMZgYZZ3Fk?=
- =?us-ascii?Q?+JpxLqDSf5fDp17ia0YBJLDgcfUFpU+K20TYxGg9f8ayOCUZiafYSDS3fND/?=
- =?us-ascii?Q?5QRsc6ng3SNxV05g0umapLjxNmTE8ouEHzuzcENDQxCIIB4QUjllCsOGfJ5j?=
- =?us-ascii?Q?yLk9sh+Yqiw1ElLeZGOBcjXouOFH7PT+3QVeGTin4v2hD5CZWXw0ODurFCb6?=
- =?us-ascii?Q?xMo4JJ+HsVjV1FVMErMybkMBsh+g+m5E8IEH5W/qxJBNvDR4g5nmlz1xvz97?=
- =?us-ascii?Q?0eBUgkFyCJncONEJG3rECEx4guWUkod8QhJV5RbfKu9cvF91J9sL+wTey3JN?=
- =?us-ascii?Q?i0bK04SomqihiH/4uAXJH/lF6BaWbkNXaMZSFzvJYhMhqwjR7p3CEuSj0Ds0?=
- =?us-ascii?Q?pIYtrm1TM9Bwzik1YW/QhG/yBQrFEyjHdcDQDQk22+DMco193pOWF+OKET6b?=
- =?us-ascii?Q?BT8o59QpB1zpS0JgcgBroJKIrj0aXwu86kNhPt+816SVa0bCjU7ggP8AACSk?=
- =?us-ascii?Q?SnUvw+mcG4q33LKlGtu4fAi0yu/ZZT67cWjMiOR2Jw/J2T9X4db+rUDyJ7hB?=
- =?us-ascii?Q?7TsIOCzt2UGtHtZU0YZI24tvx75Bfar03sDQR9CXcBtQGG/rKAVfOK1YUVwm?=
- =?us-ascii?Q?u8moAug90H53arBRacTgTeXV051elJlA4PhTW4buH2oVcbgG6GJ+TW7ZsAB/?=
- =?us-ascii?Q?ODj059sC7oofIDxPNKu+7o0DClEp/Unn0kD9mRSPWxOi9dCosuGueGgBac7x?=
- =?us-ascii?Q?WEVv/X+PsAHPjY8YnbQyjlYj6GGWL0dRjhEUXrhEV6Jy69AL1ekdwbsSCprh?=
- =?us-ascii?Q?iRQ/MyPH31oe6Ke7LEbanr7UPPsro7K5rK04HaTEDPEWetUIbEaVhCMJXet+?=
- =?us-ascii?Q?c5jIkkxULuoIDI8VcyHNFr8C0FCuS4HTHQ4X5QviCj0tQNV+ii4CrtDPfCDQ?=
- =?us-ascii?Q?fG/BwiDEvzBgP86vGwe+g7tEW9QICBrjCYxE8gXJpqENhkAyMyZP2wKmRa2G?=
- =?us-ascii?Q?6Tj8I/2SxZzlu8ijv+AyiI/p25vLDpaibHwAHFJhOu7t4q/aiRLcw+zABkyH?=
- =?us-ascii?Q?HFBSBkOsRj/OTcsvVszLRstxb2o6oGrkMBt7Mj4vjOZLccLCHdxPvSCPV9zF?=
- =?us-ascii?Q?P8hX5fpzkjdUHxhRdtne+7uDzNDWQVgEmtG8oSXCuc05rwPwGeUw7w22AlNr?=
- =?us-ascii?Q?3cdRhigwWXaXyrCD/g0awdufJ0uzg53yWcezaeOxjuL0arkJt4L6FTYQEPLM?=
- =?us-ascii?Q?fk/OYGf95hoSUDqYdhBMG7+2fi7uI1VyKgLkRs6zJLN+IPQ4EPc7OIa8Zacp?=
- =?us-ascii?Q?MwHP+iS1uI8nzLWYHQET5OGWaYHg68PlgB5Zuc4JF7I+04bxPCP73yUX3W+V?=
- =?us-ascii?Q?J0TVKyYzTNkXEU7pSBSHxik8zCGfnZDziqCYFvpQFCWjCLFnVGzN4wDguCkB?=
- =?us-ascii?Q?nk4hNObk7vMC1ZKW2HfT7+veB+pGW3QAX61AJiKe0OBdXVD9zxODeFkM3gDp?=
- =?us-ascii?Q?aKfA4RLD4fKv2FyWd6I+/1K50SwGDieRP7Kj8fWPZjBTqXTK?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T6LQIirN
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796788042;
+	b=Z9hiEiXkLve4xiQa0U6RpGzLbgtLVNqsXscGfHVorFA8nu9lCysuKTQk3VHQxV/bcTCY
+	 mD2hRjOSumSj+duuueEeQqANUr1XtiiNJ752o/Lr2fPgmz9DwYYF1YxVgLAUOH9sZVRcA
+	 v0jnitxruOIa1v9dRjqwy0FullCBZfyHBI7LajvrAoAUboZdlNBO1DFw3JcgdG3P8VH6g
+	 UPo/zi8PpHLvyfyBeyV5L3yF/R7A/qrWchmrQcMkNbr76LMvwioaLmMAmXLb1BIUT1XMp
+	 2JfZj5yFlKj3A3kSD+vBshog+zCslO0YfPAped2xJIGLycwDfmE5OPWN0lI/yYA3fhw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796788042;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8x5NfZn5PUtzrsBLPqult+//jr0G5FE8eiy7FqLdM7E=;
+	b=iD+bKv/8rzMOY6QMPdPi/do3/HQeA0AXK5OGzOgk6IxtjwHQeM2LKQ6lewiYV8jFOk/v
+	 A1j7Z7MLgAnmoPMySHS9r55qeCK3aXocwCCwHuhuOpRI3hwMW3dqGvtguEpOqTyf1Y0tI
+	 SyEjsUMvh6AOpXC6qXWnYRGqCxAusNPm+XmoosPDcP5AfY7LXl2duja2E4CqhNo5e+p+d
+	 Z4xQQD4P5qXip08ML4J7U6alVpkfeasaI2bynuQ0RyyjBv8RI8EgIVdNJc4oLLP8ne1ow
+	 Wog7Y8gBQ63s1rrTuDE804R3JyNeGWU5K1agB+8X8Wd8PnOQYnhN7Gbu2fvdgckpeyw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 61C681F0092B;
+	Wed,  9 Dec 2026 03:47:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796788042;
+	bh=8x5NfZn5PUtzrsBLPqult+//jr0G5FE8eiy7FqLdM7E=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=T6LQIirNI1W7tcmLY/YXFsLnBE6V5biiyJOSjEkXgU2mK8WOGkbqG4cEn1ojwISc8
+	 PTDY4pzS4SeivEcuTNukUqFvs5xdBjdXdkEqfjws/bh5x+0wdt7I79TtDT5FWTADVM
+	 owyaDqTxGMlksI+D0BtUmh0K6SrbpUne4HkzYMuZdIXAXwj6BiNGl7dCIr7NaYWPy/
+	 xxN+ud+5a37alT4cxZNNSI/JJB1B1JXrRkkSCIA2wcOXhuKfUKiWAcb7E1G8WTPzhS
+	 P1+Ze0LRb3+3kNv31eEvsgxstu+mxKQ9BCVrL8gFPhU4X34K55wBLgO8ACXOkCa1Dd
+	 KYIV8HN7WKZmQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DF4F6516E5;
+	Wed,  9 Dec 2026 03:47:19 +0000 (UTC)
+From: Joseph Telaak via B4 Relay <devnull+joseph.telaak.dev@kernel.org>
+Date: Tue, 08 Dec 2026 22:47:17 -0500
+Subject: [PATCH net-next] dt-bindings: net: Move nvmem-cells into the
+ bindings that use them
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -153,80 +83,540 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AS8PR04MB8820.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d28a8ffc-8c9a-47b2-01fa-08df55a5578c
-X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 03:34:33.6185
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: HxdhL/KkV0oeRAnoePJaIqebqynSPgLe7FI2kVQ8x6AcZIctNfvUqPC4F3KYjzjqGMu8RWCJ2azLfr+DWkf8jA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR04MB8640
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
+X-B4-Tracking: v=1; b=H4sIAETPGGsC/yWM0Q6CMBAEf4Xcs5dAo2j9FeOD1C2cgUJ6lZAQ/
+ t0Kj5PdmZUUUaB0L1aKmEVlDBmqU0Gue4UWLO/MZEpTV6a8MVKHGJA4zAMGduh75YuzZ99Ye/W
+ 1oaxOEV6WPfug/Ywl0fNY9Nt84NK/Stv2A6O7OsKCAAAA
+X-Change-ID: 20261208-ethernet-nvmem-cells-5c94fb997f62
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, 
+ =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?= <rafal@milecki.pl>, 
+ Vladimir Oltean <olteanv@gmail.com>, 
+ Claudiu Manoil <claudiu.manoil@nxp.com>, Wei Fang <wei.fang@nxp.com>, 
+ Clark Wang <xiaoning.wang@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>, 
+ Heiko Stuebner <heiko@sntech.de>, Yixun Lan <dlan@kernel.org>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Parthiban Veerasooran <parthiban.veerasooran@microchip.com>, 
+ Inochi Amaoto <inochiama@gmail.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ Frank Li <frank.li@nxp.com>, Shenwei Wang <shenwei.wang@nxp.com>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, 
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
+ Maxime Ripard <mripard@kernel.org>, Florian Fainelli <f.fainelli@gmail.com>, 
+ Nicolas Ferre <nicolas.ferre@microchip.com>, 
+ Claudiu Beznea <claudiu.beznea@microchip.com>, 
+ Paul Cercueil <paul@crapouillou.net>, 
+ Gerhard Engleder <gerhard@engleder-embedded.com>, 
+ Po-Yu Chuang <ratbert@faraday-tech.com>, Shawn Guo <shawnguo@kernel.org>, 
+ NXP Linux Team <linux-imx@nxp.com>, 
+ Marcin Wojtas <marcin.s.wojtas@gmail.com>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
+ Oleksij Rempel <o.rempel@pengutronix.de>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, David Wu <david.wu@rock-chips.com>, 
+ Vivian Wang <wangruikang@iscas.ac.cn>, 
+ Christophe Roullier <christophe.roullier@foss.st.com>, 
+ Stefan Wahren <wahrenst@gmx.net>, Alexey Charkov <alchark@flipper.net>, 
+ Michal Gorlas <michal.gorlas@9elements.com>, 
+ Marcello Sylvester Bauer <marcello.bauer@9elements.com>, 
+ netdev@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-sunxi@lists.linux.dev, linux-amlogic@lists.infradead.org, 
+ imx@lists.linux.dev, linux-arm-msm@vger.kernel.org, 
+ linux-rockchip@lists.infradead.org, linux-riscv@lists.infradead.org, 
+ spacemit@lists.linux.dev, linux-mediatek@lists.infradead.org, 
+ Joseph Telaak <joseph@telaak.dev>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796788039; l=16775;
+ i=joseph@telaak.dev; s=20261104; h=from:subject:message-id;
+ bh=OUVVWWByQOzm4TqjGIwxa8Kq0N+9ZoSR8NaM+panabs=;
+ b=kz0h+J+0D/c54OEQZWgpx92tK8aKXTv0D4VWfI7QJ/IcWfFsfzCglltxYfNrWwqgxY81DBsRV
+ X5+etRBYhRZA+VWiGrOOLf9wxZ4khNC03w67x9e8USW5Q5npQRcTCNS
+X-Developer-Key: i=joseph@telaak.dev; a=ed25519;
+ pk=oQI+UfddlZ0wK2ac4WKOGNjUl1ZEN8j9ZVFSqEDoNP0=
+X-Endpoint-Received: by B4 Relay for joseph@telaak.dev/20261104 with
+ auth_id=1404
+X-Original-From: Joseph Telaak <joseph@telaak.dev>
+Reply-To: joseph@telaak.dev
+Content-Transfer-Encoding: 7bit
 
-> -----Original Message-----
-> From: Francesco Dolcini <francesco@dolcini.it>
-> Sent: Tuesday, December 8, 2026 10:22 PM
-> To: Adrian Hunter <adrian.hunter@intel.com>; Bough Chen
-> <haibo.chen@nxp.com>; Ulf Hansson <ulfh@kernel.org>; Frank Li
-> <frank.li@nxp.com>; Sascha Hauer <s.hauer@pengutronix.de>; Pengutronix
-> Kernel Team <kernel@pengutronix.de>; Fabio Estevam <festevam@gmail.com>
-> Cc: francesco.dolcini@toradex.com; linux-mmc@vger.kernel.org;
-> imx@lists.linux.dev; dl-S32 <S32@nxp.com>; linux-arm-
-> kernel@lists.infradead.org; stable@vger.kernel.org; Luke Wang
-> <ziniu.wang_1@nxp.com>
-> Subject: [PATCH] Revert "mmc: sdhci-esdhc-imx: remove duplicate HS400 bus
-> width validation"
->=20
-> From: Francesco Dolcini <francesco.dolcini@toradex.com>
->=20
-> This reverts commit 5cfc804ba9d30322288cdb7ffc42d8c851dc6439.
->=20
-> The removed check was not a duplicate of mmc_validate_host_caps(). The dr=
-iver
-> sets MMC_CAP2_HS400 and MMC_CAP2_HS400_ES from the SoC data on
-> every usdhc instance, and the check silently dropped them when the board =
-has
-> no 8-bit bus. Without it, every 4-bit host that does not set no-mmc, SD c=
-ard
-> slots included, now logs:
->=20
->   sdhci-esdhc-imx 428b0000.mmc: drop HS400 support since no 8-bit bus
->=20
+From: Joseph Telaak <joseph@telaak.dev>
 
-This is just a warning message printed during host probe, so I don't think =
-a revert or a Fixes tag is necessary.
+ethernet-controller.yaml defines nvmem-cells and nvmem-cell-names for a
+single mac-address cell, and every Ethernet binding includes it. A
+device with a cell of its own, such as the factory calibration of the
+RGMII delay lines on the Siflower SF19A2890 GMAC, cannot add it: the
+common schema rejects any other name, and loosening it would let every
+binding that does not narrow the properties accept any cell.
 
-Regards
-Haibo Chen
-> Fixes: 5cfc804ba9d3 ("mmc: sdhci-esdhc-imx: remove duplicate HS400 bus
-> width validation")
-> Cc: stable@vger.kernel.org
-> Cc: Luke Wang <ziniu.wang_1@nxp.com>
-> Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
-> ---
->  drivers/mmc/host/sdhci-esdhc-imx.c | 4 ++++
->  1 file changed, 4 insertions(+)
->=20
-> diff --git a/drivers/mmc/host/sdhci-esdhc-imx.c b/drivers/mmc/host/sdhci-
-> esdhc-imx.c
-> index e972de42b444..a2bc22a7eb23 100644
-> --- a/drivers/mmc/host/sdhci-esdhc-imx.c
-> +++ b/drivers/mmc/host/sdhci-esdhc-imx.c
-> @@ -1866,6 +1866,10 @@ sdhci_esdhc_imx_probe_dt(struct platform_device
-> *pdev,
->=20
->  	sdhci_get_property(pdev);
->=20
-> +	/* HS400/HS400ES require 8 bit bus */
-> +	if (!(host->mmc->caps & MMC_CAP_8_BIT_DATA))
-> +		host->mmc->caps2 &=3D ~(MMC_CAP2_HS400 |
-> MMC_CAP2_HS400_ES);
-> +
->  	if (mmc_gpio_get_cd(host->mmc) >=3D 0)
->  		host->quirks &=3D ~SDHCI_QUIRK_BROKEN_CARD_DETECTION;
->=20
-> --
-> 2.47.3
+Define the properties in each binding that uses them, and drop them
+from the common schema. Those are the 16 bindings with nodes that take
+their MAC address from nvmem, in net-next or queued in linux-next,
+ethernet-switch-port.yaml for the switch ports that do, and four
+bindings that listed the properties as "true", leaving the constraint
+to the common schema. Each allows the single mac-address cell, as
+before. The users were found by running dtbs_check on both trees, on
+arm, arm64, mips and riscv, the only architectures whose device trees
+use nvmem cells, without the properties in the common schema.
+
+A binding that does not list the properties no longer allows them, so a
+board can take its MAC address from nvmem only where its controller's
+binding does.
+
+Suggested-by: Rob Herring <robh@kernel.org>
+Link: https://lore.kernel.org/r/20261208160129.GA411475-robh@kernel.org
+Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+---
+Rob suggested this on the Siflower SF19A2890 GMAC series [1], whose
+binding needs a second nvmem cell for the factory calibration of its
+RGMII delay lines. That series will be based on this patch.
+
+With this patch, dtbs_check with CONFIG_OF_ALL_DTBS on arm, arm64, mips
+and riscv, and dt_binding_check, report nothing new on net-next or on
+next-20261208. One warning goes away: the dm9000 node of ingenic/ci20,
+whose name fails ethernet-controller.yaml, no longer also reports its
+nvmem cells as unevaluated.
+
+Two of the bindings have users only in linux-next so far:
+microchip,lan8650 (imx93-charge-control-y, from the i.MX tree) and
+spacemit,k3-dwmac (the K3 CoM260 boards, from the SpacemiT tree).
+
+Two series in review also use these properties. Alexey Charkov's [2]
+adds a "unique-id" name to the common definition; with this patch, the
+bindings of the controllers that use it would list that name instead.
+Michal Gorlas's HPE GXP UMAC binding [3] uses a mac-address cell in its
+example, so it would list the properties itself. Whichever lands second
+needs the change, and I can rebase on either.
+
+[1] https://lore.kernel.org/r/20261201-sf19a2890-gmac-v2-1-8d2c513db496@telaak.dev
+[2] https://lore.kernel.org/r/20261125-rk3576-otp-cpuid-mac-v5-0-b3125c9a5fc8@flipper.net
+[3] https://lore.kernel.org/r/20261205-umac-v1-3-0796aa6e51c7@9elements.com
+---
+ .../devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml        | 6 ++++++
+ Documentation/devicetree/bindings/net/amlogic,meson-dwmac.yaml    | 6 ++++++
+ Documentation/devicetree/bindings/net/brcm,amac.yaml              | 6 ++++++
+ Documentation/devicetree/bindings/net/brcm,bcm4908-enet.yaml      | 6 ++++++
+ Documentation/devicetree/bindings/net/cdns,macb.yaml              | 6 ++++++
+ Documentation/devicetree/bindings/net/davicom,dm9000.yaml         | 6 ++++++
+ Documentation/devicetree/bindings/net/engleder,tsnep.yaml         | 6 ++++--
+ Documentation/devicetree/bindings/net/ethernet-controller.yaml    | 8 --------
+ Documentation/devicetree/bindings/net/ethernet-switch-port.yaml   | 6 ++++++
+ Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml      | 6 ++++++
+ Documentation/devicetree/bindings/net/fsl,enetc.yaml              | 6 ++++++
+ Documentation/devicetree/bindings/net/fsl,fec.yaml                | 6 ++++--
+ .../devicetree/bindings/net/marvell,armada-370-neta.yaml          | 6 ++++++
+ Documentation/devicetree/bindings/net/mediatek,net.yaml           | 6 ++++++
+ Documentation/devicetree/bindings/net/microchip,lan8650.yaml      | 6 ++++++
+ Documentation/devicetree/bindings/net/microchip,lan95xx.yaml      | 6 ++++--
+ Documentation/devicetree/bindings/net/nxp,dwmac-imx.yaml          | 6 ++++--
+ Documentation/devicetree/bindings/net/qcom,ethqos.yaml            | 6 ++++++
+ Documentation/devicetree/bindings/net/rockchip-dwmac.yaml         | 6 ++++++
+ Documentation/devicetree/bindings/net/spacemit,k1-emac.yaml       | 6 ++++++
+ Documentation/devicetree/bindings/net/spacemit,k3-dwmac.yaml      | 6 ++++++
+ Documentation/devicetree/bindings/net/stm32-dwmac.yaml            | 6 ++++++
+ 22 files changed, 118 insertions(+), 16 deletions(-)
+
+diff --git a/Documentation/devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml b/Documentation/devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml
+index 2cae0133b3cd..8698a4135ff6 100644
+--- a/Documentation/devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml
++++ b/Documentation/devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml
+@@ -78,6 +78,12 @@ properties:
+       Phandle to the device containing the EMAC or GMAC clock
+       register
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+ required:
+   - compatible
+   - reg
+diff --git a/Documentation/devicetree/bindings/net/amlogic,meson-dwmac.yaml b/Documentation/devicetree/bindings/net/amlogic,meson-dwmac.yaml
+index e769c9bb70d8..c398c06156ab 100644
+--- a/Documentation/devicetree/bindings/net/amlogic,meson-dwmac.yaml
++++ b/Documentation/devicetree/bindings/net/amlogic,meson-dwmac.yaml
+@@ -160,6 +160,12 @@ properties:
+   power-domains:
+     maxItems: 1
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+ required:
+   - compatible
+   - reg
+diff --git a/Documentation/devicetree/bindings/net/brcm,amac.yaml b/Documentation/devicetree/bindings/net/brcm,amac.yaml
+index be1bf07985e4..8e01e22de433 100644
+--- a/Documentation/devicetree/bindings/net/brcm,amac.yaml
++++ b/Documentation/devicetree/bindings/net/brcm,amac.yaml
+@@ -75,6 +75,12 @@ properties:
+ 
+   dma-coherent: true
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+ unevaluatedProperties: false
+ 
+ examples:
+diff --git a/Documentation/devicetree/bindings/net/brcm,bcm4908-enet.yaml b/Documentation/devicetree/bindings/net/brcm,bcm4908-enet.yaml
+index a93d2f165899..7d7d74ad0fa7 100644
+--- a/Documentation/devicetree/bindings/net/brcm,bcm4908-enet.yaml
++++ b/Documentation/devicetree/bindings/net/brcm,bcm4908-enet.yaml
+@@ -33,6 +33,12 @@ properties:
+       - const: rx
+       - const: tx
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+ required:
+   - reg
+   - interrupts
+diff --git a/Documentation/devicetree/bindings/net/cdns,macb.yaml b/Documentation/devicetree/bindings/net/cdns,macb.yaml
+index 2c8c080a3d88..75f80d8e2869 100644
+--- a/Documentation/devicetree/bindings/net/cdns,macb.yaml
++++ b/Documentation/devicetree/bindings/net/cdns,macb.yaml
+@@ -104,6 +104,12 @@ properties:
+ 
+   local-mac-address: true
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+   phy-mode: true
+ 
+   phy-handle: true
+diff --git a/Documentation/devicetree/bindings/net/davicom,dm9000.yaml b/Documentation/devicetree/bindings/net/davicom,dm9000.yaml
+index 66a7c6eec767..1700b8017ca8 100644
+--- a/Documentation/devicetree/bindings/net/davicom,dm9000.yaml
++++ b/Documentation/devicetree/bindings/net/davicom,dm9000.yaml
+@@ -34,6 +34,12 @@ properties:
+ 
+   vcc-supply: true
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+ required:
+   - compatible
+   - reg
+diff --git a/Documentation/devicetree/bindings/net/engleder,tsnep.yaml b/Documentation/devicetree/bindings/net/engleder,tsnep.yaml
+index 34fd24ff6a71..9ae1fa44e85d 100644
+--- a/Documentation/devicetree/bindings/net/engleder,tsnep.yaml
++++ b/Documentation/devicetree/bindings/net/engleder,tsnep.yaml
+@@ -45,9 +45,11 @@ properties:
+ 
+   mac-address: true
+ 
+-  nvmem-cells: true
++  nvmem-cells:
++    maxItems: 1
+ 
+-  nvmem-cell-names: true
++  nvmem-cell-names:
++    const: mac-address
+ 
+   phy-connection-type:
+     enum:
+diff --git a/Documentation/devicetree/bindings/net/ethernet-controller.yaml b/Documentation/devicetree/bindings/net/ethernet-controller.yaml
+index 30b2a335116e..d07e18c5f321 100644
+--- a/Documentation/devicetree/bindings/net/ethernet-controller.yaml
++++ b/Documentation/devicetree/bindings/net/ethernet-controller.yaml
+@@ -21,14 +21,6 @@ properties:
+     description:
+       Specifies maximum speed in Mbit/s supported by the device.
+ 
+-  nvmem-cells:
+-    maxItems: 1
+-    description:
+-      Reference to an nvmem node for the MAC address
+-
+-  nvmem-cell-names:
+-    const: mac-address
+-
+   phy-connection-type:
+     description:
+       Specifies interface type between the Ethernet device and a physical
+diff --git a/Documentation/devicetree/bindings/net/ethernet-switch-port.yaml b/Documentation/devicetree/bindings/net/ethernet-switch-port.yaml
+index d5cf7e40e3c3..c551610e149c 100644
+--- a/Documentation/devicetree/bindings/net/ethernet-switch-port.yaml
++++ b/Documentation/devicetree/bindings/net/ethernet-switch-port.yaml
+@@ -21,6 +21,12 @@ properties:
+   reg:
+     description: Port number
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+ additionalProperties: true
+ 
+ ...
+diff --git a/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml b/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml
+index d14410018bcf..af1c9f0e0b9e 100644
+--- a/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml
++++ b/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml
+@@ -66,6 +66,12 @@ properties:
+     type: boolean
+     deprecated: true
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+   mdio:
+     $ref: /schemas/net/mdio.yaml#
+ 
+diff --git a/Documentation/devicetree/bindings/net/fsl,enetc.yaml b/Documentation/devicetree/bindings/net/fsl,enetc.yaml
+index aac20ab72ace..536dd6e3b49e 100644
+--- a/Documentation/devicetree/bindings/net/fsl,enetc.yaml
++++ b/Documentation/devicetree/bindings/net/fsl,enetc.yaml
+@@ -40,6 +40,12 @@ properties:
+     items:
+       - const: ref
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+   mdio:
+     $ref: mdio.yaml
+     unevaluatedProperties: false
+diff --git a/Documentation/devicetree/bindings/net/fsl,fec.yaml b/Documentation/devicetree/bindings/net/fsl,fec.yaml
+index 24e863fdbdab..fe5033e19c37 100644
+--- a/Documentation/devicetree/bindings/net/fsl,fec.yaml
++++ b/Documentation/devicetree/bindings/net/fsl,fec.yaml
+@@ -131,9 +131,11 @@ properties:
+ 
+   mac-address: true
+ 
+-  nvmem-cells: true
++  nvmem-cells:
++    maxItems: 1
+ 
+-  nvmem-cell-names: true
++  nvmem-cell-names:
++    const: mac-address
+ 
+   tx-internal-delay-ps:
+     enum: [0, 2000]
+diff --git a/Documentation/devicetree/bindings/net/marvell,armada-370-neta.yaml b/Documentation/devicetree/bindings/net/marvell,armada-370-neta.yaml
+index 8814977da024..70875f5ff6e4 100644
+--- a/Documentation/devicetree/bindings/net/marvell,armada-370-neta.yaml
++++ b/Documentation/devicetree/bindings/net/marvell,armada-370-neta.yaml
+@@ -56,6 +56,12 @@ properties:
+     description: Pool ID for packets smaller than the long threshold.
+     $ref: /schemas/types.yaml#/definitions/uint32
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+ required:
+   - compatible
+   - reg
+diff --git a/Documentation/devicetree/bindings/net/mediatek,net.yaml b/Documentation/devicetree/bindings/net/mediatek,net.yaml
+index 6bbd83c6aaf7..05c51c8efb21 100644
+--- a/Documentation/devicetree/bindings/net/mediatek,net.yaml
++++ b/Documentation/devicetree/bindings/net/mediatek,net.yaml
+@@ -463,6 +463,12 @@ patternProperties:
+       reg:
+         maxItems: 1
+ 
++      nvmem-cells:
++        maxItems: 1
++
++      nvmem-cell-names:
++        const: mac-address
++
+     required:
+       - reg
+       - compatible
+diff --git a/Documentation/devicetree/bindings/net/microchip,lan8650.yaml b/Documentation/devicetree/bindings/net/microchip,lan8650.yaml
+index 1b543ce30763..c7e73ac46691 100644
+--- a/Documentation/devicetree/bindings/net/microchip,lan8650.yaml
++++ b/Documentation/devicetree/bindings/net/microchip,lan8650.yaml
+@@ -40,6 +40,12 @@ properties:
+       Event.
+     maxItems: 1
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+   reset-gpios:
+     description:
+       GPIO connected to the active-low RESET_N pin of the MAC-PHY.
+diff --git a/Documentation/devicetree/bindings/net/microchip,lan95xx.yaml b/Documentation/devicetree/bindings/net/microchip,lan95xx.yaml
+index 2bf6be9807a7..7a29c66d0006 100644
+--- a/Documentation/devicetree/bindings/net/microchip,lan95xx.yaml
++++ b/Documentation/devicetree/bindings/net/microchip,lan95xx.yaml
+@@ -46,8 +46,10 @@ properties:
+ 
+   local-mac-address: true
+   mac-address: true
+-  nvmem-cells: true
+-  nvmem-cell-names: true
++  nvmem-cells:
++    maxItems: 1
++  nvmem-cell-names:
++    const: mac-address
+ 
+ required:
+   - compatible
+diff --git a/Documentation/devicetree/bindings/net/nxp,dwmac-imx.yaml b/Documentation/devicetree/bindings/net/nxp,dwmac-imx.yaml
+index b240c76e7dd5..2fa1c7e9b7ac 100644
+--- a/Documentation/devicetree/bindings/net/nxp,dwmac-imx.yaml
++++ b/Documentation/devicetree/bindings/net/nxp,dwmac-imx.yaml
+@@ -74,9 +74,11 @@ properties:
+       Should be phandle/offset pair. The phandle to the syscon node which
+       encompases the GPR register, and the offset of the GPR register.
+ 
+-  nvmem-cells: true
++  nvmem-cells:
++    maxItems: 1
+ 
+-  nvmem-cell-names: true
++  nvmem-cell-names:
++    const: mac-address
+ 
+   snps,rmii_refclk_ext:
+     $ref: /schemas/types.yaml#/definitions/flag
+diff --git a/Documentation/devicetree/bindings/net/qcom,ethqos.yaml b/Documentation/devicetree/bindings/net/qcom,ethqos.yaml
+index ef520f810577..948d158ae902 100644
+--- a/Documentation/devicetree/bindings/net/qcom,ethqos.yaml
++++ b/Documentation/devicetree/bindings/net/qcom,ethqos.yaml
+@@ -89,6 +89,12 @@ properties:
+   power-domains:
+     maxItems: 1
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+ required:
+   - compatible
+   - clocks
+diff --git a/Documentation/devicetree/bindings/net/rockchip-dwmac.yaml b/Documentation/devicetree/bindings/net/rockchip-dwmac.yaml
+index d7b7bb008235..7ebc1f158c89 100644
+--- a/Documentation/devicetree/bindings/net/rockchip-dwmac.yaml
++++ b/Documentation/devicetree/bindings/net/rockchip-dwmac.yaml
+@@ -136,6 +136,12 @@ properties:
+   power-domains:
+     maxItems: 1
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+ required:
+   - compatible
+   - clocks
+diff --git a/Documentation/devicetree/bindings/net/spacemit,k1-emac.yaml b/Documentation/devicetree/bindings/net/spacemit,k1-emac.yaml
+index 500a3e1daa23..fb96a6f7a6d6 100644
+--- a/Documentation/devicetree/bindings/net/spacemit,k1-emac.yaml
++++ b/Documentation/devicetree/bindings/net/spacemit,k1-emac.yaml
+@@ -41,6 +41,12 @@ properties:
+     description:
+       A phandle to syscon with byte offset to control registers for this MAC
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+ required:
+   - compatible
+   - reg
+diff --git a/Documentation/devicetree/bindings/net/spacemit,k3-dwmac.yaml b/Documentation/devicetree/bindings/net/spacemit,k3-dwmac.yaml
+index 9e0fb995327a..38f9dd3d7ade 100644
+--- a/Documentation/devicetree/bindings/net/spacemit,k3-dwmac.yaml
++++ b/Documentation/devicetree/bindings/net/spacemit,k3-dwmac.yaml
+@@ -59,6 +59,12 @@ properties:
+   power-domains:
+     maxItems: 1
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+   spacemit,apmu:
+     $ref: /schemas/types.yaml#/definitions/phandle-array
+     items:
+diff --git a/Documentation/devicetree/bindings/net/stm32-dwmac.yaml b/Documentation/devicetree/bindings/net/stm32-dwmac.yaml
+index 29b878079ff0..6b57ee5c545c 100644
+--- a/Documentation/devicetree/bindings/net/stm32-dwmac.yaml
++++ b/Documentation/devicetree/bindings/net/stm32-dwmac.yaml
+@@ -124,6 +124,12 @@ properties:
+   power-domains:
+     maxItems: 1
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+ required:
+   - compatible
+   - clocks
+
+---
+base-commit: 32f501970f1d0449b2f30e037de77afc8adc0689
+change-id: 20261208-ethernet-nvmem-cells-5c94fb997f62
+
+Best regards,
+--  
+Joseph Telaak <joseph@telaak.dev>
+
 
