@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=161.97.139.27
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796849777;
-	b=p5LpA57/auKV+pzs+/y/tmEaTCT4SKAd/nPkKbimoi4Kh683P2CGAm+AHGYMm/WSBwpZ
-	 8N34mnvh0DWxBPv8tpRu7RXdb+rC2HNeQPUoxPvaQVivZboXOY/e9s+aUksHFyVroxQ53
-	 eZTgANT3NbNzqX59K9sCwshqWutf2JTfGixqVKTaGVGlKwe5gM9chakG3s/C84GPDbrDU
-	 5T0iAyWovSMtplyq3F/gYXdr42FlmCEZ1U5tBcSBu6/+AYq5Pa54hYiNjNLOod/8wNpjR
-	 Csbn75KOP7Cr7nMfjl6NqTLJX/+ps3XvaAvEDgp9eaYZCnCOyFpK6wWP5eEIZcnBYRg==
+	b=ZVwmqQBDG7a6LdM6MHT/6vOD8IKz6QMHbq86jLbrOrMJotwTgYg57nv4Bln2XrzwGtVB
+	 Kl3fpZHDlrLsHQAHqKxHgEi7tNKQ+HohM4mp28fzu0D0mfF4wRBD53dQzXdD0/sV4gGS0
+	 oUsoOEMQ+hRFdqxDHjbkjempLU8njb63OgLljgOLLpZtJYclFQJ0JXJO9AS6wQbf+i4GR
+	 PC7qEnWJPny+bPC7D76+QTiJE5uKMzq3k7ePTVOuJU8G0heGtC4ey/yIpfV5MYZ96U2vN
+	 nNDjdaYo5bRLqSr53cCLLx/I35gfmdkxiL32A77XDCw+5yRv4dQfJOqtcbI4ZloYbYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796849777;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=4lhqCV5xivBDzIbGTmrdRAhTvczNojv9sI//qHGL/5A=;
-	b=eaJzU8gF3T7Ku+cQscnmHjos1xr5X7WNen/rK7xZVeuiL9ffoR/f0V4d9+plrAJTh4rX
-	 j3TsbCBUCh+VkPGc1tjSVdPIZ00Qzo5+kCEVKQoeDqtvf57kGZnNoFWtFYUTVkqXAWwm0
-	 pPao+KuOkDkCapVbgV5LO5LuDHtdQwNB+tY+KySjVDyhJ1aDq3EWyya4nm4uHrZpl+iKL
-	 CIEM9oo22bYMG0724DpLZrB3WFqV+zNXBHGlYYlsO6tXVUhInIuR3JlIf4zSP2B8LfZLa
-	 DuOvGwhIy17QQ/25ht06A0zAQB6jwmKCZZGHl+2CZVkYCA95mlTuxj/uTzntZMgSXPA==
+	bh=AJRpZ7YrbMoLT9mTkBCiT/cm7EjjS/K860GTdNx155M=;
+	b=j4a8u41d97AtX7drtwuNHrA+6CWURLyCN3ZUh9HY6DMUSyhroxjZReCYelgY12ZuOg4I
+	 5R8mzWLKXB1yecxronHOan96F8JKEjghzz4NajqkFq6jku6YsRdIk5j2x6fIr8lmR4Pr9
+	 J5KtKrZPVcyQv2x7y+leznyCPlVdii/ZdYznuFJGwreFzg6aaJg2BesKA4eR9r+CRnvIC
+	 aiqktl63Zgb/ulgdrNqxCkygGImhrjslnXW6kXM5L6IOhR5r8yxO/9oaID8Vq5szaJyVz
+	 eIdido5akjpxj+jt7o1BjK4ESlSRxefadFeJyvf01enMWddaaS6ctRktrCjJZFufzyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kemnade.info;
 	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=bNjJkDnU;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=+FJ4MKqN;
 	arc=none smtp.remote-ip=161.97.139.27
 Received: from mail2.andi.de1.cc (vmd64148.contaboserver.net [161.97.139.27])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDFC5606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE158606A327
 	for <imx@lists.linux.dev>; Wed,  9 Dec 2026 20:56:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDFC5606A323
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE158606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=bNjJkDnU
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=+FJ4MKqN
 Received: from mail.andi.de1.cc ([2a02:c205:3004:2154::1])
 	by mail2.andi.de1.cc with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <andreas@kemnade.info>)
-	id 1xbOht-00000004Vor-1fbT
+	id 1xbOhs-00000004Vol-1yXL
 	for imx@lists.linux.dev;
-	Wed, 09 Dec 2026 21:56:09 +0100
+	Wed, 09 Dec 2026 21:56:08 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
 	Reply-To:Content-ID:Content-Description;
-	bh=4lhqCV5xivBDzIbGTmrdRAhTvczNojv9sI//qHGL/5A=; t=1796849769; x=1798059369; 
-	b=bNjJkDnUe4Jn4+bhwsVc6EHvTe4U7A91wp8MXuHJZZncNEap3AYO49aHb6MjP5ME7IQZXrKJc/X
-	v2AcpAabrJBqG0Mxjfoa7nt+0Ww7XhnulJ9qNLvSpvMOMDDjF1p7FR9+RntRSdVHrhUNiPYmtTn7J
-	+3eHNY0Gj1vIMT6Az/SWtmEUOC65gW1476HLLvX+NMLsStM/l6x4hxgLBRDublKDg/9HirzyyY85r
-	LPYhXechV/SSySq20TuDWWdH3ncusbOrJaMfKiFLASeI/okgz2nNacQUOgd0cADzifdoAHeSpPGvd
-	MjbHCuXwe1CArK3AapohxGKNe+dT491yC2QQ==;
+	bh=AJRpZ7YrbMoLT9mTkBCiT/cm7EjjS/K860GTdNx155M=; t=1796849768; x=1798059368; 
+	b=+FJ4MKqNSQBPha7Lyl1h6EO9LhKnULdkftBahNP7xnVqGea6ci4BxK6eR8K5DVcOwaAJkCYvf6n
+	13/rKhQIO16dnlqYsfW1AklTAp1bMsNl3k+E5QvIOsdPpcSdDj3A/G/u14eyOer2yAOGEFYOxBtMJ
+	4B/hvEHE5BfnvWkb80LRgFajS6mNAqz+KQIiSpxeBTYL3mPtkmDPHywNISrzz5qupkc8aqzwjnkXh
+	snK4ocWib8ajG6jWKm9QJHPUrFlVTy9aTwT8GSCHjui7yBP8MsB6hoUOjb5Ka949u5xRhjX+2fD0V
+	N5rQxcTGh/Ge6Tjgd/z5Ly5zCM4rGj4z+L7A==;
 From: Andreas Kemnade <andreas@kemnade.info>
-Date: Wed, 09 Dec 2026 21:53:51 +0100
-Subject: [PATCH v3 5/5] ARM: dts: imx: kobo-clarahd: Use 32K clock for the
- timer
+Date: Wed, 09 Dec 2026 21:53:47 +0100
+Subject: [PATCH v3 1/5] timer-imx-gpt: avoid UAF if requesting IRQ fails
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -64,7 +63,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-imx6-idlestop-v3-5-802ae284208c@kemnade.info>
+Message-Id: <20261209-imx6-idlestop-v3-1-802ae284208c@kemnade.info>
 References: <20261209-imx6-idlestop-v3-0-802ae284208c@kemnade.info>
 In-Reply-To: <20261209-imx6-idlestop-v3-0-802ae284208c@kemnade.info>
 To: Russell King <linux@armlinux.org.uk>, Frank Li <Frank.Li@nxp.com>, 
@@ -79,49 +78,63 @@ Cc: linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev,
  linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
  linux@yoavmoshe.com, Andreas Kemnade <andreas@kemnade.info>
 X-Mailer: b4 0.17-dev-1b309
-X-Developer-Signature: v=1; a=openpgp-sha256; l=930; i=andreas@kemnade.info;
- h=from:subject:message-id; bh=ZCMkkcv7W15uH/C2go8d7KjpE8/v8VYZpa3j7zYurCI=;
- b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrGcA3ZQG0rg45sW/V3yukUd8NfathO1qx88WqO
- YqRicxnkNyJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCaxnANwAKCRCEYUX6QCjc
- 8bmJD/9KVeOQi8LBgWxov0H0lgpP0e9xnmmS4bwwmkeJImJQcamQbpAUHRkysp9yaVtN/9U5fjN
- PwO3kv2q8BgJuibtN+4riN/pgIK2jo4KO8rus6T8qbd5Zho1+C9vu/rUAblcewnCUlnJUQZFUmj
- Mry5ilpOlROjviDXNkd84zsr8otrudrVqA6g0+aImSbTaYiB6KF8QGPtZWzTJi9qzTpnDGeXXzt
- TF9huTDkHWEliYVsK0j1Hfl2n6oKxmkF19qx9PTjSrs5XXcIkHI2fJbRQnUcosQe4AVOLAHNRc8
- qKTPB92daSkXoToWoOG28XL5MFJHj0NP2x8jYuF9LUZh7KmSPHqfEG9WJC9azKbr9TvpN3ir2lC
- LdUTbEj8kHeTu7lfkp/3GnQYqLSnkkVI4XDTfPH4udEPydkt3r1lN9rQ1TOrCM/J3x3guWPeVZ3
- mKrTqcMX5DKXXebTGk0pPmKje1Y5f2cmW7s8fGEJ4tvOa9kTBiIPJ8clf6JrlEywOC4q0Xhe9FY
- MZAQy9glOMzWeP0zPtpUxcDqgNwfC968W2B/SA118kIYUzeOtHdRpEDD7phh/N55nC2U7jqmnJp
- VTZ4JAgKNeXpPlRtgJUn2FRlvEWufg3RhkvuaSLpzd+w7G8vm5EIr+ZHZHbA/02TcxE8XSLH40f
- kPT6PSxhZ03Sixg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1529; i=andreas@kemnade.info;
+ h=from:subject:message-id; bh=ngE0cqog4+OCRUWY/RdAO4I3Av0ll1ceWHi8uVUaofs=;
+ b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrGcAqKwl9uHOZdPJ6YCnKIK2KDe8yjFeJFWgj4
+ ayJTL0JNdCJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCaxnAKgAKCRCEYUX6QCjc
+ 8be6D/41344wlzVxZMLC4CacN/jbD9DD58jkxsr6Ou9iUhmR7Y0hy4V+gD8FRmgg9WlDUa1cel3
+ JhhODfr7YVHRW4EqIhXhiMxxa9/2pkqFzPYDDlI/KAumbI4Mmc3jQlaL7EvEiwQ0aBUnRmCPh5b
+ 08wKjUSwLMiA4LVhVfhM5JLxuORmEunHyXwsZddL+/PRPp+ln81RWWd6dEZh9iwlsdunG3j3/V7
+ 0qKSjlhxfreSGLhhNF87Jd74RL5fxJAl6bw3svKGun34/6yNFA0Dd4DdICBc4w8QMWXnMSihwky
+ Y5cuMFIFDV7H/nNwcfczFr3gzrpGyUkTRyXuF03Ku0raADFgwwFnHkGoJO7IecjDRUpg/+VcT4d
+ UVZxHCOrEyxAjiVYpPc62HkcerA2ud7IhVc67l3wJiT+NWVdeRl7q6BX0C86sC+qU3ly+8eOhCE
+ mf6GNX9jUIXdEpOLcP4WEWr/gHzrFrUtYn/af1tN4DhJ6Oz5z0oS7IFfYj7XdctjYqGcen/4oT4
+ BepgsFUm+gofeCSm2s7WSDDp1rk2tVg88fS//nowp2pMEHfwWuzMDgsM+V/rNqiX0E7Z1o22bBK
+ D0y0p+cMfqjaaQ6L9VSJgq9BvdmeEWzAKPqad3ju6B/qtAs5Kt5hJqcTIT8r9P9pX9gHB+dg4ZR
+ dxNJfUUQFkKWkIg==
 X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
  fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
 
-To avoid depending on PLL infrastructure for timekeeping, use 32K clock
-for the timer. Avoid changing the clock globally since other boards
-might not profit from a slower clock in the same way.
+If the IRQ cannot be requested, the clocksource is already registered but
+imxtm is freed. It might be used from the clock source.
 
+Fixes: e510d2015d38a ("ARM: imx: move clock event variables into imx_timer")
 Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
 ---
- arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clarahd.dts | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/clocksource/timer-imx-gpt.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clarahd.dts b/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clarahd.dts
-index 1000ee8b807aa..8baa58f914b85 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clarahd.dts
-+++ b/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clarahd.dts
-@@ -46,6 +46,12 @@ &gpio_keys {
- 	pinctrl-0 = <&pinctrl_gpio_keys>;
- };
+diff --git a/drivers/clocksource/timer-imx-gpt.c b/drivers/clocksource/timer-imx-gpt.c
+index 8335bd7f8c6ce..9637bc3551eb3 100644
+--- a/drivers/clocksource/timer-imx-gpt.c
++++ b/drivers/clocksource/timer-imx-gpt.c
+@@ -271,6 +271,7 @@ static irqreturn_t mxc_timer_interrupt(int irq, void *dev_id)
+ static int __init mxc_clockevent_init(struct imx_timer *imxtm)
+ {
+ 	struct clock_event_device *ced = &imxtm->ced;
++	int ret;
  
-+&gpt1 {
-+	clock-names = "ipg", "32k";
-+	clocks = <&clks IMX6SLL_CLK_GPT_BUS>,
-+		 <&clks IMX6SLL_CLK_CKIL>;
-+};
+ 	ced->name = "mxc_timer1";
+ 	ced->features = CLOCK_EVT_FEAT_ONESHOT | CLOCK_EVT_FEAT_DYNIRQ;
+@@ -281,11 +282,16 @@ static int __init mxc_clockevent_init(struct imx_timer *imxtm)
+ 	ced->rating = 200;
+ 	ced->cpumask = cpumask_of(0);
+ 	ced->irq = imxtm->irq;
 +
- &i2c1 {
- 	pinctrl-names = "default","sleep";
- 	pinctrl-0 = <&pinctrl_i2c1>;
++	ret = request_irq(imxtm->irq, mxc_timer_interrupt,
++			  IRQF_TIMER | IRQF_IRQPOLL, "i.MX Timer Tick", ced);
++	if (ret)
++		return ret;
++
+ 	clockevents_config_and_register(ced, clk_get_rate(imxtm->clk_per),
+ 					0xff, 0xfffffffe);
+ 
+-	return request_irq(imxtm->irq, mxc_timer_interrupt,
+-			   IRQF_TIMER | IRQF_IRQPOLL, "i.MX Timer Tick", ced);
++	return 0;
+ }
+ 
+ static void imx1_gpt_setup_tctl(struct imx_timer *imxtm)
 
 -- 
 2.47.3
