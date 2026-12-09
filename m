@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=161.97.139.27
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796849777;
-	b=v8z0ZabHTKpn+OuRyM5LgZTgHaOe6ZWKgj9D1DRxYvVpnydcKzxsLckc4NimnUjbAl8o
-	 Ak+11VGLHg6GBvWsy3kG3H8ASEywd8DnNMOggXqzErvP7AceeZ7pr9G3IPAm1Wl9M3zx+
-	 GodrzASCknMSss+gY/qj1hZeJtK9up02/mS8Q8DUe6MKraXL/2fYMPeHMXWv3TsaJFFzU
-	 1cA8nU5K3/jao1GwjBS6crr6hIW+O6a6HkfTqB5kxIs8VIh5CJOcqTqFYKcDSC3fQMVbM
-	 K19PYEnCd2CTLqBQqfSXwUF7NpL+6+Ds6wItR7pcL0ZLSWAihCMgkGySw9WtiKBo8nQ==
+	b=p5LpA57/auKV+pzs+/y/tmEaTCT4SKAd/nPkKbimoi4Kh683P2CGAm+AHGYMm/WSBwpZ
+	 8N34mnvh0DWxBPv8tpRu7RXdb+rC2HNeQPUoxPvaQVivZboXOY/e9s+aUksHFyVroxQ53
+	 eZTgANT3NbNzqX59K9sCwshqWutf2JTfGixqVKTaGVGlKwe5gM9chakG3s/C84GPDbrDU
+	 5T0iAyWovSMtplyq3F/gYXdr42FlmCEZ1U5tBcSBu6/+AYq5Pa54hYiNjNLOod/8wNpjR
+	 Csbn75KOP7Cr7nMfjl6NqTLJX/+ps3XvaAvEDgp9eaYZCnCOyFpK6wWP5eEIZcnBYRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796849777;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=QsRhDpWrib1ozZs36Hdlzxp0ZGSAHBwfaVvMC4iLpJw=;
-	b=vjqolwfac4BzKkaPWyH5wwllytEtaW9B/gcDXvUS6zCxsKRxaK52qqEgBXUzgs2EoXmb
-	 NpY4LSn5JpgtzFKZfZNRwdeP4PWPkeNyA312CCDRQk5Uoh0kBnzrzl3wQoKMz+rxIOWZ3
-	 naxq3gzArMzndytRJ3XZG/hRgz3ZzIoAjG0Vkk8GQrQggm21N4XE0QT2HURh39mNamSeW
-	 MdbNezpqB/tWXMaKuJBJUKjAqMNYAO1e+vBpUzWFwx+nB4J+yTji4v2X3zfUgxcRzr1Kk
-	 7kmkibeUys/u4umAzdAG2opkggqq09DAUma3OjnvxJPtIHSaYvYlA63AdqM5VCXHIfg==
+	bh=4lhqCV5xivBDzIbGTmrdRAhTvczNojv9sI//qHGL/5A=;
+	b=eaJzU8gF3T7Ku+cQscnmHjos1xr5X7WNen/rK7xZVeuiL9ffoR/f0V4d9+plrAJTh4rX
+	 j3TsbCBUCh+VkPGc1tjSVdPIZ00Qzo5+kCEVKQoeDqtvf57kGZnNoFWtFYUTVkqXAWwm0
+	 pPao+KuOkDkCapVbgV5LO5LuDHtdQwNB+tY+KySjVDyhJ1aDq3EWyya4nm4uHrZpl+iKL
+	 CIEM9oo22bYMG0724DpLZrB3WFqV+zNXBHGlYYlsO6tXVUhInIuR3JlIf4zSP2B8LfZLa
+	 DuOvGwhIy17QQ/25ht06A0zAQB6jwmKCZZGHl+2CZVkYCA95mlTuxj/uTzntZMgSXPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kemnade.info;
 	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=hPfR1rDd;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=bNjJkDnU;
 	arc=none smtp.remote-ip=161.97.139.27
 Received: from mail2.andi.de1.cc (vmd64148.contaboserver.net [161.97.139.27])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE0AA606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDFC5606A323
 	for <imx@lists.linux.dev>; Wed,  9 Dec 2026 20:56:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE0AA606A325
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDFC5606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=hPfR1rDd
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=bNjJkDnU
 Received: from mail.andi.de1.cc ([2a02:c205:3004:2154::1])
 	by mail2.andi.de1.cc with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <andreas@kemnade.info>)
-	id 1xbOht-00000004Vou-1oTg
+	id 1xbOht-00000004Vor-1fbT
 	for imx@lists.linux.dev;
 	Wed, 09 Dec 2026 21:56:09 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
 	Reply-To:Content-ID:Content-Description;
-	bh=QsRhDpWrib1ozZs36Hdlzxp0ZGSAHBwfaVvMC4iLpJw=; t=1796849769; x=1798059369; 
-	b=hPfR1rDdm6uTKsU5LfQqZTZBG1Yia3C9vZerZl8vmUZdtL+kzNNbsdwW1flsBDRXGEtm52/HYei
-	lcuJj557s0WLIZFw+JYrWIVB+DLW9RbKQmWtnMYe7EeiUqbxYj7Abvn+dIYZdwmfdGFyPJqElz+e8
-	2WEY5A77fl3kLWMvhwdQmT2MojDurL1rjr//ERfqL2DhLiNA/AeOqg1jI0SBhreWCgQwaRcFbNScd
-	N76igsokmpUL6Zh3m3htQCk7tQsI/+agtAD+sFNOc/OTlR5PQhU8UvS+W1lNDqBASpWPHRUPLPXkD
-	UB2nlq5kUywB1kWg0VO87ZidmKT+Qlh0EvZA==;
+	bh=4lhqCV5xivBDzIbGTmrdRAhTvczNojv9sI//qHGL/5A=; t=1796849769; x=1798059369; 
+	b=bNjJkDnUe4Jn4+bhwsVc6EHvTe4U7A91wp8MXuHJZZncNEap3AYO49aHb6MjP5ME7IQZXrKJc/X
+	v2AcpAabrJBqG0Mxjfoa7nt+0Ww7XhnulJ9qNLvSpvMOMDDjF1p7FR9+RntRSdVHrhUNiPYmtTn7J
+	+3eHNY0Gj1vIMT6Az/SWtmEUOC65gW1476HLLvX+NMLsStM/l6x4hxgLBRDublKDg/9HirzyyY85r
+	LPYhXechV/SSySq20TuDWWdH3ncusbOrJaMfKiFLASeI/okgz2nNacQUOgd0cADzifdoAHeSpPGvd
+	MjbHCuXwe1CArK3AapohxGKNe+dT491yC2QQ==;
 From: Andreas Kemnade <andreas@kemnade.info>
-Date: Wed, 09 Dec 2026 21:53:50 +0100
-Subject: [PATCH v3 4/5] timer-imx-gpt: Allow 32K clock to be used as a
- clock source
+Date: Wed, 09 Dec 2026 21:53:51 +0100
+Subject: [PATCH v3 5/5] ARM: dts: imx: kobo-clarahd: Use 32K clock for the
+ timer
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -64,7 +64,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-imx6-idlestop-v3-4-802ae284208c@kemnade.info>
+Message-Id: <20261209-imx6-idlestop-v3-5-802ae284208c@kemnade.info>
 References: <20261209-imx6-idlestop-v3-0-802ae284208c@kemnade.info>
 In-Reply-To: <20261209-imx6-idlestop-v3-0-802ae284208c@kemnade.info>
 To: Russell King <linux@armlinux.org.uk>, Frank Li <Frank.Li@nxp.com>, 
@@ -79,122 +79,49 @@ Cc: linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev,
  linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
  linux@yoavmoshe.com, Andreas Kemnade <andreas@kemnade.info>
 X-Mailer: b4 0.17-dev-1b309
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3305; i=andreas@kemnade.info;
- h=from:subject:message-id; bh=4UKfgtyXETWjdTMQAKtHITNeiqh9sH8m1vbMTK0czFk=;
- b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrGcA089qx0btBhFInkcTmNZ1DhXJAxjVqExHRE
- Fl0KFT0XF2JAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCaxnANAAKCRCEYUX6QCjc
- 8VljD/48oyrYU96KcMe/ITLY7CerimReDsDO5ewBMLjnUOZmHJitpWmUc7XTTC46uk8Wybey1wI
- UcM4gN+5fONv1f8KZGoK5Y0ZYoqYlI+0dM9LH4yEV2YS/evdz1nKRVtY7mNjZeEtdoTR8jvAnOa
- 4C0Gp9C2pDwM70Bkcyn3lbaBtxlKDST7B9MLNHUaLXI+cyK3Vp0nU/NDBj/SI5FCshmfdm7c0Uz
- 0uSTaiv9S1lCIqlVDghjDX8p2Eqee0b1kfqgEov2pMBUnj2eI7LIT56y3IPNCZWyPJV0xlvzbjq
- S2FfUdOklqFoBzsyHgSAWqi7VRK4xu/5btM8krE+3q3Zf5nIFBGrzReMJmLBK5Z5pTbbqUOFCCv
- rkd/UdIWIpSipYfdx6EDpp2wDZ3LDZ2T/j3mDjM0YAUWxK24UBiGckmoReybNrzFL5poutlyyA9
- X/xUAHMp2gOPaD1mAoGRUkh6GVwiE8SzfPwQa9OkK0i36BVZnZf0+nEOHmgEbWO4udBwaCBFuLA
- MGfRMqVJ1LFhHaOXKi6ZsQqDy2q2b8mRQjsoSXUFj9oZrG68TQ60yhykDrEVrxwMyQh000rqsIe
- OYZceRgI8UFE2ohuUGYrL9eKY/8VgZBv3pgc4mg8oEcEg4ED36r6viKvEwzUF3400kDiRuPSYWt
- SPe+C/yn4wEFLgQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=930; i=andreas@kemnade.info;
+ h=from:subject:message-id; bh=ZCMkkcv7W15uH/C2go8d7KjpE8/v8VYZpa3j7zYurCI=;
+ b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrGcA3ZQG0rg45sW/V3yukUd8NfathO1qx88WqO
+ YqRicxnkNyJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCaxnANwAKCRCEYUX6QCjc
+ 8bmJD/9KVeOQi8LBgWxov0H0lgpP0e9xnmmS4bwwmkeJImJQcamQbpAUHRkysp9yaVtN/9U5fjN
+ PwO3kv2q8BgJuibtN+4riN/pgIK2jo4KO8rus6T8qbd5Zho1+C9vu/rUAblcewnCUlnJUQZFUmj
+ Mry5ilpOlROjviDXNkd84zsr8otrudrVqA6g0+aImSbTaYiB6KF8QGPtZWzTJi9qzTpnDGeXXzt
+ TF9huTDkHWEliYVsK0j1Hfl2n6oKxmkF19qx9PTjSrs5XXcIkHI2fJbRQnUcosQe4AVOLAHNRc8
+ qKTPB92daSkXoToWoOG28XL5MFJHj0NP2x8jYuF9LUZh7KmSPHqfEG9WJC9azKbr9TvpN3ir2lC
+ LdUTbEj8kHeTu7lfkp/3GnQYqLSnkkVI4XDTfPH4udEPydkt3r1lN9rQ1TOrCM/J3x3guWPeVZ3
+ mKrTqcMX5DKXXebTGk0pPmKje1Y5f2cmW7s8fGEJ4tvOa9kTBiIPJ8clf6JrlEywOC4q0Xhe9FY
+ MZAQy9glOMzWeP0zPtpUxcDqgNwfC968W2B/SA118kIYUzeOtHdRpEDD7phh/N55nC2U7jqmnJp
+ VTZ4JAgKNeXpPlRtgJUn2FRlvEWufg3RhkvuaSLpzd+w7G8vm5EIr+ZHZHbA/02TcxE8XSLH40f
+ kPT6PSxhZ03Sixg==
 X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
  fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
 
-To avoid depending on PLL infrastructure for timekeeping, prepare for
-using the 32K clock by configuring the clock source accordingly.
+To avoid depending on PLL infrastructure for timekeeping, use 32K clock
+for the timer. Avoid changing the clock globally since other boards
+might not profit from a slower clock in the same way.
 
 Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
 ---
- drivers/clocksource/timer-imx-gpt.c | 31 ++++++++++++++++++++++++++-----
- 1 file changed, 26 insertions(+), 5 deletions(-)
+ arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clarahd.dts | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/clocksource/timer-imx-gpt.c b/drivers/clocksource/timer-imx-gpt.c
-index 9637bc3551eb3..c0629e87cba5b 100644
---- a/drivers/clocksource/timer-imx-gpt.c
-+++ b/drivers/clocksource/timer-imx-gpt.c
-@@ -31,6 +31,11 @@ enum imx_gpt_type {
- 	GPT_TYPE_IMX6DL,	/* i.MX6DL/SX/SL */
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clarahd.dts b/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clarahd.dts
+index 1000ee8b807aa..8baa58f914b85 100644
+--- a/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clarahd.dts
++++ b/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clarahd.dts
+@@ -46,6 +46,12 @@ &gpio_keys {
+ 	pinctrl-0 = <&pinctrl_gpio_keys>;
  };
  
-+enum imx_gpt_clksrc {
-+	GPT_SRC_PER,
-+	GPT_SRC_32K
++&gpt1 {
++	clock-names = "ipg", "32k";
++	clocks = <&clks IMX6SLL_CLK_GPT_BUS>,
++		 <&clks IMX6SLL_CLK_CKIL>;
 +};
 +
- /* defines common for all i.MX */
- #define MXC_TCTL		0x00
- #define MXC_TCTL_TEN		(1 << 0) /* Enable module */
-@@ -50,8 +55,10 @@ enum imx_gpt_type {
- 
- /* MX31, MX35, MX25, MX5, MX6 */
- #define V2_TCTL_WAITEN		(1 << 3) /* Wait enable mode */
-+#define V2_TCTL_STOPEN		(1 << 5) /* Stop enable mode */
- #define V2_TCTL_CLK_IPG		(1 << 6)
- #define V2_TCTL_CLK_PER		(2 << 6)
-+#define V2_TCTL_CLK_32K		(4 << 6)
- #define V2_TCTL_CLK_OSC_DIV8	(5 << 6)
- #define V2_TCTL_FRR		(1 << 9)
- #define V2_TCTL_24MEN		(1 << 10)
-@@ -71,6 +78,7 @@ struct imx_timer {
- 	struct clk *clk_per;
- 	struct clk *clk_ipg;
- 	const struct imx_gpt_data *gpt;
-+	enum imx_gpt_clksrc clksrc;
- 	struct clock_event_device ced;
- };
- 
-@@ -272,6 +280,7 @@ static int __init mxc_clockevent_init(struct imx_timer *imxtm)
- {
- 	struct clock_event_device *ced = &imxtm->ced;
- 	int ret;
-+	unsigned long rate = clk_get_rate(imxtm->clk_per);
- 
- 	ced->name = "mxc_timer1";
- 	ced->features = CLOCK_EVT_FEAT_ONESHOT | CLOCK_EVT_FEAT_DYNIRQ;
-@@ -288,8 +297,7 @@ static int __init mxc_clockevent_init(struct imx_timer *imxtm)
- 	if (ret)
- 		return ret;
- 
--	clockevents_config_and_register(ced, clk_get_rate(imxtm->clk_per),
--					0xff, 0xfffffffe);
-+	clockevents_config_and_register(ced, rate, rate < 1000000 ? 3 : 0xff, 0xfffffffe);
- 
- 	return 0;
- }
-@@ -320,14 +328,19 @@ static void imx6dl_gpt_setup_tctl(struct imx_timer *imxtm)
- 	u32 tctl_val;
- 
- 	tctl_val = V2_TCTL_FRR | V2_TCTL_WAITEN | MXC_TCTL_TEN;
--	if (clk_get_rate(imxtm->clk_per) == V2_TIMER_RATE_OSC_DIV8) {
-+	if (clk_get_rate(imxtm->clk_per) == V2_TIMER_RATE_OSC_DIV8)  {
- 		tctl_val |= V2_TCTL_CLK_OSC_DIV8;
- 		/* 24 / 8 = 3 MHz */
- 		writel_relaxed(7 << V2_TPRER_PRE24M, imxtm->base + MXC_TPRER);
- 		tctl_val |= V2_TCTL_24MEN;
--	} else {
-+	} else if (imxtm->clksrc == GPT_SRC_32K)
-+		/*
-+		 * if powered by that always on clock, it is feasible to let
-+		 * it run in stop mode, too, allowing lower idle states
-+		 */
-+		tctl_val |= V2_TCTL_CLK_32K | V2_TCTL_STOPEN;
-+	else
- 		tctl_val |= V2_TCTL_CLK_PER;
--	}
- 
- 	writel_relaxed(tctl_val, imxtm->base + MXC_TCTL);
- }
-@@ -457,6 +470,14 @@ static int __init mxc_timer_init_dt(struct device_node *np,  enum imx_gpt_type t
- 	if (IS_ERR(imxtm->clk_per))
- 		imxtm->clk_per = of_clk_get_by_name(np, "per");
- 
-+	if (!IS_ERR(imxtm->clk_per)) {
-+		imxtm->clksrc = GPT_SRC_PER;
-+	} else {
-+		imxtm->clk_per = of_clk_get_by_name(np, "32k");
-+		if (!IS_ERR(imxtm->clk_per))
-+			imxtm->clksrc = GPT_SRC_32K;
-+	}
-+
- 	imxtm->type = type;
- 
- 	ret = _mxc_timer_init(imxtm);
+ &i2c1 {
+ 	pinctrl-names = "default","sleep";
+ 	pinctrl-0 = <&pinctrl_i2c1>;
 
 -- 
 2.47.3
