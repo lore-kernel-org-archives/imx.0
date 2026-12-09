@@ -1,55 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796817520;
-	b=y3+QO/xe8qoY2Yn+HLlC+7748WIiR2FTMqCKNlqJdDp6sVrQvLDtMBNhcFsmK2+R33ke
-	 O1r+Br3JREjyAspw01Z3yi85fxzZPMLfnjUVPf4gVPupzDwUBjOFuznIyx4juWHtlScyW
-	 f3qHSlLzdLOpoFJTs76dE/Y46nSLkPsZZVf/KLau55nyUmDYNEP533ovm5Sy/ZJIakX3z
-	 j4uaXUEM8uMC6Obhiu5+S1dd5YPCLINrjynzf046odHssufiJR1hs07rxSYC5zQFnAC0C
-	 Ueay7bCdpZ4+/A0L6SIrm4tnH8fw9y18lxZEy8/Tmns+mi36no//Be45kSQlnjf+W5g==
+	t=1796819002;
+	b=0pRczJxCRpsA/FF1OlICPJD6pWtY347mWWTAdSYknB1+xYJ8vG0hm3pr+JjuJThMWLC0
+	 mgAv2QF+IPetGzzTSa6ODWyrT8zPjP/5pCTT9iLDiDtPrCuGWZQxb2Te8DmzKAp5aQEuc
+	 T8t5lxa0aNSrDHM5P30MGdeXOZcODU/h4vwGKEaMOiEv2nH9Go00lK8S8SjX1ZTHg+eR5
+	 ghPWn2lyzSxNWbNAhMKt8HscjoCw7AOrJZFo3OFGR26/IkX4ntvnCQq18kyWzkYLRBfOV
+	 2B8NF0ZV8hCU8eboU4xAPsmkx19jptR/P4xH3Is6UtJFv8OPZHFOAuyNyTpbD4TvF5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796817520;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=WctH/9iLTGC1Hzo3mn7thqDm3e0E+VRUNNnGOyKk4RI=;
-	b=Avcba5+V2OAIbL4HFS3ax/NbZJThitIJpYjAi2GEmBQryv5EWOVgK66Etvw2YIdBONyz
-	 ZalQI1qLyQA66RUrdcDKzMiCnuj+t7lPc5xmfWQke5ng0GSD2ZdekXvvSngYmDcMkdC8Z
-	 MnEpPsFM4wCBesbPJjHq66NqKFuQGbSQGPETTiUlWs+ey4xcI4qk2pObU4vExvlE+gOwr
-	 NbX9RqVhbTQtF2YYlXD8Sr3mrm4VhAdyKR/dfNKiMyJsNPQigWF8IcjRCuU5oDvLp4vAB
-	 px2axlStNXYtF/4e4haW5f8nw2etAaMspLfSuhqPh3O8m4mFXs6jYZ4wTlSammHn2mw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796819002;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=EFcMvGMwuRKFW9pZpGyRtkclA+5hU6H4Le7S55xKq+Y=;
+	b=lzfxvaq/Ynevylfrq+WlUXzevQzhAEuj6ldKHOgraxMiN/Py1EakjYzERQ9qPAH4iG/Z
+	 KlNlNZ5/EMDv2T6pb8WgeKrivrBlqh+bw/gMc+Fd4e1WZvO87Rkx+lvS9YTW45Cby4oW4
+	 vZxEYrevajLclJ78svLNU82PFzLlkWxsj5s8iKkTV8BHWqUorhXtYjHXZ0SBZ9evzqrvN
+	 eQ2mVrEwem934+ws2IJsRDeT9mP7Kt84LCTfzYivRkZwnMV1q4jnTQiofbksmkBzc1nGn
+	 PdNWQpOfHdVHnJ+EwbLlqfZ47aXTa2OT9uC1E2qMX0l9JiPLt1p75VNc7tKbUSvhnGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CiDsb7bx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=dolcini.it;
+	spf=pass smtp.mailfrom=dolcini.it;
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=rp+qVpD0;
+	arc=none smtp.remote-ip=217.194.8.81
+Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36DBB606A32F;
-	Wed,  9 Dec 2026 11:58:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A05F9606A32D
+	for <imx@lists.linux.dev>; Wed,  9 Dec 2026 12:23:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A05F9606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CiDsb7bx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D9AD1F0092B;
-	Wed,  9 Dec 2026 11:58:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796817519;
-	bh=WctH/9iLTGC1Hzo3mn7thqDm3e0E+VRUNNnGOyKk4RI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CiDsb7bxkVcHBxREhSYBdlgKWycTGO6YaR0dZ9Wa61Ujrrw43OmIWAfCSIkdWzjkz
-	 2gF8ZlQCcq3FECWy8lGaWUC67BWZE+Qbun3H5xheIzvVCcZUiglcysw1+TjRv5Ygyg
-	 L064Y6UNalahAomC9d8zZveYBe6SpCiYnPPkUNqcUcT0c1pva3tb4Pj5WsIs/5VqGf
-	 rfFlIB6MAqCJL3XurdDOKZe/TN76E+FN44fc5OhU4JQQU0T7ZRap3YSEwetBLEyqHd
-	 rmV/O9Qqy+zcSO6VXmIOPk6usjN1sPjP5Te4jNzdd3CJsq/OYKIyEz+HPMCYty+7St
-	 OTj7GPz9HHjvg==
-Message-ID: <sashiko-outbox-258648@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mfd: fsl-imx25-tsadc: use raw spinlock for regmap
-Reply-To: sashiko-reviews@lists.linux.dev
-To: ShanShanZhang <shanshanzhang711@gmail.com>, mfd@lists.linux.dev
-Cc: imx@lists.linux.dev, linux-rt-devel@lists.linux.dev, Frank.Li@kernel.org, linux-kernel@vger.kernel.org, lee@kernel.org
-In-Reply-To: <20261209114750.283399-1-shanshanzhang711@gmail.com>
-References: <20261209114750.283399-1-shanshanzhang711@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=rp+qVpD0
+Received: from francesco-nb (93-49-2-63.ip317.fastwebnet.it [93.49.2.63])
+	by mail11.truemail.it (Postfix) with ESMTPA id 3F68821548;
+	Wed,  9 Dec 2026 13:23:17 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
+	s=default; t=1796818997;
+	bh=EFcMvGMwuRKFW9pZpGyRtkclA+5hU6H4Le7S55xKq+Y=; h=From:To:Subject;
+	b=rp+qVpD0TYvfizZ/POnoUtBcVl8lVCN3BhCKK2CmeDLC6hFCrl/cOJrPiLfzVUMBG
+	 tMbNUbTAIQd2ppzOXNe1bIzhBM1YSfIg2tbOCqESGo5JjkbRPOPvt570lvjRuBnXhb
+	 bg+oRmdhlVNIFsW0en+mgVDP2QYuwSM4WRZDEfGWbbzeGDpBLbE/7ur93MZsZ2Ls/A
+	 B/n8k7BpVUtPQJUXvkRg1Z0qHc79wwEKSEOXrj+LnVbm9ilgt4O4nKLzqhN/RedSQd
+	 ShptMcA2LysuK8Lu01HV0hIu44+ZE39NxXnpjoAqIZV4aen6LlLCV12ROT9a8f8uFz
+	 60VEH4RnPoGHw==
+Date: Wed, 9 Dec 2026 13:23:13 +0100
+From: Francesco Dolcini <francesco@dolcini.it>
+To: Bough Chen <haibo.chen@nxp.com>
+Cc: Francesco Dolcini <francesco@dolcini.it>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Ulf Hansson <ulfh@kernel.org>, Frank Li <frank.li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	"francesco.dolcini@toradex.com" <francesco.dolcini@toradex.com>,
+	"linux-mmc@vger.kernel.org" <linux-mmc@vger.kernel.org>,
+	"imx@lists.linux.dev" <imx@lists.linux.dev>, dl-S32 <S32@nxp.com>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
+	"stable@vger.kernel.org" <stable@vger.kernel.org>,
+	Luke Wang <ziniu.wang_1@nxp.com>
+Subject: Re: [PATCH] Revert "mmc: sdhci-esdhc-imx: remove duplicate HS400 bus
+ width validation"
+Message-ID: <20261209122313.GA73904@francesco-nb>
+References: <20261208142201.19467-1-francesco@dolcini.it>
+ <AS8PR04MB8820E6C86F3E51D20321F60490552@AS8PR04MB8820.eurprd04.prod.outlook.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -59,27 +74,50 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 11:58:39 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <AS8PR04MB8820E6C86F3E51D20321F60490552@AS8PR04MB8820.eurprd04.prod.outlook.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mfd: fsl-imx25-tsadc: lowercase commit subject description
---
+On Wed, Dec 09, 2026 at 03:34:33AM +0000, Bough Chen wrote:
+> > -----Original Message-----
+> > From: Francesco Dolcini <francesco@dolcini.it>
+> > Sent: Tuesday, December 8, 2026 10:22 PM
+> > To: Adrian Hunter <adrian.hunter@intel.com>; Bough Chen
+> > <haibo.chen@nxp.com>; Ulf Hansson <ulfh@kernel.org>; Frank Li
+> > <frank.li@nxp.com>; Sascha Hauer <s.hauer@pengutronix.de>; Pengutronix
+> > Kernel Team <kernel@pengutronix.de>; Fabio Estevam <festevam@gmail.com>
+> > Cc: francesco.dolcini@toradex.com; linux-mmc@vger.kernel.org;
+> > imx@lists.linux.dev; dl-S32 <S32@nxp.com>; linux-arm-
+> > kernel@lists.infradead.org; stable@vger.kernel.org; Luke Wang
+> > <ziniu.wang_1@nxp.com>
+> > Subject: [PATCH] Revert "mmc: sdhci-esdhc-imx: remove duplicate HS400 bus
+> > width validation"
+> > 
+> > From: Francesco Dolcini <francesco.dolcini@toradex.com>
+> > 
+> > This reverts commit 5cfc804ba9d30322288cdb7ffc42d8c851dc6439.
+> > 
+> > The removed check was not a duplicate of mmc_validate_host_caps(). The driver
+> > sets MMC_CAP2_HS400 and MMC_CAP2_HS400_ES from the SoC data on
+> > every usdhc instance, and the check silently dropped them when the board has
+> > no 8-bit bus. Without it, every 4-bit host that does not set no-mmc, SD card
+> > slots included, now logs:
+> > 
+> >   sdhci-esdhc-imx 428b0000.mmc: drop HS400 support since no 8-bit bus
+> > 
+> 
+> This is just a warning message printed during host probe, so I don't
+> think a revert or a Fixes tag is necessary.
 
-commit f2d2528ffc1d7dd9e7c9d7088d0f160fd0afd20f
-Author: ShanShanZhang <shanshanzhang711@gmail.com>
+I disagree with you. 
 
-mfd: fsl-imx25-tsadc: use raw spinlock for regmap
+Giving warning to users for something that is working perfectly fine is
+not ok. Every users (and it's a lot for NXP i.MX SoC!) of such interface
+will get such a warning and waste time to figure out that can be
+ignored.
 
-This commit sets .use_raw_spinlock on the fsl-imx25-tsadc regmap
-configuration so its chained IRQ handler does not sleep on PREEMPT_RT.
+The alternative approach, instead of the revert, would be to lower the
+severity of that printk, from warn to info or debug.
 
-> mfd: fsl-imx25-tsadc: use raw spinlock for regmap
+Francesco
 
-[Severity: Low]
-MFD commit subjects capitalize the description after the prefix, so this
-should be "mfd: fsl-imx25-tsadc: Use raw spinlock for regmap".
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209114750.2833=
-99-1-shanshanzhang711@gmail.com?part=3D1
