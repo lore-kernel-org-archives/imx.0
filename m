@@ -1,102 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796845031;
-	b=pE85e3PHWWUjo/MxHttC5YfRJxwAU9iyFOvpMV0NjScWQiSDF4VYNqEFOmW7G2u4PkgX
-	 BLMUEycMOttPaFysfTSnnvQ7cWoOJRlWpDcZC6oEj12IdG+cz4+xQw6RbvpGCKDRxmqzk
-	 OVUR6FztYW9T4IauaZMkMKRlQBBz5CF2fjGzUEIMb75DAmZnOIDVAVgDLya+LKX5CgX0a
-	 KEWvMdayql6TfU1119RRkOqR1Rf+3tFjqWXN1v4HAaUyxtfhkzbKfF/i66JcGEwWqA+AT
-	 YlOxIfs73v9bEwv2E5hEKUA1QwVB6XsOePoDwnuLjHEMq//QKVbxsqtsJeiqg+Ex9pw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796845031;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=4PZNGCy3BPiWeOM6nb2IzrArlvmBsvDGFnxZ84A7Ijk=;
-	b=MHHMXLBptjgDIEJW/zKYf52kkijHiXALKNtUmXK0VuAz+K4x0obgCjgh5K8eJZ6R684R
-	 QLzikvpRg5GOAJH46BbY3+nZJmU9ZyU6HRAWGsxLsUwjgoe0QCSFXe2/0LFGqJ18BdZQf
-	 ZUOtdJywPv/OHehnqGy4GotswF6ZOd2B7tSxaYuhmLjKA7yDpOu9QerfynlzUkpGwWLeW
-	 RmLCAfq5ZQLP0tfkWx4QjzAzNHulPugLw16kNXJxcZpfZR9ACIL04mPY0ps00K5i2b5yM
-	 vfRDw4jD22CuHgxWaTSJ0s4ZGOoHZpfqIqs0dwmBNbnlHG7BTe1joT92I5SB1QQqXSw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=XZiMlZUu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.50
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011050.outbound.protection.outlook.com [52.101.65.50])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=161.97.139.27
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796849777;
+	b=v8z0ZabHTKpn+OuRyM5LgZTgHaOe6ZWKgj9D1DRxYvVpnydcKzxsLckc4NimnUjbAl8o
+	 Ak+11VGLHg6GBvWsy3kG3H8ASEywd8DnNMOggXqzErvP7AceeZ7pr9G3IPAm1Wl9M3zx+
+	 GodrzASCknMSss+gY/qj1hZeJtK9up02/mS8Q8DUe6MKraXL/2fYMPeHMXWv3TsaJFFzU
+	 1cA8nU5K3/jao1GwjBS6crr6hIW+O6a6HkfTqB5kxIs8VIh5CJOcqTqFYKcDSC3fQMVbM
+	 K19PYEnCd2CTLqBQqfSXwUF7NpL+6+Ds6wItR7pcL0ZLSWAihCMgkGySw9WtiKBo8nQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796849777;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=QsRhDpWrib1ozZs36Hdlzxp0ZGSAHBwfaVvMC4iLpJw=;
+	b=vjqolwfac4BzKkaPWyH5wwllytEtaW9B/gcDXvUS6zCxsKRxaK52qqEgBXUzgs2EoXmb
+	 NpY4LSn5JpgtzFKZfZNRwdeP4PWPkeNyA312CCDRQk5Uoh0kBnzrzl3wQoKMz+rxIOWZ3
+	 naxq3gzArMzndytRJ3XZG/hRgz3ZzIoAjG0Vkk8GQrQggm21N4XE0QT2HURh39mNamSeW
+	 MdbNezpqB/tWXMaKuJBJUKjAqMNYAO1e+vBpUzWFwx+nB4J+yTji4v2X3zfUgxcRzr1Kk
+	 7kmkibeUys/u4umAzdAG2opkggqq09DAUma3OjnvxJPtIHSaYvYlA63AdqM5VCXHIfg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=hPfR1rDd;
+	arc=none smtp.remote-ip=161.97.139.27
+Received: from mail2.andi.de1.cc (vmd64148.contaboserver.net [161.97.139.27])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D114E606A327
-	for <imx@lists.linux.dev>; Wed,  9 Dec 2026 19:37:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D114E606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE0AA606A325
+	for <imx@lists.linux.dev>; Wed,  9 Dec 2026 20:56:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE0AA606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=XZiMlZUu
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kP/7VcG+Gkt1kmyjO7stwnvQYi2hoPfz3WrAMsegC5muOqEuBTMx2jWIsqdXKu/4J2vkEJxlApEVuiXQ5ONVJJa5O1UB0gsfiuczr3xCuSOXGPvgKE0pvLH6iHgKXk3gCw57kHfKB9k2h+N/QhhQHHqoLV1Bs4urphygPsTwslmLbsSvu+7KrgXGtrqpPyo9ISIGr/nsXRumsf5i+ceaLiZhuZAsQhBggFWT5zDn45BMWIJRGHlJ1dwADG6vd7Tn+NQeBJKLWa6SapPlXOShgExZUV+M5yA5feoelVK1clyI/cFUr9DnQoOm0tqR+dPiJnH/RHa4VpxQN8Y52poUlg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4PZNGCy3BPiWeOM6nb2IzrArlvmBsvDGFnxZ84A7Ijk=;
- b=MgvrjLRKCI+zpk2PtE6YnKuNWSZr8S/OCEtI5ckhUCg1+ECljSuZdjVpudhyH8Zv3XpCH/QJiZPXTTZViYVxPgRq1TTD1sP3hITTMk2Kj80ySAc+eK0F7dXi58qrPeXlKF7VMPpC2Vj0chxQSwDHFCjpCUb3M6qWRfXOtSPAPs1v6yB7/84mA9lzLnsAWG3kP/TDu91IUfwb8+JCR2zlufbnmvoqeLmIrrdLIDvh/aV4UKg/AXFgcNvKex/shJ+7a4JIAAGDM19fjAJrAJCRix1WsPV5U2ZyDbFfezmohXpJzjjfPRfCKtign3Tb1/b35UC0fEnd9V3cEJsvXtpiXA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4PZNGCy3BPiWeOM6nb2IzrArlvmBsvDGFnxZ84A7Ijk=;
- b=XZiMlZUuMgYwVE0XSn5UeFprfak4c+hFQSVdrqNBkS2sZXVV1hVxQtRXVBIqT8XynI5IN4i17mIvBXjNIzBU3uE3ObcGVWy3xHwTv88BnDFzDvhWTDtNpkOORqizCV7dFbHaug5Ao/+MdiRmpCDKO8nqZRQ9LKw0zPXNRAoSDLUm1X0heqSvaS2rDQ56cjKmfaiW7XlRxU7i+zpPv6PZxS7lyImXfcgeaXfpRoQTs3jDNkTKYmqAwLeywxuc4srQESCsJG1Y7oQDlHUxA9mxfWobgdmOsBEV3P1sqEk75IFBabXm3i/hU68bj6oIrIRcqtPfhkhGcv8ceKlSh2Ud5g==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by DU4PR04MB11458.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 9 Dec
- 2026 19:37:07 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
- 19:37:07 +0000
-From: Frank.Li@oss.nxp.com
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Shawn Guo <shawnguo@kernel.org>,
-	"Rob Herring (Arm)" <robh@kernel.org>
-Cc: Frank Li <Frank.Li@nxp.com>,
-	sashiko-bot@kernel.org,
-	stable@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ARM: dts: nxp/imx6: Fix imx6qdl pico dwarf and nymph includes
-Date: Wed,  9 Dec 2026 14:37:01 -0500
-Message-ID: <179684485142.71259.6864692803309348409.b4-ty@b4>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261109161812.3629546-1-robh@kernel.org>
-References: <20261109161812.3629546-1-robh@kernel.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: CPH2EPF00000131.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:388::60f) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=hPfR1rDd
+Received: from mail.andi.de1.cc ([2a02:c205:3004:2154::1])
+	by mail2.andi.de1.cc with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <andreas@kemnade.info>)
+	id 1xbOht-00000004Vou-1oTg
+	for imx@lists.linux.dev;
+	Wed, 09 Dec 2026 21:56:09 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=QsRhDpWrib1ozZs36Hdlzxp0ZGSAHBwfaVvMC4iLpJw=; t=1796849769; x=1798059369; 
+	b=hPfR1rDdm6uTKsU5LfQqZTZBG1Yia3C9vZerZl8vmUZdtL+kzNNbsdwW1flsBDRXGEtm52/HYei
+	lcuJj557s0WLIZFw+JYrWIVB+DLW9RbKQmWtnMYe7EeiUqbxYj7Abvn+dIYZdwmfdGFyPJqElz+e8
+	2WEY5A77fl3kLWMvhwdQmT2MojDurL1rjr//ERfqL2DhLiNA/AeOqg1jI0SBhreWCgQwaRcFbNScd
+	N76igsokmpUL6Zh3m3htQCk7tQsI/+agtAD+sFNOc/OTlR5PQhU8UvS+W1lNDqBASpWPHRUPLPXkD
+	UB2nlq5kUywB1kWg0VO87ZidmKT+Qlh0EvZA==;
+From: Andreas Kemnade <andreas@kemnade.info>
+Date: Wed, 09 Dec 2026 21:53:50 +0100
+Subject: [PATCH v3 4/5] timer-imx-gpt: Allow 32K clock to be used as a
+ clock source
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -106,91 +62,140 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DU4PR04MB11458:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 77376734-cdfd-47ea-a533-760cdde51dd2
-request-id: badeee9a-ac52-4ad6-505f-08df562bcf63
-X-MS-Office365-Filtering-Correlation-Id: badeee9a-ac52-4ad6-505f-08df562bcf63
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|19092799006|18002099003|22082099003|10067099003|3023799007|261009223027099003|261022075727099003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	iYGysYXDzOOC5B0I2zD+uaXn/uKoUMbxbMYL6EK537/z9f+lK7w/YIr6eRHERV8kUTqrHrbMaTMG1inNGy2hBEAEIQdK0mF3BvSAyLX5xNUaVuicEaR6TzyNx3fyEYVbLjdjstUE0KUt8ViKNvVtsyhErzDe/b9wgSHC5doI0B3xBQMxKEW69vTZSBC23jRh+kjKH9m7xcrWo4XLDswJeQZtqD9oGl8uMZH9PVOLYv9K4+p7jnBc9oOfBim6IIm9/UzvcMOWB5Hrdq5p30uHABqkuMPnopx1ieO/7UzYDmgVNSFzY5nJsweM7jAsYaRpct/BcSzFfT4S1JbJLxUPrt7LkCsTN3xBl/c1sC39u1Nwa8NxoNf05IYm6Z5RtgVZOkWmfaT2bJYs0NgmA5Tyvw6pD2pTGLZWTs2VZe0/PN33qiiBPSlowjGBk+GHhBkgeDt4B1YByBvCVw1dupJU+bj0l9pJ/D/QjzR+czypSbfDVht+si4RBXDdZQtYXGIBEHUc0AXaMPrdzQpgZC3A4Cu8h1UxbIakFQX3+C1NKRDPyK0SLYKFSWmOEh8XfkxVnlm8EEiP96c9/aUI6ScmBa+4vBs05SO7QZ0IepW6MthypPTOmqsdxkXZZR0wQz6IKwypK/eUU19fTnxfCoHSkx04frhsdn6vzZYvECp+FcU=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(19092799006)(18002099003)(22082099003)(10067099003)(3023799007)(261009223027099003)(261022075727099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?ZGl1Z3JtcFZNYXc1cklXQVU3T3pXN1k4Nk9vOGI1L1g4OHFuVTNjazVUN3Jp?=
- =?utf-8?B?b3FOOFdkd3Q2V1R0NnlGak1ySXN0cFljanFKUjRSN2dpdTRMeEhHekZwRmVM?=
- =?utf-8?B?WlFQZkhDM214MU5UdUZabDhOcmRVelBCKzdDdHZjcFl4UVYyYitMUGQ2ZkJh?=
- =?utf-8?B?ZGRMVVc2TjB5amJiR040RnRxU28rQmVqWEp5UktiWTZSejBwK3hja0N3a2Rv?=
- =?utf-8?B?U2xUZFZ3SU16akRmbkpONE16cy9odGkyam45ZCtwSnV6cFEyUkhaOWkyM0VC?=
- =?utf-8?B?Ryt3NXBxM0Y3K2RXNVZYUExOSU1tU3F0bGhHQmJyY1diTmNRWUpmVkVNR0pE?=
- =?utf-8?B?cWhSWEthVm5Md0ZnaXc0MEVUbFRualFoUTNLME54RE84R21ReDJXK1pNMytF?=
- =?utf-8?B?WWpjb1JUUGp1bjBXUUZoeGFGcGZ3RGJicnlwV0Y5OGM0b0tGak1tcUk0dzFn?=
- =?utf-8?B?S0FGYUNBTVNDUmJnb2JqTncyYzVSZ1BDV2tkRjBTZFdLRW90NWQ1V284VzMx?=
- =?utf-8?B?cERoVVZOZUpmYzdoWDkwOEZqaEU0blF1V1BmTmNITVl2bUJlQ29pWWE2bGp4?=
- =?utf-8?B?Q0xweWVpdGtqc1MzNmZldHkxMmxiaUcrZWdsZS9MZ1AvdHgxOWkzVUJQd0l0?=
- =?utf-8?B?UXhPT1RoK3htc1JML2YwUUJ5dVVFY3BQVmpkMTZEL0kvMEhLUGt5NCs2MnN4?=
- =?utf-8?B?Uk1QNks5SVYxSnhheUM2elZURzNSUjdYd0Z2aGZlRDUvVCtYTDRVdFc0QVNB?=
- =?utf-8?B?Z3ZLTzFCSHJXbTkrRlFNY3VRMldPbFNnZExIVnhJczFSYzEva1BneHZjNzdS?=
- =?utf-8?B?Q240VkU2eDV0U1FlZHBSSzZUZ0lzcGh3Z0N0bVFxY2RHeGg0emVZcEx6VHRG?=
- =?utf-8?B?K3dqK1FDcVBHYkFkZVdNY0ZWczBCd2JBbWdkNks0UGdkdFRIVS9qZHBkL1Uy?=
- =?utf-8?B?K3JZSzIrdk0xWi8yakI3NkkvUFNUVFRkcDhBYS9VRm5kSkU5Q2d1K1A1U2Rn?=
- =?utf-8?B?Tm94NmUwN00yRDVVVG1nNzJJME1FTm9PWmVZT3hUblVuS1hkcVJGMWxlZ1hs?=
- =?utf-8?B?Y1NBREJ0bWQzVWpveWs0ZGZlN3ZzQklkK2UrOFNycjkzZGREYTRYaVM0Ukhs?=
- =?utf-8?B?QndleTRtRGQxeEFnTGZ3VWRMRmtVUEtVd0IwQlpkK2lib3lnVjdMamUrUU5V?=
- =?utf-8?B?SEZSUHNkRk9mbGVFQWJHSDVaUkluU3RLZGFDNnBLcFFDS3FPTmJsbW1KTzdy?=
- =?utf-8?B?Q2pwdVZNaU1YYkc0SDNNYnh5cTh3WTdzM3NoYzZ4bFg2cDlJMlRUdGtaRnk4?=
- =?utf-8?B?Z0FObnVJaS84QW1EWGh1am5DMlAzQ0JaVXV3TzQwZnJnT1NaZUlMQ3VFV0dP?=
- =?utf-8?B?NldLRUpVbUdFQnduWExvRVpIdzErUy9SemJMNVNqempHNTN0aWFUS1FzRERm?=
- =?utf-8?B?cHFCRUN5QU1pa2Jpc29PaVBIQkZ4V3hCQkNZQ3JvdHlVVUhLZyttelVvWlVW?=
- =?utf-8?B?c0hWbzF2STZJVnJPeVA4N0lJbmFWbzBwSWRzZUQ0R2pGSEV0ZVhvbDhjU1Na?=
- =?utf-8?B?Zm9OcS9xYkZJTCt5SEkxRStoajJTaUhPdnBuUTRaY3BkYk5hUXJaTEJDTXhL?=
- =?utf-8?B?bnFVUmhrWlZOMUl3NERRUFV3RFhYdmc0eFBwQUZxeHVaRGFWRlVwYXBZWmZK?=
- =?utf-8?B?L2UwbHZHd29UbGkzSnFHS1lSWVBYcUo1bVB1ang2U0VLQm4zSndVZXhDKzgw?=
- =?utf-8?B?dVYxaGsydFl2VWdGYkxNTWtUbEpESDBGUXJpRTBEQ0FFbEkwSEJBK1pNeHNL?=
- =?utf-8?B?UW82WHJ3aFZPdSt0Ni96UHJVMXRPUWw4THpmU1Q4SWQvTVJMbStoVlpsanNa?=
- =?utf-8?B?cDhqVzFQRVdTSWEzZ2VWbzkwMFNwekFpTGozenI5ZGlqRjRhRVVaOXZpUFpm?=
- =?utf-8?B?UWVxZTNwUWp0NGRabHlBUWcycmxZRHRvcXRzZWswekdCdWxWNjQ3di83cmx6?=
- =?utf-8?B?OEtPRUtzb2xhUTZPcGNkbHdKZFBjeEg5UjFrd2JTRVB4a2lzbG5uRkQyVkZo?=
- =?utf-8?B?cUd2SDR2N21rSWtJNjhuY3o5Snh3ZldrRkNjRGp0RWZJSlBuMmhScmlEcnBw?=
- =?utf-8?B?U0dyeG9VZ1JLdGVyZU9FTzBCQWdaZThBejFZYU5vVjBjTlRqMjVsN3VFdzFE?=
- =?utf-8?B?aEkvUzg4b1NZT1Qwb3BWbTZPenVKYTNkM1R6ckJZQmw2TmpnMTJoRUx3cXZI?=
- =?utf-8?B?Um9ncDRwTnJoSEFuT0EwMXhFVTdYYW0xS2djWkRFZkNRQ0JRRWdxUkpYNG1U?=
- =?utf-8?B?RzhJY3l3TzNBay9VSjhEbngyd21iSWM2ZFE5ODlZbmNVWTJqdkFpNXJoeEhY?=
- =?utf-8?Q?LDB9BjnUtmaLzlzoLnfjwJ1ikqczV1uhu8XfD?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: badeee9a-ac52-4ad6-505f-08df562bcf63
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 19:37:07.3816
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: HzDpJ76E15RMRs4zvtHFibnjmXO9dWIHKGGjKEjnkQAVj77sPfe4GNLgbp1jPXSCg6RKWNgzUZqHIm9pbvuIdr61MD9tnu2i6BHuwHd/Oe5rB42DZZLz2XXUL+ko97jO
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU4PR04MB11458
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-imx6-idlestop-v3-4-802ae284208c@kemnade.info>
+References: <20261209-imx6-idlestop-v3-0-802ae284208c@kemnade.info>
+In-Reply-To: <20261209-imx6-idlestop-v3-0-802ae284208c@kemnade.info>
+To: Russell King <linux@armlinux.org.uk>, Frank Li <Frank.Li@nxp.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Thomas Gleixner <tglx@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Shawn Guo <shawn.guo@linaro.org>
+Cc: linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux@yoavmoshe.com, Andreas Kemnade <andreas@kemnade.info>
+X-Mailer: b4 0.17-dev-1b309
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3305; i=andreas@kemnade.info;
+ h=from:subject:message-id; bh=4UKfgtyXETWjdTMQAKtHITNeiqh9sH8m1vbMTK0czFk=;
+ b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrGcA089qx0btBhFInkcTmNZ1DhXJAxjVqExHRE
+ Fl0KFT0XF2JAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCaxnANAAKCRCEYUX6QCjc
+ 8VljD/48oyrYU96KcMe/ITLY7CerimReDsDO5ewBMLjnUOZmHJitpWmUc7XTTC46uk8Wybey1wI
+ UcM4gN+5fONv1f8KZGoK5Y0ZYoqYlI+0dM9LH4yEV2YS/evdz1nKRVtY7mNjZeEtdoTR8jvAnOa
+ 4C0Gp9C2pDwM70Bkcyn3lbaBtxlKDST7B9MLNHUaLXI+cyK3Vp0nU/NDBj/SI5FCshmfdm7c0Uz
+ 0uSTaiv9S1lCIqlVDghjDX8p2Eqee0b1kfqgEov2pMBUnj2eI7LIT56y3IPNCZWyPJV0xlvzbjq
+ S2FfUdOklqFoBzsyHgSAWqi7VRK4xu/5btM8krE+3q3Zf5nIFBGrzReMJmLBK5Z5pTbbqUOFCCv
+ rkd/UdIWIpSipYfdx6EDpp2wDZ3LDZ2T/j3mDjM0YAUWxK24UBiGckmoReybNrzFL5poutlyyA9
+ X/xUAHMp2gOPaD1mAoGRUkh6GVwiE8SzfPwQa9OkK0i36BVZnZf0+nEOHmgEbWO4udBwaCBFuLA
+ MGfRMqVJ1LFhHaOXKi6ZsQqDy2q2b8mRQjsoSXUFj9oZrG68TQ60yhykDrEVrxwMyQh000rqsIe
+ OYZceRgI8UFE2ohuUGYrL9eKY/8VgZBv3pgc4mg8oEcEg4ED36r6viKvEwzUF3400kDiRuPSYWt
+ SPe+C/yn4wEFLgQ==
+X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
+ fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
 
-From: Frank Li <Frank.Li@nxp.com>
+To avoid depending on PLL infrastructure for timekeeping, prepare for
+using the 32K clock by configuring the clock source accordingly.
 
+Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
+---
+ drivers/clocksource/timer-imx-gpt.c | 31 ++++++++++++++++++++++++++-----
+ 1 file changed, 26 insertions(+), 5 deletions(-)
 
-On Mon, 09 Nov 2026 10:18:09 -0600, Rob Herring (Arm) wrote:
-> The imx6q/dl pico dwarf and nymph boards appear to have a copy-n-paste
-> error including the imx6qdl-pico-pi.dtsi by mistake. The
-> imx6qdl-pico-dwarf.dtsi and imx6qdl-pico-nymph.dtsi were otherwise unused.
->
-> Fixing the typos introduces some DT schema warnings, so fix them. The
-> supplies for MPL3115 are a guess based on other dwarf variants.
->
-> [...]
+diff --git a/drivers/clocksource/timer-imx-gpt.c b/drivers/clocksource/timer-imx-gpt.c
+index 9637bc3551eb3..c0629e87cba5b 100644
+--- a/drivers/clocksource/timer-imx-gpt.c
++++ b/drivers/clocksource/timer-imx-gpt.c
+@@ -31,6 +31,11 @@ enum imx_gpt_type {
+ 	GPT_TYPE_IMX6DL,	/* i.MX6DL/SX/SL */
+ };
+ 
++enum imx_gpt_clksrc {
++	GPT_SRC_PER,
++	GPT_SRC_32K
++};
++
+ /* defines common for all i.MX */
+ #define MXC_TCTL		0x00
+ #define MXC_TCTL_TEN		(1 << 0) /* Enable module */
+@@ -50,8 +55,10 @@ enum imx_gpt_type {
+ 
+ /* MX31, MX35, MX25, MX5, MX6 */
+ #define V2_TCTL_WAITEN		(1 << 3) /* Wait enable mode */
++#define V2_TCTL_STOPEN		(1 << 5) /* Stop enable mode */
+ #define V2_TCTL_CLK_IPG		(1 << 6)
+ #define V2_TCTL_CLK_PER		(2 << 6)
++#define V2_TCTL_CLK_32K		(4 << 6)
+ #define V2_TCTL_CLK_OSC_DIV8	(5 << 6)
+ #define V2_TCTL_FRR		(1 << 9)
+ #define V2_TCTL_24MEN		(1 << 10)
+@@ -71,6 +78,7 @@ struct imx_timer {
+ 	struct clk *clk_per;
+ 	struct clk *clk_ipg;
+ 	const struct imx_gpt_data *gpt;
++	enum imx_gpt_clksrc clksrc;
+ 	struct clock_event_device ced;
+ };
+ 
+@@ -272,6 +280,7 @@ static int __init mxc_clockevent_init(struct imx_timer *imxtm)
+ {
+ 	struct clock_event_device *ced = &imxtm->ced;
+ 	int ret;
++	unsigned long rate = clk_get_rate(imxtm->clk_per);
+ 
+ 	ced->name = "mxc_timer1";
+ 	ced->features = CLOCK_EVT_FEAT_ONESHOT | CLOCK_EVT_FEAT_DYNIRQ;
+@@ -288,8 +297,7 @@ static int __init mxc_clockevent_init(struct imx_timer *imxtm)
+ 	if (ret)
+ 		return ret;
+ 
+-	clockevents_config_and_register(ced, clk_get_rate(imxtm->clk_per),
+-					0xff, 0xfffffffe);
++	clockevents_config_and_register(ced, rate, rate < 1000000 ? 3 : 0xff, 0xfffffffe);
+ 
+ 	return 0;
+ }
+@@ -320,14 +328,19 @@ static void imx6dl_gpt_setup_tctl(struct imx_timer *imxtm)
+ 	u32 tctl_val;
+ 
+ 	tctl_val = V2_TCTL_FRR | V2_TCTL_WAITEN | MXC_TCTL_TEN;
+-	if (clk_get_rate(imxtm->clk_per) == V2_TIMER_RATE_OSC_DIV8) {
++	if (clk_get_rate(imxtm->clk_per) == V2_TIMER_RATE_OSC_DIV8)  {
+ 		tctl_val |= V2_TCTL_CLK_OSC_DIV8;
+ 		/* 24 / 8 = 3 MHz */
+ 		writel_relaxed(7 << V2_TPRER_PRE24M, imxtm->base + MXC_TPRER);
+ 		tctl_val |= V2_TCTL_24MEN;
+-	} else {
++	} else if (imxtm->clksrc == GPT_SRC_32K)
++		/*
++		 * if powered by that always on clock, it is feasible to let
++		 * it run in stop mode, too, allowing lower idle states
++		 */
++		tctl_val |= V2_TCTL_CLK_32K | V2_TCTL_STOPEN;
++	else
+ 		tctl_val |= V2_TCTL_CLK_PER;
+-	}
+ 
+ 	writel_relaxed(tctl_val, imxtm->base + MXC_TCTL);
+ }
+@@ -457,6 +470,14 @@ static int __init mxc_timer_init_dt(struct device_node *np,  enum imx_gpt_type t
+ 	if (IS_ERR(imxtm->clk_per))
+ 		imxtm->clk_per = of_clk_get_by_name(np, "per");
+ 
++	if (!IS_ERR(imxtm->clk_per)) {
++		imxtm->clksrc = GPT_SRC_PER;
++	} else {
++		imxtm->clk_per = of_clk_get_by_name(np, "32k");
++		if (!IS_ERR(imxtm->clk_per))
++			imxtm->clksrc = GPT_SRC_32K;
++	}
++
+ 	imxtm->type = type;
+ 
+ 	ret = _mxc_timer_init(imxtm);
 
-Applied to imx/dt-intend, thanks! (no sure capture v7.5, I just posted PR)
+-- 
+2.47.3
 
-[1/1] ARM: dts: nxp/imx6: Fix imx6qdl pico dwarf and nymph includes
-      commit: 14291b80c913c2cef0c60e23b7e10a5815016cc6
-
-Best regards,
---
-Frank Li <Frank.Li@nxp.com>
