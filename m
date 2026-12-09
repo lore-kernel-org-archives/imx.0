@@ -1,56 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796819929;
-	b=4PBbofl4J0Z6mjCvMuGqsX4HOcwgQwxtmWm+FQsRSYqFdbFUxCE94PTJpqxmpcB+Fork
-	 gX3cCaj/LWdUEMKnEjbOkoZGWMY5pteQmgcmMgZ3crAMyGr0xTLJ/u/Jk7nWYj+pSnurO
-	 L4P0rlcGBGJTOCaVlmrIZ0X+fo8JYOF4OQTg5vKcOAAQhioZIF9s1AVO765F4m0DhTG7i
-	 oFR7CnNLbM7c+4zGORsinxruyUWqTkIfHjQ9W9nDmeeIvzqQ52XWk/jcNSQJF8XT0SVRf
-	 HsKHAYXIZkvOIE4VMJrrS/dFkrmwdAXQeYCJu91SvmKyVFIbj2IdDpjIwXG7fKpVt0A==
+	t=1796820118;
+	b=wjOq+DbyzbRA9uZjZSG/Xc3bZsTec79/VFfK+qoZf6TWDOBHv0e1sammoPtobzOiTDDq
+	 XnokMgus/KV4aELYBt94/VQkw3WrAViDNF5DUAa1xgVGoPD7neefkycxK4VGXCOMhqGzg
+	 d98VJdjBgO+5NCJxFH0+90wjjdqKxQeGXEUqAM46ZwMBbsYkxqgxVbFauott0J5Tilv45
+	 G2BQCEXJlyDVZHLbCfJawJLbhZN3p3UJzeTAeRIxd2taG3v2X3ST2z7uf26//dX11mrAR
+	 3f+6rul8sCdj3Oj3Lv7l51fhg2xo1qKaT1u7OvrDY9dJjsEqVzo/SHZZ1QYiUBQcZeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796819929;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=n8pzPsppcisDp0WsJUqgbQVyHJWdeQtH0T4b/czjVKs=;
-	b=tVl/m8pd5XJCgosZ6TzC4iTZyc5lhbf6+yPmGh2L6XxCmFOFvq6XOU9oZ77mNtcKc0ta
-	 TZwZHV05Go/OdU6xKdtcCpXzQ2qfssQg+oLYb+mrgyv+aelCf03BrxVYsrmkBScruKMby
-	 GeyX6vkRaNinoWKdJTfWxc6yZPYJO4UmHA6n+fdfwrPOtzeTa4hSbOIbn6+NhADF90Q+M
-	 wMt3uriggJJUWPD5sQONnyBTriBWiohzavZDCusLe4KrEYCNRX1pvXrhiPpd18Fn+VgzT
-	 vAMsqNnGjJYrMQpSxWKlZXEjXzD7ut0ZVk1pRhvGtKBTZHrhjRsFQqbIbJzlp4p7Kxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796820118;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=AAC8OC2wSmvm4F/abuXYZEzF3n9CxoCvZkWpL4wd+M0=;
+	b=c6w6VeEBShHqOvwigtPiGCrQNQUWGdm7LMdaSrcUd1plWKZ+aZZqhi4OD6lDA5FSZ3qM
+	 kK76uNPBXratVKKGqmbZ12K5tSod9riI8GIvnje21S++GY06qVidSYMy77OJ1z3N+jClG
+	 G4UfQVWuJ14uZfF+4NZ/iyhBWNDeItGdRKxXFeX0C1kcPaqq5TXErfn17asROIQAU5VBi
+	 QhWixD9iCUjAwtpGYOoKdrACzsoPz1VMfEmgR+B3q/EUzEMMVdW3pMznwqkBtvruuIgqW
+	 ya4OtZHBsuJT49Usz9SVM3aoY0nCBSNlzSW7riOdHgMekXhbzhddg6QYVgH6fnDw+EQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SBe9e8/5";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=dolcini.it;
+	spf=pass smtp.mailfrom=dolcini.it;
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=bpbsIKlO;
+	arc=none smtp.remote-ip=217.194.8.81
+Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F0E2606A31D;
-	Wed,  9 Dec 2026 12:38:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8CC8606A32D
+	for <imx@lists.linux.dev>; Wed,  9 Dec 2026 12:41:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8CC8606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SBe9e8/5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9343E1F00936;
-	Wed,  9 Dec 2026 12:38:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796819929;
-	bh=n8pzPsppcisDp0WsJUqgbQVyHJWdeQtH0T4b/czjVKs=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=SBe9e8/5xSnfSgPKG+PY08ybtvzlUfLPWE2HLpLOS/Q7fL/LYukcqtoUV7XVC9hn5
-	 dYDY/SnhiNAtpDH80f3KXussM8BmtnZffHNCzbMMXLOo1T/IpEWM+XV3qpU0IM+nvm
-	 DnbFMZvlAMB+X4WL8ZD+bmFiwFk5+0gRvR1dsE0Q38H6uQKnIyPmJdzmpikm11KZdY
-	 Xo728B50/biQv82XCyEqsqiqwf0yMZpQbEXrS0MEOpe4fHdPvjoooZfRPrzY1vGPiK
-	 4NaWdqIAczIlq3ofIexLQx9eMtpPREytxKWhgvTJ56XQaiwFNdhg2yudwq3yH3/Rh8
-	 SWKXe5tT83R3Q==
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Bjorn Helgaas <bhelgaas@google.com>, 
- Shawn Lin <shawn.lin@rock-chips.com>
-Cc: linux-pci@vger.kernel.org, imx@lists.linux.dev, 
- linuxppc-dev@lists.ozlabs.org, linux-rockchip@lists.infradead.org, 
- linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261111041821.2259326-1-shawn.lin@rock-chips.com>
-References: <20261111041821.2259326-1-shawn.lin@rock-chips.com>
-Subject: Re: [PATCH] PCI: dwc: Check the pme_turn_off callback return value
-Message-Id: <179681992606.611958.15987397570051520202.b4-ty@b4>
-Date: Wed, 09 Dec 2026 18:08:46 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=bpbsIKlO
+Received: from francesco-nb (93-49-2-63.ip317.fastwebnet.it [93.49.2.63])
+	by mail11.truemail.it (Postfix) with ESMTPA id 6CCC421548;
+	Wed,  9 Dec 2026 13:41:55 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
+	s=default; t=1796820115;
+	bh=AAC8OC2wSmvm4F/abuXYZEzF3n9CxoCvZkWpL4wd+M0=; h=From:To:Subject;
+	b=bpbsIKlOhVwfE2WrKC04CPGAhDCq6W0+Zaf5UDTmxi+Gyt2JoGsaLdcx7983gLAYZ
+	 GKgDgIIfr/1jWiuEmtFXjJQAhzLTf2J11AxCctmlxWjaafVVLCZFvlZ6vAajaZoVrA
+	 0qzy44uzzVPRkOIIvXBM1tdFmKjzB4Gz7J2hy76r6oOOCRETb8aQFSweQn1/ZKCI/L
+	 LZdj8FUETqP9iCh4K9QNWSFbezBLamPugZ4oMKwNsWw1vlC4mUpw9nbGOiu1yrUpV9
+	 1BVAwwqVk+unLnQKcyA36o4Urtt9uazBHCW9BcM9m0L14XgSwwF2atUdoOdqvaGuEz
+	 7OH1LZsFnmgJw==
+Date: Wed, 9 Dec 2026 13:41:54 +0100
+From: Francesco Dolcini <francesco@dolcini.it>
+To: Francesco Dolcini <francesco@dolcini.it>
+Cc: Bough Chen <haibo.chen@nxp.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Ulf Hansson <ulfh@kernel.org>, Frank Li <frank.li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	"francesco.dolcini@toradex.com" <francesco.dolcini@toradex.com>,
+	"linux-mmc@vger.kernel.org" <linux-mmc@vger.kernel.org>,
+	"imx@lists.linux.dev" <imx@lists.linux.dev>, dl-S32 <S32@nxp.com>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
+	"stable@vger.kernel.org" <stable@vger.kernel.org>,
+	Luke Wang <ziniu.wang_1@nxp.com>
+Subject: Re: [PATCH] Revert "mmc: sdhci-esdhc-imx: remove duplicate HS400 bus
+ width validation"
+Message-ID: <20261209124154.GB73904@francesco-nb>
+References: <20261208142201.19467-1-francesco@dolcini.it>
+ <AS8PR04MB8820E6C86F3E51D20321F60490552@AS8PR04MB8820.eurprd04.prod.outlook.com>
+ <20261209122313.GA73904@francesco-nb>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -60,30 +75,58 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209122313.GA73904@francesco-nb>
 
-
-On Wed, 11 Nov 2026 12:18:21 +0800, Shawn Lin wrote:
-> dw_pcie_suspend_noirq() invokes the optional host ->pme_turn_off()
-> callback but ignores its result, so a platform that fails to send
-> PME_Turn_Off still has the link brought down as if the handshake had
-> completed.
+On Wed, Dec 09, 2026 at 01:23:13PM +0100, Francesco Dolcini wrote:
+> On Wed, Dec 09, 2026 at 03:34:33AM +0000, Bough Chen wrote:
+> > > -----Original Message-----
+> > > From: Francesco Dolcini <francesco@dolcini.it>
+> > > Sent: Tuesday, December 8, 2026 10:22 PM
+> > > To: Adrian Hunter <adrian.hunter@intel.com>; Bough Chen
+> > > <haibo.chen@nxp.com>; Ulf Hansson <ulfh@kernel.org>; Frank Li
+> > > <frank.li@nxp.com>; Sascha Hauer <s.hauer@pengutronix.de>; Pengutronix
+> > > Kernel Team <kernel@pengutronix.de>; Fabio Estevam <festevam@gmail.com>
+> > > Cc: francesco.dolcini@toradex.com; linux-mmc@vger.kernel.org;
+> > > imx@lists.linux.dev; dl-S32 <S32@nxp.com>; linux-arm-
+> > > kernel@lists.infradead.org; stable@vger.kernel.org; Luke Wang
+> > > <ziniu.wang_1@nxp.com>
+> > > Subject: [PATCH] Revert "mmc: sdhci-esdhc-imx: remove duplicate HS400 bus
+> > > width validation"
+> > > 
+> > > From: Francesco Dolcini <francesco.dolcini@toradex.com>
+> > > 
+> > > This reverts commit 5cfc804ba9d30322288cdb7ffc42d8c851dc6439.
+> > > 
+> > > The removed check was not a duplicate of mmc_validate_host_caps(). The driver
+> > > sets MMC_CAP2_HS400 and MMC_CAP2_HS400_ES from the SoC data on
+> > > every usdhc instance, and the check silently dropped them when the board has
+> > > no 8-bit bus. Without it, every 4-bit host that does not set no-mmc, SD card
+> > > slots included, now logs:
+> > > 
+> > >   sdhci-esdhc-imx 428b0000.mmc: drop HS400 support since no 8-bit bus
+> > > 
+> > 
+> > This is just a warning message printed during host probe, so I don't
+> > think a revert or a Fixes tag is necessary.
 > 
-> Turn the callback into an int returning function and propagate its
-> error from dw_pcie_suspend_noirq(), matching how the generic
-> dw_pcie_pme_turn_off() path is already handled.
-> 
-> [...]
+> I disagree with you. 
 
-Applied, thanks!
+To add some context, this exact warning on this exact driver was already
+fixed twice, both times with Fixes and Cc stable:
 
-[1/1] PCI: dwc: Check the pme_turn_off callback return value
-      commit: e0d1e235988722c8293c249eec800df5b23d803b
+  1ed5c3b22fc7 ("mmc: sdhci-esdhc-imx: Propagate ESDHC_FLAG_HS400* only on 8bit bus")
+  81dce1490e28 ("mmc: sdhci-esdhc-imx: make "no-mmc-hs400" works")
 
-Best regards,
--- 
-மணிவண்ணன் சதாசிவம்
+Some previous comments on the topic from Ulf [2]
 
+  "No, when drivers are working properly they are quiet, this needs to be
+  dev_dbg()."
+
+From Greg [1]
+
+
+[1] https://lore.kernel.org/r/2024012405-stung-freckles-e196@gregkh
+[2] https://lore.kernel.org/all/CAPDyKFpYDSS04bbWC4AKv-O+tEwdeqWNWrENGo-j2nWOcaQWzw@mail.gmail.com/
 
