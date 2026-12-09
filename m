@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796806767;
-	b=nhOBUSPjqlfSwTVfE8UiUVHlWNlXtJgqrzKeV6Zn/FVOWJdwmSBGHik1sunDeRoeZYeM
-	 aUcZXN/7Fqogz3QKjtR3W9JdX5GjEFcFjT2++3fl43lJX4ik50Z754J1yl2+O6/oDGtKS
-	 k52OR2x9JwptiKCAkWUgmdnQgE2WnbHKSd/XREVVwo5LAei07tLiLbUYmJvTSI9BKGbPf
-	 +g32YObx1MhOgV5o+KTRpK94NPasInXVEqvA7X45mfh4YaSD5nyIFE5I0iymekXwGxAMQ
-	 8FdtRAfeq2sWa06THKvz8S9+KWCGLzweeg25IPwcENA+Wx/5oVzQunBa0T+HOOo3eRg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796806767;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=VRwu7V71o1sMYXWrqBKa6Oo3y0u2Veq37E3LLSoiF8Y=;
-	b=oUIcaGsr7mek4qHL1f4+9UHG5CZ5fj2oolHPXh3qbxGrTkLKuvEuOIt/OyCi0AeVc2Ar
-	 1mVJYPOTbP0QNo3xeeYnMHjF3/t3dT3SNWOWmijzBRctogSm7rTuZYhKpaY8Bk4knHQmz
-	 4WKUi0wN9gtbp6p7waupuAx4EUhIh0z/CXhbktxMUu74hMLe7JO+IUDKJ/dvqEuHXXdPm
-	 7EqJhjzPsuD6p8pZuU0yOimw7yAubMBqo04rSA3Oe6jWxTy5/wGLUmpZlitpDfRnQ/xkX
-	 HyQor508tuf7a4hmGryZhcyLpYcbNCx1rv/P2HmZIFisczQcW/A2T58oJ2D5hwk4UAQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=feLFCWhz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796807263;
+	b=HkyHFLLGrBnYrJzYb8WaxsoLXxxkzUI2+JqGr0XOvZ2Kz6v8FZrAQb23k6hh4mbzoYyw
+	 GcXV4yBVdBmzdB0o8y3qHgVvkEq6tpkhEEtIMGIFeyrjb/LJM+30JR1vyJPQJPaOWVg0p
+	 wSFxYNSUi3JdjMB27QFc+YdqICZPG/IEFLVwBLZ6hzTK6KPye4OEsmZYJRE2ye7qk0WdR
+	 sRqUeJPHfPq3fr4jMS+tPd4QvKTpF1xhF3LYgm20cv5jWtRkimA26QUHeC1H5+nSjOqVt
+	 qTnKrRQaz2Vldm065X6KUWvPINJrdV072RepOeF+6H37R9PmwOwlGywJpvGPnEF4orQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796807263;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=5mZvvOYNfkpm96fJXKD+FV11Fy9f19bWz1NJTJ0Mcp0=;
+	b=gJd8KDbP2jxl7vNG3ysRvyqSIESd7bKHqpC9vmC/Cka6KO3uY9kDHoczx64MHhxc+k/A
+	 uTvAfW/Nm04U7p+V8x9KrBfnkyUeFj3QxWb0gtuyQJuFZAJgnvU35mg8o8ZcMesidBYHR
+	 uDo3lt2O41HDH9S80MBXiISv3v8c795koHRytNd7vmCbwx9P3GqIBlVxLwFfQdv2IfBGq
+	 k8PEiFFJJWFHYWrmttXdoaXjEj1CTzD/8AE8RJ1I+Gf0FukgdEB/tgj28LJv0tNjJ867H
+	 JHi8HF38U3RdmOMLa5oiCF74qN2XpPqaqgx1HlO5BU8mBTGkzzTpZEzUoyAEbIXOtIA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=V4HufmaF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF895606A31D;
-	Wed,  9 Dec 2026 08:59:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDB18606A31D
+	for <imx@lists.linux.dev>; Wed,  9 Dec 2026 09:07:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDB18606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=feLFCWhz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD9B21F00936;
-	Wed,  9 Dec 2026 08:59:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796806767;
-	bh=VRwu7V71o1sMYXWrqBKa6Oo3y0u2Veq37E3LLSoiF8Y=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=feLFCWhzz9n+3YEmHOe6DOLIiB27KriZMZ7FASaHajL4roj0VUeia4Re2CHNIAFWo
-	 Hjo5YTTE1XRiEFhtbbP5MAn6bbIUY6iqshz4faHkoBsAnPEbjdTw4Zf8imWMLYtamq
-	 314pqmPMxhv+Fyny3khXQQGN6Mssrj5pstwXJtK3Oz82i+fywFq7rq6xhcPq+9H44Q
-	 pRypdjlvRBGDCfTkXEKyXLQzHivwbtTikzGQutSPtvKIA29uhS7XlxIml7kPCc9YXN
-	 ftyElfVmvRWbQi80eEo86R73MMaUHDy0vcXG/p0yeUONTBStvuRb8kozU/7dGsi5zV
-	 C//EnkkJl8dXA==
-Message-ID: <sashiko-outbox-258314@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] Input: imx_sc_key - add wakeup support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Stefan Ghetu" <stefan.ghetu@nxp.com>, linux-input@vger.kernel.org
-Cc: imx@lists.linux.dev, Frank.Li@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261209081241.206089-1-stefan.ghetu@nxp.com>
-References: <20261209081241.206089-1-stefan.ghetu@nxp.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=V4HufmaF
+ARC-Seal: i=1; a=rsa-sha256; t=1796807210; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=IzQUpOhSi75HgUxlWfS3kbcTJwrPhmUDp7+pZtwl8xNubRMhKnA8rv7dT20MrRBzmK9eyMaexGLdtowctfTjuoM3v7WAyY6cyvhMkAZctI0LD5RI9vcx1Xn1+LPRf9odNCkDpWxILp1L00TcyM0KY2pc7vnJcIF1BWoIK7OT8pE=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796807210; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=5mZvvOYNfkpm96fJXKD+FV11Fy9f19bWz1NJTJ0Mcp0=; 
+	b=LPIzBPzCoX6xgr62Ajbo6svAqm+g1VWWTLgiCPp+RzpIraq4wuocc5ggtwjdvxHUDrH+I7JKHTd5RFTVF0D/s1Jblou2baNj16W4gjjn8bZpaJT1CHxNcNy6ae2wdc/8bEhmpDYwR8aHS00azn5IVPadWqRegmfDz/SRcL9AmUY=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=benjamin.gaignard@collabora.com;
+	dmarc=pass header.from=<benjamin.gaignard@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=V4HufmaF49uEdfQt6gBYaIIOm6lIolpv33azjfgE8+TpbjNjQtXio1NcnT0t1hMC/8sd/K7ECGxyTMpUM4WluHkqB3BvuRbI+NY5vl7F3WxDhRpWqPTokln334FEiy56H9ydV/6fZBY5eu23vJqnwFnANvuZWB62S5CkuMxjcI4=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=5mZvvOYNfkpm96fJXKD+FV11Fy9f19bWz1NJTJ0Mcp0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796807207063256.1217252527555;
+	Wed, 9 Dec 2026 01:06:47 -0800 (PST)
+Message-ID: <3e61b292-8ec0-4b49-8c38-67122ae89bdc@collabora.com>
+Date: Wed, 9 Dec 2026 10:06:41 +0100
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -59,68 +58,63 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 08:59:24 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1 1/4] media: verisilicon: g1: rework VP8 codec
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+ Frank Li <Frank.li@oss.nxp.com>
+Cc: p.zabel@pengutronix.de, mchehab@kernel.org, Frank.Li@nxp.com,
+ s.hauer@pengutronix.de, kernel@pengutronix.de, festevam@gmail.com,
+ linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org, imx@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, kernel@collaboar.com
+References: <20261208165810.58657-1-benjamin.gaignard@collabora.com>
+ <20261208165810.58657-2-benjamin.gaignard@collabora.com>
+ <axhjzQESlCqvTVr-@SMW015318>
+ <5d341fa23b85b653efff853f2d241285cfa2f86d.camel@collabora.com>
+Content-Language: en-US
+From: Benjamin Gaignard <benjamin.gaignard@collabora.com>
+In-Reply-To: <5d341fa23b85b653efff853f2d241285cfa2f86d.camel@collabora.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] Input: imx_sc_key: unmanaged device_init_wakeup() leaks
-  wakeup state
-- [Medium] Input: imx_sc_key: missing PM ops to gate SC_IRQ_BUTTON on
-  wakeup
---
 
-commit c54607b2e22db75fe87127dd83724c560498cac1
-Author: Abel Vesa <abelvesa@kernel.org>
+Le 08/12/2026 à 22:16, Nicolas Dufresne a écrit :
+> Le mardi 08 décembre 2026 à 14:08 -0600, Frank Li a écrit :
+>> On Tue, Dec 08, 2026 at 05:58:07PM +0100, Benjamin Gaignard wrote:
+>>> The codecs implemented for G1 hardware do not use the `hantro_reg`
+>>> structure to describe registers bitflieds, unlike the codecs
+>>> developed later for G2.
+>> And empty line between paragraph
+>>
+>>> This patch changes how hardware bitfields are described to unify
+>>> the coding style across the Verisilicon driver.
+>>> It also introduces a new way of programming the hardware: all values
+>>> are first written to memory and then copied to the hardware in a
+>>> single operation.
+>> Are you sure that tolerate difference write order to register?
+> The ip only tolerate raster order for the register writing, this has been a
+> common source of bug, similar to skipping a register, even if not useful
+> for the specific codec used in the current operation.
 
-Input: imx_sc_key - add wakeup support
+Yes it works very well on the hardware.
+I have fully test it on imx8mq.
 
-This commit calls device_init_wakeup() in imx_sc_key_probe() based on
-the "wakeup-source" device property so the SCU key device is marked as
-wakeup capable.
+Benjamin
 
-> diff --git a/drivers/input/keyboard/imx_sc_key.c b/drivers/input/keyboard=
-/imx_sc_key.c
-> index a575e4d787b07..d96215bfa9ce0 100644
-> --- a/drivers/input/keyboard/imx_sc_key.c
-> +++ b/drivers/input/keyboard/imx_sc_key.c
-> @@ -151,6 +151,9 @@ static int imx_sc_key_probe(struct platform_device *p=
-dev)
->  	priv->input =3D input;
->  	platform_set_drvdata(pdev, priv);
-> =20
-> +	device_init_wakeup(&pdev->dev,
-> +			   device_property_read_bool(&pdev->dev, "wakeup-source"));
-
-[Severity: Medium]
-Does this unmanaged device_init_wakeup() leak the wakeup_source on probe
-failure or driver unbind?
-
-imx_scu_irq_group_enable() right below can return -EPROBE_DEFER, and
-imx_sc_key_action() never disables wakeup on unbind.  That leaves the
-wakeup_source attached to the unbound device, and a later re-probe hits
-an ignored -EEXIST in device_wakeup_attach().
-
-Calling devm_device_init_wakeup(&pdev->dev) when "wakeup-source" is set
-and checking its return value would handle cleanup on both paths.
-
-> +
->  	error =3D imx_scu_irq_group_enable(SC_IRQ_GROUP_WAKE, SC_IRQ_BUTTON,
->  					 true);
->  	if (error) {
-
-[Severity: Medium]
-Should imx_sc_key_driver add PM suspend/resume callbacks to gate
-SC_IRQ_BUTTON on device_may_wakeup()?
-
-imx_scu_irq_group_enable() arms SC_IRQ_BUTTON unconditionally, and
-imx_mu_isr() and imx_scu_irq_work_handler() call pm_system_wakeup() for
-any enabled SCU IRQ.  Pressing the button therefore still wakes the SoC
-even when "wakeup-source" is omitted or power/wakeup is disabled.
-
-Without suspend/resume callbacks to latch a wakeup press, a brief button
-tap released before DEBOUNCE_TIME expires is also dropped without
-reporting an EV_KEY event.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209081241.2060=
-89-1-stefan.ghetu@nxp.com?part=3D1
+>
+>>> This new approach will be used in the next generation of hardware
+>>> to improve performance.
+>> why? I suppose should be similar if use writel_relaxed().
+> I guess we don't know what we are doing, and the doc says use that only if
+> you know what you are doing. But to be fair, for codec we really want to go
+> the shadow buffer direction as it open up bunch of optimization, including
+> programming the register in ram ahead of the completion IRQ.
+>
+> Nicolas
+>
+>> Frank
+>>
+>> _______________________________________________
+>> Linux-rockchip mailing list
+>> Linux-rockchip@lists.infradead.org
+>> http://lists.infradead.org/mailman/listinfo/linux-rockchip
