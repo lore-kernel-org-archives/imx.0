@@ -1,99 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796837207;
-	b=axnk7J7E5TKmarvhZfgg0AX2NkKK/awG6/mkmrndgH6YJciwx3778kwhhD/iCwezuQrV
-	 /8rH1MjzGG7+sfdI/3djgb6k+D+OBVNd5/YaHDzDPk8l7JOzewNn89p9NEP0iJLi5wUcB
-	 aJp4YOozSUkqL7lVrhaiKgR/D0sppsRf4RdAm/PD9cRmm0KJUbSl3WqMv8Injk1WrAbiV
-	 uu3xO4gBQj29UedPG7kVvgikErBEjbzQ/mZdi6e2jtIALB9K09FygCD8fdNOZDDtLp8cs
-	 gA5HKCoCpGHl3aTOxIqfprqkACUs/YXFiJ6vepGwGT7M5/IrXaXEFqK6TSurnSWrdsw==
+	t=1796837548;
+	b=OJbgjEVpwkmD4xf/gXsUmGDSrBF/MWwRkr3yYsxGpY00EAg2hbeg8bfqfGLpSZsCQHe4
+	 K5CFvspOH+TAJsqA4TjLZDF/5DzG1pLagvSPFhEF2SI52M6pWIQSKnhNmsC7FnirEoDW2
+	 EuF635W54lOYKNFV9XU1b5HNXuiL5CF75VVRwurGHbIXbaY2oidrF2b76WzpP8j2AMOuz
+	 UojK+5n4ZIVIvY2TOsoNMs/SLnVM9x7SLXnI/j818bZ14ZrzBXIS53v22Vad01BlzdUSO
+	 XW+n527qtrR8O9X4jsXYc1s0XhLF6CE3b0T/gM5b6sPqkqpSnJq7Wz6LJhGMtc0ZfMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837207;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZfMhuoib5YKYDmQrYVomQgB7WkqoBx0P6vzIhG+IUc4=;
-	b=qpwxORM6brGNvCXaOvRZLTiVCHm5p1Ums8Prw68LRYEfc+Zcj/M3akBHVbHjQaarHlH7
-	 6kGuFbbkGzYs8kIjI5vYjsQ6/MTzq0/mCuTLbRgYIALnwzFVJqngq7/KF27Xia8nKa4/Y
-	 VKVj1UzAVu4W6YGT1ayTF0tG09tZ2qyFqHjs0cHSskU2A1uNeODy8J6pbKvAmNog90WuZ
-	 vBQp+p6WXd7LdAN8Wo2JDQ4okkJaXu9p2EA2p10UZXtkRGUJ1N0hJN+tJwXwpgRdfVZtE
-	 J+QmsPg5fWakcZIzZF4N8v8PCEkeKwQNgJpygMhvcS5JNvGLxcQvvdZfXy/tmjgvFqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837548;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=ANnEbKy5ExRLYbji4AEQ/CWKfNU15i/wteinlTApV+Y=;
+	b=KYIWPgGCyGJ610diIpHH6b4mShsihHtcXZix0uOLTvnL6aA7Kuk2l6mU/pstJfDs22VU
+	 i6Ujyy/jxS29WpRJEvXTIzgWkfwmOE1UgoK9MCzrz3syb0BuQjQlrmzkS81npDlHgG663
+	 DfgBEN7kEn0DLbfbmls76JRx6S//wmsThpOYi1FNL5hMXOJ5Em/CwizW3S4BUZqiHrOEH
+	 W1FJE9OzbdW6O15t6Tlr60hgbgsx7IDovQZQFY4Y3x1v7+Bu7uR6rtaxpp1Z2kj8ahhmR
+	 4PSbaIX2lIlqIkQLUGpQ3L+qIvA6qwMlnV3BMxeV0FcwIzt6e4n/GSglHzWGDFO3dKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q13imPZ+;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=fejIX0RI;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15346606A31D
-	for <imx@lists.linux.dev>; Wed,  9 Dec 2026 17:26:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15346606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 276D1606A685
+	for <imx@lists.linux.dev>; Wed,  9 Dec 2026 17:32:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 276D1606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q13imPZ+
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b546061d58so2184518c88.1
-        for <imx@lists.linux.dev>; Wed, 09 Dec 2026 09:26:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796837206; x=1797442006; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZfMhuoib5YKYDmQrYVomQgB7WkqoBx0P6vzIhG+IUc4=;
-        b=q13imPZ+1UcBmdSh4nVUeTf4s6VxYAEQCOo1he2Jg3c7dQ2KArohPPa2ZW/KqZkLa/
-         CHPCZ1+WHVNsQFJ8TxgtRAo1GRVPVJTnacdFq8ZaLNJsBhHBUCgcDvoPhUolPLqB+Xnp
-         cMWmK8krQS+HM4hywz2uVKRGoru1AXhmkLDYfrCuVbD/yPBiMbNGI+WaAgs0MRRbVGiE
-         Lpp70m15IU9pP+P+/i1urAx5a8KHOceaGlEnGa7FCU+y08aC4dKNwVp6MxVcDlopvz5m
-         16Fae3s27CAejxbYlcEu95K9q2iFM3mNz8V6LqmLr+CzPaqUWymaioRXh8aoyGw+q7kF
-         vxxA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796837206; x=1797442006;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZfMhuoib5YKYDmQrYVomQgB7WkqoBx0P6vzIhG+IUc4=;
-        b=ow33rztJRg2rJpv6PzWfHq61wtXdK6ckWRdF4IP2xJxaVLQXqVkc/3gdU129ODedTj
-         jxGbtqwFFCjEZAjlVS/VY09/Eemjh68L+w+RJNeAp0Kcsh3EplxTNoDnfvsEQ71fsCBJ
-         ObTxJkqEffTnaprZ3ZYTnpY4g/IDyM0nT0dyZZA0/KxE6j6iYC6EZrewzdxHFRecl8jh
-         pNRhlAfEuXGEFNsMWwy86kOGifCUIIMzfZd5/Id0tR85uJbY0VAKGl6dIXFmPkzoAhZA
-         OlWhOw+KtrfJgQnndmlTR+No+77PSzQKry9IBLK4F9a5jHlrBL9WwuX4HvT1XC/F7I18
-         FOFg==
-X-Forwarded-Encrypted: i=1; AL+hErEAO8Va0etNHQT23uggHXCrFsYJ3kEWavyuxZdrvM6PS7xAro7zbGpEalxlPyD/Oh0R4+U=@lists.linux.dev
-X-Gm-Message-State: APuU4Z9Vbqe7tyl+JwP3+dr2gA9RAL6msTrEcfcq7oVlzaIoXxgxCrtN
-	P/e2cUiOHedU/UojwHzh7Fsn/1TQs8s3rZCIpBvFD/7l9MlLIlI1gsxS
-X-Gm-Gg: AZFdTZfq58pJO30QIon1Rpw4HvlzEiOpB/iulJshl6e5WRub/oaQx7I3Qk+50Uy89SG
-	EspHUAn+5zqGPAkZSvhZrfS3XzsdPeXF4QOTmM6BeNDRSmKqCIBYHNXNKZki52S4ejdZJAA4bzD
-	kCNOcGCQcaMMMwHJzmzxFEQ4H3HujCZCivHVYf3ybd1dm7N/4jMSGl7qoaZxQc6zwCTlDGDgjf4
-	ARCfI0A3csGJsWLMYbCpDWE9wjZx+gs4yWR4XIHuWIySjBf4un4QjwJhBGENgu6zQ2zTlko9yFS
-	pFVQMoCAZCxCXPw0ZcOY7lq3Fr99gNvJ9ZF4cgE7/bjUoCx2sPnwEpg0kxPnn/SZe6AbCNiYZFx
-	Pyk4ZSUFL+NEvXa/fl+rJLtBtPtbeVe+amAtQjkGcU8RW/WJTEp0DKZ+jYE/b+XBhMsEA1WZN/0
-	5ntrjylRq504uZxV1isQMSASuCOHKF495iba1DUQZvcUoKoCByjNFaxVSIIawYE9sCFohSMEKcY
-	rJMT2hJgmOTEnfSKlwIxRu4jy7X+tLUWPoihis/fee3aMd4Qe5PFV8OFaHC5KCNC5x6WR8zn1Li
-	OBZpWZxklmIb+qMO+EMaLi+aop6ftimw8heVqtSt4PmMU8P+ZRxGA8p+/+D6itxJp6MGN6Ohs4V
-	xakaos0yAW2IZkVuFFDxh6A==
-X-Received: by 2002:a05:701a:cc90:10b0:196:e254:db24 with SMTP id a92af1059eb24-1b5fe85bdfcmr2702186c88.21.1796837205958;
-        Wed, 09 Dec 2026 09:26:45 -0800 (PST)
-Received: from fabio-X870-EAGLE-WIFI7.tail2bb604.ts.net ([2804:1b3:a800:6177:ba5f:53a:f09f:9973])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe66c8ffsm9402355c88.6.2026.12.09.09.26.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 09:26:45 -0800 (PST)
-From: Fabio Estevam <festevam@gmail.com>
-To: lee@kernel.org
-Cc: jic23@kernel.org,
-	andy@kernel.org,
-	mfd@lists.linux.dev,
-	imx@lists.linux.dev,
-	Frank.Li@nxp.com,
-	Fabio Estevam <festevam@gmail.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Subject: [PATCH v7 2/2] mfd: mxs-lradc: Convert to devm_clk_get_enabled()
-Date: Wed,  9 Dec 2026 14:26:34 -0300
-Message-ID: <20261209172634.330445-2-festevam@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261209172634.330445-1-festevam@gmail.com>
-References: <20261209172634.330445-1-festevam@gmail.com>
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=fejIX0RI
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 2DF5A40E0244;
+	Wed,  9 Dec 2026 17:32:19 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id HlBIjnDcuYwC; Wed,  9 Dec 2026 17:32:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1796837535; bh=ANnEbKy5ExRLYbji4AEQ/CWKfNU15i/wteinlTApV+Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=fejIX0RI/JEr2gp2YQNyfbo/0VEO0/a0QqOBWa9fL798nMD7mr6qKHhpl8EGafvLp
+	 9vr92P88qaQMGvZuhfE5algEde1xCZ1HMNASOCbwro2VnLKgTvUoetJzTjF4WEBz2e
+	 ExIuaEJV7n8AO6XtMAtGLRPj7PtAoEm14XtC0cIOltU4gvx3z+pO+38cOL7HVgvid4
+	 e1wTCR+oBU6YkyXJ4bTPNmlRmwLcN2czp5bLadWLH9af1eoTfIbvjh5wc0nYWLDr8j
+	 kJ31RUSdzly4jfkLk74UuCov629tybLDck+VJTpiEv3V8cwVxlgPLtDoooHMg96kP7
+	 g+2uwyhv+a03TJml4FvMapGegQ7r3aVI0qvMB5P/4i7Qql3qUgPYf5Ylkve7ksdKRf
+	 tlwldy+xePVw7iBgZia2MlN+6YG3JiBTCTiKkJpT9u1zlY/oxSrhXMa3sh5k1P/OgR
+	 HncrS3x/nzInKJVkncYvF7ECZ/4Ta7nM61PXTcaT81LtKrTgJAmVfxp6AGI+HJdi8E
+	 878zWWzMfkwvtjpnn5nDtIuaEBoiLZdIo29kCkgRxSjQhbmDovNyeCCRq2hOVr5QLm
+	 f/Mefpuu106YHOvLW6zBSJey86JJtH1pRsxRVGn0NP6UWms1rtIjLa8Rx4v2scZG8N
+	 022cYqSxUjnVfd/jVCkfxU/g=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 8914140E0268;
+	Wed,  9 Dec 2026 17:32:03 +0000 (UTC)
+Date: Wed, 9 Dec 2026 09:32:00 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Stefan Ghetu <stefan.ghetu@nxp.com>
+Cc: Tony Luck <tony.luck@intel.com>, linux-edac@vger.kernel.org,
+	Sherry Sun <sherry.sun@nxp.com>, Peng Fan <peng.fan@nxp.com>,
+	Frank Li <Frank.Li@nxp.com>, Ye Li <ye.li@nxp.com>,
+	LnxRevLi@nxp.com, imx@lists.linux.dev, stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] EDAC/layerscape: Allow building the driver for i.MX9
+Message-ID: <20261209173200.GBaxmQkPcqTr6djac5@fat_crate.local>
+References: <20261209150235.325472-1-stefan.ghetu@nxp.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -103,102 +82,55 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261209150235.325472-1-stefan.ghetu@nxp.com>
 
-The LRADC clock is acquired with a managed helper but enabled and
-disabled manually.
+On Wed, Dec 09, 2026 at 05:02:35PM +0200, Stefan Ghetu wrote:
+> From: Sherry Sun <sherry.sun@nxp.com>
+> 
+> Commit ddb8a8a022b9 ("EDAC/fsl_ddr: Add support for i.MX9 DDR
+> controller") added the "nxp,imx9-memory-controller" compatible to the
+> layerscape EDAC driver, but EDAC_LAYERSCAPE still depends only on
+> ARCH_LAYERSCAPE || SOC_LS1021A. A kernel configured for i.MX platforms
+> only (ARCH_MXC without ARCH_LAYERSCAPE) therefore cannot enable the
+> driver, even though it supports the i.MX9 DDR controller.
+> 
+> Add ARCH_MXC to the dependency list, as done for EDAC_SYNOPSYS and
+> FSL_IMX9_DDR_PMU.
+> 
+> Fixes: ddb8a8a022b9 ("EDAC/fsl_ddr: Add support for i.MX9 DDR controller")
+> Signed-off-by: Sherry Sun <sherry.sun@nxp.com>
+> Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+> ---
+> Changes in v2:
+> - Depend on ARCH_MXC instead of SOC_IMX9, to avoid COMPILE_TEST
+>   enabling EDAC_LAYERSCAPE alongside EDAC_MPC85XX on PowerPC and to
+>   not tie the driver to the tristate SOC_IMX9 option (Sashiko review)
+> - Add Fixes tag (Sashiko review)
+> 
+>  drivers/edac/Kconfig | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/edac/Kconfig b/drivers/edac/Kconfig
+> index 4c70729..82f90c8 100644
+> --- a/drivers/edac/Kconfig
+> +++ b/drivers/edac/Kconfig
+> @@ -322,7 +322,7 @@ config EDAC_MPC85XX
+>  
+>  config EDAC_LAYERSCAPE
+>  	tristate "Freescale Layerscape DDR"
+> -	depends on ARCH_LAYERSCAPE || SOC_LS1021A
+> +	depends on ARCH_LAYERSCAPE || SOC_LS1021A || ARCH_MXC
+>  	help
+>  	  Support for error detection and correction on Freescale memory
+>  	  controllers on Layerscape SoCs.
+> -- 
 
-Acquire the LRADC clock with devm_clk_get_enabled() instead of a bare
-devm_clk_get() followed by a manual clk_prepare_enable(), so it is
-prepared/enabled for the device lifetime and released on unbind.
+Applied, thanks.
 
-This conversion makes the code simpler.
-
-Suggested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Signed-off-by: Fabio Estevam <festevam@gmail.com>
----
-Changes since v6:
-- Rebased against 7.4-rc2
-
- drivers/mfd/mxs-lradc.c | 35 +++++++----------------------------
- 1 file changed, 7 insertions(+), 28 deletions(-)
-
-diff --git a/drivers/mfd/mxs-lradc.c b/drivers/mfd/mxs-lradc.c
-index aa55f88399ef..c3dd2d80e7f1 100644
---- a/drivers/mfd/mxs-lradc.c
-+++ b/drivers/mfd/mxs-lradc.c
-@@ -160,17 +160,10 @@ static int mxs_lradc_probe(struct platform_device *pdev)
- 	if (IS_ERR(lradc->base))
- 		return PTR_ERR(lradc->base);
- 
--	lradc->clk = devm_clk_get(&pdev->dev, NULL);
--	if (IS_ERR(lradc->clk)) {
--		dev_err(dev, "Failed to get the delay unit clock\n");
--		return PTR_ERR(lradc->clk);
--	}
--
--	ret = clk_prepare_enable(lradc->clk);
--	if (ret) {
--		dev_err(dev, "Failed to enable the delay unit clock\n");
--		return ret;
--	}
-+	lradc->clk = devm_clk_get_enabled(dev, NULL);
-+	if (IS_ERR(lradc->clk))
-+		return dev_err_probe(dev, PTR_ERR(lradc->clk),
-+				     "Failed to get and enable the delay unit clock\n");
- 
- 	ret = of_property_read_u32(node, "fsl,lradc-touchscreen-wires",
- 					 &ts_wires);
-@@ -193,8 +186,7 @@ static int mxs_lradc_probe(struct platform_device *pdev)
- 			dev_err(&pdev->dev,
- 				"Unsupported number of touchscreen wires (%d)\n"
- 				, ts_wires);
--			ret = -EINVAL;
--			goto err_clk;
-+			return -EINVAL;
- 		}
- 	} else {
- 		lradc->buffer_vchans = BUFFER_VCHANS_ALL;
-@@ -204,29 +196,17 @@ static int mxs_lradc_probe(struct platform_device *pdev)
- 
- 	ret = mxs_lradc_get_irqs(pdev, lradc, data);
- 	if (ret)
--		goto err_clk;
-+		return ret;
- 
- 	num_cells = lradc->touchscreen_wire ? ARRAY_SIZE(mxs_lradc_cells) : 1;
- 	ret = devm_mfd_add_devices(dev, PLATFORM_DEVID_NONE,
- 				   mxs_lradc_cells, num_cells, NULL, 0, NULL);
- 	if (ret) {
- 		dev_err(dev, "Failed to add subdevices\n");
--		goto err_clk;
-+		return ret;
- 	}
- 
- 	return 0;
--
--err_clk:
--	clk_disable_unprepare(lradc->clk);
--
--	return ret;
--}
--
--static void mxs_lradc_remove(struct platform_device *pdev)
--{
--	struct mxs_lradc *lradc = platform_get_drvdata(pdev);
--
--	clk_disable_unprepare(lradc->clk);
- }
- 
- static struct platform_driver mxs_lradc_driver = {
-@@ -235,7 +215,6 @@ static struct platform_driver mxs_lradc_driver = {
- 		.of_match_table = mxs_lradc_dt_ids,
- 	},
- 	.probe = mxs_lradc_probe,
--	.remove = mxs_lradc_remove,
- };
- module_platform_driver(mxs_lradc_driver);
- 
 -- 
-2.43.0
+Regards/Gruss,
+    Boris.
 
+https://people.kernel.org/tglx/notes-about-netiquette
