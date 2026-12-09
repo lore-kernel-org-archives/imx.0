@@ -1,63 +1,81 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796827404;
-	b=h2LhPc0XiIuKNRyA/jBWy9diXDwac6aDL6Y9bVoUEIifK/5+KtX2qVgNiuRwzv9MCitY
-	 lhArqPDk6G1XggBSwM79XHZPx46pLu/1xA23IcdKBaHAIJhZGenTAA9Gxk3F+/JuoNkal
-	 X4F6pXhcz5oiAf3GQEM2oA2N3PVfTtsL6FsXvwgP0cIvVEhqYurmFvh52IclyCG6cm8VW
-	 XenE64aWIrQHWAuOn3ZvdU67UKkg1vxGGw8pj1zANyUOojJDIU27hP1adRm32O625q+ST
-	 fnwgTDN4e5Hf5Maj0m1Tq7iwvbLL/MVBWFxoTXujsX6Z85gpl6v7LtN2aMrk+L8jVUQ==
+	t=1796827933;
+	b=Of++uxee32+bs+oYvYypLcE8dEhfMQZuVCL/WOS/yRaaJO5GVXqqYtC7joA/kMZVb/Xy
+	 gQFylUerUlS52VM+wNUxjN0FPogZund3hAZsRY/0ntla5CC4Kjxo1Vpb+R9H4n48YCo+u
+	 ilb1Mwu6TwQRKInB2uHXnJv5BAq7+BIAXmim100mbSHCT6Pdi7bPYksbOmka1E4mMI9O+
+	 aVGcxCRuNHcDhJZ0ggOzm99BnYNYMj+6ZDMeAQT7dbUboNizfYgc9ppmHIMqap5JiEVyK
+	 vsbPOzCkJ75lMNqfgKPnjblGKzxHIAGxAG/xHTBVL6Y+SxPs6nDjH3I4b83JemyDWmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796827404;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=NzCpcPmhgMd51nwaOGc20LrjvwYxb8hI98z5K8+oUJebKcI/hcjqpZB7ZxQIWubekcGk
-	 3jDCRKCFBs1Jh1nmgEtstJUVnPXHG0meVfynfX0MSj6ZpelujPQm4ktPi5/Ze19JFxsAm
-	 2eEAsqAyBELw/WRNyeJMjPm7RLiqOnkyK8KLbcXyT4nRNKYfmG2xPOvx9kP1sm2tlgC2r
-	 hnBTfWrCZzdM8f8LL582pt8tosfNzso2/7hTGrAVENK5Le5l+Lx71GAAvC/l+p3kI9q4n
-	 gr/hkr64LlxmaYL1jBvEmnGyKPe8m9oqtG6b+uctWs+msmjiaEpaacmYOVqIo0paPAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827933;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=7+PO6+0xJYQEfNp6tUH8WM8wz6runl3683apa07ZNKg=;
+	b=sXHciqzpoDR+1UQtkSqSjTU9U6ige49ghERYgssb55FXvVmVVNhn5Ukkz9i4lsh/lx2E
+	 0anpXzHQx7WTMk6P4Ez2RRo8mmuEKU33f7I5aoJK7SnpU6xY/6xodck79vt8HUvCI6J3e
+	 cgDdAEzwTfFuMFXUXwWKVs4AUkJLmtnfuvDizoTQN3y9/9u+GoHOuclbctlcVA8Ip9k59
+	 PlwOChmnjAfoOqB5/lGC68+1bt3McM0gHIg6dXYmBbFaR8nQMahk45x0BruoQtLIiVGV2
+	 r6WR78LXH0dY1hGrxR01LO/Drpzaxb3KsWHUdO90fRQC2/9Ct5tlXoQt8QJXzNUOhdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LOfMUQu/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtIr9hAu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4BCA606A31D;
-	Wed,  9 Dec 2026 14:43:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3C6E606A31D;
+	Wed,  9 Dec 2026 14:52:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LOfMUQu/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85F491F00936;
-	Wed,  9 Dec 2026 14:43:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtIr9hAu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DCB71F0092B;
+	Wed,  9 Dec 2026 14:52:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796827404;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LOfMUQu/L9tT5v5iz7DnXbD53+RyDWrJ2h007wjWfKMHzGaz06tTpxGoMP/kVXE2Y
-	 S5GsdDVEMBm7kDIMSSXFyjUFbZxuqM+SPSRbKfqxINzBFfJbuu2nd37yVe0Jc02CAG
-	 bdenIGv6AG0w3pH5Dr29wO5qsWmrNuJEajzyCg3ISJf2PqlecgJzemMw5csVjEdCNL
-	 9ca2mmS8wWvMLcfekkpQRZUAJWKxb55zCdrU2kHIBi/UcvewotniE/kjas0s1MlOsy
-	 ndq5CxNxXurHLvMIrwgQVEoo1rRzKwRBc1Z1A7G22YMZMbH+Da9tfsV4XNeHFZ03wM
-	 lPZ7bweS/QV9Q==
-From: netdev-bot+sinfo@kernel.org
-To: Stefan Ghetu <stefan.ghetu@nxp.com>
-Cc: Wei Fang <wei.fang@nxp.com>, Clark Wang <xiaoning.wang@nxp.com>,
- Richard Cochran <richardcochran@gmail.com>, netdev@vger.kernel.org,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Frank Li <Frank.Li@nxp.com>,
- LnxRevLi@nxp.com, imx@lists.linux.dev, stable@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: 
- Re: [PATCH net] ptp: netc: Clear TMR_OFF when reinitializing the timer
-Date: Wed, 09 Dec 2026 14:43:23 +0000
-Message-ID: <179682740300.3307.3066903831816940270@kernel.org>
-In-Reply-To: <20261209143615.312548-1-stefan.ghetu@nxp.com>
-References: <20261209143615.312548-1-stefan.ghetu@nxp.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	s=k20260515; t=1796827933;
+	bh=7+PO6+0xJYQEfNp6tUH8WM8wz6runl3683apa07ZNKg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dtIr9hAu0DD66zcJER+ioZdz6Au/+MBEv1ZMmpyA63OD12U7HoQ17AjfhWUq3eS+s
+	 5wCrHUjVXWiSP0UwAHeyXp5gv0OoIvyY4pi/31A/0alkubuefirdeAezt+iWlICvMK
+	 JG8cVlx8kjSd2QRIdCnrmK/+KrA1vXAj+C20IYH+tfATKE+ueKzRkGgkiKJVvTVyPj
+	 Z4MDAxMdaCgNs/igbLrJ4Hmg2Smir0oYNyMo8fUGCdheDPbUC9IOoYdqtuKEYKs1D8
+	 V1J8Dw7PNrPNqkqu8z3hZuA0ha6WWIYs2Oq7LOZufjB9lOTXkLOCWM7WXdjOzu1HqJ
+	 CU2ZBAA3bh8aA==
+Date: Wed, 9 Dec 2026 15:52:05 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Ajay Neeli <ajay.neeli@amd.com>, 
+	Uwe =?utf-8?Q?Kleine-K=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>, Christian Marangi <ansuelsmth@gmail.com>, 
+	Josua Mayer <josua@solid-run.com>, Enrico Zanda <e.zanda1@gmail.com>, 
+	Abdurrahman Hussain <abdurrahman@nexthop.ai>, linux-i2c@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linuxppc-dev@lists.ozlabs.org, linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-mediatek@lists.infradead.org, imx@lists.linux.dev, openbmc@lists.ozlabs.org, 
+	linux-omap@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+	linux-samsung-soc@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
+	linux-stm32@st-md-mailman.stormreply.com, Codrin Ciubotariu <codrin.ciubotariu@microchip.com>, 
+	Nicolas Ferre <nicolas.ferre@microchip.com>, Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>, Michal Simek <michal.simek@amd.com>, 
+	Thomas Richard <thomas.richard@bootlin.com>, Jochen Friedrich <jochen@scram.de>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Nirujogi Pratap <pratap.nirujogi@amd.com>, Bin Du <bin.du@amd.com>, Paul Cercueil <paul@crapouillou.net>, 
+	Stefan Roese <sr@denx.de>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Frank Li <Frank.Li@nxp.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
+	Avi Fishman <avifishman70@gmail.com>, Tomer Maimon <tmaimon77@gmail.com>, 
+	Tali Perry <tali.perry1@gmail.com>, Patrick Venture <venture@google.com>, 
+	Nancy Yuen <yuenn@google.com>, Benjamin Fair <benjaminfair@google.com>, 
+	Peter Korsgaard <peter@korsgaard.com>, Andrew Lunn <andrew@lunn.ch>, 
+	Aaro Koskinen <aaro.koskinen@iki.fi>, Janusz Krzysztofik <jmkrzyszt@gmail.com>, 
+	Tony Lindgren <tony@atomide.com>, Andreas Kemnade <andreas@kemnade.info>, 
+	Kevin Hilman <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, Vignesh R <vigneshr@ti.com>, 
+	Heiko Stuebner <heiko@sntech.de>, Krzysztof Kozlowski <krzk@kernel.org>, 
+	Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>, 
+	Wolfram Sang <wsa+renesas@sang-engineering.com>, Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>, 
+	Alain Volmat <alain.volmat@foss.st.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+	Alexandre Torgue <alexandre.torgue@foss.st.com>, Ard Biesheuvel <ardb@kernel.org>
+Subject: Re: [PATCH v1 1/1] i2c: drivers: Use HZ_PER_MHZ and KHZ_PER_MHZ in
+ the drivers
+Message-ID: <axlq8ugoAQO7ti9C@zenone.zhora.eu>
+References: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -67,26 +85,22 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
 
-Hi!
+Hi Andy,
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+On Mon, Dec 07, 2026 at 06:46:35PM +0100, Andy Shevchenko wrote:
+> The drivers may use predefined constants where it is appropriate.
+> Some of them are already using these under slightly different names.
+> We will convert them later to use newly introduced defines.
+> 
+> While at it, replace the kernel.h with units.h.
+> 
+> Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+looks all good to me. Pushed in i2c/i2c.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
-
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Thanks,
+Andi
