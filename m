@@ -1,52 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=161.97.139.27
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796890646;
-	b=NwqQYVUsrBp50bCLqtDeNZX+NsmO/rZGhwU80idkKrK0luMVc6WxQ0JiExPDQh2aajNo
-	 CalwdoifOpGOHIJn5UIQ+/Xtj1IfVlHweJ1O8/dLE3ApiW74tQuj8UNjYirQLR7q00/HX
-	 jw3HybON32qomy98UzZc4uhcHZl8uh2c4QFas/OrVVARwzgUb9YyWCEk2sUGmqz9c9UaU
-	 mqXw7yqcxK5hxyD9mtotbeN349lAt89GeM1/g4qo8Mw9FR9oHjaeGicPaG0IIsuACF9YL
-	 wtV5JdOzpECPHH8G168XK9afcqf11wlQJyVe9XyFuJAZ3OpkCOnm2VrdfCX9ALih/iA==
+	t=1796891947;
+	b=IGdv0IpwPJYhC0KP6UXT6QZJbTcO+1iylez8uEQxO5w6O55TUrfB0hXY5zBF3UmGGcgQ
+	 GD8cqS044+6o5Sv8cok9rqtIIpy7AdWMxEb6sVsOk1Fw15shMbyGqm+031Y3kZz85bQZC
+	 RvrK1mszMj5p1eqW4CAmGsNu7/zl+ZuZpNNXwtreXIobBsgXft/DxGJ0AyWS7V3gEq675
+	 BYAhBSVNVQq3AQeC/zn460TXnf7MForZgcdfynY5EPOpS+J1afModt3Pg//c3Xw7fQ65G
+	 dMP3DvN4+k+TPelcu2USswklYSUtcFkbMhaEt7PggSFyp9lOV8qjm5J1hiTRKXSlqiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796890646;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=sODNELjE52KEJ6pcbmQuWi0OKFD+dFoEk4PPm+jaQkc=;
-	b=w9zfLMVXyqTTr7UZ3OuBLb4C59y5Qcm5QfFqS0lQ8uYEJF0wfNCOPcOITloam0VkW3/a
-	 iUqvR5ABYHcTUNqAvz806+lQc4n06l0sbcZ7Hk+NP0S/DqPGkUOSYfWf+P4fv3NL/zgyw
-	 9GMeLLdev79USwuCZCnf5T4UoVZkijWQAEUJcfhOezJg01X5xZU+yfTf0Vp3h47dxHOeu
-	 WpiHZkXWuF5ns7KGNe/YNBIgZG0mP/6nnbXcgKYl9g049vXvpzAE0ev08C5tXqnBroZkT
-	 oCYBpifKr9mcSNn9RRiEy3U3UyfDIG8Zi309MHfU0qhJOYmalg6HvmArFP0JWu0KTTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891947;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+TT25T6+lD6WsN7JfvcRWffKlPt4l0TPH1vaf50Jo00=;
+	b=2Cdgu+NdV144RjplEPaSFwalAZDFxopE40hYmqJ+sEKMgMgd38rCKQnpSV8VUwdZQQBf
+	 ifwqqUm1cfPPtcTPZbuThy4QFt3zKoFs76cZH68qKJ6HeIUrx0mGsj9SMd2OiBydgh6nP
+	 fkiEyYcsORm31EEFBy+yxUq3scl25I76aHKjfM26lica7Y+Je9rCtt6TIPmjRMwkmE0NN
+	 0K6gmSyIeMftwEjif7Az5LL/OOV8NbmRKHF24JcvQsN3PNe31qHhQz6ZDJowi+SmguQNl
+	 ZTFaq9J0E+ZJPJiF/2KUNY1hWVox8/JtUZOzl2BCRJkg0t9XMn/I09sIy4okwRovYWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nabladev.com;
-	spf=pass smtp.mailfrom=nabladev.com;
-	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=NIYBQa8D;
-	arc=none smtp.remote-ip=178.251.229.89
-Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=2yswVkHn;
+	arc=none smtp.remote-ip=161.97.139.27
+Received: from mail2.andi.de1.cc (vmd64148.contaboserver.net [161.97.139.27])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91C06606A31D
-	for <imx@lists.linux.dev>; Thu, 10 Dec 2026 08:17:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91C06606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFF92606A31A;
+	Thu, 10 Dec 2026 08:39:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFF92606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=NIYBQa8D
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B3C8F102047;
-	Thu, 10 Dec 2026 09:17:07 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1796890633;
-	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=sODNELjE52KEJ6pcbmQuWi0OKFD+dFoEk4PPm+jaQkc=;
-	b=NIYBQa8DUso27nzeRpeIZoHMvFfvlhpaS/4FraFEdxZmXQi89MmyeWizn4B+WXfo7Oj+Fg
-	g6rA133/8oItNqCO2V/QV696TrJIi28pdQeqCFriu/6B53frfZBbM++g/uTUrS3RWqHRNB
-	vWgQNtQ9Mc1yB0iO6D6YQ2zCCGwG9KjgQu5pIOLNrZ+ln7b/8QEKMXW2FVy1JX+JNmjykA
-	gp864esr4VimcqIdwNRqDKv7PUbdtRfIbFefW+e45plJA0cd3YSuwynauiTYNGPMa/DFL/
-	NQE29+gObea60lQiKbyAQHX00NtBzhkGrFNd8qizmMxf07Q2royzDS84BAd/xg==
-Message-ID: <199a1013-d8ae-4602-899b-78b8fd0a016c@nabladev.com>
-Date: Thu, 10 Dec 2026 08:31:11 +0100
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=2yswVkHn
+Received: from mail.andi.de1.cc ([2a02:c205:3004:2154::1])
+	by mail2.andi.de1.cc with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <andreas@kemnade.info>)
+	id 1xbZg8-00000004Ybs-1b0n;
+	Thu, 10 Dec 2026 09:39:04 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=+TT25T6+lD6WsN7JfvcRWffKlPt4l0TPH1vaf50Jo00=; t=1796891944; x=1798101544; 
+	b=2yswVkHnHfBeOKSO+S9oqUH1W9ZH039HbeqzriAIITxYoLl/y0pL8sWgxbcRTNt6loTdC14UYdu
+	miWkZ91iqT0Qlj0cATnQlzyhNDJEbtXPyjBDVrRCmoJ/PXMnS5x1Od1Psp/AlYkcnXHuO74FA8kUk
+	Z4TowKFQx+gcZ1Dm0eQafovzbZXlNitqggg+gMeVtQWYzkElBEaU902c88wV3D/VHrcGUckckA9Hk
+	wVpuJfI7I+FT9XuM6VAXUnkqzuOtuZftqLYOY7Ef1eOYFdHAxJAe1WfN4LCotb3E/5Jr+ZDQgtqmY
+	aydtm+JT4CA7Z4YzGOvIwDc4lRxH/XHVJXfA==;
+Date: Thu, 10 Dec 2026 09:38:46 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: sashiko-bot@kernel.org
+Cc: sashiko-reviews@lists.linux.dev, imx@lists.linux.dev,
+ devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
+ Frank.Li@kernel.org
+Subject: Re: [PATCH v3 2/5] ARM: imx: enable STOP-ON mode in idle if wakeup
+ requirements permit
+Message-ID: <20261210093846.6227ff4e@kemnade.info>
+In-Reply-To: <sashiko-outbox-259703@kernel.org>
+References: <20261209-imx6-idlestop-v3-0-802ae284208c@kemnade.info>
+	<20261209-imx6-idlestop-v3-2-802ae284208c@kemnade.info>
+	<sashiko-outbox-259703@kernel.org>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -56,35 +71,71 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH V3] ARM: dts: imx6ull-dhcom: Change eMMC pin configuration
-To: Christoph Niedermaier <cniedermaier@dh-electronics.com>,
- linux-arm-kernel@lists.infradead.org
-Cc: Pascal Zimmermann <pzimmermann@dh-electronics.com>,
- Conor Dooley <conor+dt@kernel.org>, Fabio Estevam <festevam@gmail.com>,
- Frank Li <Frank.Li@nxp.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Rob Herring <robh@kernel.org>, Sascha Hauer <s.hauer@pengutronix.de>,
- kernel@dh-electronics.com, devicetree@vger.kernel.org, imx@lists.linux.dev
-References: <20261207190501.19211-1-cniedermaier@dh-electronics.com>
-Content-Language: en-US
-From: Marek Vasut <marex@nabladev.com>
-In-Reply-To: <20261207190501.19211-1-cniedermaier@dh-electronics.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
 
-On 12/7/26 8:05 PM, Christoph Niedermaier wrote:
-> From: Pascal Zimmermann <pzimmermann@dh-electronics.com>
+On Wed, 09 Dec 2026 21:16:32 +0000
+sashiko-bot@kernel.org wrote:
+
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] ARM: imx: undisclosed CPUIDLE_FLAG_OFF and i.MX6SLL limit for
+>   STOP ON
+> - [Medium] ARM: imx: imx6sx_enter_wait() returns -EBUSY without WFI
+>   fallback
+> --
 > 
-> Tests have shown that, with the current pin configuration of the
-> eMMC (usdhc2 interface) read errors can occur with the Macronix
-> MX52LM04A11XVW eMMC chip. Tests conducted with all eMMC chip types
-> used in the DHCOM i.MX6ULL SoM showed that there were no issues
-> with the pin configuration currently used in the U-Boot. That is
-> why this configuration is being adopted in Linux as well.
+> commit fbdefef46009e03369356dd0f8012adbee864487
+> Author: Andreas Kemnade <andreas@kemnade.info>
 > 
-> Fixes: 611b6c891e40 ("ARM: dts: imx6ull-dhcom: Add DH electronics DHCOM i.MX6ULL SoM and PDK2 board")
-> Signed-off-by: Pascal Zimmermann <pzimmermann@dh-electronics.com>
-> Co-developed-by: Christoph Niedermaier <cniedermaier@dh-electronics.com>
-> Signed-off-by: Christoph Niedermaier <cniedermaier@dh-electronics.com>
-Reviewed-by: Marek Vasut <marex@nabladev.com>
+> ARM: imx: enable STOP-ON mode in idle if wakeup requirements permit
+> 
+> This commit adds a STOP ON cpuidle state to imx6sx_cpuidle_driver for
+> i.MX6SLL that enters STOP_POWER_ON when no PLL-dependent peripheral
+> clocks are active, and falls back to shallower enabled states otherwise.
+> 
+> > diff --git a/arch/arm/mach-imx/cpuidle-imx6sx.c b/arch/arm/mach-imx/cpuidle-imx6sx.c
+> > index 83c5cbd3748e1..ce09452c2ca56 100644
+> > --- a/arch/arm/mach-imx/cpuidle-imx6sx.c
+> > +++ b/arch/arm/mach-imx/cpuidle-imx6sx.c
+> > @@ -33,13 +33,38 @@ static int imx6sx_idle_finish(unsigned long val)
+> >  static __cpuidle int imx6sx_enter_wait(struct cpuidle_device *dev,
+> >  				       struct cpuidle_driver *drv, int index)
+> >  {
+> > -	imx6_set_lpm(WAIT_UNCLOCKED);
+> > +	int ret;
+> > +
+> > +	if (index == 3) {
+> > +		if (imx6sll_check_pll_are_used()) {
+> > +			for (index--; index >= 0; index--)
+> > +				if (!dev->states_usage[index].disable) {
+> > +					if (!(drv->states[index].flags & CPUIDLE_FLAG_RCU_IDLE))
+> > +						ct_cpuidle_enter();
+> > +
+> > +					ret = drv->states[index].enter(dev, drv, index);
+> > +
+> > +					if (!(drv->states[index].flags & CPUIDLE_FLAG_RCU_IDLE))
+> > +						ct_cpuidle_exit();
+> > +
+> > +					return ret;
+> > +			}
+> > +
+> > +			return -EBUSY;
+> > +		}  
+> 
+> [Severity: Medium]
+> Can returning -EBUSY here cause do_idle() to busy-spin at 100% CPU?
+> 
+> If states 0 through 2 are disabled via sysfs while state 3 is enabled and
+> a PLL-backed clock is active, the governor keeps selecting state 3.
+> cpuidle_enter_state() records the rejection without idling,
+> cpuidle_reflect() ignores negative returns, and do_idle() loops without WFI.
+> 
+> Falling back to drv->safe_state_index (state 0) instead of returning -EBUSY
+> would avoid the busy-wait.
+> 
+If state 0 is disabled, why should a fallback to that be ok? I think it is the
+intended behaviour to do some busy-waiting then.
+
+Regards,
+Andreas
