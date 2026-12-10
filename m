@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.50
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.68
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796871240;
-	b=Ko3uv/A7gWrRTmFhdRhTY/Vxgf/xomYgfbb9vc4+COgJciz+5dGMmiT2JGKCdzYWAHN0
-	 CQjvhVGOtRZUjN5mGns5/Z0zu/8bMnBfMxa1XfUt0x6uIHwabXsEVnrs7huass4D9/HSL
-	 EIRqQU372hx1oQjn8QiJERO94Y4jsHa4bHxu+VDW7XuMsDurjBMgS61+3UmMKojRfdZfB
-	 vrzApMh7eZR/shYdDiu6K9bCAlKZesqN11uHAqHhlVQD/IrncCFdKRPGiLjEF8vRYawge
-	 xXTUXMrjf2wTlQLMiTGgj0hOAWehlyjdP5qo2K4hNBXKexMPbPfDUxBl9UrROxiXnEg==
+	t=1796871627;
+	b=ZpE6nMur83AveWKKX8C3dWhM8pEfC1vkOlU3rrFaGoBWHi7p8mer+H0qx4X19fnr8PCX
+	 a0GSsUcMF3Y+ZBNL+4XND4EvJ+YP5fvgrNAkCNi/yFoA7y+7Urw/1j5o3wwMAtPe2anbG
+	 XFE93gHmynkansppeMzhoxhtrj9/KR2e40U1pBSAYe93MVadorp4RiwLhH5mqqRyi3lPA
+	 3gah6Gjme0vvtBuFDM0hVeinV2fvtA+rE4H7lXVv3rX4Xl9ArYFMpbbSKt73md98BCMwr
+	 FhPSHcTHM8F27y1CaC1cBUFYw9cxZulH0iCYQ9dDlPVg6UvJKBWi7KvEUgQ+ukeX5Pg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796871240;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796871627;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:Content-Type:Content-Disposition:
 	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
@@ -24,53 +24,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Pk3XluSe/TBzLvhW9PGOLj7HFs5ALmT6vN9CAl2JyaE=;
-	b=TkV3eptAFSZPpXS+UgfsCkvxS8hXrbn84DQcoCuaOy63Xb8bo6lnZxxYWMi0K6oK1iUY
-	 Zje5KtRg466lKpf5ldOX4/ngkKYq5kSZtE+dJnUHQVHPJFa12aBbTJYhfCbisKM88Et8q
-	 j7s9cAiNzU3tQl7tB7CsiV9kHuji0xOl/qhgKnq7I7eykn2vqtpn2tMwUcTCqXFhPdBfQ
-	 rihqJ1nb5lBW48XQ7eVLpDtKSVDYyaZE7ElLQ1gDLV5efmIVmUEd07+tftfh10h1XSP0M
-	 QmEDxQtZ3if8gI1nYriJXqAszaAhibiIoDwjADD2wQbJjJVBLKBfZ00IfG9Uklh7fMw==
+	bh=T15cy9AIZYsN+VDRTP5cYoVFGrMPi5ck7HOh2NYNNro=;
+	b=XLfKq3aNQQsvHgXTRsgGSUoicdu3ECP9usHFQnAuQ3V7SsuH8gpe2cHNWsV30+pXQU0Q
+	 e268o5f7YKQoz8jrevwG50E5kJR7j9LVnuCpbszjLfsxNrQY+rwE0t9IFckcEbqfSkG2G
+	 +vNfd/ppwx84+tQDXWtB+ngtyEJ2wg6dIrNFrKpS5Q54PqEfZ4cHlqTBBeEVw1aMl6Qcn
+	 FchDAoGBjo3BNPkw0dg31AAn2SFRCFK6PoLopzZsyowIp5bITVrAdTgHmn7bobBG75Fwd
+	 zA32jvTS2VIVDuchKOGxtk1rmlrdPGzmr6PumiX+ziJ5z3vPFGfSmYIntWYfQtvQmfw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.nxp.com;
 	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=u+jZT0CI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.50
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012050.outbound.protection.outlook.com [52.101.66.50])
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=eAUyKA1l;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.68
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013068.outbound.protection.outlook.com [52.101.72.68])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0CED606A31D
-	for <imx@lists.linux.dev>; Thu, 10 Dec 2026 02:53:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0CED606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E72A2606A32D
+	for <imx@lists.linux.dev>; Thu, 10 Dec 2026 03:00:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E72A2606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=u+jZT0CI
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=eAUyKA1l
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=uD4QiU9q+ZPeNfv+5j72OuDwqB/w758n6GEh2nGFIsWFLxwLwA5l+g1Jwl0L+8r9jZeZFSG84lOr4yrdvthidwseNoljD8HtNYPb90N7D6fFLTpZa6KHjPkKvkTH4NIn0FK1i46WjtvrGhfENriI1tB/JRG3q3QTx188IO3Ds1TTVpvKNtZxVTge11WpPhXxViQai/riflr08rJTIq4P8QCiRpczK4x9tJtv4Vq/NZsNHFiPcELPGVeUpjYHrctBuyjA9zPp51hTzCMSk+Mnih3cU7VL72nzZPAcxTHly1eRko9OUVnMA5ZbppEVa1P0ugXd0Ert9gbcug7EmreKeA==
+ b=Ma+Lky+Z7w9opn0sR+tWvJ2NApXyNHs+SW7LPfrN/9DCac54phbFYHN+9dBEumeM1I9dge06ntOy/5ZLpwCRa+Yh5C33Oq2jGK9kPqTeYUbdl+jm1rVaTXPVLLRYXyDgq4pJIybOeRMGZGGNo8VfcVIdJjB84QizKnZqVZf0e+Dd/kFy44kSnCnh/KxEGAl20QsmoxFegcZ6BA5mub7liFFXvir4Lx38y1Rmke3bSha2zgLAQRMfszOIitLnG7SSNIoUW8cxzeb9Ix5TPM94bvlRMbeMiKdf+aOCPTi85n9DLquykBugU0PkZUK7V6dUdIIY2U3mA+8lLxVFkM0K2Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Pk3XluSe/TBzLvhW9PGOLj7HFs5ALmT6vN9CAl2JyaE=;
- b=prGNHkzwqKfMCKqe4J5P/zj5QECQnh6QJx72iy/wv9rs42Lrbho4AG4jHzN63sIv0j6EI1AwJBRa8E2716g4Pcws2kk2rQ1MJsP+OI5bEFIoynmbNkF58d15u4qxl0PiosEi9/UCB6iMbNHCGkBu003Nsea186h1eMF0tpX2V40hX7rFKxbTloGAKyzVYu9WVKz7Mf/bCczIkpjTQzraPl/CShI4Tlih0V488oM1JSNNdi3Vs9D7jQqzaauaxCefZ7iYBTCyoIGdD0ZO6iVN+5z3Y/PvT4uSkgMGVrbx3kzY3lk5YGAdG2MSzl1bmIcFgfmzleJQQL/+8Tcl57TmZA==
+ bh=T15cy9AIZYsN+VDRTP5cYoVFGrMPi5ck7HOh2NYNNro=;
+ b=uXELFgSCOT9tGgVxEhmKMTh9o6v/Wwg5UY83U4UcWH/zr+wM8e26J9cTvqcYIvrT78lD4nHTZegsdjujsZhdrVTazCUGICg2l9sQ66i0EjVWWyFIZFUUXcN7cNkySN6MEDdfog9iEcJT9yA9U1HlLb1YrvU5HJlrxEUGKwj39E/wa79YTMDI79DzP7BY/yUjtPIM2EwIdmTytwvBm2geYfopWuAXLvVjzmwkxVrSyZ7zEHepTJ1gMCOMt1B2N3mw7P3Lvukj3wndYCUHSKLtJC+P9dZ3M6DtmfoBb8qJjYNUApK4ex7bJZRnuEp6GoTaL65r+EcL/VnJ3iae8xMgUA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Pk3XluSe/TBzLvhW9PGOLj7HFs5ALmT6vN9CAl2JyaE=;
- b=u+jZT0CIck3ghyHjfLX32L9uCW8fvnuEuXbjVnThEOqUAh11QnWpKg5LyVKsTz99o6RxZ0OBe8fe+EMpXda43HTDlgIYiG2OzO0dHzOXv1GErv10h4tXZs3+Yll2OeSy5/T8MYu2/vmuL4CY3iFI/VbM5znre9uKG8J59MO72/p+hP3l1zPUR3QuxsmNnBtz17NsKUj7AuAi2bPJaNbfp2eqnc9NVa8YNXMJrePGq/CcAvKpjXhF+16g1Jfy1WxJsQzSaHjHbq6GSB4u3Ss+OUBBCvUNjXdbZMoPu0COyf/1r3uAyMJk5kBd0L0mhbRdTSkTYpmT7rQLsSQQMDE/Fg==
+ bh=T15cy9AIZYsN+VDRTP5cYoVFGrMPi5ck7HOh2NYNNro=;
+ b=eAUyKA1l56G9wCKJS7YIydw1IdOqPVB4rg70XMRyeNHoaPVMsy/TD4/pFmqgIPs1CRSqtueWdSR2zuLOsQFzSGZScEcizuOuisCEOw9/snLM2YEKuOnP1NcZXPgUM1s9419hPncbUQpz2uvKa2l2MUy/nS8U3pmiu6S1P2cabBh3Yz9ICkmoCMEvat0QuMOhHnFS22iC/OAlGZIJKjGluX97TBEaz4Woc29Uvz7WShH8XWp2KwRvebL9/vGC0DerSuJDaoJ5xOejicw8XbKuFNUs9u6WWf0OpsXcfi4jmCHW6mTKll+67BV1pXRwzMbSeVTdQVTLOW1Nqlm+hGp3Ew==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by PA4PR04MB7694.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 10 Dec
- 2026 02:53:55 +0000
+ by AM8PR04MB7892.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 10 Dec
+ 2026 03:00:23 +0000
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 02:53:55 +0000
-Date: Wed, 9 Dec 2026 20:53:45 -0600
+ 03:00:23 +0000
+Date: Wed, 9 Dec 2026 21:00:13 -0600
 From: Frank Li <Frank.li@oss.nxp.com>
 To: Andreas Kemnade <andreas@kemnade.info>
 Cc: Russell King <linux@armlinux.org.uk>, Frank Li <Frank.Li@nxp.com>,
@@ -85,16 +85,16 @@ Cc: Russell King <linux@armlinux.org.uk>, Frank Li <Frank.Li@nxp.com>,
 	linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev,
 	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
 	linux@yoavmoshe.com
-Subject: Re: [PATCH v3 4/5] timer-imx-gpt: Allow 32K clock to be used as a
- clock source
-Message-ID: <axoUOfm44WEhGAwr@SMW015318>
+Subject: Re: [PATCH v3 2/5] ARM: imx: enable STOP-ON mode in idle if wakeup
+ requirements permit
+Message-ID: <axoVvYc08aS-R_ak@SMW015318>
 References: <20261209-imx6-idlestop-v3-0-802ae284208c@kemnade.info>
- <20261209-imx6-idlestop-v3-4-802ae284208c@kemnade.info>
+ <20261209-imx6-idlestop-v3-2-802ae284208c@kemnade.info>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261209-imx6-idlestop-v3-4-802ae284208c@kemnade.info>
-X-ClientProxiedBy: CPH1EPF00000544.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:388::650) To MI3PR04MB12438.eurprd04.prod.outlook.com
+In-Reply-To: <20261209-imx6-idlestop-v3-2-802ae284208c@kemnade.info>
+X-ClientProxiedBy: CPH2EPF0000012B.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:388::605) To MI3PR04MB12438.eurprd04.prod.outlook.com
  (2603:10a6:290:76::14)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
@@ -105,168 +105,237 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PA4PR04MB7694:EE_
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AM8PR04MB7892:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: b142e8df-7269-4ad1-a1ee-7493c81d1808
-request-id: e64868c0-36d2-445d-6899-08df5668d456
-X-MS-Office365-Filtering-Correlation-Id: e64868c0-36d2-445d-6899-08df5668d456
+client-request-id: e46c9167-7dcd-4848-9546-a60647221456
+request-id: d181ec34-ef83-45a9-1379-08df5669bbf2
+X-MS-Office365-Filtering-Correlation-Id: d181ec34-ef83-45a9-1379-08df5669bbf2
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|366016|1800799024|23010399003|7416014|376014|4143699003|11063799006|261009223027099003|22082099003|18002099003|56012099006|261102123227099003|261022105027099003|261021123027099003|261021121427099003|261022075727099003|261028144727099003|261026140227099003|10067099003;
+	BCL:0;ARA:13230040|19092799006|23010399003|366016|376014|7416014|1800799024|56012099006|11063799006|4143699003|18002099003|22082099003|10067099003|261026140227099003|261026121527099003|261028144727099003|261021121427099003|261021123027099003|261009223027099003|261022105027099003|261102123227099003;
 X-Microsoft-Antispam-Message-Info:
-	YVjpYhAbhgUQbFNeq1k+w73BiYWchjGQAoFbiZ/7wwodmbPR1KdkCbu19Qjf+sT2jlslJN8ZDgM9gqtVzTZnr+XFDjeza3bYw5AIrA7Lf5XNMy5v5s1iMib0Nk7QAMpB1E1DgdcyM3p9gJsc9xIoz7pliZtcgphrxbbtX0ll1P4ayG29fcpr5kVTWSODhD8xrTdbWr85B/Ok/sX9PApInYsJjzauua/L3L5lFCm6akqYxUaaHbKvwY5GehTxx1LPGImTHiqdhrCMuOSBNx/QhkIAY3YUBqBQAF/Nbd/AKTOyPXHtQjnDsFH8JrUIzciKG4BWj0jXTjpJnb4Onm1MM4W4NjK+lF3q734JU8PmU4tLc2vSSrz1StS0G1zrJJDvP9Sj03wdyCzipuK6hhiMcwrDEbsZO2iPjQxicBajOphQMT6Ja2y6Z17/bR/gI8GDVX6e4I/sE15yePYygJqnccKt0IYPaCC7Z1Q1bvmFL4K0sBwQ/4lvgm6TDzguWlCZAESrFhvipQlSKqhqDmMWgo0zlEzfbMm1GcFENVh0JerW7+kuDFHsG9SZO+YDzLmCMXeUaQs5hi7aH4ylkv3ZhGUpghY9bne7y3kTYeqyjkxHE4sGP6iIlKpE5e+vfVqr3KVxV1+QrEa5ji7boff5Ej5b5KvXksYu32PStVrqIDE=
+	bH8U2ootavSyoHwR0LaOJ5XljyduocCVbxXtOODg1zAQ16kbiDMPu1wApJbG/hFW+0Lzew4daLNTCqHB+7CvARVsc2FcLygzab7Dy8/ND3ewZ314RgQTwPCAl4Amn7HsRRq41euxmnmyWZxL7va8nJ7cKCWiBGmtcWfmg8P5leDKjMO6yZDimK1tpzatCOn2bBOXG7wAA8z7b/1H+w/keqhsVxzaAHTkVTaOEKrqQxnaTHghYVoDJRB2N0l5b0e/QyEQo+5ZsKINIOQYTzSby0SxQEei0JfLmkbKT6ja3JiFhYimR8vIbFLYe96PTL56iqF2Kg5tBvhnlI75iYrlzqJkh8ynPYI+Tpx2vQvEvq2GDYRdvJW6Giel1jZLGUe6fYU438d+CEZ3KCAYTsOGa5Zg7CHYTjGPUEjiFF7o/L9TaJxuobL1cvKSfu7qsRE6n2ikSKkIKEO0N2ffMIu9jDxlYy5zqEScBrQmhLyFam5xXXNK9PmLc4ejFCOrunNyjsPpJGcaNApEUN6jXQNYIcvdYn9rZciwCSbnHpbl6FkyepFLxAT8qi4DQIhTFm5liTHrRXJY1m/aUvEZvb8SqhKYn+HnNcOO4Ir7VUsf4OGOgNLUlkhTwozVg1AYBRS2qwUtg4Y/M+8RC22kDuVQtl4FpnWUqscPsi1om6+2usA=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(1800799024)(23010399003)(7416014)(376014)(4143699003)(11063799006)(261009223027099003)(22082099003)(18002099003)(56012099006)(261102123227099003)(261022105027099003)(261021123027099003)(261021121427099003)(261022075727099003)(261028144727099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(366016)(376014)(7416014)(1800799024)(56012099006)(11063799006)(4143699003)(18002099003)(22082099003)(10067099003)(261026140227099003)(261026121527099003)(261028144727099003)(261021121427099003)(261021123027099003)(261009223027099003)(261022105027099003)(261102123227099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?qYJ6nUoR1sseiE/Sh8ZKVR/ZNX25IvUwZlcPIj4opGnpgKA2HWg/EFaz7YgY?=
- =?us-ascii?Q?nu4m3YijWI7o4+5v/uvwmm7ssa84kyvaJ426hOO578Uyxx4TvE/a6XM+yuWv?=
- =?us-ascii?Q?ukIPlNPptI9mIZFJ93K7sryTEPWNXn+u87PIqHHk6HvcsGGb4wZbt7OMNLVQ?=
- =?us-ascii?Q?Xue61QmE3eig8cY7svpez5X2FWjg0jKrhWQ1D3KYQ4h0siPtNMl7kQ7C7/rS?=
- =?us-ascii?Q?y3ZiYLcX6cCKXSka4yW/DjAh3iepOskiksguac6xpjVaiewIOHCUIbcF8wx5?=
- =?us-ascii?Q?kFDWbQFBU3DQFnLcABEcS4IpzigwN3BdCRmIHtSC3c9T/arcoDdJYOI4sRsB?=
- =?us-ascii?Q?x7yoiOZa8wYZZtRlBZLh7C53cD9yj4ih4G/VenjTNJ5W1j5XjQe8BKeLv4tk?=
- =?us-ascii?Q?/+I2Aga83OSyXriC5yXUQ2Q94MY0aacvOKS51XRauxXTauvDQuNDXQnoPTl6?=
- =?us-ascii?Q?EhzRTG6N7zYu5RJ/lYRhXHNUW+dQkFiOKGG09FooiZ6BuXRuhv/F48eN4JN1?=
- =?us-ascii?Q?jTKDHLTLcO4VDkLVKbR4PzWSfuJssL/lPvULcS3/jpsJBoiRZufeaxOTD+ne?=
- =?us-ascii?Q?mVlsezu4RQHYZA1ehSuYnPeEDRJYlH0sSYxVh05sJ7mkmZICfASAxll70pdn?=
- =?us-ascii?Q?pSM+THG78Z60S0yUoEI+cPUZrrP8ljp1ly/PzBFsSjevAoaArPu7HJBodvnZ?=
- =?us-ascii?Q?p604VY6ZJQ/wSz9gTIZ5JKZBVZO9W0xY4hmSzDo/CBApJfXM0EsK7G7RXKSl?=
- =?us-ascii?Q?7sLBHwzPIDIYYEsBOatcdPaCm5A/4Pe+vzxwXX76lWAEy0zINACUOM/LlSog?=
- =?us-ascii?Q?5I2AGYtGHwg4rYT4W05X9ZluQIZbeduEGDt4mXqD9ixhbQikqvdYd5eqyF9F?=
- =?us-ascii?Q?5+na9mRkY8Au/+JsON8GqPPDo1qaZ/muddG8MmNv7LbNCxmPnNyZWyt/BTNv?=
- =?us-ascii?Q?luqP+hEaVuNzwTViMLVBkGg9VWVzbFsHsTlRYWKJf8P3eg8KIijZRdOzbAOv?=
- =?us-ascii?Q?Auz+bOeYVZw/jvvSJbP02vOH84M6tket6rH044hoozG76gYXMH5t8w/gJRcN?=
- =?us-ascii?Q?d6+Uj01uFnoxvJenmDVpcNmvOkiRkk/3PrJ3XfY5XA+Sin8tCZrxPVtaP7ov?=
- =?us-ascii?Q?fZD7an53FH2d7BJowylv+ld3mkri21y8TPkCiyYTD+/zgT9DbBt1cdsxjcnN?=
- =?us-ascii?Q?eB5yeyETP8Kpsb3dhpqRfAlj35ZhieYUnNmh3Ym2bfPquyiRDvRcrh8+MSWv?=
- =?us-ascii?Q?gy3F1F9Dbcvniy5OFsNFPylDSxz1NF9NgRDyr7XAFmseAo0Ri4EISNijHN35?=
- =?us-ascii?Q?xpou/ec3UYNQc8xWlqR+fDSqwpqMopIDpwIYlZTxUMhV5LV1OIBogOBThRnT?=
- =?us-ascii?Q?RhzdYxkVQ8BoZdDWfiCIDldOZUiQ+mNJXvzCL4khCjYwg2+yhYqjZWSw8FOG?=
- =?us-ascii?Q?If2Au6ZNhUekpKjuY6xfTpvNIVBhftoAx/8Y+glRcLvEynp3ZOQ7JSC1m2is?=
- =?us-ascii?Q?PzLlSaxC+r5+dv6rBLatzT7VAmYMSSrUCnHjAA9yT81i05Jo22eixvuUg0Ng?=
- =?us-ascii?Q?ougnOtjiFmtyOFYbsvOdOGO8ssRFj5t8fyh9y4A63QSom10uVA7iasPw0a6g?=
- =?us-ascii?Q?PAdxNzVTog+SEeo5GvpSCybApBFH1PINiCqZtSRJ4wX0IcY296DkikU26Xjh?=
- =?us-ascii?Q?YkKljejxHVF20sVITF0ChImoErIF+I/47o80OR8/a/GXwylbwiHL9zR8KfrZ?=
- =?us-ascii?Q?YVIE3NZX7+8nkh/OgBD/dEBUr/s+/n//fL/bPGVMiHOfrlgrnRAP?=
+	=?us-ascii?Q?MwS7UR2x5RXweRLoxiyu6m5CmRqb6sPgUTM7cUZBML54VVzjhmqqIahIexoY?=
+ =?us-ascii?Q?17vty+p5+t+/gTDHodV3sqcDccZB1Rce2sTKYHj8frUaISZqSKd/WuDJc7zh?=
+ =?us-ascii?Q?fvDm2oJxhMmGP9y+YogES5lM5N5A7JsIW8QSXYWlsKDibKogysh12Ol8+EL2?=
+ =?us-ascii?Q?+BofG9vIE5U8ftK1loo/6tHME2fSOADElGaufI/rL0a+QkY5W1YkXQ4KceVA?=
+ =?us-ascii?Q?oidTdO/uI+qKmrzkVckWKWcUS3DrfW+Ou4aL5mdWzRAQbqo8udgpDtXz7ymo?=
+ =?us-ascii?Q?7xzXJqLyNv0vOmS9bVmwKDREXcbDS928q4iRVPKgwCjBKMdu2cTwC8Oa6HKq?=
+ =?us-ascii?Q?CKFs669MM9BciIFCppt3ONlq6DcqEsVsZUCPtVAhbwXwkmUglx66T18BRKeP?=
+ =?us-ascii?Q?psyzqfhTrbkit2Nv+LM1bqdUdUDyFC4LpPcbsgJy+O0uXMCwlQhTQ2K7g2/J?=
+ =?us-ascii?Q?ylfiuSRqGPg/TeVaZHsugHlgaQvuZuJl1xLAPQyuodgEb6W/se4FUft/D9JL?=
+ =?us-ascii?Q?OWIGa4UFgC3MhKqT/Dlq8PuhjaEhXH1ZD0Q74cepOkQM8xZ5rNBRWu9PZ/9h?=
+ =?us-ascii?Q?/HYI1zisEZv20xTpqeIQzaq1ClCTYnBhr+0euims9B7Aehb/vYqQ88xGYWmD?=
+ =?us-ascii?Q?5v/HBUR357ui/Fx4howUDXAz077Yazd922UD8WGEdwB1z5sYEuZGAcEVPsLy?=
+ =?us-ascii?Q?pAx9aQ+GDpU99OUVGjlqRNG+ibIH/9mHEcibTtRZ3p0b778NC628b650DDU4?=
+ =?us-ascii?Q?BQb31riKUkVVZk4gFx3j6NVC7/Kq6X6ckHKfPvaVM28EyK9RluV5jX1/0tfm?=
+ =?us-ascii?Q?JhqHtmipgyeyIwbEU66waZglp81pxRw9TSAU9fZQVxgSOj03ZBdaF9KzlR4q?=
+ =?us-ascii?Q?/T46KaQg9co54DxPtA0qcEdmJD0nXOtHt5f3wV6d0KYA3NX6pt1lrS7TFEU+?=
+ =?us-ascii?Q?ZpPvmea81rjrkcpJBeAr4NDKcOtvVnN4jZx4bAELumS6W9UQHJLg3MerHFRO?=
+ =?us-ascii?Q?BuKDJ9UCgrsk+DzaDsNskXUqN23sx4udsgGkUMpNqgTF92PP5OG1yfsAhi9u?=
+ =?us-ascii?Q?probsai7S0fg9E6pG2m+mTydvDR+MHOhSmmE8KszAU1X8An6etnzO+FG9hki?=
+ =?us-ascii?Q?X3JYnx0wteMxegODB+1BemVGUP0dmBpa3beOFrPtRiRw/fPAEoqYxbbvai3q?=
+ =?us-ascii?Q?bJAd2o4sQxBxz53nVHxPyIVyNyvaV35ZFQBVx5vUxKfTmKt9r3nZNM4LOVzR?=
+ =?us-ascii?Q?npAU0xwYpMjMGo07jrN6YUZOBDDp6V/PeZe2vpea1c8SyYDfL0YXBtGTA75B?=
+ =?us-ascii?Q?ZvTMWXubTbM17dswcdYrFRJVHpkHXZhwe1A7gFSC1x1Y9aW1WMSvc73EI3pv?=
+ =?us-ascii?Q?y1imyB8kSm6+BXi1TmkH9f0aaifdJeoFHjvjfqwcWBo2ZiPkULSHq+GfQ1cs?=
+ =?us-ascii?Q?KrW8dTjf9O1aFOjh8TeZ4qqsODRuVBBXZXuC2lT1M6sq7lFd269MBpCPd5FJ?=
+ =?us-ascii?Q?d18EeDAa7CRlzaMd1owJoGHqfRJYU2aURrsiLUIFME5TFj/121Oa61o240ol?=
+ =?us-ascii?Q?YXsP6A2mKi3pgCuZwtIkhWxSVUoFBJBljyXI/IUOkabQglp99I5stS5je4Af?=
+ =?us-ascii?Q?SKIAOSkKq8PTLmT8NCKhXg+bUAgeZ+xk4wI8R4ygp+/tXuwNV6T+2w/NBwUI?=
+ =?us-ascii?Q?QUWmCAwLdQ3PwAyfAyZGQ/Zffl7cCyUjO8fRlsgwJ0rUl96673Zz2tE5AFkh?=
+ =?us-ascii?Q?8GzQ8YpLYdKm2Uayf6HQHmBeUB0hew5TLefad0o4Ufr1RipCj7Cn?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e64868c0-36d2-445d-6899-08df5668d456
+X-MS-Exchange-CrossTenant-Network-Message-Id: d181ec34-ef83-45a9-1379-08df5669bbf2
 X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 02:53:55.1321
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 03:00:23.7240
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: HzUP1Wkcilgq8DWFG0HN52uMdKRm3RgzauDvHWirjb3Pz2XXVl6cWpINR1yqx/ayR/nYV5xO4NegsLgqJ+CQ+64Pc9gHAEhzscjsP1jeFKSwH0wNSvZaX4bG4P8Xser1
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA4PR04MB7694
+X-MS-Exchange-CrossTenant-UserPrincipalName: 3IKPwQ7XpJ9J9pSyEnymsmpGAMm7vciLtyiU9nbclYr1PSEarPFYUI+jOUf3Sp4wLxmtEy7LUPi5mzgv4W8YHxQZoTZtvnK0zsPlWaCXyEw43EDX7EAfewJlCoSD9U0C
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM8PR04MB7892
 
-On Wed, Dec 09, 2026 at 09:53:50PM +0100, Andreas Kemnade wrote:
-> To avoid depending on PLL infrastructure for timekeeping, prepare for
-> using the 32K clock by configuring the clock source accordingly.
+On Wed, Dec 09, 2026 at 09:53:48PM +0100, Andreas Kemnade wrote:
+> Since there are situations when only wakeup from some GPIO IRQs is
+> required (besides the timekeeping infrastructure which can be fed by
+> an always on 32K clock), add another idle state to allow power-hungry
+> PLLs to be turned off in that condition.
+
+Add empty line between paragraph
+
+> Since some clocks are not turned off by RPM and
+> implementing it seems not feasible, keep a list of clocks to be ignored.
+> This includes clocks marked as CLK_IS_CRITICAL (romclk, aips_tzX clocks).
+>
+> Collecting references to every clock feels a bit too much, so just list
+> the bits with comments.
+>
+> To avoid spurios thermal misreadings, disable the new state when thermal
+> might be on, until these misreadings are sorted out.
+
+Add description about don't cause regression and option-in for this
+advance feature.
+
 >
 > Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
 > ---
->  drivers/clocksource/timer-imx-gpt.c | 31 ++++++++++++++++++++++++++-----
->  1 file changed, 26 insertions(+), 5 deletions(-)
+>  arch/arm/mach-imx/common.h         |  1 +
+>  arch/arm/mach-imx/cpuidle-imx6sx.c | 48 ++++++++++++++++++++++++++++++++++++--
+>  arch/arm/mach-imx/pm-imx6.c        | 31 ++++++++++++++++++++++++
+>  3 files changed, 78 insertions(+), 2 deletions(-)
 >
-> diff --git a/drivers/clocksource/timer-imx-gpt.c b/drivers/clocksource/timer-imx-gpt.c
-> index 9637bc3551eb3..c0629e87cba5b 100644
-> --- a/drivers/clocksource/timer-imx-gpt.c
-> +++ b/drivers/clocksource/timer-imx-gpt.c
-> @@ -31,6 +31,11 @@ enum imx_gpt_type {
->  	GPT_TYPE_IMX6DL,	/* i.MX6DL/SX/SL */
->  };
->
-> +enum imx_gpt_clksrc {
-> +	GPT_SRC_PER,
-> +	GPT_SRC_32K
-> +};
-> +
->  /* defines common for all i.MX */
->  #define MXC_TCTL		0x00
->  #define MXC_TCTL_TEN		(1 << 0) /* Enable module */
-> @@ -50,8 +55,10 @@ enum imx_gpt_type {
->
->  /* MX31, MX35, MX25, MX5, MX6 */
->  #define V2_TCTL_WAITEN		(1 << 3) /* Wait enable mode */
-> +#define V2_TCTL_STOPEN		(1 << 5) /* Stop enable mode */
->  #define V2_TCTL_CLK_IPG		(1 << 6)
->  #define V2_TCTL_CLK_PER		(2 << 6)
-> +#define V2_TCTL_CLK_32K		(4 << 6)
->  #define V2_TCTL_CLK_OSC_DIV8	(5 << 6)
->  #define V2_TCTL_FRR		(1 << 9)
->  #define V2_TCTL_24MEN		(1 << 10)
-> @@ -71,6 +78,7 @@ struct imx_timer {
->  	struct clk *clk_per;
->  	struct clk *clk_ipg;
->  	const struct imx_gpt_data *gpt;
-> +	enum imx_gpt_clksrc clksrc;
->  	struct clock_event_device ced;
->  };
->
-> @@ -272,6 +280,7 @@ static int __init mxc_clockevent_init(struct imx_timer *imxtm)
->  {
->  	struct clock_event_device *ced = &imxtm->ced;
->  	int ret;
-> +	unsigned long rate = clk_get_rate(imxtm->clk_per);
->
->  	ced->name = "mxc_timer1";
->  	ced->features = CLOCK_EVT_FEAT_ONESHOT | CLOCK_EVT_FEAT_DYNIRQ;
-> @@ -288,8 +297,7 @@ static int __init mxc_clockevent_init(struct imx_timer *imxtm)
->  	if (ret)
->  		return ret;
->
-> -	clockevents_config_and_register(ced, clk_get_rate(imxtm->clk_per),
-> -					0xff, 0xfffffffe);
-> +	clockevents_config_and_register(ced, rate, rate < 1000000 ? 3 : 0xff, 0xfffffffe);
->
->  	return 0;
->  }
-> @@ -320,14 +328,19 @@ static void imx6dl_gpt_setup_tctl(struct imx_timer *imxtm)
->  	u32 tctl_val;
->
->  	tctl_val = V2_TCTL_FRR | V2_TCTL_WAITEN | MXC_TCTL_TEN;
-> -	if (clk_get_rate(imxtm->clk_per) == V2_TIMER_RATE_OSC_DIV8) {
-> +	if (clk_get_rate(imxtm->clk_per) == V2_TIMER_RATE_OSC_DIV8)  {
->  		tctl_val |= V2_TCTL_CLK_OSC_DIV8;
->  		/* 24 / 8 = 3 MHz */
->  		writel_relaxed(7 << V2_TPRER_PRE24M, imxtm->base + MXC_TPRER);
->  		tctl_val |= V2_TCTL_24MEN;
-> -	} else {
-> +	} else if (imxtm->clksrc == GPT_SRC_32K)
+> diff --git a/arch/arm/mach-imx/common.h b/arch/arm/mach-imx/common.h
+> index d7ecaa822adbd..7804cf5d83922 100644
+> --- a/arch/arm/mach-imx/common.h
+> +++ b/arch/arm/mach-imx/common.h
+> @@ -35,6 +35,7 @@ void imx_gpc_set_arm_power_down_timing(u32 sw2iso, u32 sw);
+>  void imx25_pm_init(void);
+>  void imx27_pm_init(void);
+>  void imx5_pmu_init(void);
+> +bool imx6sll_check_pll_are_used(void);
 
-Need { } for "else if" above if have {}
+can move this function implement ahead to avoid forware declear
 
 Frank
 
-> +		/*
-> +		 * if powered by that always on clock, it is feasible to let
-> +		 * it run in stop mode, too, allowing lower idle states
-> +		 */
-> +		tctl_val |= V2_TCTL_CLK_32K | V2_TCTL_STOPEN;
-> +	else
->  		tctl_val |= V2_TCTL_CLK_PER;
-> -	}
 >
->  	writel_relaxed(tctl_val, imxtm->base + MXC_TCTL);
->  }
-> @@ -457,6 +470,14 @@ static int __init mxc_timer_init_dt(struct device_node *np,  enum imx_gpt_type t
->  	if (IS_ERR(imxtm->clk_per))
->  		imxtm->clk_per = of_clk_get_by_name(np, "per");
->
-> +	if (!IS_ERR(imxtm->clk_per)) {
-> +		imxtm->clksrc = GPT_SRC_PER;
-> +	} else {
-> +		imxtm->clk_per = of_clk_get_by_name(np, "32k");
-> +		if (!IS_ERR(imxtm->clk_per))
-> +			imxtm->clksrc = GPT_SRC_32K;
-> +	}
+>  enum mxc_cpu_pwr_mode {
+>  	WAIT_CLOCKED,		/* wfi only */
+> diff --git a/arch/arm/mach-imx/cpuidle-imx6sx.c b/arch/arm/mach-imx/cpuidle-imx6sx.c
+> index 83c5cbd3748e1..ce09452c2ca56 100644
+> --- a/arch/arm/mach-imx/cpuidle-imx6sx.c
+> +++ b/arch/arm/mach-imx/cpuidle-imx6sx.c
+> @@ -33,13 +33,38 @@ static int imx6sx_idle_finish(unsigned long val)
+>  static __cpuidle int imx6sx_enter_wait(struct cpuidle_device *dev,
+>  				       struct cpuidle_driver *drv, int index)
+>  {
+> -	imx6_set_lpm(WAIT_UNCLOCKED);
+> +	int ret;
 > +
->  	imxtm->type = type;
+> +	if (index == 3) {
+> +		if (imx6sll_check_pll_are_used()) {
+> +			for (index--; index >= 0; index--)
+> +				if (!dev->states_usage[index].disable) {
+> +					if (!(drv->states[index].flags & CPUIDLE_FLAG_RCU_IDLE))
+> +						ct_cpuidle_enter();
+> +
+> +					ret = drv->states[index].enter(dev, drv, index);
+> +
+> +					if (!(drv->states[index].flags & CPUIDLE_FLAG_RCU_IDLE))
+> +						ct_cpuidle_exit();
+> +
+> +					return ret;
+> +			}
+> +
+> +			return -EBUSY;
+> +		}
+> +
+> +		imx6_set_lpm(STOP_POWER_ON);
+> +	} else {
+> +		imx6_set_lpm(WAIT_UNCLOCKED);
+> +	}
 >
->  	ret = _mxc_timer_init(imxtm);
+>  	switch (index) {
+>  	case 1:
+>  		cpu_do_idle();
+>  		break;
+>  	case 2:
+> +		fallthrough;
+> +	case 3:
+>  		imx6_enable_rbc(true);
+>  		imx_gpc_set_arm_power_in_lpm(true);
+>  		imx_set_cpu_jump(0, v7_cpu_resume);
+> @@ -95,8 +120,20 @@ static struct cpuidle_driver imx6sx_cpuidle_driver = {
+>  			.name = "LOW-POWER-IDLE",
+>  			.desc = "ARM power off",
+>  		},
+> +		/* STOP ON */
+> +		{
+> +			/* times not measured, just hopefully safe values */
+> +			.exit_latency = 500,
+> +			.target_residency = 800,
+> +			.flags = CPUIDLE_FLAG_TIMER_STOP |
+> +				 CPUIDLE_FLAG_RCU_IDLE |
+> +				 CPUIDLE_FLAG_OFF,
+> +			.enter = imx6sx_enter_wait,
+> +			.name = "STOP ON",
+> +			.desc = "ARM power off + PLL off",
+> +		},
+>  	},
+> -	.state_count = 3,
+> +	.state_count = 4,
+>  	.safe_state_index = 0,
+>  };
+>
+> @@ -114,5 +151,12 @@ int __init imx6sx_cpuidle_init(void)
+>  	imx_gpc_set_arm_power_up_timing(cpu_is_imx6sx() ? 0xf : 0x2, 1);
+>  	imx_gpc_set_arm_power_down_timing(1, 1);
+>
+> +	/*
+> +	 * play safe for now and try to avoid spurios false thermal readouts
+> +	 * and unexpected actions on that
+> +	 */
+> +	if (!cpu_is_imx6sll() || IS_ENABLED(CONFIG_IMX_THERMAL))
+> +		imx6sx_cpuidle_driver.state_count--;
+> +
+>  	return cpuidle_register(&imx6sx_cpuidle_driver, NULL);
+>  }
+> diff --git a/arch/arm/mach-imx/pm-imx6.c b/arch/arm/mach-imx/pm-imx6.c
+> index 3c73e2cdb8ceb..d00c4c21eb229 100644
+> --- a/arch/arm/mach-imx/pm-imx6.c
+> +++ b/arch/arm/mach-imx/pm-imx6.c
+> @@ -64,6 +64,14 @@
+>  #define MX6Q_SUSPEND_OCRAM_SIZE		0x1000
+>  #define MX6_MAX_MMDC_IO_NUM		33
+>
+> +#define CCGR0 0x68
+> +#define CCGR1 0x6c
+> +#define CCGR2 0x70
+> +#define CCGR3 0x74
+> +#define CCGR4 0x78
+> +#define CCGR5 0x7c
+> +#define CCGR6 0x80
+> +
+>  static void __iomem *ccm_base __ro_after_init;
+>  static void __iomem *suspend_ocram_base __ro_after_init;
+>  static void (*imx6_suspend_in_ocram_fn)(void __iomem *ocram_vbase) __ro_after_init;
+> @@ -287,6 +295,29 @@ void imx6_enable_rbc(bool enable)
+>  	imx_gpc_restore_all();
+>  }
+>
+> +bool imx6sll_check_pll_are_used(void)
+> +{
+> +	/* check for any clock active which provides more than register access */
+> +
+> +				/* uart2 | dcp */
+> +	return readl_relaxed(ccm_base + CCGR0) & (BIT(29) | BIT(11)) ||
+> +				/* uart | gpt_serial | epit | ecspi */
+> +		readl_relaxed(ccm_base + CCGR1) & (BIT(25) | BIT(23) | BIT(15) | BIT(13) |
+> +						   BIT(11) | BIT(7) | BIT(5) | BIT(3) | BIT(1)) ||
+> +				/* pxp | lcd | i2c | csi */
+> +		readl_relaxed(ccm_base + CCGR2) & (BIT(31) | BIT(29) | BIT(11) | BIT(9) |
+> +						   BIT(7) | BIT(3)) ||
+> +				/* lcdif | epdc | uart5 */
+> +		readl_relaxed(ccm_base + CCGR3) & (BIT(11) | BIT(5) | BIT(3)) ||
+> +				/* pwm */
+> +		readl_relaxed(ccm_base + CCGR4) & (BIT(23) | BIT(21) | BIT(19) | BIT(17)) ||
+> +				/* uart1 | ssi | spdif | sdma */
+> +		readl_relaxed(ccm_base + CCGR5) & (BIT(25) | BIT(23) | BIT(21) |
+> +						   BIT(19) | BIT(15) | BIT(7)) ||
+> +				/* usdhc | usboh3 */
+> +		readl_relaxed(ccm_base + CCGR6) & (BIT(7) | BIT(5) | BIT(3) | BIT(1));
+> +}
+> +
+>  static void imx6q_enable_wb(bool enable)
+>  {
+>  	u32 val;
 >
 > --
 > 2.47.3
