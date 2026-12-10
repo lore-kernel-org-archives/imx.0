@@ -1,67 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=161.97.139.27
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796908630;
-	b=AyNb9hkh329tbhjMngLJdHf0CDWbU0XRKHva2fwJQf3jx+LxAp6Y8rGbqeeShL3iM7XW
-	 crriKVNIRLzuKlvQyvr4gSz77L/yoCNCC/4ONcnbRY76CS43hCoMVucb35K17+Hfmhwg9
-	 TTmda+vDPA1A7bBnC2jcgQBn34xFrzVw1ms51JoiJLUm9NAEXI6vF2ItCQvta1dBNQ80r
-	 JMzNB2AZJK5CRj/V5m2dUEyr8saPIxZDxV2UT868QS+f9VrC0FaJdas9ozSPEIU6oZ2Bq
-	 8Y0buQEd1xAni0bw1MWnjHfWGyx/0YPY1BKQIRXq0nbDdXOv15JXnDkWi4MjalOR+UA==
+	t=1796909659;
+	b=hP+Z5rxbTzGs1vg6q5UPaFt92UiIDEEHMqt5niIowo7mFTQXNcxALNGrDRSltJTqXR+M
+	 4Z0GbDHxSgNGqVMOT5ZxsxhTXg7oQBRRt0G/I7FxsgYRzz3HaZJAoD8g3qmSLabW70l8H
+	 4iCzgwmJDAT5ROBYCc0Snlb9eCn3iuP3inpIHhghdyQa9RE8kWh0vzxpClec5rJXNL586
+	 1zqckjOteqdZB5hn5oCZ8kdBNgnUeMq3Tm2Qu/IF2PYSEOOIyKDFLk+AiKHZR4UMayXEz
+	 qDkdJsbc1c26hdwvUTRLiKmOHIPmjTraqWXjuXGcpew/JdoBa286YPippcv++21t3ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908630;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=MGGtCIcwN29BqX9av7BVsgb+twmzDEs7909JQ7nmmpc=;
-	b=G21/gzh64GEB2IdxRmtKb2PzKK8DnTtuF3OT1PHCWA9Mc6Iz99kihEVYJHlb3eFxGM/+
-	 RVRfBonxk/I4s+24eHk3+cFPmvC1bfHYVGwDvA1MlhF9fxxGEQCS21w9692QbTgE6lgSX
-	 4Jdn6UQvMlGKrPcFpLsbW16lbmnKnfoWgGi7j1VtQBKIKCVPU5L0867YghWq2Mjjr6X4y
-	 N2IA0+1H/nJDZPwO852ofc1EtZCZwu4kb5/Pb0ELjPxKzFznqdaiXmjfaMp9ZInkocEHn
-	 h54dfQmZTzGoYCwCmfTDT3obw/pzeHhZ7u1oubeqZNlkGQnXDxyWzIakyVA7zFecrkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796909659;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=PeDpC0tqGeX6fY0bLBcju8zQdlrWKMlica+Q4M1CfrI=;
+	b=pGRMB9pchxfBda1YhsxL7cG65pwDGt34uZ+4SYVr+KtQzj64mLf8tP8Ohlhr8CZ7bclF
+	 iHXjL3TJ8qHsNrUaY9fmm4twoBJ/uuabmQunix9sHJ7EQYjKiJsQnxw+tZ/AEUOMAa2wR
+	 JKKfV1IzOK7eQnXtIvcXuPISQr7qH+sKTHF5fjiXgdljtOTPx+FLTtYurZ7xlIoUbP31g
+	 xbjOEV3Fg40jQ0GhKNaJsm1XF20YcmbWclxCI2KcztgOU6a52WX+UJyLUTan55Ju7Qvmb
+	 sCdOe3HARrrY8h9iigMoBC1F5Y1EbofrKXpkoZwWNxaIuKsCTM+A4hl4r06MYGI4MsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=FJaGE98x;
-	arc=none smtp.remote-ip=161.97.139.27
-Received: from mail2.andi.de1.cc (vmd64148.contaboserver.net [161.97.139.27])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JLrbObhu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 105F8606A31A;
-	Thu, 10 Dec 2026 13:17:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 105F8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 946FE606A334
+	for <imx@lists.linux.dev>; Thu, 10 Dec 2026 13:34:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=FJaGE98x
-Received: from mail.andi.de1.cc ([2a02:c205:3004:2154::1])
-	by mail2.andi.de1.cc with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <andreas@kemnade.info>)
-	id 1xbe1D-00000004Z38-3n2j;
-	Thu, 10 Dec 2026 14:17:07 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=MGGtCIcwN29BqX9av7BVsgb+twmzDEs7909JQ7nmmpc=; t=1796908627; x=1798118227; 
-	b=FJaGE98xm9sNTvVwXYjGY3QcKQMoF2cfTzx4fLdK9yMWozRvSEsxBOeVqJKhq837ceOJyuN5a8P
-	nJUaBIYoUQoGWtutn7dPsJDDV2uDGclu7cf7JN84tO7AXd6+f8aaYYCbWglleoVrew98DnmAmQyKu
-	1JjhYL4di7YZ9yJh6CbGIKDD4lhiUFBtI3zl6bBJqeHt8eVGDrXiW1hj0qz4Wk01AV+QCYYR+Vq72
-	5mwQr0XnazUZdDz3M8bigmPqaSly3R8efnmu9S6NRpOBfKT6a4svyN/b6dAi8M/DhqF0w7aad/gQg
-	jHrRpzJKJwg/RwfAybwM5U6cZ1iP4EineMWQ==;
-Date: Thu, 10 Dec 2026 14:16:51 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: sashiko-bot@kernel.org
-Cc: sashiko-reviews@lists.linux.dev, imx@lists.linux.dev,
- devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
- Frank.Li@kernel.org
-Subject: Re: [PATCH v3 3/5] dt-bindings: timer: fsl,imxgpt: allow to use 32K
- clock input
-Message-ID: <20261210141651.0425ec7f@kemnade.info>
-In-Reply-To: <sashiko-outbox-259679@kernel.org>
-References: <20261209-imx6-idlestop-v3-0-802ae284208c@kemnade.info>
-	<20261209-imx6-idlestop-v3-3-802ae284208c@kemnade.info>
-	<sashiko-outbox-259679@kernel.org>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JLrbObhu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72D091F00936
+	for <imx@lists.linux.dev>; Thu, 10 Dec 2026 13:34:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796909659;
+	bh=PeDpC0tqGeX6fY0bLBcju8zQdlrWKMlica+Q4M1CfrI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=JLrbObhufTi7638w9aeceGdn87zdUlwd89kMjCcUSVp7hKSfVYJHRo5d8mzuD/fEk
+	 sXb0dJwLf1EZ0dgCWWhPCY9Y8sjaUcA5P7s4xZHlzbWHCEx/E61MQnyXsnpj8Iy+Vk
+	 sGAIvfwzuMEec+9dNXHTePPQaANoNZU6HL5sdzjvBENmKvMlX/rZ3I/abLwI5fcp0r
+	 bCjWJrHX1j2zPVCCFbvc7b82rZZ/APO5SypYozMTMBds/V3MVJXDQR4UF8IUf6Au1C
+	 Hyed8ZBxyU4viMUX19p/Fks0gWWageQPOlWLfw1lYyeNVjHeYiYQIiY13mbIkr6Hvy
+	 Ryt3QCVxSOQDw==
+Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c39bb7bfc0so452770e87.3
+        for <imx@lists.linux.dev>; Thu, 10 Dec 2026 05:34:19 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEzmtHu0RVrRfOLyDW2DP8KBb5JJJFg7u1GuoWkSDlhjgU2+9Ggoga+1HiqF0jhG8soSqg=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEk+jfSYHTTahN6zTy+hCwYC+aiXEMfDaSIiTs/D8cqbPBk+N/2
+	fQmNkuLQhZk1zUQSpBJaTu9F4oHejHlTwD6FzeJL+CeYGt+8SQR3oHzEMlgRTUv6jEjCoRGv3bs
+	1JmrzKDX/AModTEj32wvnxiLQIrPNyUY=
+X-Received: by 2002:a05:6512:3a94:b0:5c3:a845:c336 with SMTP id
+ 2adb3069b0e04-5c3b4bb3df0mr1485100e87.32.1796909657666; Thu, 10 Dec 2026
+ 05:34:17 -0800 (PST)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -71,75 +59,82 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <cover.1796203691.git.lee@kernel.org>
+In-Reply-To: <cover.1796203691.git.lee@kernel.org>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 10 Dec 2026 14:34:04 +0100
+X-Gmail-Original-Message-ID: <CAD++jLkxFA7JjXfQYpMgDLhrabzKW62Cws-Vw88CFODnzU6m=Q@mail.gmail.com>
+X-Gm-Features: Aa3M54raA5WZgytcnn7Uidc41k22HoE4a_peoHObdL80pmS6Nl9tYp5V5ESBK2E
+Message-ID: <CAD++jLkxFA7JjXfQYpMgDLhrabzKW62Cws-Vw88CFODnzU6m=Q@mail.gmail.com>
+Subject: Re: [PATCH 00/12] pinctrl: Fix Critical and High issues reported by
+ Sashiko (batch 3)
+To: Lee Jones <lee@kernel.org>
+Cc: linux-kernel@vger.kernel.org, 
+	Alexandre Torgue <alexandre.torgue@foss.st.com>, Andre Przywara <andre.przywara@arm.com>, 
+	Andy Shevchenko <andy.shevchenko@gmail.com>, Antonio Borneo <antonio.borneo@foss.st.com>, 
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Bjorn Helgaas <bhelgaas@google.com>, 
+	Chen-Yu Tsai <wens@kernel.org>, Danilo Krummrich <dakr@kernel.org>, Dmitry Osipenko <digetx@gmail.com>, 
+	Dong Aisheng <aisheng.dong@nxp.com>, Fabien Dessenne <fabien.dessenne@foss.st.com>, 
+	Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
+	Gary Bisson <gary.bisson@boundarydevices.com>, Gregory Bean <gbean@codeaurora.org>, 
+	Haibo Chen <haibo.chen@nxp.com>, Haojian Zhuang <haojian.zhuang@linaro.org>, 
+	Husaini Zulkifli <muhammad.husaini.zulkifli@intel.com>, imx@lists.linux.dev, 
+	Jacky Bai <ping.bai@nxp.com>, Jacky Huang <ychuang3@nuvoton.com>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Jonathan Hunter <jonathanh@nvidia.com>, 
+	Ju Nan <junan76@163.com>, linux-arm-kernel@lists.infradead.org, 
+	linux-gpio@vger.kernel.org, linux-omap@vger.kernel.org, 
+	linux-stm32@st-md-mailman.stormreply.com, linux-sunxi@lists.linux.dev, 
+	linux-tegra@vger.kernel.org, Lokesh Vutla <lokeshvutla@ti.com>, 
+	Mark Gross <mgross@linux.intel.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+	Maxime Ripard <mripard@kernel.org>, Mehmet Fide <mehmet.fide@screeningeagle.com>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Nishanth Menon <nm@ti.com>, NXP S32 Linux Team <s32@nxp.com>, 
+	Pengutronix Kernel Team <kernel@pengutronix.de>, Rob Herring <robh@kernel.org>, Rosen Penev <rosenp@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, Sascha Hauer <s.hauer@pengutronix.de>, 
+	Shan-Chun Hung <schung@nuvoton.com>, Shawn Guo <shawn.guo@linaro.org>, 
+	Sowjanya D <lakshmi.sowjanya.d@intel.com>, Sowjanya Komatineni <skomatineni@nvidia.com>, 
+	Takashi Sakamoto <o-takashi@sakamocchi.jp>, Thierry Reding <thierry.reding@kernel.org>, 
+	Tony Lindgren <tony@atomide.com>, 
+	=?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>, 
+	Vijayakannan Ayyathurai <vijayakannan.ayyathurai@intel.com>, 
+	"Vineetha G. Jaya Kumaran" <vineetha.g.jaya.kumaran@intel.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, 09 Dec 2026 21:01:14 +0000
-sashiko-bot@kernel.org wrote:
+Hi Lee,
 
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] dt-bindings: timer: fsl,imxgpt: mutually exclusive per/32k
->   breaks DT ABI
-> --
-> 
-> commit 0f79b9b4644f56016fc1863eb440b09bfbd1bd8b
-> Author: Andreas Kemnade <andreas@kemnade.info>
-> 
-> dt-bindings: timer: fsl,imxgpt: allow to use 32K clock input
-> 
-> This commit updates the i.MX GPT binding so the second clock entry can be
-> named either "per" or "32k" instead of always being "per".
-> 
-> > diff --git a/Documentation/devicetree/bindings/timer/fsl,imxgpt.yaml b/Documentation/devicetree/bindings/timer/fsl,imxgpt.yaml
-> > index 6d41fb1203793..df4e28c27f531 100644
-> > --- a/Documentation/devicetree/bindings/timer/fsl,imxgpt.yaml
-> > +++ b/Documentation/devicetree/bindings/timer/fsl,imxgpt.yaml
-> > @@ -53,14 +53,16 @@ properties:
-> >      minItems: 2
-> >      items:
-> >        - description: SoC GPT ipg clock
-> > -      - description: SoC GPT per clock
-> > +      - description: SoC GPT per or 32k clock
-> >        - description: SoC GPT osc per clock
-> >  
-> >    clock-names:
-> >      minItems: 2
-> >      items:
-> >        - const: ipg
-> > -      - const: per
-> > +      - enum:
-> > +          - per
-> > +          - 32k
-> >        - const: osc_per
-> >  
-> >  required:  
-> 
-> [Severity: Medium]
-> Does replacing "const: per" with an enum of "per" or "32k" break DT ABI
-> backwards compatibility?
-> 
-> mxc_timer_init_dt() in drivers/clocksource/timer-imx-gpt.c looks up
-> "osc_per" and falls back strictly to "per", and _mxc_timer_init() aborts
-> timer initialization when that lookup fails.  Any DTB that omits "per" in
-> favor of "32k" will fail to initialize the GPT timer on existing kernels.
-> 
-> The peripheral clock and 32 kHz clock are also separate physical inputs
-> wired to the timer block simultaneously, so making them mutually exclusive
-> prevents describing both in DT and encodes clock-selection policy in the
-> binding.
+thanks for persisting with these patches, much appreciated!!
 
-That is all a bit corner-case here. It is not describing the timer hardware.
-But it is a property of the hardware that such an usage makes sense.
+On Wed, Dec 2, 2026 at 10:31=E2=80=AFAM Lee Jones <lee@kernel.org> wrote:
+> Lee Jones (12):
+>   pinctrl: stm32: Validate npins against STM32_GPIO_PINS_PER_BANK
+>   pinctrl: imx: Validate pin_id in imx_pinctrl_parse_pin_mmio()
+>   pinctrl: single: Protect group and function updates with
+>     pctldev->mutex
+>   pinctrl: imx: Propagate DT parsing errors in imx_pinctrl_probe_dt()
+>   pinctrl: tegra: Require at least one register bank in
+>     tegra_pinctrl_probe()
+>   pinctrl: imx: Serialise MMIO register updates with a spinlock
+>   pinctrl: nuvoton: ma35: Avoid double free of shared pin configs
+>   pinctrl: keembay: Check src before calling keembay_find_free_slot()
+>   pinctrl: ti: iodelay: Protect generic group addition with
+>     pctldev->mutex
 
-But what about doing the selection via kernel commandline. For doing it in
-userspace it must be done too early.
-That would also be an opt-in and do not need CPUIDLE_FLAG_OFF.
+All of these applied. Some had trivial conflicts that resolved
+with patch -p1 < patch so I think they are OK.
 
-Do we need to specify the 32khz clock here at all? It is always there, and the
-last one alive. Or do we need it here to have 32000 vs 32768 distinction?
-A lot of other devices just assume this clock is there without
-specifying it in devicetree.
+>   pinctrl: sunxi: Serialise per-bank regulator request and free
 
-Regards,
-Andreas
+This one has nontrivial conflicts with my "devel" branch
+probably due to other changes I applied.
+
+>   pinctrl: stm32: Protect irqmux restore with hwspinlock during resume
+>   pinctrl: sx150x: Register threaded IRQ after adding GPIO chip
+
+Those two applied.
+
+Keep these coming! (Less work for me, plus avoids the
+buzz of inexperienced contributors sending the same but not
+as nicely done...)
+
+Yours,
+Linus Walleij
