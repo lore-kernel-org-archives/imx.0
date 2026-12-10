@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911009;
-	b=YoJndfvgGO9A8PE9ADsDCdbCNRUw+VpHX2e/4JDXiJtZVgGExKn2+djXSwrZTmsFF2Nz
-	 q2ddRX+OmVx+7q2uOCB3t2ASUUKcmJJ27RhF+QgG7ZlytubozgFDPpcAY+KxoyqFy/8AN
-	 FhzAEmXbhPsl6PfEApJu/TLxG0U0Pkyo5r/IWrZa/CAu7ZfMG9RoZ1pSIeTYup2uObA1w
-	 aKFlrLpG4ERyblH2D+sp617OtWekRqPOhbLbuuEZRnMFlJ6hojWhNWsU5XI6b+4vKTaBf
-	 1/cSl8sfBAhJil2ONrEhy+8I8Ubsx1PX2VGktU9svtROs/BfSKm8tlFPMAy12ICYzUg==
+	t=1796911386;
+	b=RkBh5YOSf2lw7CFLZZW669FMyJEe6BZfnwVrdhKKJdazOWulRGNhxbMiAEsMhSSSFwE7
+	 +JUuLWqatrVD9ytkuHUHnNgOEtI/0SJ9atQK8XXjN66c91Vd11VaIqYZgtiZlcxcZTh6D
+	 9mzvx9Vc4zWovgCNTN+y1oGfUtOTBMC9Hu+y/Dhzbf3tGlXOlKXu+CpBV2iwubpjpQvtJ
+	 40u5vPRmud87Tp8EmYdsp9fTOw3+JD5ia2S+NUMO1JMRc/xTapBCl5h/FjnzMK0FBf007
+	 Lu6TSZy9h/2scWnBckkA6saT1ZFTad9tn4Q5dd7FbHKmqV+iC/aMUcpOqfbkhUvNOkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911009;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911386;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=y/Wv55YK/J0Di36B9Zefz8PvMxrjKmaINfttQOyhIQQ=;
-	b=Ey0FYR2DkmiMpeNK7yJCamHIFyQPPDpGCoRJqEGVkmpJA0SB+USVNe+yLTUnmZsAHQ/K
-	 bg9XmZH2SJnx89wZCTG1/W1hhIf/mJ3mGL1oe6y/mRjuBH8Et912ZaIo1QBk3QSj98Vhi
-	 HWzVcub0mz+oxxXmHAVhhZ7uUmO5N2+90Cfgzje96yNRQX/+vqCDt/+DD8kjTALzty6lP
-	 NE3KHJNJi4QU8bqFIckRwO7kjgRohh1w27w+FX14IPizi7t9lvac8RoesZi46Qz76Idza
-	 1vlc4nAqlmiSR7G4ru6XSAYFJO89+mSCs0UmrgmhaxX+QNopnQb+IlDWRqtD31Ps5cQ==
+	bh=BAzeDvV5qpA8QZEeSLnazo2yBgLoyyA7rFLnLv/HaOY=;
+	b=HoqjWcuh+Wjp6n8ee/gIal+OIDc5k1ngtzZywxtwfB838t7hXlafoWNMts+nkzHaPTOL
+	 svUIANieffub2tzS1+BjMeOO98HI6Z57DU46Rrl0I4lhFqMlmo+3YelsLKPwCloFy81gU
+	 pp3Xv0Ytibx+ApWOy2ZVeuC0bZS6o6pYIgSQYQnlpM0DDw+h7PBH41ZmrUqk7gWEu3n0J
+	 Ag/n/14IwZEbZxIqBfsbDhTUKEA86UfIIhLrHneKu8tR2DHqGPiBZPDyOE+lj4phxv+Hb
+	 0p8Qugft4lS5DzU5YzcxMMyygSCHYRZJdHTVTiCu+KL9DXGfyy9CuVgTnD03lz5p9MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CwOK05xF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bIWT6I4W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2F31606A31A;
-	Thu, 10 Dec 2026 13:56:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE280606A325;
+	Thu, 10 Dec 2026 14:03:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CwOK05xF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 682201F00936;
-	Thu, 10 Dec 2026 13:56:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bIWT6I4W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 456721F00A1E;
+	Thu, 10 Dec 2026 14:03:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796911008;
-	bh=y/Wv55YK/J0Di36B9Zefz8PvMxrjKmaINfttQOyhIQQ=;
+	s=k20260515; t=1796911386;
+	bh=BAzeDvV5qpA8QZEeSLnazo2yBgLoyyA7rFLnLv/HaOY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CwOK05xF26O42x4kYaeCnV7uT+Gai2X/GpvYpssGJw7qjz+X28AGZaRehd9+5FBch
-	 r4hLAljxgdeg3PRfP8RQfwLexQkaNt5tY0igzAwAnLvqKIDrDEascVkLWeiBs3bhus
-	 yrIOsvwZ6OvshYLvUZKjecUWbnk1UV3k7eEYY2yooZX2qE8R8TLpIO+hwDgVdZ0gC8
-	 GYz6EfaUOV3q5VEqUizk40EuSUc0w0HPcN0jYD0vrdvc/YaUnma6nalmdjBCiOFK2x
-	 wm3Qnvh3EM2yKTZ7icflQZR5Rjbw9nNL37NROSsfDsswzfxjtVKDGELQT8/lp3ycuF
-	 BPPE7Tt8OjNJw==
-Message-ID: <sashiko-outbox-261207@kernel.org>
+	b=bIWT6I4WAGj2yOwazidW+J+sQro8flymOpWdPY1pciughm3Vi77iOF94KjMYJh974
+	 ldCQ5Naokuo6fpzeHjWs2fcZH8kaVeyHaZ0CL0K3eZ9ffnAuVnF9EJ1PLaJ4yqR8hX
+	 ZCQZgW5wlGSswbpz5T0axKSJ9nOIdacc/aaM+vtGeB74DRUA6YlbFjqjWxLc2qN56j
+	 36xY9Ebso0sG0xgXbA8Nljt9AxKD8c8DAs2CQtqMGJx+kgOg7vOqJbQeNoRhM7bE20
+	 grUBj6zklUYhEd0YFtiak79wtjg7Zl7r9mzJnfWKwp2QlsudA+Uu2uDF6jPSePZ/FC
+	 F+OTHD4rK6qDQ==
+Message-ID: <sashiko-outbox-261223@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/5] arm64: dts: imx8mm-kontron-bl-lte: Extend GPIO
- descriptions
+Subject: Re: [PATCH 5/5] arm64: dts: imx8mp-kontron: Run eMMC at 200 MHz in
+ HS400 mode
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Frieder Schrempf" <frieder@fris.de>
 Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261210-upstreaming-2026-12-dt-fixups-v1-3-48b145dd6975@kontron.com>
+In-Reply-To: <20261210-upstreaming-2026-12-dt-fixups-v1-5-48b145dd6975@kontron.com>
 References: <20261210-upstreaming-2026-12-dt-fixups-v1-0-48b145dd6975@kontron.com>
- <20261210-upstreaming-2026-12-dt-fixups-v1-3-48b145dd6975@kontron.com>
+ <20261210-upstreaming-2026-12-dt-fixups-v1-5-48b145dd6975@kontron.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
@@ -61,62 +61,46 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 13:56:47 +0000
+Date: Thu, 10 Dec 2026 14:03:05 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] arm64: dts: imx8mm-kontron-bl-lte: missing pinmux for
-  LTE_BOOT and LTE_DTR
+- [Medium] arm64: dts: imx8mp-kontron: missing assigned-clock-parents
+  for usdhc1
 --
 
-commit 928c137338e3b2f05863414dcc26bfa939352bda
-Author: Eberhard Stoll <eberhard.stoll@kontron.de>
+commit 604a4ea3b72f17191f1eb3a7f24533b890dadacf
+Author: Frieder Schrempf <frieder.schrempf@kontron.de>
 
-arm64: dts: imx8mm-kontron-bl-lte: Extend GPIO descriptions
+arm64: dts: imx8mp-kontron: Run eMMC at 200 MHz in HS400 mode
 
-This commit adds gpio-line-names entries for LTE_BOOT on gpio3 and
-LTE_DTR on gpio4 in the imx8mm-kontron-bl-lte device tree overlay.
+This commit assigns a 400 MHz rate to IMX8MP_CLK_USDHC1 on the Kontron
+OSM-S i.MX8MP module so the eMMC can run at 200 MHz in HS400 mode.
 
-> diff --git a/arch/arm64/boot/dts/freescale/imx8mm-kontron-bl-lte.dtso b/a=
-rch/arm64/boot/dts/freescale/imx8mm-kontron-bl-lte.dtso
-> index 324004b0eca3e..b7559c6a173be 100644
-> --- a/arch/arm64/boot/dts/freescale/imx8mm-kontron-bl-lte.dtso
-> +++ b/arch/arm64/boot/dts/freescale/imx8mm-kontron-bl-lte.dtso
-> @@ -98,7 +98,7 @@ &gpio3 {
->  	gpio-line-names =3D "", "", "", "",
->  			  "", "", "", "",
->  			  "", "", "VDD_IO_REF", "TPM_PIRQ#",
-> -			  "TPM_RESET# ", "", "", "",
-> +			  "TPM_RESET# ", "LTE_BOOT", "", "",
->  			  "", "LTE_LED1_B", "LTE_LED1_G", "",
->  			  "";
+> diff --git a/arch/arm64/boot/dts/freescale/imx8mp-kontron-osm-s.dtsi b/ar=
+ch/arm64/boot/dts/freescale/imx8mp-kontron-osm-s.dtsi
+> index ea69c639b30b8..20aac81467557 100644
+> --- a/arch/arm64/boot/dts/freescale/imx8mp-kontron-osm-s.dtsi
+> +++ b/arch/arm64/boot/dts/freescale/imx8mp-kontron-osm-s.dtsi
+> @@ -392,6 +392,8 @@ &usb3_1 { /* OSM-S USB_B */
+>  };
 > =20
-> @@ -122,7 +122,7 @@ &gpio4 {
->  	pinctrl-0 =3D <&pinctrl_gpio4>;
->  	gpio-line-names =3D "", "", "LTE_RESET", "",
->  			  "", "", "", "",
-> -			  "", "", "", "LTE_PWRKEY",
-> +			  "", "", "LTE_DTR", "LTE_PWRKEY",
->  			  "", "", "", "",
->  			  "", "", "", "",
->  			  "LTE_PWR_EN";
+>  &usdhc1 { /* eMMC */
+> +	assigned-clocks =3D <&clk IMX8MP_CLK_USDHC1>;
+> +	assigned-clock-rates =3D <400000000>;
 
 [Severity: Medium]
-Do LTE_BOOT (GPIO3_IO13) and LTE_DTR (GPIO4_IO10) also need pinctrl entries
-in pinctrl_gpio3 and pinctrl_gpio4?
+Does &usdhc1 also need assigned-clock-parents =3D <&clk IMX8MP_SYS_PLL1_400=
+M>?
 
-Neither MX8MM_IOMUXC_NAND_DATA07_GPIO3_IO13 nor
-MX8MM_IOMUXC_SAI1_TXFS_GPIO4_IO10 is configured in the overlay or base devi=
-ce
-trees, unlike the other named LTE GPIOs (VDD_IO_REF, LTE_RESET, LTE_PWRKEY,
-and LTE_PWR_EN).
+IMX8MP_CLK_USDHC1 is registered via imx8m_clk_hw_composite(), which sets
+CLK_SET_RATE_NO_REPARENT, so clk_set_rate() will not reparent it.
 
-Since imx_pmx_ops does not implement gpio_request_enable or request,
-requesting these lines does not mux the pads to ALT5 GPIO mode.  Consumers
-trying to read or drive LTE_BOOT or LTE_DTR will not affect the physical pi=
-ns
-unless the bootloader pre-configured them.
+If the bootloader leaves the mux on a parent that cannot provide 400 MHz
+(such as the osc_24m reset default when booting from SD),
+divider_determine_rate() silently clamps to the current parent rate and
+returns 0, leaving the eMMC running well below 200 MHz.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-upstreamin=
-g-2026-12-dt-fixups-v1-0-48b145dd6975@kontron.com?part=3D3
+g-2026-12-dt-fixups-v1-0-48b145dd6975@kontron.com?part=3D5
