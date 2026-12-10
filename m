@@ -1,55 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796941376;
-	b=KCff2iRdPAW6CT+z1lHNlgR6rApf+y4cm8/vCNInqOiGUJtRPpLB9cGP/+vP32vu74tn
-	 vCVbGQCRMr6wvMDb2jo4K7LJeA+6zEi8MiALaCyLGHJPHOpewX326eq8z4uTqH1rQR1oM
-	 5Z2eReFSYAB3fQrm2eQ3iXnNA57HB1g2we4or4DCnrydp0+3qffKp/2NBJKRAKpt831Ui
-	 nEzHBvczBmatBBGhRxaHvudqMEgQd7F+RQdjxS3lDR0acqgJlIJ04SGddqLTfjO5k4kgZ
-	 j/wss6np3zp2VhdJbU4yG+4HDG6LgvwJYDN62dDXff1KrViUXObLsxArNNCdG/B142w==
+	t=1796942400;
+	b=jlBf5HzfcvnySaA84K6N/I4tSefcQN7uIBxu9AuPPkM23RW4Xrhniv/NeFifphfS8X8v
+	 3U99oz62sBuh8aA3l9/BvHF9QWdwtF5dJXJbOlivrr0NUXinCqOArE0I7eoLzAIdTRZ0e
+	 NPuqB17t66PKhyYIgn8PG4ES3dj3Ne6cwVohjPstHm8WnkQn2ArFYyP8bw2jS3nPnu7IS
+	 w/O1xDzzSKLHqsanI/jcQ3KXCXsxxiq5VZUGrZPUUWrQUcnVWHzf/RlZ292QCXeUyiduW
+	 RL6HqlDLUonTRXo56ghnhT6pTFusNvpV8F+9qyUOnBzhKaSLgpOXi8pQzlbiRxXM/1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796941376;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=4kYvqkwTOGjurm1WgAIZOzJ/AVHvNzSTwS/kt5S7TG0=;
-	b=Srf0W1NaDx4tCvUtIgRwnvLCFVYdVlPLuLk2okd9c/WgT3FUe9kQIguolCKdo0GXwhQd
-	 ZvhU10zO9rcG00jgZvX72C/vWmPddjsOtDW7h20OozFiNG1cReZ0oR5nK7fDKJZVbfNZQ
-	 FLRaG/lmOU8STuImmZ5D0N9QsfwMskLmCQjj6ptSrRoSQt9j4htTuCjz3g8RtlC/LX1zl
-	 o+Db+Yy35ZCiIIri7aF/1oan/9D6FUxyk//MwDmpW23to2y9YHk1wjxKMsc0+8JDt7ax0
-	 owebrFw3myI2R+SfXySxOvVK6naD+5BQHf6+JaUJ/HKjH1BQaJJ8YSO4QxhlMXs92Pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942400;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=yDHOgJS77zdw3YxkRvTBTF0lRGHzcRN1MsKkbXUV2Ro=;
+	b=p38q03h/rTzntlqb4O7eGi27abJDnaomWwdz/5A81QtgpL8zsENOqwUM1xM0AMYgMDYv
+	 LhCtYaLjYO9kUGxuha5cTUK/wcIgFxV+kpBeylPoYGRgXBcOWp54t27saj1Z1A3oIBdHv
+	 XfkF9HjsoNSIO0H3jVtu49PJEe5t7gG0bUypAr4ukhQNkVIbUAitdn6EJPOLKX6kGu0tf
+	 gzX98keng1GF9vuQmmLojW7SzAIZx32YqpfbJc5/4QUl6gaqT7ce/5AtbDYFPETxsrEUf
+	 qqgcqA+BCOK47VXRzNGWVuHlQHNaZkxabcPWL9oNtn7thgRQGt7QL6qHXz0UemvSU6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gZ8jfFvi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=Bbw53RM6;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF9E3606A31A
-	for <imx@lists.linux.dev>; Thu, 10 Dec 2026 22:22:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82469606A331
+	for <imx@lists.linux.dev>; Thu, 10 Dec 2026 22:39:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82469606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gZ8jfFvi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAEA61F00A06
-	for <imx@lists.linux.dev>; Thu, 10 Dec 2026 22:22:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796941375;
-	bh=4kYvqkwTOGjurm1WgAIZOzJ/AVHvNzSTwS/kt5S7TG0=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=gZ8jfFviejJkC0kWnjZbVBd55DseC9oj/VKJV9Saia9qImH+SUpfP2j+lqfX9oY3K
-	 FSKIwTLxb1DPjnBxTniBRESPxrIuljoI4V3/zu1iKVwNkrV92Hfnslj5o0ogLeDZv4
-	 1CpEsqpTXQ6t8uN1aG6x7a2iMemzNVAUW0Snhou3bNE4zU/8ZBmXd1ht5DkDKZz5+6
-	 jOGDo+rB8wulM19+YY/6Uxeajcgc5NwIspFR3UV3QScjHWJU+nkbvmTLzWSjYCJpjs
-	 9RAX3FvspH4lvJpqhkDtuWtj62EUPS4BOBoA9OMiY+2suC/DTkOgNzWYpuPKI7hNhq
-	 VnN42sb9/xdKg==
-Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3b049886bb1so2453431fa.2
-        for <imx@lists.linux.dev>; Thu, 10 Dec 2026 14:22:55 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErELq22QgcX+dfPfY9hPQwiVGqXX9lKbpyWXg03ClZ7pJil0I9iyG8QC3rWlgEM63rA/GcA=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFgyKqV/l/KACKFNjh8Lxim+VxLZcKK/I2LxNMDFaFnAU4gMVO2
-	vhTkXb/xwKkciWL8KWovlCVpnvKnVrQTtCaWBqvZi2uIphsJe+E4FX7FESoh4jWAiuHHGKqAZ5c
-	f72gDuHlT62yXjRtb+JMvC3sEswGRg5k=
-X-Received: by 2002:a05:6512:2512:b0:5c3:35f6:bc44 with SMTP id
- 2adb3069b0e04-5c50553647amr151123e87.42.1796941374618; Thu, 10 Dec 2026
- 14:22:54 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=Bbw53RM6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=yDHO
+	gJS77zdw3YxkRvTBTF0lRGHzcRN1MsKkbXUV2Ro=; b=Bbw53RM6a+2/ITHGLFsx
+	fdgyMkXCCuhUPP1xd9NO7pXi+oH5b8Cdi9T57zkxAmi88FNnZoUtRlGSSqshKOOd
+	HKgito6h5FOATRE7xK22pyOrCuj90CrwwfT7fcMIfhJ2Qb+bBDmJYGH1nW9xxZuT
+	q9b+gHYNfIMDQ5a6dOHV1SJV86fSbj6afGmRkWj7cP8l5WAASf2sSqAJeY+wBT3+
+	utN1zqR0S4pGuaYw7l5ZvennBC//GUaU8Yu7Qi+79SXbmuIqSVx/2YWatqw8l4tM
+	O2cz0lyQ7OnMKLaF8IXVc1mI+9ajmAN4hzEC2w9ZNfZEMdx4vP5ue33sMijAWRnT
+	Ig==
+Received: (qmail 940739 invoked from network); 10 Dec 2026 23:39:57 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 10 Dec 2026 23:39:57 +0100
+X-UD-Smtp-Session: l3s3148p1@OnY8QU9igIQujnuq
+Date: Thu, 10 Dec 2026 23:39:56 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Frank.Li@oss.nxp.com
+Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Andi Shyti <andi.shyti@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>,
+	"open list:FREESCALE IMX I2C DRIVER" <linux-i2c@vger.kernel.org>,
+	"open list:ARM/FREESCALE IMX / MXC / LAYERSCAPE ARM ARCHIT..." <imx@lists.linux.dev>,
+	"moderated list:ARM/FREESCALE IMX / MXC / LAYERSCAPE ARM ARCHIT..." <linux-arm-kernel@lists.infradead.org>,
+	"open list:RENESAS R-CAR I2C DRIVERS" <linux-renesas-soc@vger.kernel.org>,
+	"open list:DMA BUFFER SHARING FRAMEWORK:Keyword:bdma_(?:buf|fence|resv)b" <linux-media@vger.kernel.org>,
+	"open list:DMA BUFFER SHARING FRAMEWORK:Keyword:bdma_(?:buf|fence|resv)b" <dri-devel@lists.freedesktop.org>,
+	"moderated list:DMA BUFFER SHARING FRAMEWORK:Keyword:bdma_(?:buf|fence|resv)b" <linaro-mm-sig@lists.linaro.org>
+Subject: Re: [PATCH v2 1/1] i2c: use dmaengine_get_dma_device() instead of
+ chan->device->dev
+Message-ID: <axsqPDbGlw7tpjQE@shikoro>
+References: <20261210033236.569603-1-Frank.Li@oss.nxp.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -59,59 +79,34 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208153145.1241156-1-lee@kernel.org>
-In-Reply-To: <20261208153145.1241156-1-lee@kernel.org>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 23:22:42 +0100
-X-Gmail-Original-Message-ID: <CAD++jLm0_aNdu=V8o+zaTAb2MBP4ZgDb-Qbgs7Sza=bieG_xPw@mail.gmail.com>
-X-Gm-Features: Aa3M54pSxIRLL3uMlwKsH9Yz1A-D6k867RPBJ4lZnpHRTPxIn3vEzXFPHjMF6A4
-Message-ID: <CAD++jLm0_aNdu=V8o+zaTAb2MBP4ZgDb-Qbgs7Sza=bieG_xPw@mail.gmail.com>
-Subject: Re: [PATCH v2 00/11] pinctrl: Fix 11 critical and high bugs across
- pinctrl drivers (batch 3)
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org, 
-	=?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>, 
-	"Vineetha G. Jaya Kumaran" <vineetha.g.jaya.kumaran@intel.com>, Alexander Sverdlin <alex@sverdlin.org>, 
-	Alexandre Torgue <alexandre.torgue@foss.st.com>, Andy Shevchenko <andy.shevchenko@gmail.com>, 
-	Antonio Borneo <antonio.borneo@foss.st.com>, Dmitry Osipenko <digetx@gmail.com>, 
-	Dong Aisheng <aisheng.dong@nxp.com>, Fabien Dessenne <fabien.dessenne@foss.st.com>, 
-	Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
-	Gary Bisson <gary.bisson@boundarydevices.com>, Gregory Bean <gbean@codeaurora.org>, 
-	Haojian Zhuang <haojian.zhuang@linaro.org>, 
-	Husaini Zulkifli <muhammad.husaini.zulkifli@intel.com>, imx@lists.linux.dev, 
-	Jacky Bai <ping.bai@nxp.com>, Jacky Huang <ychuang3@nuvoton.com>, 
-	Jonathan Hunter <jonathanh@nvidia.com>, Kees Cook <kees+treewide@kernel.org>, 
-	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
-	linux-omap@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
-	linux-tegra@vger.kernel.org, Lokesh Vutla <lokeshvutla@ti.com>, 
-	Mark Gross <mgross@linux.intel.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Nishanth Menon <nm@ti.com>, NXP S32 Linux Team <s32@nxp.com>, 
-	Pengutronix Kernel Team <kernel@pengutronix.de>, Rob Herring <robh@kernel.org>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Shan-Chun Hung <schung@nuvoton.com>, 
-	Shawn Guo <shawn.guo@linaro.org>, Sowjanya D <lakshmi.sowjanya.d@intel.com>, 
-	Sowjanya Komatineni <skomatineni@nvidia.com>, Thierry Reding <thierry.reding@kernel.org>, 
-	Tony Lindgren <tony@atomide.com>, 
-	Vijayakannan Ayyathurai <vijayakannan.ayyathurai@intel.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210033236.569603-1-Frank.Li@oss.nxp.com>
 
-On Tue, Dec 8, 2026 at 4:31=E2=80=AFPM Lee Jones <lee@kernel.org> wrote:
+On Wed, Dec 09, 2026 at 10:32:34PM -0500, Frank.Li@oss.nxp.com wrote:
+> From: Frank Li <Frank.Li@nxp.com>
+> 
+> Replace direct dma_chan::device::dev access with the proper
+> dmaengine_get_dma_device() for consumer API.
+> 
+> chan->device->dev is not always the device used for DMA mapping.  Some DMA
+> engines support per-channel IOMMU mappings, so different channels may use
+> different DMA devices.  dmaengine_get_dma_device() returns the correct
+> device for each channel.
+> 
+> This also prepares for making the DMA engine provider data structures
+> private.  DMA consumers should not access DMA engine internals directly.
+> 
+> Signed-off-by: Frank Li <Frank.Li@nxp.com>
+> ---
+> change in v2
+> - update i2c-imx
 
-> v1 =3D> v2:
->  - Rebase onto next-20261207
->  - Drop pinctrl: sunxi patch to avoid conflicting with Yang Siyuan's earl=
-ier in-flight submission
->  - Rework pinctrl: imx group parse error handling to preserve non-fatal m=
-alformed DT behaviour while preventing uninitialised group_desc insertion
->  - Clarify why pinctrl: stm32 must retain pctl->irqmux_lock with hwspin_l=
-ock_timeout_in_atomic()
->  - Collect Reviewed-by tags from Antonio Borneo, Bartosz Golaszewski, Fra=
-nk Li, Ju Nan, and Neil Armstrong
+This is not helpful information. But the code looks okay.
 
-Ripped out v1 and applied this v2 instead.
-Much more successful!
+> - use dma_dev var for i2c-rcar.c (Wolfram) and i2c-sh_mobile.c
 
-Only two patches needed a bit of fuzzing now.
+But this is and the new code looks much better.
 
-Yours,
-Linus Walleij
+Applied to my for-andi branch, thanks!
+
