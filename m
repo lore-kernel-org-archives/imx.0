@@ -1,53 +1,148 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796860623;
-	b=zhGjDuwm59OEYv4c+49ZqaovSczOr1qwY1vBh/Rpdbnwsb1RnGd+bFuk4A7fm7QpMObH
-	 WVH+k1rvS6dnsdjE+4e7nVv2v7twJYz6mT056BrQJWw2hxzJ648AN0XWXJZOHjhOFdQ48
-	 KfDcB2y4fUJi/jPZeoGCC15nGG7XWf91U4O6hjkDZGpPmjmUPCn1jS5iEpeIa9Cv0xpch
-	 MxfmPFlc1uiko3glf2fINzuNBVkT/Vy6oRCsuEZwWaPAZSQYwXk96CSFNQ1tP/26cSgF6
-	 gHggY8pAkr25+dt5MdnmVCPKDV84K26iGO8JWJgcMq2sVHX54Vhg9GUu6ihGst6AirQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796860623;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Ihq37u4jvNrtD6JONOF95x07KOedwrnlxm7oY6+WQcM=;
-	b=OiFkPaMlCTwPVgRMMH2r6wQ88wS4I23Qh5E/N2VSiW3iXqFoIExEarJrd/gT9e8ePTiQ
-	 8nwcc3ueySdEBN66enRBciU+FWAGgJp9tu+jUbEZ8v6D+xHiY+HnUQG3sfrSlQievVA91
-	 WTgQ9HOiqzDA9pVL2INWBYfp1M2D3nCVEeJTeGcD0dee68hmRXFJVRSYKV4go5VmG00C2
-	 2NOsor0It8Ror0ymzhcX2u3DrZvdnRk0D11S6lLqHReIZ9WWp/VO1NNUQHVFfhLPRSex+
-	 cEwbgk8OILCDGYoyrIx1geAlSnCUFFmr51a2tPzNRLghBMtyOLatPbNA3eiUF5B83vQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nmhjvC/s";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.71
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796865198;
+	b=QZYrM7OYaiYFhIq60ngz2kAIKT+wfzMuNOi7EFLPWjzMYgUQJAXr05m7o78sLTEQSN09
+	 U9872ifqb3yukGNccpCTQskHn5nlZoS1H9ZIi+enhn2z6l/umuhWKG0R2ScKQT5y2sTgd
+	 gFs92bHhHgGvSExEwpkGV1pSLlCd/u1O6Yr0TGIfwqZWBseKwlSVF4o/L6bQLYMV3b4uB
+	 rs1vqZZj1yeWKEn6l6W8wRP91dPAQhO+oqEVOYessnvMQVBMlDCLe9E2ecEax+ciaRQn6
+	 7dLt953cAtUBGiJmSEjCHGoLMVGDycXe7VVrOCv/NO5ZJcZj3oQFwW3s5eYoPq1Z6cQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796865198;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
+	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=yY4pNj1yocOr3IfqGvYyaXE0ml/sDfFtZ3Abfv4rqPI=;
+	b=FPIDcYYSN4ucRNVYUougpCRjtkzObVVGBrCopEHsetZMKHLHvc8+BJHqYe4KfpfHpnVC
+	 BIknu0JlyS4VxrFGSLthBlqjuC5Z+9A9aH6+qLreVq8sQ+JmJZLTB3wqRHevirpjeg8Wn
+	 Gya35YR7n1aYaOtnjZ17MQRIndTZqIRK82RMVyJ4QvgsNYsV5bfcLrf3Dsn+L95QlMBdu
+	 D3LpqaF29mk/CxzP5ftO7d6J1FrbA7jQQT1MxNzXZYmBT4o/aSkNsfAvIkhn4jEpq4GjS
+	 z2Ya/v9No8CG6UFMLvH3ceJW7FUK+/8hk2ERcb1BVXVWfYOMe/0BBAHt0lS1w3E5BtA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=MlPvLWwg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.71
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013071.outbound.protection.outlook.com [40.107.159.71])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B01606A31A;
-	Wed,  9 Dec 2026 23:57:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 388BE606A327
+	for <imx@lists.linux.dev>; Thu, 10 Dec 2026 01:13:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 388BE606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nmhjvC/s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B8CA1F0092B;
-	Wed,  9 Dec 2026 23:57:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796860622;
-	bh=Ihq37u4jvNrtD6JONOF95x07KOedwrnlxm7oY6+WQcM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=nmhjvC/sv3Hcn/WN+UBf8xecY9y05CklFNAbt4dHmCjh9dk3qdO4EI7WpXAkXyknC
-	 3NDOLw7zU5XJckhh+C4MbscPFa6dILfHhXxiRlE6W8xXXx4KucdNOCd2O0LjvLirOM
-	 Br16a5pQTXpAlNuJpa75oVvIRKXK/Deif52ZAjGTn5USBiPTguSNZ11t9lSD4xXrnb
-	 6yPvNzwXuzWoIxxgen98akr+MfbwG1KaW94xNlodTKYfgQfjHwqkK8LZJdU2ofZVCe
-	 D3pHGzAqO7sisb5ihbVAJ42HUW6tGmFQiuYyQtOFfqx8rkTDz0YJFDprhhGZrhebQU
-	 MNy8H0voseymA==
-Date: Wed, 9 Dec 2026 17:57:01 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Shawn Lin <shawn.lin@rock-chips.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
-	Manivannan Sadhasivam <mani@kernel.org>, linux-pci@vger.kernel.org,
-	imx@lists.linux.dev, linuxppc-dev@lists.ozlabs.org,
-	linux-rockchip@lists.infradead.org, linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH] PCI: dwc: Check the pme_turn_off callback return value
-Message-ID: <20261209235701.GA1694774@bhelgaas>
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=MlPvLWwg
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=PMPoeVU+pLEXVxghM4Wv3i9R0WsY8Cwbm4lH/GioLiSkI69kxC2KGC5zt0P+JVaE44voveJf9pg3oZ0fQBZ5pmgW6t1E1ZFBoIM+xLaR7xL9xFTrggpVThIqKKm3JXd4zzB94Eeop1w8tf5mF/ZcOi7BKNhP6zpwbFGx39+ucU7pG9SbpordaDyCCdF40icb56po+m00z3SiFJ9h3yL5hAeKdElmIzobE9AGHnM8TUJY6grOS5Fv9DDkCdutkg3x2JenssLimfKGPtAroAK3S+Ralq9/fjyaUlN+NSAKgSVQO8pD+i8S8TVSJq5L7NfYYSXelCTb30ThjzmCMYpnoQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=yY4pNj1yocOr3IfqGvYyaXE0ml/sDfFtZ3Abfv4rqPI=;
+ b=d06O2DUhIOcTPGaYhVvvli6hyQ5i7SKbBkEkD7iZUWLrvmnQbaVlpi8Xg4eFSpMWbnqDGLtog911SRysqIK2RBY6z8FAAAZN6HVPuD9TvXg0CpLY4JpDsrIRfFjP1ev4Bf1TQx3pyrSWd13an0aIsqZLSsZ5Cj3SoZkxfTs+Knbcrc2s1rsbX0QgcLDFMEuiJglOIkS+uljZLTMRjsyZU770NhIqsOMO38pXvyxER9koQBWIZTqHcCvmu+WAaKpXPTzL3sh/ctmubCzW+Ad3MQN2cgUMrlLznIqNBaPCDGEUfIZeC6qay78yOfTepFJpdN/+TQdDXF1YeWyW/tUbkQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=yY4pNj1yocOr3IfqGvYyaXE0ml/sDfFtZ3Abfv4rqPI=;
+ b=MlPvLWwghobWtdZfugYzuMm/QcQlGAhrB1HIg9ufxVEMZ3j7GeOSpgttxSVm4vItscOOqiV7ZsV8rJcFb74R19E5/gvGiCm2dHP+nAGutJKa0iinI9rB6jSTW5d+/CJFM+nvxaKFv9QaQ/NzEMAgUMHEtOaTT+l3PUPxCNChOu5DMwzHf0OQxE6Q2/YANobWBGqsepsbrysDnn+ou6eM+SYVr4v5bvQFE5PExJpgMgnjAl3eV2NBevoO8onZxVI/TNuU5OEMbbZLdNYIjR+sWaqMDbzQjQjAdOoaHTT8gUOHYrwmhxVUPOX5Jf3/jU6tlxOrM3PI5492I8/EpYomAA==
+Received: from AS4PR04MB9338.eurprd04.prod.outlook.com (2603:10a6:20b:4e6::17)
+ by PA1PR04MB10357.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 10 Dec
+ 2026 01:13:13 +0000
+Received: from AS4PR04MB9338.eurprd04.prod.outlook.com
+ ([fe80::7c4c:9c56:8552:f680]) by AS4PR04MB9338.eurprd04.prod.outlook.com
+ ([fe80::7c4c:9c56:8552:f680%7]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
+ 01:13:13 +0000
+From: Wei Fang <wei.fang@nxp.com>
+To: Stefan Ghetu <stefan.ghetu@nxp.com>
+CC: Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller"
+	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Frank Li
+	<frank.li@nxp.com>, LnxRevLi <LnxRevLi@nxp.com>, "imx@lists.linux.dev"
+	<imx@lists.linux.dev>, "stable@vger.kernel.org" <stable@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Clark Wang
+	<xiaoning.wang@nxp.com>, Richard Cochran <richardcochran@gmail.com>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, Claudiu Manoil
+	<claudiu.manoil@nxp.com>
+Subject: RE: [PATCH net] ptp: netc: Clear TMR_OFF when reinitializing the
+ timer
+Thread-Topic: [PATCH net] ptp: netc: Clear TMR_OFF when reinitializing the
+ timer
+Thread-Index: AQHdh+quGL0h6Nb0K0+gJZmaQogAD7dVdpXw
+Date: Thu, 10 Dec 2026 01:13:12 +0000
+Message-ID:
+ <AS4PR04MB9338801D36892BDC95EE57B888542@AS4PR04MB9338.eurprd04.prod.outlook.com>
+References: <20261209143615.312548-1-stefan.ghetu@nxp.com>
+In-Reply-To: <20261209143615.312548-1-stefan.ghetu@nxp.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+x-ms-traffictypediagnostic: AS4PR04MB9338:EE_|PA1PR04MB10357:EE_
+x-ms-publictraffictype: Email
+client-request-id: 994c8ef8-ea1b-429f-a638-2c66d5231af0
+request-id: e27ba3c6-1ca4-494e-6459-08df565ac32b
+x-ms-office365-filtering-correlation-id: e27ba3c6-1ca4-494e-6459-08df565ac32b
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|376014|7416014|22082099003|18002099003|38070700021|10067099003|261022075727099003|261022105027099003|261021121427099003|261026140227099003|261026121527099003|261102123227099003|261028144727099003|6133799003|11063799006|56012099006;
+x-microsoft-antispam-message-info:
+ 4M3yn3wmLf08p6Tb13sbqTBChvPDxarFhu0Gf3/dZxOwSjrC7EOXJ6yyDx+GwqHG1gRnHza5YtD1Qt7C+hMJWux4lz5/bNSm328DKEvZboZ7XAXmTUjyjUvWiss03R3OeZmt7I2KmX7/TP6ZuiVIXm0imDJHVgjov5+8mUOYFpJ477InDx+P1KxzQnjlxgH3uYaKfB7/v5STgZYFopeQ7fUzoKClc0ChfC3K6BPtykBa4N88yrRDb/BPchz+pg5C8mLWugOoOw51jdBg6OtTKZZIkODRGLTiKIm0MUApUpApJWBPoFt3Y/ppq8pp/jGTKboLQGms+s6pcS/urigiziPOw3UPC0aA/CzQB3iH1dll4LrWkkJhImQen5YRQAsEoJ+8YmPGEo54SwsrclSjyq/ksGKotAOnTEPJ8dM8TUDTYikNVYYYy8pi4Q6lXWDyDbdXE2C5QeJHAe7EHqaWQseZqLcJBFPQH2r/UOjwIDlmOntkBwZ5F3WVf6znDYdTzTRS3d9BqnxnHkHK3D4PcMFjqBOomRGI6Kf5Niiegn82VNNlMm/ReJ+U48lVpyvFaSsM+EHFbzemZ6S1bwSnco5KSAqtRhgEDANYhLyPjLw+812eYcRMfNru1db2MCKJaIrqz0FsmzChRA2K50ArB9WRxLSmoZQdXAurjOPdqjo5DZb2sLZM3q4legrC+m5abusSAhrvt6ycDCSBjvCLEw==
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(376014)(7416014)(22082099003)(18002099003)(38070700021)(10067099003)(261022075727099003)(261022105027099003)(261021121427099003)(261026140227099003)(261026121527099003)(261102123227099003)(261028144727099003)(6133799003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?LZ98pHmUlXi6ea/Ap6zUtpWADz56f6DOqgLjHLgKl5fASUID1/c6a6THWnwB?=
+ =?us-ascii?Q?vL1hDdWEghEwhJ7u2eaVnccaQPQNtJMl//OECxJeX1ndXTKw8omc1jOwnxDs?=
+ =?us-ascii?Q?HDs5uwoPyfoWZ+1eFKsnuVn/EHCfeNDeT+RFFwkpHTaoYm2j2+Fo85FjgVzU?=
+ =?us-ascii?Q?80Iw/Hbuv82ONBqzJ+cbgufqpKy1kfWyp+wEB/2gmBO0rLDyl+F8qD+3kme6?=
+ =?us-ascii?Q?Jx+IHkrOU8o1uUNFenLLHw73+qDt+Oe2l1bIQFp8f+L2ojJOHjFImgifXsyI?=
+ =?us-ascii?Q?d2Sq+p8As2N195WUlll1DNyKI224ZnP/9ZWvoKPPd2HdiA1iS4CdEhb40yt+?=
+ =?us-ascii?Q?0wFQr0ul8OxY7eAPoeOZRoT0DJz3Md81hH3uoTCWaK9TFvdnp4by5cN/eAqF?=
+ =?us-ascii?Q?XBFmqTnE4gGWbsN9j2GR1tc/ZknNKW3yBTJ948v2B41LXazjr5idp3iX0tje?=
+ =?us-ascii?Q?YWb5vfJvzicgLOYEnfokGkOEbFhhaGiATuzACQ7+SfBC6H/6rp4P6xzDEPe9?=
+ =?us-ascii?Q?DbtvzaFibMxL0qTxIKDKTqdimgEjfDmCFfac3Kqaf9uKhSudchBeOzDXl86T?=
+ =?us-ascii?Q?3SyDmihV00+Smf5rdtimQ/+/JC7YUXLqp8/pxgCM0/GtjZ3q2rKDJoTjeCim?=
+ =?us-ascii?Q?WbROE2e7nW2OSrMIo8viYdo9fgxNjHa0XDMWClVH1sBc+LwLkuT1eaGhDCX4?=
+ =?us-ascii?Q?YYfv1jHpCL9o/BHbyjWyrUeaWqz08Bz3M+rRNdIOO4Y+mIWPy/Ab9pmHcNNP?=
+ =?us-ascii?Q?7ESxvjHPxhWzi1ry1o16Tggm2QD6MQ/eXhqOWbavhqS88haHOA28KUdN/jjG?=
+ =?us-ascii?Q?LLm3xfHDbdoZdziEDAOHzpq5JS3jGf98p7vpze531Mtx8+ctxprzR+QVtnSY?=
+ =?us-ascii?Q?IspZWUQgDsOzWEDTrHuHNh67+646YF2hE4AqUIbkWScSVLl1O5t1cF+OKgiD?=
+ =?us-ascii?Q?8LklXU/pjGJ1LMikyL/SnrLC/Fki4cGOPebXRiK+bLpiP+kHtklUlk5RdJfl?=
+ =?us-ascii?Q?TB4yTxAXTL1xvcZvFR0xrnbJHqfu1NPpEFmxD8Cw4xS444tYEx6MwF+KJXmM?=
+ =?us-ascii?Q?T23BPKq4iX+iVA9oyNvgygIlVuXvFdmSYi3Ubbz1jezq3FslB6ORWQaEsv3b?=
+ =?us-ascii?Q?mM78r3S7q5xGyVFFa8vfJW8CqNIZDNxjdVt5LXa5Lm0HBw6vC6xLAveOsXan?=
+ =?us-ascii?Q?ZLy38bOuOSLlquRI6xTYiaV67MGbA8ksXWfhWDkDqlwhyXsb9pJUEBlOkcfJ?=
+ =?us-ascii?Q?Y+8DB4wMVaAJoCtmIETHd3mY48S8NlharG5+fmai38m0PF6ewwYh/fnK7vb2?=
+ =?us-ascii?Q?sY7jhcLlq4qdXBtqXtFmz1ce0WTMG7XBtMpRyr5hpTjSBLcjzr7k+zmHb/Mc?=
+ =?us-ascii?Q?/LaLb8a7f2nL3It2cVLxr1ZMPV0rBvhuBDk0jWXmSC+VtONVIQzCiBUVGcJa?=
+ =?us-ascii?Q?IkV1NfFMNlwyBXdRziV1Uk324r3NT5peR+cfANlkqWDDEEOpJIKYyyXGE9AZ?=
+ =?us-ascii?Q?6FzmFk8sRPcKRQf16AobjOSfSAsyFEG5cRMVf7hQOflA96oGRWfFhW76F/z2?=
+ =?us-ascii?Q?elbzMXoNoeqnHyo7oyueV46Q+SRR1DtDrCR7I/dEL4yLMRn3SeGghIq1Tw/K?=
+ =?us-ascii?Q?732CIHitCZ5JR7pWwf9voSlZWbUweot3qwHNXIU1zO2lZ2vm5X3Qk8WExSy4?=
+ =?us-ascii?Q?VQw5wDYenIjVhZtBiTzigKGD9YFvAsQiq46RMH8r0tBqBhg3?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -57,287 +152,39 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261111041821.2259326-1-shawn.lin@rock-chips.com>
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9338.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e27ba3c6-1ca4-494e-6459-08df565ac32b
+X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 01:13:13.0024
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: GE2ObGyCldApoRczoEn2TOR+kdKo0FcnEsoWzlXXhkDswGiCAF2ji5JZs94JA9vRgyAeimi9hOHJW5yHR+H4bw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR04MB10357
 
-On Wed, Nov 11, 2026 at 12:18:21PM +0800, Shawn Lin wrote:
-> dw_pcie_suspend_noirq() invokes the optional host ->pme_turn_off()
-> callback but ignores its result, so a platform that fails to send
-> PME_Turn_Off still has the link brought down as if the handshake had
-> completed.
-> 
-> Turn the callback into an int returning function and propagate its
-> error from dw_pcie_suspend_noirq(), matching how the generic
-> dw_pcie_pme_turn_off() path is already handled.
+> After a warm reset, the NETC timer clears TMR_OFF, TMR_CNT and
+> TMR_CUR_TIME, but the timer clock domain keeps an internal copy of
+> TMR_OFF. When software re-enables the timer, TMR_CNT restarts from the
+> value programmed by software, while TMR_CUR_TIME still tracks the stale
+> offset until TMR_OFF is written again.
+>=20
+> netc_timer_init() writes TMR_OFF before reprogramming TMR_CNT, so the
+> stale internal copy is not refreshed. This can bring the PTP clock back w=
+ith an
+> old offset on reinitialization paths such as resume.
+>=20
+> Write 0 to TMR_OFF again after TMR_CNT has been programmed, so
+> TMR_CUR_TIME follows the freshly initialized counter value.
+>=20
+> Fixes: 87a201d59963 ("ptp: netc: add NETC V4 Timer PTP driver support")
+> Signed-off-by: Clark Wang <xiaoning.wang@nxp.com>
+> Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
 
-This tells me what the C code does (propagates errors).  What is it
-telling me in practical terms?  How will a user notice this change?
+Hi Stefan,
 
-If the PME_Turn_Off handshake fails, we previously ignored the failure
-and brought down the link?  And something bad happened because of
-that?
+This patch has already upstreamed, see commit
+c3f2fc231a39 ("ptp: netc: explicitly clear TMR_OFF during initialization")
 
-And now we don't ignore it, so when the handshake fails we *don't*
-bring down the link?  And what does that mean to a user?  System still
-suspends but uses more power while suspended because the link remains
-up?
 
-> All existing implementations return 0 except:
->   - the Layerscape PF LUT variant, which now returns -ETIMEDOUT when
->     the PME_Turn_Off handshake does not complete instead of only
->     logging it;
->   - the Rockchip host, which now returns an error only when
->     PME_Turn_Off could not be sent at all.  Its PME_TO_Ack and
->     L23-ready wait timeouts remain non-fatal and just log, consistent
->     with the generic path, which does not abort the suspend when an
->     endpoint fails to respond: such timeouts are an endpoint behaviour
->     and must not make the whole system suspend fail.
-> 
-> Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
-> ---
-> 
->  drivers/pci/controller/dwc/pci-imx6.c         |  4 +++-
->  drivers/pci/controller/dwc/pci-layerscape.c   | 22 +++++++++++++------
->  .../pci/controller/dwc/pcie-designware-host.c |  4 +++-
->  drivers/pci/controller/dwc/pcie-designware.h  |  2 +-
->  drivers/pci/controller/dwc/pcie-dw-rockchip.c | 16 ++++++++------
->  drivers/pci/controller/dwc/pcie-eswin.c       |  4 +++-
->  drivers/pci/controller/dwc/pcie-qcom.c        |  4 +++-
->  drivers/pci/controller/dwc/pcie-ultrarisc.c   |  3 ++-
->  8 files changed, 39 insertions(+), 20 deletions(-)
-> 
-> diff --git a/drivers/pci/controller/dwc/pci-imx6.c b/drivers/pci/controller/dwc/pci-imx6.c
-> index 38a59795f98f..643b591c789f 100644
-> --- a/drivers/pci/controller/dwc/pci-imx6.c
-> +++ b/drivers/pci/controller/dwc/pci-imx6.c
-> @@ -1575,7 +1575,7 @@ static void imx_pcie_host_post_init(struct dw_pcie_rp *pp)
->   * register is reserved, so the generic DWC implementation of sending the
->   * PME_Turn_Off message using a dummy MMIO write cannot be used.
->   */
-> -static void imx_pcie_pme_turn_off(struct dw_pcie_rp *pp)
-> +static int imx_pcie_pme_turn_off(struct dw_pcie_rp *pp)
->  {
->  	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
->  	struct imx_pcie *imx_pcie = to_imx_pcie(pci);
-> @@ -1584,6 +1584,8 @@ static void imx_pcie_pme_turn_off(struct dw_pcie_rp *pp)
->  	regmap_clear_bits(imx_pcie->iomuxc_gpr, IOMUXC_GPR12, IMX6SX_GPR12_PCIE_PM_TURN_OFF);
->  
->  	usleep_range(PCIE_PME_TO_L2_TIMEOUT_US/10, PCIE_PME_TO_L2_TIMEOUT_US);
-> +
-> +	return 0;
->  }
->  
->  static const struct dw_pcie_host_ops imx_pcie_host_ops = {
-> diff --git a/drivers/pci/controller/dwc/pci-layerscape.c b/drivers/pci/controller/dwc/pci-layerscape.c
-> index 475aea3ef58a..8bd879226971 100644
-> --- a/drivers/pci/controller/dwc/pci-layerscape.c
-> +++ b/drivers/pci/controller/dwc/pci-layerscape.c
-> @@ -117,7 +117,7 @@ static void ls_pcie_pf_lut_writel(struct ls_pcie *pcie, u32 off, u32 val)
->  		iowrite32(val, pcie->pf_lut_base + off);
->  }
->  
-> -static void ls_pcie_send_turnoff_msg(struct dw_pcie_rp *pp)
-> +static int ls_pcie_send_turnoff_msg(struct dw_pcie_rp *pp)
->  {
->  	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
->  	struct ls_pcie *pcie = to_ls_pcie(pci);
-> @@ -132,8 +132,12 @@ static void ls_pcie_send_turnoff_msg(struct dw_pcie_rp *pp)
->  				 val, !(val & PF_MCR_PTOMR),
->  				 PCIE_PME_TO_L2_TIMEOUT_US/10,
->  				 PCIE_PME_TO_L2_TIMEOUT_US);
-> -	if (ret)
-> +	if (ret) {
->  		dev_err(pcie->pci->dev, "PME_Turn_off timeout\n");
-> +		return ret;
-> +	}
-> +
-> +	return 0;
->  }
->  
->  static int ls_pcie_exit_from_l2(struct dw_pcie_rp *pp)
-> @@ -179,7 +183,7 @@ static int ls_pcie_host_init(struct dw_pcie_rp *pp)
->  	return 0;
->  }
->  
-> -static void scfg_pcie_send_turnoff_msg(struct regmap *scfg, u32 reg, u32 mask)
-> +static int scfg_pcie_send_turnoff_msg(struct regmap *scfg, u32 reg, u32 mask)
->  {
->  	/* Send PME_Turn_Off message */
->  	regmap_write_bits(scfg, reg, mask, mask);
-> @@ -195,14 +199,17 @@ static void scfg_pcie_send_turnoff_msg(struct regmap *scfg, u32 reg, u32 mask)
->  	 * to complete the PME_Turn_Off handshake.
->  	 */
->  	regmap_write_bits(scfg, reg, mask, 0);
-> +
-> +	return 0;
->  }
->  
-> -static void ls1021a_pcie_send_turnoff_msg(struct dw_pcie_rp *pp)
-> +static int ls1021a_pcie_send_turnoff_msg(struct dw_pcie_rp *pp)
->  {
->  	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
->  	struct ls_pcie *pcie = to_ls_pcie(pci);
->  
-> -	scfg_pcie_send_turnoff_msg(pcie->scfg, SCFG_PEXPMWRCR(pcie->index), PMXMTTURNOFF);
-> +	return scfg_pcie_send_turnoff_msg(pcie->scfg, SCFG_PEXPMWRCR(pcie->index),
-> +					  PMXMTTURNOFF);
->  }
->  
->  static int scfg_pcie_exit_from_l2(struct regmap *scfg, u32 reg, u32 mask)
-> @@ -222,12 +229,13 @@ static int ls1021a_pcie_exit_from_l2(struct dw_pcie_rp *pp)
->  	return scfg_pcie_exit_from_l2(pcie->scfg, SCFG_PEXSFTRSTCR, PEXSR(pcie->index));
->  }
->  
-> -static void ls1043a_pcie_send_turnoff_msg(struct dw_pcie_rp *pp)
-> +static int ls1043a_pcie_send_turnoff_msg(struct dw_pcie_rp *pp)
->  {
->  	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
->  	struct ls_pcie *pcie = to_ls_pcie(pci);
->  
-> -	scfg_pcie_send_turnoff_msg(pcie->scfg, SCFG_PEXPMECR, PEXPME(pcie->index));
-> +	return scfg_pcie_send_turnoff_msg(pcie->scfg, SCFG_PEXPMECR,
-> +					  PEXPME(pcie->index));
->  }
->  
->  static int ls1043a_pcie_exit_from_l2(struct dw_pcie_rp *pp)
-> diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/pci/controller/dwc/pcie-designware-host.c
-> index f531c5b51b3c..eb11556aca72 100644
-> --- a/drivers/pci/controller/dwc/pcie-designware-host.c
-> +++ b/drivers/pci/controller/dwc/pcie-designware-host.c
-> @@ -1249,7 +1249,9 @@ int dw_pcie_suspend_noirq(struct dw_pcie *pci)
->  		return 0;
->  
->  	if (pci->pp.ops->pme_turn_off) {
-> -		pci->pp.ops->pme_turn_off(&pci->pp);
-> +		ret = pci->pp.ops->pme_turn_off(&pci->pp);
-> +		if (ret)
-> +			return ret;
->  	} else {
->  		ret = dw_pcie_pme_turn_off(pci);
->  		if (ret)
-> diff --git a/drivers/pci/controller/dwc/pcie-designware.h b/drivers/pci/controller/dwc/pcie-designware.h
-> index 0ece9c433229..9836ea9127bd 100644
-> --- a/drivers/pci/controller/dwc/pcie-designware.h
-> +++ b/drivers/pci/controller/dwc/pcie-designware.h
-> @@ -440,7 +440,7 @@ struct dw_pcie_host_ops {
->  	void (*deinit)(struct dw_pcie_rp *pp);
->  	void (*post_init)(struct dw_pcie_rp *pp);
->  	int (*msi_init)(struct dw_pcie_rp *pp);
-> -	void (*pme_turn_off)(struct dw_pcie_rp *pp);
-> +	int (*pme_turn_off)(struct dw_pcie_rp *pp);
->  };
->  
->  struct dw_pcie_rp {
-> diff --git a/drivers/pci/controller/dwc/pcie-dw-rockchip.c b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-> index 525a26ee1d07..ea7ef0be1214 100644
-> --- a/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-> +++ b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-> @@ -464,7 +464,7 @@ static void rockchip_pcie_host_post_init(struct dw_pcie_rp *pp)
->  	pp->bridge->broken_l1ss_resume = true;
->  }
->  
-> -static void rockchip_pcie_pme_turn_off(struct dw_pcie_rp *pp)
-> +static int rockchip_pcie_pme_turn_off(struct dw_pcie_rp *pp)
->  {
->  	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
->  	struct rockchip_pcie *rockchip = to_rockchip_pcie(pci);
-> @@ -478,18 +478,16 @@ static void rockchip_pcie_pme_turn_off(struct dw_pcie_rp *pp)
->  				 status, !(status & BIT(4)), PCIE_PME_TO_L2_TIMEOUT_US / 10,
->  				 PCIE_PME_TO_L2_TIMEOUT_US);
->  	if (ret) {
-> -		dev_warn(dev, "Failed to send PME_Turn_Off\n");
-> -		return;
-> +		dev_err(dev, "Failed to send PME_Turn_Off\n");
-> +		return ret;
->  	}
->  
->  	/* 2. Wait for PME_TO_Ack, bit 9 will be set once received */
->  	ret = readl_poll_timeout(rockchip->apb_base + PCIE_CLIENT_INTR_STATUS_MSG_RX,
->  				 status, status & BIT(9), PCIE_PME_TO_L2_TIMEOUT_US / 10,
->  				 PCIE_PME_TO_L2_TIMEOUT_US);
-> -	if (ret) {
-> +	if (ret)
->  		dev_warn(dev, "Failed to receive PME_TO_Ack\n");
-> -		return;
-> -	}
->  
->  	/* 3. Clear PME_TO_Ack and Wait for ready to enter L23 message */
->  	rockchip_pcie_writel_apb(rockchip, PME_TO_ACK, PCIE_CLIENT_INTR_STATUS_MSG_RX);
-> @@ -497,8 +495,12 @@ static void rockchip_pcie_pme_turn_off(struct dw_pcie_rp *pp)
->  				 status, status & PME_READY_ENTER_L23,
->  				 PCIE_PME_TO_L2_TIMEOUT_US / 10,
->  				 PCIE_PME_TO_L2_TIMEOUT_US);
-> -	if (ret)
-> +	if (ret) {
->  		dev_err(dev, "Failed to get ready to enter L23 message\n");
-> +		ret = 0;
-> +	}
-> +
-> +	return ret;
->  }
->  
->  static const struct dw_pcie_host_ops rockchip_pcie_host_ops = {
-> diff --git a/drivers/pci/controller/dwc/pcie-eswin.c b/drivers/pci/controller/dwc/pcie-eswin.c
-> index 5639666d5148..ed498601312f 100644
-> --- a/drivers/pci/controller/dwc/pcie-eswin.c
-> +++ b/drivers/pci/controller/dwc/pcie-eswin.c
-> @@ -269,7 +269,7 @@ static void eswin_pcie_host_deinit(struct dw_pcie_rp *pp)
->  	clk_bulk_disable_unprepare(pcie->num_clks, pcie->clks);
->  }
->  
-> -static void eswin_pcie_pme_turn_off(struct dw_pcie_rp *pp)
-> +static int eswin_pcie_pme_turn_off(struct dw_pcie_rp *pp)
->  {
->  	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
->  	struct eswin_pcie *pcie = to_eswin_pcie(pci);
-> @@ -281,6 +281,8 @@ static void eswin_pcie_pme_turn_off(struct dw_pcie_rp *pp)
->  	 * the skip_l23_ready has been set.
->  	 */
->  	pp->skip_l23_ready = pcie->data->skip_l23;
-> +
-> +	return 0;
->  }
->  
->  static const struct dw_pcie_host_ops eswin_pcie_host_ops = {
-> diff --git a/drivers/pci/controller/dwc/pcie-qcom.c b/drivers/pci/controller/dwc/pcie-qcom.c
-> index eba1b2cb30f0..9548c6568c82 100644
-> --- a/drivers/pci/controller/dwc/pcie-qcom.c
-> +++ b/drivers/pci/controller/dwc/pcie-qcom.c
-> @@ -1594,11 +1594,13 @@ static void qcom_pcie_host_post_init(struct dw_pcie_rp *pp)
->  		pcie->cfg->ops->host_post_init(pcie);
->  }
->  
-> -static void qcom_pcie_host_pme_turn_off(struct dw_pcie_rp *pp)
-> +static int qcom_pcie_host_pme_turn_off(struct dw_pcie_rp *pp)
->  {
->  	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
->  
->  	writel(ELBI_SYS_CTRL_PME_TURNOFF_MSG, pci->elbi_base + ELBI_SYS_CTRL);
-> +
-> +	return 0;
->  }
->  
->  static const struct dw_pcie_host_ops qcom_pcie_dw_ops = {
-> diff --git a/drivers/pci/controller/dwc/pcie-ultrarisc.c b/drivers/pci/controller/dwc/pcie-ultrarisc.c
-> index ee844ff7ed55..493b6c68b42f 100644
-> --- a/drivers/pci/controller/dwc/pcie-ultrarisc.c
-> +++ b/drivers/pci/controller/dwc/pcie-ultrarisc.c
-> @@ -77,12 +77,13 @@ static int ultrarisc_pcie_host_init(struct dw_pcie_rp *pp)
->  	return 0;
->  }
->  
-> -static void ultrarisc_pcie_pme_turn_off(struct dw_pcie_rp *pp)
-> +static int ultrarisc_pcie_pme_turn_off(struct dw_pcie_rp *pp)
->  {
->  	/*
->  	 * DP1000 does not support sending PME_Turn_Off from the RC.
->  	 * Keep this callback empty to skip the generic MSG TLP path.
->  	 */
-> +	return 0;
->  }
->  
->  static const struct dw_pcie_host_ops ultrarisc_pcie_host_ops = {
-> -- 
-> 2.25.1
-> 
