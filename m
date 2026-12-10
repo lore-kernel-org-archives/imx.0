@@ -1,123 +1,145 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796898721;
-	b=DC8WR85oaL1kPqdxN987IebjhuWaGvhTw/kSetsoL6ftYC2h6MV/DBkzVbArkDeERfde
-	 9hl9Q7Wi+HN7V01aMBN8xGtTdLKNNpt/ZpgWDUcqTJnfNaDDEHWKbDN9cckoa04sDwFlZ
-	 HY4L8swHQYF86iBLPt4dkEsP9lybe0rbuyCb1brBZfH8y9To5Ihi0adNYf1FGl8FWjD3c
-	 Qz5Cc1XhsdxAsWDlh9srZau3EaRRBKt8CC37FoSZ/COM+BZL/rs/UaCWA3oZ42SA/R9kQ
-	 DYqj97y0jFVMdGXYZLK2/6jqjbPg2V6m2X//AxbF54eYiZII6IJMK1ZnijxHbQ5/gKw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796898721;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=X5byt3vClgKo3Uo18++kZjxhn5Scvy53mdDxbW/Irt4=;
-	b=yrsvaWDT8dB5TW7QABUVxIAcHzs/paEBNMQ7w9iDQMmMGj90mQOQ+TSdDCmjJ6WhpLkn
-	 TVgSYiyRCX/MooWP4TWGtRpmwjI4KQ6q9KtRwPBruiMi+qOj/MbRb27HXt5HiA82LkpTW
-	 xXn5PWval8CC6vkDj5FpLVhqz3rZWbOVQOvTfHwSr2eKI5rtBhclLdDJIQGQWBD+Rgmup
-	 1jddeaZc7A8Xys+C23k1AHFTAzpWRXOZY6P9gmJBFupaLljiE8wYbAADIKfhxU9iFei7f
-	 HhoBz0FE2aKYIE6E1MR7nDh+y9EZdKojO+viyJKDWloR7Xq+fxC7kI2bFqEC/SzNrbQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Su2IKbB5;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="PM/PuH4C";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.10
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796899125;
+	b=ZJp5i1czRE6eq6AcXU/qk+OXj7A38e4XZcvY7tttDFucOdtGig5tIkgHerouvPmrx65N
+	 pV8U2VO+0Ah5Ber8hiVwcSIyUUNiYHN2UZO5t7Df/2WFuonzkTLtSMRXnRSwkEZBENOwK
+	 2O9bQOCahxwRCZR+2VL6cujj2KCNLeYoNageaSvE8D+t9xzwReUlTtI7geka8CQc19XJ8
+	 BBgc7HJpoRWeDzjEqVFrztYgFxXPqVer9XIxuoHc6PclRVIwCvCto0LhwFME4Qa/g1BJK
+	 SATL1bHTWZnVP/PSROuTkO0dQGIiG77ro/79FBe9Fvamt9sbza53mjUqnfpnviZKnaw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796899125;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
+	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ueLqHbCIiJau5p3+SG+qTp7vHBl3e24O0VmEJ3JRqPE=;
+	b=BsGCWSa4WCUkGh151y4wkdfID1CrMTkUs0a8XItG/wck/6AFrH3i1quh26RdEv+M/5Ki
+	 ocXQ+NVOoF6FywsKaG85av7QvAo/uCL08cbMnHE/5uHxr6iXjRB0BGPiPlxefjWoXk4gt
+	 Cil7qVT1ypbAjuXkMIU8oPQtZ0COtEDMCGmMXRQECXtoiemXQlEMBbY7BEmxVMXszzCF5
+	 csdbRc+AQtyC4oMOAhuW4woAfErDE/XX28cQcJ3o61mVa8KXvLKMzGtoCMwQKyWvTIbX9
+	 4KGK+s5OIvRNxsFYzWr3X8efOKRbbfpcgHCaNFrRfqhA1rUsUXF1QqdkzC34qc3BBTQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=HOj9fAo2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.10
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013010.outbound.protection.outlook.com [40.107.162.10])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D56C606A331
-	for <imx@lists.linux.dev>; Thu, 10 Dec 2026 10:32:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D56C606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 798C7606A681;
+	Thu, 10 Dec 2026 10:38:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 798C7606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Su2IKbB5;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PM/PuH4C
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA7Nn8r097756
-	for <imx@lists.linux.dev>; Thu, 10 Dec 2026 10:31:59 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=X5byt3vClgKo3Uo18++kZjxh
-	n5Scvy53mdDxbW/Irt4=; b=Su2IKbB5La4vO0Adb5yFcBT5N+L7+n7OL6rBvoGF
-	0My1PwT5dNyy4i31aKX8hwRMgqNOchqO9rtgy1aZC7r8C3ZOdz8p4raZiq41XaW5
-	yDKYWJsJxf6EsD91ZmzLCkj+Q5i3ZigS+52haWfSOObR4xtVmDhTD31z8VgBEK8z
-	o7cEF7naGpyiY3Xd468aFTjR7c2gsxV+kAOUHYe/ifR+6MeTCUF1pQ1585MRaYWM
-	bKyqefiM+jsnw/g9ZXRjdeKpuoJFJzk2T8uof2In18XvLdh1FnMFgle6Ym0WD+GH
-	uvjFwnbl5/4ramvqUW3JFc6mJ0WgLFvJjfiXnTYzxBhW2Q==
-Received: from mail-vs1-f69.google.com (mail-vs1-f69.google.com [209.85.217.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfqnggrav-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <imx@lists.linux.dev>; Thu, 10 Dec 2026 10:31:59 +0000 (GMT)
-Received: by mail-vs1-f69.google.com with SMTP id ada2fe7eead31-7db179783f3so401690137.1
-        for <imx@lists.linux.dev>; Thu, 10 Dec 2026 02:31:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796898718; x=1797503518; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=X5byt3vClgKo3Uo18++kZjxhn5Scvy53mdDxbW/Irt4=;
-        b=PM/PuH4CD/rVgCSFvesVPm7cUcRdxt3M8FvAwzEBvCHBBDGpowEtIOPEPr/x1316P2
-         TvKrz2uOLSnQnMyntmY8aihLVyfEfFRu9xRkUigddeC9bp/meA3dO3T9ek5np21CgUV2
-         q1Fup1lOhOfdJHehizrK5fmGRDA7B6Xl2EipGyweG9nk62vCGd5cpXMWEYGLsfRwWIz4
-         AhAVzP5X8gXxpXXtce9nsPeLr0nFFPAcSoH8jkzMO+xdlTUAS9rGswRPaNix7cGuBjuH
-         upzSba7d9boihTm8NZ3HuHQGY1cuFnex8kdPAPr6YsbNztiDTQu6wcONjGn2F/rk3QA5
-         fqFA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796898718; x=1797503518;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=X5byt3vClgKo3Uo18++kZjxhn5Scvy53mdDxbW/Irt4=;
-        b=Pk4oURriBSs/lLL17D5PyhdkI52Mfq4zOQSPKuAb9Yx05unKh7/iqmu9VW6h+17gL1
-         zLS1hluYGb7wbvoFFGiaduRH0Nu7R6AmxY2QGyapkaVVS+kXV2+Qz2U4VPBfUouDl+kZ
-         tiqJgsnSkhmOgzVfQE6LoNw9fvHX3U7Bl+ulabsD2BQf7iwv5sh5L52RSwmPnMBFlE2U
-         Hh5sHluZ7jwtoGxEcM8fQWcZMjVdV8S68lqMrdJ44JrIvw/0TJjqFpizVRI5uNq3AL72
-         gzoFo5bJPp89ou5Gu4i9mPPc+gb6g4j6PkqYOXQYk6yfeP5AuedcF4xIaCc3UivhBrP9
-         0OFw==
-X-Forwarded-Encrypted: i=1; AL+hErGu70/NsbsWhVsSqmIJyOjZRMRT8Jk6sdSzBXrSJHFh7FPWJbfWP91F+DCwRoGTil/KBCA=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFAMcIhanQ59lSq2xGlvC7+6LPxvspIVSEBt9bOlV9gqnY0IDDt
-	HwaBfxHUOdwwy/u6IX0t2xiRGrJVrijc0ie7FK3c/6n3dyyLClZi1MybDgT38W1cVX3zzR8Bd0D
-	xRAV45DlFO82N38sFVzBJYWkKGioIc5ikRGO4cFQTRsRwSgpHSAzgROQ=
-X-Gm-Gg: AZFdTZfw4JuD0NOMgDVUoweF+OzcFP1T9f61f/E9dfpc96bILNtitKXw379n8c8RV3D
-	60hdHHe40eLdBRZen4ugO4vfsQ/DbonZrc0npdQBze9/DfO8N55Ve4iTDMnALRyeEz0agsiqfoU
-	k30FQWehn0S8ySC3iNfwSIPTeMsVs+p+tYCr2Q6KYZaTCUGAMKWcH2YImf+T31GUggY2FW5uM8F
-	Z+P0jGTLHrnO7Sh/pJ1Fq7lHIclSrZc+dgxvx9P7AaPmuGl+/cIq+PO4NGWZB2Tr/hf8WqYkv8s
-	ckD8tuXdDVFVCRiuMKoHkFv6l0+nkQkVZX5ryZ84dqBxZmquQAzuiIexwm72gI6CLIoFXsSxRGW
-	j2/bnPH0qN5lZPF/ZluBrIcoTNYG++cZBUyfR0ySaOGoUzqF20SAw4DmDTKxCCMuI22vr5A==
-X-Received: by 2002:a05:6102:6f09:b0:7db:1ccc:42dd with SMTP id ada2fe7eead31-7db48ac8f5amr2634293137.4.1796898718432;
-        Thu, 10 Dec 2026 02:31:58 -0800 (PST)
-X-Received: by 2002:a05:6102:6f09:b0:7db:1ccc:42dd with SMTP id ada2fe7eead31-7db48ac8f5amr2634273137.4.1796898717919;
-        Thu, 10 Dec 2026 02:31:57 -0800 (PST)
-Received: from mai.linaro.org ([2a05:6e02:1041:c10:7d20:e20f:a77f:4ef7])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0291f1608sm12439048f8f.40.2026.12.10.02.31.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 02:31:57 -0800 (PST)
-Date: Thu, 10 Dec 2026 11:31:55 +0100
-From: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
-To: Lee Jones <lee@kernel.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
-        Daniel Lezcano <daniel.lezcano@kernel.org>,
-        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-        Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-        Pengutronix Kernel Team <kernel@pengutronix.de>,
-        Fabio Estevam <festevam@gmail.com>, Peng Fan <peng.fan@nxp.com>,
-        Pengfei Li <pengfei.li_1@nxp.com>, linux-pm@vger.kernel.org,
-        imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-        linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 10/10] thermal/drivers/imx91: Use
- pm_runtime_resume_and_get() in imx91_tmu_change_mode()
-Message-ID: <axp_mymRyrg1-cyN@mai.linaro.org>
-References: <20261203195529.3063246-1-lee@kernel.org>
- <20261203195529.3063246-11-lee@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=HOj9fAo2
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=gOC0ZpRbrp+1ktGAlUfsPJNtW5HBafE2Ef225wiamyvY4un4fIRw4oepvXO+d0v508qN9grEf6wMWgRG8slw2TUgtnKCmBzFk+UAokA8ZJi0PwLN9NOTB0DYz3vWGndl2wQ6ybWi64Dc35AqaE1mF8cUrnWcfQz3WRYvg6oVochTiFc/T/8PsqTCYuvr9oX0cX/GS48J847wIy4btKWKFfomMV0h3tTImMZlkMexaEnTmznEZHyvUdaI6qkgYtvUsZXYP0EiVErC7i44LBM/brgp9mqmXwpDKYw5F1RK6ROfa0vknYS3QuffC94DUsQvBwf7PdLhRQfi2mtMb2DbUQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ueLqHbCIiJau5p3+SG+qTp7vHBl3e24O0VmEJ3JRqPE=;
+ b=eLNvodFF9gX5p5xUUTohGZfPrr71ujkwaf/dyoGKHaSBIXHrEp9VRbWv+yKgyKMOJoN662FW7jQgrjtXG4VmZiEyhkBTuIXnbfSBhu3kT/sapzEqOXzxiaOMlI124tlcAGfZWe6wWhSitP1SgzKc7kI2LnB73k9260Kg5O7KAj+8CLgnGygOiUgImHRum28Rr9PgylZz+4WmlvPpeYPrlDHkd3CNAdyFL+1qeVq9J3683/7TgKk6oYvEjLhmVLCHylC3/dSR7ejA5+mTGqNAx25ZwDmhvkNxWWDbPXju+0T1a6s91T7lvp35fUU+euV6/GpfSc43i7HG5AoC5UoWqQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ueLqHbCIiJau5p3+SG+qTp7vHBl3e24O0VmEJ3JRqPE=;
+ b=HOj9fAo2StNiOl9KASWIKE68mFx/WrYKME9qnm2+13+AaVy7a68FGuSqTyfBH+y2f+9k/hMuFYs6cy84n0rRk8FEMcZ2+C9VFAMVqFVT56e69+3nMWsjwCjseQgNXxPMwb8XzDxO/JSKM/VOMKsci1S27dr5hXoOydOMHLkczcdjYvQTaYyqBubxy27K4VZd4dzU97HRICzCPnZ2NAOQd8bPFZjpTBP3Snwj66tbZ8oHgbX+r0uZpkHsrDbqhPIaktHc7nx61EvOJg3xBy/fspgJ69DR5kg9h4a+bW8N14ybziOAMTWbmHzGx6osbA2FYMbue5pXT+08kzkAdQmsCg==
+Received: from AMBPR04MB484752.eurprd04.prod.outlook.com
+ (2603:10a6:20b:7da::11) by DB8PR04MB6779.eurprd04.prod.outlook.com with HTTP
+ via P2P; Thu, 10 Dec 2026 10:38:39 +0000
+Received: from AMBPR04MB484752.eurprd04.prod.outlook.com
+ ([fe80::47e:af5a:c2c:93bb]) by AMBPR04MB484752.eurprd04.prod.outlook.com
+ ([fe80::47e:af5a:c2c:93bb%6]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
+ 10:38:39 +0000
+From: Sherry Sun <sherry.sun@nxp.com>
+To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>,
+	"Sherry Sun (OSS)" <sherry.sun@oss.nxp.com>
+CC: "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"imx@lists.linux.dev" <imx@lists.linux.dev>, "robh@kernel.org"
+	<robh@kernel.org>, "conor+dt@kernel.org" <conor+dt@kernel.org>,
+	"Frank.Li@kernel.org" <Frank.Li@kernel.org>
+Subject: RE: [PATCH] arm64: dts: imx943-evk: Add Vaux supply to keep M.2 power
+ enabled to avoid false wake-up
+Thread-Topic: [PATCH] arm64: dts: imx943-evk: Add Vaux supply to keep M.2
+ power enabled to avoid false wake-up
+Thread-Index: AQHdg8VQSr0GaLS1B06igK+1EFM9IbdMibmAgAmLvdA=
+Date: Thu, 10 Dec 2026 10:38:39 +0000
+Message-ID:
+ <AMBPR04MB484752A08F39943008BAB234ED92542@AMBPR04MB484752.eurprd04.prod.outlook.com>
+References: <20261204-943-vpcie3v3aux-v1-1-022877cfc1b3@nxp.com>
+ <sashiko-outbox-249387@kernel.org>
+In-Reply-To: <sashiko-outbox-249387@kernel.org>
+Accept-Language: zh-CN, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+x-ms-traffictypediagnostic: AMBPR04MB484752:EE_|DB8PR04MB6779:EE_
+x-ms-publictraffictype: Email
+client-request-id: 5f9da3df-9969-4626-8dca-3ff97ecea152
+request-id: 5fdc38d1-47da-49fe-ae47-08df56a9c0e1
+x-ms-office365-filtering-correlation-id: 5fdc38d1-47da-49fe-ae47-08df56a9c0e1
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|1800799024|19092799006|376014|366016|23010399003|4143699003|11063799006|18002099003|56012099006|6133799003|38070700021|22082099003|261026121527099003|261028144727099003|261022105027099003|10067099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|261026140227099003|261022075727099003;
+x-microsoft-antispam-message-info:
+ I272tmE7+w4dGXj4dHke6gS/cQdc84JWfo31R/n+JJh65YFG5qw1/MCcrHS7DCVecp453F1rjDrGUE7m9uKfcK1u4ZUyREH6yKica/HhMC6/x0LVAZrtQhs2fDx+clZYYgqThpDQeYS5TeW5KeIZ+O74tGhwthSVREzDTgpE9su14h3igzcHrtxPSv3FJTa1wRlYQ/dNPE5JjLOGQE4d2EAZumaC6goMqCf57Pr5XZfGz0l5hcrlOGd/LZemU1le1mix+Qa38LH72sE9ZeEHpgHd9f+9FixyPoSe0Jm/ijspIZE3laIJTJOJjAs1QZGrWJR6mEezXyp4YOqds5z3fyWCPKwYD/yboAERmm32FFerswJdYiMjEQG5eDeUYr4alKf9YlAQqdXw93O+pzgfcAeusCyo25npPoPN1IlNm909tgfHbbXpbvTCj6fpqdJWLo9kcxRriH8wEvDrDi7Cf9fOWw8XN26XiCgp2+MczcWfPTWS4ntEvPbWXpzO/oKO6OykheDGpao0jy/y+7xvVY9Swe2D1VJ/4AwgvPy243qlUyCV+rDnez3nj4xCoLEVkWV81bTbQfwXOGoBt2JHefeRaXE6mQJecKP+AXjAObvD7RpvSKEqe/hwj/2/mkj+Ziyg6B0bWczoANJ8aotFJQ45c923ZKb2Ipl6mbbHTreEaJy7g8LODUIswcjbKdueBIjCx2GE/X/+BddqtYvDWOwFCyjejnfQHl7TqrfdfnA=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(19092799006)(376014)(366016)(23010399003)(4143699003)(11063799006)(18002099003)(56012099006)(6133799003)(38070700021)(22082099003)(261026121527099003)(261028144727099003)(261022105027099003)(10067099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(261026140227099003)(261022075727099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?esL39a5ACRQ+5GFmr1nZcigNHCb234cVo4n5coNyhQte+H3ierBrulUXCEOy?=
+ =?us-ascii?Q?9agmPfkV8sd3JiFnKsxmepsvA3mHgRZQ3m25hCZ+gpB4IzTFCudiVVhNn7U2?=
+ =?us-ascii?Q?o2He4NmqSXASWiGa5FiiNGcVAw4mC2+88JcbTFnK0r/F9vLLcT4aEmUuKNZu?=
+ =?us-ascii?Q?fyapZT9Dl3HlJhDh5xSm70a35mO0xmF0QvoYKIFSBnPx2x9xajHguMfJvu2e?=
+ =?us-ascii?Q?Mba8zA97iFkPPg/IPRw48gBcP7Qb95EDOCjioonGuHdLWb8f8/TxbaWZTcsc?=
+ =?us-ascii?Q?SADOfrMf9bDrszdg9EqBFJKpYC1JLWC7mbTzL+sz1MFE4ixkbWND8ygTMyYv?=
+ =?us-ascii?Q?Fp+mvARrO2rV5n5RyZul3BNOUOLVsnUEWEYSDd0Vis+qSN9XNz9A719zJkO0?=
+ =?us-ascii?Q?cGrOqS4gGC9GMhmBGvmwNUA911zyiPsPAVjUxtOvh2vY+9BaJePOkCx0f77B?=
+ =?us-ascii?Q?A/YyJTSOqtMaSuBzsGFnqX5cqvrrRFPoLd04iLhUmE8ZWQaAO6sHqbRjGKKF?=
+ =?us-ascii?Q?092hlhNOMXw5G8jpKfT77bwBzKpQGZFM5fm+G9UUFDxAFmMZjSZIQQNgIYIm?=
+ =?us-ascii?Q?vy1Kqos/VWmSKvuFxmtEDG9svNdzA1OkVO6Xk/QHeKnhHRC7NIGJZhII/mo4?=
+ =?us-ascii?Q?WbfJ3C7e1NWYiQ7ACqAM+d53x+ww3yekLR6uOBEcK54yFCJBgEBVGHD/0FGJ?=
+ =?us-ascii?Q?zXc1C583wexuKWK+rklbMWmFkUtvsy0hgGFnPeF+OC2OLaeXfAGAmmS/X1D5?=
+ =?us-ascii?Q?Hop5yuA8xvlhwSfAKIjMv07vcEpH6BCd6q9ef7eV0pez3vlYOxoqV+GRIwa7?=
+ =?us-ascii?Q?r07JLWx5k6yRT1RCiVE4fEiNZqGFSEMhsMglPBMDU9iYhNaXhtF5687npHb2?=
+ =?us-ascii?Q?HBVwLC9WCVn0dCVeCus9ijqEQC2YGmXGvcea0xxX7SoKC8xPM3FLDiH7YKME?=
+ =?us-ascii?Q?86IUkKZrxbw/zRERW1VkXDOUh9b4AQWu5fkMugbv4uaPaaS7UVvPrYX7xbP8?=
+ =?us-ascii?Q?7Sa2BGhoaDc/DpUyL5e8ggct5g2F2yeP35Ma0Xbq1oETO82VvjLqjrc8Qkv5?=
+ =?us-ascii?Q?0hPBnuoLgX3digOuQZM5RcqaMa7jq1Jeyjn82Trv66AHmJ1oL4J6w2ay2Yov?=
+ =?us-ascii?Q?xFO2dABIbN2fJHSXS03yXshcb2xPdMnZhyeM1G1zjarpJ6221Qkk9iMt8bFI?=
+ =?us-ascii?Q?OQqked2iNrYWvvMXMoXHpnFce4MtuBF7ix09XqySCGeQRBI7pcEZXwKC1OqH?=
+ =?us-ascii?Q?hstxJZwTTiq6p8ZOf8gcLZAEhnV4BrnRaG6CCdcyhYFe3/q45mQYMMxvISgE?=
+ =?us-ascii?Q?mJ0Ot6sZxLWdM12w1tms0rOpWrPMg3JMkTH389yFkmhCAB4Z0qpijzDLJ9h2?=
+ =?us-ascii?Q?EVj84EQAOiS+ziUcbtvI713BSt0otlmZ4IjKCk/K1rfcvEmBQCsAnlGr3CiM?=
+ =?us-ascii?Q?OPZuDo02JfTLQ5P6kYkj0qBOW5jqnKx2j2XNVeHOJGvEH8IE7hylpYvM+MFD?=
+ =?us-ascii?Q?7SQIWj0zByf8eJlrQR5TPcS8NCAneMxgu5rfDZ4nXf66qoyEMfUnlSV8xzIk?=
+ =?us-ascii?Q?giUQoVKTnUr6E8jEcGOik8629Bq7btSbtv43WMhUf4jW9uAOvdQt0MNCgA12?=
+ =?us-ascii?Q?fH2S6Uo9rmwscwL/TtnTkjxL98ofDzN8EVssJ5/aGUqlux6AyVF5O46Nl0+D?=
+ =?us-ascii?Q?w1rOpW5cEDv86Pgk6YRPPpNRFbCYIZ0/6cIkuHyjoAJ8UA8n?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -127,50 +149,161 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203195529.3063246-11-lee@kernel.org>
-X-Proofpoint-ORIG-GUID: rw0XIAmv3cdjzf6poy4Q5BlmXIyX2iM-
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0MSBTYWx0ZWRfX5qXLTpF1dBGq
- 9cH09vgjbvNwKy8UqHTdinwI6i6JRT+GEvjq13ZCvbeelL8yG3he632+KTB8M+8gDGu9PnZ3baS
- M8fpV1g/i/YUj5Hz5x8poihUZAE9EKDepMNbIowh2ZlAEkOaUcU+nYHORkoHjpnzlvBRgrG4x2j
- 4lpP+vMwKRC424BWHYLCJ/0gdmPXmIHCEebFMPnto0r5+4Bx62nvcV6sbkvXqpa0effmFx0UFOb
- N9/f/2+zagTS7eYEQhvewmFtN5oChHztBtW3KZyAMxU8QOBKDtI14eiUCLm/zu7WIfg0fQNE96N
- PYOCgqAX+AF1xF5lDHsjEGdu1XiWQRBxu2++fRV76+00DY7sbc9GrylNtQ1g+KkhyYYp0CtWQWG
- Coo2rA8fDqjRDRXf0gD9Oye1NvEnY0LRfKXmwMgbSrvga4O9kEISULzID/HJPxLvwcdGNov07zZ
- Ob6kMp59QKwkLW07TEw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0MSBTYWx0ZWRfXx0yihL+DAtkB
- Lp442gne25NbBYQS6yEsMbWlHBBYJurnY4Ub3IdQvzzFrBrDCa4APC6RYeRXh7xHN0YGSjzlT7H
- +3sGGvEXj3+vi3C3Z7Ypmj0vBy3KQsA=
-X-Proofpoint-GUID: rw0XIAmv3cdjzf6poy4Q5BlmXIyX2iM-
-X-Authority-Analysis: v=2.4 cv=S4ZMU4sP c=1 sm=1 tr=0 ts=6b1a7f9f cx=c_pps
- a=5HAIKLe1ejAbszaTRHs9Ug==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=c92rfblmAAAA:8
- a=VwQbUJbxAAAA:8 a=NXT0im3LJDLon-yWyvUA:9 a=CjuIK1q_8ugA:10
- a=gYDTvv6II1OnSo0itH1n:22 a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 bulkscore=0 priorityscore=1501 suspectscore=0 malwarescore=0
- lowpriorityscore=0 impostorscore=0 spamscore=0 phishscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100041
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AMBPR04MB484752.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5fdc38d1-47da-49fe-ae47-08df56a9c0e1
+X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 10:38:39.5363
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: qHbO7MvTc3WgkchyD0Bygkhm2/o3GdIl2YGsZ5ZFz66B1L8KsY6i9RFGDqLrAOO+cT4bKUdArrVd0lfihh7nBg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB8PR04MB6779
 
-On Thu, Dec 03, 2026 at 07:54:21PM +0000, Lee Jones wrote:
-> When enabling the thermal zone, imx91_tmu_change_mode() calls
-> asynchronous pm_runtime_get() and immediately writes TMU control
-> registers before the device has resumed and enabled its clock.  On
-> error, it also returns without dropping the incremented runtime PM
-> usage count.
-> 
-> Use synchronous pm_runtime_resume_and_get() instead.
-> 
-> Fixes: c411d8bf0699 ("thermal/drivers/imx91: Add support for i.MX91 thermal monitoring unit")
-> Closes: https://sashiko.dev/#/bug/linux-c0418783-a24c-4ee1-a794-72b47eb4dfce
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
+> Subject: Re: [PATCH] arm64: dts: imx943-evk: Add Vaux supply to keep M.2
+> power enabled to avoid false wake-up
+>=20
+> Thank you for your contribution! Sashiko AI review found 3 potential issu=
+es to
+> consider:
+> - [Medium] arm64: dts: imx943-evk: imx_pcie_host_init() glitches
+>   reg_m2_pwr on defer
+> - [Medium] arm64: dts: imx943-evk: imx_pcie_shutdown() leaves
+> reg_m2_pwr
+>   powered on
+> - [Medium] arm64: dts: deprecated pcie0 vpcie3v3aux-supply duplicates
+>   reg_m2_pwr
+> --
+>=20
+> commit f275ca2547acea4eede10dde401de8e9c4d1539c
+> Author: Sherry Sun <sherry.sun@nxp.com>
+>=20
+> arm64: dts: imx943-evk: Add Vaux supply to keep M.2 power enabled to
+> avoid false wake-up
+>=20
+> This patch adds vpcie3v3aux-supply =3D <&reg_m2_pwr> to the &pcie0 node o=
+n
+> imx943-evk so the M.2 3.3V power rail stays enabled when the PCIe driver
+> would otherwise power it off during suspend.
+>=20
+> > diff --git a/arch/arm64/boot/dts/freescale/imx943-evk.dts
+> > b/arch/arm64/boot/dts/freescale/imx943-evk.dts
+> > index d8fe04b64191a..2a445d21821e8 100644
+> > --- a/arch/arm64/boot/dts/freescale/imx943-evk.dts
+> > +++ b/arch/arm64/boot/dts/freescale/imx943-evk.dts
+> > @@ -1428,6 +1428,16 @@ &pcie0 {
+> >  	clock-names =3D "pcie", "pcie_bus", "pcie_phy", "pcie_aux",
+> >  		      "ref", "extref";
+> >  	supports-clkreq;
+> > +	/*
+> > +	 * If the i.MX943-EVK installs a PCIe M.2 device that doesn't support
+> wakeup
+> > +	 * or cannot generating PME from D3cold, the skip_pwrctrl_off flag in
+> the
+> > +	 * PCIe driver will be set to false, causing the M.2 power to be turn=
+ed
+> off.
+> > +	 * This will generate falling edges on the BT_Wake and PCIE1_WAKE
+> pins,
+> > +	 * falsely triggering the wake-up signal and preventing the system
+> from
+> > +	 * entering sleep mode. Add this Vaux supply to keep the reg_m2_pwr
+> enabled
+> > +	 * to work around this issue.
+> > +	 */
+> > +	vpcie3v3aux-supply =3D <&reg_m2_pwr>;
+>=20
+> [Severity: Medium]
+> Should this deprecated host-bridge vpcie3v3aux-supply property be added t=
+o
+> &pcie0 when m2_connector already owns reg_m2_pwr?
+>=20
+> The M.2 Key E connector node already claims reg_m2_pwr via vpcie3v3-
+> supply for pwrseq-pcie-m2, and host-bridge vpcie3v3aux-supply is
+> deprecated for new i.MX device trees.  Holding a second enable reference =
+in
+> pci-imx6 to work around Linux's skip_pwrctrl_off flag prevents
+> pwrseq_pcie_m2_vregs_disable() from ever powering down the M.2 rail,
+> even during suspend or with no card installed.
+>=20
+> Because &scmi_misc enables BRD_SM_CTRL_PCIE1_WAKE and
+> BRD_SM_CTRL_BT_WAKE board-wide, tying this workaround to &pcie0 still
+> fails to cover unbind, probe failure, or overlays that disable &pcie0.
+>=20
+> If the board cannot tolerate reg_m2_pwr turning off while those wake line=
+s
+> are armed, should that constraint live on reg_m2_pwr (for example with
+> regulator-always-on) or be handled in the PCIe/pwrctrl/SCMI wake path?
 
-Applied, thanks
+The second reference is intentional: the i.MX943 System Manager controls th=
+e
+wake sources, and Linux cannot mask them before cutting M.2 power during
+suspend. The host therefore needs to hold the shared power rail for its lif=
+etime.
+And don't worry about the unbind, probe failure or disable &pcie0 cases,
+pci-imx6 driver suppress_bind_attrs is true, so doesn't support unbind; if =
+the
+host is disabled, it never takes that reference; if probe fails, devres rel=
+eases it.
+
+regulator-always-on is too broad for this requirement. It would turn the ra=
+il on
+when the regulator is registered, and keep it on even if PCIe probe fails. =
+With a
+host-owned reference here, a failed probe releases it through devres. The r=
+ail
+can then turn off if no other consumer needs it.
+
+>=20
+> [Severity: Medium]
+> Can this glitch reg_m2_pwr on every probe deferral retry before w-disable=
+1-
+> gpios is asserted?
+>=20
+> In imx_pcie_host_init(), imx_pcie->vpcie_aux is enabled with a devres dis=
+able
+> action before pci_pwrctrl_power_on_devices() runs.  If
+> pwrseq-pcie-m2 has not yet probed to assert w-disable1-gpios,
+> pci_pwrctrl_power_on_device() returns -EPROBE_DEFER.
+>=20
+> Devres unwind then disables reg_m2_pwr right after its 5 ms startup delay=
+,
+> power-cycling the M.2 slot without w-disable1-gpios asserted and violatin=
+g
+> M.2 power-up sequencing on each deferral retry.
+
+A deferred probe can briefly cycle reg_m2_pwr. On the i.MX943-EVK, however,
+W_DISABLE1# is asserted low by default before the M.2 sequencer probes, and
+pci-imx6 asserts PERST# before enabling the rail and leaves it asserted on =
+deferral.
+On a successful probe, the sequencer releases W_DISABLE1# only after power
+has settled, and the host waits the required delay before releasing PERST#.
+
+The defer retries therefore do not violate the card's power-up sequence.
+
+>=20
+> [Severity: Medium]
+> Does this leave reg_m2_pwr powered on across system shutdown and warm
+> reboot?
+>=20
+> imx_pcie_host_init() only schedules imx_pcie_vpcie_aux_disable() via
+> devm_add_action_or_reset(), which does not run on shutdown.
+> imx_pcie_shutdown() calls pci_pwrctrl_power_off_devices() to leave the sl=
+ot
+> clean for the bootloader, but never disables imx_pcie->vpcie_aux.
+>=20
+> With both pci-imx6 and pwrseq-pcie-m2 holding enable references,
+> pwrseq_disable() only drops reg_m2_pwr's enable count from 2 to 1, leavin=
+g
+> the M.2 rail energized instead of power-cycling the card on reboot.
+>=20
+
+I confirmed on the i.MX943-EVK that the M.2 power does power-cycle during
+warm reboot. The drop occurs during the next kernel boot:
+reg_fixed_voltage_probe() requests the active-high enable GPIO as
+GPIOD_OUT_LOW because the regulator has no regulator-boot-on property.
+imx_pcie_host_init() then enables the rail again. So no issue here.
+
+Best Regards
+Sherry
