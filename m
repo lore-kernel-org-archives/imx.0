@@ -1,87 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796926322;
-	b=QsIe64dG0i3J9/9oaJOHfi8MSYDCmpkaNmyvMikEO8ouH26CJDkvuO6KvUrq75+TeAEQ
-	 Jd8kJ9zMxeVmGx3bQ4qxk2IFOeKCT51eIiAT0H6SqHt7/kz8P2wjQ0bKwEDw/GtIytCUk
-	 Wgvs0qfHdlZsmZ8LTVGbdY4LKdPjG8lCG5TAEXhEi3lmjG7x13M4mccODpHwirM4cAEDN
-	 RDbrQRCBP8ydGtQ6TNBhZNgsTxbKVBTZ4BgjTTexWG/B6tc9Eox7+TmgjvZPWHwUBzqZ3
-	 gIdUZ2sNAdsC8HCCL6hvwEJ+2jpLiJQZo7adM+feX7twS+AMRi+mzdnxJls9JKRFpNg==
+	t=1796933481;
+	b=yeRtySTWr62SOhGqeZhXe9adnxLcIATB9I1s2pVuWDC7kESXwpSJ96zx2Y0rWqxR3zuc
+	 ILbAyNfk+L0Qmk5Z2dxhl/W2yfw9erqYASb6xFnZvwEFC4rG4IlMvVuOzCd7X28P9uzyr
+	 dbNHBUonHofJJtUhxkGk7pKZfaaqmaZ7PjIO6wbCNfw7slqtkX8YZrnhn7g26sXbSMcm6
+	 iGduTYEPxklHaqkR6rla+jyDefmZBQG2xXsG03dxigT1w0SkXgfUpw67WdRORAtkmeDQ0
+	 W5T+Y4BU4MOOlnrotppFT65S6Gn4NgHDvqum3W3A6OmVjTKOroen/lKKYYgdi1zBNMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796926322;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:X-Mimecast-Spam-Score:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=I9fpoCSTUbvVeR9VBhiqehe8tG6GuWLSmY3FXw0Tgcs=;
-	b=RCPpLkr1QOHEHNPEYjMS4kZHIDSEOeIOe8R10EpQO//+LjQ+yxUORrwj5hwZVpMTAKay
-	 8nhju3sCf5//xflLw/k8ml4KLsPXW19lcRei0KasqgCnNQ10imWfHgx7KgG6K3oKdQ9i2
-	 aeGkkzH3Kl4bnJridb7yglPjCFOKiOsGtRFGQG28LToMtg4EB9Af6V/OXud0/9zCP1KMD
-	 XgAz3DJ3KPAQg+xQBIUUBzzfZwNEyGssSdcJ7pnFeDEWShDyQBR7J70evNc6r1AWrDzcO
-	 Y4sg/fJw5wHLMdyIyJ72XLAkm6XzDde+Iow8fN7bXCK3hCVI9Q3gjrjYefPCRTLWAfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796933481;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=00UypJgF98kLu2KsFRqrlS7Rnp0NDzMYbmYljn7qako=;
+	b=xFzs9Kcs6IpQVDMbQswaW6L5awzugj+L4ZDeot/5zd8SS+y8sLBzzzPAGqzYWIfadSqH
+	 r/1GBSLtlPFGEZqWC4xWs7ApqljBZHyIomZMJb3xMl1pB//gUxp+n460mve+x+N0izkqn
+	 tcO9BS+UZhuFwyjZ/npj86XAuU8hTQK6nV5P2IqSUxy5WeJ7Wow9CGr1znJTLyyD1VRb9
+	 PdfCJE7hyPAnHdO3LJy1WaLOqoBUvVWYrVDFMp2nNHtc0ahhm5/t2eTJhIyHTaBklA/s4
+	 DPSGsH0SxNfV+zlIlO1QEBYCBegrIftfmB2ol0W+Q4FYeXo22Uu116oeguMds8QH6gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=L976UbAn;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dI48/hXU";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98D29606A68D
-	for <imx@lists.linux.dev>; Thu, 10 Dec 2026 18:11:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98D29606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DE35606A693;
+	Thu, 10 Dec 2026 20:11:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=L976UbAn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796926315;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=I9fpoCSTUbvVeR9VBhiqehe8tG6GuWLSmY3FXw0Tgcs=;
-	b=L976UbAnFwfviCtmGwcefYS4jCalAdgUVMkqZFMXkosxYS+618gU6Px8eOUI7AYNIGSo4t
-	tZ7E/NR1uzxF6oGXNjawjZ3Cb8cRCpOFZCKnlTEH1znMeS1lZBfYXWsPL40WdpUaVN9LVn
-	fn+LqQjdOTVUbAdnWvTU2jAj5hRzFZ4=
-X-MC-Rep: binary re single
-Received: from mail-lf1-f72.google.com (mail-lf1-f72.google.com
- [209.85.167.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-610-Wig8NKL7NiOW-a68D8Lj9Q-1; Thu, 10 Dec 2026 18:11:54 +0000
-X-MC-Unique: Wig8NKL7NiOW-a68D8Lj9Q-1
-X-Mimecast-MFC-AGG-ID: Wig8NKL7NiOW-a68D8Lj9Q_1796926313
-Received: by mail-lf1-f72.google.com with SMTP id 2adb3069b0e04-5bff2a0a112so186016e87.1
-        for <imx@lists.linux.dev>; Thu, 10 Dec 2026 10:11:53 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796926312; x=1797531112;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=I9fpoCSTUbvVeR9VBhiqehe8tG6GuWLSmY3FXw0Tgcs=;
-        b=xkV96loZOllRVU6pNoNqVKQ2glNs1sa75OEKXQ6HX/RlWQyEQv3lPuVD2pbHcPjqtP
-         4EJae+kFyJWe0v+cMaHSbDnke7U30dQINTZX+caDoezLhJyRO6rZMdHiJIkX5rqCEI+t
-         BK6gcxEtf1/+q9GxJ71EhTk5bKQoigkBSrBEQknp/BZmR+AgNWkDGjuzMaE9ar9r1N1h
-         9RRpHOO7uy6yhoGz6SNd5QSSaKiBMa8dkXwohhVkzU8ZpqYKDUSwU44k3lIyTFpOLdin
-         xs3+7zIw/AYR/Db1x1geWxyJASZ7Btk7uwMo4m06SJVljs2XeYkj+x/N5t/HlLoRmrTx
-         O3sw==
-X-Forwarded-Encrypted: i=1; AL+hErHXbKyJCDVhmwHairPWPnu8jts16KpZi0UmseCVXvpDJczlxFWNdZ8dQHf9eI6QFa+WHk4=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEtg2wOj8xw+/Cr6hU3N7sNCTLUhehDuJnuFwz87mR2+OIg6Mx3
-	4ORpM9hrRJ49Js5w9KvVhttHOaLJjBAJDTjzrMsIYZlZVp6xEYWv3E1EmYhRv2YYsBaGTA19qE6
-	r56N2Xxyt7NmGSnuuQTSMphliuzAnmRTA3bf31jdXpB7cN4Jy9YU5kxc08wR2WwwQ5bNvHNizjS
-	4DC3+INS38vJdKCqAIZxW0B+156jzK
-X-Gm-Gg: AZFdTZcMW1sYzj1/wfk8gMNE5FtNEheXaDzYnQyZ7aroImnl7xDImzuSkw7VlCJFGnq
-	KvpF4lAzVx1eKfnjGv1nedbXbtX7ev6P5aCUz9ZXGbNrA29JnCoVuH8zN8ksNVqF8l+i66NEOqp
-	mP3p7iyECWfXdheWK1LtRH4onof/DZxWyaFe7NhG1oTkanQ6+pTsjvNolU
-X-Received: by 2002:a05:6512:6ca:b0:5c3:a850:b957 with SMTP id 2adb3069b0e04-5c50552e3fcmr17062e87.5.1796926312610;
-        Thu, 10 Dec 2026 10:11:52 -0800 (PST)
-X-Received: by 2002:a05:6512:6ca:b0:5c3:a850:b957 with SMTP id
- 2adb3069b0e04-5c50552e3fcmr17034e87.5.1796926312129; Thu, 10 Dec 2026
- 10:11:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dI48/hXU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 892C81F00A10;
+	Thu, 10 Dec 2026 20:11:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796933480;
+	bh=00UypJgF98kLu2KsFRqrlS7Rnp0NDzMYbmYljn7qako=;
+	h=From:To:Cc:Subject:Date;
+	b=dI48/hXUTNcdCFdC1+Hgmf/zJBuDormp8KJ3OyOGFT3BDgXw2djSIn5MH/DBFiPTv
+	 Baqs6hGanE53aDy5ZumzVoO4XvWmk76ksUYAQqSzGSpTaND0jk3y+x2kG2bQOp5rA3
+	 bcKS10vNXO5t23Qaf8ALJOjBxH/+eyDgZQZOR3zSvGbYN5hfY2fr5RNDQALZHVaday
+	 mP74Zk0iwgLwdEVHBLdOcU5cffGiOG4BPcRgWGp8VK/hBm3fK+LK6iOt54jmpb2jYz
+	 C+yH+yhBv7AfaVYXfaeS6Bw5AP8C/KGGjW54X0NcMc06cwBAtUsNtaqYyNspXI0oFc
+	 aYFFa0xfp4cDA==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	"Philip, Avinash" <avinashphilip@ti.com>,
+	"shenwei.wang@nxp.com" <shenwei.wang@nxp.com>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+	Andrew Bresticker <abrestic@chromium.org>,
+	Andrew Davis <afd@ti.com>,
+	Ezequiel Garcia <ezequiel.garcia@imgtec.com>,
+	Fabio Estevam <festevam@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Grant Erickson <marathon96@gmail.com>,
+	imx@lists.linux.dev,
+	Joachim Eastwood <manabian@gmail.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-pwm@vger.kernel.org,
+	Lokesh Vutla <lokeshvutla@ti.com>,
+	Naidu Tellapati <naidu.tellapati@gmail.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	NeilBrown <neil@brown.name>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+	Sai Masarapu <Sai.Masarapu@imgtec.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Shawn Guo <shawn.guo@linaro.org>,
+	Thierry Reding <thierry.reding@gmail.com>,
+	Vaibhav Bedia <vaibhav.bedia@ti.com>,
+	Vladimir Zapolskiy <vladimir_zapolskiy@mentor.com>,
+	Xiubo Li <Li.Xiubo@freescale.com>
+Subject: [RESEND v2 0/5] pwm: Fix various bugs reported by Sashiko
+Date: Thu, 10 Dec 2026 20:10:42 +0000
+Message-ID: <20261210201114.3564859-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -91,79 +81,56 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-b4-s32n79-mru-msi-v2-0-1a6a67d990c8@oss.nxp.com> <20261210-b4-s32n79-mru-msi-v2-7-1a6a67d990c8@oss.nxp.com>
-In-Reply-To: <20261210-b4-s32n79-mru-msi-v2-7-1a6a67d990c8@oss.nxp.com>
-From: Enric Balletbo i Serra <eballetb@redhat.com>
-Date: Thu, 10 Dec 2026 19:11:40 +0100
-X-Gm-Features: Aa3M54rN2BXhGR04Nz2ROvc7xUk2kHLsBgilfq2rSI-u8v4JgHSpzRQpjiFStgc
-Message-ID: <CALE0LRsmR+dk2W4zh+ry-c-Mp7_dU=JyOButpUsRNrhBW6Uu-A@mail.gmail.com>
-Subject: Re: [PATCH v2 7/7] arm64: dts: s32n79: route the NETC IEP18 MSIs to
- the MRU
-To: ghennadi.procopciuc@oss.nxp.com
-Cc: Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Jassi Brar <jassisinghbrar@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
-	Rob Herring <robh@kernel.org>, Sascha Hauer <s.hauer@pengutronix.de>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, echanude@redhat.com, aruizrui@redhat.com, 
-	Radu Rendec <radu@rendec.net>, clizzi@redhat.com, NXP S32 Linux Team <s32@nxp.com>, 
-	linux-kernel@vger.kernel.org, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	Fabio Estevam <festevam@gmail.com>, linux-arm-kernel@lists.infradead.org, 
-	devicetree@vger.kernel.org, imx@lists.linux.dev
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: nUTvRxKCKly9BftHzQkR_2rnaX0VVI6wZ6savwjAGow_1796926313
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Ghennadi,
+These issues were reported by Sashiko.
 
-Thank you for the patches.
+Resending v2 after two weeks on the list, rebased cleanly onto
+linux-next and collecting the Reviewed-by tag from Andrew Davis on
+patch 4/5 (tiehrpwm).
 
-On Thu, Dec 10, 2026 at 12:57=E2=80=AFPM Ghennadi Procopciuc via B4 Relay
-<devnull+ghennadi.procopciuc.oss.nxp.com@kernel.org> wrote:
->
-> From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
->
-> On S32N79, a hardware erratum prevents the MSI writes of the NETC
-> endpoints from being translated by the GIC ITS, so their interrupts never
-> fire.
->
-> Replace the msi-map of the NETC IEP18 bus, which points to the ITS, with
-> an msi-parent that points to the MRU MSI controller. The MRU does not use
-> the requester ID, so no RID translation is needed. msi-parent also lets
-> fw_devlink order the probe of the host bridge after the MRU, which it
-> does not do for msi-map. The iommu-map is kept, because the MRU driver
-> maps the mailbox pages through the SMMU.
->
-> Signed-off-by: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+Cc: "Philip, Avinash" <avinashphilip@ti.com>
+Cc: "shenwei.wang@nxp.com" <shenwei.wang@nxp.com>
+Cc: "Uwe Kleine-König" <ukleinek@kernel.org>
+Cc: Andrew Bresticker <abrestic@chromium.org>
+Cc: Andrew Davis <afd@ti.com>
+Cc: Ezequiel Garcia <ezequiel.garcia@imgtec.com>
+Cc: Fabio Estevam <festevam@gmail.com>
+Cc: Frank Li <Frank.Li@nxp.com>
+Cc: Grant Erickson <marathon96@gmail.com>
+Cc: imx@lists.linux.dev
+Cc: Joachim Eastwood <manabian@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-pwm@vger.kernel.org
+Cc: Lokesh Vutla <lokeshvutla@ti.com>
+Cc: Naidu Tellapati <naidu.tellapati@gmail.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: NeilBrown <neil@brown.name>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>
+Cc: Rasmus Villemoes <linux@rasmusvillemoes.dk>
+Cc: Sai Masarapu <Sai.Masarapu@imgtec.com>
+Cc: Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Shawn Guo <shawn.guo@linaro.org>
+Cc: Thierry Reding <thierry.reding@gmail.com>
+Cc: Vaibhav Bedia <vaibhav.bedia@ti.com>
+Cc: Vladimir Zapolskiy <vladimir_zapolskiy@mentor.com>
+Cc: Xiubo Li <Li.Xiubo@freescale.com>
 
-I tested this on S32N79-RDB with all the series applied. I locally
-enabled the NETC IEP18 node
-(status =3D "okay") to exercise the MRU MSI path end-to-end =E2=80=94 ENETC
-interfaces come up and network traffic flows with interrupts delivered
-through the MRU MSI domain.
+Lee Jones (5):
+  pwm: mxs: Return early when disabling and fix error-path clock leak
+  pwm: fsl-ftm: Enable ipg_clk around regcache_sync() during resume
+  pwm: omap-dmtimer: Propagate get_pwm_status() errors in apply()
+  pwm: tiehrpwm: Enable runtime PM before registering PWM chip
+  pwm: img: Unregister PWM chip before disabling runtime PM and clocks
 
-Tested-by: Enric Balletbo i Serra <eballetb@redhat.com>
+ drivers/pwm/pwm-fsl-ftm.c      | 12 ++++++++
+ drivers/pwm/pwm-img.c          |  9 +++---
+ drivers/pwm/pwm-mxs.c          | 34 +++++++++++----------
+ drivers/pwm/pwm-omap-dmtimer.c | 54 +++++++++++++++++++++++++---------
+ drivers/pwm/pwm-tiehrpwm.c     | 19 ++++++------
+ 5 files changed, 86 insertions(+), 42 deletions(-)
 
-> ---
->  arch/arm64/boot/dts/freescale/s32n79.dtsi | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/arch/arm64/boot/dts/freescale/s32n79.dtsi b/arch/arm64/boot/=
-dts/freescale/s32n79.dtsi
-> index 7d36c19d1f0e..d7f869d4cc17 100644
-> --- a/arch/arm64/boot/dts/freescale/s32n79.dtsi
-> +++ b/arch/arm64/boot/dts/freescale/s32n79.dtsi
-> @@ -234,7 +234,7 @@ netc_iep18: pcie@241200000 {
->                         device_type =3D "pci";
->                         bus-range =3D <0x0 0x0>;
->                         iommu-map =3D <0x0 &smmu 0xc0000 0x100>;
-> -                       msi-map =3D <0x0 &its 0xc0000 0x100>;
-> +                       msi-parent =3D <&mru_msi>;
->                         dma-coherent;
->                         status =3D "disabled";
->
->
-> --
-> 2.43.0
->
->
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
