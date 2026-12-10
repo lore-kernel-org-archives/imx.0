@@ -1,60 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.19.12.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796883276;
-	b=pTAQxEUpw6nQp7/Co38C+h3A/3ahHwvXpXx85RdaHWgNfXGzGHpals9P6F77JtaEpnVy
-	 X7AVX/E5uGE1HE6GJE/EcNFp6TnD5sjhJIYjaTk1igM2Vt2EexumRaUp59ahjbl+CP9l0
-	 nsCgG817XsR7uFGjUMG95tQGTFxWIl1YpzGCfFpXnIBywnNb9fgXNmHt6EaouW8seScWH
-	 7/lMMW0CcCCk+bNM6eFr3XQ/f3TbUZSzJFJgAGrn6wE2IfyanXPWv6iE5vugW+DNUqSGu
-	 ne8qubsfvDahaesE5FWv0A9eC3uSGiOzdQYSrvCuw1/xmN5RAGXXEzypk5UEJHz+SfQ==
+	t=1796890646;
+	b=NwqQYVUsrBp50bCLqtDeNZX+NsmO/rZGhwU80idkKrK0luMVc6WxQ0JiExPDQh2aajNo
+	 CalwdoifOpGOHIJn5UIQ+/Xtj1IfVlHweJ1O8/dLE3ApiW74tQuj8UNjYirQLR7q00/HX
+	 jw3HybON32qomy98UzZc4uhcHZl8uh2c4QFas/OrVVARwzgUb9YyWCEk2sUGmqz9c9UaU
+	 mqXw7yqcxK5hxyD9mtotbeN349lAt89GeM1/g4qo8Mw9FR9oHjaeGicPaG0IIsuACF9YL
+	 wtV5JdOzpECPHH8G168XK9afcqf11wlQJyVe9XyFuJAZ3OpkCOnm2VrdfCX9ALih/iA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796883276;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796890646;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-Get-Message-Sender-Via:
-	 X-Authenticated-Sender:X-Source:X-Source-Args:X-Source-Dir;
-	bh=/zcvGK695iCBNURTRP9X3qsQdizshmC8WKGCGN4Z9pE=;
-	b=n10tV9ESROrd8g4fG+IJEOQ0DdmIAAaNGD/8d97/lMeCjYgvE13kb5+9DgPmXIJGgsfV
-	 XgwHi68DFbU1EY+frJYi3iOEBl6Csa6TFtt5uaOOMQx779iQ2B4rISxE2OiVCBkspcwC4
-	 dBeaWfLQH8SGyg0eH/+cJKvjRdPsV51uQwN3OCYBYU/BFpXHv9TFdJu4MVVU6gWbZ48Wb
-	 soO1tTUTZ/ET1pxcil/RJqVO5fbxo2bZct/m3v0G1syLL+0p67uUeiOqp47ckpw2Uf4xb
-	 FaudJMGuaGmr6NX5uRH9vnlcvFWfWEBCpzy+KeFci1xQcdjJkkp8BNOQMja+S0KoT8g==
+	 Content-Type:Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=sODNELjE52KEJ6pcbmQuWi0OKFD+dFoEk4PPm+jaQkc=;
+	b=w9zfLMVXyqTTr7UZ3OuBLb4C59y5Qcm5QfFqS0lQ8uYEJF0wfNCOPcOITloam0VkW3/a
+	 iUqvR5ABYHcTUNqAvz806+lQc4n06l0sbcZ7Hk+NP0S/DqPGkUOSYfWf+P4fv3NL/zgyw
+	 9GMeLLdev79USwuCZCnf5T4UoVZkijWQAEUJcfhOezJg01X5xZU+yfTf0Vp3h47dxHOeu
+	 WpiHZkXWuF5ns7KGNe/YNBIgZG0mP/6nnbXcgKYl9g049vXvpzAE0ev08C5tXqnBroZkT
+	 oCYBpifKr9mcSNn9RRiEy3U3UyfDIG8Zi309MHfU0qhJOYmalg6HvmArFP0JWu0KTTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=norik.com;
-	spf=pass smtp.mailfrom=norik.com;
-	dkim=pass header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=lnbh96Vt;
-	arc=none smtp.remote-ip=46.19.12.180
-Received: from cp2.siel.si (cp2.siel.si [46.19.12.180])
+	dmarc=pass header.from=nabladev.com;
+	spf=pass smtp.mailfrom=nabladev.com;
+	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=NIYBQa8D;
+	arc=none smtp.remote-ip=178.251.229.89
+Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCEAC606A31A;
-	Thu, 10 Dec 2026 06:14:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCEAC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=norik.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=norik.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91C06606A31D
+	for <imx@lists.linux.dev>; Thu, 10 Dec 2026 08:17:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91C06606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=lnbh96Vt
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=norik.com;
-	s=default; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
-	References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=/zcvGK695iCBNURTRP9X3qsQdizshmC8WKGCGN4Z9pE=; b=lnbh96VtrF8s+wJnxVEt+7KW0R
-	kYUcI0Zq7O+8Ux0/WFUQaCa68jCaSsh4hHkDr6Vpl37N9YSjPNU/VnGI8YuWdnYHYX+Q2NBhsJAtW
-	Dxq4XicIc9zWlVJogjaSWHz5cLcqdJBzvH6Z48v9jcErAqzsu3iRu6Xp07bn3OafiAi3xBHOOT3Mx
-	Gmdole8BbGsJxrv2EWSLcKFmD1d8+h9ONZxynizkhez1AX5WBf2xH646kOi1dDnUPXBBlic1wkOX7
-	5ezQVZZZ8s0LdbaC08FJXWrypltJnaf/h6rGBf+FJCbuMRONpc8EFkxYF5+WXp/GlNjKY8CIYBvU5
-	7sCbMAEg==;
-Received: from 89-212-21-243.static.t-2.net ([89.212.21.243]:58066 helo=[192.168.69.52])
-	by cp2.siel.si with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
-	(Exim 4.100.3)
-	(envelope-from <andrej.picej@norik.com>)
-	id 1xbXQB-00000001VUW-1GxP;
-	Thu, 10 Dec 2026 07:14:27 +0100
-Message-ID: <28038d3a-630f-4ac9-8d8f-6457ea752e67@norik.com>
-Date: Thu, 10 Dec 2026 07:14:26 +0100
+	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=NIYBQa8D
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B3C8F102047;
+	Thu, 10 Dec 2026 09:17:07 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
+	s=dkim; t=1796890633;
+	h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=sODNELjE52KEJ6pcbmQuWi0OKFD+dFoEk4PPm+jaQkc=;
+	b=NIYBQa8DUso27nzeRpeIZoHMvFfvlhpaS/4FraFEdxZmXQi89MmyeWizn4B+WXfo7Oj+Fg
+	g6rA133/8oItNqCO2V/QV696TrJIi28pdQeqCFriu/6B53frfZBbM++g/uTUrS3RWqHRNB
+	vWgQNtQ9Mc1yB0iO6D6YQ2zCCGwG9KjgQu5pIOLNrZ+ln7b/8QEKMXW2FVy1JX+JNmjykA
+	gp864esr4VimcqIdwNRqDKv7PUbdtRfIbFefW+e45plJA0cd3YSuwynauiTYNGPMa/DFL/
+	NQE29+gObea60lQiKbyAQHX00NtBzhkGrFNd8qizmMxf07Q2royzDS84BAd/xg==
+Message-ID: <199a1013-d8ae-4602-899b-78b8fd0a016c@nabladev.com>
+Date: Thu, 10 Dec 2026 08:31:11 +0100
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -65,100 +57,34 @@ List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] arm64: dts: imx8mm-phyboard-polis-rdk: Keep WLAN
- powered in suspend
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org,
- conor+dt@kernel.org, Frank.Li@kernel.org
-References: <20261208123514.1960035-1-andrej.picej@norik.com>
- <sashiko-outbox-256539@kernel.org>
+Subject: Re: [PATCH V3] ARM: dts: imx6ull-dhcom: Change eMMC pin configuration
+To: Christoph Niedermaier <cniedermaier@dh-electronics.com>,
+ linux-arm-kernel@lists.infradead.org
+Cc: Pascal Zimmermann <pzimmermann@dh-electronics.com>,
+ Conor Dooley <conor+dt@kernel.org>, Fabio Estevam <festevam@gmail.com>,
+ Frank Li <Frank.Li@nxp.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Rob Herring <robh@kernel.org>, Sascha Hauer <s.hauer@pengutronix.de>,
+ kernel@dh-electronics.com, devicetree@vger.kernel.org, imx@lists.linux.dev
+References: <20261207190501.19211-1-cniedermaier@dh-electronics.com>
 Content-Language: en-US
-From: Andrej Picej <andrej.picej@norik.com>
-In-Reply-To: <sashiko-outbox-256539@kernel.org>
+From: Marek Vasut <marex@nabladev.com>
+In-Reply-To: <20261207190501.19211-1-cniedermaier@dh-electronics.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - cp2.siel.si
-X-AntiAbuse: Original Domain - lists.linux.dev
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - norik.com
-X-Get-Message-Sender-Via: cp2.siel.si: authenticated_id: andrej.picej@norik.com
-X-Authenticated-Sender: cp2.siel.si: andrej.picej@norik.com
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 8. 12. 26 13:54, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] arm64: dts: imx8mm-phyboard-polis: reg_nvcc_sd1 omits suspend
->    voltage
-> - [Low] arm64: dts: imx8mm-phyboard-polis-rdk: missing Fixes trailer for
->    bug fix
-> --
+On 12/7/26 8:05 PM, Christoph Niedermaier wrote:
+> From: Pascal Zimmermann <pzimmermann@dh-electronics.com>
 > 
-> commit ad64602efc476aed4819fd2ff1d78d4725fb506d
-> Author: Andrej Picej <andrej.picej@norik.com>
+> Tests have shown that, with the current pin configuration of the
+> eMMC (usdhc2 interface) read errors can occur with the Macronix
+> MX52LM04A11XVW eMMC chip. Tests conducted with all eMMC chip types
+> used in the DHCOM i.MX6ULL SoM showed that there were no issues
+> with the pin configuration currently used in the U-Boot. That is
+> why this configuration is being adopted in Linux as well.
 > 
->> arm64: dts: imx8mm-phyboard-polis-rdk: Keep WLAN powered in suspend
->>
->> Without cap-power-off-card, brcmfmac keeps the WLAN card powered during
->> suspend and requests MMC_PM_KEEP_POWER. usdhc1 does not advertise it, so
->> mmc_sdio_suspend() warns and the card stops responding (-110).
->>
->> Add keep-power-in-suspend to usdhc1. As the card stays powered, also keep
->> NVCC_SD1, the I/O supply of the usdhc1 pins and WL_REG_ON, on in suspend.
->>
->> Signed-off-by: Andrej Picej <andrej.picej@norik.com>
-> 
-> [Severity: Low]
-> This fixes a suspend/resume bug on usdhc1.  Should it include:
-> 
->    Fixes: ae6847f26ac9 ("arm64: dts: freescale: Add phyBOARD-Polis-i.MX8MM support")
-
-I don't think so, the DT was fine when ae6847f26ac9 was added. The 
-problem appeared with brcmfmac commit 8c3170628a9c, so a Fixes tag 
-pointing to the board introduction would be misleading.
-
-> 
->> diff --git a/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts b/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
->> index 6043e7d163069..c010585862a72 100644
->> --- a/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
->> +++ b/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
->> @@ -218,6 +218,13 @@ &pcie_phy {
->>   	status = "okay";
->>   };
->>   
->> +&reg_nvcc_sd1 {
->> +	regulator-state-mem {
->> +		/delete-property/ regulator-off-in-suspend;
->> +		regulator-on-in-suspend;
->> +	};
->> +};
-> 
-> [Severity: Medium]
-> Does this leave LDO1_STBY_VOLT on the PF8121A PMIC unprogrammed?
-> 
-> reg_nvcc_sd1 is ldo1 on the PF8121A, which uses a separate LDO_STBY_VOLT
-> register for its standby voltage.  Without regulator-suspend-min-microvolt,
-> of_get_regulation_constraints() leaves suspend_state->uV at 0, so
-> __suspend_set_state() skips pf8x00_set_suspend_voltage().
-> 
-> If the PMIC OTP or bootloader default in LDO1_STBY_VOLT is not 3.3V,
-> NVCC_SD1 will switch to the wrong voltage in suspend while the WLAN card
-> stays powered at 3.3V, risking an I/O voltage mismatch on the usdhc1 pins
-> or dropping WL_REG_ON.
-> 
-> Adding regulator-suspend-min-microvolt = <3300000> and
-> regulator-suspend-max-microvolt = <3300000>, matching the other regulators
-> kept on in suspend in imx8mm-phycore-som.dtsi, would ensure LDO1_STBY_VOLT
-> is programmed to 3.3V.
-> 
-
-On this board the OTP default of LDO1_STBY_VOLT is already 3.3 V (0x0b), 
-so NVCC_SD1 stays at 3.3 V in standby. But I agree, the DT should still 
-describe this. I'll send a v3 which adds 
-regulator-suspend-min/max-microvolt = <3300000>.
-
-Best regards,
-Andrej
+> Fixes: 611b6c891e40 ("ARM: dts: imx6ull-dhcom: Add DH electronics DHCOM i.MX6ULL SoM and PDK2 board")
+> Signed-off-by: Pascal Zimmermann <pzimmermann@dh-electronics.com>
+> Co-developed-by: Christoph Niedermaier <cniedermaier@dh-electronics.com>
+> Signed-off-by: Christoph Niedermaier <cniedermaier@dh-electronics.com>
+Reviewed-by: Marek Vasut <marex@nabladev.com>
