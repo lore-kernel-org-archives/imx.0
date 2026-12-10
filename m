@@ -1,62 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796937222;
-	b=XbZGJdf5YSi00ZSJte8udg7uWcHVnXXmrxgMJgP5Ab9xnuGcNwAmuk3w4FE7GdqQmDg/
-	 nMwHHSyS9GBaZ3gZelwn/CWnhh+oyehjTVxCNxzXSE7fEcC02FUKmzJ71ZpbF5y/MeuWr
-	 3IXe22pkDFVD0VGrrXEGJimTvYXk4ovUWPg83aKPyyIRTB7ce02paxi+Xg9zarDmOznSi
-	 c1KPEYm6xCcr+/hmg5lm2HxNE2eVSqoS5wIRzu8WD4ZzQYk9hPvIW2yoVHX0DCA11e4DE
-	 9SjaENFzqylp3myjiExlr9nW2/WRG4e69dlh8uQzw7iZFals0TSKJ4ya1zMsvHX7tLA==
+	t=1796937286;
+	b=s6WVFRRp5xxBE6t+jfv5m2YOFkrFcIt41bTRRAhiATgAD7mEokQtrJ1dtciWbyKIk4EY
+	 librWX1nEhDyhBPhypv47Sz2T04+SzVxT2CMH1G8mZxGy7sAq4G1YiXuSZDUgOQFJS6IL
+	 QIRa83aKgnKIN7kGnKOt+y1jzwTiuCgQzxpU4gGmQBjdjXYJzWgVP2QI4wCK3r8bzLjUb
+	 JLkJb9Ptfn3rEoTJ0EZNUc0ptr9oRGF23+WZD4dDcn+XgJ36+M/vQlU9kJ8hY9RixAbVB
+	 wLRuIHHTQq2Mz6pIxHJ44e5SLtL8Qo2Mv/n4w+qnEW6teHuX7HfJ/e6GvGlf4xTsoUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796937222;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=dMEnLp/FDm/2jzJHqa/rdOtSAZX0QqX6or5CT4QQ2UA=;
-	b=gtihzmaCPlRc3S51BgHChTCCt64VRSRzxO+c9gZXgPWdy2im0BXWe8IQyp6fS8EXxrXw
-	 hwIGOJO3ALjPdgvi87LACzBeFcIN4KAz9ZEngTxE0Zv+DwzujAeY/+0R4D66E+4z79bqe
-	 LlB6kiS+x4rXB+ySuj3fphTJfa1JC86j6pVv0AgRcE248PjgFG8aw2rO9za/gmwyfGGgs
-	 e2wyyjkbUHjsCVs7bvqhZzHtWbJqE1QH1L4nf4Zf9D6weslZvY7H4qhpQXNlqCAkj7G9k
-	 ekDr6lWmcOH+dZxwO0QS6Y95W7R6WbkRpEsAVomswKPiLzI69FPO1P7XdsqBogx+Dag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796937286;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=K1Govr0e/gsJxmXml7XjKJpf/ZDBiMD2ZJO1/d+MSiw=;
+	b=IW+yrSYBdHeMgc9mC9hpWt1qoeEFImmAo7dW0065V6+xIhPa2xILALodGxle87gq1dZ1
+	 X8GmAoUp26wfbpF4v2g1gQ6McO0+wqHZaTc7H3Pf2U8KU8ePQHlq+ONWrLDaoWbzx25r1
+	 CdsRiLBPNW0j2aZl9KAY6bzzVob9iDXLaL1q/FnIBh4WoYSt6rqo34hb8SNmrt7lls5PF
+	 DEuLoBFnO2dzmjXneaUa+0kHat6N3DHPOw+ZY0OOSPD0JeCBSE56rWCK23hRer2ZWuZZ+
+	 aI8mrg8TBnR5K5XAwY4L5urcWJDzWdNixqfUwzv5fagoZv64pdZNF/d231WAghAeFWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b7VXjGji;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5E7qEZO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8800A606A33B;
-	Thu, 10 Dec 2026 21:13:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63F5F606A325
+	for <imx@lists.linux.dev>; Thu, 10 Dec 2026 21:14:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b7VXjGji
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9846C1F0092B;
-	Thu, 10 Dec 2026 21:13:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5E7qEZO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DDD41F00A15
+	for <imx@lists.linux.dev>; Thu, 10 Dec 2026 21:14:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796937222;
-	bh=dMEnLp/FDm/2jzJHqa/rdOtSAZX0QqX6or5CT4QQ2UA=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=b7VXjGjiOhpkpz526mClOWa3Nwjra1WZqbMmUDSlcHAUWlsgzHoq2pBT0n7HITjgn
-	 vjzYcw+ffS9/MVEuCGmT6aIkLN+KQuO/bSqcG/YcWBANR4g/wFqWeMnVCL2mKtlMCC
-	 lrC6bPWYlEGKGodO25/mRw3kO8S0jFSv5HoWctGmfeX0nHuaZ/CToNDxQq0qWvbdBF
-	 ClPC0fGQ++XjlsdYVRShLxfiYg6eWDgtC62q9xNHXA0niR+JmBqYMVGgDxAYkgmnO+
-	 uhwKzj1KhKwNnwfUpMjGQ7jY0BNtJlRKc9OECIoclbfsOgamvXa6rDMkZLULbHmo4s
-	 fywe5sQ8dybuw==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Ghennadi Procopciuc via B4 Relay
- <devnull+ghennadi.procopciuc.oss.nxp.com@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Jassi Brar <jassisinghbrar@gmail.com>, Frank Li
- <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>, Sascha Hauer
- <s.hauer@pengutronix.de>, Krzysztof Kozlowski <krzk+dt@kernel.org>
-Cc: echanude@redhat.com, aruizrui@redhat.com, Radu Rendec <radu@rendec.net>,
- ghennadi.procopciuc@oss.nxp.com, clizzi@redhat.com, NXP S32 Linux Team
- <s32@nxp.com>, linux-kernel@vger.kernel.org, Pengutronix Kernel Team
- <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>,
- linux-arm-kernel@lists.infradead.org, eballetb@redhat.com,
- devicetree@vger.kernel.org, imx@lists.linux.dev
-Subject: Re: [PATCH v2 3/7] irqchip: Add NXP S32N79 MRU MSI controller driver
-In-Reply-To: <20261210-b4-s32n79-mru-msi-v2-3-1a6a67d990c8@oss.nxp.com>
-References: <20261210-b4-s32n79-mru-msi-v2-0-1a6a67d990c8@oss.nxp.com>
- <20261210-b4-s32n79-mru-msi-v2-3-1a6a67d990c8@oss.nxp.com>
-Date: Thu, 10 Dec 2026 22:13:39 +0100
-Message-ID: <87ecbohm9o.ffs@fw13>
+	s=k20260515; t=1796937286;
+	bh=K1Govr0e/gsJxmXml7XjKJpf/ZDBiMD2ZJO1/d+MSiw=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=E5E7qEZOmtErzi9ESmRT+8BMcJV/OM1venfaAH9Qo2ia2xex5NLcErixtRrmeBr/U
+	 epxESYqHbWG6J0ur6Z7poPXPTWhXj9bak+cr70lX4o32NguO0ZQWQiDbmSzelkXuKg
+	 0fZL2ymnKkdClxwRPuuyw59y5dr1bzqSjTRxTEYUS2taT/SGxYKyt0ZwKOOl3odEWe
+	 sDCqM7nyleXm55WGpbV43F4ayUaKpWmTDYGd6c85qBAJT/s+D+YydwLsvrZJLuGHFH
+	 OT+1nMhXtMYhiLe/xIIN6Wg+six3NceVwh1xVk5m7az8HOtX6bk4F4QVA69LYlZAQJ
+	 LvL4PSmvogc5A==
+Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5be3ed646a5so192061e87.1
+        for <imx@lists.linux.dev>; Thu, 10 Dec 2026 13:14:45 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHDXRhgYLX4RwMrb5jwKkG0zG7mSRVSisqfPxbeoH9Pz23UtrndZdCSDtolOyEZDowzOe0=@lists.linux.dev
+X-Gm-Message-State: AB4q+uF+ghXy5RoxfP/7TlJiapP4FW99FZSiPN7/LV0HjArgY4HfJFWA
+	UhJuMP9HdCL7vsZg63vmteFpCUXx3ZgNM3lZN/uZ9OvEaHEkyTBzIpywbk6F/WXXuaDv8leV7Qj
+	u4ItBi6G6kE+mZXlQz64t5XUvCcaxrYs=
+X-Received: by 2002:a05:6512:138f:b0:5c3:a764:15e8 with SMTP id
+ 2adb3069b0e04-5c50551af2amr104419e87.40.1796937284452; Thu, 10 Dec 2026
+ 13:14:44 -0800 (PST)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -66,133 +59,64 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
+ <20261207-topic-clk_chore_nulldev-v1-4-c6e928b44ea4@oss.qualcomm.com>
+In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-4-c6e928b44ea4@oss.qualcomm.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 10 Dec 2026 22:14:31 +0100
+X-Gmail-Original-Message-ID: <CAD++jLmyFMq+2Y+dWqe8ArOP=UVTGLDFkq2EMaJPuqGOtrGWUA@mail.gmail.com>
+X-Gm-Features: Aa3M54pwEluI035EztL5eV2cx03L0ORbzJjnXDo5mAMTZLGOKgDn5v5vLfpNON8
+Message-ID: <CAD++jLmyFMq+2Y+dWqe8ArOP=UVTGLDFkq2EMaJPuqGOtrGWUA@mail.gmail.com>
+Subject: Re: [PATCH RFT 04/19] clk: gemini: Pass struct device * in clock registration
+To: Konrad Dybcio <konradybcio@kernel.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
+	Ryan Chen <ryan_chen@aspeedtech.com>, Joel Stanley <joel@jms.id.au>, 
+	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
+	Billy Tsai <billy_tsai@aspeedtech.com>, Tan Siewert <tan.siewert@9elements.com>, 
+	Manivannan Sadhasivam <mani@kernel.org>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, Taichi Sugaya <sugaya.taichi@socionext.com>, 
+	Takao Orito <orito.takao@socionext.com>, =?UTF-8?Q?Duje_Mihanovi=C4=87?= <duje@dujemihanovic.xyz>, 
+	Andrew Lunn <andrew@lunn.ch>, Gregory Clement <gregory.clement@bootlin.com>, 
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, 
+	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, Abel Vesa <abelvesa@kernel.org>, 
+	Peng Fan <peng.fan@nxp.com>, Frank Li <Frank.Li@nxp.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>, Santosh Shilimkar <ssantosh@kernel.org>, 
+	Martin Tuma <martin.tuma@digiteqautomotive.com>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	Lee Jones <lee@kernel.org>, Jiawen Wu <jiawenwu@trustnetic.com>, 
+	Mengyuan Lou <mengyuanlou@net-swift.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Thierry Reding <thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, 
+	Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, 
+	Krzysztof Kozlowski <krzk@kernel.org>, Sylwester Nawrocki <s.nawrocki@samsung.com>, 
+	Chanwoo Choi <cw00.choi@samsung.com>, Peter Griffin <peter.griffin@linaro.org>, 
+	Alim Akhtar <alim.akhtar@samsung.com>, Nishanth Menon <nm@ti.com>, linux-acpi@vger.kernel.org, 
+	linux-clk@vger.kernel.org, linux-aspeed@lists.ozlabs.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, imx@lists.linux.dev, 
+	linux-media@vger.kernel.org, mfd@lists.linux.dev, netdev@vger.kernel.org, 
+	linux-gpio@vger.kernel.org, linux-tegra@vger.kernel.org, 
+	linux-renesas-soc@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 10 2026 at 13:56, Ghennadi Procopciuc via wrote:
-> +/* The hwirq numbering shown at the top of the file. */
-> +static struct mru_frame *mru_hwirq_frame(struct mru_msi *msi,
-> +					 irq_hw_number_t hwirq)
+On Mon, Dec 7, 2026 at 5:42=E2=80=AFPM Konrad Dybcio <konradybcio@kernel.or=
+g> wrote:
 
-You have 100 characters as I told you before. So please get rid of
-unnecessary line breaks.
+> From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+>
+> Clock registration functions allow the clocks to be associated with
+> their provider, e.g. to track their runtime PM state. Pass the nearby
+> struct device ptr to enable that.
+>
+> Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-Not that I care much, but making these tiny helpers static instead of at
-least static inline encourages certain compilers to keep them out of line.
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
-> +/*
-> + * Every vector has a channel of its own, so the interrupt enable of the
-> + * channel masks the vector. Unlike the mailbox enable, it does not stop the
-
-Confused: Interrupt enable masks the vector?
-
-> +static void mru_msi_handler(struct irq_desc *desc)
-> +{
-> +	struct mru_frame *frame = irq_desc_get_handler_data(desc);
-> +	struct irq_chip *chip = irq_desc_get_chip(desc);
-> +	struct mru_msi *msi = frame->msi;
-> +	bool pending = false;
-> +	unsigned int chan;
-> +
-> +	chained_irq_enter(chip, desc);
-
-As I said before:  guard_chained_irq()
-
-If at all. Carefully read:
-
-    https://lore.kernel.org/lkml/87bj6ti456.ffs@fw13/
-
-> +static int mru_msi_init_frame(struct mru_msi *msi, struct mru_frame *frame,
-> +			      struct device_node *np)
-> +{
-> +	struct device *dev = msi->dev;
-> +	void __iomem *base;
-> +	struct resource res;
-
-I gave you a link to the coding style document. 
-
-> +	unsigned int chan;
-> +	struct clk *clk;
-> +	int ret;
-> +
-> +	frame->irq = of_irq_get(np, 0);
-> +	if (frame->irq <= 0)
-> +		return dev_err_probe(dev, frame->irq ?: -ENXIO,
-> +				     "%pOF: cannot get the interrupt\n", np);
-
-No?
-
-> +static int mru_msi_create_domain(struct mru_msi *msi)
-> +{
-> +	struct irq_domain_info info = {
-> +		.fwnode		= dev_fwnode(msi->dev),
-> +		.size		= msi->nvectors,
-> +		.ops		= &mru_msi_domain_ops,
-> +		.host_data	= msi,
-> +	};
-> +
-> +	msi->domain = msi_create_parent_irq_domain(&info, &mru_msi_parent_ops);
-> +	if (!msi->domain)
-> +		return dev_err_probe(msi->dev, -ENOMEM,
-> +				     "failed to create the MSI parent domain\n");
-> +
-> +	return 0;
-> +}
-> +
-> +static int mru_msi_probe(struct platform_device *pdev)
-> +{
-> +	struct device *dev = &pdev->dev;
-> +	unsigned int nframes, i = 0;
-> +	struct mru_msi *msi;
-> +	int ret;
-> +
-> +	nframes = of_get_available_child_count(dev->of_node);
-> +	if (!nframes)
-> +		return dev_err_probe(dev, -ENODEV, "no MRU instance\n");
-> +
-> +	msi = devm_kzalloc_flex(dev, *msi, frames, nframes);
-> +	if (!msi)
-> +		return -ENOMEM;
-> +
-> +	msi->dev = dev;
-> +	msi->nframes = nframes;
-> +	msi->nvectors = nframes * MRU_NUM_CHANS;
-> +
-> +	msi->used = devm_bitmap_zalloc(dev, msi->nvectors, GFP_KERNEL);
-> +	if (!msi->used)
-> +		return -ENOMEM;
-> +
-> +	for_each_available_child_of_node_scoped(dev->of_node, child) {
-> +		msi->frames[i].index = i;
-> +		ret = mru_msi_init_frame(msi, &msi->frames[i], child);
-> +		if (ret)
-> +			return ret;
-> +
-> +		i++;
-> +	}
-> +
-> +	ret = mru_msi_create_domain(msi);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* The handlers use the domain, so they are installed last. */
-> +	for (i = 0; i < nframes; i++) {
-> +		struct mru_frame *frame = &msi->frames[i];
-> +		unsigned int cpu;
-> +
-> +		irq_set_chained_handler_and_data(frame->irq, mru_msi_handler,
-> +						 frame);
-> +
-> +		if (IS_ENABLED(CONFIG_SMP)) {
-> +			cpu = cpumask_local_spread(i, NUMA_NO_NODE);
-> +			ret = irq_set_affinity(frame->irq, cpumask_of(cpu));
-> +			if (ret)
-> +				dev_warn(dev, "MRU%u: cannot set the SPI affinity: %d\n",
-> +					 i, ret);
-> +		}
-> +	}
-
-This ordering is broken. The domain is published and interrupts can be
-requested and enabled _before_ you establish the demux handler. So an
-edge interrupt in the underlying frame->interrupt can be lost.
-
-
+Yours,
+Linus Walleij
