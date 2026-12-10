@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796903822;
-	b=UGDFixbYpZf+S76m+SOjop01O7qAn+hN/XTduyN/DtmK29IoFBeGUnhoIi4upgELyHIu
-	 zPGhz5Tpg4uYnqr5nzF7Jhw8uBxiRJG2b5DERMmabxRKFN+IzvBiJMXvJRrY66pCh4G3C
-	 HVQDy6VXTYWSciaGv+wOdnF/MREiKwTIrGesNP3QoxA6DLoRX6lXZ8OdAFo377rjjPQHM
-	 4CbZxqYReXFBvv09Kh2jQGjuSnzsYqa2YLarMW3cgmdV83ES+nmL2fZkAG4uaN5aZwwL2
-	 hn5jbWFJ/2Ew7P0yl3Ksk4SDiShophC8S8Z37MDUrBAR9u0zgh2mLPPIoJ7QR5ji2iw==
+	b=kD9oPrxcIDKK7Wekua8pHidE/3e97k9Pfhqk6u9uXFzfgm01PbSarlxRqSkO99Rwdcix
+	 VfHDhjF36gRoGR2aBldTAleO9QAHw5rmNJ50C2Sx3FfGV/OBepSN50HfpPZsxpAAntfrO
+	 uj5Z5MFZdPqhW0I9arWVjwqvow4+je0kaboDjqEdFhTFbc3LeZzFATKxg38IkI7az3YL6
+	 AD6sAdt/OC/a8lM4x/LdIBbUBCrzpQIutYKvG5BCjC0qEd+xwt6vu4B2e3Evt4Awt2FUu
+	 POffjcYLRJd8yacOFEm+prI2YqxFeOCC6FN9YdWo2abwRxZNhz3bQOqs979nOjII0yQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796903822;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gMNDoZyMkJ3Xf9rHOjVdnd5AsQa5fCL66L8BlXu4h9E=;
-	b=TQVOUd1HBd4Yr6SZIWqAgm7uv5boJXXtXit+DQH0sdEwaYTKj4TErve48hooLbSUHZd3
-	 WuVi1Zm7ZOT6+/HMtZOXYE2YWwZWUUVCwq3aQ8VELsWDoaJ9RvIkI4z1WOldL0HlYZ2Ar
-	 1y9tg4S8zWk8QL9FLoekiexdtrsuJrn4/zARIuIlQjpss7lrhZV4Uvo5e+7iYcInBFM3m
-	 3AmoxiOK5lr6OVoE99AW9WP49qjxP8OnRXW9EC2LGlAwUQgsafw34w87m1lowjtumktkV
-	 ka+zkJyhi6vRYOoSA/wNVUzYr2EE14kRgOixowu2KbTUaykMbQP+44E++aa5SG5Wvsg==
+	bh=qyDkCQYsEoehWYqZA2LmeObgfSZqO6s5xHCIOOhMkvM=;
+	b=VUteCuRUaWiECmeLN4VJxTOvLQRveeJQaQVXQUIA5glmrDUTvwbSKNNBjbo49jEcDTDU
+	 RtoPGfbRinfEyQ5axRywWPH1FkMtvqiNPWnD0GaKCc0ZOl32Oj8RpWeLqQq9F8+pVhtXI
+	 b9lXUe/LAP3qsVa7oAqFzMMLpZ+G1wZVqUATcR8rUyy+x2iY+gQc2szNkVS+drLClm1WL
+	 VpWFN4aqgmRLWbAyFLFxORWsG4k2jI6zA4WrQJ0cl4cDBSaYKJPKmQnEH+9wQc7csA996
+	 6a91hR585ER0ZOqjRNZLp6VOW/4CtFIlFeaNi8lMdtIgscVGSP1H+ybDUm2d8CTmlfA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fbEtN6UF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sa9WYYAB;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 832B1606A68F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0957606A6B5;
 	Thu, 10 Dec 2026 11:57:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fbEtN6UF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sa9WYYAB
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796903822;
-	b=l7pQm+/iIIfBtbUwDf5GOjnqtwkK5fVVZxGifaKgRRFzjIFDpMtxP0Bjl+XhV6UsIjb/
-	 FLHdg5s7JH2av5THXCHnnfYKoOcwYL5nveVlHkffxkwQqVkpJDn3HsTclQlzeCDapm4XU
-	 bJHu4wo0nBAVA9Qkf8QFH9+y67mQAFKSl6ebwBQWXwAvXNtBYIo6zDfghhUBHU0Hl8hEG
-	 H7FqO+MJ7HR8vk4lehi1YLuoSvHRMkTlWP+L4ATuQl38SRGzsXr/i8czFAmyydJTXRe8T
-	 +6RzD6jh2eAxuJl5Ay6uZWWLCRDHvZvG+pMrGytBDal9dO/nVrkJ92KVILumhSYvTpQ==
+	b=jCiuDrHgXCQ0RpY0dmYc/kvv03IOkqtmBkGpc+De3wYXDgvwVo1a1A9U1I4yXyHknVGP
+	 5MXnDSpCqRZ9h05Ndq3HsntnziiAWy8MuSj4HOMbnWx5ZPLFlPUalfQhWi571uqYipk2m
+	 XnkTuBntq1rn3dUcN2CZ2aS3SaxyB2h+5s1B+gMfdYkvHokjeb6R36fru3TT+U2WFDMPC
+	 fmIXn5viUayswhONBxUFeLcQberzWDoFVLJMme6dFYWMqEd6K7lPgNnqhQnc3+FGZWXHJ
+	 ET6pcSL1p61jcpU5p3Akd6egrM2G0VT1oSDqWbDTbVjURiWCSptGXQLprqR/y7NqcRQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796903822;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gMNDoZyMkJ3Xf9rHOjVdnd5AsQa5fCL66L8BlXu4h9E=;
-	b=AkRCCURjnyL819rOybDvxmwD1fSMjIXK4sIYA59Ktr+HXqnwRBVw292w5QhzFnAoYu3i
-	 zA2IbR44FKGIP4RR5JSHieuJEa0jlTdZR1pGMZb3Y310NRngmYcyolH9HwKtj/9FhzW7o
-	 SzZCmXbZ4SDXpn6IOKW3A4ev3kOE2qOlunMshL4B1iHhRXn8TnYCKQTUNYlfhH44Hbmx3
-	 uwjq97wQKqSdMADGde3s+IzUlgs5tdVq7Lvd+DPkLB3vhePExWS862tPGUel6v01TKThv
-	 AKE9EV+rbbEA0ILcQd6ggPnGryi+77IktKF9s2sFzLEldVInrgEFsKKXCtetRVnnDlw==
+	bh=qyDkCQYsEoehWYqZA2LmeObgfSZqO6s5xHCIOOhMkvM=;
+	b=W4oUE/aI4FzzwoIDA2yFR51613xShW+8D+GK977t15nPRvncTZk8MczoGZjXWxVvrLF0
+	 NDIdNeSg7wsnEoFO9D6UJwaWezZZFWYL5632QLYP9qyTWYY1NDX3hJYbFi5qxPf1MmcL8
+	 +6zP0RR7+KC+zjC7L/0VtlmLasGJ4w/MIpWhMENXJjUV6GSKBbff+jYuR1K6BF1EqZpGV
+	 tYuNpyZKz6VkjgdVwmd1mLH3lEg/4/YKXHugldFTDAz6m3a43+UuflfcOAyytrb0vniwd
+	 0hf6i0J+vOAU6HY9NP6SlcAEMCgocOE8RWWTbLTSze0kNNPyz9DThxhRjKXzDUQ6g3w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 826071F00A2C;
+	by smtp.kernel.org (Postfix) with ESMTPS id E5E6D1F00A12;
 	Thu, 10 Dec 2026 11:57:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796903822;
-	bh=gMNDoZyMkJ3Xf9rHOjVdnd5AsQa5fCL66L8BlXu4h9E=;
+	bh=qyDkCQYsEoehWYqZA2LmeObgfSZqO6s5xHCIOOhMkvM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fbEtN6UFYyhw5LPE+5cyChgeWM5SmppK3Xepxcg+WZ7pkdZWiMi7XN2fF0nkZE3SQ
-	 fNYiJr4zgUHKyQibHh5NTTXKFP3jre0nIaQAvFjXw01yU9kO3RpKxC7DZ1gvZqpPpb
-	 JtMnIjfv7xhNAtrrDL2ZPaOmSx8EIPyJhB+Stc+q9CzNlQVhaxoVFYMUgBOPRL7qNU
-	 LVH0vDjK+K2raNqVDd0owTmqU6/JIb1NZmwRxS2n4Fi12RHyudujA3ZN/89d3las9L
-	 WPxjWA1HnOEKL9sAyoRauLRN01sRiVAPFP/77oNhNw3nSxC2WII5FxjmjODQ7Jig2o
-	 G6I/BrHEhEJ8Q==
+	b=Sa9WYYABxc16brjzF5HTnfN/rjyydTsfX7gy7OvXICIFRaLfQ1FQen9nq+OhY6BJ/
+	 CgEsXrQ7Yvci6GyKiznqwUlHA/ToYjSVx5d8qxNtBMexr+m4IblahVOeO2Y/qlHsYR
+	 d+9oLnwUVR0PZqI/y83Im5w6QrxGH3qWxmhwAKNqVh1U016TKU6Z55BXqQB+Qwy3Zc
+	 aHV2kdLwnMxPvMRkghpaDl1zKITtBZEIh1Fv8eRLkvaB6gOknGzbH8LLiKrytyfpLy
+	 FqqJWg/yBKeE6m4X36kvnEK7Rak9YuC4G1oDUg5VMKjgVNP54U0XAPXXvx6iqHL/oT
+	 4yWVosgrvXwKA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0FAE151FDD;
+	by lkml.kernel.org (Postfix) with ESMTP id 7459051FE5;
 	Thu, 10 Dec 2026 11:57:00 +0000 (UTC)
 From: Ghennadi Procopciuc via B4 Relay <devnull+ghennadi.procopciuc.oss.nxp.com@kernel.org>
-Date: Thu, 10 Dec 2026 13:56:48 +0200
-Subject: [PATCH v2 4/7] MAINTAINERS: Add entry for NXP S32N79 MRU MSI
- controller driver
+Date: Thu, 10 Dec 2026 13:56:50 +0200
+Subject: [PATCH v2 6/7] arm64: dts: s32n79-rdb: enable the MRU MSI
+ controller
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -84,7 +84,7 @@ List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-b4-s32n79-mru-msi-v2-4-1a6a67d990c8@oss.nxp.com>
+Message-Id: <20261210-b4-s32n79-mru-msi-v2-6-1a6a67d990c8@oss.nxp.com>
 References: <20261210-b4-s32n79-mru-msi-v2-0-1a6a67d990c8@oss.nxp.com>
 In-Reply-To: <20261210-b4-s32n79-mru-msi-v2-0-1a6a67d990c8@oss.nxp.com>
 To: Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
@@ -98,11 +98,11 @@ Cc: echanude@redhat.com, aruizrui@redhat.com, Radu Rendec <radu@rendec.net>,
  Fabio Estevam <festevam@gmail.com>, linux-arm-kernel@lists.infradead.org, 
  eballetb@redhat.com, devicetree@vger.kernel.org, imx@lists.linux.dev
 X-Mailer: b4 0.15.1
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796903817; l=1137;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796903817; l=1134;
  i=ghennadi.procopciuc@oss.nxp.com; s=20261113; h=from:subject:message-id;
- bh=TGWSHsjcNvwvVF58e0FF3Sb/Hu0aQy6wZkw8vUJoYwI=;
- b=AcDTia+DWbApyxilEj61zRsPOt+mHjcScqIasAMilrspqmQ8frAP3MjYixkBrnmLdEV8grsW1
- VpLvYKorxJjBs1IsnBhLeBwAxosG5vTuUJQOiJDLHhL5LGHcmmgrRGi
+ bh=aid15O1kQsWvP+SfPCeq8NqwtRLiFg2xb7BfGSPOCxM=;
+ b=RewYbLs7RJeMySWjT9j7iP1Y2j2wHV/6GduYPValcxA8c/0rg2BsI7DNd8GLPn5w+YyAYaqkQ
+ eE74SNcZ8AYBv+00VDH2cvvszDPFpkaZXdCPMP621/7TMHWJbSnjwb5
 X-Developer-Key: i=ghennadi.procopciuc@oss.nxp.com; a=ed25519;
  pk=hNLk4ZpONFOVJg3NdDWRU2LtaL+HBg4W2I1KU0+XBmo=
 X-Endpoint-Received: by B4 Relay for
@@ -113,36 +113,61 @@ Content-Transfer-Encoding: 7bit
 
 From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
 
-Add a MAINTAINERS entry for the NXP S32N79 MRU MSI controller driver and
-its devicetree bindings, the MRU MSI controller binding and the MRU
-binding that its child nodes use.
+Enable the MRU MSI controller and its eight MRU instances on the
+S32N79-RDB. The board uses them for the MSIs of its NETC endpoints.
 
 Signed-off-by: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
 ---
- MAINTAINERS | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ arch/arm64/boot/dts/freescale/s32n79-rdb.dts | 36 ++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 05b2d9e36b6d..5c7a6a0d9503 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -20397,6 +20397,16 @@ S:	Maintained
- F:	Documentation/devicetree/bindings/extcon/extcon-ptn5150.yaml
- F:	drivers/extcon/extcon-ptn5150.c
+diff --git a/arch/arm64/boot/dts/freescale/s32n79-rdb.dts b/arch/arm64/boot/dts/freescale/s32n79-rdb.dts
+index 897ba24ac03a..1a679079c0ed 100644
+--- a/arch/arm64/boot/dts/freescale/s32n79-rdb.dts
++++ b/arch/arm64/boot/dts/freescale/s32n79-rdb.dts
+@@ -47,6 +47,42 @@ &irqsteer_coss {
+ 	status = "okay";
+ };
  
-+NXP S32N79 MRU MSI CONTROLLER DRIVER
-+M:	Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
-+R:	NXP S32 Linux Team <s32@nxp.com>
-+L:	imx@lists.linux.dev
-+L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/interrupt-controller/nxp,s32n79-mru-msi.yaml
-+F:	Documentation/devicetree/bindings/mailbox/nxp,s32n79-mru.yaml
-+F:	drivers/irqchip/irq-mru-msi.c
++&mru_msi {
++	status = "okay";
 +
- NXP SGTL5000 DRIVER
- M:	Fabio Estevam <festevam@gmail.com>
- L:	linux-sound@vger.kernel.org
++	mailbox@0 {
++		status = "okay";
++	};
++
++	mailbox@40000 {
++		status = "okay";
++	};
++
++	mailbox@80000 {
++		status = "okay";
++	};
++
++	mailbox@c0000 {
++		status = "okay";
++	};
++
++	mailbox@1000000 {
++		status = "okay";
++	};
++
++	mailbox@1040000 {
++		status = "okay";
++	};
++
++	mailbox@1080000 {
++		status = "okay";
++	};
++
++	mailbox@10c0000 {
++		status = "okay";
++	};
++};
++
+ &uart0 {
+ 	status = "okay";
+ };
 
 -- 
 2.43.0
