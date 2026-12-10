@@ -1,56 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796899265;
-	b=4ISM1YCThsvPaE1EyQhHgtF1LsdBCo9QXkPyUP2koUnFv+M1pZdyQdRr4FtWUmY79WmH
-	 xn+b0/VOBEeeZPFiLDZg93YZzRGgUsH+JmoLm9imzAIeM20/OJkEwVtxGspZW64VHELyl
-	 tz1BozNcYR1KiY3+iLNEdVo0aNdSVDAkz+qxK2G7vvFQ3KfbNAI8HS35uS8RKzRPtcpJv
-	 cfcfYFpnkKOk3+59aX51K7N6YrJSlycDTeOJLYsT9SwWnxNdVd5kP3bKOvg+BTRJmecFs
-	 W/DC8A54LIoktzO+rvp3t0nY/BchKPFeSDXCb71Otx9LLv4MTQReq+C4eucOYvfSrQA==
+	t=1796899956;
+	b=grUEN/MCkgVWbVtZO2dB4p+oOF8h81rukZC5EZ69hBUUKsypgJ3IbaZT7Kvx/Slepndc
+	 yVm+WW3HnMx5hS8g/dbC+KUJkyEIVl441blOcDfIFEdp5mn5YtNtn48N5pKakkwPWuw93
+	 ulMcnn0xPuM3ifYb5N6de7VHn8EbCb0GEVCfoaNV69+Mjnndfs/MtIIzgpvOZcizYXY9E
+	 DD1+Nj8UdvQ7MWrtm5IEkWX89GVOFhtJOW1zgeXnVe8pBfnApuplVFU8q3Krf2AWYGqUy
+	 00z2mn0YzW4wmdIPIFts9mHG/035Jpz1HPgbNpleovPRyLv7GwJSAlq1O8FLxNhVByw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796899265;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=gS1f9LYzEaiFprrBFwlML1RHe6q393BfxSHWfddtDmE=;
-	b=qmkpeKuOEqsnxsNfi7gcahvfEj64KjmOkwiSHi4sCmvruCTbZUB5GiSnJ3E8iSfth+sx
-	 hhHoTgnEd2IKH+BhPfQAKi9pAMvZ0LwZr10YkeU/k0Wj34llXFXeqvRL1HYQhVkkbFdXb
-	 FaqmCWBn9PuwlqFx4F/o2vULcU6KjdtF5+r9DKGfAKWVSgwOVFqMInp0d+4QLRR9NXttj
-	 i8yHdGyrINVcwj88l5JhIEnSVVeG/sPQUDEMooLfItjn1caahTD9orpfr84JBB/0E8uCy
-	 hSWbKapD2KNQkmcDLhXVyYCG/g34nUZhEwo8TXt0kmWlyRC0G85tCdZqKEuOXCnBFUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796899956;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=ls1Ed54k6fxaW5NxNONe3LRVb776ndCLnr4hR8H2RsI=;
+	b=P6DBiGvLQvWqnC/mBIBUHkevWh7OhArScWSHVx/3ivjxpXJGwt1WnSX2vzR/cSlrnNpo
+	 i+KaT61K5BnRVXzN/qls0bLDOMgSnzxJVbFAtjdKyoiqSr5jGDpE5yLot6tPb9023+aYU
+	 zUkYsDEjGtmFH/lBPc9B4ALihNMzzG7JW8LaH9LzKLNQ3fvvBzJnTmpGW6H0dYLvyUQCw
+	 DVvbjd10je17Ns+4KKYYPSsh5RrYEz1E0VI/QJ1MhQs/mu35AIwfPTTEX0lD8D8KPdkQQ
+	 t/G1xn58OHLa+9xvjUGK3+btCAStPwmeABKrgQ22pJXMVpySA+gBTfmjxLa9xn/rXwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hzw68YPJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=dolcini.it;
+	spf=pass smtp.mailfrom=dolcini.it;
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=GyevTIGJ;
+	arc=none smtp.remote-ip=217.194.8.81
+Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 951C9606A339;
-	Thu, 10 Dec 2026 10:41:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 790E8606A31D
+	for <imx@lists.linux.dev>; Thu, 10 Dec 2026 10:52:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 790E8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hzw68YPJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 355B41F00A04;
-	Thu, 10 Dec 2026 10:41:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796899265;
-	bh=gS1f9LYzEaiFprrBFwlML1RHe6q393BfxSHWfddtDmE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Hzw68YPJP3N/ezKwTyItV2le/bBk9yBb28YfLLAp/tYnkimD/uICkBoJ/dOyR9fzE
-	 NNez7PGCq3oPuJhFsuEhsy8eR3iGj5CSIJLMud/dyhXgUN4fht9QptCJQsi8M9+SOn
-	 etAGI9uBtv2xFEHLaELVkDrkav0RS7FMuyYPW1ZCF+XbiAEf0oRITb4b3R/uMnYxRg
-	 aEBcdy7MK2jkowAcksSD/Q709RtZNBNACPNVG+XoWY6F7EwwelRXXsN6aPRO23xDV3
-	 3PAlZsbXr8wtsiJrj1GurrD+fjLtO2c/MmcB0pKirUZg8i2TlZvlpV5dBZy7FdqxWE
-	 /driYBA0M+1tw==
-Message-ID: <sashiko-outbox-260828@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] rtc: s32g: switch to devm_device_init_wakeup
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ciprian Costea" <ciprianmarian.costea@oss.nxp.com>
-Cc: linux-rtc@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org, "Alexandre
- Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261210103006.2030397-1-ciprianmarian.costea@oss.nxp.com>
-References: <20261210103006.2030397-1-ciprianmarian.costea@oss.nxp.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=GyevTIGJ
+Received: from francesco-nb (93-49-2-63.ip317.fastwebnet.it [93.49.2.63])
+	by mail11.truemail.it (Postfix) with ESMTPA id 19162204BA;
+	Thu, 10 Dec 2026 11:52:25 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
+	s=default; t=1796899945;
+	bh=ls1Ed54k6fxaW5NxNONe3LRVb776ndCLnr4hR8H2RsI=; h=From:To:Subject;
+	b=GyevTIGJUNz6qEqBV8f/3T9ELnLPhrmNMrfVp25k51/BuR7JdeFKHbNpDBZ2eDhbp
+	 Vm/z5uUzBGipg4mVwpAgo9gXQ+iRMs/Zy2jut3KP2hEBb4pF136+qQVKZGsvU8NcOn
+	 035YK/jJzWWsTY42bB3AM3D5eLelkSuW5aEa/9HHrPb+VoURbL0oylXSNuSpD8tJ2i
+	 ER0KEyDGLnfWCwC+x1SSBd0+2E6nzOC3rYIgLFvRtxCppg484H7nhUngPr/Zp9hlQ6
+	 8sNYZTfzOEr9DzLL/JZfftv7pT6LYxCc9Y+N30/RgD8yc6whFROAsHoVMF/ywcEv7x
+	 q+cTb6iiK2Tgg==
+Date: Thu, 10 Dec 2026 11:52:21 +0100
+From: Francesco Dolcini <francesco@dolcini.it>
+To: Bough Chen <haibo.chen@nxp.com>
+Cc: Francesco Dolcini <francesco@dolcini.it>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Ulf Hansson <ulfh@kernel.org>, Frank Li <frank.li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	"francesco.dolcini@toradex.com" <francesco.dolcini@toradex.com>,
+	"linux-mmc@vger.kernel.org" <linux-mmc@vger.kernel.org>,
+	"imx@lists.linux.dev" <imx@lists.linux.dev>, dl-S32 <S32@nxp.com>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
+	"stable@vger.kernel.org" <stable@vger.kernel.org>,
+	Luke Wang <ziniu.wang_1@nxp.com>
+Subject: Re: [PATCH] Revert "mmc: sdhci-esdhc-imx: remove duplicate HS400 bus
+ width validation"
+Message-ID: <20261210105221.GA52368@francesco-nb>
+References: <20261208142201.19467-1-francesco@dolcini.it>
+ <AS8PR04MB8820E6C86F3E51D20321F60490552@AS8PR04MB8820.eurprd04.prod.outlook.com>
+ <20261209122313.GA73904@francesco-nb>
+ <20261209124154.GB73904@francesco-nb>
+ <AS8PR04MB882067CF6BCDD5F1E229909690542@AS8PR04MB8820.eurprd04.prod.outlook.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -60,29 +77,30 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 10:41:04 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <AS8PR04MB882067CF6BCDD5F1E229909690542@AS8PR04MB8820.eurprd04.prod.outlook.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] rtc: s32g: missing Fixes trailer for wakeup leak fix
---
+On Thu, Dec 10, 2026 at 09:11:31AM +0000, Bough Chen wrote:
+> > On Wed, Dec 09, 2026 at 01:23:13PM +0100, Francesco Dolcini wrote:
+> > > On Wed, Dec 09, 2026 at 03:34:33AM +0000, Bough Chen wrote:
+> > > I disagree with you.
+> >
+> > To add some context, this exact warning on this exact driver was already fixed
+> > twice, both times with Fixes and Cc stable:
+> >
+> >   1ed5c3b22fc7 ("mmc: sdhci-esdhc-imx: Propagate ESDHC_FLAG_HS400* only
+> > on 8bit bus")
+> >   81dce1490e28 ("mmc: sdhci-esdhc-imx: make "no-mmc-hs400" works")
+> >
+> > Some previous comments on the topic from Ulf [2]
+> 
+> How about change the dev_warn() to dev_info() in mmc_validate_host_caps()?
+> This will also benefit other drivers using mmc_validate_host_caps().
 
-commit 20056d1df7828806186489327c64f449f2ad335e
-Author: Ciprian Marian Costea <ciprianmarian.costea@oss.nxp.com>
+This is an option. Ulf is in copy and can comment. I already linked the
+old discussion on this exact same topic [1]
 
-> rtc: s32g: switch to devm_device_init_wakeup
->
-> Switch to devres managed version devm_device_init_wakeup() to avoid a
-> possible memory leak as wakeup is never disabled.
->
-> Signed-off-by: Ciprian Marian Costea <ciprianmarian.costea@oss.nxp.com>
+Francesco
 
-[Severity: Low]
-This fixes a wakeup_source leak on probe failure or driver unbind.  Should
-this include:
-
-  Fixes: 818b6709e1cb ("rtc: s32g: add NXP S32G2/S32G3 SoC support")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210103006.2030=
-397-1-ciprianmarian.costea@oss.nxp.com?part=3D1
+[1] https://lore.kernel.org/all/CAPDyKFpYDSS04bbWC4AKv-O+tEwdeqWNWrENGo-j2nWOcaQWzw@mail.gmail.com/
