@@ -1,148 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.71
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796865198;
-	b=QZYrM7OYaiYFhIq60ngz2kAIKT+wfzMuNOi7EFLPWjzMYgUQJAXr05m7o78sLTEQSN09
-	 U9872ifqb3yukGNccpCTQskHn5nlZoS1H9ZIi+enhn2z6l/umuhWKG0R2ScKQT5y2sTgd
-	 gFs92bHhHgGvSExEwpkGV1pSLlCd/u1O6Yr0TGIfwqZWBseKwlSVF4o/L6bQLYMV3b4uB
-	 rs1vqZZj1yeWKEn6l6W8wRP91dPAQhO+oqEVOYessnvMQVBMlDCLe9E2ecEax+ciaRQn6
-	 7dLt953cAtUBGiJmSEjCHGoLMVGDycXe7VVrOCv/NO5ZJcZj3oQFwW3s5eYoPq1Z6cQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796865198;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=yY4pNj1yocOr3IfqGvYyaXE0ml/sDfFtZ3Abfv4rqPI=;
-	b=FPIDcYYSN4ucRNVYUougpCRjtkzObVVGBrCopEHsetZMKHLHvc8+BJHqYe4KfpfHpnVC
-	 BIknu0JlyS4VxrFGSLthBlqjuC5Z+9A9aH6+qLreVq8sQ+JmJZLTB3wqRHevirpjeg8Wn
-	 Gya35YR7n1aYaOtnjZ17MQRIndTZqIRK82RMVyJ4QvgsNYsV5bfcLrf3Dsn+L95QlMBdu
-	 D3LpqaF29mk/CxzP5ftO7d6J1FrbA7jQQT1MxNzXZYmBT4o/aSkNsfAvIkhn4jEpq4GjS
-	 z2Ya/v9No8CG6UFMLvH3ceJW7FUK+/8hk2ERcb1BVXVWfYOMe/0BBAHt0lS1w3E5BtA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=MlPvLWwg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.71
-Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013071.outbound.protection.outlook.com [40.107.159.71])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.209.128.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796865256;
+	b=GLczEthyZVvozSdCCooJ1kGtBe4bUopC9H4Rj3FnSpEcSZNj9Gpj3K3ZdOUdx9PcCAAC
+	 fgg7AZq1Z95ZOqQySEEnuXYlSxm2RtOkyCYaUxpegDChnhAeKdMT9svXbBNPrw3f8krm7
+	 mlaXUk9uOgXFKOhxoL9JvRWKnQUQtm3j6n7zBoJDUIhBR5x0sJ97/r9tiTm/ET5SOjvEx
+	 HoU50FhgIKzBkrcE9fG7voV45G6Rcb3rT8uNwVfWnKxYifxFA4zb5hURyWAcx1n8eBD5v
+	 Pcgk/yvI2bBO534yt7wJKV6t1qymQf9Wu+ABbSGFHLYzM4jnnLoiMOPS5Ktas3gV6MA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796865256;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=7myx53k8zXO+Cx0qdxje73d3MXG9iYDW33YY9wWuCrA=;
+	b=q9waTWU0xTLJ6uG8zemFnLnfW8ajnFK57Vkn1VFyoVFaDiAH5hnrNoGoGbxwCxvYv90g
+	 Tm628amwNaaZSNzWctDkD9xK4rhyEOBiuf0H6ZgQwGXCGgu7q7dQ6YWe+GJshTGW4uSLW
+	 xs/tbOlCUUIy15YSsrJyLXNBQ+Oz4B7/DXHoCdJMfe7RcfeMTxwufeHpMZipUS6RJSZoz
+	 EzkoB9MIPCJZHLn9OXC61M9txlpB0zphGZM+TjDrJE+1dGQWfb9F0EoR7mOGfDHtwtWn2
+	 IJthCagsEG2u8lsB7xDeOGhPLKwBHBlfoddoRjBByl2ZjIO5cXWFwshaEcBdlZ9S4BQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=MEVJ2WJ8;
+	arc=none smtp.remote-ip=103.209.128.124
+Received: from mail-m128124.netease.com (mail-m128124.netease.com [103.209.128.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 388BE606A327
-	for <imx@lists.linux.dev>; Thu, 10 Dec 2026 01:13:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 388BE606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C1A2606A31A
+	for <imx@lists.linux.dev>; Thu, 10 Dec 2026 01:14:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C1A2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=MlPvLWwg
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=PMPoeVU+pLEXVxghM4Wv3i9R0WsY8Cwbm4lH/GioLiSkI69kxC2KGC5zt0P+JVaE44voveJf9pg3oZ0fQBZ5pmgW6t1E1ZFBoIM+xLaR7xL9xFTrggpVThIqKKm3JXd4zzB94Eeop1w8tf5mF/ZcOi7BKNhP6zpwbFGx39+ucU7pG9SbpordaDyCCdF40icb56po+m00z3SiFJ9h3yL5hAeKdElmIzobE9AGHnM8TUJY6grOS5Fv9DDkCdutkg3x2JenssLimfKGPtAroAK3S+Ralq9/fjyaUlN+NSAKgSVQO8pD+i8S8TVSJq5L7NfYYSXelCTb30ThjzmCMYpnoQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=yY4pNj1yocOr3IfqGvYyaXE0ml/sDfFtZ3Abfv4rqPI=;
- b=d06O2DUhIOcTPGaYhVvvli6hyQ5i7SKbBkEkD7iZUWLrvmnQbaVlpi8Xg4eFSpMWbnqDGLtog911SRysqIK2RBY6z8FAAAZN6HVPuD9TvXg0CpLY4JpDsrIRfFjP1ev4Bf1TQx3pyrSWd13an0aIsqZLSsZ5Cj3SoZkxfTs+Knbcrc2s1rsbX0QgcLDFMEuiJglOIkS+uljZLTMRjsyZU770NhIqsOMO38pXvyxER9koQBWIZTqHcCvmu+WAaKpXPTzL3sh/ctmubCzW+Ad3MQN2cgUMrlLznIqNBaPCDGEUfIZeC6qay78yOfTepFJpdN/+TQdDXF1YeWyW/tUbkQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=yY4pNj1yocOr3IfqGvYyaXE0ml/sDfFtZ3Abfv4rqPI=;
- b=MlPvLWwghobWtdZfugYzuMm/QcQlGAhrB1HIg9ufxVEMZ3j7GeOSpgttxSVm4vItscOOqiV7ZsV8rJcFb74R19E5/gvGiCm2dHP+nAGutJKa0iinI9rB6jSTW5d+/CJFM+nvxaKFv9QaQ/NzEMAgUMHEtOaTT+l3PUPxCNChOu5DMwzHf0OQxE6Q2/YANobWBGqsepsbrysDnn+ou6eM+SYVr4v5bvQFE5PExJpgMgnjAl3eV2NBevoO8onZxVI/TNuU5OEMbbZLdNYIjR+sWaqMDbzQjQjAdOoaHTT8gUOHYrwmhxVUPOX5Jf3/jU6tlxOrM3PI5492I8/EpYomAA==
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com (2603:10a6:20b:4e6::17)
- by PA1PR04MB10357.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 10 Dec
- 2026 01:13:13 +0000
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680]) by AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680%7]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 01:13:13 +0000
-From: Wei Fang <wei.fang@nxp.com>
-To: Stefan Ghetu <stefan.ghetu@nxp.com>
-CC: Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller"
-	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Frank Li
-	<frank.li@nxp.com>, LnxRevLi <LnxRevLi@nxp.com>, "imx@lists.linux.dev"
-	<imx@lists.linux.dev>, "stable@vger.kernel.org" <stable@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Clark Wang
-	<xiaoning.wang@nxp.com>, Richard Cochran <richardcochran@gmail.com>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, Claudiu Manoil
-	<claudiu.manoil@nxp.com>
-Subject: RE: [PATCH net] ptp: netc: Clear TMR_OFF when reinitializing the
- timer
-Thread-Topic: [PATCH net] ptp: netc: Clear TMR_OFF when reinitializing the
- timer
-Thread-Index: AQHdh+quGL0h6Nb0K0+gJZmaQogAD7dVdpXw
-Date: Thu, 10 Dec 2026 01:13:12 +0000
-Message-ID:
- <AS4PR04MB9338801D36892BDC95EE57B888542@AS4PR04MB9338.eurprd04.prod.outlook.com>
-References: <20261209143615.312548-1-stefan.ghetu@nxp.com>
-In-Reply-To: <20261209143615.312548-1-stefan.ghetu@nxp.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-x-ms-traffictypediagnostic: AS4PR04MB9338:EE_|PA1PR04MB10357:EE_
-x-ms-publictraffictype: Email
-client-request-id: 994c8ef8-ea1b-429f-a638-2c66d5231af0
-request-id: e27ba3c6-1ca4-494e-6459-08df565ac32b
-x-ms-office365-filtering-correlation-id: e27ba3c6-1ca4-494e-6459-08df565ac32b
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|376014|7416014|22082099003|18002099003|38070700021|10067099003|261022075727099003|261022105027099003|261021121427099003|261026140227099003|261026121527099003|261102123227099003|261028144727099003|6133799003|11063799006|56012099006;
-x-microsoft-antispam-message-info:
- 4M3yn3wmLf08p6Tb13sbqTBChvPDxarFhu0Gf3/dZxOwSjrC7EOXJ6yyDx+GwqHG1gRnHza5YtD1Qt7C+hMJWux4lz5/bNSm328DKEvZboZ7XAXmTUjyjUvWiss03R3OeZmt7I2KmX7/TP6ZuiVIXm0imDJHVgjov5+8mUOYFpJ477InDx+P1KxzQnjlxgH3uYaKfB7/v5STgZYFopeQ7fUzoKClc0ChfC3K6BPtykBa4N88yrRDb/BPchz+pg5C8mLWugOoOw51jdBg6OtTKZZIkODRGLTiKIm0MUApUpApJWBPoFt3Y/ppq8pp/jGTKboLQGms+s6pcS/urigiziPOw3UPC0aA/CzQB3iH1dll4LrWkkJhImQen5YRQAsEoJ+8YmPGEo54SwsrclSjyq/ksGKotAOnTEPJ8dM8TUDTYikNVYYYy8pi4Q6lXWDyDbdXE2C5QeJHAe7EHqaWQseZqLcJBFPQH2r/UOjwIDlmOntkBwZ5F3WVf6znDYdTzTRS3d9BqnxnHkHK3D4PcMFjqBOomRGI6Kf5Niiegn82VNNlMm/ReJ+U48lVpyvFaSsM+EHFbzemZ6S1bwSnco5KSAqtRhgEDANYhLyPjLw+812eYcRMfNru1db2MCKJaIrqz0FsmzChRA2K50ArB9WRxLSmoZQdXAurjOPdqjo5DZb2sLZM3q4legrC+m5abusSAhrvt6ycDCSBjvCLEw==
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(376014)(7416014)(22082099003)(18002099003)(38070700021)(10067099003)(261022075727099003)(261022105027099003)(261021121427099003)(261026140227099003)(261026121527099003)(261102123227099003)(261028144727099003)(6133799003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?LZ98pHmUlXi6ea/Ap6zUtpWADz56f6DOqgLjHLgKl5fASUID1/c6a6THWnwB?=
- =?us-ascii?Q?vL1hDdWEghEwhJ7u2eaVnccaQPQNtJMl//OECxJeX1ndXTKw8omc1jOwnxDs?=
- =?us-ascii?Q?HDs5uwoPyfoWZ+1eFKsnuVn/EHCfeNDeT+RFFwkpHTaoYm2j2+Fo85FjgVzU?=
- =?us-ascii?Q?80Iw/Hbuv82ONBqzJ+cbgufqpKy1kfWyp+wEB/2gmBO0rLDyl+F8qD+3kme6?=
- =?us-ascii?Q?Jx+IHkrOU8o1uUNFenLLHw73+qDt+Oe2l1bIQFp8f+L2ojJOHjFImgifXsyI?=
- =?us-ascii?Q?d2Sq+p8As2N195WUlll1DNyKI224ZnP/9ZWvoKPPd2HdiA1iS4CdEhb40yt+?=
- =?us-ascii?Q?0wFQr0ul8OxY7eAPoeOZRoT0DJz3Md81hH3uoTCWaK9TFvdnp4by5cN/eAqF?=
- =?us-ascii?Q?XBFmqTnE4gGWbsN9j2GR1tc/ZknNKW3yBTJ948v2B41LXazjr5idp3iX0tje?=
- =?us-ascii?Q?YWb5vfJvzicgLOYEnfokGkOEbFhhaGiATuzACQ7+SfBC6H/6rp4P6xzDEPe9?=
- =?us-ascii?Q?DbtvzaFibMxL0qTxIKDKTqdimgEjfDmCFfac3Kqaf9uKhSudchBeOzDXl86T?=
- =?us-ascii?Q?3SyDmihV00+Smf5rdtimQ/+/JC7YUXLqp8/pxgCM0/GtjZ3q2rKDJoTjeCim?=
- =?us-ascii?Q?WbROE2e7nW2OSrMIo8viYdo9fgxNjHa0XDMWClVH1sBc+LwLkuT1eaGhDCX4?=
- =?us-ascii?Q?YYfv1jHpCL9o/BHbyjWyrUeaWqz08Bz3M+rRNdIOO4Y+mIWPy/Ab9pmHcNNP?=
- =?us-ascii?Q?7ESxvjHPxhWzi1ry1o16Tggm2QD6MQ/eXhqOWbavhqS88haHOA28KUdN/jjG?=
- =?us-ascii?Q?LLm3xfHDbdoZdziEDAOHzpq5JS3jGf98p7vpze531Mtx8+ctxprzR+QVtnSY?=
- =?us-ascii?Q?IspZWUQgDsOzWEDTrHuHNh67+646YF2hE4AqUIbkWScSVLl1O5t1cF+OKgiD?=
- =?us-ascii?Q?8LklXU/pjGJ1LMikyL/SnrLC/Fki4cGOPebXRiK+bLpiP+kHtklUlk5RdJfl?=
- =?us-ascii?Q?TB4yTxAXTL1xvcZvFR0xrnbJHqfu1NPpEFmxD8Cw4xS444tYEx6MwF+KJXmM?=
- =?us-ascii?Q?T23BPKq4iX+iVA9oyNvgygIlVuXvFdmSYi3Ubbz1jezq3FslB6ORWQaEsv3b?=
- =?us-ascii?Q?mM78r3S7q5xGyVFFa8vfJW8CqNIZDNxjdVt5LXa5Lm0HBw6vC6xLAveOsXan?=
- =?us-ascii?Q?ZLy38bOuOSLlquRI6xTYiaV67MGbA8ksXWfhWDkDqlwhyXsb9pJUEBlOkcfJ?=
- =?us-ascii?Q?Y+8DB4wMVaAJoCtmIETHd3mY48S8NlharG5+fmai38m0PF6ewwYh/fnK7vb2?=
- =?us-ascii?Q?sY7jhcLlq4qdXBtqXtFmz1ce0WTMG7XBtMpRyr5hpTjSBLcjzr7k+zmHb/Mc?=
- =?us-ascii?Q?/LaLb8a7f2nL3It2cVLxr1ZMPV0rBvhuBDk0jWXmSC+VtONVIQzCiBUVGcJa?=
- =?us-ascii?Q?IkV1NfFMNlwyBXdRziV1Uk324r3NT5peR+cfANlkqWDDEEOpJIKYyyXGE9AZ?=
- =?us-ascii?Q?6FzmFk8sRPcKRQf16AobjOSfSAsyFEG5cRMVf7hQOflA96oGRWfFhW76F/z2?=
- =?us-ascii?Q?elbzMXoNoeqnHyo7oyueV46Q+SRR1DtDrCR7I/dEL4yLMRn3SeGghIq1Tw/K?=
- =?us-ascii?Q?732CIHitCZ5JR7pWwf9voSlZWbUweot3qwHNXIU1zO2lZ2vm5X3Qk8WExSy4?=
- =?us-ascii?Q?VQw5wDYenIjVhZtBiTzigKGD9YFvAsQiq46RMH8r0tBqBhg3?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=MEVJ2WJ8
+Received: from [172.16.12.48] (unknown [58.22.7.114])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 705e24cbd;
+	Thu, 10 Dec 2026 09:14:05 +0800 (GMT+08:00)
+Message-ID: <9e980b9d-5f94-40d7-96bc-9d7751f958c9@rock-chips.com>
+Date: Thu, 10 Dec 2026 09:14:01 +0800
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -152,39 +48,78 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9338.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e27ba3c6-1ca4-494e-6459-08df565ac32b
-X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 01:13:13.0024
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: GE2ObGyCldApoRczoEn2TOR+kdKo0FcnEsoWzlXXhkDswGiCAF2ji5JZs94JA9vRgyAeimi9hOHJW5yHR+H4bw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR04MB10357
+User-Agent: Mozilla Thunderbird
+Cc: shawn.lin@rock-chips.com, Bjorn Helgaas <bhelgaas@google.com>,
+ Manivannan Sadhasivam <mani@kernel.org>, linux-pci@vger.kernel.org,
+ imx@lists.linux.dev, linuxppc-dev@lists.ozlabs.org,
+ linux-rockchip@lists.infradead.org, linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH] PCI: dwc: Check the pme_turn_off callback return value
+To: Bjorn Helgaas <helgaas@kernel.org>
+References: <20261209235701.GA1694774@bhelgaas>
+From: Shawn Lin <shawn.lin@rock-chips.com>
+In-Reply-To: <20261209235701.GA1694774@bhelgaas>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa25d83c09d03a4kunm7d08732d10db9f
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZQ04ZSlYYTU4aTRpOQk
+	pKQ0JWFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
+	tIVUJCSU5LVUpLS1VKQktCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=MEVJ2WJ8MBGGoSDiI0df5+rUujV2Q85MkPIDtC+fhX6NT/Bw/aQQJDgNR9RLcr2EAYuZJsXax9Ox1dFcotbbvHITne+o2kVoPO7qDZL0BAMkJuBxo6cXq8K3f1h9gVATWtV7r4GEjaqSOOtmr/ObLO2Meco7y2A3Nsk5vra2xJc=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=7myx53k8zXO+Cx0qdxje73d3MXG9iYDW33YY9wWuCrA=;
+	h=date:mime-version:subject:message-id:from;
 
-> After a warm reset, the NETC timer clears TMR_OFF, TMR_CNT and
-> TMR_CUR_TIME, but the timer clock domain keeps an internal copy of
-> TMR_OFF. When software re-enables the timer, TMR_CNT restarts from the
-> value programmed by software, while TMR_CUR_TIME still tracks the stale
-> offset until TMR_OFF is written again.
->=20
-> netc_timer_init() writes TMR_OFF before reprogramming TMR_CNT, so the
-> stale internal copy is not refreshed. This can bring the PTP clock back w=
-ith an
-> old offset on reinitialization paths such as resume.
->=20
-> Write 0 to TMR_OFF again after TMR_CNT has been programmed, so
-> TMR_CUR_TIME follows the freshly initialized counter value.
->=20
-> Fixes: 87a201d59963 ("ptp: netc: add NETC V4 Timer PTP driver support")
-> Signed-off-by: Clark Wang <xiaoning.wang@nxp.com>
-> Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+Hi Bjorn,
 
-Hi Stefan,
+在 2026/12/10 星期四 7:57, Bjorn Helgaas 写道:
+> On Wed, Nov 11, 2026 at 12:18:21PM +0800, Shawn Lin wrote:
+>> dw_pcie_suspend_noirq() invokes the optional host ->pme_turn_off()
+>> callback but ignores its result, so a platform that fails to send
+>> PME_Turn_Off still has the link brought down as if the handshake had
+>> completed.
+>>
+>> Turn the callback into an int returning function and propagate its
+>> error from dw_pcie_suspend_noirq(), matching how the generic
+>> dw_pcie_pme_turn_off() path is already handled.
+> 
+> This tells me what the C code does (propagates errors).  What is it
+> telling me in practical terms?  How will a user notice this change?
+> 
+> If the PME_Turn_Off handshake fails, we previously ignored the failure
+> and brought down the link?  And something bad happened because of
+> that?
+> 
+> And now we don't ignore it, so when the handshake fails we *don't*
+> bring down the link?  And what does that mean to a user?  System still
+> suspends but uses more power while suspended because the link remains
+> up?
+> 
 
-This patch has already upstreamed, see commit
-c3f2fc231a39 ("ptp: netc: explicitly clear TMR_OFF during initialization")
+"handshake fails" here doesn't mean "the endpoint didn't ack".
+The callback only reports whether the controller managed to *send*
+PME_Turn_Off at all (Rockchip step 1; Layerscape PF_MCR_PTOMR never
+self-clearing).  A missing PME_TO_Ack or L23-ready is separate and still
+non-fatal, just logged, per PCIe r7.0 5.3.3.2.1.
+
+Old behaviour: the result was ignored, so we still did
+dw_pcie_stop_link() and completed the suspend.  The bad part is that we
+then power down the RC/link without ever notifying the endpoints.  On
+these platforms the RC may lose power during suspend, so endpoints that
+never got PME_Turn_Off see an abnormal link-down and may not come back
+correctly on resume.  The user got a "successful" suspend and a broken
+device afterwards.
+
+New behaviour: the error is returned before stop_link/deinit, so the
+controller is left untouched (pci->suspended stays false, and the PM
+core skips resume_noirq since is_noirq_suspended was never set).  Since
+this is .suspend_noirq, the error aborts the whole system suspend: the
+machine stays awake. It does not suspend with the link up and burn
+more power.  The user just sees suspend fail.
+
+This also matches the generic dw_pcie_pme_turn_off() path, which already
+aborts on failure (-ENOSPC/-ENOMEM).  Happy path is unchanged, and
+endpoint timeouts keep the log-and-continue behaviour.
 
 
