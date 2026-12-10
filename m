@@ -1,57 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796906058;
-	b=jtfK7SgRQkGtAtEJ1ESHKTpf0Uh9/ENWkwmxOtSLPJrMILJTGKY6LkC11m7evHElL+nj
-	 9aC/XvLJdMkQFOh+oEtD3kwJLy3ClgWSEXCRSNyDLTb6mZTGSyILPzUccmgerrDogiVTo
-	 xsWfacndKs0cokdKor1TQjkS0LFDcgrmVH3dnqz0Hcfg00W9voDTfpXQYVQ2xzGCYK1MJ
-	 4rShB9eRToqIkWXWhnWMuXE7Cp0pRsV1mq0iwakYDXumzgLGqFs1OaswhpM2xxFMbEc11
-	 CKjvXnZRvGXAjJV3DGET/7dA9R9Ge3cVvMswzeArGkHXr59GN3t4bOxOQVfEzYRbBmA==
+	t=1796906113;
+	b=wK9OygpIBMTh8RYyGNq6FNyOS3mzxktr2CPww7ADk58QFJ2Q8x1FVhNy9fxN1rxbYaev
+	 wtnuaZe1x3VceeF/OR5IIIfCXloJVxEEOTmOobUUyMV/SVu3e9MqAKrQBx1qrgpv3QKkn
+	 WHbH/q1pFFepABCjznAt5NNxjjdJswVaF5FBOaqaFBjs0PhV+6uvpnZwQVQ+kQi22GBiF
+	 4rP+mvvJXVVRZYcPSfV65EDzQlAxEI+1WiSDL7SX4hg9l47i0tGwCuS/PEekNly5vMuGj
+	 dFyWrtPgu+i98IXSncsatXIQATy0jl3I9HNR8Rgi89Wxr/iCYthjDta3Gdl+XHJtmHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796906058;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=qkGVn9inugPCU9TrIZn6dAWMP9r7qRxwZ+YxDDt33Kg=;
-	b=u6xNd6MikGD9YAoZpNOmn02DOr8jpDE2DXAobJJHYFz2O6uJicxnJ050N6MoZDNJbas7
-	 kNDuucBtrl9boFZYiKMB4GOB4Wp3s2GnzMC+F+twgPZqlqd9/F2QNuz6j9B66fo7fN9Ez
-	 iUJStZWEzpmzYHSI66UPA2LEWTMRWnId6x+7Wp9dM9rLJ/TdNCkYIjNLGudSvtv1mMPo+
-	 X1k2h6Aiz/lEGG4NGNylW1BEciUyohrmWYdmUwfh+ssYwNnyV/NToqHhXzUf8C2655CBN
-	 b/ITQ8CuL28iz0XVLj42Xzi78a+ZnrKGt9vcahrLlPT+m5GBIzcIApm+FuVYF6/iI7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796906113;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
+	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=gr7/xBqYtw/G2qe+t+XvOUxfkE3/Gkr5/HkhLpO6RB8=;
+	b=i0WhV2WEBKxs7dkAdgklhuL6bQt9sMZhpBAeqaoWoQZ5UwvpH/iYN+yKwAI06wtKKV/k
+	 wqULsBroBWud9kmiYfLINO/p3UY6rqojZiUVFryBZSVHjyu5kjl6w5hRkX/jsshEfwd65
+	 xtQWnziK60dJrSVT0GEgUtdzyHrmc0CbUa5ELtFXH6Q99kYomr0zGAma/DxHx2Up1tQGm
+	 iN7Mq2GrxbUan+rWcn/+hiS+AI/nl6nkf+WA9MhYkpKNJwmVu3vOdDTaBEb//cwwUr00v
+	 DWtBDmxvZULgaK9p0VVQ4msPmEGVaeBvJzx8yMTVlm7CvV5020tH5mVy3zo6m/3wUzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ifVWbNXJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=qkn335Eo;
+	arc=none smtp.remote-ip=212.227.15.14
+Received: from mout.web.de (mout.web.de [212.227.15.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0B43606A31A;
-	Thu, 10 Dec 2026 12:34:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D765F606A69A
+	for <imx@lists.linux.dev>; Thu, 10 Dec 2026 12:35:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D765F606A69A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ifVWbNXJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 023841F0092B;
-	Thu, 10 Dec 2026 12:34:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796906058;
-	bh=qkGVn9inugPCU9TrIZn6dAWMP9r7qRxwZ+YxDDt33Kg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ifVWbNXJjnKRDLfi6w1n0uHeCF0cL2ClQtRlclYrS7CAL2X6in7nVND7jO+NUiUWv
-	 +mRuDvwqlOd9T5OvNa5J8xvZbzNCcJPzgcU/hjhN5nPS+d3067DK7HkZ6p7mWDJ9hb
-	 xO7GLrxVuOavuwE932Qy8HJ3ksPqHj1GbbqkA2P0b1rdmtm+VBrbMfL+gQNr7otvX/
-	 ca9LBSzK4mrpREGQ9d3fDIds3vv+SXz/cxfEoL7kdKAAFebVo/Jlvm7z/ZyHnFt/dp
-	 aDH+Qd+FJ27Up1QzwFXx9BSNHoaqEGwRY+aPfubibHO/dUMSavL6jmi1WSw960Dmjz
-	 dflYYV1QVsv1A==
-Message-ID: <sashiko-outbox-261051@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/7] irqchip: Add NXP S32N79 MRU MSI controller
- driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ghennadi Procopciuc" <ghennadi.procopciuc@oss.nxp.com>
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261210-b4-s32n79-mru-msi-v2-3-1a6a67d990c8@oss.nxp.com>
-References: <20261210-b4-s32n79-mru-msi-v2-0-1a6a67d990c8@oss.nxp.com>
- <20261210-b4-s32n79-mru-msi-v2-3-1a6a67d990c8@oss.nxp.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=qkn335Eo
+DKIM2-Signature:  i=1; m=1; t=1796906105;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PGlteEBsaXN0cy5saW51eC5kZXY+;
+ d=web.de;
+ s=s29768273:rsa-sha256:DNI7tUO7PB1cWXMkQoNzZG0ls+7F
+   kIoUgXq1ssB05+B5p2JS3Js6earpUk3PA4G8Q1aWorGEsCXZeZ+ypGJ70wDWVyRlJmy+vMAATQ4
+   pnT6CwqgvBFwMnZStkkIOOQYCaTemSE0O+GMi6u/oI8AZ+QYmztwS/2VNLXtjlGRUfOIy/K/Wjz
+   b8DsvVrsGQ1xOEDTpd0nxzOsRQu5P+iDDD7JMYq2uzHqMW8xE6pp0f7517m20B9Eo4BF9GOsh+2
+   16yQcy/4oobhbzbOsAJ98M4E8wfUgTWPJlWSVG1vhSLxeKCs1qqc5xHNPmVicSyHWZq/dS+cQmo
+   X2RZAJWOswn4HQ==;
+Message-Instance:  m=1;
+ h=sha256:
+   HhP6kFXvVXccJ7vFvNcYW49gO+PMC3wyU3VQl4ZWJcw=:
+   gr7/xBqYtw/G2qe+t+XvOUxfkE3/Gkr5/HkhLpO6RB8=,
+  sha512:
+   jqF/5ichSeIsf4P644qKOmgrCtmks0giqplNAQXbpXzXXyvPsEPXdk+6+EfCOqcA86EoMSCIKe836xR4h4B2Uw==:
+   8DyH9bOShLzq9aW2cFunW3MpMWwzvSUuTHwWzOcGg0buy+1MMU5MZArRbZxcxRxcACNQu4LhOIjKwXfpveujEg==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1796906101; x=1797510901; i=markus.elfring@web.de;
+	bh=gr7/xBqYtw/G2qe+t+XvOUxfkE3/Gkr5/HkhLpO6RB8=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
+	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 cc:content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=qkn335Eo9CwH/HQpUHlvpCOhgOuk1hBcFXPJNb7HLYW/nUzVn2d4nHM4XQYqVJYR
+	 H3eaNxRccNMNR8aOpDGdkvjWQ74F676Ew0jUfyCj1wpl5bUQlBq8hdJRBJf4/ii/O
+	 7amH+7QmGGsgX4m3Fv+GTSDvh/lIvqtCwsV8cV1WuvI/DtZj2RDZqWSlVjzW/TpeT
+	 YF1f6K34SsYGIlKSja4CMoZhfzqptg3WTxVrpK/LF0HWLV/+h0INK3zyexT4RGwqg
+	 0nb8QuY4KCZFkGIoZVcvECiG5n/al36u8JUS+SyN/+afEQQdnwNgjfSjFo4RN9cAH
+	 A9vPnLhX1wtf3zRLdQ==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb006
+ [213.165.67.108]) with ESMTPSA (Nemesis) id 1Mmhnu-1yK4mZ13m2-00huLq; Thu, 10
+ Dec 2026 13:35:01 +0100
+Message-ID: <96f31a16-efc6-4e14-9ebb-2b05d41be4bd@web.de>
+Date: Thu, 10 Dec 2026 13:34:58 +0100
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -61,144 +79,148 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 12:34:17 +0000
+User-Agent: Mozilla Thunderbird
+To: Fabio Estevam <festevam@gmail.com>, mfd@lists.linux.dev,
+ imx@lists.linux.dev, Lee Jones <lee@kernel.org>
+Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org,
+ Andy Shevchenko <andy@kernel.org>,
+ Christophe Jaillet <christophe.jaillet@wanadoo.fr>,
+ Frank Li <Frank.Li@nxp.com>, Jonathan Cameron <jic23@kernel.org>,
+ Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+References: <20261209172634.330445-2-festevam@gmail.com>
+Subject: Re: [PATCH v7 2/2] mfd: mxs-lradc: Convert to devm_clk_get_enabled()
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <20261209172634.330445-2-festevam@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:vXCCiCdM+N9TlOWpgcExgvxiWVfj0nbtmGRRN38kBB6WOwnK/ZG
+ eSUG7t2p7jCqWdRqJ/RLHpc3SID06z5T1DTCT5KaA7f428UgH+zE0UwuHtMVFBCbpN3oEOx
+ vcnt2b3FstraQT/zDP0GlYh7bRaJ1wlOPv4JEmx5b3wRrHrptLjiqjkqfAR68r5oQj3mAOy
+ 9285ThQLxusmFGW9NeVow==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:T+7yfO+J0l4=;ZtNNedxaGVojPwY/g9IQp4fB4Hh
+ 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
+ Fu8L2yszp7VMpfvuaAoBL1Nw/b+Dy30mG
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] irqchip/mru-msi: leak of_irq_get() mappings on probe failure
-- [Medium] irqchip/mru-msi: posted status clear not flushed before
-  vector dispatch
-- [Medium] irqchip: unlocked cpumask_local_spread() in mru_msi_probe()
---
 
-commit 74b665bb70601a0fb86cc89acadcf4e64d71af1c
-Author: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+> The LRADC clock is acquired with a managed helper but enabled and
+> disabled manually.
+>=20
+> Acquire the LRADC clock with devm_clk_get_enabled() instead of a bare
+> devm_clk_get() followed by a manual clk_prepare_enable(), so it is
+> prepared/enabled for the device lifetime and released on unbind.
+>=20
+> This conversion makes the code simpler.
 
-irqchip: Add NXP S32N79 MRU MSI controller driver
 
-This commit adds an MSI parent irqchip driver for the NXP S32N79 Message
-Receive Unit (MRU) blocks, demultiplexing each MRU's channel interrupts
-from a chained SPI handler.
+Is it still required to store the clock pointer within the data structure?
+https://elixir.bootlin.com/linux/v7.4-rc2/source/include/linux/mfd/mxs-lra=
+dc.h#L150-L164
 
-> diff --git a/drivers/irqchip/irq-mru-msi.c b/drivers/irqchip/irq-mru-msi.c
-> new file mode 100644
-> index 0000000000000..94498caabdb9a
-> --- /dev/null
-> +++ b/drivers/irqchip/irq-mru-msi.c
+Would a local variable become sufficient after the proposed source code tr=
+ansformation?
+https://elixir.bootlin.com/linux/v7.4-rc2/source/drivers/mfd/mxs-lradc.c#L=
+126-L231
 
-[ ... ]
-
-> +static void mru_msi_handler(struct irq_desc *desc)
-> +{
-
-[ ... ]
-
-> +		pending =3D true;
-> +		generic_handle_demux_domain_irq(msi->domain,
-> +						mru_hwirq(frame, chan));
-> +	}
-> +
-> +	/*
-> +	 * The status clears are posted writes. Read back so that they reach
-> +	 * the MRU before the SPI is deactivated, otherwise the SPI is taken
-> +	 * again.
-> +	 */
-> +	if (pending)
-> +		readl(frame->base + MRU_CH_MBSTAT(0));
-
-[Severity: Medium]
-Can the posted status clear in mru_msi_clear() race with a newly arriving
-MSI?
-
-generic_handle_demux_domain_irq() calls mru_msi_ack() -> mru_msi_clear()
-and dispatches the vector handler (or queues remote irq_work) before the
-trailing readl() runs.
-
-Because frame->base is mapped as Device-nGnRE on arm64, the handler can
-re-arm the endpoint and raise a new MSI before the buffered clear reaches
-the MRU.  The delayed write then clears the new MBS0 bit and drops the
-interrupt.
-
-Reading back MRU_CH_MBSTAT(chan) inside mru_msi_clear() would flush the
-clear before dispatch as well as before chained_irq_exit(), removing the
-need for pending and the trailing readl().
-
-[ ... ]
-
-> +static int mru_msi_init_frame(struct mru_msi *msi, struct mru_frame *fra=
-me,
-> +			      struct device_node *np)
-> +{
-
-[ ... ]
-
-> +	frame->irq =3D of_irq_get(np, 0);
-> +	if (frame->irq <=3D 0)
-> +		return dev_err_probe(dev, frame->irq ?: -ENXIO,
-> +				     "%pOF: cannot get the interrupt\n", np);
-> +
-> +	ret =3D of_address_to_resource(np, 0, &res);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "%pOF: no register space\n", np);
-
-[Severity: Medium]
-Does this leak the IRQ mapping created by of_irq_get() on probe failure?
-
-of_irq_get() creates a non-devm mapping via irq_create_of_mapping().  If a
-later step in mru_msi_init_frame() fails, or if mru_msi_probe() fails on a
-subsequent child or in mru_msi_create_domain(), the mapped IRQ descriptors
-are never released with irq_dispose_mapping().
-
-Registering a devm_add_action_or_reset() callback for irq_dispose_mapping()
-right after of_irq_get() would cover all error paths.
-
-[ ... ]
-
-> +	/* The handlers use the domain, so they are installed last. */
-> +	for (i =3D 0; i < nframes; i++) {
-> +		struct mru_frame *frame =3D &msi->frames[i];
-> +		unsigned int cpu;
-> +
-> +		irq_set_chained_handler_and_data(frame->irq, mru_msi_handler,
-> +						 frame);
-> +
-> +		if (IS_ENABLED(CONFIG_SMP)) {
-> +			cpu =3D cpumask_local_spread(i, NUMA_NO_NODE);
-> +			ret =3D irq_set_affinity(frame->irq, cpumask_of(cpu));
-> +			if (ret)
-> +				dev_warn(dev, "MRU%u: cannot set the SPI affinity: %d\n",
-> +					 i, ret);
-> +		}
-> +	}
-
-[Severity: Medium]
-Can cpumask_local_spread() and irq_set_affinity() race with CPU hotplug
-here?
-
-devm_get_clk_from_child() can defer probe, so mru_msi_probe() can run from
-deferred_probe_work_func() while CPU hotplug is active.  Without
-cpus_read_lock(), a CPU going offline inside cpumask_local_spread() can
-leave no matching online CPU:
-
-kworker (deferred probe)          CPU hotplug
-mru_msi_probe()
-  cpumask_local_spread(i, ...)
-    i %=3D num_online_cpus()
-                                  cpu_down()
-                                    set_cpu_online(x, false)
-    sched_numa_find_nth_cpu(...)
-    WARN_ON(cpu >=3D nr_cpu_ids)    <-- splat
-  irq_set_affinity(...)           <-- -EINVAL
-
-When i equals the previous online count minus one, cpumask_local_spread()
-triggers WARN_ON(cpu >=3D nr_cpu_ids), and even if a valid CPU is returned =
-it
-can go offline before irq_set_affinity() runs, failing with -EINVAL and
-leaving the SPI unspread.
-
-Holding cpus_read_lock() across cpumask_local_spread() and
-irq_set_affinity() would prevent both races.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-b4-s32n79-=
-mru-msi-v2-0-1a6a67d990c8@oss.nxp.com?part=3D3
+Regards,
+Markus
