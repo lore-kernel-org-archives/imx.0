@@ -1,78 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796903827;
-	b=mjaW3mBqo2hiXaJR8/LW0rOg3y+kpWfdh9ManY8WSskob9y7xDZM5ygxeGIX88C18FB7
-	 wSXIBGEYZsGrtLUVLoVXGuknV1nOWutuOhY9WAKJzzYHeqOhRLzfxDr1SOFAtdcPBFKab
-	 gQgqGA1xgUfA3S4fMpDwKIV6qNXBl0QEA94diPSHJHjQSKccxP5Cv6mzx5O7Qg9c2iBTS
-	 L0MndW+4eAUN6abqThILiAa8ZewuMgMWKI2OVgAUt24Jm+AAv3kjmq25/6nL/lSbu/iWL
-	 HYSO9U6Mfu/zJO3gmA/HE2roKBtL8sYuqyU0LlIRnX3l7v0kxgA0W8tMqqo4IP2ZssA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903827;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+yjpAQdSpk1JwsbXs8UPJUjvns+dbDijvwmR5x0YvHM=;
-	b=vhpUScvFCiIa4nA3HZ3L33SuHeD6BgDJQ3FhwUOte2JzqJqKqyKugKEQHx7TtRtFil62
-	 k00NTGnR+RreohH//nC/uJvG1TCMp8BGj1TW69AGAFbKNmiwPqug5E2P9VMcxOHo7EKHn
-	 hRv+eDR+1Nald4jONG9iYpwEWk8sKUsZ0M20MR14wdDorJTOD4AlsDn/5cfOuF0GBXmGA
-	 4TwsROEmwbxjrbv9F9EOSmHmB02p1Gx64p+3IDAu1FtKPpV8U6OyUSxzucVVAbxC3iSWT
-	 rEKOymL0n9Fr8qvuP+aZ72V92p2F42ch/hlbhkMNrVhOjlBP8vwa1VoGyF6SumpgSYg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lRlN5zqX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796904333;
+	b=AQXMKQBuIXKbRgqadqLqraiK+x6Vr+GZfw+LOUakG+NGtsGe1k9eAcCJ6vtRd0bXoOX8
+	 hKhnE9M5wJiz/rGVdsW57o1DnT1juSNnXWiTon2VU0ugECTn/h+ISfbm0hRT7MJiTcczj
+	 RD8gmP3LYua1xb+x3eXQ85ij4ji70G4iJQE2s1HxM2//G3ET9DkL10slfw1IUVKgB7tfK
+	 qB6olAB2oTJB7hNjAyWNiZH+75chC8lFF61Z3v9pGcuNOQwe+8m6t1ssOtRT2R8V1RuTA
+	 5QbMaytD6GspQbC1dU4Um3YWKhiCLLYTqRQtUuIo4oLbY6jKNaItgmroUJSrtUzIyaw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796904333;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=/CVTjUT+g4qTOYFV/kJ0iQQJQ2y3Y4VQLp+Vzn9Myjw=;
+	b=oi1lr7ocTIKQb/K8KMW+tSuwEun+cGkbj5lp8RB2HLqlsYeo8DhkhRSGPymY46ytmM4a
+	 HqQ3vBhtXC0vg4IMHYpigCP/SyDaAUzXdEylirfSYiFPEa6mLO/6lQVU6Y8wVCuqZdmY4
+	 e7E+bNBqoU7J7E2+87zHwgVCOmCExXbdeyNWtsm7EtvZvHFEfixMR3BRsgdSqG1cb8nm9
+	 lfXvUpp6xbh6ouWmibQnyI2WJnYb0lfGDtwJcoR8c0jUfIUsDjO3c+TJE4Bsjf3U4REhE
+	 tGLbZbVm8R8dAhLS6DYGQMGg5xFYG58InRbFevbszbADix1t+Acc9DK4pGrR2dmLgpg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y3dofThu;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76FE460A3821;
-	Thu, 10 Dec 2026 11:57:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CC86606A323;
+	Thu, 10 Dec 2026 12:05:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lRlN5zqX
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796903827;
-	b=dP1aF1TAz0l7YTdsOtYUGwpXhO7D+jlkhVaKz1hLynYouA0rqzwuD+6VF4/vzCifGBr7
-	 iz1G+bMBr5vJVeo+V5Zlz6ZeLjdKyzFJmtOxQxvpdlTDqkvWvw85+HBh6Wvi+scdq3/oG
-	 ieBIUApfc/Q5j2UMkUnm6DBjTOqwUwvrquoRwuGdY+VwcWlKUzK5grfzBOg6++TrGW8XR
-	 BDfuv5vKIha5hlSp4a7LtevC9twkR71sIhZlnSqU2chNiW8xvscd5H65aUFx1ECIb12U6
-	 IRHnMo9/ss9Xanzqh8xuv45AqHCs2lxX5LG+derSfFxhUN0l7HqvQoiswQ22uxsEqjQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796903827;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+yjpAQdSpk1JwsbXs8UPJUjvns+dbDijvwmR5x0YvHM=;
-	b=hL33c4HXE8OBX48Bhp9Lv6vwUjfDB4TuNo+nP0MKY+unNuR7iaMttFMkLIFwNYRECZqB
-	 9+LokpddK6nCUb9mYVZDE39UG6r2+Yf9f7gsNTbm4YPEtHaCioZM1LyWfbHqlsL1v9j+y
-	 y7DQ3eSeKbon/Q4zlus7Ct2FJ7eb4tnO+5XJIKds/tapEJSqr0KEgOJqHIq1K7mc1pgCi
-	 FpVqYtK9lAtP5X+s82sDBjld0+0EtfUjE529203ehFs9tTeXUsY8uIt8VqIDliuLpmAU4
-	 /K8njU1/g8TChm0w8Cezr4PfYjN5SH4hsQX/YEVapbcv+0vlXlaAd8qGCxeowaGbm0A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 53FE11F00A21;
-	Thu, 10 Dec 2026 11:57:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y3dofThu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A789F1F00A1C;
+	Thu, 10 Dec 2026 12:05:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796903827;
-	bh=+yjpAQdSpk1JwsbXs8UPJUjvns+dbDijvwmR5x0YvHM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=lRlN5zqXxx96Cwiw1FxTWeJSGAijdwdMcYp3q8yxgvDXNDmfffWut1Kc92K7hCUGu
-	 66B0/9CElsKNaBIt8uhvncyhVNSyud8iLWuTbqx1l9PR7oUzdcWaQ5dyVUuKRG5K5w
-	 QTk3YTKIblcOkzlJSV4iP+bwJ1hZ+isMvHqWwHV6ePW1pn0Ea+MzJhbjINqjDbiI/f
-	 t1rd7pHEVpdmYd+2w60khXEy4ugCdpHA1hcyk2F7fRUGtiEzh303vnnAvX6yxP7JUF
-	 ymRKOPim60I4IRi0l6FKQryigLLKbcOYBTvpCUGh9i+zcUtMS7fCcdDmC2Z+bUq8ib
-	 r5mqz0mZK636w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D2F3B51FD9;
-	Thu, 10 Dec 2026 11:56:59 +0000 (UTC)
-From: Ghennadi Procopciuc via B4 Relay <devnull+ghennadi.procopciuc.oss.nxp.com@kernel.org>
-Date: Thu, 10 Dec 2026 13:56:47 +0200
-Subject: [PATCH v2 3/7] irqchip: Add NXP S32N79 MRU MSI controller driver
+	s=k20260515; t=1796904332;
+	bh=/CVTjUT+g4qTOYFV/kJ0iQQJQ2y3Y4VQLp+Vzn9Myjw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Y3dofThufQKqtC0t07GM7QJ4G+NE9vl84A+aHCYkwvjRyezYRAnmwSXswhmnOjjhV
+	 v8aShJnrF3b/iat+ok68tw6vQgLb3jcOKl8OhNMFQWp48u6wGY2ZMcjAnpWixR8Kpc
+	 jh0gVrHGqcHVr0gw4B6v0pbGnDrPBd3H3IfZeEf6VbYbWSa9KxLYypiQyy41KmIEIq
+	 hMlXzKrvFM3kn9mx6Nkh8DBJooeNsqfya8X/wX+a1aOaoJJyaaAe0q2zqwftcKJEXB
+	 I70XvDyWKI5UG2lBKJGjYMM2QYED9a/e8kRz2RytKhaoOzRJJ7O0tEyHO4LMQgoNV+
+	 oXXcJ6vrh1t2g==
+Message-ID: <sashiko-outbox-260982@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/7] dt-bindings: mailbox: Add NXP S32N79 MRU
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ghennadi Procopciuc" <ghennadi.procopciuc@oss.nxp.com>
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261210-b4-s32n79-mru-msi-v2-1-1a6a67d990c8@oss.nxp.com>
+References: <20261210-b4-s32n79-mru-msi-v2-0-1a6a67d990c8@oss.nxp.com>
+ <20261210-b4-s32n79-mru-msi-v2-1-1a6a67d990c8@oss.nxp.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -82,593 +60,77 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-b4-s32n79-mru-msi-v2-3-1a6a67d990c8@oss.nxp.com>
-References: <20261210-b4-s32n79-mru-msi-v2-0-1a6a67d990c8@oss.nxp.com>
-In-Reply-To: <20261210-b4-s32n79-mru-msi-v2-0-1a6a67d990c8@oss.nxp.com>
-To: Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
- Jassi Brar <jassisinghbrar@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
- Rob Herring <robh@kernel.org>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>
-Cc: echanude@redhat.com, aruizrui@redhat.com, Radu Rendec <radu@rendec.net>, 
- ghennadi.procopciuc@oss.nxp.com, clizzi@redhat.com, 
- NXP S32 Linux Team <s32@nxp.com>, linux-kernel@vger.kernel.org, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, linux-arm-kernel@lists.infradead.org, 
- eballetb@redhat.com, devicetree@vger.kernel.org, imx@lists.linux.dev
-X-Mailer: b4 0.15.1
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796903817; l=17308;
- i=ghennadi.procopciuc@oss.nxp.com; s=20261113; h=from:subject:message-id;
- bh=01NCzqXVROUwdVgc3o3e+kGTmjkEI1RcJ7lPpf2s1gA=;
- b=MBiqJpgwWOn49wGWcNZZBwf/WhBj421TGQPrTYvR53F08gPmo1cgKVJdq4N7NETWoq5h+9fyh
- 7dlIbd97c/LD40gPX1wfYAZP7GpuqUsXMbK/Co/vzXpvGqjfNSquzc1
-X-Developer-Key: i=ghennadi.procopciuc@oss.nxp.com; a=ed25519;
- pk=hNLk4ZpONFOVJg3NdDWRU2LtaL+HBg4W2I1KU0+XBmo=
-X-Endpoint-Received: by B4 Relay for
- ghennadi.procopciuc@oss.nxp.com/20261113 with auth_id=1509
-X-Original-From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
-Reply-To: ghennadi.procopciuc@oss.nxp.com
-Content-Transfer-Encoding: 7bit
+Date: Thu, 10 Dec 2026 12:05:32 +0000
 
-From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] dt-bindings: mailbox: dual-role MSI reparenting drops
+  required #mbox-cells
+- [Low] dt-bindings: mailbox: interrupts listed before clocks in
+  nxp,s32n79-mru.yaml
+--
 
-On S32N79, a hardware erratum prevents the MSI writes of the integrated
-NETC endpoints from being translated by the GIC ITS. Add a driver that
-uses the Message Receive Unit (MRU) blocks as the MSI controller for
-these endpoints instead.
+commit 01dd99506b433f1731347b6c6a2a7f0724b90cb7
+Author: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
 
-The MRU instances are the child nodes of the controller node and form
-one MSI parent domain. Each vector is the first mailbox of a channel of
-its own, because the channels sit in separate 64 KiB pages and the IOMMU
-can then keep PCI functions from writing to each other's mailboxes. The
-channels are handed out channel index first, so consecutive vectors land
-on different MRUs and do not share an SPI.
+dt-bindings: mailbox: Add NXP S32N79 MRU
 
-The channel interrupts of an MRU are ORed into one SPI, which a chained
-handler demultiplexes. Per-vector affinity uses the interrupt
-redirection for demultiplexed interrupts.
+This commit adds the Devicetree binding schema for the NXP S32N79
+Message Receive Unit (MRU), describing its registers, interrupt, clock,
+and optional #mbox-cells property.
 
-iommu_dma_prepare_msi() is not exported, so the driver can only be built
-in.
+> diff --git a/Documentation/devicetree/bindings/mailbox/nxp,s32n79-mru.yam=
+l b/Documentation/devicetree/bindings/mailbox/nxp,s32n79-mru.yaml
+> new file mode 100644
+> index 0000000000000..8ab3c912ec4de
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/mailbox/nxp,s32n79-mru.yaml
+> @@ -0,0 +1,70 @@
 
-Signed-off-by: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
----
- drivers/irqchip/Kconfig       |  21 ++
- drivers/irqchip/Makefile      |   1 +
- drivers/irqchip/irq-mru-msi.c | 484 ++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 506 insertions(+)
+[ ... ]
 
-diff --git a/drivers/irqchip/Kconfig b/drivers/irqchip/Kconfig
-index 136bab41f801..b80243d09791 100644
---- a/drivers/irqchip/Kconfig
-+++ b/drivers/irqchip/Kconfig
-@@ -852,4 +852,25 @@ config IRQCHIP_XILINX_SMMU_CSR
- 	  ZynqMP-class platforms where a vendor CSR block mediates SMMU
- 	  interrupts.
- 
-+config NXP_MRU_MSI
-+	bool "NXP S32N79 MRU MSI controller"
-+	depends on ARCH_S32 || COMPILE_TEST
-+	depends on OF && PCI_MSI
-+	default ARCH_S32
-+	select GENERIC_IRQ_EFFECTIVE_AFF_MASK if SMP
-+	select IRQ_DOMAIN_HIERARCHY
-+	select IRQ_MSI_IOMMU
-+	select IRQ_MSI_LIB
-+	help
-+	  Support for the Message Receive Unit (MRU) block of the NXP S32N79
-+	  used as an MSI and MSI-X controller. The mailboxes of the MRU
-+	  instances are the targets of the MSI writes of PCI devices, and
-+	  the channel interrupts are forwarded to the GIC as SPIs.
-+
-+	  The integrated NETC endpoints of the S32N79 need it, because
-+	  their MSI writes do not reach the GIC ITS.
-+
-+	  This driver cannot be built as a module because the IOMMU MSI
-+	  mapping helper it calls is not exported.
-+
- endmenu
-diff --git a/drivers/irqchip/Makefile b/drivers/irqchip/Makefile
-index 16a5fd126c9a..379781d3e2b3 100644
---- a/drivers/irqchip/Makefile
-+++ b/drivers/irqchip/Makefile
-@@ -136,3 +136,4 @@ obj-$(CONFIG_MCHP_EIC)			+= irq-mchp-eic.o
- obj-$(CONFIG_SOPHGO_SG2042_MSI)		+= irq-sg2042-msi.o
- obj-$(CONFIG_SUNPLUS_SP7021_INTC)	+= irq-sp7021-intc.o
- obj-$(CONFIG_IRQCHIP_XILINX_SMMU_CSR)	+= irq-xilinx-smmu-csr.o
-+obj-$(CONFIG_NXP_MRU_MSI)		+= irq-mru-msi.o
-diff --git a/drivers/irqchip/irq-mru-msi.c b/drivers/irqchip/irq-mru-msi.c
-new file mode 100644
-index 000000000000..94498caabdb9
---- /dev/null
-+++ b/drivers/irqchip/irq-mru-msi.c
-@@ -0,0 +1,484 @@
-+// SPDX-License-Identifier: GPL-2.0 OR BSD-3-Clause
-+/*
-+ * Copyright 2025-2026 NXP
-+ *
-+ * A set of Message Receive Units (MRUs) used as one MSI controller. Each MRU
-+ * has three channels, and the first mailbox of every channel is an MSI vector.
-+ * A write to that mailbox sets its status bit and raises the channel
-+ * interrupt. The channel interrupts of an MRU are ORed into a single SPI,
-+ * which a chained handler demultiplexes.
-+ *
-+ * The mailboxes of a channel sit in one 64 KiB page, so the IOMMU cannot keep
-+ * a device from writing to the other mailboxes of a channel it may write to.
-+ * Every vector therefore gets a channel of its own.
-+ *
-+ * The channels of all the MRUs are numbered channel index first. With four
-+ * MRUs:
-+ *
-+ *                ----------------||---------------||-----------------
-+ * hwirq          | 0 | 1 | 2 | 3 || 4 | 5 | 6 | 7 || 8 | 9 | 10 | 11 |
-+ *                ----------------||---------------||-----------------
-+ * MRU index        0   1   2   3 || 0   1   2   3 || 0   1    2    3
-+ * Channel index    0   0   0   0 || 1   1   1   1 || 2   2    2    2
-+ *
-+ * The vectors are handed out lowest free hwirq first, so consecutive vectors
-+ * land on different MRUs and therefore on different SPIs. The redirection
-+ * only moves the vector handler to a CPU in its affinity mask: the SPI is
-+ * still taken and demultiplexed on the CPU it is routed to. Spreading the
-+ * vectors over the SPIs keeps that work from piling up on a single CPU.
-+ */
-+
-+#include <linux/bitmap.h>
-+#include <linux/bits.h>
-+#include <linux/clk.h>
-+#include <linux/cpumask.h>
-+#include <linux/device.h>
-+#include <linux/interrupt.h>
-+#include <linux/io.h>
-+#include <linux/iommu.h>
-+#include <linux/irq.h>
-+#include <linux/irqchip/chained_irq.h>
-+#include <linux/irqchip/irq-msi-lib.h>
-+#include <linux/irqdesc.h>
-+#include <linux/irqdomain.h>
-+#include <linux/lockdep.h>
-+#include <linux/msi.h>
-+#include <linux/numa.h>
-+#include <linux/of.h>
-+#include <linux/of_address.h>
-+#include <linux/of_irq.h>
-+#include <linux/platform_device.h>
-+#include <linux/sizes.h>
-+#include <linux/spinlock.h>
-+
-+#define MRU_NUM_CHANS		3
-+
-+/* Each channel has a 16 byte block of control registers in the first page. */
-+#define MRU_CH_CFG0(ch)		((ch) * 0x10)
-+#define MRU_CH_MBSTAT(ch)	((ch) * 0x10 + 0x8)
-+
-+#define MRU_CFG0_CHE		BIT(0)
-+#define MRU_CFG0_CHR		BIT(1)
-+#define MRU_CFG0_IE		BIT(2)
-+#define MRU_CFG0_MBE0		BIT(16)
-+
-+#define MRU_MBSTAT_MBS0		BIT(16)
-+
-+/* The mailboxes of channel n start at the page n + 1. */
-+#define MRU_PAGE_SIZE		SZ_64K
-+#define MRU_CH_MB(ch)		(((ch) + 1) * MRU_PAGE_SIZE)
-+
-+/* The region ends after the mailbox page of the last channel. */
-+#define MRU_REGION_SIZE		MRU_CH_MB(MRU_NUM_CHANS)
-+
-+struct mru_msi;
-+
-+struct mru_frame {
-+	struct mru_msi		*msi;
-+	void __iomem		*base;
-+	phys_addr_t		phys;
-+	unsigned int		index;
-+	int			irq;
-+	/* Protects @cfg0 and the CFG0 registers */
-+	raw_spinlock_t		lock;
-+	u32			cfg0[MRU_NUM_CHANS];
-+};
-+
-+struct mru_msi {
-+	struct irq_domain	*domain;
-+	struct device		*dev;
-+	unsigned long		*used;
-+	unsigned int		nvectors;
-+	unsigned int		nframes;
-+	struct mru_frame	frames[] __counted_by(nframes);
-+};
-+
-+/* The hwirq numbering shown at the top of the file. */
-+static struct mru_frame *mru_hwirq_frame(struct mru_msi *msi,
-+					 irq_hw_number_t hwirq)
-+{
-+	return &msi->frames[hwirq % msi->nframes];
-+}
-+
-+static unsigned int mru_hwirq_chan(const struct mru_msi *msi,
-+				   irq_hw_number_t hwirq)
-+{
-+	return hwirq / msi->nframes;
-+}
-+
-+static irq_hw_number_t mru_hwirq(const struct mru_frame *frame,
-+				 unsigned int chan)
-+{
-+	return chan * frame->msi->nframes + frame->index;
-+}
-+
-+static phys_addr_t mru_mailbox_phys(struct mru_msi *msi,
-+				    irq_hw_number_t hwirq)
-+{
-+	struct mru_frame *frame = mru_hwirq_frame(msi, hwirq);
-+
-+	return frame->phys + MRU_CH_MB(mru_hwirq_chan(msi, hwirq));
-+}
-+
-+static void mru_msi_clear(struct mru_frame *frame, unsigned int chan)
-+{
-+	writel(MRU_MBSTAT_MBS0, frame->base + MRU_CH_MBSTAT(chan));
-+}
-+
-+static void mru_msi_update_cfg0(struct mru_msi *msi, irq_hw_number_t hwirq,
-+				u32 clear, u32 set)
-+{
-+	struct mru_frame *frame = mru_hwirq_frame(msi, hwirq);
-+	unsigned int chan = mru_hwirq_chan(msi, hwirq);
-+	u32 cfg0;
-+
-+	guard(raw_spinlock_irqsave)(&frame->lock);
-+
-+	cfg0 = (frame->cfg0[chan] & ~clear) | set;
-+	WRITE_ONCE(frame->cfg0[chan], cfg0);
-+	writel(cfg0, frame->base + MRU_CH_CFG0(chan));
-+}
-+
-+/*
-+ * Every vector has a channel of its own, so the interrupt enable of the
-+ * channel masks the vector. Unlike the mailbox enable, it does not stop the
-+ * status update: a message that comes in while the vector is masked stays
-+ * pending and raises the interrupt when the vector is unmasked.
-+ */
-+static void mru_msi_mask(struct irq_data *d)
-+{
-+	mru_msi_update_cfg0(irq_data_get_irq_chip_data(d), d->hwirq,
-+			    MRU_CFG0_IE, 0);
-+}
-+
-+static void mru_msi_unmask(struct irq_data *d)
-+{
-+	mru_msi_update_cfg0(irq_data_get_irq_chip_data(d), d->hwirq,
-+			    0, MRU_CFG0_IE);
-+}
-+
-+static void mru_msi_ack(struct irq_data *d)
-+{
-+	struct mru_msi *msi = irq_data_get_irq_chip_data(d);
-+
-+	mru_msi_clear(mru_hwirq_frame(msi, d->hwirq),
-+		      mru_hwirq_chan(msi, d->hwirq));
-+}
-+
-+#ifdef CONFIG_SMP
-+/*
-+ * The ack is done by irq_pre_redirect(), before the handler can move to
-+ * another CPU.
-+ */
-+static void mru_msi_noop(struct irq_data *d) { }
-+#endif
-+
-+static void mru_msi_compose_msg(struct irq_data *d, struct msi_msg *msg)
-+{
-+	struct mru_msi *msi = irq_data_get_irq_chip_data(d);
-+
-+	msi_msg_set_addr(irq_data_get_msi_desc(d), msg,
-+			 mru_mailbox_phys(msi, d->hwirq));
-+	msg->data = 0;
-+}
-+
-+static const struct irq_chip mru_msi_parent_chip = {
-+	.name			= "MRU",
-+	.irq_mask		= mru_msi_mask,
-+	.irq_unmask		= mru_msi_unmask,
-+	.irq_compose_msi_msg	= mru_msi_compose_msg,
-+#ifdef CONFIG_SMP
-+	.irq_pre_redirect	= mru_msi_ack,
-+	.irq_set_affinity	= irq_chip_redirect_set_affinity,
-+#else
-+	.irq_ack		= mru_msi_ack,
-+#endif
-+};
-+
-+static int mru_msi_domain_alloc(struct irq_domain *domain, unsigned int virq,
-+				unsigned int nr_irqs, void *args)
-+{
-+	struct mru_msi *msi = domain->host_data;
-+	msi_alloc_info_t *info = args;
-+	unsigned int hwirq;
-+	int ret;
-+
-+	lockdep_assert_held(&domain->root->mutex);
-+
-+	if (WARN_ON_ONCE(nr_irqs != 1))
-+		return -EINVAL;
-+
-+	hwirq = find_first_zero_bit(msi->used, msi->nvectors);
-+	if (hwirq >= msi->nvectors)
-+		return -ENOSPC;
-+
-+	ret = iommu_dma_prepare_msi(info->desc, mru_mailbox_phys(msi, hwirq));
-+	if (ret)
-+		return ret;
-+
-+	__set_bit(hwirq, msi->used);
-+
-+	/* The mailbox stores messages from now on, the vector stays masked. */
-+	mru_msi_update_cfg0(msi, hwirq, 0, MRU_CFG0_MBE0);
-+
-+	irq_domain_set_info(domain, virq, hwirq, &mru_msi_parent_chip, msi,
-+			    handle_edge_irq, NULL, NULL);
-+
-+	return 0;
-+}
-+
-+static void mru_msi_domain_free(struct irq_domain *domain, unsigned int virq,
-+				unsigned int nr_irqs)
-+{
-+	struct irq_data *d = irq_domain_get_irq_data(domain, virq);
-+	struct mru_msi *msi = domain->host_data;
-+
-+	lockdep_assert_held(&domain->root->mutex);
-+
-+	/*
-+	 * Stop storing messages, and drop one that came in before the
-+	 * shutdown, so that the next user of the channel does not see it.
-+	 */
-+	mru_msi_update_cfg0(msi, d->hwirq, MRU_CFG0_MBE0 | MRU_CFG0_IE, 0);
-+	mru_msi_clear(mru_hwirq_frame(msi, d->hwirq),
-+		      mru_hwirq_chan(msi, d->hwirq));
-+	__clear_bit(d->hwirq, msi->used);
-+}
-+
-+static const struct irq_domain_ops mru_msi_domain_ops = {
-+	.select	= msi_lib_irq_domain_select,
-+	.alloc	= mru_msi_domain_alloc,
-+	.free	= mru_msi_domain_free,
-+};
-+
-+static bool mru_msi_init_dev_msi_info(struct device *dev,
-+				      struct irq_domain *domain,
-+				      struct irq_domain *real_parent,
-+				      struct msi_domain_info *info)
-+{
-+	if (!msi_lib_init_dev_msi_info(dev, domain, real_parent, info))
-+		return false;
-+
-+	/*
-+	 * A message is redirected to the target CPU, which must be set before
-+	 * the unmask.
-+	 */
-+	info->chip->flags |= IRQCHIP_AFFINITY_PRE_STARTUP;
-+
-+#ifdef CONFIG_SMP
-+	info->chip->irq_ack = mru_msi_noop;
-+	info->chip->irq_pre_redirect = irq_chip_pre_redirect_parent;
-+#else
-+	info->chip->irq_ack = irq_chip_ack_parent;
-+#endif
-+
-+	return true;
-+}
-+
-+#define MRU_MSI_FLAGS_REQUIRED	(MSI_FLAG_USE_DEF_DOM_OPS |	\
-+				 MSI_FLAG_USE_DEF_CHIP_OPS |	\
-+				 MSI_FLAG_PCI_MSI_MASK_PARENT)
-+
-+#define MRU_MSI_FLAGS_SUPPORTED	(MSI_GENERIC_FLAGS_MASK |	\
-+				 MSI_FLAG_PCI_MSIX)
-+
-+static const struct msi_parent_ops mru_msi_parent_ops = {
-+	.required_flags		= MRU_MSI_FLAGS_REQUIRED,
-+	.supported_flags	= MRU_MSI_FLAGS_SUPPORTED,
-+	.bus_select_token	= DOMAIN_BUS_NEXUS,
-+	.bus_select_mask	= MATCH_PCI_MSI,
-+	.prefix			= "MRU-",
-+	.init_dev_msi_info	= mru_msi_init_dev_msi_info,
-+};
-+
-+static void mru_msi_handler(struct irq_desc *desc)
-+{
-+	struct mru_frame *frame = irq_desc_get_handler_data(desc);
-+	struct irq_chip *chip = irq_desc_get_chip(desc);
-+	struct mru_msi *msi = frame->msi;
-+	bool pending = false;
-+	unsigned int chan;
-+
-+	chained_irq_enter(chip, desc);
-+
-+	for (chan = 0; chan < MRU_NUM_CHANS; chan++) {
-+		u32 stat = readl(frame->base + MRU_CH_MBSTAT(chan));
-+
-+		/*
-+		 * IE is set only while a vector is unmasked. A masked vector
-+		 * keeps its message until it is unmasked, and a channel
-+		 * without a vector has IE and MBE0 clear.
-+		 */
-+		if (!(stat & MRU_MBSTAT_MBS0) ||
-+		    !(READ_ONCE(frame->cfg0[chan]) & MRU_CFG0_IE))
-+			continue;
-+
-+		pending = true;
-+		generic_handle_demux_domain_irq(msi->domain,
-+						mru_hwirq(frame, chan));
-+	}
-+
-+	/*
-+	 * The status clears are posted writes. Read back so that they reach
-+	 * the MRU before the SPI is deactivated, otherwise the SPI is taken
-+	 * again.
-+	 */
-+	if (pending)
-+		readl(frame->base + MRU_CH_MBSTAT(0));
-+
-+	chained_irq_exit(chip, desc);
-+}
-+
-+static void mru_msi_clk_disable(void *clk)
-+{
-+	clk_disable_unprepare(clk);
-+}
-+
-+static int mru_msi_init_frame(struct mru_msi *msi, struct mru_frame *frame,
-+			      struct device_node *np)
-+{
-+	struct device *dev = msi->dev;
-+	void __iomem *base;
-+	struct resource res;
-+	unsigned int chan;
-+	struct clk *clk;
-+	int ret;
-+
-+	frame->irq = of_irq_get(np, 0);
-+	if (frame->irq <= 0)
-+		return dev_err_probe(dev, frame->irq ?: -ENXIO,
-+				     "%pOF: cannot get the interrupt\n", np);
-+
-+	ret = of_address_to_resource(np, 0, &res);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "%pOF: no register space\n", np);
-+
-+	if (resource_size(&res) < MRU_REGION_SIZE)
-+		return dev_err_probe(dev, -EINVAL, "%pOF: register space too small\n", np);
-+
-+	base = devm_ioremap_resource(dev, &res);
-+	if (IS_ERR(base))
-+		return PTR_ERR(base);
-+
-+	clk = devm_get_clk_from_child(dev, np, "ipg");
-+	if (IS_ERR(clk))
-+		return dev_err_probe(dev, PTR_ERR(clk), "%pOF: cannot get the clock\n", np);
-+
-+	ret = clk_prepare_enable(clk);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "%pOF: cannot enable the clock\n", np);
-+
-+	ret = devm_add_action_or_reset(dev, mru_msi_clk_disable, clk);
-+	if (ret)
-+		return ret;
-+
-+	frame->msi = msi;
-+	frame->base = base;
-+	frame->phys = res.start;
-+	raw_spin_lock_init(&frame->lock);
-+
-+	/*
-+	 * Reset the channels, in case they were left enabled.
-+	 *
-+	 * CHE has to be set by a write of its own, and has to stay set, because
-+	 * the other channel registers, the status included, are locked while it
-+	 * is clear. The mailboxes stay disabled and the interrupts masked until
-+	 * the channels get a vector.
-+	 */
-+	for (chan = 0; chan < MRU_NUM_CHANS; chan++) {
-+		writel(MRU_CFG0_CHR, base + MRU_CH_CFG0(chan));
-+		frame->cfg0[chan] = MRU_CFG0_CHE;
-+		writel(frame->cfg0[chan], base + MRU_CH_CFG0(chan));
-+	}
-+
-+	return 0;
-+}
-+
-+static int mru_msi_create_domain(struct mru_msi *msi)
-+{
-+	struct irq_domain_info info = {
-+		.fwnode		= dev_fwnode(msi->dev),
-+		.size		= msi->nvectors,
-+		.ops		= &mru_msi_domain_ops,
-+		.host_data	= msi,
-+	};
-+
-+	msi->domain = msi_create_parent_irq_domain(&info, &mru_msi_parent_ops);
-+	if (!msi->domain)
-+		return dev_err_probe(msi->dev, -ENOMEM,
-+				     "failed to create the MSI parent domain\n");
-+
-+	return 0;
-+}
-+
-+static int mru_msi_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	unsigned int nframes, i = 0;
-+	struct mru_msi *msi;
-+	int ret;
-+
-+	nframes = of_get_available_child_count(dev->of_node);
-+	if (!nframes)
-+		return dev_err_probe(dev, -ENODEV, "no MRU instance\n");
-+
-+	msi = devm_kzalloc_flex(dev, *msi, frames, nframes);
-+	if (!msi)
-+		return -ENOMEM;
-+
-+	msi->dev = dev;
-+	msi->nframes = nframes;
-+	msi->nvectors = nframes * MRU_NUM_CHANS;
-+
-+	msi->used = devm_bitmap_zalloc(dev, msi->nvectors, GFP_KERNEL);
-+	if (!msi->used)
-+		return -ENOMEM;
-+
-+	for_each_available_child_of_node_scoped(dev->of_node, child) {
-+		msi->frames[i].index = i;
-+		ret = mru_msi_init_frame(msi, &msi->frames[i], child);
-+		if (ret)
-+			return ret;
-+
-+		i++;
-+	}
-+
-+	ret = mru_msi_create_domain(msi);
-+	if (ret)
-+		return ret;
-+
-+	/* The handlers use the domain, so they are installed last. */
-+	for (i = 0; i < nframes; i++) {
-+		struct mru_frame *frame = &msi->frames[i];
-+		unsigned int cpu;
-+
-+		irq_set_chained_handler_and_data(frame->irq, mru_msi_handler,
-+						 frame);
-+
-+		if (IS_ENABLED(CONFIG_SMP)) {
-+			cpu = cpumask_local_spread(i, NUMA_NO_NODE);
-+			ret = irq_set_affinity(frame->irq, cpumask_of(cpu));
-+			if (ret)
-+				dev_warn(dev, "MRU%u: cannot set the SPI affinity: %d\n",
-+					 i, ret);
-+		}
-+	}
-+
-+	return 0;
-+}
-+
-+static const struct of_device_id mru_msi_of_match[] = {
-+	{ .compatible = "nxp,s32n79-mru-msi" },
-+	{ }
-+};
-+
-+static struct platform_driver mru_msi_driver = {
-+	.probe	= mru_msi_probe,
-+	.driver	= {
-+		.name			= "nxp-mru-msi",
-+		.of_match_table		= mru_msi_of_match,
-+		/* The MSI parent domain cannot be removed once it is in use. */
-+		.suppress_bind_attrs	= true,
-+	},
-+};
-+builtin_platform_driver(mru_msi_driver);
+> +  An MRU instance is used either as a mailbox controller or, as a child =
+of
+> +  an nxp,s32n79-mru-msi node, as an MSI frame.
 
--- 
-2.43.0
+[Severity: Medium]
+Should an independent MMIO MRU block be reparented under a synthetic
+nxp,s32n79-mru-msi node just to select its MSI-frame role?
 
+This encodes software role into the DT bus hierarchy rather than
+describing the hardware.  In commit "arm64: dts: s32n79: add the MRU MSI
+controller", the same MRU block changes parent, unit-address, and reg
+offset under a synthetic msi-controller spanning a 15 MiB gap.
 
+Because the MSI binding reuses this schema for child frames and forbids
+#mbox-cells, #mbox-cells is left out of required here.  Standalone
+mailbox controller nodes can therefore omit #mbox-cells and still pass
+dtbs_check.
+
+Keeping MRU nodes on their physical bus with #mbox-cells required, and
+having the MSI controller reference them via phandles or use its own
+compatible instead of reparenting mailbox nodes, would avoid both
+issues.
+
+[ ... ]
+
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  clocks:
+> +    maxItems: 1
+> +
+> +  clock-names:
+> +    const: ipg
+
+[Severity: Low]
+Should clocks and clock-names come before interrupts here and in the
+example node?  The canonical Devicetree property order places clocks and
+clock-names after reg and before interrupts.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-b4-s32n79-=
+mru-msi-v2-0-1a6a67d990c8@oss.nxp.com?part=3D1
