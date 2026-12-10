@@ -1,75 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942400;
-	b=jlBf5HzfcvnySaA84K6N/I4tSefcQN7uIBxu9AuPPkM23RW4Xrhniv/NeFifphfS8X8v
-	 3U99oz62sBuh8aA3l9/BvHF9QWdwtF5dJXJbOlivrr0NUXinCqOArE0I7eoLzAIdTRZ0e
-	 NPuqB17t66PKhyYIgn8PG4ES3dj3Ne6cwVohjPstHm8WnkQn2ArFYyP8bw2jS3nPnu7IS
-	 w/O1xDzzSKLHqsanI/jcQ3KXCXsxxiq5VZUGrZPUUWrQUcnVWHzf/RlZ292QCXeUyiduW
-	 RL6HqlDLUonTRXo56ghnhT6pTFusNvpV8F+9qyUOnBzhKaSLgpOXi8pQzlbiRxXM/1Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942400;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=yDHOgJS77zdw3YxkRvTBTF0lRGHzcRN1MsKkbXUV2Ro=;
-	b=p38q03h/rTzntlqb4O7eGi27abJDnaomWwdz/5A81QtgpL8zsENOqwUM1xM0AMYgMDYv
-	 LhCtYaLjYO9kUGxuha5cTUK/wcIgFxV+kpBeylPoYGRgXBcOWp54t27saj1Z1A3oIBdHv
-	 XfkF9HjsoNSIO0H3jVtu49PJEe5t7gG0bUypAr4ukhQNkVIbUAitdn6EJPOLKX6kGu0tf
-	 gzX98keng1GF9vuQmmLojW7SzAIZx32YqpfbJc5/4QUl6gaqT7ce/5AtbDYFPETxsrEUf
-	 qqgcqA+BCOK47VXRzNGWVuHlQHNaZkxabcPWL9oNtn7thgRQGt7QL6qHXz0UemvSU6Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=Bbw53RM6;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796946523;
+	b=JGV9aPwfoRxG+b9TofeI/gc2m6brV0YZ/bcsrtqKQI3aOWBEWdXK5u72dijNRKxsK7Mw
+	 POo5xLo5QufhR9qIgXoIbhzr7NO5/HU/eknUClW/xSR1GgSvjBMb7oer4eMknbcrQ+LRJ
+	 LjbBxKBtOjU7+q+AxRN6khbT5fD70AZNNcaiiheY/f8YaTEtrTbLAqFCBFSEj+jUX0+Yv
+	 XBoLs1IPuOha8wnVauhrGZV+7mvihJlFPuLFFUjMbBqiTopXpu3A2+O7TZfOeubI1n2m0
+	 26qwtYJ7JGiCthw5+jKtqqrNj/wFw2KnDDN1wZMow8ipeKra3REQAq8/APNSr/+WgiA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946523;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=+cFO3+gl67GlHL8p5S6vIgrXfR1/tVkjrFND2MnRBG8=;
+	b=Z1FHo9YQQAS2HTbKaeRV+U0G+8IE4w56/bKQs5c94IlenLBZn5czUUCktzlNbft8kGtY
+	 F1jevmQorNkjlp7YHj+A5tHp5D0HSTNG7Cw3dlA6fhNF40u9vd3fMnhqoiYX56nDPFsCc
+	 tRUs1xYIf3vkShldziNiQhPblQjb0IU2TYKp2ZHl3kntiPxb65VaRoDR5OIaxnE4fYnfj
+	 9tN+7ouiBTf30GsOM1+mHN8hTYlhHRLbWLYcjGVjkq7PhLhRWUBw69HlwKc0kohhI63GV
+	 0JryhbpfzsMHYEOnpZmWkP1sVnnV1pzM2oV0O9ZGaEdbUAz3hRxWDCOiWleB5KvaerQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mFUoxKV2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF46B606A684;
+	Thu, 10 Dec 2026 23:48:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mFUoxKV2
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796946522;
+	b=AB58CuZ0Xr7bybF5MncSEHSqNhIvFoC7snoDC3TElBKzGdqNcCUVM9MGA8iykh0npx5Y
+	 nFtJDsQV8cImZVDfhSS9trFsO4mGplQA13+IUybVHMq5ub6chIPDVDij/vebiEyp6HORW
+	 DrAkmqNUYCdhuv6CWFn9x542C7voKoUGOp+aH+8TvzhQUPALz9XCU+Jay0f3+Ezjzerr7
+	 JdOJygTuBicvyUwFjYHtNw8MAB2mm2vlNNlFeg6I072cB2Y913fXgfE7Avcvj013ew5eB
+	 Rj/+6PbYAH9so4wpqHSLHPy4JRaFrKGuJbETN2LroCBdSFS62oj4ybK2orX2uJ4paLQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796946522;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=+cFO3+gl67GlHL8p5S6vIgrXfR1/tVkjrFND2MnRBG8=;
+	b=c14iKKYT26+y3vagAe7IUwr01ep6863xsQ70az+CREtBUpxEtsKZXPX2RrPSzLsJG0Ps
+	 LevVIitV4rsrLaGjPmHfzGbRlWZE2/JfFOZlQiyvlAfYbUbORK6KqouFcUUTwMaPU2ecd
+	 +Ir5JOHNtPrExFltd0llAWiOd4Py5vy15dH4q92VqRK7WUm6234724G1sDmhPv8NbYLRc
+	 skLfxmsTC5zd82tOvkaLkcKppCCxlZOSdVpQZS441mtQTTOees3SrvUPzp/E0PGtex9+3
+	 eVfpu1Ee5aGQQs5o2KwTyrTXIPO6+WuXlYy3NU0I9dZjOT/JcyFROK0gSajdT3LUqcA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82469606A331
-	for <imx@lists.linux.dev>; Thu, 10 Dec 2026 22:39:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82469606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=Bbw53RM6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=yDHO
-	gJS77zdw3YxkRvTBTF0lRGHzcRN1MsKkbXUV2Ro=; b=Bbw53RM6a+2/ITHGLFsx
-	fdgyMkXCCuhUPP1xd9NO7pXi+oH5b8Cdi9T57zkxAmi88FNnZoUtRlGSSqshKOOd
-	HKgito6h5FOATRE7xK22pyOrCuj90CrwwfT7fcMIfhJ2Qb+bBDmJYGH1nW9xxZuT
-	q9b+gHYNfIMDQ5a6dOHV1SJV86fSbj6afGmRkWj7cP8l5WAASf2sSqAJeY+wBT3+
-	utN1zqR0S4pGuaYw7l5ZvennBC//GUaU8Yu7Qi+79SXbmuIqSVx/2YWatqw8l4tM
-	O2cz0lyQ7OnMKLaF8IXVc1mI+9ajmAN4hzEC2w9ZNfZEMdx4vP5ue33sMijAWRnT
-	Ig==
-Received: (qmail 940739 invoked from network); 10 Dec 2026 23:39:57 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 10 Dec 2026 23:39:57 +0100
-X-UD-Smtp-Session: l3s3148p1@OnY8QU9igIQujnuq
-Date: Thu, 10 Dec 2026 23:39:56 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Frank.Li@oss.nxp.com
-Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Andi Shyti <andi.shyti@kernel.org>, Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>,
-	"open list:FREESCALE IMX I2C DRIVER" <linux-i2c@vger.kernel.org>,
-	"open list:ARM/FREESCALE IMX / MXC / LAYERSCAPE ARM ARCHIT..." <imx@lists.linux.dev>,
-	"moderated list:ARM/FREESCALE IMX / MXC / LAYERSCAPE ARM ARCHIT..." <linux-arm-kernel@lists.infradead.org>,
-	"open list:RENESAS R-CAR I2C DRIVERS" <linux-renesas-soc@vger.kernel.org>,
-	"open list:DMA BUFFER SHARING FRAMEWORK:Keyword:bdma_(?:buf|fence|resv)b" <linux-media@vger.kernel.org>,
-	"open list:DMA BUFFER SHARING FRAMEWORK:Keyword:bdma_(?:buf|fence|resv)b" <dri-devel@lists.freedesktop.org>,
-	"moderated list:DMA BUFFER SHARING FRAMEWORK:Keyword:bdma_(?:buf|fence|resv)b" <linaro-mm-sig@lists.linaro.org>
-Subject: Re: [PATCH v2 1/1] i2c: use dmaengine_get_dma_device() instead of
- chan->device->dev
-Message-ID: <axsqPDbGlw7tpjQE@shikoro>
-References: <20261210033236.569603-1-Frank.Li@oss.nxp.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id AAA011F0092B;
+	Thu, 10 Dec 2026 23:48:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796946522;
+	bh=+cFO3+gl67GlHL8p5S6vIgrXfR1/tVkjrFND2MnRBG8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=mFUoxKV2jFtRK8SDsdSFAoKRHXPlNObDTv9DS9b16vjhfjCGO7+s0WF2W7iY7fSRL
+	 8IWlAqe150wOso+Ph5ASM8+roxhmDhOr4o+wQMPsu0Kn0M+hezQXYDsnXrtm0bnsV1
+	 /ETs/g3wRIiGh4ic/CeYvdxt/cJ1NSbl2spQrqONNSIXQySsfpg6PfU4W9uZ+gSfrI
+	 loBw8z5wMHwebaI39l0pHTPKg7es0O3OuC+o5PVY5fgYbMcyl2Y1ALQ03dQZOgz+dU
+	 NyQrIikNBQHcUG68KGorbD8vRYITKG1lArWbtpc2DjHh4nB+i7NDq7kjemtymDl3sG
+	 uN7Zq4TE5NR0A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0B76952391;
+	Thu, 10 Dec 2026 23:48:41 +0000 (UTC)
+From: Vincent Jardin via B4 Relay <devnull+vjardin.free.fr@kernel.org>
+Subject: [PATCH v9 0/2] lx2160a: change the pad muxes through the RCW
+ override
+Date: Fri, 11 Dec 2026 00:48:35 +0100
+Message-Id: <20261211-for-upstream-lx2160a-rcw-pinmux-v1-v9-0-9a25ae5b2aa0@free.fr>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -79,34 +84,182 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210033236.569603-1-Frank.Li@oss.nxp.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAFM6G2sC/5XSS24DIQwG4KtUrEtlXga66j2qLhwwDVLzEJNMU
+ 0W5e5msZrKaSGx+Fp9tzFUM3CoP4v3lKhqPdaiHfQ/x9UWkLe2/Wdbcs9CgUSkwshyaPB+HU2P
+ ayZ+LVggkW/qVx7rfnS9yVNKoEilHn1NA0aFj41Iv9yKfXz1v63A6tL97zVFNt0/x/YAEQkUxG
+ O+t/SiN+a00MeGjfh7UHTREGQLCJoYH0MzBsAo0HXQEgKaoTJGXoJ2Byq4CbQeZS2ICRHJuCbo
+ 56FaBroNZW1SITBbjEsTnQexg2eTE1qEjl5agn4N+FeinN8xeg4oeUD90GObguqWEaWRQm9R/j
+ YtmtpTb7fYPXUxOTAkDAAA=
+To: Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev, 
+ Vladimir Oltean <vladimir.oltean@nxp.com>, 
+ Ioana Ciornei <ioana.ciornei@nxp.com>, Linus Walleij <linusw@kernel.org>, 
+ Vincent Jardin <vjardin@free.fr>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796946520; l=7509;
+ i=vjardin@free.fr; s=20260525; h=from:subject:message-id;
+ bh=k5BeH1XfEyzST5zwY+H5AobW7fzwo7boKruClwCuskM=;
+ b=M5HbPmYqf1VJiSHz9L0QuuDtciDrU5nDcaoaHKg5bHT4p4O41q+NDWlLSUxglHEswv1ixM8n2
+ XKarWb/MnFYAFLfo8Lsrdmdg0OiI6avg+0YXK7esedFVsV4wHVbXt8z
+X-Developer-Key: i=vjardin@free.fr; a=ed25519;
+ pk=hppgLeFpGpKOi7LNwGEZ4jOYofJCoGd4Jf1ltAabiLw=
+X-Endpoint-Received: by B4 Relay for vjardin@free.fr/20260525 with
+ auth_id=871
+X-Original-From: Vincent Jardin <vjardin@free.fr>
+Reply-To: vjardin@free.fr
 
-On Wed, Dec 09, 2026 at 10:32:34PM -0500, Frank.Li@oss.nxp.com wrote:
-> From: Frank Li <Frank.Li@nxp.com>
-> 
-> Replace direct dma_chan::device::dev access with the proper
-> dmaengine_get_dma_device() for consumer API.
-> 
-> chan->device->dev is not always the device used for DMA mapping.  Some DMA
-> engines support per-channel IOMMU mappings, so different channels may use
-> different DMA devices.  dmaengine_get_dma_device() returns the correct
-> device for each channel.
-> 
-> This also prepares for making the DMA engine provider data structures
-> private.  DMA consumers should not access DMA engine internals directly.
-> 
-> Signed-off-by: Frank Li <Frank.Li@nxp.com>
-> ---
-> change in v2
-> - update i2c-imx
+The LX2160A muxes its IIC, XSPI, SDHC, UART, IRQ and EVT pads from
+fields of the RCW. They are read-only in RCWSR12..14 of DCFG, and are
+changed at runtime through the override registers in the DCSR view of
+DCFG, which read 0 until written.
 
-This is not helpful information. But the code looks okay.
+Since commit 8a1365c7bbc1 ("arm64: dts: lx2160a: add pinmux and i2c
+gpio to support bus recovery"), fsl-lx216x.dtsi drives the override
+registers with pinctrl-single for the I2C bus recovery. Its first pin
+state clears every other field of the word: a board whose RCW programs
+a non-zero pad mux loses those pads at the first I2C probe.
 
-> - use dma_dev var for i2c-rcar.c (Wolfram) and i2c-sh_mobile.c
+The bindings, the fsl-guts exports and the pinctrl driver, patches 1 to
+4 of v8, are applied to the pinctrl tree for v7.5 [1]. The two patches
+left are for the i.MX tree:
 
-But this is and the new code looks much better.
+- patch 1 moves the pad muxes of fsl-lx216x.dtsi under DCFG, which
+  gains its DCSR view. Labels and pin node names stay, so no board
+  file changes, and the pinctrl-single node is removed
+- patch 2 notes above i2c6 and i2c7 that their pin states, and so
+  the bus recovery, work only while the other bus is disabled: IIC7
+  and IIC8 share one field
 
-Applied to my for-andi branch, thanks!
+[1] https://lore.kernel.org/all/CAD++jL=UmhmFCZye9B8a8mqZ5UfnaERPPBo+XE8qEz7_MWKC2g@mail.gmail.com/
+
+DTBs built before patch 1 keep their pinctrl-single node and behave as
+before. There is no Fixes: tag, since patch 1 depends on a new driver.
+I did not believe it should be backported then.
+
+It was tested on a Nodebox v3 (LX2160A) whose RCW muxes XSPI1_A_DATA[7:4],
+SDHC1 and IIC5 are not set with the defaults, so I was able to confirm:
+ - with pinctrl-single the first I2C probe cleared those fields
+ - with this series RCWSR12..14 read after boot exactly what the RCW and
+   the board's pin states select
+ - all I2C controllers come up with their recovery states and a
+   forced bus recovery on IIC1 (multi-master enabled for the test)
+   changes only that field
+ - RCWSR27 reads what the RCW selects for EC1, EC2, USB_EXT, GTX_CLK
+   and SDHC1_DS. Selecting SDHC1_DS again from debugfs is the first
+   override of that word, and keeps its other fields
+
+Thanks to Vladimir Oltean for many comments and for pointing at
+fsl_guts_rcw_rmw() when I tried to prime the override registers
+from the RCW instead:
+https://github.com/nxp-qoriq/rcw/pull/8
+
+Signed-off-by: Vincent Jardin <vjardin@free.fr>
+---
+Changes in v9:
+- Patches 1 to 4 of v8 are applied to the pinctrl tree (Linus Walleij)
+- Rebase patches 5 and 6 on imx/dt64, now they are patches 1 and 2
+- Patch 2: add the Reviewed-by of Vladimir Oltean
+- Link to v8: https://lore.kernel.org/r/20261118-for-upstream-lx2160a-rcw-pinmux-v1-v8-0-d01bc837593e@free.fr
+
+Changes in v8:
+- Patch 6 keeps the pin states of i2c6 and i2c7 in fsl-lx216x.dtsi
+  and comments each node that they, and so the bus recovery, work
+  only while the other bus is disabled, instead of deleting them: a
+  board that uses one of the two buses keeps its bus recovery
+  (Vladimir Oltean)
+- dt-bindings: the function/group constraints are listed per group, in
+  the order of the RM and of the driver tables, instead of per
+  function: one rule per RCW field. (Vladimir Oltean)
+- pinctrl: set .suppress_bind_attrs, as the other drivers of
+  drivers/pinctrl/freescale do: unbinding with a hog on the node read
+  freed group descriptors (Vincent J, code reviews)
+- Patches 2, 3 and 5 are not changed, apart from the tags: Reviewed-by of
+  Vladimir Oltean on patches 2 to 5, Acked-by of Christophe Leroy on
+  patch 3
+- Link to v7: https://lore.kernel.org/r/20261117-for-upstream-lx2160a-rcw-pinmux-v1-v7-0-5d7201970629@free.fr
+
+Changes in v7:
+- dt-bindings, pinctrl: add the clk-out function, encoding 0 of
+  CLK_OUT_PMUX, so debugfs shows clk-out instead of 0x0. Rev. 1 of
+  the Reference Manual marks 0b000 as reserved in the field: its
+  revision history says "Updated 0b000 as reserved" and removes the
+  CLK_OUT configuration section, while table 19 still lists
+  000 (CLK_OUT) (Vladimir Oltean)
+- dt-bindings: the description says that a group is one RCW field and
+  that some functions carry two controllers at once, such as i2c on
+  sdhc2-data74 for IIC7 and IIC8 (Vladimir Oltean)
+- New patch 6: drop the I2C bus recovery of i2c6 and i2c7, which share
+  the SDHC2_DAT74 field (Vladimir Oltean)
+- Tested on the Nodebox v3: debugfs shows clk-out, i2c6 and i2c7 have
+  no recovery state while the other I2C buses keep theirs, and the
+  eMMC on the SDHC2_DAT[7:4] pads still runs 8-bit HS400
+- Link to v6: https://lore.kernel.org/r/20261115-for-upstream-lx2160a-rcw-pinmux-v1-v6-0-fbdce4565a5c@free.fr
+
+Changes in v6:
+- pinctrl: the driver is no longer specific to the LX2160A, so that
+  other Layerscape SoCs can be added to it: pinctrl-layerscape-rcw.c
+  (suggested by Vladimir Oltean)
+- Patches 1, 2 and 5 are not changed
+- Link to v5: https://lore.kernel.org/r/20261115-for-upstream-lx2160a-rcw-pinmux-v1-v5-0-d246166ea469@free.fr
+
+Changes in v5:
+- soc: fsl: guts: the exports become fsl_guts_pmux_read(),
+  fsl_guts_pmux_override() and fsl_guts_pmux_override_supported(). guts
+  lists the pad-mux fields of the LX2160A and refuses any other field
+  or register, so the serdes fields cannot be changed (Vladimir Oltean)
+- dt-bindings, pinctrl, dts: add the EC1, EC2, USB_EXT, GTX_CLK and
+  SDHC1_DS pad muxes of RCWSR27, the second reg of the node (Vladimir Oltean)
+- Patch 3 is reworked: drop the review tags, new round of review is
+  needed (TBC, from Christophe Leroy and Frank Li)
+- Patch 1 gets a reg, 5 groups and 4 functions:
+  same drop the the Reviewed-by of Rob Herring and Frank Li
+- Patch 2: its description names RCWSR27 too, I assume the
+  Reviewed-by of Rob Herring can remain
+- Link to v4: https://lore.kernel.org/r/20261114-for-upstream-lx2160a-rcw-pinmux-v1-v4-0-eefcea066a55@free.fr
+
+Changes in v4:
+- pinctrl: MAINTAINERS with imx@lists.linux.dev
+  FUNC and GROUP macros with LX2160A_PMUX_ prefix (Frank Li)
+- Add the Reviewed and Ack tags of Rob Herring and Frank Li
+- Patches 1, 2, 3 and 5 are not changed
+- Link to v3: https://lore.kernel.org/r/20261108-for-upstream-lx2160a-rcw-pinmux-v1-v3-0-5a0063f1da9e@free.fr
+
+Changes in v3:
+- dt-bindings, dts: the pad-mux child is bus-addressed like the
+  clock-controller child of the LS1028A dcfg: its reg is the RCWSR12
+  to RCWSR14 window, under #address-cells, #size-cells and ranges on
+  the dcfg node, the override registers stay the DCSR view of the
+  parent (Krzysztof Kozlowski)
+- cover letter: patch 4 cannot be applied without patch 3 (Linus Walleij)
+- Patches 3 and 4 are unchanged
+- Link to v2: https://lore.kernel.org/r/20261103-for-upstream-lx2160a-rcw-pinmux-v1-v2-0-3aad0860b984@free.fr
+
+Changes in v2:
+- dt-bindings: list, for each function, the groups, so the
+  schema refuses the associations the driver refuses (Frank Li)
+- Patches 2 to 5 are unchanged
+- Link to v1: https://lore.kernel.org/r/20261103-for-upstream-lx2160a-rcw-pinmux-v1-v1-0-0a61a9837744@free.fr
+
+---
+Vincent Jardin (2):
+      arm64: dts: lx2160a: describe the pad muxes as the DCFG RCW override
+      arm64: dts: lx2160a: note that i2c6 and i2c7 share their pad mux
+
+ arch/arm64/boot/dts/freescale/fsl-lx216x.dtsi | 385 ++++++++++++++------------
+ 1 file changed, 212 insertions(+), 173 deletions(-)
+---
+base-commit: ee632742ae09863a6c0f2d6b12c3d20fd93fa255
+change-id: 20261103-for-upstream-lx2160a-rcw-pinmux-v1-31f9ad97dc86
+
+Best regards,
+-- 
+Vincent Jardin <vjardin@free.fr>
+
 
