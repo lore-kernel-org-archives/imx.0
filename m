@@ -1,75 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.3
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903245;
-	b=GDl4Z2w/mSeszArVX559reX4pbkrsg5I9VG6C0YEUODASpDlSm9Rmbfdb0tOMfchc/tl
-	 gXibrKeOwp9fUFKjj796qgpCIj+niZnYZuU/W/irTsVhRCyJVyDCr7jbiE4vTSX3FNPut
-	 lPePQb1VTjifW1y7pmHifdx634J8gHhq89QR1kykNym7hURVlQRyZUos737Uji7F4OJLQ
-	 lZszaRzwyPVHg3F8Hj+dWhVKTLarWtrKgJF12/xn3JsHJiAN9b9P4sADsCqJ/HuTsZ/Xo
-	 9zn71aOILrbMASgUCIG7bNtcSs06ztusj2eAa7xWKX18M8oWq7m4Z3sw+e08qdzxQmg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903245;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
-	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=yUzWkP3wNI0ZkleR8Bzjw6f4eUB1bS+tXmexJuwjl7Y=;
-	b=jIg1Na9/ckC9vHLrLtHZXDjjJjne/KRBMqDcJYH06dmB18b350bd8W2QU/5ng5pq8D5O
-	 iRKM1ywVsligG1gEpUoIDnFaeSu23CNSwaiDw/cVV8WoT46OIPLN+ljN69SXfiJAEi+LI
-	 EVRdL4jtx0QWHkw82n1TuQnhfzoLSSPOQ5MaxjJWubXu0KyoeVp42qnY4Mnk++nNAeVAC
-	 Ziu9rPOmWp2UM8jipxKMSHJUDC16NzSPkR5NtFKagA7V/oQglq1fDSNQ81Nrf8pS3P9Ej
-	 9fYlHNSV69/Jabvk4iorCVJ4vAwHZrfmK5FYc4SfCu/ShF+auvdUOb57bXxKdnsmQDQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=Ca9KO4rc;
-	arc=none smtp.remote-ip=212.227.15.3
-Received: from mout.web.de (mout.web.de [212.227.15.3])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.2
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796903315;
+	b=Xl/EqQc5rRyHv7ByNpqbuf3xESpeN5N6Y/HIq+WykQpBm2MgQpRBi3unF39t39GEn+0W
+	 gul4g0gEE23iqRLYzQBHdWr2YuO+6+ZJqcTZSKuQqsiiJrTZVxJeDd5EOxUri+zfCwLEX
+	 cLVfZWaPypwIypuJheYAR56AAkceMTVfCcAwtPyXi9muYlfsA424ryMh3deIofweMIDtN
+	 LaYiwO1ZdyJ0KAQSF5qp+HY59NqFLouKbbk1wuNWJr0P8kp26OC3bu5esWGd7cy//GKzU
+	 +fADiYffNywaYhRmJaahvKxdRRranjTjrzQPKgq0WEiSotTdUxYVydnISapodKUAqqQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903315;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SharedMailbox-RoutingAgent-Processed:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=FOphlBYSihmy67bJIMqs08AzJH3HQOsUAJOLoLH08AY=;
+	b=4fVfY9m8VdKs0iRXuKW/qAxSAirxfhyknCLq1FybSz0/UecG0MyqDC+nyniw5rfn/qFV
+	 XNemeHcHO2z4Uoy4SPmleqjeubYveXD6eZjCkU3JEtxO+D+0F4uSRLkA31FFN2JdZKRk5
+	 SORWLTYkADCQ/lacQzLgL8mZlFk0Rf4ItnW+oin7/2Bsmi4GT4BWnmcdcPaHbkXFkRHs9
+	 /TW52TtYzEnZj/ibFhp7bDRXS2YgXPYWRSjC55cL/GJdqytNVQdICjA1k3cRlaf/AzA9G
+	 dlq1QDUfwcGzy81oyzkGYIz5tdwKYBEVrShJLsTAXGfHMveu+8vtEvmKCEgXKIgx6+A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=RupHeoTX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.2
+Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012002.outbound.protection.outlook.com [52.101.66.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D934606A323
-	for <imx@lists.linux.dev>; Thu, 10 Dec 2026 11:47:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D934606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AFF4606A327
+	for <imx@lists.linux.dev>; Thu, 10 Dec 2026 11:48:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AFF4606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=Ca9KO4rc
-DKIM2-Signature:  i=1; m=1; t=1796903241;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PGlteEBsaXN0cy5saW51eC5kZXY+;
- d=web.de;
- s=s29768273:rsa-sha256:oWUGowsF/kCpuJh+zDhHIXNGxWg0
-   DTtvHzvrxk4eGKrTipaB6sVWBNkMW8C2DorIEadMMyWELcpeIAls7VeZSUCHZ+ZVe87oWWGBWTI
-   eOOFTe0MnFjHP/PcLA6B2rG14Jgn08ndq23bZA7hui9zTMy4XaBTaIQUpMN2NrKh8YFymStD/6M
-   Yd+LXwmBzVIwltNCav165uhGJELzQIC7+4LZ2yAh+MbFeqkFC8bnQDX40gKDsPgDRuITqRcA1Ns
-   CWXC0lQ//ZDftqEFhiRLoBxybhG7p6t1AEgStO0lNxdNeVl2F/DFq8Tj+MaQEMQCMVGcgAN11NZ
-   E7jNspgyZWRung==;
-Message-Instance:  m=1;
- h=sha256:
-   B/GIaXgtHneeUdrCEhRIRfH1rwYYLu5iOgqjisEZtgY=:
-   d/XwjprJrarfU+l/zUaqBZI+Wc7sN5hmM9viy2r3+Ug=,
-  sha512:
-   7XTa/8sNBTL81PU/M1DMxeCetnPdmalbx9+Dj6IKvqlrnJwaN9VqnXA1qNE2VNkhPB+cITO8HWwnoL4Sy4z9lg==:
-   LT0kVpEM7N9QS1Erxs3NwMhwL5JJSffQk+jA0uj+6juEe1SlS2yXR/cm90Lp1B/wBwr4PBfhqWQc9udnVnxVgg==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1796903206; x=1797508006; i=markus.elfring@web.de;
-	bh=yUzWkP3wNI0ZkleR8Bzjw6f4eUB1bS+tXmexJuwjl7Y=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
-	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 cc:content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=Ca9KO4rcN0dZF+jf5gFvLmdiKTLaeoCsCZFLSCXui664+AC9eeLrvGOj4edc5POo
-	 xon/3/5tA+065xp9dWG3TYZN4dSBfj9T5HbwwopqW9/deVN9TanFQGHPl83t2lmIm
-	 DSvrC5v2Udys+qnHxhiIo/ztHKUWWbYqK6Qo6zyWWAVFKFht/kcoqsKsq9V0VIkUU
-	 eTg0Gwfw5XmqvYciKiUAIRATFBtvng5/+pY8TIKIA9OVQp8sBR4EId21789737qK5
-	 QG2df5NYOqu+4lrL1CqjlOVrc+gooMRb6XsLsPME6ISmlD75Wae4s1ub87XAx1ISv
-	 llD/eO9vqwxUZh8lbg==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb006
- [213.165.67.108]) with ESMTPSA (Nemesis) id 1Mq1CA-1yEYFw022k-00cQ63; Thu, 10
- Dec 2026 12:46:46 +0100
-Message-ID: <b331668c-c9da-4c41-8c60-1e43e7a42a6a@web.de>
-Date: Thu, 10 Dec 2026 12:46:36 +0100
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=RupHeoTX
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=zDefkOO2Rtynkfe6slU1C0YNPeXDku+0yFKQ+J7Abz5gH1NJUbMUNneZ41MvhfX/bCsyNeS8wIrM2ZAromzIL4q415G/QxNyGCmfl0YR6le9VtE7vn04dAaMRaV3EOq+6S5PQJeqz7ESaTE0AvbWUrGrlDZFrwSVrnvGCMse4/5pPyfYlhr/vPkVRT2Yt2eb5qDYUYufHnC4/owmIJsrykhsbNYH4QYodrTY3NK5MJFOUZ82O2Zq3bwk7T1q/s3gljdm5OoFa9DRbYxYfQNWfbtNtB6rNidQ01IBFHDZapqo1lnXVjVgsaxsfLSCCgFOc/kBNtZKBbxFgU4KhZqNTg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=FOphlBYSihmy67bJIMqs08AzJH3HQOsUAJOLoLH08AY=;
+ b=kC4f2MUbj2L9+wiihGqczS05lJVmYvxy+lXzhB5gZ9KDixPZndvmRm2OqouCb55+dzmJVcoj9sCF53gx7aYZYQ9u2jeDDautkKuhUlt8zUh7YIatEJ4w8WLuoVkGuFhI2mTPQUcRBKbJ5ynnaoZKpNyONP10nt9UA5aWghvYqkHmNdblDKW+rkDZoPAi4i2V2xt16PlBcQd3EFbbZNX7KXnDS3MOCs84EkBkamlcqv2YJtsuMKbn2DcXcgEKUPEw2U01zUnQa7t1T0fthornwMSB4ywapOVF221LWNl6zOXr1yMSDncJOsV2p8eD+cg0/y0jSJTrV1t2d9TQQUd39g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=FOphlBYSihmy67bJIMqs08AzJH3HQOsUAJOLoLH08AY=;
+ b=RupHeoTXtBds6FGye6ko+x2RsS56kVrtoWZcuO8kvcASi7x05jbdYVVxehk+0fizDd1yyOQklU5s/bJCn/2Ei5LD3M4bVL7+aZTd9gjXu01bhDVX0r46sCOR63+XfYlDRE2IU8hJxVJQkc4X4M1kJaimUpO4iQqzhYX5v3UB7X6P1UwA2XwmGI3mofQdscucGW/DEFTQrHcOAeq90rJnN61/SoAoXmiBt18vINMs4ihmepkeC1K/YLTyNOS2R9/Q/9muyL4WuY9M5fW8TIz68Py7uBgwOx/wruyplqJ9daEfSGAS5XWSUnKf3SU3DX5upvr7GmSXysFaxo9+1PYPaQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from AMBPR04MB021426.eurprd04.prod.outlook.com
+ (2603:10a6:20b:78c::16) by VI1PR04MB9907.eurprd04.prod.outlook.com with HTTP
+ via P2P; Thu, 10 Dec 2026 11:48:29 +0000
+Received: from AMBPR04MB021426.eurprd04.prod.outlook.com
+ ([fe80::1cb3:7fae:cd68:6de]) by AMBPR04MB021426.eurprd04.prod.outlook.com
+ ([fe80::1cb3:7fae:cd68:6de%4]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
+ 11:48:28 +0000
+Message-ID: <cc8222c8-91da-4c81-bc66-a1d9640fcbd2@oss.nxp.com>
+Date: Thu, 10 Dec 2026 13:48:26 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/6] irqchip: Add NXP S32N79 MRU MSI controller driver
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Thomas Gleixner <tglx@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Sascha Hauer <s.hauer@pengutronix.de>, Rob Herring <robh@kernel.org>,
+ Frank Li <Frank.Li@nxp.com>, Conor Dooley <conor+dt@kernel.org>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>, imx@lists.linux.dev,
+ devicetree@vger.kernel.org, NXP S32 Linux Team <s32@nxp.com>,
+ linux-kernel@vger.kernel.org, Fabio Estevam <festevam@gmail.com>,
+ Radu Rendec <radu@rendec.net>, linux-arm-kernel@lists.infradead.org,
+ echanude@redhat.com, clizzi@redhat.com, aruizrui@redhat.com,
+ eballetb@redhat.com
+References: <20261204-b4-s32n79-mru-msi-v1-0-e66f9b0dfa79@oss.nxp.com>
+ <20261204-b4-s32n79-mru-msi-v1-2-e66f9b0dfa79@oss.nxp.com>
+ <axL9o70N2XhDqkgo@SMW015318>
+Content-Language: en-GB
+From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+In-Reply-To: <axL9o70N2XhDqkgo@SMW015318>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: AM0PR02CA0151.eurprd02.prod.outlook.com
+ (2603:10a6:20b:28d::18) To AMBPR04MB021426.eurprd04.prod.outlook.com
+ (2603:10a6:20b:78c::16)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -79,161 +108,503 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: Fabio Estevam <festevam@gmail.com>, mfd@lists.linux.dev,
- imx@lists.linux.dev, Lee Jones <lee@kernel.org>
-Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org,
- Andy Shevchenko <andy@kernel.org>,
- Christophe Jaillet <christophe.jaillet@wanadoo.fr>,
- Frank Li <Frank.Li@nxp.com>, Jonathan Cameron <jic23@kernel.org>,
- Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
- Julia Lawall <julia.lawall@inria.fr>
-References: <20261209172634.330445-2-festevam@gmail.com>
-Subject: Re: [PATCH v7 2/2] mfd: mxs-lradc: Convert to devm_clk_get_enabled()
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: <20261209172634.330445-2-festevam@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:GKP8EKJlEgMiGySZ8Tg0TtozYYF88lEkOq+0gTIyg6nqYs+BQW4
- nXWtS+ReEq04qtzCDuTX0ZRBKLxkpMuvPsJNcH3rJt73CCZoOhUpbA58lzssZeIFBH1fu1s
- BU1ipuMtJz3KIs1OxSlKmscsJkIj19F9Y2K3wFHrU47KutU4RAVQsgzvRcixwb8subXxVka
- NY7NT95sfyDRZoF6K7mGQ==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:I7WKp0hStlo=;17+M44CmufRNGFv0ATK2+/juESZ
- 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
- gJ0=
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-TrafficTypeDiagnostic: AMBPR04MB021426:EE_|VI1PR04MB9907:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 812fa1f6-aee4-45a6-860c-ba3d52faad48
+request-id: fe6a6668-9db3-4994-ee5e-08df56b381b8
+X-MS-Office365-Filtering-Correlation-Id: fe6a6668-9db3-4994-ee5e-08df56b381b8
+X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
+X-LD-Processed: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+ BCL:0;ARA:13230040|1800799024|376014|7416014|19092799006|366016|23010399003|22082099003|18002099003|261022105027099003|261028144727099003|261102130727099003|261022075727099003|261009223027099003|10067099003|261021121427099003|261102123227099003|261022113327099003|261026140227099003|261026121527099003|11063799006|56012099006|4143699003|6133799003;
+X-Microsoft-Antispam-Message-Info:
+ nQ0fKvecbi36NDtaiPvLaA/2vaResJvtp2iqbfFiJBRhT53acoIFZUhQeB1NG55fvM4lgJGPyyVltE6K+z8E2UaHLgiEHqcna71G/n5jBW4VLyrqPWDN/E/CvNoQVhTNSAV/86JQRv/yzpA6Z6KAlbFuXGSGM7jUqtsoxuWzmwU2ebiEttiLvEWIr8wiAmg57BHd9z/rsGgC+2MMYg7hNed6c2+YfVSH+ClIoisHI2SZu4hOWu8zYd8f34xuIarrBbjAuidVqItTXK6gQgvCH1D96SmTue8O4yKUIFPbV8neVHDzgTUtd98j1hJvqsiJQsJRO+R9WtbuABrnXu1jZrM//vKK1ugyeWsR/TC+azpHfMqzuqaP0Uf0C2+BlZCzFOiLQqCiZtz3fH3vQScQWrNJ77PIfm753rj9VKNeblkze8Mte41j0D8O6H9+qNd5len15GzFKTbsJG9xaviJnR7UOjuxdNwGOp7IXy6OwnIPkl35Cl/bzeqnGk/ApyFGQla6Fyfn5ZEBdv2+Kk7itV2KnoJZNXSUGXkbGNXWToRwyFMVhx8912/vrJ+sDDiGCKsjb6Q4h/ofnzrKR1qQand7dLXLjaA+bZ3ZX+zmgttPl7AOnKJ67rZKdgRb73vI4Bj8DMu5nDqMBVTaWHBWM2A0csDC0s3IzNbTEBfUDTg=
+X-Forefront-Antispam-Report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(7416014)(19092799006)(366016)(23010399003)(22082099003)(18002099003)(261022105027099003)(261028144727099003)(261102130727099003)(261022075727099003)(261009223027099003)(10067099003)(261021121427099003)(261102123227099003)(261022113327099003)(261026140227099003)(261026121527099003)(11063799006)(56012099006)(4143699003)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+ =?utf-8?B?My85Zzk3c05ucFVlVlBNUzROTU4yZXZOYjh2RmV5TWpVdHUrMHhwazB6cHlN?=
+ =?utf-8?B?L0RTQmVzaWlDWkRBalBFUTcraWZGeEhFM1Z0MEcrY3dOY0ZwME9aeEY4ZlBq?=
+ =?utf-8?B?VDBXRHNTTVRBVUdoTVUzZXpEc0ZhNlluQ3lhQkxVZXU0VUpmSzd1SGdsaDBz?=
+ =?utf-8?B?anlZR1RjcUZnZE1Sa01GQW9yZ0ZwL1BNd0x3L1VUZVhRc25MTDZhYWVwcy9X?=
+ =?utf-8?B?QUsyMXFSaXF4V0dwa3Q0cHFPTjZsdytoUXFpTC9yeGx0Tk54Y2lHQXdNVnNL?=
+ =?utf-8?B?VkZxdmsvK1c2VDdUcWRiZG1BS3Q3MDRsbEdwUkNiblQyYm42U2FtUVdrSmEv?=
+ =?utf-8?B?QUpWU0tILzdLUHpUTjBaaUJXQ0VYUTNlSjJLaDMyOWRyaVFMQ1JMUHo2YmRi?=
+ =?utf-8?B?SkhIUExDejdLYWdNc3pQVG4rT1Ftc2MxMmJQNDJnYUVRVzhieHh5dyt1bk1R?=
+ =?utf-8?B?bjA1Nk1RR1pqK1Y0R00vaFpjOXJlUjN6QlVDaHZsZUo4TEZzNUlYdlV6SWRW?=
+ =?utf-8?B?QWw4YlZEMlN0UktjdGlFczJDZElzVnUxaExleFBhcFVRZlFNRUNacldqU2FK?=
+ =?utf-8?B?U0dQaVFsdVYwelBablV6VXNzMVVUZyt3Y1dFU3lJY0ZBc204d2Y1eEUyRUtp?=
+ =?utf-8?B?TFV5Z05KbDhpNTU5cnZyU1phRytPS2NiWVhLeU1iZmluendvOExGZkFoL3ps?=
+ =?utf-8?B?RTcxVm5DZ1M3V0NxcWdWMnJEYmJVZXhhRnRzYXdXQ3h5TkhKdEJFZndvZWY4?=
+ =?utf-8?B?WW5hcEt6QVpWUUpDZFZxZ3BqY25udzU3b1R4WDBxQU1IdU9xM0k0SEoxL2E5?=
+ =?utf-8?B?em5rSzhEL1BUS3hsVU92WkQrVDNwc2l5N3lkTHFjTk1wekhzK0s3QTBuSklz?=
+ =?utf-8?B?WWxrQUl1SDBIZGl1T09XMGFaT2l2ZTdlWTFpbUMxaFkxdG5EK2w5VUJkSnFO?=
+ =?utf-8?B?T1FhRHBhRzVVN3NJaEluTUFlcGIrS2pOVXRnTkZ2bzRGMFRyRGhhOGYzdHFN?=
+ =?utf-8?B?VjRxOUJBUS8wYXR1OWdqSVdTMFhmNi83WFpTVzZOOTB1NkhOVnVLRTd3OVdz?=
+ =?utf-8?B?VFlrbDUwenFud2dxeC9INGthYmNXZm1odmgzVlpuN1ZmbkhWdm8zWmphdWxK?=
+ =?utf-8?B?dGZ2VHNsRUVLbitkU1NGOFVaTktzbnpkMDUwTC9Cc2tJaVMxWWQyakdLWlJ3?=
+ =?utf-8?B?Yld2Vk5JWFJTYmtNRGRSZmhyMkZESWRBWldBVmlpVWVpUlg1V0VHb3lDV0c3?=
+ =?utf-8?B?bmh6c0N3WXNBRnFYQzk4TldKcURhYmRCbkZzZ294RUdLUmpsNllsUjNYUFJz?=
+ =?utf-8?B?OEhrMzA4UUZRWW92V0l3SGlTWmlVTURjNUpwV0NxRnZIWFlaSmtaVE1PMXZS?=
+ =?utf-8?B?WlFnMHlKQUtQaDJUTEZ4TVdkTEhJVGs4T0JaZmhsdkt5elNpdE9mWTNLN05p?=
+ =?utf-8?B?NC9obk1jUjJJUGNMS0xpWWNXQmFVb2JVckVzQVh2ZWYrS1N5Mzl3alFMUzlK?=
+ =?utf-8?B?dnREWEhTcmd3bE0wc1ZVeG5Bb0JHM1VXRFlkTS9ZRFR6Um0zaXRVaVpBZ2hP?=
+ =?utf-8?B?WEk3QWtyYTB4U3N2VUZvcE1kUEdNWldMNXBiMHdINFQwdjN1a3pmSkY2U2lL?=
+ =?utf-8?B?ZFBMUFdUbEhGYXpWTCtoUk84QktxczE0eVU5TmdXeVVDWDFuSmJ0Q0MvcHpx?=
+ =?utf-8?B?NnVTZlhLQXNTTUN4NFVMSGx2RjJ5RE1MOEdDbEl2QUlrSlkxL3FwVjdyOEVB?=
+ =?utf-8?B?NVFjaERFY3pXbXgvNnFMNjhxV3VHcEhXK0Z2M0JTbzJ3NmVSTU00Yi9MOTVj?=
+ =?utf-8?B?UE5sVDNRWGtabDVkVTE3NWd6K29lcmIxSitVRUFOd3hHbWVJWlZhZnRIMEYv?=
+ =?utf-8?B?Z2FtaVprRlpCQXZJblRpNnlyVjZtOFRZOVpvR1ZKWS9aNXlabVEvbVpiL2NY?=
+ =?utf-8?B?bzloVlQ2azd0a094akpOTmNhNGdwVEcvSThqQmZpME5lSm5XN3VlaDJxYlp1?=
+ =?utf-8?B?bkRUWHdReGFBUzRlSDhsVTd0T1hCWlgwdG9tRU9seGJFb0ZTeW9HQWt6NGgr?=
+ =?utf-8?B?YUN5S2RTUFV4aURWZmFSVlRYa3Ntd0FHTFJQNTFLNmZsM3VKbmEyY05sNUV3?=
+ =?utf-8?B?WDhMc2xheGN0MTBkbWd4dklVRE03WVpNVFIzMHhDbTl6RXg0cnJkRlluL1JS?=
+ =?utf-8?B?ZmU0a20vUTBPQ1g1STY5WEJVRVlxN3ZBZ1lBVUpaUkZjcVNlTkp1OWJKaW50?=
+ =?utf-8?B?bkt5aEZtczVTU01tZnRiR0NvdWx3V0VveXJWNEFobHJzTEZWYUlRL3ppWkd6?=
+ =?utf-8?B?MGVoTENZRjlSR0NNMEV2czhLemN4QVB2T0xJNGpKaS90MmNaQ0pKOU5YREFR?=
+ =?utf-8?Q?ui7F8kzDmYJAujd4=3D?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: fe6a6668-9db3-4994-ee5e-08df56b381b8
+X-MS-Exchange-CrossTenant-AuthSource: AMBPR04MB021426.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 11:48:28.6355
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: MoAZhrlWK5UQQwCGNC0btYrKkk8EbGE6RbSSSymIOjKaV6vy87xJgEbcc7oQ43YBrHuZsgyWgK/KdV7q5WhIIF5+61ucyjRHxZGmfG+w6dk=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR04MB9907
 
-=E2=80=A6
-> This conversion makes the code simpler.
-=E2=80=A6
-> +++ b/drivers/mfd/mxs-lradc.c
-> @@ -160,17 +160,10 @@ static int mxs_lradc_probe(struct platform_device =
-*pdev)
->  	if (IS_ERR(lradc->base))
->  		return PTR_ERR(lradc->base);
-> =20
-> -	lradc->clk =3D devm_clk_get(&pdev->dev, NULL);
-> -	if (IS_ERR(lradc->clk)) {
-> -		dev_err(dev, "Failed to get the delay unit clock\n");
-> -		return PTR_ERR(lradc->clk);
-> -	}
-> -
-> -	ret =3D clk_prepare_enable(lradc->clk);
-> -	if (ret) {
-> -		dev_err(dev, "Failed to enable the delay unit clock\n");
-> -		return ret;
-> -	}
-> +	lradc->clk =3D devm_clk_get_enabled(dev, NULL);
-=E2=80=A6
+On 12/4/2026 7:51 PM, Frank Li wrote:
+> On Fri, Dec 04, 2026 at 02:56:47PM +0200, Ghennadi Procopciuc via B4 Relay wrote:
+>> From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+>>
+>> On S32N79, a hardware erratum prevents the MSI writes of the integrated
+>> NETC endpoints from being translated by the GIC ITS. Add a driver that
+>> uses the Message Receive Unit (MRU) blocks as the MSI controller for
+>> these endpoints instead.
+>>
+>> Each MRU has three channels. A write to the first mailbox of a channel
+>> sets its status bit and raises the channel interrupt, and the channel
+>> interrupts of an MRU are ORed into one GIC SPI. A chained handler reads
+>> the status of the channels, clears it and dispatches the vector of every
+>> channel with a pending message. The status is cleared before the
+>> dispatch, because the vector may run later on another CPU.
+>>
+>> Each vector gets a channel of its own. The channels sit in separate
+>> 64 KiB pages, so PCI functions that are isolated by the IOMMU cannot
+>> write to each other's mailboxes. The channels of all the MRUs are handed
+>> out channel index first, so consecutive vectors land on different MRUs
+>> and do not share an SPI.
+>>
+>> Since the channels of an MRU share one SPI, per-vector affinity uses the
+>> interrupt redirection for demultiplexed interrupts: if the SPI is taken
+>> on a CPU outside the affinity mask of a vector, the vector handler runs
+>> from irq_work on a CPU that is in the mask. The SPIs of the MRUs are
+>> spread over the online CPUs at probe.
+>>
+>> When the endpoint sits behind an IOMMU, the mailbox page is mapped with
+>> iommu_dma_prepare_msi(). That helper is not exported, so the driver can
+>> only be built in. It is enabled by default on ARCH_S32, because the NETC
+>> endpoints have no working MSI parent without it.
+>>
+>> Signed-off-by: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+>> ---
+>>  drivers/irqchip/Kconfig       |  21 +++
+>>  drivers/irqchip/Makefile      |   1 +
+>>  drivers/irqchip/irq-mru-msi.c | 402 ++++++++++++++++++++++++++++++++++++++++++
+>>  3 files changed, 424 insertions(+)
+>>
+>> diff --git a/drivers/irqchip/Kconfig b/drivers/irqchip/Kconfig
+>> index 136bab41f801..b80243d09791 100644
+>> --- a/drivers/irqchip/Kconfig
+>> +++ b/drivers/irqchip/Kconfig
+>> @@ -852,4 +852,25 @@ config IRQCHIP_XILINX_SMMU_CSR
+>>           ZynqMP-class platforms where a vendor CSR block mediates SMMU
+>>           interrupts.
+>>
+>> +config NXP_MRU_MSI
+>> +       bool "NXP S32N79 MRU MSI controller"
+>> +       depends on ARCH_S32 || COMPILE_TEST
+>> +       depends on OF && PCI_MSI
+>> +       default ARCH_S32
+>> +       select GENERIC_IRQ_EFFECTIVE_AFF_MASK if SMP
+>> +       select IRQ_DOMAIN_HIERARCHY
+>> +       select IRQ_MSI_IOMMU
+>> +       select IRQ_MSI_LIB
+>> +       help
+>> +         Support for the Message Receive Unit (MRU) block of the NXP S32N79
+>> +         used as an MSI and MSI-X controller. The mailboxes of the MRU
+>> +         instances are the targets of the MSI writes of PCI devices, and
+>> +         the channel interrupts are forwarded to the GIC as SPIs.
+>> +
+>> +         The integrated NETC endpoints of the S32N79 need it, because
+>> +         their MSI writes do not reach the GIC ITS.
+>> +
+>> +         This driver cannot be built as a module because the IOMMU MSI
+>> +         mapping helper it calls is not exported.
+>> +
+>>  endmenu
+>> diff --git a/drivers/irqchip/Makefile b/drivers/irqchip/Makefile
+>> index 16a5fd126c9a..379781d3e2b3 100644
+>> --- a/drivers/irqchip/Makefile
+>> +++ b/drivers/irqchip/Makefile
+>> @@ -136,3 +136,4 @@ obj-$(CONFIG_MCHP_EIC)                      += irq-mchp-eic.o
+>>  obj-$(CONFIG_SOPHGO_SG2042_MSI)                += irq-sg2042-msi.o
+>>  obj-$(CONFIG_SUNPLUS_SP7021_INTC)      += irq-sp7021-intc.o
+>>  obj-$(CONFIG_IRQCHIP_XILINX_SMMU_CSR)  += irq-xilinx-smmu-csr.o
+>> +obj-$(CONFIG_NXP_MRU_MSI)              += irq-mru-msi.o
+>> diff --git a/drivers/irqchip/irq-mru-msi.c b/drivers/irqchip/irq-mru-msi.c
+>> new file mode 100644
+>> index 000000000000..13d184b2ca2c
+>> --- /dev/null
+>> +++ b/drivers/irqchip/irq-mru-msi.c
+>> @@ -0,0 +1,402 @@
+>> +// SPDX-License-Identifier: GPL-2.0 OR BSD-3-Clause
+>> +/*
+>> + * Copyright 2025 NXP
+>> + *
+>> + * This driver exposes a set of Message Receive Units (MRUs) as an MSI
+>> + * controller. Each MRU is organized into multiple channels, and each channel
+>> + * contains a mailbox. A write to the first mailbox of a channel raises the
+>> + * interrupt of that channel.
+>> + *
+>> + * The channel interrupts of an MRU are ORed into a single SPI, which a chained
+>> + * handler demultiplexes. All the channels of all the MRUs are tracked in one
+>> + * bitmap, ordered by channel index first:
+>> + *
+>> + *                ----------------||---------------||-----------------
+>> + * Bitmap bits    | 0 | 1 | 2 | 3 || 4 | 5 | 6 | 7 || 8 | 9 | 10 | 11 |
+>> + *                ----------------||---------------||-----------------
+>> + * MRU Index        0   1   2   3 || 0   1   2   3 || 0   1    2    3
+>> + * Channel index    0   0   0   0 || 1   1   1   1 || 2   2    2    2
+>> + *
+>> + * Assumptions for the example above:
+>> + *  - Number of MRUs: 4
+>> + *  - Number of channels per MRU: 3
+>> + *
+>> + * The channels are handed out in bitmap order, so consecutive vectors land on
+>> + * different MRUs and therefore on different SPIs. The redirection only moves
+>> + * the vector handler to a CPU in its affinity mask: the SPI is still taken and
+>> + * demultiplexed on the CPU it is routed to. Spreading the vectors over the
+>> + * SPIs keeps that work from piling up on a single CPU.
+>> + */
+> 
+> Add empty line here.
+> 
+>> +#include <linux/bitmap.h>
+>> +#include <linux/bits.h>
+>> +#include <linux/cpumask.h>
+>> +#include <linux/device.h>
+>> +#include <linux/interrupt.h>
+>> +#include <linux/io.h>
+>> +#include <linux/iommu.h>
+>> +#include <linux/irq.h>
+>> +#include <linux/irqchip/chained_irq.h>
+>> +#include <linux/irqchip/irq-msi-lib.h>
+>> +#include <linux/irqdesc.h>
+>> +#include <linux/irqdomain.h>
+>> +#include <linux/lockdep.h>
+>> +#include <linux/msi.h>
+>> +#include <linux/numa.h>
+>> +#include <linux/of.h>
+>> +#include <linux/platform_device.h>
+>> +#include <linux/sizes.h>
+>> +
+>> +#define MRU_CHANS_PER_MRU      3
+>> +
+>> +/* Each channel has a 16 byte block of control registers. */
+>> +#define MRU_CH_STRIDE          0x10
+>> +#define MRU_CH_CFG0            0x0
+>> +#define MRU_CH_MBSTAT          0x8
+>> +
+>> +#define MRU_CFG0_CHE           BIT(0)
+>> +#define MRU_CFG0_CHR           BIT(1)
+>> +#define MRU_CFG0_IE            BIT(2)
+>> +#define MRU_CFG0_MBE0          BIT(16)
+>> +
+>> +#define MRU_MBSTAT_MBS0                BIT(16)
+>> +
+>> +/*
+>> + * The first 64 KiB page holds the channel controls. The mailboxes of channel n
+>> + * start at the page n + 1.
+>> + */
+>> +#define MRU_PAGE_SIZE          SZ_64K
+>> +#define MRU_REGION_SIZE                ((MRU_CHANS_PER_MRU + 1) * MRU_PAGE_SIZE)
+>> +
+>> +struct mru_msi;
+>> +
+>> +struct mru {
+>> +       struct mru_msi *priv;
+>> +       void __iomem *base;
+>> +       phys_addr_t addr;
+>> +       unsigned int index;
+>> +       int irq;
+>> +};
+>> +
+>> +struct mru_msi {
+>> +       struct irq_domain *domain;
+>> +       unsigned long *chans_bitmap;
+>> +       struct device *dev;
+>> +       struct mru *mrus;
+>> +       unsigned int nmrus;
+>> +       unsigned int nchans;
+>> +};
+>> +
+>> +static unsigned int mru_pos2mru(const struct mru_msi *priv, unsigned int pos)
+>> +{
+>> +       return pos % priv->nmrus;
+>> +}
+>> +
+>> +static unsigned int mru_pos2chan(const struct mru_msi *priv, unsigned int pos)
+>> +{
+>> +       return pos / priv->nmrus;
+>> +}
+>> +
+>> +static unsigned int mru_mru2pos(const struct mru_msi *priv, unsigned int mru,
+>> +                               unsigned int chan)
+>> +{
+>> +       return chan * priv->nmrus + mru;
+>> +}
+>> +
+>> +static void __iomem *mru_chan_base(const struct mru_msi *priv,
+>> +                                  unsigned int pos)
+>> +{
+>> +       const struct mru *mru = &priv->mrus[mru_pos2mru(priv, pos)];
+>> +
+>> +       return mru->base + mru_pos2chan(priv, pos) * MRU_CH_STRIDE;
+>> +}
+>> +
+>> +static phys_addr_t mru_mailbox_phys(const struct mru_msi *priv,
+>> +                                   unsigned int pos)
+>> +{
+>> +       const struct mru *mru = &priv->mrus[mru_pos2mru(priv, pos)];
+>> +
+>> +       return mru->addr + (mru_pos2chan(priv, pos) + 1) * MRU_PAGE_SIZE;
+>> +}
+>> +
+>> +/*
+>> + * The channel registers ignore writes while CHE is clear, so CHE has to be set
+>> + * by a write of its own before the other bits can be changed. Only CHE and
+>> + * CHR are writable while CHE is clear.
+>> + */
+>> +static void mru_chan_enable(void __iomem *chan)
+>> +{
+>> +       u32 cfg0 = readl(chan + MRU_CH_CFG0);
+>> +
+>> +       cfg0 |= MRU_CFG0_CHE;
+>> +       writel(cfg0, chan + MRU_CH_CFG0);
+>> +
+>> +       /*
+>> +        * Only mailbox 0 is enabled. The mailboxes of a channel sit in one
+>> +        * IOMMU page, so a device that may write one of them may write all
+>> +        * of them. Every vector therefore gets a channel of its own.
+>> +        */
+>> +       cfg0 |= MRU_CFG0_MBE0;
+>> +       writel(cfg0, chan + MRU_CH_CFG0);
+>> +
+>> +       /*
+>> +        * A message left from before the channel was disabled would raise the
+>> +        * interrupt as soon as IE is set.
+>> +        */
+>> +       writel(MRU_MBSTAT_MBS0, chan + MRU_CH_MBSTAT);
+>> +
+>> +       cfg0 |= MRU_CFG0_IE;
+>> +       writel(cfg0, chan + MRU_CH_CFG0);
+>> +}
+>> +
+>> +static void mru_chan_disable(void __iomem *chan)
+>> +{
+>> +       u32 cfg0 = readl(chan + MRU_CH_CFG0);
+>> +
+>> +       cfg0 &= ~MRU_CFG0_IE;
+>> +       writel(cfg0, chan + MRU_CH_CFG0);
+>> +
+>> +       cfg0 &= ~MRU_CFG0_MBE0;
+>> +       writel(cfg0, chan + MRU_CH_CFG0);
+>> +
+>> +       cfg0 &= ~MRU_CFG0_CHE;
+>> +       writel(cfg0, chan + MRU_CH_CFG0);
+>> +}
+>> +
+>> +/*
+>> + * The chained handler clears the status of the channel before it dispatches
+>> + * the vector. The vector can run later on another CPU, and by then the next
+>> + * message must be able to raise the SPI again. The flow handler of the device
+>> + * domain still needs an irq_ack() to call.
+>> + */
+>> +static void mru_msi_irq_ack(struct irq_data *d)
+>> +{
+>> +}
+>> +
+>> +static void mru_msi_compose_msg(struct irq_data *d, struct msi_msg *msg)
+>> +{
+>> +       struct mru_msi *priv = irq_data_get_irq_chip_data(d);
+>> +
+>> +       msi_msg_set_addr(irq_data_get_msi_desc(d), msg,
+>> +                        mru_mailbox_phys(priv, d->hwirq));
+>> +       msg->data = 0;
+>> +}
+>> +
+>> +static const struct irq_chip mru_msi_parent_chip = {
+>> +       .name                   = "MRU",
+>> +       .irq_ack                = mru_msi_irq_ack,
+>> +       .irq_compose_msi_msg    = mru_msi_compose_msg,
+>> +#ifdef CONFIG_SMP
+>> +       .irq_set_affinity       = irq_chip_redirect_set_affinity,
+>> +#endif
+>> +};
+>> +
+>> +static int mru_msi_domain_alloc(struct irq_domain *domain, unsigned int virq,
+>> +                               unsigned int nr_irqs, void *args)
+>> +{
+>> +       struct mru_msi *priv = domain->host_data;
+>> +       msi_alloc_info_t *info = args;
+>> +       unsigned int pos;
+>> +       int ret;
+>> +
+>> +       lockdep_assert_held(&domain->root->mutex);
+>> +
+>> +       if (WARN_ON_ONCE(nr_irqs != 1))
+>> +               return -EINVAL;
+>> +
+>> +       pos = find_first_zero_bit(priv->chans_bitmap, priv->nchans);
+>> +       if (pos >= priv->nchans)
+>> +               return -ENOSPC;
+>> +
+>> +       ret = iommu_dma_prepare_msi(info->desc, mru_mailbox_phys(priv, pos));
+>> +       if (ret)
+>> +               return ret;
+>> +
+>> +       __set_bit(pos, priv->chans_bitmap);
+>> +
+>> +       irq_domain_set_info(domain, virq, pos, &mru_msi_parent_chip, priv,
+>> +                           handle_edge_irq, NULL, NULL);
+>> +
+>> +       mru_chan_enable(mru_chan_base(priv, pos));
+>> +
+>> +       return 0;
+>> +}
+>> +
+>> +static void mru_msi_domain_free(struct irq_domain *domain, unsigned int virq,
+>> +                               unsigned int nr_irqs)
+>> +{
+>> +       struct irq_data *d = irq_domain_get_irq_data(domain, virq);
+>> +       struct mru_msi *priv = domain->host_data;
+>> +
+>> +       lockdep_assert_held(&domain->root->mutex);
+>> +
+>> +       mru_chan_disable(mru_chan_base(priv, d->hwirq));
+>> +       __clear_bit(d->hwirq, priv->chans_bitmap);
+>> +}
+>> +
+>> +static const struct irq_domain_ops mru_msi_domain_ops = {
+>> +       .select = msi_lib_irq_domain_select,
+>> +       .alloc  = mru_msi_domain_alloc,
+>> +       .free   = mru_msi_domain_free,
+>> +};
+>> +
+>> +#define MRU_MSI_FLAGS_REQUIRED (MSI_FLAG_USE_DEF_DOM_OPS |     \
+>> +                                MSI_FLAG_USE_DEF_CHIP_OPS)
+>> +
+>> +#define MRU_MSI_FLAGS_SUPPORTED        (MSI_GENERIC_FLAGS_MASK |       \
+>> +                                MSI_FLAG_PCI_MSIX)
+>> +
+>> +static const struct msi_parent_ops mru_msi_parent_ops = {
+>> +       .required_flags         = MRU_MSI_FLAGS_REQUIRED,
+>> +       .supported_flags        = MRU_MSI_FLAGS_SUPPORTED,
+>> +       .chip_flags             = MSI_CHIP_FLAG_SET_ACK,
+>> +       .bus_select_token       = DOMAIN_BUS_NEXUS,
+>> +       .bus_select_mask        = MATCH_PCI_MSI,
+>> +       .prefix                 = "MRU-",
+>> +       .init_dev_msi_info      = msi_lib_init_dev_msi_info,
+>> +};
+>> +
+>> +static void mru_msi_irq_handler(struct irq_desc *desc)
+>> +{
+>> +       struct mru *mru = irq_desc_get_handler_data(desc);
+>> +       struct irq_chip *chip = irq_desc_get_chip(desc);
+>> +       struct mru_msi *priv = mru->priv;
+>> +       unsigned int chan, pos;
+>> +
+>> +       chained_irq_enter(chip, desc);
+>> +
+>> +       for (chan = 0; chan < MRU_CHANS_PER_MRU; chan++) {
+>> +               void __iomem *mbstat = mru->base + chan * MRU_CH_STRIDE +
+>> +                                      MRU_CH_MBSTAT;
+>> +
+>> +               if (!(readl(mbstat) & MRU_MBSTAT_MBS0))
+>> +                       continue;
+>> +
+>> +               writel(MRU_MBSTAT_MBS0, mbstat);
+>> +
+>> +               pos = mru_mru2pos(priv, mru->index, chan);
+>> +               if (!generic_handle_demux_domain_irq(priv->domain, pos))
+>> +                       dev_err_ratelimited(priv->dev,
+>> +                                           "unexpected message on MRU%u channel %u\n",
+>> +                                           mru->index, chan);
+>> +       }
+>> +
+>> +       chained_irq_exit(chip, desc);
+>> +}
+>> +
+>> +static int mru_msi_create_domain(struct mru_msi *priv)
+>> +{
+>> +       struct irq_domain_info info = {
+>> +               .fwnode         = dev_fwnode(priv->dev),
+>> +               .size           = priv->nchans,
+>> +               .ops            = &mru_msi_domain_ops,
+>> +               .host_data      = priv,
+>> +       };
+>> +
+>> +       priv->domain = msi_create_parent_irq_domain(&info, &mru_msi_parent_ops);
+>> +       if (!priv->domain)
+>> +               return dev_err_probe(priv->dev, -ENOMEM,
+>> +                                    "failed to create the MSI parent domain\n");
+>> +
+>> +       return 0;
+>> +}
+>> +
+>> +static int mru_msi_probe(struct platform_device *pdev)
+>> +{
+>> +       struct device *dev = &pdev->dev;
+>> +       struct mru_msi *priv;
+>> +       struct resource *res;
+>> +       unsigned int i, chan;
+>> +       int ret;
+>> +
+>> +       priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
+> 
+> Now have devm_kzalloc_obj()
+> 
+> 
+>> +       if (!priv)
+>> +               return -ENOMEM;
+>> +
+>> +       priv->dev = dev;
+>> +
+>> +       while (platform_get_resource(pdev, IORESOURCE_MEM, priv->nmrus))
+>> +               priv->nmrus++;
+>> +
+>> +       if (!priv->nmrus)
+>> +               return dev_err_probe(dev, -EINVAL, "no MRU register space\n");
+>> +
+>> +       priv->nchans = priv->nmrus * MRU_CHANS_PER_MRU;
+>> +
+>> +       priv->mrus = devm_kcalloc(dev, priv->nmrus, sizeof(*priv->mrus),
+>> +                                 GFP_KERNEL);
+> 
+> devm_kzalloc_objs()
+> 
+> Frank
 
-Under which circumstances would you care more to use the local variable =
-=E2=80=9Cdev=E2=80=9D
-in the implementation of the function =E2=80=9Cmxs_lradc_probe=E2=80=9D in=
- consistent ways?
-Can development interests grow for adjusting further source code places?
-https://elixir.bootlin.com/linux/v7.4-rc2/source/drivers/mfd/mxs-lradc.c#L=
-126-L231
+Hi Frank,
 
+Thank you for the review!
+
+I'll address all findings in v2 of the patch series.
 Regards,
-Markus
+Ghennadi
