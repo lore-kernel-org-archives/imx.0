@@ -1,62 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796895047;
-	b=fIOmyL2z05DklKOCgqhYpWhH5jA0FGnKNsPtCfOTF0PnoyopGkr+zTf689ote8yuGqaO
-	 XqLks8YQzlepirSWhfL6+/gO/pEePA4z5DPxbJltYEV674IQ53sOfJtGzoMp8seCFnSno
-	 MUbHTjLfU4V2Lz4qioHPwRedZxA85o+91aPl+12Y6F2IZt8M5C2ROKQcIXCFspOvMdjJC
-	 2weRrNmSppujbl0ZhbIClZ4S3PaCTqRUl1e8/Czk7y6t7N2kSERpPZaRKDdQ8rd4Xk6Xl
-	 l3wOfcTcSnIF8figO/XyyyonkUTLc+5KsGqOEULM/lJIFDrTVSXd7f2e0zk85WWI0FQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895047;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=hFC14e/39j4E52R7Bhz6IE8lADW8WIHQXIwN79vMpvM=;
-	b=MEQQfUksQfb2Km4JMdGgUaGZN0+7o0b60mgJX8eqmQfvUfx49B/yJ1LqL3Um1uVKEu7N
-	 k5h6vo8tHGMFLFozersBr+Exx8uBVii6v/KMPJUJyYc6XWLu/y0oWGsKzNqY7nFMg7XS/
-	 4U3F+oCaY4tOUkbgCRXGyiEBoEML7HCWHCDLyUszjdvFvvJvSDnJUSVoCZigvwaAr9ubn
-	 RQcpKn848eqMVE9BgVXp6DoAqM45eSs+7SmqRAXeZmoEGoCSc3Lx0XBkCY6b3ik7UfXx9
-	 5NsSuQoDw2oiejUzJSmji8BKpiQtt2h8eVMtzI9RcGiGWYwj0CjsrIEX9VWGmWz/1bw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NuYf/YLF";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.40
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796898614;
+	b=fDWVoSnGQl5uc1Lp3RRH8nqrPooJpKAdlMOdAhgHm/sOqbwfQLBWnz8lbWMrBZauhocD
+	 6HqRYJrd9iUA33wqaCoU56ZkXrzQ0a8sIJ5UXmUnEO+86KSPqBFGHUxuWWa0BGPpAAyIp
+	 U8Xf1SjySzG3HJvefYghSAtcvRN3yRV4bcs6Hy7MY2Wm0KUq4+VmN89FxLUIVVuvlQLzj
+	 QEAH/CLtJosEqxTTDI6HzaVHbqf0X5qxkqu7YR5tYQC9sQRDauFxFFD8/QZniphePRHXk
+	 HJ9ZSYCBPyGeIfEg8M5WFxkGpzNsOpj8O6zdNflKUAEkmUoh5HoVbBT6LHtkzToqJAQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796898614;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Type:Content-Transfer-Encoding:
+	 X-ClientProxiedBy:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SharedMailbox-RoutingAgent-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=yY7+tTCLB3c0fN0Rgk9UEjk+B0QCyg2SuOzRh/ziEZw=;
+	b=Ryp0/wC3osukYQXgF6q8gluFSeKNxp5FF1H0fOJ1yhAL0lRxK3UOmdrtxP2Ru1vD1SFv
+	 ccB+NTuFomIZ7J9yGQcgZxa2j05f7uM3qlsWVDU1inZ6b3emsPIRuEVcRUmy2PC5P/E8i
+	 BwqyhVqMrytlxSmFsJ8n/MxifDJI/RS/M+1VTKLV4w2dUNIH6MhtxERTb3bc9eMpKkbPP
+	 F5hVcap6uyKAdklY+9vSvTs6+gvNQ9cqSNwLeba8ib3yyoOFscF6H2Go9LbCightrkWQL
+	 k2YmqYH4r9lIo8GF/sKFjnfoY2EiIXxqmt9sYq6152Ws252ZhzvmDSD3wIoLDXiYMXA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=wpG6XaYg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.40
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013040.outbound.protection.outlook.com [52.101.72.40])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CA32606A686;
-	Thu, 10 Dec 2026 09:30:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46365606A32D
+	for <imx@lists.linux.dev>; Thu, 10 Dec 2026 10:30:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46365606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NuYf/YLF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59EB31F0092B;
-	Thu, 10 Dec 2026 09:30:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796895047;
-	bh=hFC14e/39j4E52R7Bhz6IE8lADW8WIHQXIwN79vMpvM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=NuYf/YLF2swB1tijJpxykOAcrwHbXChPs0uBPcOTrM0E4PaOYSrwf+RtjpggB5WB1
-	 d0vVYIzJCCUKsRD24DT7BNLPOdy9r4dDVH0Cx9JN8TFA9oDO4HdMg179iPjjrISZn0
-	 cXbmU4SzpMjYC1+iiIamLUe4Ss9Q58CYnO5Yxln57VMr3MN2UXwRLC1ysH7EHiFrF2
-	 njZC/Q2hK9FZyd7FuGUz7VYkgM6FAq7uyiLBPCgpaM25qebTnbTHra4Aei/twDpvlw
-	 H0N9rE+KxOgUoYettHlT4bl/LZLlOEt37OmJsrTAxnf29xk77r0D+KGbDSfUQtbF4x
-	 9UOdeE7iPhcAg==
-Subject: Re: [PATCH net-next V3 6/7] net: enetc: add i.MX952 ENETC support
-From: netdev-bot+sashiko@kernel.org
-To: xiaoning.wang@oss.nxp.com
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, daniel.baluta@oss.nxp.com,
- frieder.schrempf@kontron.de, wei.fang@nxp.com, robh@kernel.org,
- claudiu.manoil@nxp.com, vladimir.oltean@nxp.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, krzk+dt@kernel.org,
- conor+dt@kernel.org, richardcochran@gmail.com, imx@lists.linux.dev,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- xiaoning.wang@nxp.com
-Date: Thu, 10 Dec 2026 09:30:45 +0000
-Message-ID: <179689504590.3148.564488611751627459@kernel.org>
-In-Reply-To: <20261207092735.3028324-7-xiaoning.wang@oss.nxp.com>
-References: <20261207092735.3028324-7-xiaoning.wang@oss.nxp.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=wpG6XaYg
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=OpWkQ9ocAqZpEbZXy98eZofyN7mu93mtvKTKmFpEIsD8FSqu0PydgAchYt4Pk6lemnr5oQIgVkwo7GbAYC+icatQa+SN1f205BJkoxB+P3D1+ltHN/C8uOC9igbHwm90l7apRPP8/1b+E0uaJlBQe2imRMqTnhI/KEcQbCEx/7349k2YOJOJRRMM8hnotDuH0LPUT9hIB8LMDhrRZe956MEdVCKqdRFanO5Fu2vsSbeZQnMbfGOxIyjRBCMESRoJKWKi/V0cYLyyHl+gfNUL0JwNxqMV6Jm/nZZ5kYTj7bFGs+sX4b2tQCpfbnFweZDrc3zsQ2ZnfnO/cxN6uqT+zg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=yY7+tTCLB3c0fN0Rgk9UEjk+B0QCyg2SuOzRh/ziEZw=;
+ b=qEmGhSy9tZutoDpp/Ch42+RC7bt6W4+EdWyOzqzX8V9a8LOehQ55TmLO77xY9bT0YRMRuXcdSFua/FG58Ro62/B3+c5A7m45nVfJr9NervKlZ8cSFSCg54QxNtAXwXzZjCKjina6hOGWmGLSE+0CLngScRzyXWx3eu6civPuq9WNvZLeZyuNYVYS9ZXE9+2Y5npT5UTRs1ZMxJuSt359pgUWP36r6R30+GwGLxvRKy7+T3+uLsQwNBzmvAj74+eh4uYuMdpHBFdzSuO8bwgVz2JwcqR//A9nZt83v9oLuBCW5Bc0cr9XgEMUjhuqZm/6MwXKZ1pWp5elFuU4kguQ/w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=yY7+tTCLB3c0fN0Rgk9UEjk+B0QCyg2SuOzRh/ziEZw=;
+ b=wpG6XaYgSlHju7HzuXmQTYKqzTyvUnYqISbGMQR7jGKi3dKMRMPCtRv4tUrJyj+uw+sRg/sSaSd7J5CAT7eEoW6YmKewqSxREXw4RNnTjcG57s2ZK3Zc97RlwsjAzgk1n8+DAFZyaZWcgNFSQGH56pIlUeJT0PGupK9UErEfjKtcYOyzP/bpNbYndbuTX06kVaAnF07IQnyGPko6HFJATGZh9L9KPWUoV/QfmM74cUqBp0G12uLQftuFL+CJRm7Vq+zI2zM0PwKowHDy3CUsCvGE3PsaasEqMN9K5VyFw7m4cdZfQ1b+DRyMyqPTrNrBZWkr83Gwx/zMsNae19zrBw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI9PR04MB216695.eurprd04.prod.outlook.com (2603:10a6:290:84::7)
+ by DU2PR04MB8998.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 10 Dec
+ 2026 10:30:09 +0000
+Received: from MI9PR04MB216695.eurprd04.prod.outlook.com
+ ([fe80::35a4:59c2:632b:db2e]) by MI9PR04MB216695.eurprd04.prod.outlook.com
+ ([fe80::35a4:59c2:632b:db2e%6]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
+ 10:30:09 +0000
+From: Ciprian Costea <ciprianmarian.costea@oss.nxp.com>
+To: Matthias Brugger <mbrugger@suse.com>,
+	Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>
+Cc: NXP S32 Linux Team <s32@nxp.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rtc@vger.kernel.org,
+	imx@lists.linux.dev,
+	Enric Balletbo <eballetb@redhat.com>,
+	Ciprian Marian Costea <ciprianmarian.costea@oss.nxp.com>
+Subject: [PATCH] rtc: s32g: switch to devm_device_init_wakeup
+Date: Thu, 10 Dec 2026 11:30:06 +0100
+Message-ID: <20261210103006.2030397-1-ciprianmarian.costea@oss.nxp.com>
+X-Mailer: git-send-email 2.43.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: AS4PR10CA0001.EURPRD10.PROD.OUTLOOK.COM
+ (2603:10a6:20b:5dc::17) To MI9PR04MB216695.eurprd04.prod.outlook.com
+ (2603:10a6:290:84::7)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -66,139 +101,100 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-TrafficTypeDiagnostic: MI9PR04MB216695:EE_|DU2PR04MB8998:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 0d232381-f163-4fcf-9e7b-8fea1492ecda
+request-id: 576d9b20-360d-4f44-4ffc-08df56a890da
+X-MS-Office365-Filtering-Correlation-Id: 576d9b20-360d-4f44-4ffc-08df56a890da
+X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|376014|18002099003|261021121427099003|261102123227099003|10067099003|56012099006|261021123027099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	uORh7vj1JbuuOFVNEk21D1Atl+F4UrRld1xDbMUWrQAUg9+mqti05NXwbMaVS87ZOrIaLUFPXY45OHdiMIWvleyZECgTQ2MMDTnQSpUVD6hPUzJpRviGShmf1yFv7q03x+ev6580SVHoEsIyL677k/cBUxif6AcOo5ZkQc0pP6XDKOqRZjDyzsaMhpqzZZYWEeJeO/PzQ+QPhtboBvVCDyY5kEmB8uyBoO72FvPuoRTMR2g5EoOfYjiWZ06dtJ4G+Zwh6Tch4QniGdApN1lCRJOFFCpfcIR4GFbO4hmy/IFcChf5zaMDAPHx7NUQicbH2eeoPOBlYLTT4PwHNMIL/l4RyVhyHNxhnYXCr43My7JT9bCABvZdX7oLWXgeOhu3k7BJQMVoKOulkuyEQviffUuabaRal7L8dKa5Ic5rBZLLcYGqGNCSVurithoS/gY4/58/MS4hEmen0kbr08RKYFWteGxnPq1lHa5OHVhjMWBeu1ybepsQQiu/JhD4wBGgoI8FOBk7uOsmQxMZYcXoT51aChpv0PfD7VzNO65GZPD1aujML/SIBqcAqD1SA4wn+pRA8xLvC2X4yMpYRwWVx4yK4qcFgmmwRYdTVV7/aWezEJEEfd9GasfMhVDonT/vpdAgW+ccckreSzc4qvYg9RFNTxTP/IM4ZFVF5yWh7m8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(376014)(18002099003)(261021121427099003)(261102123227099003)(10067099003)(56012099006)(261021123027099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?NW1FeGNqcXQ3VHhnMjJ1dTFhckNudVBHUDd6SnVtQzM4VXlmYzlHdUtMbExE?=
+ =?utf-8?B?dENiY3YyZVZUTjhXdXo0YW9CVTZsdkxZb2ZjRUk5Ym5mVWdPcnE1U1hSU3lz?=
+ =?utf-8?B?bUtkUU5pR3A0MXhiZ3NyNThNZXpwVmdCNUdEWGpRanF2RU81Q0JSa1ZvanpD?=
+ =?utf-8?B?Zmhrb1VpcDV1azY2RjcrcmpBSTBhcnVPdEh6Rks1WG41b20zcnVsL2VWS09n?=
+ =?utf-8?B?eU93b3RqU3l1T3k1clA1WTlPd3FsSC9LUnVPdUp1RC9oS09yV1F0c0VuMnNk?=
+ =?utf-8?B?dkxrdmg2dG1Iak5HWDc1UjVTTDBZRmVaUXBqMWlHS0Q2ZlI2S1JzNmpQNDdD?=
+ =?utf-8?B?Q3B5K0V2TFE4K1dRVnd6cW5kWnJ1b1lXdE00bmY0NFAxUnJ2eXRiUnN2TWhW?=
+ =?utf-8?B?ZUswYXhPRmIzRjJKa3ZGOUh5RGJRK3dBMnNWQ05oMGkzcEd3ZnhXMytoaFAy?=
+ =?utf-8?B?UmpCNVpTZDg4Ly9PWVpVZVgrQTJZMG9VYmluZHgwSCtxVVVzVS9sbk1QL1ZS?=
+ =?utf-8?B?bWlZZkU0Um15c3FxcXhnVHh2Q2ZSbFNGdm0yT3p3VnF5cHpTcWhSZm50V0dy?=
+ =?utf-8?B?U0hkK3BmbHF0dWhMb3NpNjByT2ZYVk5pSSszeWdMQ2FrMXB6WWxRVHJoQ1JS?=
+ =?utf-8?B?Rk1kUU05REhCREt6YjNzejVvOEQ0R3ZwaUVYSyszMnF1c0dFVTY4N2JFNzBK?=
+ =?utf-8?B?Y0J2NmtGRHhHSERLdFJpbWFiU1psZU1Qc1ZwLzNWSFUvRmgxNkFMeFloaWMv?=
+ =?utf-8?B?dUQrVlVEeDVxd1JtZHg3Y3dnSnBuell5NjFmdXppeVdJeWF4UXRCRlJ2SjhN?=
+ =?utf-8?B?bGZ3Y1V5Ly8rUSs0YXEyZFJuZ1ZtWTlmVEhsTEFHK2RyZFlhTGlaeDB4eEZW?=
+ =?utf-8?B?d0pFcnJrb2JpTVJTSHo3eFlUanV5ZHZHV3pYSHpvQTlFSWtlR0MwZ0oyM2x4?=
+ =?utf-8?B?aDk2WkFIOGYrRTZiZGNXWGE1QWtFVDl1LzAxbnNDUXZ2Z1NyOU54SUF5MXQ4?=
+ =?utf-8?B?ZXNmRXJCaWtkZDBVS0JhbzErVmtZZEJweE9SZU9mVWdTcUp0ZjB0V2ZNeXgv?=
+ =?utf-8?B?STZkRHJIUCtZMVV1NnlHVGxiZmhwZ3QzUmttb2tlNWVva0JHdEVPVVRIaGxy?=
+ =?utf-8?B?dHlTTGhkc0NpemlQYU9vbG1ITG16c0VERDNHeDE2R3RUS0I1TGMzalpWb3Ni?=
+ =?utf-8?B?aCt0WjVRWWpQcytzUlZ0YVVwTXRKamZyNjZOU3A3R1JVQWN4TC9XSXdwcWNh?=
+ =?utf-8?B?UkNLSUVtTWRSR0VQUmxTeXQ1QmxaVkpuWWt4Ykt2VXRYdUhjcUg2Q3dmUS8v?=
+ =?utf-8?B?Y3hRR2podXNpN0hWR2JIZnRNbmdsKy9xZlN4Z3V4K2lSSEFEY2huK3RkUnN6?=
+ =?utf-8?B?aDQra3dYcFEydm1iRHViUVFuWHVFZ1pZM1cyT1NjVkhZNTdBdVo0eWpIS3lC?=
+ =?utf-8?B?VzVOTXpKWk1WNEtOZFlRUjlEbmN1VTdGN3NoRDk0NUVDYTRVelNjdXBkUjBI?=
+ =?utf-8?B?YTBJd0V2dkdPa2htNVJVWVlpd1pxdFZOZjdUSVlDRzUwSDZBVlQ5OHQ4eldh?=
+ =?utf-8?B?L2dmVy9TN3NIZTJMSTJtLzlMRzZNVFRLQ1doaHRYNnRvQ2N5YkRxNHgyN1Y5?=
+ =?utf-8?B?dEhmdGlzQXZOQjdoYW0wcmRLdGNvREcxZko4U3NBVGtnbk1pR0tmTGNrcitm?=
+ =?utf-8?B?UzFwRjFPNlJOMzVDOUtJNlhUdGx5N2JFZnpNNkcxbFIrb3lTdmxQY3p2QWtW?=
+ =?utf-8?B?WGdvenZMNm5HWWNYQXhlbHBRTWRFUXU3anRQdEFVOTJnRGE0R2ZsalZENitP?=
+ =?utf-8?B?eitwT3VNcmV6MEVxMldKR2dmL092Ni9LU1U4SE1QbVZ1T2pKSlF1MlBXTHBU?=
+ =?utf-8?B?WWgzTkJaZTVFU0cvRDkxOTArT0h2YmpkaDlIVkg1V0pUZEoxKzYwTnNZSlhN?=
+ =?utf-8?B?ZmFQVUNVRkNZUkVLNEQ3RnlHSjBjUzhXWk1tcWpMZjVDZm9rbStIb21HYTVj?=
+ =?utf-8?B?WW90dDBFOE9NQ0VlSzhWaFBReDVKUnhxZGtDOUdxcnFrcnljc1VGWXlvRFlY?=
+ =?utf-8?B?cmFCRms0L1VwdWpReDRuZ3RuLzVJMlZYeWpOWTlFZjRqSURkR3FDMTJ5L3or?=
+ =?utf-8?B?ZitPd3RqTjUxZmw4Zyt2bFVHRWt4akV4bVFnampmWmZWZTJzS0tCRkk2MGhk?=
+ =?utf-8?B?Yi9WdWZKeUVmQml4c1R0MHRnR1NmMjdNSkIzNHZ5eVZHWkdjWk44SzNuZEV4?=
+ =?utf-8?B?bGdXZjlZdkkwVGExYVovRVdUUXdnSHdHVGdCNGMza2NpWGtFK0xoMlBhTjhn?=
+ =?utf-8?B?Vk9GK1pIL1gvTXczNkRmMmNLN0I4SThIMFBBV1dQUGtyVFZyTUFjSURDUDVJ?=
+ =?utf-8?Q?gilJ3Srb1EsTk9gY=3D?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 576d9b20-360d-4f44-4ffc-08df56a890da
+X-MS-Exchange-CrossTenant-AuthSource: MI9PR04MB216695.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 10:30:09.5469
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: JQ33QVac7F5tOTKhN/sM7z7THSysxIgAd/p2uT8EuxoU6ppAmYc0I7hL0w4GI9UMALkyYZ7F8KS+bUjXZIzce9HcXcyHv3FCPNQHkIHbSWg=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU2PR04MB8998
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+From: Ciprian Marian Costea <ciprianmarian.costea@oss.nxp.com>
 
-Critical: 0 · High: 0 · Medium: 1 (1) · Low: 0
+Switch to devres managed version devm_device_init_wakeup() to avoid a
+possible memory leak as wakeup is never disabled.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Signed-off-by: Ciprian Marian Costea <ciprianmarian.costea@oss.nxp.com>
+---
+ drivers/rtc/rtc-s32g.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-- [Medium] Coalescing values lose 1 us on every get/set round trip on
-  ENETC v4.6 (i.MX952).
-
-Pre-existing issues:
-- [Medium] (Baseline decision: discard; pre-existing, medium severity.)
-  If the VF's mailbox query for the IP minor revision fails…
-
---
-
-net: enetc: add i.MX952 ENETC support
-
-This commit adds ENETC v4.6 (i.MX952) PF and VF driver data entries to
-enetc_info, using a 133 MHz system clock. It also extends
-enetc_get_phc_index_by_pdev() so that v4.6 finds the PTP timer at devfn 0.1.
-
-> diff --git a/drivers/net/ethernet/freescale/enetc/enetc.c b/drivers/net/ethernet/freescale/enetc/enetc.c
-> index e3aa117d323d5..d0cfe30005e26 100644
-> --- a/drivers/net/ethernet/freescale/enetc/enetc.c
-> +++ b/drivers/net/ethernet/freescale/enetc/enetc.c
-
-[ ... ]
-
-> @@ -3896,6 +3911,14 @@ static const struct enetc_platform_info enetc_info[] = {
->  	  .dev_id = NXP_ENETC_VF_DEV_ID,
->  	  .data = &enetc4_s32n79_vf_data,
->  	},
-> +	{ .revision = ENETC_REV_4_6,
-> +	  .dev_id = NXP_ENETC_PF_DEV_ID,
-> +	  .data = &enetc4_6_pf_data,
-> +	},
-> +	{ .revision = ENETC_REV_4_6,
-> +	  .dev_id = NXP_ENETC_VF_DEV_ID,
-> +	  .data = &enetc4_6_vf_data,
-> +	},
-
-[Severity: Medium]
-This is a pre-existing issue and was not introduced by this patch. The VF
-can only reach this entry when the mailbox revision query succeeds.
-
-In enetc_vf_get_revision(), enetc_vf_get_ip_minor_revision() can fail. For
-example, the PF may not answer ENETC_MSG_GET_IP_MN, or dma_alloc_coherent()
-may fail. In that case the code falls back to:
-
-	si->revision = ENETC_REV_4_1;
-
-On i.MX952 that matches enetc4_vf_data (333 MHz) instead of enetc4_6_vf_data
-(133 MHz). Would the ICTT coalescing thresholds then be 2.5x longer than
-requested? Would enetc_get_phc_index_by_pdev() also look for the timer at
-PCI_DEVFN(24, 0) instead of PCI_DEVFN(0, 1)?
-
-The fallback comes from commit 72037f953a34 ("net: enetc: add VF-PF
-messaging support for IP minor revision query"). Before this patch it was
-the only way an i.MX952 VF could probe at all.
-
-A VF can't tell v4.6 from v4.1 without the PF's answer, since
-pdev->revision only carries the major version. Fixing this would probably
-mean changing the fallback design rather than this patch.
-
->  };
->  
->  int enetc_get_driver_data(struct enetc_si *si)
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/freescale/enetc/enetc_hw.h b/drivers/net/ethernet/freescale/enetc/enetc_hw.h
-> index 8e6a9d366d404..38c4ae69009e0 100644
-> --- a/drivers/net/ethernet/freescale/enetc/enetc_hw.h
-> +++ b/drivers/net/ethernet/freescale/enetc/enetc_hw.h
-
-[ ... ]
-
-> @@ -1049,6 +1050,7 @@ struct enetc_cbd {
->  	u8 status_flags;
->  };
->  
-> +#define ENETC_CLK_133M		133333333ULL
-
-[Severity: Medium]
-Do the coalescing values survive a get/set round trip with this clock?
-ENETC_CLK_133M is not a whole number of MHz, and both conversion helpers
-truncate:
-
-static inline u32 enetc_cycles_to_usecs(u32 cycles, u64 clk_freq)
-{
-	return (u32)div_u64(cycles * 1000000ULL, clk_freq);
-}
-
-static inline u32 enetc_usecs_to_cycles(u32 usecs, u64 clk_freq)
-{
-	return (u32)div_u64(usecs * clk_freq, 1000000ULL);
-}
-
-gcd(133333333, 1000000) is 1, so usecs * clk_freq / 1000000 is never an
-integer for 1 <= usecs < 1000000. Converting back therefore always gives
-usecs - 1.
-
-For the default TX coalescing, enetc_init_si_rings_params() does:
-
-	priv->tx_ictt = enetc_usecs_to_cycles(600, priv->sysclk_freq);
-
-That gives 79999 cycles, and enetc_get_coalesce() then reports 599 us. Any
-value set with "ethtool -C <dev> tx-usecs N" also reads back as N - 1.
-
-__ethnl_set_coalesce() calls get_coalesce() first and then passes the whole
-struct to set_coalesce(). So if only rx-usecs is changed,
-enetc_set_coalesce() sees tx_coalesce_usecs = 599 and computes
-tx_ictt = 79866, which reaches this check:
-
-	changed = (ic_mode != priv->ic_mode) || (priv->tx_ictt != tx_ictt);
-
-Wouldn't changed be true here? That would restart a running interface
-through enetc_stop()/enetc_start() and store a TX threshold that is 1 us
-lower on every call. A manually set rx_ictt would drift the same way.
-
-The existing 333/400/500 MHz constants are whole MHz and convert exactly.
-Would using 133000000 fix this? Rounding in enetc_cycles_to_usecs() (for
-example with DIV_ROUND_CLOSEST or DIV_ROUND_UP) should also work.
-
->  #define ENETC_CLK_333M		333000000ULL
->  #define ENETC_CLK_400M		400000000ULL
->  #define ENETC_CLK_500M		500000000ULL
-
+diff --git a/drivers/rtc/rtc-s32g.c b/drivers/rtc/rtc-s32g.c
+index a8a67d496eae..6c6cc04dc019 100644
+--- a/drivers/rtc/rtc-s32g.c
++++ b/drivers/rtc/rtc-s32g.c
+@@ -284,7 +284,9 @@ static int s32g_rtc_probe(struct platform_device *pdev)
+ 	if (IS_ERR(priv->rtc_base))
+ 		return PTR_ERR(priv->rtc_base);
+ 
+-	device_init_wakeup(dev, true);
++	ret = devm_device_init_wakeup(dev);
++	if (ret)
++		return ret;
+ 
+ 	ret = rtc_clk_dts_setup(priv, dev);
+ 	if (ret)
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207092735.3028324-1-xiaoning.wang%40oss.nxp.com
+2.43.0
+
