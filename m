@@ -1,60 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903562;
-	b=kSNMKGJuJ+9FEqIK4zs+YQdF/sZ962zmnqfr8lYFMMpYCxGblMQaJLlnO+Ul3aNLiMml
-	 k2JDigGZhWzoLky8f1i2Pn53IWYRF5TRB5AS+T7CKuPim+lDrQcrQiLInRev901Hlsr4c
-	 OcDUyZHog/AylUBDgit0nB+AMVfZgIpe7dh5GG1D0fExvN2EECJ5o9v/ivY4ojlNfiKyi
-	 cTDfSxU/ekCSMBYbIHmipnRTaESQGYZrp+7BtjWMcmOqC+clDbN4mmAW0CfnvwEG4OfTp
-	 3JsbPkr79oNg6nTkDy0F4c6ndZDXVx86TyGGemrcN+Wko/5EXgrWfOgxxkH96FfLQPg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903562;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=ndXtJ4Cz0xg43D51pK95KRjr24tHrcpOeZgwKhsclqA=;
-	b=jZiwmAwwueR6syZuaBwGcU59pDsTQgwDYhr+ZypW+nBeqmLCSoMFhzXPN9TA/LGCI8mB
-	 P8RsE/8ZhzOefPlftYRHRNcQ6APiVk+6zj4tq47JQtGy/5W2V3sDGCuWneBhVStG+T6mI
-	 BNXXls2JGB4TuCVqTHR8xaJH9Kx2hrvLHWEeIImyTxPJTtXm8yLZj52x8EKAXjmR+lj1+
-	 oA2N9YfnQ8N9eXfRyKBEEvDdQhoVNS1xXXgc4fCGFX543MizcmLqWEqydr851lWG8A6Yv
-	 aXLCfHRsWO+pgCu9crnm5xMtLA5sLoGrZJbKW1NU23FzWdZALS5fV354IEAGi8tnX5Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qmfo05XR;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796903820;
+	b=EQFKX9DPjqI32evbQ3I4skA4heVzr3axepZjMy+ohRvp+5OCjXMsvIssRRlGjobQlSHJ
+	 dIMg07x5Bzn0wDUgAQ/HwxIkMrsG21uqYHC0nv/dhxZz7H+HeXSAaeu1f36AK9OGBkeit
+	 Yjk4ZmkAxKRUkCzi3qBCCrjt78OHg6zPV7WRGwobbT28noBjzWm/PfsarLGibM+HFLPlH
+	 u5H+S3+TspOS60pJPP5r+PyxRigCH/xXUgwanUYLtfkwYojN5CwVXC5fyKjDQQTP0Z5U4
+	 Mt92wynR4uSIQKxdFP2TEeIm3LrtdwN3wpKFyoIKJQniYYa0x9R52CEkr0UrwqJ6Q9g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903820;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=67uJ/ZAQdunvWc9OqipGFGklWqu3y+4nTgEl79Q+3S8=;
+	b=yLwINaYUXTj4L40GDygUmDW1Jm5FZLC9VmgujCOouZcxGL5IJ3XUfCEX2zgALlg1o8yc
+	 me5CRj85pMwlF1JLnIx0zQvqTbRgJofZroUH7Uhso3CH66WVmmVOH3B3Sa85QRsgg7xDA
+	 C09leB48s6kZFR45TnQycDkAeeMlRX/GAkmX1sWDKSSt2rAl1CmHo3wlSPn1PDVRKcwlb
+	 6TM2IwUXbXTxgl1JFIM7aa0ChgT7QcZma7QlwdzsHh3SkLTQHpgXMzt/uyzruYyIotJI3
+	 Gd43jFt+oA/PmHUCDa9vKzZaBr5vjcbqtoZOOXUIrnbW575+ydlXUfW7cch4vy+21yA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c0GnMuBH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F14B9606A31D;
-	Thu, 10 Dec 2026 11:52:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC2F6606A689;
+	Thu, 10 Dec 2026 11:57:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qmfo05XR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D21271F0092B;
-	Thu, 10 Dec 2026 11:52:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c0GnMuBH
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796903820;
+	b=2woHNXbv6XMvM5cdbeUfC93GAdJ4e3LUrXq3CAWKOpyCfguRC/PinvDbGSaCW+221SmE
+	 nmUqGQI74KfN61XrNkjFkLT6n9ZK4fcfdUC9Bjj8/2cK3mZTGSvfLhvPbdUcVLkMm793a
+	 ENyUf8oif/RIWSKnvfOPgrSB+LfSJnwkwOzrcMts3sdnEa/ERocpQNiuvFxtYNOlb5ndp
+	 hNKYCF9VlcieNHoA1NwYVvfWxiuLeAF6NXGRTMpFdKjv/miAqCpg84yGjIyFfCQ++u/eM
+	 XTfTBQ7/KBwvecg7LXe6+PIiGeJq0nTHCzugxDOZs0R/x5KMxFqrSCRJ7yA5ITI/uIg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796903820;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=67uJ/ZAQdunvWc9OqipGFGklWqu3y+4nTgEl79Q+3S8=;
+	b=bkiFFSlkmOu7iZ0XQosi2sL/Qz+dpdOg3ZbzKUqD3zMnmz022gVOxUkK/ECg+LdgDXn5
+	 hskMdfS62CWFwltvlhV4cRY9artnai6AsJCeHLv6zC616H2uY10h4dNuxqc4HQBK8Wxvb
+	 m3cXyIeWlvCj7qlke++lnnp7PRhhjMcm+EFnzPNncKJ+aTmOoDcU7o1aeA03d22MxuouM
+	 NhfQYvKif4DpR43A1ZcyC4E1mAtoonAO6MgNl+0+saRMWBzNwJSrU2D/dN0yJzzZw6HKZ
+	 P/BCcSjWKgQPaAZ7hwDRsBrVQyzrXRuSGnV3oBBFQ+ExvkKUtUVbqSs2HwPfa7/x75Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6E6191F00A15;
+	Thu, 10 Dec 2026 11:56:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796903561;
-	bh=ndXtJ4Cz0xg43D51pK95KRjr24tHrcpOeZgwKhsclqA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Qmfo05XRQ6AxJ9M2KA6PnMzBM4XcsnneU9SGqFqdWI/Psey3cxkgpvkKGFkaW/oN7
-	 xMdYwzLwCR5mmKm6j8JhLxkDUqpyEvQEUza8GaaYv+J5e0MotIUq9VnsacmmJ0K6rV
-	 I/jC3ArAEOmN/YYnUXYjmScFw6Gi34JaQsfYNjthrmjR/bAaSHUOEoOk4RG27fzqNa
-	 IhSjjdGq5p8N6Z5+pG2UId+llhkL7tq31+6svM0aP4Lzatwc+CYZBqyGKkpWTMwkmZ
-	 e8VnjFyTstCus00HKQ4PptBWdZhDvakYsQN0eFf0HY3MDarPefzurE4Geh8jw2N1ra
-	 kD7Pltfv4ilBQ==
-Subject: Re: [PATCH net v2 2/3] net: fec: ptp: guard PTP register accesses
- when PTP clock is disabled
-From: netdev-bot+sashiko@kernel.org
-To: shunsheng1218@gmail.com
-Cc: wei.fang@nxp.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, frank.li@nxp.com,
- shenwei.wang@nxp.com, richardcochran@gmail.com, imx@lists.linux.dev,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 10 Dec 2026 11:52:40 +0000
-Message-ID: <179690356036.3148.13891591782729937713@kernel.org>
-In-Reply-To: <20261207114906.2893788-3-shunsheng1218@gmail.com>
-References: <20261207114906.2893788-3-shunsheng1218@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796903820;
+	bh=67uJ/ZAQdunvWc9OqipGFGklWqu3y+4nTgEl79Q+3S8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=c0GnMuBHij2iuHw8iSH8z3d8483X7PRAOMrYBPeaWA/G5dwi2SfXDIOqbUjGCcOXF
+	 wb5n1N+DR/1JYNcMvXRYExjKlCWk6ompLBs1io53i5tF51Y7pxLWLGWc0YrI0wNTiJ
+	 ATuZixEfpmSjipqMXoCb3g5CFVAd1eYPwwljwg5xa05ZY5StNXXeLID4OdvcmC86ZO
+	 JQDZAJBPYYvyFbrVmACWLm1XOR5RPb5XDJLwLk3b9bbHhbLXAKzU0z4TbBn4TElHto
+	 6pqERDH5/V53wlIRrlCGnckhF9DUWtnAozDiy+5cbvGIS0uYkoXnQcZpqXC9chNvTf
+	 yCKeeCGIWd2eQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C197451FCA;
+	Thu, 10 Dec 2026 11:56:58 +0000 (UTC)
+From: Ghennadi Procopciuc via B4 Relay <devnull+ghennadi.procopciuc.oss.nxp.com@kernel.org>
+Subject: [PATCH v2 0/7] irqchip: Add NXP S32N79 MRU MSI controller
+Date: Thu, 10 Dec 2026 13:56:44 +0200
+Message-Id: <20261210-b4-s32n79-mru-msi-v2-0-1a6a67d990c8@oss.nxp.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -64,290 +83,156 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAHyTGmsC/22Nyw6DIBBFf8Ww7higFktX/Y/GheBQaSIYRo2N8
+ d/rY9vlSc49d2GEySOxR7awhJMnH8MG8pIx29bhjeCbjZnkUgkhFZgC6CpDqaFLI3TkoUB1M9z
+ Z0uk723Z9Qufno/mqTqbRfNAOe2g3Wk9DTN/jdBK7d/YlL/70JwEcUCmnDW9cXepnJMrD3Oc2d
+ qxa1/UHA/Ya8sYAAAA=
+X-Change-ID: 20261126-b4-s32n79-mru-msi-4e65b0fc7f98
+To: Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+ Jassi Brar <jassisinghbrar@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
+ Rob Herring <robh@kernel.org>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>
+Cc: echanude@redhat.com, aruizrui@redhat.com, Radu Rendec <radu@rendec.net>, 
+ ghennadi.procopciuc@oss.nxp.com, clizzi@redhat.com, 
+ NXP S32 Linux Team <s32@nxp.com>, linux-kernel@vger.kernel.org, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, linux-arm-kernel@lists.infradead.org, 
+ eballetb@redhat.com, devicetree@vger.kernel.org, imx@lists.linux.dev
+X-Mailer: b4 0.15.1
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796903817; l=6283;
+ i=ghennadi.procopciuc@oss.nxp.com; s=20261113; h=from:subject:message-id;
+ bh=5Lom7QjknomEAQelyZ6oH31P+v9HxIzGAAmNDbrLQXw=;
+ b=ne0v4SvImpJ5B1s3BpyAtX0QW1OpEVBCBmgd3N1Vv/ZMkF1sPfYwvUnxu6+8gC/vI2dMXe3dM
+ nVmqT4tgsD2DQV6wj//2CdkiAwmwHdprckxFCnKh3wSEs28VNUFjFeE
+X-Developer-Key: i=ghennadi.procopciuc@oss.nxp.com; a=ed25519;
+ pk=hNLk4ZpONFOVJg3NdDWRU2LtaL+HBg4W2I1KU0+XBmo=
+X-Endpoint-Received: by B4 Relay for
+ ghennadi.procopciuc@oss.nxp.com/20261113 with auth_id=1509
+X-Original-From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+Reply-To: ghennadi.procopciuc@oss.nxp.com
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+On S32N79, a hardware erratum prevents the MSI and MSI-X writes of the
+integrated NETC endpoints from being translated by the GIC ITS, so their
+interrupts never fire. The PCIe controllers of the SoC are not affected
+and keep using the ITS.
 
-Critical: 0 · High: 0 · Medium: 3 (2) · Low: 1
+This series uses the Message Receive Unit (MRU) blocks as the MSI
+controller for the NETC endpoints instead. An MRU instance has three
+channels, each with its own 64 KiB mailbox page. A write to the first
+mailbox of a channel raises the channel interrupt, and the channel
+interrupts of an instance are ORed into one GIC SPI.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+The MRU instances used for this are the children of one MSI controller
+node, and they use the compatible of the MRU binding. The compatible
+describes the MRU hardware, and the parent node defines its use as an
+MSI frame. The instances have to sit under one MSI domain, so that the
+vectors of a PCI function are spread over several SPIs.
 
-- [Medium] This patch has Cc: stable@vger.kernel.org and five Fixes:
-  tags.
-- [Medium] fec_ptp_pps_disable() now returns before
-  hrtimer_cancel(&fep->perout_timer): it returns -EOPNOTSUPP when…
-- [Medium] When !fep->ptp_clk_on, fec_pps_interrupt() now returns
-  IRQ_NONE immediately (lines 730-734) and never acknowledges…
-- [Low] Besides the clock-gating guards named in the subject, the patch
-  makes an unrelated functional change: fec_ptp_pps_disable() now…
+The driver creates one MSI parent domain over all the instances:
 
-Pre-existing issues:
-- [Medium] At this commit, fec_ptp_enable() sets fep->reload_period =
-  PPS_OUPUT_RELOAD_PERIOD (line 565) for every PTP_CLK_REQ_PPS request,…
-- [Medium] This problem wasn't introduced by this patch, but: PEROUT
-  programming in fec_ptp_pps_perout() only re-checks ptp_clk_on under…
+ - Each vector gets a channel of its own, so PCI functions that are
+   isolated by the IOMMU cannot write to each other's mailboxes.
+ - The channels of all the instances are handed out channel index first,
+   so consecutive vectors land on different MRUs and different SPIs.
+ - When the endpoint sits behind an IOMMU, the mailbox page is mapped
+   with iommu_dma_prepare_msi(). That helper is not exported, so the
+   driver can only be built in.
 
---
+Patch 1 is meant for the mailbox tree, patches 2-4 for the irqchip tree
+and patches 5-7 for the i.MX/S32 DT tree. Patch 2 references the schema
+of patch 1. Patches 1-6 apply on mainline as they are.
 
-net: fec: ptp: guard PTP register accesses when PTP clock is disabled
+Patch 7 depends on commit 821b90b0e9cb ("arm64: dts: s32n79: add NETC
+IEP18 ECAM node for ENETC PPM ports"), which is only in net-next for now.
+The series is based on net-next/main for that reason. Patch 7 can only be
+applied to the i.MX/S32 DT tree once that commit has reached mainline.
 
-This patch adds checks of fep->ptp_clk_on, taken under fep->tmreg_lock, to
-fec_ptp_adjfine(), fec_ptp_enable_pps(), fec_ptp_pps_perout(),
-fec_ptp_pps_disable() and fec_pps_interrupt(). The goal is to avoid PTP
-register access while the PTP clock is gated. It also makes
-fec_ptp_pps_disable() return -EBUSY while PPS is running, and
-fec_ptp_enable() now propagates that return value.
+To: NXP S32 Linux Team <s32@nxp.com>
+To: Thomas Gleixner <tglx@kernel.org>
+To: Radu Rendec <radu@rendec.net>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Frank Li <Frank.Li@nxp.com>
+To: Sascha Hauer <s.hauer@pengutronix.de>
+To: Pengutronix Kernel Team <kernel@pengutronix.de>
+To: Fabio Estevam <festevam@gmail.com>
+To: Jassi Brar <jassisinghbrar@gmail.com>
+Cc: imx@lists.linux.dev
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org
+Cc: devicetree@vger.kernel.org
 
-Link: https://lore.kernel.org/all/AS4PR04MB9338FA575C86EB22B071D85588572@AS4PR04MB9338.eurprd04.prod.outlook.com/
+Signed-off-by: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+---
+Changes in v2:
+- dt-bindings: add the binding of the MRU itself, nxp,s32n79-mru, as
+  patch 1. The MSI binding refers to it for its child nodes.
+- dt-bindings: describe one MRU instance per child node of the MSI
+  controller node, with its own reg, interrupt and clock, instead of the
+  reg and interrupts arrays. (Sashiko)
+- dt-bindings: put the example properties in the usual order. (Sashiko)
+- irqchip: parse the MRU child nodes and enable their clocks. All the
+  instances still form one MSI parent domain, with one vector per
+  channel, handed out channel index first.
+- irqchip: mask a vector by clearing the interrupt enable of its channel,
+  with MSI_FLAG_PCI_MSI_MASK_PARENT. A message that comes in while the
+  vector is masked stays pending. The mailbox is enabled when the vector
+  is allocated and disabled when it is freed. This replaces the empty ack
+  and the enable of the channel at allocation. (Thomas, Sashiko)
+- irqchip: reset the channels at probe.
+- irqchip: ack a vector by clearing its mailbox status, from
+  irq_pre_redirect() on SMP and from irq_ack() otherwise. (Thomas)
+- irqchip: clear the mailbox status when a vector is freed, so the next
+  user does not see a stale message. (Sashiko)
+- irqchip: a channel without a vector has its mailbox and its interrupt
+  disabled, so it cannot store a message or raise the SPI. The handler
+  only dispatches channels with an unmasked vector, and the message for
+  a channel without a vector is gone. (Thomas, Sashiko)
+- irqchip: read back the status once after the dispatch, so the clears
+  reach the MRU before the SPI is deactivated. (Sashiko)
+- irqchip: set IRQCHIP_AFFINITY_PRE_STARTUP, so the redirection target
+  is known before a vector is unmasked. (Sashiko)
+- irqchip: spread the SPI affinity only on SMP. (Sashiko)
+- irqchip: tip style for the structs. (Thomas)
+- irqchip: use devm_kzalloc_flex() and add the blank line after the
+  header comment. (Frank)
+- irqchip: guard_chained_irq() is not in the base of this series, so the
+  handler still uses chained_irq_enter() and chained_irq_exit(). It can
+  be converted once the guard is merged. (Thomas)
+- MAINTAINERS: add the MRU binding.
+- dts: rename aps-bus to bus@40a00000. (Sashiko)
+- dts: describe the eight MRU instances as children of the MSI
+  controller node, each with its clock.
+- Link to v1: https://patch.msgid.link/20261204-b4-s32n79-mru-msi-v1-0-e66f9b0dfa79@oss.nxp.com
 
-> Cc: stable@vger.kernel.org
+---
+Ghennadi Procopciuc (7):
+      dt-bindings: mailbox: Add NXP S32N79 MRU
+      dt-bindings: interrupt-controller: Add NXP S32N79 MRU MSI controller
+      irqchip: Add NXP S32N79 MRU MSI controller driver
+      MAINTAINERS: Add entry for NXP S32N79 MRU MSI controller driver
+      arm64: dts: s32n79: add the MRU MSI controller
+      arm64: dts: s32n79-rdb: enable the MRU MSI controller
+      arm64: dts: s32n79: route the NETC IEP18 MSIs to the MRU
 
-[Severity: Medium]
-Will stable trees pick up the prerequisite patch "net: fec: ptp: replace
-ptp_clk_mutex with tmreg_lock" along with this one?
+ .../interrupt-controller/nxp,s32n79-mru-msi.yaml   | 103 +++++
+ .../bindings/mailbox/nxp,s32n79-mru.yaml           |  70 +++
+ MAINTAINERS                                        |  10 +
+ arch/arm64/boot/dts/freescale/s32n79-rdb.dts       |  36 ++
+ arch/arm64/boot/dts/freescale/s32n79.dtsi          |  99 ++++-
+ drivers/irqchip/Kconfig                            |  21 +
+ drivers/irqchip/Makefile                           |   1 +
+ drivers/irqchip/irq-mru-msi.c                      | 484 +++++++++++++++++++++
+ 8 files changed, 823 insertions(+), 1 deletion(-)
+---
+base-commit: 5f049e811762d6784392d9984ce910257224824b
+change-id: 20261126-b4-s32n79-mru-msi-4e65b0fc7f98
 
-The prerequisite has neither Cc: stable nor a Fixes: tag. The dependency is
-only recorded in the note below the --- line, and git drops that note.
+Best regards,
+--  
+Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
 
-None of the hunks here touch code that the prerequisite changes. So this
-patch applies and builds cleanly on a stable tree without it.
 
-In such a tree, fec_enet_clk_enable() still gates clk_ptp under
-ptp_clk_mutex, and only clears ptp_clk_on after that. The new checks in
-fec_pps_interrupt() and in the hrtimer path of fec_ptp_pps_perout() are
-taken under tmreg_lock, so they don't serialize with that writer. They can
-still see ptp_clk_on == true after the PTP clock has been gated.
-
-Could the prerequisite get Cc: stable as well, or could this patch's
-Cc: stable line carry a "# depends on" annotation?
-
-> diff --git a/drivers/net/ethernet/freescale/fec_ptp.c b/drivers/net/ethernet/freescale/fec_ptp.c
-> index 860f4b6955229..5b5a22804b2e2 100644
-> --- a/drivers/net/ethernet/freescale/fec_ptp.c
-> +++ b/drivers/net/ethernet/freescale/fec_ptp.c
-> @@ -128,6 +128,11 @@ static int fec_ptp_enable_pps(struct fec_enet_private *fep, uint enable)
->  
->  	spin_lock_irqsave(&fep->tmreg_lock, flags);
->  
-> +	if (!fep->ptp_clk_on) {
-> +		spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> +		return -EOPNOTSUPP;
-> +	}
-> +
->  	if (fep->perout_enable) {
->  		spin_unlock_irqrestore(&fep->tmreg_lock, flags);
->  		dev_err(&fep->pdev->dev, "PEROUT is running");
-
-[Severity: Medium]
-This is a pre-existing issue, and this patch adds another way for a PPS
-request to be rejected. fec_ptp_enable() overwrites reload_period before it
-calls this function, without holding tmreg_lock and before any of the
-checks:
-
-drivers/net/ethernet/freescale/fec_ptp.c:fec_ptp_enable() {
-	if (rq->type == PTP_CLK_REQ_PPS) {
-		fep->reload_period = PPS_OUPUT_RELOAD_PERIOD;
-
-		ret = fec_ptp_enable_pps(fep, on);
-    ...
-}
-
-Can a rejected PPS request still change the half-period of a running
-PEROUT to 1s? That covers the perout_enable case and, now, the
-!ptp_clk_on case. fec_pps_interrupt() uses fep->reload_period to compute
-next_counter.
-
-This looks like it is fixed later in the same series by "net: fec: ptp: do
-not overwrite reload_period when PEROUT is active". That patch moves the
-assignment into the enable branch of fec_ptp_enable_pps(), under tmreg_lock
-and after the checks.
-
-[ ... ]
-
-> @@ -499,9 +514,28 @@ static int fec_ptp_pps_disable(struct fec_enet_private *fep, uint channel)
->  {
->  	unsigned long flags;
->  
-> +	spin_lock_irqsave(&fep->tmreg_lock, flags);
-> +	if (!fep->ptp_clk_on) {
-> +		spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> +		return -EOPNOTSUPP;
-> +	}
-> +	if (fep->pps_enable) {
-> +		spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> +		return -EBUSY;
-> +	}
-> +	spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> +
->  	hrtimer_cancel(&fep->perout_timer);
-
-[Severity: Medium]
-With these early returns, a PEROUT disable no longer cancels a pending
-perout_timer. Could a PEROUT that the user disabled still start later?
-
-fec_ptp_enable() (PEROUT on, start more than FEC_PTP_MAX_NSEC_COUNTER away)
-    fep->perout_enable = true;
-    hrtimer_start(&fep->perout_timer, timeout, HRTIMER_MODE_REL);
-
-ifdown
-fec_enet_close()->fec_enet_clk_enable(ndev, false)
-    fep->ptp_clk_on = false;     /* perout_timer is left pending */
-
-PEROUT disable request
-fec_ptp_enable()->fec_ptp_pps_disable()
-    !fep->ptp_clk_on -> return -EOPNOTSUPP, timer not cancelled
-
-ifup
-    fep->ptp_clk_on = true;
-
-timer fires
-fec_ptp_pps_perout_handler()->fec_ptp_pps_perout()
-    passes the ptp_clk_on check, writes FEC_TCCR, FEC_ATIME_CTRL, FEC_TCSR
-
-While the timer is still pending, the compare channel has not been armed
-yet. The disable could therefore be completed in software with no MMIO.
-
-Would it work to always call hrtimer_cancel(), and skip only the FEC_TCSR
-write when the clock is off?
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but the -EBUSY return placed
-before hrtimer_cancel() interacts with an existing race on the shared
-channel.
-
-fec_ptp_enable() sets perout_enable and then drops tmreg_lock before it
-calls hrtimer_start() or fec_ptp_pps_perout(). The sysfs period_store() and
-pps_enable_store() handlers call ops->enable() without ptp->pincfg_mux. They
-can run concurrently with each other and with the ioctl path.
-
-One possible interleaving:
-
-thread A (sysfs PEROUT enable)
-fec_ptp_enable()
-    fep->perout_enable = true;
-    spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-
-thread B (ioctl PEROUT disable)
-fec_ptp_pps_disable()
-    hrtimer_cancel() finds nothing pending
-    fep->perout_enable = false;
-    writel(0, fep->hwp + FEC_TCSR(channel));
-
-thread C (PPS enable)
-fec_ptp_enable_pps(fep, 1) succeeds
-
-thread A
-    hrtimer_start(&fep->perout_timer, timeout, HRTIMER_MODE_REL);
-
->From then on, every PEROUT disable returns -EBUSY before it reaches
-hrtimer_cancel(). fec_ptp_pps_perout() only re-checks ptp_clk_on, not
-perout_enable or pps_enable.
-
-When the stray timer fires, can it switch the running PPS channel into
-toggle mode?
-
-The notes below the --- line already list pre-existing PEROUT enable/disable
-races as out of scope. It's mentioned here because the new -EBUSY placement
-removes the only way to cancel the stray timer while PPS is running.
-
-[ ... ]
-
-> @@ -615,7 +649,7 @@ static int fec_ptp_enable(struct ptp_clock_info *ptp,
->  				return fec_ptp_pps_perout(fep);
->  			}
->  		} else {
-> -			fec_ptp_pps_disable(fep, fep->pps_channel);
-> +			return fec_ptp_pps_disable(fep, fep->pps_channel);
->  		}
-
-[Severity: Low]
-This isn't a bug, but two things are a separate fix for the shared-channel
-issue from c0a1f3d7e128, and the subject line doesn't mention them:
-
-  - fec_ptp_pps_disable() now returns -EBUSY while PPS is running.
-  - fec_ptp_enable() now passes that error back to userspace.
-
-A PEROUT disable request (ioctl with a zero period, or the sysfs period
-file) that used to return 0 now returns -EBUSY whenever PPS is on.
-
-Could this go in its own patch, so it can be picked for stable or reverted
-separately from the clock-gating guards?
-
-> @@ -687,9 +721,17 @@ static irqreturn_t fec_pps_interrupt(int irq, void *dev_id)
->  {
->  	struct net_device *ndev = dev_id;
->  	struct fec_enet_private *fep = netdev_priv(ndev);
-> -	u32 val;
->  	u8 channel = fep->pps_channel;
->  	struct ptp_clock_event event;
-> +	unsigned long flags;
-> +	bool pps_enable;
-> +	u32 val;
-> +
-> +	spin_lock_irqsave(&fep->tmreg_lock, flags);
-> +	if (!fep->ptp_clk_on) {
-> +		spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> +		return IRQ_NONE;
-> +	}
-
-[Severity: Medium]
-If FEC_TCSR[TF] is latched while ptp_clk_on is false, nothing acknowledges
-it. Can this become an interrupt storm on a level-triggered line?
-
-On close and suspend, fec_stop() calls fec_ptp_restore_state(). That
-re-arms PPS with TIE set just before the clocks are gated:
-
-drivers/net/ethernet/freescale/fec_ptp.c:fec_ptp_restore_state() {
-    ...
-	if (fep->ptp_saved_state.pps_enable) {
-		/* Re-enable PPS */
-		fec_ptp_enable_pps(fep, 1);
-	}
-}
-
-On multi-queue parts, an armed PEROUT channel also survives
-fec_ctrl_reset().
-
-fec_enet_clk_enable(ndev, false) then clears the flag before it stops the
-clock. It doesn't mask TIE or call disable_irq()/synchronize_irq():
-
-drivers/net/ethernet/freescale/fec_main.c:fec_enet_clk_enable() {
-    ...
-		if (fep->clk_ptp) {
-			spin_lock_irqsave(&fep->tmreg_lock, flags);
-			fep->ptp_clk_on = false;
-			spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-
-			clk_disable_unprepare(fep->clk_ptp);
-		}
-    ...
-}
-
-Two cases leave TF set with no way for this handler to clear it:
-
-  - a compare event fires in that window;
-  - the handler runs late, after the flag is cleared. One example is a
-    forced-threaded handler on PREEMPT_RT that blocks on tmreg_lock.
-
-On i.MX8MQ the PPS interrupt is IRQ_TYPE_LEVEL_HIGH. fec_ptp_init()
-requests it non-shared, with flags 0.
-
-Would the spurious IRQ detector then report "nobody cared" and disable the
-line? PPS and PEROUT would stay dead after the next ifup.
-
-Before this patch, a handler running in that window would still have acked
-TF. Would masking the channel interrupt, or disabling the IRQ, before
-gating the clock avoid this?
-
->  
->  	val = readl(fep->hwp + FEC_TCSR(channel));
->  	if (val & FEC_T_TF_MASK) {
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207114906.2893788-1-shunsheng1218%40gmail.com
