@@ -1,97 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921947;
-	b=eF5IV+NS6vwhlPHd4wmAP8mGQrKv/nj8KFwoUHUvrJZFu7UEZTLHszJDdLijbrPROv56
-	 tMGV6Ow/16La6tpB74pGIu99E2+mW5s0zBlyqJdHtPSqnfJghTTs0lcBkwdKTlHDuxx5s
-	 R+iCnTbsdWPV9IpkMk14Wk5IBHwxguTqT+xVA/H+QEmYsvLM6MtYzDqEkAMCB69t0qzCf
-	 Zcg9NM8N/SAJKpYe6lREDNjxDTEt/At6TszG3e/pcBMUp8VcYqiZMb0sv0ReheTewoCOi
-	 Vg8H8YG+n2tWAbC+mL4O9yTp0gEVnfuZyxlapvqHqV0rvzfBC9ZCayNQ2SqKPKctIiw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921947;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=Ih6EZxIlf8l1vVyOXbEXk+2hHyRo8ieBp/wP7O4cUgk=;
-	b=EO1j3Lz1GERMatNlKVKW2GQ/Qy5HaiwQXbObyXL69LNtA1ZI0vPoNUO/AZIZSPuBJ/Yl
-	 hY0EPgYsTgMnTYajsIcCDAEmyTbpEZkvRL4730iC/s/dncQkLuS6Syd6HW6Fz/TXshYhS
-	 bky9fSEVo7ty74m3zx5z7/0ABruHzr45FgPrN5+IxK/pvpnqRzk78JJ7VPDJ1MBOF5C34
-	 sEZ8RURuATFEYAyK5d2IeBelSf1AFcF6HaUGpg5D+NO9KydNNo1lwHIfcSSxmO2DQsR2h
-	 TBgE0/4tunGYzNhNmm57ZbFQNQ2+cWFA69RuQSnxuVIKYlWcE6oAtpbETmM20mkmSJA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uOkILcHE;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796925620;
+	b=4BK3ngDeuXz9LNIFzrvYCqUs6ZK38UiuX5jAxi6XQryro48fbll72i1ZIP2aD970mJJO
+	 NSlRfKbLdM3FJmI9CQW//7polQU84T+3Lv7k5O92aWzi+OAI+MzawLi316owX9s1+bFKM
+	 aie2EG1p1LVV/NA+n8wNrXq1WeSggCBi41K6Tx6PqOc+PlynJ2zWj7LtRisUJwSAxHhaw
+	 1/O94oMWAt+O7k1GzvsdHfcMy9PvoU8eGazr/ULQKqQODFX7kOEoQG/WqTxBWCHfOolLQ
+	 M8pPbyNIX14OQiGBYrzewnwCPThULkToeGh1511EbHSzAU4wdNtLdDjOQGQVWa//NbQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925620;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=bsT56CJCAq5x1o3mCJjHm6qRtIO5Qx2KcVmKKYGi28Y=;
+	b=IU9EVEYPAQni0F7ZjuUP87OsSghABmX1OXQjeYZLTn+cQCArLSzf612kiJZmkQSNq6Ui
+	 MrxzfMncEoVQ4V8GhdIqTNbBhkILsSTJ0IKsfDPJFqDy7D+yCQAvihbGuq/P9fC9Fp0Ok
+	 erZYIFZsFRbO9XEj5RTxpJphyadInjaOyNsT3ZyJNhb1+NTk8N7OXZSHIMleavy8TCL/7
+	 HFAcrKlZap1xzA8KEV/K1lvqR0RwB+5dR4LJr2TDUC2Qr3L9DsoC2CbBu5583xiU0RdGc
+	 TqTiG4f4wW9rzUjhXBKx/7oVErlaDzyLqRO77N4NsKCK+AVQbY7daTiKwNRbmmMkqOg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=C9rTi16e;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BXyCNQHm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7DEC606A680
-	for <imx@lists.linux.dev>; Thu, 10 Dec 2026 16:59:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7DEC606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29176606A31A
+	for <imx@lists.linux.dev>; Thu, 10 Dec 2026 18:00:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29176606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uOkILcHE
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so799700f8f.3
-        for <imx@lists.linux.dev>; Thu, 10 Dec 2026 08:59:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=C9rTi16e;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BXyCNQHm
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BADUeDQ2509808
+	for <imx@lists.linux.dev>; Thu, 10 Dec 2026 18:00:19 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	bsT56CJCAq5x1o3mCJjHm6qRtIO5Qx2KcVmKKYGi28Y=; b=C9rTi16eBPfU7j7c
+	L4em95VemySCiRA0OUR50TFpKax7jzkwzeKvijz3t1hMBp29A4bQ/FkqGsAdlOT3
+	YmaH/Za/+8UuL3Uh6sJC15juEKAjVgAH1+zdTCBNJL1am7u4i/OizUreMPSoTekr
+	6i9XIFbyc4fF71Dbl4/VB//oWCZVhfU87WGyVeYQP+zUmXEJGPx1I1ecAZV/BYJo
+	QOqB97hwSJQ58mhH4HBrmhZRgb3a0pD2/CR3bTeugH0qJ25TFMysD0ogU7u5tZIu
+	4uvUgtm+xC9Cq2+wJIuDod0bwk1hJTgVQ5LOb0q/UStQ0vi7iwcZlJAEhBI8OFvq
+	uXqqLw==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfw1ehf2y-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <imx@lists.linux.dev>; Thu, 10 Dec 2026 18:00:18 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b42c3dba96so55917a91.1
+        for <imx@lists.linux.dev>; Thu, 10 Dec 2026 10:00:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796925617; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ifKoZFuEbFSYvZ6WuUb1/IEDvVEz5AJLofqMgPOqztBZ4+41rx+/f1hS0P1vYzKIAv
+         YywBbActr5IpFBr5IcG03ktVYKZ/BhMNlDcBlMYXS6i51RBzNlHDcpL6iHFm+JXvbnh8
+         rp46ssfsmYohGBRRAmJkm8WOISIbyLHbzjtvnCCrilZAoHUm4gFaHuPX9lQ3+pWZKdcb
+         4PU+AGlkWB25PQYBBXlXlFrIFMv55qBeEwxmfx3ijTnm+SkrVK5C+tYxKCn7QeQI+97Z
+         ZULb8lm/II8IIYq0Jb1rNZxi5IiNJ5EzxKgbDBtmeNMky0U4Ap73qQOqkni38VEk9shi
+         cOog==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=bsT56CJCAq5x1o3mCJjHm6qRtIO5Qx2KcVmKKYGi28Y=;
+        fh=xxsVZCsepw+rBf6svB+j4uxmR1gJF+0NJZ7Sbx2iZwE=;
+        b=Y/HFrpmJO3Uyy1JfAsQssDOWfl61dKF6/oMRRRKfnHpcAqN4tXLxDba0/y9zGrPLv7
+         q0MzhVqDx2Lyry9tfVK1Wl7MVS3GlbudETaIScIPhJiaxOBNes46zk86wMez2wxxR9AN
+         X029otMgOD4w6dO+F/WaU8ZYjl9yTYG5PxlYe9SqgjB9DEXBQWuNR73RH8WJ7vO0756N
+         3NoDyFfqq4nLA52JNdvpAzw6xlUyMXj4YNXawou+sKyNYtL7WhIJk+5+fN2tBVsY1RGL
+         1/l36CCbKuJ5CRMvaClOwI+NNxTQNg2pzAEL6XSOJLADTfJpbkmYdBGMa4BbxEDAg53p
+         mZdA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796921945; x=1797526745; darn=lists.linux.dev;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ih6EZxIlf8l1vVyOXbEXk+2hHyRo8ieBp/wP7O4cUgk=;
-        b=uOkILcHEh9A5qJF9eh8ScOFCdY9hed0UzmQKAPZqLCMMuwdmfEzpg6ZJVK6lgzfeUk
-         oorHONTI7jopzjuZzEd0yd7XZHYToqBxawa4tT5bRWaolicjJRfZPFX5+VHzuxo3KV43
-         1SddKK6hak+roYErY+dKkCyT5XA+FHPKcgH5u+JnbIDdPXzVdXegb8Qtm5CVrT3INomG
-         CmfixZPQ4ZBLExnUnSfzV2flMNuH/2KdfGngfyxg8J/uDtvn/wb3PwUWNlq6vC1vSAmy
-         7+OiwHG8+rv6O7MXNF1s1zytsXfcvy9noH5dYdAzCwR8BuGVsOSi+5bRvQhaZ27RxEj8
-         pGCw==
+        d=oss.qualcomm.com; s=google; t=1796925617; x=1797530417; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=bsT56CJCAq5x1o3mCJjHm6qRtIO5Qx2KcVmKKYGi28Y=;
+        b=BXyCNQHm9oTtgY57z9tKXhF9ckrA3yK9WbKkcZ8peEARTwATeY+fQBK9ik9dW1t9aX
+         yCcBFF8xBDJPe+aOoktFawgC/HphSEMP5cILtAbBaDpFaNWxruo7m8feyEBkC2EnZ4mb
+         djtY0RWK+pNV7BnFD1KThgmPCipE2qRpQ/gwuI6SiOTygdyhkF3Era2Q6n+ZknGNC6YV
+         MXqf6KndhifdaPAU0rkwWypTd+agOUqNuNaJPooxpfL6cBs63dI0GFBr+fXPcW3hFgFA
+         Wcc5g55HmvdtWUgvJIlSLI+GIqEwyhjirDvbglUM5gi7MVABahy6A58TGGUSt2wpgS/n
+         pZ1Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796921945; x=1797526745;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Ih6EZxIlf8l1vVyOXbEXk+2hHyRo8ieBp/wP7O4cUgk=;
-        b=mDmqcpX+jSSpVbT/vN9LS4V0c5nGQQoGjzPtBfJ/uOnTabYBFSNUcSPx42Y3hEdzqV
-         AMhYJCdYAxuhy80ttnEnKTsjEDdjyxugfsVvOvqAxSgN7TviWh7zJ2DmjWeM2oDV0ElF
-         W/blVU42w5DXIt5e9u87Y8XZcnLVGNz0gFhideTxdGSxMLA780fqoyT+DISh/90qx66c
-         mDgZ5iPBUNjevU2g3mJITR6YQMpzj74bNI2U1RRziP42ZSyjTVM3+UsRuneDo+JBODNL
-         5EKx3OmNlVsbVmM269FirdzPngiZMBneS/tlbGcgvxPnIMTxnZNqlRKVjhFxPQenVyi+
-         EWvg==
-X-Forwarded-Encrypted: i=1; AL+hErHf3e4MURHfLaW3gbmSSNM+dnK3PMabcrCPNMKZMZ4HzUULRp+o6X5f+SUtUehLZN5D0sg=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEddyaNXEANI71f9Yxbo7faoH/dD9fvFZuGdTPsqQVW0BY5TKq8
-	iMizcx7aDQwbb4KSVVOWK1CcyO5i0GFGpChe4KuCs/AndonwU79jSTlB
-X-Gm-Gg: AZFdTZdZxUAfxOHDRm1Rk4mz9+P1/BqAMVBs4y1OnQCmBsN9FeZ00vJ6Zek+ac51rOk
-	qN3hgW2JWVJ0LGa+Ojn7itKfaLkia7WlvTDpLzXWRFFolgNT8C5NYM71YatLFDjnn9Va+Oo5Ved
-	QnPyYXKrLJAcnppQwwOgnqJYHerV7d/LALmFJ1+/f3dgqX6TLJm1QqYXNSksG0DpHLosoPvrpZL
-	4dMSXLm+VEX47m1OvwnVqJe+TndzEh6ATIylJ7I5IHP08Vsf/IwWAgg31xwPNCFwiRIXZysfrBC
-	sRZqpvJlaTilZ5spR04zuq6uwR6kD9Vh8Uqx1qGJuRjKnyuS1VG9Ea/MTQS1lDrOCX+Nn5H4azR
-	RyP8P1x6+VuAOWFZdXrQRcEp1e/rX9GVXeOKGFMXNmeZER0s9/0sr7+hHgo/9erCesJHIup/Cow
-	8BNLXj3jzD5zu4G2ELjihti+5kZEtCGTXGuMFbcLkrvRjjCpnwByZmWyF7eoerFvkK+hIMb4D3V
-	p/oYNkx3LYc7Gbip4xQJg6HCqMp1jlAyFv62P2X+xl7IixPaIIL62qPzfaXOStmXSNbnUk/qgtJ
-	hbyGnZIeIOcBxwdw5tsC2v4hcy72eA+2vhTALvf1EFM7//4Or40JT8A1kOD+07VYApep3KQ6U5o
-	1btmQX66Iw/GwYRTBZa3qVviiTqj2
-X-Received: by 2002:a05:6000:993:b0:4df:5d59:5dc with SMTP id ffacd0b85a97d-4e04737d7f0mr11191037f8f.15.1796921944987;
-        Thu, 10 Dec 2026 08:59:04 -0800 (PST)
-Received: from ernest.hoecke-nb (248.201.173.83.static.wline.lns.sme.cust.swisscom.ch. [83.173.201.248])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e2b21aeeabsm2548938f8f.33.2026.12.10.08.59.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 08:59:04 -0800 (PST)
-Date: Thu, 10 Dec 2026 17:59:03 +0100
-From: Ernest Van Hoecke <ernestvanhoecke@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, 
-	conor+dt@kernel.org, Frank.Li@kernel.org
-Subject: Re: [PATCH v4 3/4] arm64: dts: imx8m{m,p}-verdin: Add shared OV5640
- overlays
-Message-ID: <crk5xrzrhez4hsbq7rig342drke5cwlf7iqewpk5tf5oak3li7@3m7hbsooglh5>
-References: <20261210-verdin-imx8mp-hmp-camera-ready-v4-0-cdd99c8793e2@toradex.com>
- <20261210-verdin-imx8mp-hmp-camera-ready-v4-3-cdd99c8793e2@toradex.com>
- <sashiko-outbox-261573@kernel.org>
+        d=1e100.net; s=20260707; t=1796925617; x=1797530417;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bsT56CJCAq5x1o3mCJjHm6qRtIO5Qx2KcVmKKYGi28Y=;
+        b=Rcyv9TAhJ4M5oPlESdmJM2ow1XuQMcpo3Nnag/1FNh/BdsHhvWfIEFdUBz2Z2Myync
+         FWMx4Ak3R+CZTR143P6W1iELcu1A3mv1pJUQP1ehgzFLN9YRV6APbY8M5jFJfmagTAdE
+         WVeIh314dpQ9QIftkRzaJ45E5xyzw7He1GGvxuB5JoZxi4ZSISlNMKw7xBC4BFiE3/KJ
+         xXHf2e2Ty6dC4SM9Xo5eXsQsiVKZl3bf60Q68/uYffA7/wfyOkPyFivsY38EuM3R3049
+         KmF8lCTQajLx+0Tax67QiU70uGcMEy9XIZkY9p3tb3/yn7Ss5uDVi5V5q4CWD99FcHEW
+         VGZQ==
+X-Forwarded-Encrypted: i=1; AL+hErHNP97nrxHPaY3bmhJuTrZ2/b2CyYQ5WLKFXjeVNn1VwSmFywmCGPB/9F43Zjv6LX7lKHg=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGsIxVT7F4UjNuTcVFRYniTiJ4W4ZPfXy2OBAy/35yg5Q75wKbg
+	MjeQdIPAJM0wBM1cJR6cCo5sLXzm/SZLzKFEeyY8vJH8+SEc02mq9HvUZntr37lpMEdJeKnFPTt
+	+Vq1boneo5WLegVAXhokMMWeMEweWNzlYjklThYrswNiL1lkLpao8/z2tyUYHFOaEXGVPiBdgit
+	Uy06VxMaAkbCGZG2U4TrWah0L7onb71w==
+X-Gm-Gg: AZFdTZdDIiLrBg/U81TWUPT+ET9MQKRPA81hGJZ8DVj2Zm0gMULyGN0Nx8R1AiKvduK
+	UYXK7G6K5rpFiNO0YP+UNEQR4wyei9x7PJXo+zD7zC1K0QWiP8y4a0f7bT8hDYLCQ+hW+Lj3Yfe
+	g+JVwd7+22gxjdR/LmCkFahep3LoEpSmfvfEaBDxiHf++ZAl3V/ZXiFoiLJQ==
+X-Received: by 2002:a17:90a:1c0f:b0:3b8:7038:f234 with SMTP id 98e67ed59e1d1-3b87038f5a3mr4412754a91.2.1796925617175;
+        Thu, 10 Dec 2026 10:00:17 -0800 (PST)
+X-Received: by 2002:a17:90a:1c0f:b0:3b8:7038:f234 with SMTP id
+ 98e67ed59e1d1-3b87038f5a3mr4412716a91.2.1796925616531; Thu, 10 Dec 2026
+ 10:00:16 -0800 (PST)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -101,110 +127,135 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-261573@kernel.org>
+References: <20261122205136.138173-1-dario.binacchi@amarulasolutions.com>
+ <CAPx+jO9kioaEq14zdqVRp--eqvwS87MG7j6Ztg30Xs91wdOEHw@mail.gmail.com> <CABGWkvqv3HEL+=-bd7XkWvW=05JjNmK7sZqt5vMtyPD-iUXYug@mail.gmail.com>
+In-Reply-To: <CABGWkvqv3HEL+=-bd7XkWvW=05JjNmK7sZqt5vMtyPD-iUXYug@mail.gmail.com>
+From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Date: Thu, 10 Dec 2026 19:00:05 +0100
+X-Gm-Features: Aa3M54pqED9IBN8istJre9AkXezpCxOPWt2xpJGXu4e5Cwx7dwPf_XfhFmR7gNE
+Message-ID: <CAPx+jO-q504FfVwMug3dOmPWOC_uza-LvJYA9dqOsdoYGj0prw@mail.gmail.com>
+Subject: Re: [PATCH v4 0/4] pmdomain: imx: Keep the domains left on by the bootloader
+To: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Cc: Ulf Hansson <ulfh@kernel.org>, Lucas Stach <l.stach@pengutronix.de>,
+        linux-amarula@amarulasolutions.com, michael@amarulasolutions.com,
+        Peng Fan <peng.fan@nxp.com>, Fabio Estevam <festevam@gmail.com>,
+        Frank Li <Frank.Li@nxp.com>, Jacky Bai <ping.bai@nxp.com>,
+        Kees Cook <kees+treewide@kernel.org>, Marek Vasut <marex@denx.de>,
+        Ming Qian <ming.qian@oss.nxp.com>,
+        Pengutronix Kernel Team <kernel@pengutronix.de>,
+        "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+        Sascha Hauer <s.hauer@pengutronix.de>, Shawn Guo <shawnguo@kernel.org>,
+        =?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+        Xu Yang <xu.yang_2@nxp.com>, bui duc phuc <phucduc.bui@gmail.com>,
+        imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+        linux-pm@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Authority-Analysis: v=2.4 cv=DLQacCNb c=1 sm=1 tr=0 ts=6b1ae8b2 cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=r4OjQRZgDwFT0wjx:21 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=iP-xVBlJAAAA:8
+ a=EUspDBNiAAAA:8 a=KD1g33ze4SQHK4YAthYA:9 a=QEXdDO2ut3YA:10
+ a=uKXjsCUrEbL0IQVhDsJ9:22 a=lHLH-nfn2y1bM_0xSXwp:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA3MSBTYWx0ZWRfX3Nlt571x/90M
+ 0PXZb6kJ4xvYqMXjuxYcjT7tPz2RGt/Fr3qqK19rEC8Cm4RKaUI/Np4kIYQGPWjxnDUkM2peoU1
+ jfKst5WO6uS7UmbBua92QzIQxkO0tVE=
+X-Proofpoint-ORIG-GUID: rd-jFy0iwbj41K1TKxzAFcjUo1diUIk6
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA3MSBTYWx0ZWRfX/SX16hI/c/qU
+ FA4ECRYud1lEMUFoCDXFe5KXLIhY/4U4+LOneTVhrMpdMmJjU/yKpLVhRygMMNvDcgCPvCsy3np
+ MSRJ+6tJs+9rBNN2MWshj+EPDuFUdyWXEqwJ2Zz7ZHi2V3zoXrIshIISuUJwbVX8AhSGu60Do1B
+ 3lPQXeZxLhZNHXWzNsVw2G5aigYGdJINRqeukMfK44nqSTMPqL31r6h+UvibGSR4irGkD7BzRN1
+ GLMY3bF76PpL30qCjGi2J43npZ9+XaU/qWJW34JRxiIPqVxSxzF18ady3rQ2pyosGutCwOMO8Kq
+ 2n3Zp8TuJGsf5mY1Yn736sgXXm/azRkVUevxBTf2wwx374z9p9NBV6p+YAlnfOi8GsZL5/o/uN2
+ TanHZRRvu0NUKFRSS/MD2fjbGwBNBKUhC45fgd4IJNRSD2ONR+WNgs3idsh/Uq3RGJknrU0t/Ac
+ 9PgOx24t3bzmEly6Nkg==
+X-Proofpoint-GUID: rd-jFy0iwbj41K1TKxzAFcjUo1diUIk6
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 malwarescore=0 spamscore=0 bulkscore=0 priorityscore=1501
+ suspectscore=0 clxscore=1015 lowpriorityscore=0 phishscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100071
 
-On Thu, Dec 10, 2026 at 04:15:58PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] arm64: dts: imx8m-verdin: fw_devlink blocks probe on
->   camera-connector-0
-> - [Low] arm64: dts: imx8m-verdin: non-generic fixed-clock node name
->   ov5640-xclk
-> --
-> 
-> commit 7a611fbbd12af6b9678230a75b02b8213e8ac5f6
-> Author: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
-> 
-> arm64: dts: imx8m{m,p}-verdin: Add shared OV5640 overlays
-> 
-> This commit adds shared Verdin iMX8M Mini and iMX8M Plus devicetree
-> overlays for the 27 MHz and 24 MHz Toradex OV5640 CSI camera modules,
-> using the CSI_1 connector nexus and media labels, and wires them into
-> the freescale Makefile.
-> 
-> Link: https://developer.toradex.com/hardware/accessories/cameras/csi-camera-module-5mp-ov5640-arducam
-> Link: https://developer.toradex.com/hardware/legacy-products/other/csi-camera-module-5mp-ov5640/
-> 
-> [ ... ]
-> 
-> > diff --git a/arch/arm64/boot/dts/freescale/imx8m-verdin-ov5640.dtsi b/arch/arm64/boot/dts/freescale/imx8m-verdin-ov5640.dtsi
-> > new file mode 100644
-> > index 0000000000000..1234245f96aa4
-> > --- /dev/null
-> > +++ b/arch/arm64/boot/dts/freescale/imx8m-verdin-ov5640.dtsi
-> > @@ -0,0 +1,71 @@
-> 
-> [ ... ]
-> 
-> > +&{/} {
-> > +	clk_ov5640_osc: ov5640-xclk {
-> > +		compatible = "fixed-clock";
-> > +		#clock-cells = <0>;
-> > +	};
-> 
-> [Severity: Low]
-> Should this fixed-clock node use a generic name such as clock-camera
-> instead of ov5640-xclk?
-> 
-> Documentation/devicetree/bindings/clock/fixed-clock.yaml expects
-> fixed-clock node names to match ^clock-([0-9]+|[a-z0-9-]+)$ and marks
-> other names as deprecated.  Using clock-camera also aligns with generic
-> devicetree node naming and regulator-camera right below.
-> 
+On Fri, Dec 4, 2026 at 5:00=E2=80=AFPM Dario Binacchi
+<dario.binacchi@amarulasolutions.com> wrote:
+>
+> Hi Ulf,
+>
+> On Thu, Nov 26, 2026 at 2:32=E2=80=AFPM Ulf Hansson
+> <ulf.hansson@oss.qualcomm.com> wrote:
+> >
+> > On Sun, Nov 22, 2026 at 9:51=E2=80=AFPM Dario Binacchi
+> > <dario.binacchi@amarulasolutions.com> wrote:
+> > >
+> > > The i.MX8M power domain drivers register all their domains as off.
+> > > A domain left on by the bootloader, e.g. to show a splash screen, is
+> > > then powered up again by its first consumer, which on the i.MX8MN
+> > > turns the display off and hangs the system.
+> > >
+> > > This series reads the state of the domains from the hardware, so that
+> > > the ones left on are kept on until their consumers have probed.
+> > >
+> > > The first patch fixes an error path of the blk-ctrl probe. The clocks
+> > > held by the last patch are released at sync_state, so they stay on
+> > > until all the consumers of the blk-ctrl have probed.
+> > >
+> > > Tested on i.MX8MN (BSH SMM S2 PRO).
+> > >
+> > > Changes in v4:
+> > > - Register the power notifier before powering up the bus domain
+> > >
+> > > Changes in v3:
+> > > - Add Reported-by and Closes tags
+> > > - Drop the runtime PM reference synchronously in the probe error path
+> > > - Keep the bus domain on while the state of the domains is read
+> > > - Remove the domains before releasing their boot-on references
+> > >
+> > > Changes in v2:
+> > > - New patch
+> > > - Release the resources of the domains left on when the driver is
+> > >   removed
+> > > - Take the references once the probe can no longer be deferred
+> > > - Clear the boot-on state when the domain is powered off
+> > > - Release the references when the driver is removed
+> > > - Rebase on the changes of the previous patch
+> > >
+> > > Dario Binacchi (4):
+> > >   pmdomain: imx8m-blk-ctrl: Remove the power notifier on probe failur=
+e
+> > >   pmdomain: imx: gpcv2: Keep the domains left on by the bootloader
+> > >   pmdomain: imx8m-blk-ctrl: Keep the domains left on by the bootloade=
+r
+> > >   pmdomain: imx8m-blk-ctrl: Hold boot-on domain clocks until sync_sta=
+te
+> > >
+> > >  drivers/pmdomain/imx/gpcv2.c          |  77 ++++++++++++-
+> > >  drivers/pmdomain/imx/imx8m-blk-ctrl.c | 156 ++++++++++++++++++++++++=
+--
+> > >  2 files changed, 223 insertions(+), 10 deletions(-)
+> > >
+> > > ---
+> > > base-commit: d0f871bfb831705d9f55479f5b2b40f636ea7b16
+> > > branch: imx-pmdomain-boot-on-v4
+> > >
+> > > --
+> > > 2.43.0
+> > >
+> >
+> > I started by applying patch1 for fixes and by adding a stable tag for
+> > it. Deferring the remaining three to conclude on the reviews.
+>
+> Peng has now reviewed the remaining three patches too. Can they be
+> picked up, or do you prefer a v5 with the collected tags?
+>
+> Thanks and regards,
+> Dario
 
-Clearly need to improve my local setup to catch this.. I can fix this
-naming in a v5. My classical dtbs_check missed it but it is indeed
-deprecated.
+Patch 2 -> 4 applied for next, thanks!
 
-> > +
-> > +	reg_ov5640: regulator-camera {
-> > +		compatible = "regulator-fixed";
-> > +		/* CAM_1_CON_PWRCTRL, pin 24 */
-> > +		gpios = <&verdin_csi_1_connector 3 GPIO_ACTIVE_HIGH>;
-> > +		enable-active-high;
-> > +		regulator-name = "V_CSI";
-> > +		startup-delay-us = <5000>;
-> > +	};
-> > +};
-> 
-> [ ... ]
-> 
-> > +	camera@3c {
-> > +		compatible = "ovti,ov5640";
-> > +		reg = <0x3c>;
-> 
-> [ ... ]
-> 
-> > +		/* CAM_1_CON_PWRDWN, pin 22 */
-> > +		powerdown-gpios = <&verdin_csi_1_connector 1 GPIO_ACTIVE_HIGH>;
-> > +		/* CAM_1_CON_RST, pin 11 */
-> > +		reset-gpios = <&verdin_csi_1_connector 0 GPIO_ACTIVE_LOW>;
-> 
-> [Severity: High]
-> Will referencing verdin_csi_1_connector in these GPIO properties cause
-> fw_devlink to defer or block probing of reg_ov5640 and camera@3c?
-> 
-> camera-connector-0 has compatible = "toradex,camera-connector" and is not
-> in of_skipped_node_table, so of_platform_bus_create() instantiates a
-> platform device for it that never binds to a driver.
-> 
-> Unlike gpiolib, fw_devlink does not traverse gpio-map: parse_gpio_compat()
-> and parse_gpios() -> parse_suffix_prop_cells() in drivers/of/property.c
-> call of_parse_phandle_with_args() instead of
-> of_parse_phandle_with_args_map().
-> 
-> As a result, reg_ov5640 and camera@3c get blocking supplier links to
-> camera-connector-0 instead of the underlying GPIO controllers.  With
-> default fw_devlink=rpm, device_links_check_suppliers() defers both devices
-> until deferred_probe_timeout expires (or indefinitely with -1).
-> 
-> If either device is added after fw_devlink_drivers_done(), such as via a
-> late module load or dynamic overlay, the link is never relaxed and probing
-> is permanently blocked.  Even after a timeout on static boot, fw_devlink
-> still lacks ordering links to the real GPIO controllers.
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261210-verdin-imx8mp-hmp-camera-ready-v4-0-cdd99c8793e2@toradex.com?part=3
+[...]
+
+Kind regards
+Uffe
