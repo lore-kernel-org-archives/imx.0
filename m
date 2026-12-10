@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=116.203.77.234
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912782;
-	b=EpbOadAlttZB0s12+5YhMb1fE7VAIbCjYpquosajFFRn0+XmczxpbW4l/7zCIY/VPaGR
-	 VlSNpZYjcNsJaf+vayf+/SHWwSMBbd9jFrQYD9Giwnk9nF7IzPXL9gZCgnF4YBRy52jQP
-	 VMPbpC1Io+AEYlaBsIPoJL/HJJSsZVcrKeBV6F07oX5Q6XWvRk9jcMWRwADD03JZfT2I7
-	 9bUWD0ev4lLE3udSzpJk0OY9RtGm5pvWxTND/S3npOZ945IjuvQUa5A1pCrMKN5n4LNW2
-	 7IXusD4VHB8bp8L9d/ZH26UnroS3EsioeWImbOF4cVRT9hrV9wZEwuDcQkUqjtQS6dw==
+	t=1796912783;
+	b=lWG/o7eqdz28XRVskBoXnXeJJ4IzibDf922/F1n5qUE6BSbFY+qxievF5D2sRngV9txs
+	 qD7ERXBvTJN5fBqLY9HNahCdK9YIFbX4RaGLJBVlezOLA2qcjSLUyKf0z8qkM7x2AnrDe
+	 kW9VLRq2rW8VgwKaZpnh37fnfbYkLhSJfVl8Etpek2Osr/KvIyziwttyFQ+S8G/GVWZOe
+	 v2NiDkIiVjpW9uX/c6Clu6T8xot2V+bsU5dZj+kZd7ATXWdTnySTOpUV7O02u5YK5UM9n
+	 Ow6luwnYQt6RDRe/t1gFdv28OjboFJbxryJUXjokBsz43IT23A8o/8X/zXtLBcgvUVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912782;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912783;
 	h=DMARC-Filter:From:DKIM-Signature:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key;
-	bh=TD74RxshCuliVAm3vO+DfzXtFl4btvrPMnwFyGJ973s=;
-	b=eLG4ZK0b8dqnols6PEX0tXouzNPjSjJ1wZIUJ9croCZ85bBVLKkhV+338wkcBQByCW5m
-	 qTrCYW2Ej70wqcxKo/As5EJxAzuKybhgZzL2zry4iHv3fZv27/p8MF/PXQWX2GoemWVH1
-	 CYzMl4jsPyQy3l2hiD3iPW7Te9/fti80QED/nYgFuoPEwxA2qczLWUwjuN63sI7jgjjp/
-	 V03RUECLl8kFXUsGG4cjQh3whaz7T+ENYO0XZzNnL04lUURdifDx6X3ZNoINZ1/7aqcIA
-	 N3LoHIm5mhfWYJF1VQhPrtQrb6gO8rh2VjIyFb2IIJz2iTPtAKH6dwrctF6QTdWM/Vw==
+	bh=0kM6kMT0O0qa7RteENv1sJhTuNX+074YwdO90txgTYQ=;
+	b=Ag6BuwypLWvLMFA+QbisANrwO+QrilNSLJ2sslnvmqDf22h1+AnKH2vq/WW+HbYtutT6
+	 Uhkk2WD2sCP3KjzvXXNLVzpCvIeT5VO8GL9z+O+XyexpeZSao7iRbSkFr0JY9lQSFFxqU
+	 549uNObgXXHa8PZRmuOt6oyZvZLiwgg0Emp+9sLqyreAZkMDSV4TrgUTkx7hh4d8x2/NG
+	 /DM6TXVshQpuhoHdJTiRv1Dy7odEIgv2/igvKlzotGuALJrd26nH4a+7LrWZ5dmSNRDcl
+	 HyxaMgHr1/2ST7UVCXQtKcfAowJEwpWIrvFoYH4IjvFlzhsBNs/ud0xmMFiQmpxiDMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=fris.de;
 	spf=pass smtp.mailfrom=fris.de;
-	dkim=pass header.d=fris.de header.i=@fris.de header.a=rsa-sha256 header.s=mail header.b=IK4sVpSk;
+	dkim=pass header.d=fris.de header.i=@fris.de header.a=rsa-sha256 header.s=mail header.b=lxWoFGCf;
 	arc=none smtp.remote-ip=116.203.77.234
 Received: from mail.fris.de (mail.fris.de [116.203.77.234])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BA5C606A33E
-	for <imx@lists.linux.dev>; Thu, 10 Dec 2026 14:26:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BA5C606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E161606A68A
+	for <imx@lists.linux.dev>; Thu, 10 Dec 2026 14:26:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E161606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fris.de header.i=@fris.de header.a=rsa-sha256 header.s=mail header.b=IK4sVpSk
+	dkim=pass (2048-bit key) header.d=fris.de header.i=@fris.de header.a=rsa-sha256 header.s=mail header.b=lxWoFGCf
 From: Frieder Schrempf <frieder@fris.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fris.de; s=mail;
-	t=1796912780;
+	t=1796912781;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=TD74RxshCuliVAm3vO+DfzXtFl4btvrPMnwFyGJ973s=;
-	b=IK4sVpSkzlnRODTE2FygY5d8wVX07+ws1Ae4meUZFfiG+7hU1ViQZlaX8Xa9zA8wIJSbbQ
-	y9l5jew2ApYz7FimCxvfuQSiPkLb8+CiD3IcyDm1egZ9pj/E7b1sop6mNYSDSZCp5DrYfu
-	OgOu7pq8Hb0OUTGH501/4POu3nSoI2CrIxaSCJ3oNO8Sj10dhixIZ5CTRsIZoF+d25wOKp
-	kkOs1CR+0e8w7Vqu5JoGE98HAhM6wbHqRTbBruSCnEUw5E35AxUdc4jb4vua/+3dgzatPx
-	X5/g7HAmycfrpYwLZBbYgao2sOeKivGyAbP9NoQsKY1T1zVI5XYYOR5+ZDVtgw==
-Date: Thu, 10 Dec 2026 15:26:00 +0100
-Subject: [PATCH v2 4/5] arm64: dts: imx8mm-kontron: Run eMMC at 200 MHz in
+	bh=0kM6kMT0O0qa7RteENv1sJhTuNX+074YwdO90txgTYQ=;
+	b=lxWoFGCfkXiHeG3CBnBq5rDxLHmaTjUKq9BNAOzyjahIP//gn1rnPiTJeXRFonbP2F2sZx
+	zdoBIytanfA/JtjUGLn/1AVRjktmVGm5HVOztZzKK1PUFnCVVWvJ/s0Jx7mwwjt+vC44Lb
+	wawaOGQsKmJXwRuLNsZADexaKQxhv1/O2Q60xGq7N4RK9EXaY3zrqc2dieHZ+++hRuqrpd
+	lmOvJyOqhM3IOcy7Vt9SkEYj0skFrspR4LzwtG6NAIoqKmY3mnKj0zZHQxHocJZuRwtUZM
+	11YKOqn8HHHurgNXNSI68AMDS0JRYn6AHnQtneD6VXB98nOKxp6lQG6GJ+0qFA==
+Date: Thu, 10 Dec 2026 15:26:01 +0100
+Subject: [PATCH v2 5/5] arm64: dts: imx8mp-kontron: Run eMMC at 200 MHz in
  HS400 mode
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
@@ -60,7 +60,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-upstreaming-2026-12-dt-fixups-v2-4-75a389055afc@kontron.com>
+Message-Id: <20261210-upstreaming-2026-12-dt-fixups-v2-5-75a389055afc@kontron.com>
 References: <20261210-upstreaming-2026-12-dt-fixups-v2-0-75a389055afc@kontron.com>
 In-Reply-To: <20261210-upstreaming-2026-12-dt-fixups-v2-0-75a389055afc@kontron.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -71,13 +71,13 @@ To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
 Cc: Krzysztof Kozlowski <krzk@kernel.org>, devicetree@vger.kernel.org, 
  imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
  Frieder Schrempf <frieder.schrempf@kontron.de>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2086;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1387;
  i=frieder.schrempf@kontron.com; h=from:subject:message-id;
- bh=whWBWQzQht/O5KkKR1kCp2IhJYtZRXU87bCIek0l9Zw=;
- b=owGbwMvMwCWWWSatKlDTJMZ4Wi2JIVtqW9fBjd4hxwsqt3BbfP6od3XLdAaxr15FM58ndfm3z
- H0XELW4o5SFQYyLQVZMkUWK3+K1rVmsj/yx6iiYOaxMIEMYuDgFYCIzshgZ+p4m3nc9NE9t85Vp
- T/I+fvMT9N4iksR84dQ28YgL4RLVjowM/9lXrbrve7BPPf4L23ZD53vrzmjwFRiy9TBkrN9y7P0
- qPgA=
+ bh=d81nR9gZz7Y/1mqNUouCrxNDSa5Bzc1nBxqD+Kys3to=;
+ b=owGbwMvMwCWWWSatKlDTJMZ4Wi2JIVtqW9eOFc8kv37zkUiL2eWYppVycmK2KpNF56EfjVWrd
+ u1yldzWUcrCIMbFICumyCLFb/Ha1izWR/5YdRTMHFYmkCEMXJwCMJHqEwz/k8z/Sc7SO7isfonK
+ asc40fIT26/vL8ky/pgUe3TyeY5PWxgZertmSgl7GVWd/LzNqdbbYim74vkpRULeL8W38BsINfG
+ wAgA=
 X-Developer-Key: i=frieder.schrempf@kontron.com; a=openpgp;
  fpr=1A0F38EB3D365D4C1FC67B5A69761B25107C8216
 
@@ -87,44 +87,29 @@ The USDHC1 root clock is left at its default of 200 MHz. In HS400
 (DDR) mode the driver divides it by two, so the eMMC bus only runs at
 100 MHz instead of 200 MHz.
 
-Assign 400 MHz to the USDHC1 root clock for the SL and OSM-S modules
-to get the full HS400 bus clock. Also select SYS_PLL1_400M as parent
+Assign 400 MHz to the USDHC1 root clock for the OSM-S module to get
+the full HS400 bus clock. Also select SYS_PLL1_400M as parent
 explicitly, as the clock is not reparented on rate changes and would
 otherwise depend on the parent selected by the bootloader.
 
-On the OSM-S i.MX8MM this raises the O_DIRECT read throughput from
-160/171/174 MB/s to 233/271/283 MB/s (128k/512k/4M block size).
+On the OSM-S i.MX8MP this raises the O_DIRECT read throughput with
+4M block size from 159 MB/s to 260 MB/s.
 
 Signed-off-by: Frieder Schrempf <frieder.schrempf@kontron.de>
 ---
- arch/arm64/boot/dts/freescale/imx8mm-kontron-osm-s.dtsi | 3 +++
- arch/arm64/boot/dts/freescale/imx8mm-kontron-sl.dtsi    | 3 +++
- 2 files changed, 6 insertions(+)
+ arch/arm64/boot/dts/freescale/imx8mp-kontron-osm-s.dtsi | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/freescale/imx8mm-kontron-osm-s.dtsi b/arch/arm64/boot/dts/freescale/imx8mm-kontron-osm-s.dtsi
-index 06b6de220a803..112d7a237afab 100644
---- a/arch/arm64/boot/dts/freescale/imx8mm-kontron-osm-s.dtsi
-+++ b/arch/arm64/boot/dts/freescale/imx8mm-kontron-osm-s.dtsi
-@@ -427,6 +427,9 @@ &usbotg2 {
+diff --git a/arch/arm64/boot/dts/freescale/imx8mp-kontron-osm-s.dtsi b/arch/arm64/boot/dts/freescale/imx8mp-kontron-osm-s.dtsi
+index ea69c639b30b8..a6ffbb4186a62 100644
+--- a/arch/arm64/boot/dts/freescale/imx8mp-kontron-osm-s.dtsi
++++ b/arch/arm64/boot/dts/freescale/imx8mp-kontron-osm-s.dtsi
+@@ -392,6 +392,9 @@ &usb3_1 { /* OSM-S USB_B */
  };
  
- &usdhc1 {
-+	assigned-clocks = <&clk IMX8MM_CLK_USDHC1>;
-+	assigned-clock-parents = <&clk IMX8MM_SYS_PLL1_400M>;
-+	assigned-clock-rates = <400000000>;
- 	pinctrl-names = "default", "state_100mhz", "state_200mhz";
- 	pinctrl-0 = <&pinctrl_usdhc1>;
- 	pinctrl-1 = <&pinctrl_usdhc1_100mhz>;
-diff --git a/arch/arm64/boot/dts/freescale/imx8mm-kontron-sl.dtsi b/arch/arm64/boot/dts/freescale/imx8mm-kontron-sl.dtsi
-index dbdf503980fe7..a279e803dc5aa 100644
---- a/arch/arm64/boot/dts/freescale/imx8mm-kontron-sl.dtsi
-+++ b/arch/arm64/boot/dts/freescale/imx8mm-kontron-sl.dtsi
-@@ -207,6 +207,9 @@ &uart3 { /* console */
- };
- 
- &usdhc1 {
-+	assigned-clocks = <&clk IMX8MM_CLK_USDHC1>;
-+	assigned-clock-parents = <&clk IMX8MM_SYS_PLL1_400M>;
+ &usdhc1 { /* eMMC */
++	assigned-clocks = <&clk IMX8MP_CLK_USDHC1>;
++	assigned-clock-parents = <&clk IMX8MP_SYS_PLL1_400M>;
 +	assigned-clock-rates = <400000000>;
  	pinctrl-names = "default", "state_100mhz", "state_200mhz";
  	pinctrl-0 = <&pinctrl_usdhc1>;
