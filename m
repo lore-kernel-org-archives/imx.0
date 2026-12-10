@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796936032;
-	b=D/HMyEno2mPsOPXOoC2xPzZICJE+ybvDd3xS3tQdUqhjjtHbbtvmSZCgQTKmq3YxrHIy
-	 srYaacqX+UjUAX+ozLXCC3v9/QikkIQxSo2Yg6xwyn+J1C8ghNFcn2dgZkxgP8q4G8uAn
-	 oMf7aqORskxnGIlAK3DrLDKJvRnUR7icnwY0ivkyWrGhcfTCngA92ETAzmRQ7fhPSbkg2
-	 ZEkd6jwJ7Wzo3wKSSfxBslQ+6zPiCiIRT6ynX1XwxsgE0Icfwkvi3LlbswH3dMdLy3Z7Y
-	 fu6UWb60yM9JceP1zT2ONw9cW8jEcbIaHBZulepHJL0KJwN6GUSuOQA26zxyvZcnfkA==
+	t=1796937222;
+	b=XbZGJdf5YSi00ZSJte8udg7uWcHVnXXmrxgMJgP5Ab9xnuGcNwAmuk3w4FE7GdqQmDg/
+	 nMwHHSyS9GBaZ3gZelwn/CWnhh+oyehjTVxCNxzXSE7fEcC02FUKmzJ71ZpbF5y/MeuWr
+	 3IXe22pkDFVD0VGrrXEGJimTvYXk4ovUWPg83aKPyyIRTB7ce02paxi+Xg9zarDmOznSi
+	 c1KPEYm6xCcr+/hmg5lm2HxNE2eVSqoS5wIRzu8WD4ZzQYk9hPvIW2yoVHX0DCA11e4DE
+	 9SjaENFzqylp3myjiExlr9nW2/WRG4e69dlh8uQzw7iZFals0TSKJ4ya1zMsvHX7tLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796936032;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KardZDxjbNIhwRYOqN4nbN/kzzzpzVHKOtIsuDavK+w=;
-	b=qo2lWOySXxI2kYTUBNVODT45zp+KqLCGkLeNbrMTn+5puz6uGv3lbhBVm5y2MVTbf6r+
-	 WrFa8C7DIYaNiKq9i7HqDEcsOWa7yt8ckybtdxLO1Eg5LyPU0fRPFxXsW5SFJ5i2e4dRo
-	 0ighjvhIfNhO5XdkQBOJQvWycnFO69ik0DSi6Ezj+08UcuYWuqaiGQz7o9xaYWS15IKu1
-	 j4VwWYgv3oWJMRGvc87PeXBvxO1Nr+rNa0Gdmbck3kgLcVURQfuES8QZ0kFfH3NlWzGP3
-	 LA1aYkatlHwS8pq7NIBNLyxe3lNNBNVL91kTpy8zg7SZrGM2TSB/IZs+OS/OHzboDaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796937222;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=dMEnLp/FDm/2jzJHqa/rdOtSAZX0QqX6or5CT4QQ2UA=;
+	b=gtihzmaCPlRc3S51BgHChTCCt64VRSRzxO+c9gZXgPWdy2im0BXWe8IQyp6fS8EXxrXw
+	 hwIGOJO3ALjPdgvi87LACzBeFcIN4KAz9ZEngTxE0Zv+DwzujAeY/+0R4D66E+4z79bqe
+	 LlB6kiS+x4rXB+ySuj3fphTJfa1JC86j6pVv0AgRcE248PjgFG8aw2rO9za/gmwyfGGgs
+	 e2wyyjkbUHjsCVs7bvqhZzHtWbJqE1QH1L4nf4Zf9D6weslZvY7H4qhpQXNlqCAkj7G9k
+	 ekDr6lWmcOH+dZxwO0QS6Y95W7R6WbkRpEsAVomswKPiLzI69FPO1P7XdsqBogx+Dag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ay2lu8ra;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b7VXjGji;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8DA4606A31A;
-	Thu, 10 Dec 2026 20:53:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8800A606A33B;
+	Thu, 10 Dec 2026 21:13:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ay2lu8ra
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 294AE1F0092B;
-	Thu, 10 Dec 2026 20:53:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b7VXjGji
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9846C1F0092B;
+	Thu, 10 Dec 2026 21:13:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796936032;
-	bh=KardZDxjbNIhwRYOqN4nbN/kzzzpzVHKOtIsuDavK+w=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=Ay2lu8raHVni3XEBOLj6Y+DAJht76so17v6oT+MqA6BYt6WXSf/w3PiLa5qgNcjHa
-	 xZToUtMAM2eINyY8LiOXeB1joLLdf8zmGqDiNNc2z4awIKtySm1mulmok8HzKxZ6Qw
-	 cCpIDv1FBkpEV7XoxCseRYjXkpNZB/J3AKS7qtb3KXeO83Hrw73N7ssAin8H47e+6v
-	 4x1Sa+F6s4Ko8/xqGhKLpWE+FYLgSjL/5DCZeAzO435DstbM7MIhC00rggdCBQ/Mx8
-	 xVXzVowuhB8lfxjfxgfXMgK+MGfUrf/eaF85jzTJaTePCblGCNN4u6EV/1mdx58z0n
-	 3bsdZx8P1jyQw==
-Date: Thu, 10 Dec 2026 14:53:51 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Stefan Ghetu <stefan.ghetu@nxp.com>
-Cc: linux-pci@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	Richard Zhu <hongxing.zhu@nxp.com>,
-	Lucas Stach <l.stach@pengutronix.de>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
-	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Sahil Malhotra <sahil.malhotra@nxp.com>
-Subject: Re: [PATCH] PCI: imx6: Fix kernel oops on user-mode external aborts
-Message-ID: <20261210205351.GA1760965@bhelgaas>
+	s=k20260515; t=1796937222;
+	bh=dMEnLp/FDm/2jzJHqa/rdOtSAZX0QqX6or5CT4QQ2UA=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=b7VXjGjiOhpkpz526mClOWa3Nwjra1WZqbMmUDSlcHAUWlsgzHoq2pBT0n7HITjgn
+	 vjzYcw+ffS9/MVEuCGmT6aIkLN+KQuO/bSqcG/YcWBANR4g/wFqWeMnVCL2mKtlMCC
+	 lrC6bPWYlEGKGodO25/mRw3kO8S0jFSv5HoWctGmfeX0nHuaZ/CToNDxQq0qWvbdBF
+	 ClPC0fGQ++XjlsdYVRShLxfiYg6eWDgtC62q9xNHXA0niR+JmBqYMVGgDxAYkgmnO+
+	 uhwKzj1KhKwNnwfUpMjGQ7jY0BNtJlRKc9OECIoclbfsOgamvXa6rDMkZLULbHmo4s
+	 fywe5sQ8dybuw==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Ghennadi Procopciuc via B4 Relay
+ <devnull+ghennadi.procopciuc.oss.nxp.com@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Jassi Brar <jassisinghbrar@gmail.com>, Frank Li
+ <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>, Sascha Hauer
+ <s.hauer@pengutronix.de>, Krzysztof Kozlowski <krzk+dt@kernel.org>
+Cc: echanude@redhat.com, aruizrui@redhat.com, Radu Rendec <radu@rendec.net>,
+ ghennadi.procopciuc@oss.nxp.com, clizzi@redhat.com, NXP S32 Linux Team
+ <s32@nxp.com>, linux-kernel@vger.kernel.org, Pengutronix Kernel Team
+ <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>,
+ linux-arm-kernel@lists.infradead.org, eballetb@redhat.com,
+ devicetree@vger.kernel.org, imx@lists.linux.dev
+Subject: Re: [PATCH v2 3/7] irqchip: Add NXP S32N79 MRU MSI controller driver
+In-Reply-To: <20261210-b4-s32n79-mru-msi-v2-3-1a6a67d990c8@oss.nxp.com>
+References: <20261210-b4-s32n79-mru-msi-v2-0-1a6a67d990c8@oss.nxp.com>
+ <20261210-b4-s32n79-mru-msi-v2-3-1a6a67d990c8@oss.nxp.com>
+Date: Thu, 10 Dec 2026 22:13:39 +0100
+Message-ID: <87ecbohm9o.ffs@fw13>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -65,99 +66,133 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261124131432.695946-1-stefan.ghetu@nxp.com>
+Content-Type: text/plain
 
-On Tue, Nov 24, 2026 at 03:14:32PM +0200, Stefan Ghetu wrote:
-> From: Richard Zhu <hongxing.zhu@nxp.com>
-> 
-> When a user-space process (e.g., memtool) accesses an OP-TEE protected
-> memory region, the SoC raises an external abort (FSR code 8). The
-> imx6q_pcie_abort_handler() registered for this fault code attempts to
-> decode the faulting instruction by directly dereferencing the saved PC:
-> 
->     unsigned long instr = *(unsigned long *)pc;
-> 
-> However, for user-mode aborts, the PC points to user-space memory. This
-> unchecked dereference from kernel mode triggers a secondary domain fault,
-> which is not hooked by any handler. The fault then escalates to an
-> "Internal error: Oops" and crashes the kernel:
-> 
->     Unhandled fault: page domain fault (0x01b) at 0x006e3316
->     Internal error: : 1b [#1] SMP ARM
->     CPU: 0 UID: 0 PID: 1415 Comm: memtool
->     PC is at imx6q_pcie_abort_handler+0x4/0x7c
->     LR is at do_DataAbort+0x3c/0xb0
-> 
-> The abort handler was designed only for kernel-mode PCIe configuration or
-> I/O space accesses and never hardened for user-mode faults.
-> 
-> Fix this by:
-> 
-> 1. Checking if the abort occurred in user mode and returning early to let
->    the normal fault path deliver SIGBUS to the faulting task (as already
->    specified in the hook_fault_code() registration).
-> 
-> 2. Using get_kernel_nofault() to safely read the instruction for
->    kernel-mode aborts, preventing recursive faults if the kernel PC is
->    invalid.
-> 
-> This ensures user-mode aborts are handled gracefully without crashing the
-> kernel, while preserving the existing fixup behavior for legitimate
-> kernel-mode PCIe access faults.
+On Thu, Dec 10 2026 at 13:56, Ghennadi Procopciuc via wrote:
+> +/* The hwirq numbering shown at the top of the file. */
+> +static struct mru_frame *mru_hwirq_frame(struct mru_msi *msi,
+> +					 irq_hw_number_t hwirq)
 
-A SIGBUG is definitely better than a kernel crash, so this is good.
+You have 100 characters as I told you before. So please get rid of
+unnecessary line breaks.
 
-I think the SIGBUS is different than the behavior users would see on
-other arches, isn't it?  E.g., on x86, MMIO reads that terminate with
-a PCIe error like Completion Timeout or Unsupported Request typically
-look like reading ~0 data to a user program with no SIGBUS (and that's
-what this function does for kernel reads).
+Not that I care much, but making these tiny helpers static instead of at
+least static inline encourages certain compilers to keep them out of line.
 
-This mentions OP-TEE specifically, but I suppose the SIGBUS behavior
-also applies to accesses to a PCIe device that is powered off or
-doesn't respond?
+> +/*
+> + * Every vector has a channel of its own, so the interrupt enable of the
+> + * channel masks the vector. Unlike the mailbox enable, it does not stop the
 
-> Fixes: 415b6185c541 ("PCI: imx6: Fix config read timeout handling")
-> Signed-off-by: Sahil Malhotra <sahil.malhotra@nxp.com>
-> Signed-off-by: Richard Zhu <hongxing.zhu@nxp.com>
-> Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
-> ---
->  drivers/pci/controller/dwc/pci-imx6.c | 20 ++++++++++++++++++--
->  1 file changed, 18 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/pci/controller/dwc/pci-imx6.c b/drivers/pci/controller/dwc/pci-imx6.c
-> index 0377d72b54ea6..9a9cc35f6559f 100644
-> --- a/drivers/pci/controller/dwc/pci-imx6.c
-> +++ b/drivers/pci/controller/dwc/pci-imx6.c
-> @@ -669,8 +669,24 @@ static int imx6q_pcie_abort_handler(unsigned long addr,
->  		unsigned int fsr, struct pt_regs *regs)
->  {
->  	unsigned long pc = instruction_pointer(regs);
-> -	unsigned long instr = *(unsigned long *)pc;
-> -	int reg = (instr >> 12) & 15;
-> +	unsigned long instr;
-> +	int reg;
+Confused: Interrupt enable masks the vector?
+
+> +static void mru_msi_handler(struct irq_desc *desc)
+> +{
+> +	struct mru_frame *frame = irq_desc_get_handler_data(desc);
+> +	struct irq_chip *chip = irq_desc_get_chip(desc);
+> +	struct mru_msi *msi = frame->msi;
+> +	bool pending = false;
+> +	unsigned int chan;
 > +
-> +	/*
-> +	 * This handler is only for kernel-mode PCIe config/IO space accesses.
-> +	 * User-mode aborts must be handled by the normal fault path, which will
-> +	 * deliver SIGBUS to the faulting task. Dereferencing a user-mode PC
-> +	 * from kernel context triggers a secondary fault that escalates to an
-> +	 * unhandled kernel oops.
-> +	 */
-> +	if (user_mode(regs))
-> +		return 1;
+> +	chained_irq_enter(chip, desc);
+
+As I said before:  guard_chained_irq()
+
+If at all. Carefully read:
+
+    https://lore.kernel.org/lkml/87bj6ti456.ffs@fw13/
+
+> +static int mru_msi_init_frame(struct mru_msi *msi, struct mru_frame *frame,
+> +			      struct device_node *np)
+> +{
+> +	struct device *dev = msi->dev;
+> +	void __iomem *base;
+> +	struct resource res;
+
+I gave you a link to the coding style document. 
+
+> +	unsigned int chan;
+> +	struct clk *clk;
+> +	int ret;
 > +
-> +	/* Safely read the faulting instruction to prevent recursive faults */
-> +	if (get_kernel_nofault(instr, (unsigned long *)pc))
-> +		return 1;
+> +	frame->irq = of_irq_get(np, 0);
+> +	if (frame->irq <= 0)
+> +		return dev_err_probe(dev, frame->irq ?: -ENXIO,
+> +				     "%pOF: cannot get the interrupt\n", np);
+
+No?
+
+> +static int mru_msi_create_domain(struct mru_msi *msi)
+> +{
+> +	struct irq_domain_info info = {
+> +		.fwnode		= dev_fwnode(msi->dev),
+> +		.size		= msi->nvectors,
+> +		.ops		= &mru_msi_domain_ops,
+> +		.host_data	= msi,
+> +	};
 > +
-> +	reg = (instr >> 12) & 15;
->  
->  	/*
->  	 * If the instruction being executed was a read,
-> -- 
-> 2.53.0
-> 
+> +	msi->domain = msi_create_parent_irq_domain(&info, &mru_msi_parent_ops);
+> +	if (!msi->domain)
+> +		return dev_err_probe(msi->dev, -ENOMEM,
+> +				     "failed to create the MSI parent domain\n");
+> +
+> +	return 0;
+> +}
+> +
+> +static int mru_msi_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	unsigned int nframes, i = 0;
+> +	struct mru_msi *msi;
+> +	int ret;
+> +
+> +	nframes = of_get_available_child_count(dev->of_node);
+> +	if (!nframes)
+> +		return dev_err_probe(dev, -ENODEV, "no MRU instance\n");
+> +
+> +	msi = devm_kzalloc_flex(dev, *msi, frames, nframes);
+> +	if (!msi)
+> +		return -ENOMEM;
+> +
+> +	msi->dev = dev;
+> +	msi->nframes = nframes;
+> +	msi->nvectors = nframes * MRU_NUM_CHANS;
+> +
+> +	msi->used = devm_bitmap_zalloc(dev, msi->nvectors, GFP_KERNEL);
+> +	if (!msi->used)
+> +		return -ENOMEM;
+> +
+> +	for_each_available_child_of_node_scoped(dev->of_node, child) {
+> +		msi->frames[i].index = i;
+> +		ret = mru_msi_init_frame(msi, &msi->frames[i], child);
+> +		if (ret)
+> +			return ret;
+> +
+> +		i++;
+> +	}
+> +
+> +	ret = mru_msi_create_domain(msi);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* The handlers use the domain, so they are installed last. */
+> +	for (i = 0; i < nframes; i++) {
+> +		struct mru_frame *frame = &msi->frames[i];
+> +		unsigned int cpu;
+> +
+> +		irq_set_chained_handler_and_data(frame->irq, mru_msi_handler,
+> +						 frame);
+> +
+> +		if (IS_ENABLED(CONFIG_SMP)) {
+> +			cpu = cpumask_local_spread(i, NUMA_NO_NODE);
+> +			ret = irq_set_affinity(frame->irq, cpumask_of(cpu));
+> +			if (ret)
+> +				dev_warn(dev, "MRU%u: cannot set the SPI affinity: %d\n",
+> +					 i, ret);
+> +		}
+> +	}
+
+This ordering is broken. The domain is published and interrupts can be
+requested and enabled _before_ you establish the demux handler. So an
+edge interrupt in the underlying frame->interrupt can be lost.
+
+
