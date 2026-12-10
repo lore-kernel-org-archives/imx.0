@@ -1,65 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796933489;
-	b=049Xrrs/eZ5wlJY7FbkbSTCYtWCJySO2Z/fD5SKqP/pPcbev1UREPZkXbl+dV2gE/72d
-	 CLIz2kQVTGNuc/n/2Ce2o9pBaQhdC9UGIiqPE96AjimHjksRXd66cooU+tx1ZQ4hGB/sk
-	 T6/nYfZDKknWweMub22myMLMaGjwtrFFZkwlweyBm6hAcS2zEOOV2ln+kvTMmy6l1YGA5
-	 7DpvqHN6N6BJfvQBVLFlDeY960BF0UhscN0shOGbGVQO/j2u+j3xrScefg79dulycz8yy
-	 zsAxksoWD5FTW2xqhQBgyj7qEBhz0pk7Kt1WK/uSAB1kMF/mi9ODEeBL0AI/tRsBgCA==
+	t=1796936032;
+	b=D/HMyEno2mPsOPXOoC2xPzZICJE+ybvDd3xS3tQdUqhjjtHbbtvmSZCgQTKmq3YxrHIy
+	 srYaacqX+UjUAX+ozLXCC3v9/QikkIQxSo2Yg6xwyn+J1C8ghNFcn2dgZkxgP8q4G8uAn
+	 oMf7aqORskxnGIlAK3DrLDKJvRnUR7icnwY0ivkyWrGhcfTCngA92ETAzmRQ7fhPSbkg2
+	 ZEkd6jwJ7Wzo3wKSSfxBslQ+6zPiCiIRT6ynX1XwxsgE0Icfwkvi3LlbswH3dMdLy3Z7Y
+	 fu6UWb60yM9JceP1zT2ONw9cW8jEcbIaHBZulepHJL0KJwN6GUSuOQA26zxyvZcnfkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796933489;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=J6jsDmfevUTNALka4tyoUseZ0qh5lceDZwdowHKGaeE=;
-	b=1fsjatau4Rkpom8ClV5PBXH+DysgNAwgR78hH6IFKQNJvKtUAGDAh/MVrzCV56FnKiYi
-	 P3YyVGZN1jlHtaYPIG0uDsa7/2pT5NuTyAiipZ+pKjOhQ40XweKmFa44wo6Aivf0ia+xQ
-	 KERzCvLCpYCQfzf+2L09U7TODOfVBHXrJmVylMEas0hZglqwB2+ToMkb83A6s/UDn+lKq
-	 lOELZbEgrZESKd4sxIB7u1K9DUgLEWQR9VSaJxJHAUMpmuzYpselxv76+7+ykKuS6woe9
-	 7PAteG8uvy8bvF6GJkQFZ4qU7LeHH+iW3X/9aUY/6VGnR627GEKNGB53EV10sqWGmcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796936032;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=KardZDxjbNIhwRYOqN4nbN/kzzzpzVHKOtIsuDavK+w=;
+	b=qo2lWOySXxI2kYTUBNVODT45zp+KqLCGkLeNbrMTn+5puz6uGv3lbhBVm5y2MVTbf6r+
+	 WrFa8C7DIYaNiKq9i7HqDEcsOWa7yt8ckybtdxLO1Eg5LyPU0fRPFxXsW5SFJ5i2e4dRo
+	 0ighjvhIfNhO5XdkQBOJQvWycnFO69ik0DSi6Ezj+08UcuYWuqaiGQz7o9xaYWS15IKu1
+	 j4VwWYgv3oWJMRGvc87PeXBvxO1Nr+rNa0Gdmbck3kgLcVURQfuES8QZ0kFfH3NlWzGP3
+	 LA1aYkatlHwS8pq7NIBNLyxe3lNNBNVL91kTpy8zg7SZrGM2TSB/IZs+OS/OHzboDaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AqZZ266c;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ay2lu8ra;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E524B606A687;
-	Thu, 10 Dec 2026 20:11:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8DA4606A31A;
+	Thu, 10 Dec 2026 20:53:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AqZZ266c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FD541F00936;
-	Thu, 10 Dec 2026 20:11:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ay2lu8ra
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 294AE1F0092B;
+	Thu, 10 Dec 2026 20:53:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796933488;
-	bh=J6jsDmfevUTNALka4tyoUseZ0qh5lceDZwdowHKGaeE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AqZZ266cSNtezBl7shb9ge4NTrX3BzLIb8bjkY9bD+NOtvGVyljxva2Jr3JjResbv
-	 2YZ6fHcx0OMCKFogdXv79/Quky4Yq6DfLdQsfMq3yZ7cbZNizpV0igxWyWpasMtu68
-	 0wpbHBD7meHLWkDbCiV5ZD9UrIMId/Tc2XhHyTenSKmUo5QhPS8nLZuPVECRAGZiRz
-	 ZSKHov1vof9oKn9dqgxdG9rJXOued6OMaYTgiBdMPBp/ECSHEIand8P9CGLPaSRu9/
-	 EXd3Gqm6oh1GdEreE8+Wr7tdw0oLytbJa9TTK9RFBzbxnWbS9VmaEG64dy4GJpuJCT
-	 5KINVJglSEbFQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
+	s=k20260515; t=1796936032;
+	bh=KardZDxjbNIhwRYOqN4nbN/kzzzpzVHKOtIsuDavK+w=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=Ay2lu8raHVni3XEBOLj6Y+DAJht76so17v6oT+MqA6BYt6WXSf/w3PiLa5qgNcjHa
+	 xZToUtMAM2eINyY8LiOXeB1joLLdf8zmGqDiNNc2z4awIKtySm1mulmok8HzKxZ6Qw
+	 cCpIDv1FBkpEV7XoxCseRYjXkpNZB/J3AKS7qtb3KXeO83Hrw73N7ssAin8H47e+6v
+	 4x1Sa+F6s4Ko8/xqGhKLpWE+FYLgSjL/5DCZeAzO435DstbM7MIhC00rggdCBQ/Mx8
+	 xVXzVowuhB8lfxjfxgfXMgK+MGfUrf/eaF85jzTJaTePCblGCNN4u6EV/1mdx58z0n
+	 3bsdZx8P1jyQw==
+Date: Thu, 10 Dec 2026 14:53:51 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Stefan Ghetu <stefan.ghetu@nxp.com>
+Cc: linux-pci@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Richard Zhu <hongxing.zhu@nxp.com>,
+	Lucas Stach <l.stach@pengutronix.de>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
 	Pengutronix Kernel Team <kernel@pengutronix.de>,
 	Fabio Estevam <festevam@gmail.com>,
-	Shawn Guo <shawn.guo@linaro.org>,
-	Thierry Reding <thierry.reding@gmail.com>,
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-	linux-pwm@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [RESEND v2 1/5] pwm: mxs: Return early when disabling and fix error-path clock leak
-Date: Thu, 10 Dec 2026 20:10:43 +0000
-Message-ID: <20261210201114.3564859-2-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261210201114.3564859-1-lee@kernel.org>
-References: <20261210201114.3564859-1-lee@kernel.org>
+	Sahil Malhotra <sahil.malhotra@nxp.com>
+Subject: Re: [PATCH] PCI: imx6: Fix kernel oops on user-mode external aborts
+Message-ID: <20261210205351.GA1760965@bhelgaas>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -69,100 +65,99 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261124131432.695946-1-stefan.ghetu@nxp.com>
 
-When disabling a PWM channel (!state->enabled), the PWM core permits
-state->period to be zero.  mxs_pwm_apply() currently falls through into
-the period and duty-cycle calculations even when !state->enabled,
-causing do_div(c, state->period) to divide by zero when state->period is
-zero.  In addition, if the requested period exceeds the maximum divider
-(div >= PERIOD_CDIV_MAX) while the PWM channel is currently disabled,
-mxs_pwm_apply() returns -EINVAL without disabling and unpreparing
-mxs->clk.
+On Tue, Nov 24, 2026 at 03:14:32PM +0200, Stefan Ghetu wrote:
+> From: Richard Zhu <hongxing.zhu@nxp.com>
+> 
+> When a user-space process (e.g., memtool) accesses an OP-TEE protected
+> memory region, the SoC raises an external abort (FSR code 8). The
+> imx6q_pcie_abort_handler() registered for this fault code attempts to
+> decode the faulting instruction by directly dereferencing the saved PC:
+> 
+>     unsigned long instr = *(unsigned long *)pc;
+> 
+> However, for user-mode aborts, the PC points to user-space memory. This
+> unchecked dereference from kernel mode triggers a secondary domain fault,
+> which is not hooked by any handler. The fault then escalates to an
+> "Internal error: Oops" and crashes the kernel:
+> 
+>     Unhandled fault: page domain fault (0x01b) at 0x006e3316
+>     Internal error: : 1b [#1] SMP ARM
+>     CPU: 0 UID: 0 PID: 1415 Comm: memtool
+>     PC is at imx6q_pcie_abort_handler+0x4/0x7c
+>     LR is at do_DataAbort+0x3c/0xb0
+> 
+> The abort handler was designed only for kernel-mode PCIe configuration or
+> I/O space accesses and never hardened for user-mode faults.
+> 
+> Fix this by:
+> 
+> 1. Checking if the abort occurred in user mode and returning early to let
+>    the normal fault path deliver SIGBUS to the faulting task (as already
+>    specified in the hook_fault_code() registration).
+> 
+> 2. Using get_kernel_nofault() to safely read the instruction for
+>    kernel-mode aborts, preventing recursive faults if the kernel PC is
+>    invalid.
+> 
+> This ensures user-mode aborts are handled gracefully without crashing the
+> kernel, while preserving the existing fixup behavior for legitimate
+> kernel-mode PCIe access faults.
 
-Handle the !state->enabled path upfront and return early, balance
-clk_prepare_enable() on the -EINVAL error path, and check
-pwm->state.enabled directly rather than calling the consumer helper
-pwm_is_enabled().
+A SIGBUG is definitely better than a kernel crash, so this is good.
 
-Fixes: bf29c2ff82fd ("pwm: mxs: Implement ->apply()")
-Closes: https://sashiko.dev/#/bug/linux-710f863f-6964-4e4f-990a-e5043dbc1a87
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
- drivers/pwm/pwm-mxs.c | 34 +++++++++++++++++++---------------
- 1 file changed, 19 insertions(+), 15 deletions(-)
+I think the SIGBUS is different than the behavior users would see on
+other arches, isn't it?  E.g., on x86, MMIO reads that terminate with
+a PCIe error like Completion Timeout or Unsupported Request typically
+look like reading ~0 data to a user program with no SIGBUS (and that's
+what this function does for kernel reads).
 
-diff --git a/drivers/pwm/pwm-mxs.c b/drivers/pwm/pwm-mxs.c
-index e1a3df6549fc..768401b23dbb 100644
---- a/drivers/pwm/pwm-mxs.c
-+++ b/drivers/pwm/pwm-mxs.c
-@@ -56,20 +56,25 @@ static int mxs_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
- 	unsigned long long c;
- 	unsigned int pol_bits;
- 
-+	if (!state->enabled) {
-+		if (pwm->state.enabled) {
-+			writel(1 << pwm->hwpwm, mxs->base + PWM_CTRL + CLR);
-+			clk_disable_unprepare(mxs->clk);
-+		}
-+		return 0;
-+	}
-+
- 	/*
- 	 * If the PWM channel is disabled, make sure to turn on the
- 	 * clock before calling clk_get_rate() and writing to the
- 	 * registers. Otherwise, just keep it enabled.
- 	 */
--	if (!pwm_is_enabled(pwm)) {
-+	if (!pwm->state.enabled) {
- 		ret = clk_prepare_enable(mxs->clk);
- 		if (ret)
- 			return ret;
- 	}
- 
--	if (!state->enabled && pwm_is_enabled(pwm))
--		writel(1 << pwm->hwpwm, mxs->base + PWM_CTRL + CLR);
--
- 	rate = clk_get_rate(mxs->clk);
- 	while (1) {
- 		c = rate >> cdiv_shift[div];
-@@ -78,8 +83,11 @@ static int mxs_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
- 		if (c < PERIOD_PERIOD_MAX)
- 			break;
- 		div++;
--		if (div >= PERIOD_CDIV_MAX)
-+		if (div >= PERIOD_CDIV_MAX) {
-+			if (!pwm->state.enabled)
-+				clk_disable_unprepare(mxs->clk);
- 			return -EINVAL;
-+		}
- 	}
- 
- 	period_cycles = c;
-@@ -101,16 +109,12 @@ static int mxs_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
- 	writel(PERIOD_PERIOD(period_cycles) | pol_bits | PERIOD_CDIV(div),
- 	       mxs->base + PWM_PERIOD0 + pwm->hwpwm * 0x20);
- 
--	if (state->enabled) {
--		if (!pwm_is_enabled(pwm)) {
--			/*
--			 * The clock was enabled above. Just enable
--			 * the channel in the control register.
--			 */
--			writel(1 << pwm->hwpwm, mxs->base + PWM_CTRL + SET);
--		}
--	} else {
--		clk_disable_unprepare(mxs->clk);
-+	if (!pwm->state.enabled) {
-+		/*
-+		 * The clock was enabled above. Just enable
-+		 * the channel in the control register.
-+		 */
-+		writel(1 << pwm->hwpwm, mxs->base + PWM_CTRL + SET);
- 	}
- 	return 0;
- }
--- 
-2.56.1.987.g2ec0ab4260-goog
+This mentions OP-TEE specifically, but I suppose the SIGBUS behavior
+also applies to accesses to a PCIe device that is powered off or
+doesn't respond?
 
+> Fixes: 415b6185c541 ("PCI: imx6: Fix config read timeout handling")
+> Signed-off-by: Sahil Malhotra <sahil.malhotra@nxp.com>
+> Signed-off-by: Richard Zhu <hongxing.zhu@nxp.com>
+> Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+> ---
+>  drivers/pci/controller/dwc/pci-imx6.c | 20 ++++++++++++++++++--
+>  1 file changed, 18 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/pci/controller/dwc/pci-imx6.c b/drivers/pci/controller/dwc/pci-imx6.c
+> index 0377d72b54ea6..9a9cc35f6559f 100644
+> --- a/drivers/pci/controller/dwc/pci-imx6.c
+> +++ b/drivers/pci/controller/dwc/pci-imx6.c
+> @@ -669,8 +669,24 @@ static int imx6q_pcie_abort_handler(unsigned long addr,
+>  		unsigned int fsr, struct pt_regs *regs)
+>  {
+>  	unsigned long pc = instruction_pointer(regs);
+> -	unsigned long instr = *(unsigned long *)pc;
+> -	int reg = (instr >> 12) & 15;
+> +	unsigned long instr;
+> +	int reg;
+> +
+> +	/*
+> +	 * This handler is only for kernel-mode PCIe config/IO space accesses.
+> +	 * User-mode aborts must be handled by the normal fault path, which will
+> +	 * deliver SIGBUS to the faulting task. Dereferencing a user-mode PC
+> +	 * from kernel context triggers a secondary fault that escalates to an
+> +	 * unhandled kernel oops.
+> +	 */
+> +	if (user_mode(regs))
+> +		return 1;
+> +
+> +	/* Safely read the faulting instruction to prevent recursive faults */
+> +	if (get_kernel_nofault(instr, (unsigned long *)pc))
+> +		return 1;
+> +
+> +	reg = (instr >> 12) & 15;
+>  
+>  	/*
+>  	 * If the instruction being executed was a read,
+> -- 
+> 2.53.0
+> 
