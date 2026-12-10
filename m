@@ -1,98 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.55
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796875851;
-	b=4p1/nJ5N1LVSz3+12pqcrIs3PsDmGlR1vBuK0dLSXuPnd4KExbm04jOYXiidahzrwXLi
-	 nH/j4UKm4a2NfKuEql4m2YZ6gILMobp03lJDS40xSq3hK9nm/w4onz7wJ+f16CBk0F7fT
-	 azmcDOcwxpzKnF70aO4n6iSu/knTsFyxFTbeHVJJmbc4Ku7EEVLnDOY71vzL3d0Vzl4fm
-	 9+C4CAAC477ib28ForZ6tAuiavlNg0LvwKP8fxvLBwEt1vnGKdYo15xghtfc6SdsiPaFn
-	 61ZFsrQCLea/NiBLI+gHiuwC1uGr14cJ+magWUwA+Wq+f4JFqYfZgWTgYsfjtF/dsfg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796875851;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=4i8Y7/LYPUSA5timf9/vrxGmmrNGrTTKw/l9Rf7PQFU=;
-	b=gk3uwFNh9Nldq+4wmO0/Zfor17VXO2+Kwv3kZPtkZnduCu5DECnWfxxvj7ItdEOLBdbf
-	 tE3d4VbLr1GBzo0ulF14zAoaidRL7UEsiVkqFIhHT2xYzsGY4P6Mo0re5mbrvADCaHdYC
-	 g6KhifFJt0QdIXp9Kh08ERsGuSF2ar129YCDMK6e/QTYefjqbahALhMGSrRKMvUcGGZDq
-	 iPr6pAG+7xs8Yv+amtcIzEg96ov9LeOaJc7aZ8lq5xzMEGeBa5jeQrMlLI/GJKrgfuX4Y
-	 QckeS98Lhkhj+bL7rBl/OoLIydTSgFXArmJiSLFDfw9gXjNudrVZrw/owqV9+5gBgxw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=AL9dNgVl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.55
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013055.outbound.protection.outlook.com [52.101.83.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796882984;
+	b=hSNSvBdtuO/nTDn+ZYBKTvd2A4iu/kNHfcieWI67xXEmDa3lbDOopAwlKusXFFqxEzpk
+	 Ig9IcK50VtQf3qg+HF7e8kTfJYGM6mi7r2sQoWb5fzGIA9Xlxs2izGGXeun/JfORWnjpF
+	 OEHWUlhMvZUVlPMa/BJwbgDurNN0nDY0+jXv016mT7SBXg2RLgn9r+iavg8o7S+/7iDqS
+	 9fM913OSqKhD4LK/sGi79jlWFNfcblGWF9b/FbDqlPHoKypb5tMiIsiOjZw0yt03j/lmk
+	 bDxIEss/qgVIGcMOGNUvzqfWck5ZvuMtwSFABHSMYtbcoOwrpJhltuJJOc9FHAWIx+g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796882984;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=rA7gLoTodcqrRWGoVzBlxomnubwxFfeLRFJEelvV8dQ=;
+	b=ArI50xUR0dk7228wLuSBzBwmD2s76XuZZvf/Y4puygqxcUxgkXLXNupaT9waHYxFP9PB
+	 o1yiNbXz7N7DI74AoRrfIbFRxgaMUx+YANFmkgwgZ0OVo2uq7QfGNOtt44G4fqOlz72zq
+	 EqV6uMinAfiSLLDUroSuE6DcNeK3GBj1pdK8P/FaCwdxBMGlj0/SVF268vhaDa53ryxWU
+	 MgIeQ0Zc8KkmguQH0DO1K16mBas41sX6aGI5MftRiUuZqnfszPIHxjGlgZKiXFIDWv42V
+	 lKoct9/5rBWsxjNwK5znjLdF3H6uMjk6TF5M0lAFTra0RVpp6SkfGOeRBpB+gRxPinA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hWTAhRM2;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 762A6606A31A
-	for <imx@lists.linux.dev>; Thu, 10 Dec 2026 04:10:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 762A6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0649D606A31D
+	for <imx@lists.linux.dev>; Thu, 10 Dec 2026 06:09:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0649D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=AL9dNgVl
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=t0S2RYnvnhXdHZL38eQTD42QP2Pr9Xndfzdl6pa9vyU3V2oOPtFFWXH3O+DZ/8rteM4olpNWb4iDCX0sRnPQ4bD7kEyf2kBE+8vqIzCaqS4geJyQcyaoAuGxRpiXOFUWJx696TNfV5nrgSh/8JnLXhQjkYlOpcIL5CD4TG0DYq4/TUA1lbU7oDySrc13Q7yzzchnotQylX785QyuegF8F0jaSsU24mlxq2xykp+6RijdV2zwkB3Y4AyYI7w8jczyEV29vAgdnM2ENtFwmKxf3SMM5viV1W8CP2TKn10enlypZEBfF89vrzrB99mz7sGmox2IQWBnQwoH6taImpCsVw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4i8Y7/LYPUSA5timf9/vrxGmmrNGrTTKw/l9Rf7PQFU=;
- b=vEK2eAgFFFTZ53HN7rRfvEitVnHcKomKwMwmkbNb4qOX2eLwJZJ22Rdum425UKpN/KxMltKiKyAQKQkz8NZEBPuBpn7XTuvhmIhv48KXaJj6khHmcTVPQUDTtwzLZRdYriTOiXq9D/b5umEOZ0vqexieSdM9Ofwc1q52FUNw9BayR+Vhx/3XOnj7LG0ICCxLZzJYZ4u4UBcPwFc1yiabUFRHqDpI5LBkGtgQ+8W3topWFbYOxEo+NxuHuGh3JVrPyaubh1C7dCgm5Eb07JSDCDY3JEK2HbWobWJdXVBm3spIFBQMDgOtY4XKmp28spcSrswpPIpjBUWU3yYaajsbvQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4i8Y7/LYPUSA5timf9/vrxGmmrNGrTTKw/l9Rf7PQFU=;
- b=AL9dNgVlpE1iQJzN8GW+InV+7VTiS/6Kz1MUuDVjpZ5I2kKos+AZdDieVo2fXTFBkgLlk2NoQ/3y6zLj6++6LdL99/Ht22Wr2eVa3lU3JqNNmghG+jqpzRgUS59Jr9Wi138PWiEJ7/0+I0qwbwI7n8st5ZW5nkrvVPPq25Ds8AvB6L5EnVqftOUhpxJjSDdS1sQoG7WvndMND/M4AVLHkfcyTEzosxtxeP3oROQt57wDrk3DcxMWNlQI5w6gSU/BQZq0KjqjKns+zZfhvxCw6005oJ2+FL9TKyuAIyQtInJkIYf6BODVkaNgiE+gHRST8OyliXdLZ5cEq+d4tePNtQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from VI1PR04MB5807.eurprd04.prod.outlook.com (2603:10a6:803:ec::21)
- by AM9PR04MB9001.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 10 Dec
- 2026 04:10:46 +0000
-Received: from VI1PR04MB5807.eurprd04.prod.outlook.com
- ([fe80::3da4:2827:d637:37de]) by VI1PR04MB5807.eurprd04.prod.outlook.com
- ([fe80::3da4:2827:d637:37de%7]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 04:10:46 +0000
-From: Joy Zou <joy.zou@oss.nxp.com>
-Date: Thu, 10 Dec 2026 12:15:28 +0800
-Subject: [PATCH 3/3] arm64: dts: imx952-evk: Add PF09 and PF53 thermal
- zones
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-952-thermal-v1-3-40ad2068ea44@oss.nxp.com>
-References: <20261210-952-thermal-v1-0-40ad2068ea44@oss.nxp.com>
-In-Reply-To: <20261210-952-thermal-v1-0-40ad2068ea44@oss.nxp.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Ye Li <ye.li@nxp.com>, 
- Jacky Bai <ping.bai@nxp.com>, Peng Fan <peng.fan@nxp.com>, 
- Dong Aisheng <aisheng.dong@nxp.com>
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, Joy Zou <joy.zou@oss.nxp.com>
-X-Mailer: b4 0.15.2
-X-ClientProxiedBy: SG2PR02CA0163.apcprd02.prod.outlook.com
- (2603:1096:4:181::18) To VI1PR04MB5807.eurprd04.prod.outlook.com
- (2603:10a6:803:ec::21)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hWTAhRM2
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b413d04c93so1051413a91.1
+        for <imx@lists.linux.dev>; Wed, 09 Dec 2026 22:09:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796882983; x=1797487783; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rA7gLoTodcqrRWGoVzBlxomnubwxFfeLRFJEelvV8dQ=;
+        b=hWTAhRM2FO83oTx6qWf1mJD5g+qF24aCZYRLZ8AUchXfHD9UcwG3afSUDk7p6o+FGW
+         c0uFCw2Cnxw071UKAkrnQIcbyK7ek570mYrfyhkJsPMTAOG9qTfk1zJX0HrEjW+1ocfq
+         IlP8MpcyrLXsxLHoAIquhWeKDHnr1rlxUQgz+RHafg19bPr8A7ir6GHpJjkUyF9CSF8E
+         4s9Ln3bkTpIWRKg02c+j1Sg0Z6+hghMqKZ4QRyqEZ8mmgU80NXwPbcfKfnaMkCTrmM/A
+         dfcjeiI5L7lsDhqtw9Bb/Va7XnarzohZz1TJidiGSqGuYhii1pu//qzMd2+Llvt1SOdT
+         S4+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796882983; x=1797487783;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rA7gLoTodcqrRWGoVzBlxomnubwxFfeLRFJEelvV8dQ=;
+        b=x/OhrchYeD/DXu/pkfdCU4vx5QYGu2vakE3CPEUxt/HHANOrHoidyZ/9/UfuMfK4kb
+         fhYpgSV64ST8Gfy2S6B1NY1SzG3/MwOJFi/iQfOzCL6NDRZNTEAp77aRHGp6DW9Fzqf/
+         nIhBjpT0y0v1vIItSasNqoJkd5bXnTMcHbH4lXFb8HbWJGRl+X5TsZkXtWLS7NYYY+aV
+         E4G5rD/K6BLMMFSZ6StEQRc9vpgJPvhuIif/0EZf4LjZE8eDEDHw7H68WOKqbhizXRU9
+         JjCGprrxOsfd4uHc2eiAWkhsyE/5J+nW01n7Y9ZT0X5kfgM8hPMj5iC6V2g950Xn8KEu
+         GI5A==
+X-Gm-Message-State: AB4q+uFLzJxJJNAjEthqDBqKx6V182U9g6vcghtXFYFTdG6M9eD++uYC
+	/3pC7rEuQSFf8J5W70e1JFRS35BCNgcave9RxyVRaBqlE8P23442eUji
+X-Gm-Gg: AZFdTZcDs8Bn4I3+yOZPvIjaGjdRbQ62kIIWL3UCqkUN6PiA7pdl27wbZZRXMPkBwR5
+	Ozbsp1D9z8orYfJeFSi3sjjLHqD0G0W0sa2L/1Y4WiET8sPVkUzj+g2of5XMd1dOD2Mtl0AD9tl
+	dmk5z/XAgMCJlOvLPMNM8RXzAkyVcVb/rd0kNQxYvEoCzdZEAkxeeQj342ib6mdGt8t1/NGJVuE
+	/k3GUaDZAutfAF+riJIFFEGgOxti9FsiO9HN2AFsveeqDBSFew2jZYI9JImwv5hyzA/GKmMKNTC
+	avglEFTO+1TNVkbKV/z+/FPalcXhiC+YACquSIkDx8qyiD1JPwCLQWkqxDAp3/ZbiWHVxlUimer
+	6CbYBtCHVp9Db9PV+GLPGnLW3ZGIsjweILRgJtvW8RwBzZoT+KS4U5fOyjPvCi/cJ88sSrsPPOY
+	P5jN86Sgt0Ulq0hR2uysBRrNsZ0JbIUzQpypx1zW+sNPR2XXDWzblzGRMJFt5Z+U1UwgjCnGsxW
+	9Q2JsIpFLerN6dtp7KWtIpXngrF+PKMMNhjsPPBsd4Qh6rT42bzp2NC/AO81/3TpZDCIMjBZxYq
+	T4lNZ9LJZ3lMQPpLlNCIAiwmDecOv0NxcUyPtZ3uY1DZb+8X0SQmEZx7f+BGQSHcjfojkQnERc+
+	3qYl14DoWBvXxCqv+pDv6fdUyEIscPOfCYaFFJu7TqfYAxnA=
+X-Received: by 2002:a17:90a:757:b0:3b4:9a2:9a2f with SMTP id 98e67ed59e1d1-3b86f35a66emr3937844a91.14.1796882983217;
+        Wed, 09 Dec 2026 22:09:43 -0800 (PST)
+Received: from lwq-server.tail118c18.ts.net ([74.176.208.23])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4f5ee83cbsm3035705b3a.0.2026.12.09.22.09.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 22:09:42 -0800 (PST)
+From: Yaohan Li <shunsheng1218@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Wei Fang <wei.fang@nxp.com>,
+	Frank Li <frank.li@nxp.com>,
+	Shenwei Wang <shenwei.wang@nxp.com>,
+	Richard Cochran <richardcochran@gmail.com>
+Cc: imx@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v3 0/3] net: fec: ptp: guard disabled PTP clock with tmreg_lock and preserve reload_period
+Date: Thu, 10 Dec 2026 14:09:33 +0800
+Message-Id: <20261210060936.3482778-1-shunsheng1218@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -102,130 +102,112 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: VI1PR04MB5807:EE_|AM9PR04MB9001:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: a60d2845-4621-4c95-b119-95ea02b2c49f
-request-id: 7bff5f13-9f36-4c5f-6426-08df567390e6
-X-MS-Office365-Filtering-Correlation-Id: 7bff5f13-9f36-4c5f-6426-08df567390e6
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|376014|23010399003|366016|1800799024|11063799006|261009223027099003|921020|18002099003|22082099003|10067099003|56012099006|261102123227099003|261021123027099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info:
-	z5JJ6yE5KYXi6ZCNeYsbO5DYOEPfdfPFzytfuEU16KjC988TWixKJz9xOGVPCqmSWI1VsZ/fFlZn9B7uOqQQe8xbASfPZElukRovEWWECMhUW1ecE0EswMrIbJ+YQbps9M7Aw5UwK0TZhbuDTNCYQUCV3jQAzmEeGO/TfXoPNFaNvjup9Bez0Z2wiVCI2ZcK4/DNnabWwh/ZXLRZiQFM0C6Ub/vK9Ovf6P01SvDHhTxlrd2ZSQkftwTvhhv2x1iZpY4PhTblu6hMQgEFX8Z5HqkSn0lj0BvYrt1MEbW0PSGwIEMl7Fn0S/d9eohj8N4vBfM2Q/bH8IPuZGYq/XNnsNw2RpSruIcv8BadumWc5Ntah6rNweE7m0rW+uswnVTgINPBAwbWACr63bLHtJNO1/5jzQlIM5txi9EUgBZmSm/4At2ngxVkNvg7z2gdi2qZclMRQdZU+uzY31qqFFrwRAN7Q6wodbmuLi/wyWrCbdGx+PFe5lWhii/tR+sTZ3VzYjUs7038B1DswhzUWfT70xo+4cnkYl4W/Von3Bgl4xrLNgoyS9YhaxE8RdV8c/9hjtENOBpkyPCkE2nsDMp2bEfai7l6GyQHPzIN5seIpVelsEM1a0SYjgmKgLHuaIJx4pDCsU4rNuZr9L7euCC8esrlj7N05iEgEhSFO1e0ATsE/yU1mwBYXjbkppSNlhf4t1dvUJBHarJJJVnRTZGLfQ==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(23010399003)(366016)(1800799024)(11063799006)(261009223027099003)(921020)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?SWxHNjcxWEhYcm1jb2dNS094NkY5WlEzYXhmeXlJK1RDMVRIZDluVTlJTVpv?=
- =?utf-8?B?Vm5md2UxejY2Ui9VVi9NUFROL1Uyckc0NXhXcm1Vcnl0OUZaajRKblJQN05C?=
- =?utf-8?B?V2Z6MGxsaUxPNEJlZThyTEpRdXhraVhYSzhOVS9IYjBGbFAyS0JFZ2t3SXpS?=
- =?utf-8?B?VHNEMVVoQzdkTHR4Ri8zd1NkZ203eG9zZ3VBRGx5ZnplZndnUXRvQktWVWJn?=
- =?utf-8?B?RXpOajRoN2hYL1lVVjFyOGhGSVFRLzVMMEZqVzMybmFrWVkwZG9jVWJGT0wy?=
- =?utf-8?B?bHkyT1BQS0ZsdzRoSDRZLzlMY2dMckVHVnBtM003Z2hxZkFSQTR3Qm9zTkNw?=
- =?utf-8?B?QURHVHE5b3JwZGZ6K3pMeEZ6KzdhQzlNYUlUZnpVYjdaSnk2K01aeDMrQWx4?=
- =?utf-8?B?ZURFeXlITHoyZmN6aG15d0d6WG1kSEFKdyszeEJFZkN2Z0VpNHNTZ3RGcWUx?=
- =?utf-8?B?eXM2eCtRNksxQUJDU3EwajFybWZ0aEZhdG5XaFNGb3VyV2JyQVdOWWFSVDZZ?=
- =?utf-8?B?akVLaGhIWUVJS005TTBzejN1UzNwSW9wemswR0JSNENlZlprWTNpZEhMNkhS?=
- =?utf-8?B?Y3k2QmEvZFVlc2hTRFFvNHk0c0tHT2gyeHVDOTQvVXovVm11MjdrV2Zvaksz?=
- =?utf-8?B?bVNocC9KclUzU0ZmeThhdkJLaXNYWk1ubHo1RGE3N2lDTk0rL2dTUGdoT0dK?=
- =?utf-8?B?N1RFY0hVZkdtRmRTSU9kQTdQazRzMCtTV2VRYXhLRXZyaE54bDZnNkg3NnR3?=
- =?utf-8?B?VFN4aFJFWG9BTFI0SEMra2J3RVNoUFVkdmUzRHBlNUhjbGp1RXE1L1RGaDB3?=
- =?utf-8?B?Zm1naU95STZnYVRzQ1grcVJxOFpmVG1DSkRTdCtwV1pNSExPSnRQdENaNkxB?=
- =?utf-8?B?U2dEci83ei82WFE0TXY0Y0hNbVFYRStPdFB6ZU11TXMvOGl3TFNmMkMyV0dX?=
- =?utf-8?B?OEgzNFFBL2tLUkFkNTBpbWtla2NmejgycDZXQVlYYjZjU0dxdVlJLzB3Tm16?=
- =?utf-8?B?cHlnZ29BbnJVZzREb3hoSVFVajNpV1NNdXNCWHA1dW9wRFdwNXEzMHM4NnNr?=
- =?utf-8?B?UTY3bjdGOVBTVDJlVHdacHB4MDl4YkdxQWtoanFNamYvODdqMnhYQnBnZTdO?=
- =?utf-8?B?VzhhT29VenBCTG9kSTJKbEpsd2kxMG9NUDFaNVR5c3hEQnNmU1ZWSjltNkRW?=
- =?utf-8?B?RlBRamRpWFRTOTdvTENQT1pOVjQ3dHRlZVpHc3RVNWJ6dnYyWWUwUUpCUWJ1?=
- =?utf-8?B?KzI5LzhmQ0I5ZzE0d1NsRlZJRERpQ3FybGsxOW9FeXFnbzZqa0tLOWtMWXNn?=
- =?utf-8?B?dy8vcGlzWTBCS3V6ZXVGRjJZazdvMWllOXNKRGtFcU5TN2pXczNNK1RzSVZs?=
- =?utf-8?B?azM1NkVPZkg0N2xpdkpmSCs2Y3FnMm5uVmx2RGtBWnoyS3krU2I0QjNsUElF?=
- =?utf-8?B?cHdiYVJwckswT1ZOODBSc1RKRndHM2FnT0dzR1lTTUZkUklRVXUvUmRKcHFF?=
- =?utf-8?B?bkx3eXBKK2hFNHJ1NmQ5Z1I0a0s4MHBnQ2dQS1lFd3RtSVduWVlVUUJrYzVv?=
- =?utf-8?B?VVFlRUpxZFdXYXljRHNnZUtmeWlwZjB0aWJiWnU0elRsNkRHMkE3R3VRUE9Y?=
- =?utf-8?B?UEtwUUdXRkQ2MTd0QjZzTmpuK3FMU3FPajcrVDNkZDVYblhPM0w4V1FmMHNi?=
- =?utf-8?B?RWpEUUZ3SU50K3BQWkJwVWdEb0IxNm96QlNSdVR6NUV1blVlUmdiS1VCMlgx?=
- =?utf-8?B?MnJTbkFrR0pMNjloNkpFNTNaaGw1TVZMelZuQUtTZklOQXZ3L3lOUk5jMjgz?=
- =?utf-8?B?ZEF6K1JvMDFsRm0xVEF5WUQ0eTJEMkRzOTg5dnVkM1dzcEF5MG1NMFhETkVT?=
- =?utf-8?B?RmRqR1dWVzFrRER0UFM4cm1LOWVGTTk5aFYxWSswa085N3U0amhZa1JxRHB5?=
- =?utf-8?B?M0xSWWVOUEs0Y0dtNlVHdEVLZEFRRm1RenpSRm5pNVJTaTA2d2Q3cFNoN0h3?=
- =?utf-8?B?Smhkdk1JSUpoV3VESXdpSXQ5S0VKSllFdDRCbG5RMENGcXdGS3E5WFo3WFNi?=
- =?utf-8?B?R2xZblBCdjkrcVUrcGhLVGd4R3VoU3Y1b0hBQjVpc29zdzNJTFdoOHpxWlJT?=
- =?utf-8?B?bWpqR2dDYWJ6MHVkQ05Vc0VFM0xQN1QxaDFNWEtBc21yU2lOWEg4K0hxcTJz?=
- =?utf-8?B?bmd3WFlCd25heUQrK0h0bk9LcVBSd3hWNjBXS0szUkhtN24zRlE1Z1ZTek4x?=
- =?utf-8?B?UTcwNkdrQ3d6cGg4TmRlN25BK3MvT0RIajFIaThaRkJsTWtnSVJIcXZyNlVt?=
- =?utf-8?B?a3oxS3hDS1NJWWN0MjQ0SnFQZ2hSUFJBYlQ2WXhsQzh5SzIrV3QxYU9uUlBS?=
- =?utf-8?Q?LZ2PQ6fxNmLRV4Hvqgis1BDJbFaohcKcK1g3L?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7bff5f13-9f36-4c5f-6426-08df567390e6
-X-MS-Exchange-CrossTenant-AuthSource: VI1PR04MB5807.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 04:10:46.5075
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: oUBLplSGrl/Vc6X9KqvMv12vehI9vCsAeKUxds9vaVViWjGBUwzOSw8kVN2B5KN4fgw/wBlDoouAgZyYxnSveAASGlG66TmICyaqPvrQttqqAuUb5JsX1Imw28VxO/Os
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9PR04MB9001
+Content-Transfer-Encoding: 8bit
 
-Add thermal zones with passive and critical trip points for
-PF09 and PF53 using SCMI thermal sensors.
+This series fixes missing fep->ptp_clk_on guards in the FEC PTP driver,
+disarms FEC_TCSR before gating clk_ptp to prevent level-triggered PPS
+IRQ storms and soft-reset state mismatches, and preserves an active
+PEROUT reload_period when a competing PPS request is rejected.
 
-Signed-off-by: Joy Zou <joy.zou@oss.nxp.com>
----
- arch/arm64/boot/dts/freescale/imx952-evk.dts | 38 ++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
+How these issues were discovered:
+- The missing clock-off guards in fec_ptp_adjfine(), fec_ptp_enable_pps(),
+  and fec_ptp_pps_disable(), as well as the reload_period overwrite, were
+  found by source-code inspection with AI-assisted analysis.
+- Wei Fang pointed out the same clock-off issue in fec_pps_interrupt()
+  and fec_ptp_pps_perout() during v1 review, and confirmed during v2
+  review that clearing FEC_TCSR before gating clk_ptp is preferred over
+  managing PPS IRQ enable/disable depth.
+- Sashiko AI reviews pointed out the level-triggered PPS IRQ storm case,
+  the delayed perout_timer race across clock-off, and disabling PPS while
+  the PTP clock is gated.
 
-diff --git a/arch/arm64/boot/dts/freescale/imx952-evk.dts b/arch/arm64/boot/dts/freescale/imx952-evk.dts
-index 241a200b43ff..eeeb067b006f 100644
---- a/arch/arm64/boot/dts/freescale/imx952-evk.dts
-+++ b/arch/arm64/boot/dts/freescale/imx952-evk.dts
-@@ -621,6 +621,44 @@ map4 {
- 			};
- 		};
- 	};
-+
-+	pf09-thermal {
-+		polling-delay-passive = <250>;
-+		polling-delay = <2000>;
-+		thermal-sensors = <&scmi_sensor 2>;
-+		trips {
-+			pf09_alert: trip0 {
-+				temperature = <140000>;
-+				hysteresis = <2000>;
-+				type = "passive";
-+			};
-+
-+			pf09_crit: trip1 {
-+				temperature = <155000>;
-+				hysteresis = <2000>;
-+				type = "critical";
-+			};
-+		};
-+	};
-+
-+	pf53soc-thermal {
-+		polling-delay-passive = <250>;
-+		polling-delay = <2000>;
-+		thermal-sensors = <&scmi_sensor 3>;
-+		trips {
-+			pf5302_alert: trip0 {
-+				temperature = <140000>;
-+				hysteresis = <2000>;
-+				type = "passive";
-+			};
-+
-+			pf5302_crit: trip1 {
-+				temperature = <155000>;
-+				hysteresis = <2000>;
-+				type = "critical";
-+			};
-+		};
-+	};
- };
- 
- &tpm3 {
+Overview:
+- Patch 1/3 replaces fep->ptp_clk_mutex with fep->tmreg_lock so atomic
+  paths (hardirq and hrtimer) can synchronize against PTP clock gating
+  while keeping clk_prepare_enable()/clk_disable_unprepare() outside the
+  spinlock.
+- Patch 2/3 adds fec_ptp_clock_off() to W1C-clear TF and disarm
+  TIE/TMODE/TDRE in FEC_TCSR before clearing fep->perout_enable and
+  fep->ptp_clk_on and canceling any pending fep->perout_timer outside
+  fep->tmreg_lock (preserving fep->pps_enable for fec_ptp_restore_state()
+  on reopen/resume while keeping PEROUT software state consistent with
+  the disarmed hardware channel since PEROUT is not restored across
+  close/reopen), starts fep->perout_timer under fep->tmreg_lock in
+  fec_ptp_enable(), clears fep->ptp_clock in fec_ptp_stop() so
+  fec_probe() error unwind after clk_ipg disable never touches MMIO, and
+  checks fep->ptp_clk_on across fec_ptp_adjfine(), fec_ptp_enable_pps()
+  (honoring disable while clock-off by clearing saved software state
+  without MMIO), fec_ptp_pps_perout(), fec_ptp_pps_disable(), and
+  fec_pps_interrupt().
+- Patch 3/3 moves the fep->reload_period update inside
+  fec_ptp_enable_pps() after the clock-on and perout_enable checks.
+
+Stable backport note:
+Patch 2/3 depends on the tmreg_lock conversion in patch 1/3.  Stable
+backports must include patch 1/3 before patch 2/3.
+
+Scope boundary:
+Clearing fep->ptp_clock in fec_ptp_stop() only prevents probe error
+unwind after clk_ipg disable from touching MMIO; PHC teardown
+synchronization between fec_pps_interrupt() and ptp_clock_unregister()
+in fec_ptp_stop() and PTP-core sysfs/ioctl pincfg_mux serialization
+remain out of scope for this series.
+
+Changes in v3:
+- Patch 1/3: Use the existing unlock label in fec_ptp_enable() per Wei
+  Fang's review; set fep->ptp_clk_on = true only after all clocks in
+  fec_enet_clk_enable(ndev, true) succeed, and gate clk_ptp before
+  clk_enet_out/clk_ref/clk_2x_txclk on disable.
+- Patch 2/3:
+  * Add fec_ptp_clock_off() to clear FEC_TCSR (W1C TF plus
+    TIE/TMODE/TDRE clear + readback flush), clear fep->perout_enable and
+    fep->ptp_clk_on under tmreg_lock, and cancel fep->perout_timer
+    outside tmreg_lock before gating clk_ptp (preserving fep->pps_enable
+    for restore on reopen/resume), and clear fep->ptp_clock in
+    fec_ptp_stop() for probe error unwind safety.
+  * Start fep->perout_timer under fep->tmreg_lock in fec_ptp_enable() so
+    a delayed PEROUT timer cannot be armed after clock-off cancels it,
+    and check !fep->ptp_clk_on || !fep->perout_enable in
+    fec_ptp_pps_perout().
+  * Allow PPS disable while the PTP clock is gated in
+    fec_ptp_enable_pps() by clearing fep->pps_enable and
+    fep->ptp_saved_state.pps_enable without accessing MMIO (returning 0),
+    while continuing to return -EOPNOTSUPP for PPS enable.
+  * Remove the duplicate pre-cancel check in fec_ptp_pps_disable() and
+    always return 0 (checking fep->perout_enable and fep->ptp_clk_on
+    under tmreg_lock) per Wei Fang's review.
+  * Switch fec_pps_interrupt() to spin_lock()/spin_unlock() with a
+    single unlock label per Wei Fang's review.
+- Patch 3/3: Unchanged from v2.
+- Link to v2: https://lore.kernel.org/all/20261207114906.2893788-1-shunsheng1218@gmail.com/
+- Link to v1: https://lore.kernel.org/all/20261207070110.2593457-1-shunsheng1218@gmail.com/
+
+Testing:
+Each patch was compile-tested with W=1 on x86_64 and arm64 (0 warnings)
+and the series applies cleanly to netdev/net and netdev/net-next.
+The QEMU tests (x86_64, KASAN + PROVE_LOCKING) link the FEC PTP
+implementation (fec_ptp.c) against simulated MMIO, W1C FEC_TCSR,
+clock-gating, dual-FEC shared clk_ptp, and persistent level-triggered
+IRQ models across S1-S22 (including direct/deferred PEROUT close/reopen,
+hrtimer_start under tmreg_lock lockdep full-cycle verification, PPS
+disable while clock-off, probe unwind with clk_ipg off, suspend/resume,
+and concurrent stress): all S1-S22 pass with 0 illegal MMIO, 0 storm
+IRQs, 0 leaked timers, and 0 KASAN/lockdep/WARN diagnostics.  The full
+FEC MAC clock-management path in fec_main.c has been source-reviewed and
+compile-tested, but not exercised on physical i.MX hardware.
+
+Assisted by AI (Claude/Gemini); all code and test results were reviewed
+by the author.
+
+Yaohan Li (3):
+  net: fec: ptp: replace ptp_clk_mutex with tmreg_lock
+  net: fec: ptp: guard PTP register accesses when PTP clock is disabled
+  net: fec: ptp: do not overwrite reload_period when PEROUT is active
+
+ drivers/net/ethernet/freescale/fec.h      |   2 +-
+ drivers/net/ethernet/freescale/fec_main.c |  29 ++---
+ drivers/net/ethernet/freescale/fec_ptp.c  | 146 +++++++++++++++-------
+ 3 files changed, 111 insertions(+), 66 deletions(-)
 
 -- 
 2.34.1
