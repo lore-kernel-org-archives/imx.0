@@ -1,153 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.156.75
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796976403;
-	b=F9DLbhVHVDDrAb+4TYaUSeRrdRjQ1kYRfuPvmNNTfnhN/7d24Zhvf8ylDw/YlPOlP4M/
-	 ESYOejgkSi1llgFU4c8JQk8ORT1khLkyxWCvb2F2XSV0RAozx5YRDFq1k2DEiSJJbNAM7
-	 aoWN28ZfWHB1V+Jgn8Ruen2EW2u2OK06ptt8GYv22BVb8nGIk1j/7+vtJipSzbx/tQ8d0
-	 aHa10ykDzqr04HGGIuLxz5POc2Sr42Lyhqd/7BmF9aeQIb5ykK1G4E5a2yI9zbMcJMgD0
-	 nskV20ofvamZ1S8H26I9zIrUCVsQcr/UQK+Ps4uDVhsRXrDTn0mSz1labZSe22KcUrA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796976403;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=2LYAOg9hp1AbJ9cTt2oZzNeS5cIlTlH3lDLglVbFX8I=;
-	b=seGLI1baL2SH8bDCmNz+GN/ua0nqWEjLhj+mDWNtDBdu5u9IwIzB9oVGHbDcxDmlxZ+K
-	 tPwBpWwyQFeqDSvxc03XwSHdO0VB+3u73KfVZqdbYh/LvCp49jHHsehHFrdkuh4dek6uC
-	 BAygVPiEgFoNcYVL8fsrx89ymvVLJcYm1oI5T4PS7r1pohLG7fLgqhux8naO6ix3Lx0Jv
-	 WubFsx0NR3coxCanUhmPVYYF7jYw2r/XtfBiR+Z1MTG5DvwDA5d4OX6dgfsjroeBblie0
-	 sV78q4RSQv6fOQrfaM/yMXcYJcIH7io87TiOOdb2y96f1xJjP0UUnbvcMKmL+RiWqzQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chipsnmedia.com;
-	spf=fail smtp.mailfrom=chipsnmedia.com;
-	dkim=pass header.d=chipsnmedia.com header.i=@chipsnmedia.com header.a=rsa-sha256 header.s=selector2 header.b=cVdNpYJC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.156.75
-Received: from PUWP216CU001.outbound.protection.outlook.com (mail-koreasouthazon11020075.outbound.protection.outlook.com [52.101.156.75])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796978621;
+	b=o6o6EM4P2gZ/u53jFx8xmPbskgz2lP1gnefcwSHH3XFjlLVqBBUDcBLzFCKnWANHPbk+
+	 rpY9eM6Gqd4upoUfUVtu/csOMk6px+TzgYH+xz/ol8cns426oZn3cJGD681ltPwZZ0N8+
+	 OTpfAlHUSyDb9CQNrENIvkJUbDeztxZGNKN0+VtgAj6/gpqYm9hUK5caqqasHAhLyXDnZ
+	 b0IA9jLJwieEsNRVktii9mJtM1VjcQCrjJxVPe5LdzLesbvTUFRSCM8FCZ4jfNSTmbohT
+	 41ikKac0WngkQn3pvIN2vHIR4sX8NlkhTG4puTVOt6HrKHjM4UCEyWYqLxMzb8cVrXg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796978621;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=fQJA/Nj6IkSziDfjaP8IdYQNINTC0BspEeqRWOOAWkc=;
+	b=uKwSeIjZScHGD2TTP9p5WIelTPpsAWzmoFhsSWqNlrvI9J5Zry4rs6j7XNi2Bt6gPFAY
+	 WN+9AkeF8GIGBICDyRrliGz/Og3OX7LIoMY3khyK2PjtQP7xZZNqwJSXaQNtTOLkRCF8H
+	 FLk/fzcoMz34OFRNDi8mNzyDAjtbH8sUJDWu2ifgV76eJJDt0VEyVHotk7OadF0QFaxLM
+	 WqH1PhHKOGau+U6egEQQSjhV6YCs7qcFkJKVKzx7hpnwDPny1NFScb8B2Yom4cVqnvxOi
+	 8ccSfTt7BzYhp1JrEO0ZKy4+U1p4MgGMPwthTqFDP4DR9KyeA5wceiYR7FOKvOH9Qzw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AMpsBy1z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EBBD606A31A
-	for <imx@lists.linux.dev>; Fri, 11 Dec 2026 08:06:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EBBD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chipsnmedia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=chipsnmedia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DB20606A32D;
+	Fri, 11 Dec 2026 08:43:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chipsnmedia.com header.i=@chipsnmedia.com header.a=rsa-sha256 header.s=selector2 header.b=cVdNpYJC
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Zp05t1BI0WVrfG5Dfp1H93EUJ4lAEo+RiqSFLzDaRleInWvW+4GVeKEewT4uAvVO+v82j+Omsm1/znaR1vmkcBHvIIFMS38PtarL1vA8ZQHVUOchpu0tsrsVc5y98zW2givmyjoGtPtggRTIJ1/GC4AwH1GH9SuvS8IfyR9ecXZi6giyaje9hAx8kk+/mLGv9caFjvYqM+FtTxx17KUdxB8Cnai7QeYJ4DDJniufAFa6CQo10I/YUahKCL6/bgB78rhEKrbeF9Q46J1ylFn9F6oR+Lvvc3s8blzPnbB8qaWPUEXxSD3MShgXRXywIICrgB7MZ3ZazgPuCBgIxx1+kw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2LYAOg9hp1AbJ9cTt2oZzNeS5cIlTlH3lDLglVbFX8I=;
- b=EjCUiOAngJh3WjOKIGO5MXFLqcnVCd/OedUlM5AsIIaniJtPSEF/QjtMszaZin//sY1kSapLjsdABvkLBAtIQBAXQIR444lJS8tp30kfAivmmksjwcTG4X+n9n0bL0wqP61JQejFKC6MCAfWMrGyz/E2yOrhFSBh5NlVHYpQ7clOnY5VW1hUBCFy6NX+6oMqJE6iRusuW7gxxj/EdORpQ1lbu8SeIzY9ckha0ZS5ZDbEOpqTgW3IACWUDjW4P8zUFvwe1iA3AwtdIR1rq0H/2ZhkdA1wnJu+MgkKaAQDRG5B2OAmYDXN/W2+VtSKTBFhrpRuaqk+XG8I6MX92aCcwA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=chipsnmedia.com; dmarc=pass action=none
- header.from=chipsnmedia.com; dkim=pass header.d=chipsnmedia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=chipsnmedia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=2LYAOg9hp1AbJ9cTt2oZzNeS5cIlTlH3lDLglVbFX8I=;
- b=cVdNpYJCC/pYD9zCpVL0qEzMAifpbEh67UIaho4WL2+cIeqQXTsOVJz40dCDMNSLXsa/3sLqcU+F6EOnn588KfH4y9MY17EkXfZuOZ6kaEeWE8RV1/UzvUf04JfscvCxz6S4yWK4mDnq75LeJR3mEuLUVIH2lsUcSqYcfE6nlyBou7l3l3DD/vG/6fjcSRopDbj7GnX6CfNd0wdGVA8EnXhdG32dgBSoVXMOnctHMqeFKUIDRioLEv1HK8HYqcRKG0Js2URHeXcLI3VYSMn/DO41sU7WSIVQeyIIsihmnPkE555EOxbXNambVdZCS3abpBmTtpqH3JR4+2EMbduGGA==
-Received: from SL2P216MB2441.KORP216.PROD.OUTLOOK.COM (2603:1096:101:1b9::8)
- by PU4P216MB1238.KORP216.PROD.OUTLOOK.COM (2603:1096:301:aa::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.11; Fri, 11 Dec
- 2026 08:06:38 +0000
-Received: from SL2P216MB2441.KORP216.PROD.OUTLOOK.COM
- ([fe80::f234:3bc6:9197:8232]) by SL2P216MB2441.KORP216.PROD.OUTLOOK.COM
- ([fe80::f234:3bc6:9197:8232%2]) with mapi id 15.21.0709.009; Fri, 11 Dec 2026
- 08:06:37 +0000
-From: Nas Chung <nas.chung@chipsnmedia.com>
-To: Frank Li <Frank.li@oss.nxp.com>
-CC: Mauro Carvalho Chehab <mchehab@kernel.org>, Hans Verkuil
-	<hverkuil@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
-	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Frank Li
-	<Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-	"linux-media@vger.kernel.org" <linux-media@vger.kernel.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"imx@lists.linux.dev" <imx@lists.linux.dev>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, Fabio Estevam <festevam@gmail.com>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>, Nicolas Dufresne
-	<nicolas.dufresne@collabora.com>, Ming Qian <ming.qian@oss.nxp.com>, Marek
- Vasut <marek.vasut@mailbox.org>, "jackson.lee" <jackson.lee@chipsnmedia.com>,
-	"lafley.kim" <lafley.kim@chipsnmedia.com>
-Subject: RE: [PATCH v9 03/11] media: chips-media: wave6: Add Wave6 core driver
-Thread-Topic: [PATCH v9 03/11] media: chips-media: wave6: Add Wave6 core
- driver
-Thread-Index: AQHdhq0tREdYpQaN6UO2uNA7a0ierLdTTbmAgAQw1cA=
-Date: Fri, 11 Dec 2026 08:06:37 +0000
-Message-ID:
- <SL2P216MB2441FE93FF9D948E1659F9D5FB532@SL2P216MB2441.KORP216.PROD.OUTLOOK.COM>
-References: <cover.1796632836.git.nas.chung@chipsnmedia.com>
- <444b6643ebb9e086be6a0d78ee3f22e614363aa5.1796632836.git.nas.chung@chipsnmedia.com>
- <axgqGxHgdHtqtTYW@SMW015318>
-In-Reply-To: <axgqGxHgdHtqtTYW@SMW015318>
-Accept-Language: en-US, ko-KR
-Content-Language: ko-KR
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=chipsnmedia.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: SL2P216MB2441:EE_|PU4P216MB1238:EE_
-x-ms-office365-filtering-correlation-id: bc0cb841-9e07-4d36-e213-08df575dae40
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|376014|7416014|23010399003|1800799024|56012099006|4143699003|18002099003|22082099003|261026121527099003|261022075727099003|261021135927099003|261102123227099003|261009223027099003|261021121427099003|10067099003|38070700021;
-x-microsoft-antispam-message-info:
- BXLcZbwiuoJZfr1rxg6Cq536Q1Tvr25YZjI2WuQbaCDykBMb6LaOKVX8Z35idq0/D+r/2T6qdGff0Rg72MRQctK1PJ8vYriFp4zCmsn+5m4ELY6kxnGNDwWlSik7kn1cxmAVsscMSsVkARuisWYXtGcUTn5OnuPSBsFZf08L0ln0gdZED6+PX8fqSrry9CjX/Et0H5HoYRjiHDlIvoz6haoZ3v0vrhDnrzrw0evpA2US8fE9zUegW+n95YiTSaEqTMiHhfJePlLwNEcCUXGDCE1heIGHh7LfIpA+ECyyz3TKF08ao4A9ApgUra3SYFsGioMR2UZIj5TI0jQ0mB5FQj/vsCH+FlnJq8dm0NTzgWBpFED3louO6GXnbFws7FHGLezCmau+4g/+90szMG1maV4NiQzfN+hNB0sHRNMjHhqk51Tdl6/kZEiWFVVcFJgdlpu8PxT2U5PMkuxhXNc36eou7hIXsA42Jg/y6q1aBwQbMFLZBzwpbEYL+afqvVBXZnEE+nVSlFnSFlVkdG7qMRk/9SSE5uzRy6EIntrf+37YyeB1KdMgeIsF1b+dtwggnRv8nUtzjkl5Y1v9RZVL55DMlHlAikbQ5nAsvrlrb8JL6a8diumYKRXYXp/gUGhgMfDCIG+P6QGPkCZInihOCvKjYZgBBDFPTRmvsy6raWTko61eMwKN7qth/AeGFdD7K+OmGvDbzkV2zg3s+wsaQfmqEq0YKQ8vCoREh8jSc5U=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SL2P216MB2441.KORP216.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(7416014)(23010399003)(1800799024)(56012099006)(4143699003)(18002099003)(22082099003)(261026121527099003)(261022075727099003)(261021135927099003)(261102123227099003)(261009223027099003)(261021121427099003)(10067099003)(38070700021);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?9Z3pW9OjsEm2hu1Xy+5KOuQ7zGvtJVQ/+dyvWM4KgAzBTwzifqAQjLqTw8lE?=
- =?us-ascii?Q?uYgzioISdA5eYhoWCzawHXIivRA9y4VmiVoEinMh2Jr9+lWjKMgjecjAeXNb?=
- =?us-ascii?Q?dX0YWM1XV/noTlevYZ9WOQD/U6jidm22fGoRzGOOVtxgeVvBCaLd1hODzBgj?=
- =?us-ascii?Q?UFaXgdPIN+sQJ4ydWSPXYC5+FmsG0D9+VTBw1bjmoZi9MrAgDvRfnOTD70yF?=
- =?us-ascii?Q?xzH76MHT38/YyLP0Kz14N3ugx7wQT5dE+LHdhXj+E6YFl3x4LkHNwYHr5/LO?=
- =?us-ascii?Q?38ymiOyIYaXFsQE7qziF6ow9FWt7LuO30Ghxy6tF1KgM86mv6hW+E6W92FvW?=
- =?us-ascii?Q?gds+mqr5mafPHZSwAVxIBFCOGi4+eH0D8yxtvGrbUsRw1RMPd/DYwGl/JMlp?=
- =?us-ascii?Q?vxj0JuiGCfDOA2HCAjyzPc2+EzQi/TDcjGIvLdfrqeXjLs4N5ZDZuGzCQ6Dm?=
- =?us-ascii?Q?XX+LTgSalYlFCNKRQfXkPZ9dIFR5jXuayO+Y56OlOFrgNqoRqCn48Okb0KVR?=
- =?us-ascii?Q?DfDvTzEorEHqQGqBKd704B81fJVm38Iz5ThAig7e2ItsBN42n3ruajKGfdD7?=
- =?us-ascii?Q?wDlrOT9L20XEfwwivTiKtlPC6sOf0gQGt4acXs6smxG0JHqjSZDWRxNNWcJK?=
- =?us-ascii?Q?hXUz2MjurWwzZcvQRHNav3pxAXXjoRDDUCy5fU89y2vB46H5/a8QyoWY4cVA?=
- =?us-ascii?Q?nZ1XnKf/8cT+pzehb15RYnBM54zLPBgKRojPsf31c9E5i7Oy+BOYcaM+t75Z?=
- =?us-ascii?Q?X2iqq146cVZaWHiE2YYRXQXwCM+k3I6VIuLAXV7ZLShy2BielT/hcIE7Ye1Z?=
- =?us-ascii?Q?yaSpaFj8y0f3My5hQcJfuva9h688IJFYPbI0Tr5eLtlhyPhXsZnbY9VHbA2S?=
- =?us-ascii?Q?IdErLd7YCWt2erm2zq9hK/12VMJXUIWTzghDUKUvxtXGCSgzrtxzKSZvqE3f?=
- =?us-ascii?Q?csiesZ73AIF/piVUmR3Dwwbpw1Cpd5mpYge/oWHhB45S6tpGt9WYkOZ1o5Df?=
- =?us-ascii?Q?o5fkaRig0wX5Flqjm1KUwFWh8QjjWvd+yK2qHOpsNP8tq8NsFHzoRbx+1KCe?=
- =?us-ascii?Q?qSJqDq5O4aDCKEwkMiujuEE07DGVLxowOGdKxwdscUOLGI4mSxYTwfY3m8dH?=
- =?us-ascii?Q?IpuyaN5rLHBjO/JBi1VRQZa/snbpvo+xcFILviTkXwe6yGhh3o4A8qxaw+2a?=
- =?us-ascii?Q?EgHor8LZ89uhmLHTxwbk2jJpPxY+fTMdF+lqwtIBU/gNZIXhu+tGZ2gXAv5h?=
- =?us-ascii?Q?6H7skJnZUw21vPTFfeHWpcNq/DbdEx0a26XObJ9voEP6LrcRi7xIt1xJuBEQ?=
- =?us-ascii?Q?0BMGAsXBieInKZ7Hv/uhIG9DChyTUDwQ2vWoFPqjIt+bTpcAMdRCK8yUEnCW?=
- =?us-ascii?Q?UtvH+xhCvm3q+1+Qfer8DZu2+pPVcSn0IIbE4CaqyLTstiFOoiYCk+YmjZyx?=
- =?us-ascii?Q?CljDbNpauDY8gW/sAHyvj4gObnDuE4vOw7uVgtUK/jqcItuB5oVdbPQXk8P6?=
- =?us-ascii?Q?UV7b6llsHnzAlXEA+ApzO/1HTM+yPyFXJdZnYGGHDV/1+2ZP2RG+CGP5y0r9?=
- =?us-ascii?Q?DGd64MUEPvr4RjABhm7dhatnUZVnZe7UPsnOqtzZWlFM5NPMMQv1MMmtSKbk?=
- =?us-ascii?Q?guPsNuYTIZrNKFxlsUrLlg+eStZyNPKd2xycnaeCS8+trOHurIPIs/Dy9UOJ?=
- =?us-ascii?Q?aqrHSYkA/i/RjdjFIigpgeEQ7AmGG2G/cj0oX7SfdUhflMfNE9eCiMicE2aU?=
- =?us-ascii?Q?6UHqH1JwjA=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AMpsBy1z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5881F1F0092B;
+	Fri, 11 Dec 2026 08:43:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796978620;
+	bh=fQJA/Nj6IkSziDfjaP8IdYQNINTC0BspEeqRWOOAWkc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=AMpsBy1zV767Dgu8JY2Q6us6W2K2wruLiPddltPNDGQ4DZJDfenvha2ODVYgb3PJj
+	 9U7oXZW0rWx4fLsY0U5DshKAbMdRr6LUhgaiGRaVxy63DAWjaPGgwBsYjh0YSnyxnt
+	 9UHwzv7GLTxRHtsn6ionbTrBJzHTwnbC3flmhUrEzqmvbhktE0VUR0fGp4gBUE+/K+
+	 uIJYfCFxW9/akAJgRVMxqx9MTVp5Z4EjgnfDWe09AvqV4eXFJ51ohvqdtRfQTfXNTw
+	 4D050LAa7ukZauUkQjwhPRuT5s12KpOipU9dsaeaVdzN5Xbe8Gr8rwQKJCG5CjuR6q
+	 irVmEzDcB6R9Q==
+Message-ID: <sashiko-outbox-262898@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v2] net: stmmac: Stop the DMA on shutdown of
+ platform devices
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexey Charkov" <alchark@flipper.net>
+Cc: imx@lists.linux.dev, linux-amlogic@lists.infradead.org, linux-sunxi@lists.linux.dev, Frank.Li@kernel.org, neil.armstrong@linaro.org, wsa+renesas@sang-engineering.com
+In-Reply-To: <20261210-rk-dwmac-shutdown-v2-1-712cef3a9764@flipper.net>
+References: <20261210-rk-dwmac-shutdown-v2-1-712cef3a9764@flipper.net>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
@@ -158,70 +60,153 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: chipsnmedia.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: SL2P216MB2441.KORP216.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: bc0cb841-9e07-4d36-e213-08df575dae40
-X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 08:06:37.6699
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 4d70c8e9-142b-4389-b7f2-fa8a3c68c467
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: BCJ7hI/lBOMH10P5GBSe3Q8UCIqZ7R2eaoSfmocR7vEmEMzUANnZCVeg1/aaKUuR6d8AWIMvyFsH84sjmBpHVkdgH9S8dwCG0vilyPY34iU=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PU4P216MB1238
+Date: Fri, 11 Dec 2026 08:43:39 +0000
 
-Hi, Frank.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] net: stmmac: stmmac_pltfr_shutdown() breaks PHY Wake-on-LAN
+  on power-off
+- [Medium] net: stmmac: stmmac_pltfr_shutdown() leaves
+  priv->service_task uncanceled
+- [Low] net: stmmac: TOCTOU race checking device_may_wakeup() outside
+  rtnl_lock()
+--
 
-> -----Original Message-----
-> From: Frank Li <Frank.li@oss.nxp.com>
-> Sent: Wednesday, December 9, 2026 1:03 AM
-> To: Nas Chung <nas.chung@chipsnmedia.com>
-> Cc: Mauro Carvalho Chehab <mchehab@kernel.org>; Hans Verkuil
-> <hverkuil@kernel.org>; Rob Herring <robh@kernel.org>; Krzysztof Kozlowski
-> <krzk+dt@kernel.org>; Conor Dooley <conor+dt@kernel.org>; Frank Li
-> <Frank.Li@nxp.com>; Sascha Hauer <s.hauer@pengutronix.de>; linux-
-> media@vger.kernel.org; devicetree@vger.kernel.org; linux-
-> kernel@vger.kernel.org; imx@lists.linux.dev; linux-arm-
-> kernel@lists.infradead.org; Fabio Estevam <festevam@gmail.com>;
-> Pengutronix Kernel Team <kernel@pengutronix.de>; Nicolas Dufresne
-> <nicolas.dufresne@collabora.com>; Ming Qian <ming.qian@oss.nxp.com>; Mare=
-k
-> Vasut <marek.vasut@mailbox.org>; jackson.lee <jackson.lee@chipsnmedia.com=
->;
-> lafley.kim <lafley.kim@chipsnmedia.com>
-> Subject: Re: [PATCH v9 03/11] media: chips-media: wave6: Add Wave6 core
-> driver
->=20
+commit ab91aa2f3b205275fc1c6c7901c299f26b07f4c2
+Author: Alexey Charkov <alchark@flipper.net>
 
-...
+net: stmmac: Stop the DMA on shutdown of platform devices
 
-> > +static int wave6_vpu_core_runtime_suspend(struct device *dev)
-> > +{
-> > +	struct vpu_core_device *core =3D dev_get_drvdata(dev);
-> > +
-> > +	if (WARN_ON(!core))
-> > +		return -ENODEV;
-> > +
-> > +	if (core->vpu_held) {
->=20
-> why not check active_count? so needn't vpu_held
+This commit adds a stmmac_pltfr_shutdown() helper to detach and close runni=
+ng
+stmmac platform devices on shutdown while skipping power-off when Wake-on-L=
+AN
+is armed, and wires it into all stmmac platform glue drivers.
 
-active_count alone is not enough. It can differ from the reference
-when power/control is used. Two cases on i.MX95.
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c b/driv=
+ers/net/ethernet/stmicro/stmmac/stmmac_platform.c
+> index fc5c62b775886..a7ccd67ae00e2 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
 
-1. decode, "on", close, "auto". The core suspends with
-active_count 0, so the put is skipped and the VPU stays powered.
+[ ... ]
 
-2. "on" while another core decodes, then decode, "auto", close.
-The core suspends with active_count 1 but no reference, so the
-put drops the other core's reference.
+> @@ -913,6 +914,28 @@ void stmmac_pltfr_remove(struct platform_device *pde=
+v)
+>  }
+>  EXPORT_SYMBOL_GPL(stmmac_pltfr_remove);
+> =20
+> +/**
+> + * stmmac_pltfr_shutdown
+> + * @pdev: pointer to the platform device
+> + * Description: Closes a running interface, so that the DMA stops before
+> + * kexec hands its buffers to the next kernel. Leaves an interface armed=
+ for
+> + * Wake-on-LAN alone on power-off.
+> + */
+> +void stmmac_pltfr_shutdown(struct platform_device *pdev)
+> +{
+> +	struct net_device *ndev =3D platform_get_drvdata(pdev);
+> +
+> +	if (system_state =3D=3D SYSTEM_POWER_OFF && device_may_wakeup(&pdev->de=
+v))
+> +		return;
 
-Still, based on your suggestion, I think both fields can be removed. Call
-wave6_vpu_get() in every runtime resume and wave6_vpu_put() in every
-runtime suspend. The runtime PM status then tells whether the core
-holds the reference.
+[Severity: Medium]
+Does checking only device_may_wakeup(&pdev->dev) break PHY-handled
+Wake-on-LAN on power-off?
 
-Thanks for the suggestion.
+In stmmac, device_set_wakeup_enable(priv->device, !!wolopts) is only called
+from stmmac_mac_wol_set() for MAC-handled modes.  When a wakeup-capable PHY
+handles Wake-on-LAN, phylink_ethtool_set_wol() strips the PHY-handled modes
+before calling the MAC (and platforms with STMMAC_FLAG_USE_PHY_WOL never
+even mark priv->device wakeup-capable), so wakeup is enabled on the PHY
+device and tracked in ndev->ethtool->wol_enabled while
+device_may_wakeup(&pdev->dev) stays false.
 
-Nas.
+On SYSTEM_POWER_OFF, stmmac_pltfr_shutdown() then falls through to
+dev_close(ndev) -> stmmac_release() -> phylink_disconnect_phy() ->
+phy_detach_internal(), which asserts the PHY reset and disarms PHY
+Wake-on-LAN.  Checking ndev->ethtool->wol_enabled (or phy_may_wakeup() on
+ndev->phydev) alongside device_may_wakeup(&pdev->dev) would cover both MAC
+and PHY Wake-on-LAN.
 
+Once PHY Wake-on-LAN is preserved here, sun8i_dwmac_shutdown() will also
+need to avoid calling sun8i_dwmac_exit() when stmmac_pltfr_shutdown() leaves
+the interface up, so it does not disable gmac->regulator or unpower the
+internal PHY.
+
+> +
+> +	rtnl_lock();
+
+[Severity: Low]
+Can checking device_may_wakeup(&pdev->dev) before rtnl_lock() race with a
+concurrent ethtool Wake-on-LAN update during power-off?
+
+kernel_shutdown_prepare(SYSTEM_POWER_OFF) calls device_shutdown() without
+freezing userspace, so ethtool can arm Wake-on-LAN under rtnl_lock() while
+shutdown is running:
+
+CPU0 (shutdown)                   CPU1 (ethtool)
+stmmac_pltfr_shutdown()
+  device_may_wakeup() -> false
+                                  rtnl_lock()
+                                  ethnl_ops_begin() -> present
+                                  stmmac_mac_wol_set()
+                                    device_set_wakeup_enable(..., true)
+                                  rtnl_unlock()
+  rtnl_lock()
+  netif_device_detach(ndev)
+  dev_close(ndev)                 <-- resets PHY despite WoL armed
+  rtnl_unlock()
+
+Moving the SYSTEM_POWER_OFF wakeup check inside rtnl_lock() before
+netif_device_detach(ndev) serializes it with ethnl_ops_begin() and
+dev_ethtool_locked(), which check netif_device_present() under rtnl_lock().
+
+> +	netif_device_detach(ndev);
+> +	if (netif_running(ndev))
+> +		dev_close(ndev);
+> +	rtnl_unlock();
+> +}
+
+[Severity: Medium]
+Can an uncanceled priv->service_task run after stmmac_pltfr_shutdown()
+returns and runtime-resume the device?
+
+If stmmac_global_err() queued priv->service_task while the interface was up
+and userspace then closed the interface so pm_runtime_put() suspended
+pdev->dev to RPM_SUSPENDED, device_shutdown() calls pm_runtime_get_noresume=
+()
+without disabling runtime PM.  Because stmmac_pltfr_shutdown() neither clea=
+rs
+STMMAC_RESET_REQUESTED nor cancels priv->service_task, stmmac_reset_subtask=
+()
+can still execute after shutdown:
+
+CPU0 (shutdown)             kworker (priv->wq)
+stmmac_pltfr_shutdown()
+  rtnl_lock()
+  netif_device_detach(ndev)
+  rtnl_unlock()
+                            stmmac_reset_subtask()
+                              rtnl_lock()
+                              dev_open(priv->dev, NULL)
+                                __dev_open()
+                                  pm_runtime_resume(dev->dev.parent)
+                                    stmmac_runtime_resume()
+                                      <-- re-enables clocks after shutdown
+
+Before returning -ENODEV for the detached netdev, __dev_open() calls
+pm_runtime_resume(dev->dev.parent), which invokes stmmac_runtime_resume() ->
+stmmac_bus_clks_config(priv, true) on glue drivers using stmmac_pltfr_pm_ops
+and re-enables stmmac_clk, pclk, and platform clks_config() while parent and
+supplier devices are shutting down.
+
+Clearing STMMAC_RESET_REQUESTED under rtnl_lock() and calling
+cancel_work_sync(&priv->service_task) after rtnl_unlock() would prevent
+reset work from running after shutdown.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-rk-dwmac-s=
+hutdown-v2-1-712cef3a9764@flipper.net?part=3D1
