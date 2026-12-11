@@ -1,63 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.19.12.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796949064;
-	b=GW7QuCAWEAKw/k1SCG1gk/AIaJb2cLr7NBJnPGoTvEseUgRdv5nXOrp7CS+hWXm4yEIk
-	 uznAhehYE4yJOth9YVi6Mc5A4dbYk486InF4di8n4D5g59ui++LxEWxSEeZCkJ2CkqjCo
-	 MOx6cWYmnENBxc7CMnfFKUpeOFGnWO/q5c7wKDuhK/O3XEKkH93h/hjlXkZfGyssRNcpS
-	 z4jXgbJBtk2sWi5MuqEtpox+zrj5DSAYoYDxYPI4RxUYrJipmWuVKwVgXgcVjj9pR7/Q1
-	 yJkSz8qqcFiN23VZM1L1MIsv2U5FnuORPeOsIgifwJiVD1MNNHTHysYI45rCwYy0R7A==
+	t=1796969353;
+	b=qy7TvDOsZJyMw9pCwo7HGVjYysxG11cLhg2JeOx/LvJp5B7oF4nZjsPOcNY4iyWlji5T
+	 jAtVFYc9sVFpwDToy1Qbth0nWjy65jhfO7KD6aC2rc6JL6KokQthp2uDeB/4nE1kw+s62
+	 Cc1cEvrBYgX2E8tEk5zTb+mGXPg8yPb4kbdkgJq3IaqtWqmmRsRZBuTk0mZ1r63HkbmMe
+	 S0DPNBN4ULGWgW1fwtsAU3DZyDBchkbqzSIQADdgF/gL3ZXCs35ryRn9mH8kJ7fHFDtx2
+	 fkfUDu0DGFWTkBYhDi9H9xGcw/CbmTpFgVklOrrfh+QkK+e+5OPlvN/7+XMt9DXjaSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796949064;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=Nta+Tppd3cN7SnC07qYZpK3CBUNn/cZhy99STPN06x0=;
-	b=rbX8dIPsLC1xgOkNYveLF/NnTy4HIXFxCuEj9UFxCZJ2pGU0k3fHfqgBZw+2QVyPl+vn
-	 mTvFAAk+oBDSI4QUBEOvrmukF0HWA45Siao8P553LqyMH/4gq8zpHeGtXRPjCqNb3EQGD
-	 +S4Umd9J3TjYJiObthpRt0Dls0XZ4HhmVDHxPawSiH6a53QbptfOF9llHnJRbyU0amWGl
-	 ++Z3t4Z65h27WAsT/iNwhmgd/GjN084v+ztcJtDbySFUcU4jmPFZjAm6Wqrm6ujenKd2F
-	 U6YX+xwt4i5ZQlAyaocF5M3SxisWh3uUbnO/0siXSz6zJYIUMQxRAF3c2obu4Li+zfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796969353;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-Get-Message-Sender-Via:X-Authenticated-Sender:X-Source:
+	 X-Source-Args:X-Source-Dir;
+	bh=aR9lg0zdlytMNRoqR1jae+vu0Ubzy5fEq8GcUfOtD20=;
+	b=2i6XGlhU19JH35tJ3Vu6zjb6XMnsOXRecmbDwnNIkatOvP96nzdWb2LRSPjXTrtvR4XK
+	 WVyKbe3Ktpg5643gzDTTaEWf5WPVQSHeHL7LRahata0fq836CpbdHZdKNLJOFF4N0cgA6
+	 Z+O9j8ARxTZ+GRI5pDh/4dBkTBhXA5R9zMh40BLA2q691ieZc/RPFotxobxqND1wxM890
+	 E4e/143KcatpJ8Xd53U22HfA/MSdAwDCac/qzP85p3Qhc1CRz+edi2UDhR5Rk5EY578N7
+	 3jTLb7RpZtP5bz5rBZBvDqXDxOT8H6XS8uZYYT1ULRMjBpTcs/KEOV16CUpkgchkBCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=free.fr;
-	spf=pass smtp.mailfrom=free.fr;
-	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=FtU3P5N5;
-	arc=none smtp.remote-ip=212.27.42.6
-Received: from smtp6-g21.free.fr (smtp6-g21.free.fr [212.27.42.6])
+	dmarc=none header.from=norik.com;
+	spf=pass smtp.mailfrom=norik.com;
+	dkim=pass header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=FXy0eHXm;
+	arc=none smtp.remote-ip=46.19.12.180
+Received: from cp2.siel.si (cp2.siel.si [46.19.12.180])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5447E606A31D;
-	Fri, 11 Dec 2026 00:31:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5447E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C49BB606A31D
+	for <imx@lists.linux.dev>; Fri, 11 Dec 2026 06:09:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C49BB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=norik.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=norik.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=FtU3P5N5
-Received: from L30177.local (unknown [IPv6:2a01:e0a:ac2:22b0:f051:2d02:32e9:bf9a])
-	(Authenticated sender: vjardin@free.fr)
-	by smtp6-g21.free.fr (Postfix) with ESMTPSA id 432D3780331;
-	Fri, 11 Dec 2026 01:30:57 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
-	s=smtp-20201208; t=1796949062;
-	bh=dCjxUJG2gw1jQ3PDoDr166V3WJFCkFlpPvQYvJqf4uk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=FtU3P5N5hj4dXtMQGDN2zXuUGku3a7seSUu+NzELddllKOg6vFAjH4nhbYWm/jOrF
-	 abeHG9Qqsa1H2eNkCiJd+WBWZA5Kfv7W9tOYdCdGtWvNSEOXO2Pls84xbwZa/dC+oQ
-	 sRR3afoDWkmNjzo08aDqt1ybJfsxqmgezWllnAlU7edvVYF4Sv1IrsByg5Mn+vL/qo
-	 cGsWqDBdVHRQHuFunOtmRqHYiPV6i2RzkN9D+G265CNE5d+zRO6YK/WBYCLoG48744
-	 Ueiy7h/HfhLHAa8+24C5f70mnFJTCCB4tJ5McFIVKD5Y3kGTVYn+RLA1Wr8yiZPSJJ
-	 WZmM9+3Sobr7g==
-Date: Fri, 11 Dec 2026 01:30:55 +0100
-From: Vincent Jardin <vjardin@free.fr>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org,
-	conor+dt@kernel.org, Frank.Li@kernel.org
-Subject: Re: [PATCH v9 1/2] arm64: dts: lx2160a: describe the pad muxes as
- the DCFG RCW override
-Message-ID: <axtEP_Dnt5cvdJ6G@L30177.local>
-References: <20261211-for-upstream-lx2160a-rcw-pinmux-v1-v9-0-9a25ae5b2aa0@free.fr>
- <20261211-for-upstream-lx2160a-rcw-pinmux-v1-v9-1-9a25ae5b2aa0@free.fr>
- <sashiko-outbox-262227@kernel.org>
+	dkim=pass (2048-bit key) header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=FXy0eHXm
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=norik.com;
+	s=default; h=Content-Transfer-Encoding:MIME-Version:Message-Id:Date:Subject:
+	Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=aR9lg0zdlytMNRoqR1jae+vu0Ubzy5fEq8GcUfOtD20=; b=FXy0eHXmudZg4LsFqYM7YUatc/
+	XHioCjzbaWf2N9MO+VApOvxPpAUuYwFtb/7uxrEMJhVM2uyl+W/750gR9DdaccvZJY6Py1BnXJsyC
+	78yBSFnJV0ry+aXEOyeLLZI0bwHi9WjEfyBpcBF6VqUygpPVIdnV2Mrgr+aVNxiaNGC986Iv7tigi
+	AnBEU5HResMEoT1g5iJJz3lj2sBr229KoiG5ukZcAWtbKq/JBuhYa23sbxbk9pc1aOA/8KTIBrSFP
+	eOlXcnfrDOmkBtsQFKBCuxH0WP5qrp7yAOuMCBRTVjwGDkbRQR+exyMNpaI6Lk+8OR1tqbjZMSXkN
+	ryFxa/LQ==;
+Received: from 89-212-21-243.static.t-2.net ([89.212.21.243]:38256 helo=and-HP-Z4..)
+	by cp2.siel.si with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <andrej.picej@norik.com>)
+	id 1xbtob-00000002eih-2Z03;
+	Fri, 11 Dec 2026 07:09:09 +0100
+From: Andrej Picej <andrej.picej@norik.com>
+To: Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: kernel@pengutronix.de,
+	Fabio Estevam <festevam@gmail.com>,
+	Teresa Remmet <t.remmet@phytec.de>,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	upstream@lists.phytec.de,
+	Andrej Picej <andrej.picej@norik.com>
+Subject: [PATCH v3] arm64: dts: imx8mm-phyboard-polis-rdk: Keep WLAN powered in suspend
+Date: Fri, 11 Dec 2026 07:08:57 +0100
+Message-Id: <20261211060857.3998466-1-andrej.picej@norik.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -67,35 +81,70 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-262227@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - cp2.siel.si
+X-AntiAbuse: Original Domain - lists.linux.dev
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - norik.com
+X-Get-Message-Sender-Via: cp2.siel.si: authenticated_id: andrej.picej@norik.com
+X-Authenticated-Sender: cp2.siel.si: andrej.picej@norik.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
 
-Hi M. Bot,
+Without cap-power-off-card, brcmfmac keeps the WLAN card powered during
+suspend and requests MMC_PM_KEEP_POWER. usdhc1 does not advertise it, so
+mmc_sdio_suspend() warns and the card stops responding (-110).
 
-On Fri, Dec 11, 2026 at 12:01:28AM +0000, sashiko-bot@kernel.org wrote:
-> [Severity: High]
-> Does removing the pinctrl-single node here permanently defer probing of
-> consumers such as i2c0..i2c7, fspi, and esdhc0?
->
-> There is no driver matching "fsl,lx2160a-rcw-pinmux" in the tree, and
-> drivers/soc/fsl/guts.c has no LX2160A soc_data or RCW override helper.
+Add keep-power-in-suspend to usdhc1. As the card stays powered, also keep
+NVCC_SD1, the I/O supply of the usdhc1 pins and WL_REG_ON, on at 3.3 V in
+suspend.
 
-The driver, its fsl-guts part and both bindings are applied to the
-pinctrl tree for v7.5. This patch shall go through the i.MX tree, so
-they'll meet/integrate in linux-next later:
-  https://lore.kernel.org/all/CAD++jL=UmhmFCZye9B8a8mqZ5UfnaERPPBo+XE8qEz7_MWKC2g@mail.gmail.com/
-The driver is built in with ARCH_LAYERSCAPE, same than the arm64 defconfig.
+Signed-off-by: Andrej Picej <andrej.picej@norik.com>
+---
+Changes in v3:
+- Set the NVCC_SD1 suspend voltage to 3.3 V, so that LDO1_STBY_VOLT is
+  programmed and does not depend on the PMIC OTP default (Sashiko review)
+- Link to v2: https://lore.kernel.org/all/20261208123514.1960035-1-andrej.picej@norik.com/
 
-[...]
+Changes in v2:
+- Also keep NVCC_SD1 (reg_nvcc_sd1) on in suspend, it supplies the usdhc1
+  pins and WL_REG_ON of the powered card (Sashiko review)
+- Link to v1: https://lore.kernel.org/all/20261203130049.2041041-1-andrej.picej@norik.com/
+---
 
-> [Severity: Medium]
-> Will this break make dtbs_check for LX2160A and LX2162A device trees?
+ .../boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts   | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-With those two bindings, dtbs_check gives no warning on the
-LX2160A and LX2162A device trees.
-
-Thank you,
-  Vincent
-
+diff --git a/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts b/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
+index 6043e7d16306..efbe7a309616 100644
+--- a/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
++++ b/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
+@@ -218,6 +218,15 @@ &pcie_phy {
+ 	status = "okay";
+ };
+ 
++&reg_nvcc_sd1 {
++	regulator-state-mem {
++		/delete-property/ regulator-off-in-suspend;
++		regulator-on-in-suspend;
++		regulator-suspend-max-microvolt = <3300000>;
++		regulator-suspend-min-microvolt = <3300000>;
++	};
++};
++
+ /* RTC */
+ &rv3028 {
+ 	interrupt-parent = <&gpio1>;
+@@ -304,6 +313,7 @@ &usdhc1 {
+ 	assigned-clocks = <&clk IMX8MM_CLK_USDHC1>;
+ 	assigned-clock-rates = <200000000>;
+ 	bus-width = <4>;
++	keep-power-in-suspend;
+ 	mmc-pwrseq = <&usdhc1_pwrseq>;
+ 	non-removable;
+ 	no-1-8-v;
+-- 
+2.34.1
 
