@@ -1,57 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796969412;
-	b=5gkSbWZ7swHYG5m1CMHOA8EhtanFswzfk2iplZzMCU35dn427yUTOT+SaXuyc2PWcRxL
-	 dtapDFXh1PFFxqfb12KabMZTr5Lm4NJSpROko41D/HZRWEARYUrOlU74tClKFABywI5Oe
-	 KaJw6QdJyzyzd2ctBZDTYm/Q7GYeH+xIifwhRH3dofyTXqGcKQg4og2bscBRQGycUNTgx
-	 UQ36QV2vgBJ6klCyzOj6HbZPa/O01m7fgp+YO3phNVo5YFZ0DDEimyRlMc1anG1WRZmym
-	 niHz10vO14Phltl343X7UkYtoz/s9g+MV7xlbYujQ9hyWbg7ksPVBjIuO3kUtJAVnRA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796969412;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=1uKMwh5KFWTmgc7jmbPEh8S8U0Dz2eu5Z3CSwWaU0U4=;
-	b=nZyanGyNr6mz0qIgfPX6bdfNBIIwelKrw6TORrvTgqTVjxoxlqerTZAWyU5jdBI3akzy
-	 TKGOvhNHUktyz+TmjZplYqGB7Z1yMRYq09D375ah/JdzzY9zqSoMmGvmr/hzG5c4yujD0
-	 8D12tMqsXIyid27qmwn1fvTpf4a3j0cIGPbH0y8bJ8S9RAuoe/LAdxYQrAQJnO0HZ+GEf
-	 NehzLVk/CDdl7zYYxJYrfLXKn9LxdMLkzAGwv5IgOQhxgXgykN2u08ffMvJn8r6vvDdnv
-	 o8OlQVmxq28HiDMT84FjSB0SABRt0pKmtzr7cmmuXrNvBBtFiuT3N8Wd7KOhX66V9ew==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e6ouVjfU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.61
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796969590;
+	b=MNefMotqXO74AXrefHzYCGuJjayHWx7zDy576rwk2wMHZYujQlpy70TbifaQNiR+gFhb
+	 X82H1MrNhFeMqalo3nby+dFDD11g9/YeIPA/wQ5WjGloW21Lhk2JqWpY6/nV/TeTSmfYS
+	 1oLDL1sYLCGhSLsXjM1lOPJcmU7k2jwHswNAmin/uny9zPwA91LARolImUauXg3EnUDhp
+	 GmMxqKlHUXfSrpsex2Uv8nUmeU2ru9JU3674LTN8vyskTGHfgjrar0Cs6933+gA47+zxO
+	 yLpauNQxnecdHnTvpP3ZizBVP9t96iz/SlIVHSuf96/0pV8ZqV93v2lzLLkvg7+RC1g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796969590;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=xZ35ZolrbKDwyzOQ48dMLMjeNncQEMNEEkC6Y1OFI+8=;
+	b=O9TXluwTymSMgVmZAKkUFRdykvWVI9HFN8eXPJWkd+zb1YJtJWNH3YsX0bVzOFvPeZiO
+	 8dUFg+2FiJnsMQJyb9HxggjjkqGxs7TrT8eLxqQMVRgUxmci2nTUuLQ1xQs6zay4PnOmw
+	 ikB64+4SFP6id9dnVvIt7b/5Cqnk4PDFmp47015PD8BupgFcZZMo8eYtmFcPQis/qq4GK
+	 RnBQBmx+LXc+g3LgLwhBHtOUYuY/Myy1J45tqUdwSdynbJD74SwlKaMGdNkgotY1PLlup
+	 GiVHR8OQ7MUeHihgtX/9x4xm1ooYlWTXs+ADgFFeMII9Xj4HxJfb3lQSaYWUNHWvGvA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=f5wbfdQV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.61
+Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010061.outbound.protection.outlook.com [52.101.69.61])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 784C6606A689
-	for <imx@lists.linux.dev>; Fri, 11 Dec 2026 06:10:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15A2A606A6AB
+	for <imx@lists.linux.dev>; Fri, 11 Dec 2026 06:13:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15A2A606A6AB
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e6ouVjfU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F383E1F00A1B;
-	Fri, 11 Dec 2026 06:10:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796969412;
-	bh=1uKMwh5KFWTmgc7jmbPEh8S8U0Dz2eu5Z3CSwWaU0U4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=e6ouVjfUovdQ2F2GBMXreKFXwAoxp9Yeq+IVVcc9RtsJuiFPkGi6cegnXWqIAzWqK
-	 YutFCDn5VoQ1rxLiw8ej8E+M4iPOLrd7ZNgPPtRaYiQmWVLLRMoqxKzPAPjKIQm0ay
-	 jArTowTOTBjAF9NCml4X5B06dbne597g126JK2HMV1tKkPvCndOc8YGHrSoKOq8oq7
-	 C+K7QvC2b0yWh7So59UdWb5eQSxhHf2lxMPMny1CT5cyje2nmJtdCVpBoR+uKP/DJX
-	 dr/SRnJ7agwR+L4KEH3fF4NQ3zXgqDrZtTa44pDdOfNY3FJlEh4w3GR0Eo9CtBBRvz
-	 LmlqpQI5IQDsA==
-Message-ID: <sashiko-outbox-262634@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v3 2/3] net: fec: ptp: guard PTP register accesses
- when PTP clock is disabled
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yaohan Li" <shunsheng1218@gmail.com>
-Cc: imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261210060936.3482778-3-shunsheng1218@gmail.com>
-References: <20261210060936.3482778-1-shunsheng1218@gmail.com>
- <20261210060936.3482778-3-shunsheng1218@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=f5wbfdQV
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=QcE8UQyeDVAZYfryKrqY2VGjKR7fcAtW5KgkS+83THBJpvGGMU/6m/v20Hxhoa58abQWI64mKEoYJxngHuB63qy9ILQwCG6mFzDmQ5h+xJZazeMihTY7nHMYTq+wJ437s+RDgcJ0ezDrjS7Wz3be9HCwEHr4NW81V96E9WVIw9IBuwPIYQMyzegbSFbIyWTjLFhqadHtgoWJ0ewAgxebOhYM0hCbeYu21O9D0tAoY49oKj+SoBJ7PaURS/ZIxv01jCAarRxT7Vhgaao3u7E+q3vzQo3PBgmhHaaz0fg/Acn+J8qGMdDYt29pWTuloJWx1GZ8h3BdIMWIVgnAlp2MbQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=xZ35ZolrbKDwyzOQ48dMLMjeNncQEMNEEkC6Y1OFI+8=;
+ b=I9mHZ2+TqsqiBfu6RFMA+56eZwtFBE8RPC03aSqw+Hf36LcepDsm+LNbwAU0sHVqab4PM4Nr8LglF2DQ/ZgzMXnFzNmWrbHAqOJeWe9m6y9HfOuMRfXnNJl9Od6tfkNDhnm/47px5NVUnWt0APpl28j+3aGsJp39isP6ACO58Senw5J0Smcju6QpFVpM0MZ/C5bMarmTJWd2kVnJcAutkPxGFwMc1ugJ4cdvdXCfqYr5I/Zk/HnSnrlbiB9M+Ahzx7DYNvPusi4hA/xUnLHtw+TMpr/yn6yQLl3C82tLr5SOsXClrfCJQ8k7Ia8H+2NeXiCh0FtOzcAM5dcdKS+xXQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=xZ35ZolrbKDwyzOQ48dMLMjeNncQEMNEEkC6Y1OFI+8=;
+ b=f5wbfdQVak7m8YdWkTMEW5yt2T2iKW4LauNAChBqAjjG1Uv28Xx42jJ2G3lGmeL7Ax7u7+9z+eW0BkC041A9AFQgWpCsav0d24LWfKuOZDubpQJfzksTr7BITyY5pZ1/da8uPKaqJhAUZXF5Rzbfz6OeFzhjktvraH9zApYUX7jAPZ6AcEpQcwiSIZDjLx6pbmlYjB6OVgyPfDpKv+28SY+O7yNaMilHWaWlttFPZOIJmvGmypvpWloOv7bwbBNIN25n3MFZaag/L1DkRIx3wEXjN4zfX3KBMjXdWb/kfD6HIYLCE0xlqMRqt084tL7UOEkCVwbT7hp6NJqZBbTyHQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from VE1PR04MB7216.eurprd04.prod.outlook.com (2603:10a6:800:1b0::22)
+ by VI0PR04MB12324.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
+ 2026 06:13:06 +0000
+Received: from VE1PR04MB7216.eurprd04.prod.outlook.com
+ ([fe80::a9a5:cf83:dbe8:1f74]) by VE1PR04MB7216.eurprd04.prod.outlook.com
+ ([fe80::a9a5:cf83:dbe8:1f74%6]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
+ 06:13:06 +0000
+From: wei.fang@oss.nxp.com
+To: xiaoning.wang@nxp.com,
+	claudiu.manoil@nxp.com,
+	vladimir.oltean@nxp.com,
+	andrew@lunn.ch,
+	olteanv@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	chleroy@kernel.org,
+	richardcochran@gmail.com,
+	andrew+netdev@lunn.ch
+Cc: wei.fang@nxp.com,
+	imx@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH v3 net-next 00/14] net: enetc: refactor NTMP table handling and add generic helpers
+Date: Fri, 11 Dec 2026 14:18:02 +0800
+Message-Id: <20261211061817.597311-1-wei.fang@oss.nxp.com>
+X-Mailer: git-send-email 2.34.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SI2PR01CA0002.apcprd01.prod.exchangelabs.com
+ (2603:1096:4:191::21) To VE1PR04MB7216.eurprd04.prod.outlook.com
+ (2603:10a6:800:1b0::22)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -61,166 +106,131 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 06:10:11 +0000
+X-MS-TrafficTypeDiagnostic: VE1PR04MB7216:EE_|VI0PR04MB12324:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 0b257f9d-88ad-466a-801f-02e841df68f7
+request-id: 6275aad7-da49-428a-fb01-08df574dd1dc
+X-MS-Office365-Filtering-Correlation-Id: 6275aad7-da49-428a-fb01-08df574dd1dc
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|19092799006|7416014|376014|366016|23010399003|11063799006|6133799003|18002099003|3023799007|10067099003|921020|56012099006|261022075727099003|261021121427099003|261102123227099003|261022105027099003|261028144727099003|261021123027099003|261009223027099003|261026140227099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info:
+	zaMi3fTwOZsTkQ27Qog/d6DhBTmSt18HUDTStMbTZ6vAB/5bFWPeAPbmzPty67bunHoIa3n87hMSpYe65q21OPdO5nyXH5WtH0MdTgxUrcBos4T4XdBh4VhZzXzcZ5feGOW/t1f13Iqs+ViChG+XC2bRRa9lSLW7V4zZ+bnd/XOPUC8YtVJIxPzxJfYz8SLTpH7Jkz0K97PZ/Qvkdh3bTX2E5ajEoqWr7WDfuvH19U0B8XXUcQgyMxCfIekKhqlzRvScK/TlVL4Jj9hIe7YlYx98vw/YddG+7oZ/Tf73LKMME+Rs73yw8fIz5p/hkHpjZBcitDvoqtlWLH+xVlsi1dViaue19wYtLxyq1kO2CaL1lopYvnF1rOfCxZamMBU35awd1nSlJ7Hry8UQV1P505hN0/k8qwmjdGPYBtORKzKOsCYIvd4b02Wqw29XpbFk1XbxLxkj3izU5UMfqKp+YKN7ckeWJ4BBsZBUZt2bIBOQx/ngFSVnK0gUxaWYvU+3mx8e8DFrWiHrAhOc/5lwFDtYEBJB15e2B80sUPhRJsQtMQlPDDof0+05/eSbQ0AdiH23EHrDgSrStuttIRhIeLwBCQAV+gxCYbSH4LN+89ImOWX5Qx2WmOKF9PV27P3pq+fvYpKoese+R7PeIDcTOeFOX7gnPn24bnRdKzEiSts=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(19092799006)(7416014)(376014)(366016)(23010399003)(11063799006)(6133799003)(18002099003)(3023799007)(10067099003)(921020)(56012099006)(261022075727099003)(261021121427099003)(261102123227099003)(261022105027099003)(261028144727099003)(261021123027099003)(261009223027099003)(261026140227099003)(261026121527099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?6IMr155kbcZNMKoZldv3Ug7F8JtU1o8BMNWVbdLiTFpdkfMw2lRvV3XhUHH0?=
+ =?us-ascii?Q?D/iHAYREVItj4f83CoTAJpfYwAeRMiHjf6WGsZ5Lb1jvbZvv620Zy6HF7lgv?=
+ =?us-ascii?Q?j8sDjQsyQmxf2IanJlNQQbmWbU5t5eJprFfFpAAJErkKQaWQn3Wvl4idT8d8?=
+ =?us-ascii?Q?QdHR2NIzOuFW09m6DEcM8OgtWp5Iu+ZmUrhzK75uAxgiQahLkYxb3+w0XtnP?=
+ =?us-ascii?Q?wMI4Ia2RctHrBdamKWTE3HE+wNWxsu6Jrsg0RUzNZiT/YXVsTT7HauYYgYoO?=
+ =?us-ascii?Q?nMjy1+F5SgruabPoFduO8FY73ExwbLxGwG4wxKXKgDx86f4A+26KxzzKpQi3?=
+ =?us-ascii?Q?dlcUT0VIAg9n5ZgI8Q3js7oLfXZSqiMQSPV/haoNVKiFnuowLJ5FXgu1HlNp?=
+ =?us-ascii?Q?MfI9HStH5AEwz8AfpI4JpXRWNJ7A9ktbAQaiftuNh63T4sPu3s9aHmmsKqDB?=
+ =?us-ascii?Q?eNIONnFHXq9y8ZQvd/SkKWgyGnrrRALn+e1+ubTZUi6u2NOZwPpn6Cv+04/1?=
+ =?us-ascii?Q?pUyp8n7a6VCS8domo52+f8F5zkkCKWEoPF8G8g3WB2u7PedwTyo5ByU/5SIk?=
+ =?us-ascii?Q?9DoytIGX2cjrv3eMr7YHHZjBJ6HITzqlJ3pY9Gc3M52ZOOXBwzBixKsi6GnZ?=
+ =?us-ascii?Q?Jkqwl9v74xJIMwB85HZHMgrYMRU2nix0puLXIf3TIzgVX22ZZ9QTzfTyLFqa?=
+ =?us-ascii?Q?oA8cjo/sjTWItJlFlndZ0t3pEw5YWpNHxXEXXW5W89Ub2xFaj1LgsFtPzToZ?=
+ =?us-ascii?Q?+/pTO6Qf+NdbtOXa7jYMSiN+b5nkht2lE6nQfKbaetH5Znz1uBfWURzxSXxC?=
+ =?us-ascii?Q?6U3ni96XRQwbavf913ZTesygmtK6t2GfCLLzMso9kwfotNCM3wbaIz5LYHRv?=
+ =?us-ascii?Q?xIuSeahb1n237C3Wwsp6LQer9tZcMlemGt+cgBzl1psa/pN+/M7B+I11/KK5?=
+ =?us-ascii?Q?HiVAzkr9Znll1RCdSOsxPmmTHgpEskooj3xJZVlXLAACrKgVxTZmfX7pMz/K?=
+ =?us-ascii?Q?/fwFIHk5fww3hiEgZpIpBb1QADjOdwbMuZewVh+PmARm+hR7a2HkXTYn/5gT?=
+ =?us-ascii?Q?Z7X2zsS5l/HrF0KCz3hj6/nRaenxD82kdEtwKk00183YzxSWuIyVO8FlIocH?=
+ =?us-ascii?Q?g9onWBufk+40U+sP5eR9oobXaZTGQ0wp2wrHbmq6AM9GHKpVy4cgcJowqUXP?=
+ =?us-ascii?Q?J9SVH0TRJnYP5f6hiK84iOdaGIzizv/NVMgPWo1t4zvaR164Gf3HNpSOUvDp?=
+ =?us-ascii?Q?Azv8PTJHCMzuMASS3PdU0W7wAg99fDNItIJbTYmUebVUvtzIWLaZJpkVceVb?=
+ =?us-ascii?Q?XXwG1wQU9FYnt3m5MD2XdD/SLg15NWirM3BPoUMtZCRfYJ0cpC2cUt6Xfqyt?=
+ =?us-ascii?Q?6p6T7E7ajOpEEvAouBiFU6XMd6Eo+eA161mjGhI9RaaSFAWGQKNAyUrV5NFx?=
+ =?us-ascii?Q?fFaPHm28BueY7Kh0JABz3DFRHSrovOzyGMohMEQvML+tcXZqvXR6cdGrRPzD?=
+ =?us-ascii?Q?glGSZwTljJAg5SnvZt7IGRN4ZshbSLRbT+54qiRY/uRdGOU5h0AwWRcM7Dh/?=
+ =?us-ascii?Q?vrR8I0vWdLsUC8WMy73x1IakvZDMpEk28jTCNX+GEYkjU4n+MScOB16cf21s?=
+ =?us-ascii?Q?LgvJlJ1U+9CbIXC4YwahyIL39gpNb8N3teEYW2z+Lcdj9VWTRd52Z8mTNrwf?=
+ =?us-ascii?Q?8GwbjNYB+V//fyLPAVvrjsNHVMl89YEooPBNkypiTpFPPlFUIO9O7YmDxxz1?=
+ =?us-ascii?Q?cBabsjNxMsEUPW6TjdE66+16MZedv+AtFGXZNDqBVSp2r6tYe7ck?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6275aad7-da49-428a-fb01-08df574dd1dc
+X-MS-Exchange-CrossTenant-AuthSource: VE1PR04MB7216.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 06:13:06.0868
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 0FEX+8si51gvFQUivkvE8ek+FOHUW/PD+4bwzBBRIdqWLKeFgipKQdfbzRJZ3/0qbj3F8q3axhnJv1tgNMWzC0xEHuQiH5F9sLfui3rNFQaWJWEywK6vS3gW+xLgOjfn
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB12324
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] net: fec: ptp: fec_ptp_clock_off() skips FEC_TCSR disarm on
-  PEROUT remove
-- [Medium] net: fec: fec_ptp_clock_off() accesses FEC_TCSR after stop
-  mode in suspend
-- [Medium] net: fec: fec_ptp_clock_off() does not poll FEC_TCSR clear
-  before clock-off
---
+From: Wei Fang <wei.fang@nxp.com>
 
-commit f8090eb88ac6ecd8d9a61cc606f4b29e9e202f49
-Author: Yaohan Li <shunsheng1218@gmail.com>
+This series refactors the NTMP infrastructure to improve maintainability
+and future-proof the driver.
 
-net: fec: ptp: guard PTP register accesses when PTP clock is disabled
+1. Introduce a public enum ntmp_tbl_id and an indexed tbl_ver array,
+   removing per-table version fields and redundant arguments.
+2. Add generic ntmp_add_entry_by_id() and ntmp_update_entry_by_id()
+   helpers that encapsulate common add/update boilerplate.
+3. Provide ntmp_add_entry_by_key() for tables that allocate IDs in
+   hardware, reducing duplicated logic across IPFT, FDBT and VFT.
+4. Implement ntmp_query_entry_by_id() as a unified query path,
+   eliminating per-table query duplication.
+5. Convert specific table update functions (ECT, FDBT, ETT, BPT) to use
+   the generic update helper.
+6. Decouple logical configuration structs from hardware wire format for
+   MAFT, IPFT, FDBT, VFT, ETT and BPT tables. New version-agnostic
+   *_entry_data structs use native CPU types; wire structures are moved
+   to ntmp_private.h and accessed via ntmp_tbl_ops callbacks.
+7. Add kernel-doc for ntmp_delete_entry_by_id() to keep documentation
+   consistent.
+8. Register table specific ops in ntmp_table_ops() and expose helper
+   getters (ntmp_get_*_ops()).
+9. Update callers throughout the driver to work with the logical config
+   structs and generic helpers, simplifying code paths and reducing
+   boilerplate.
 
-This commit checks fep->ptp_clk_on under fep->tmreg_lock across the remaini=
-ng
-PTP register access paths and adds fec_ptp_clock_off() to disarm FEC_TCSR a=
-nd
-cancel perout_timer before gating clk_ptp.
+These changes make NTMP table code easier to extend for future hardware
+revisions, improve code reuse, and provide clearer documentation.
 
-Link: https://lore.kernel.org/all/AS4PR04MB9338FA575C86EB22B071D85588572@AS=
-4PR04MB9338.eurprd04.prod.outlook.com/
-Link: https://lore.kernel.org/all/sashiko-outbox-256326@kernel.org/
-Link: https://lore.kernel.org/all/AS4PR04MB93388C602C9956393B26A6BB88552@AS=
-4PR04MB9338.eurprd04.prod.outlook.com/
-Link: https://lore.kernel.org/all/179684288104.3148.2757972105626924328@ker=
-nel.org/
+---
+v3 changes:
+1. Improve the kernel-doc of ntmp_vft_add_entry()
+2. Remove the unused macros from struct bpt_entry_data
+3. Refactor patch 13: Add a common helper ntmp_set_entry_by_id(); change
+   the title and update the commit message.
+4. Replace (void *) with (const void *) in ntmp_rsst_update_entry()
+v2 link: https://lore.kernel.org/imx/20261207075107.1711731-1-wei.fang@oss.nxp.com/
+vl link: https://lore.kernel.org/imx/20261204071410.692071-1-wei.fang@oss.nxp.com/
+---
 
-> diff --git a/drivers/net/ethernet/freescale/fec_main.c b/drivers/net/ethe=
-rnet/freescale/fec_main.c
-> index 804bad7fb1f12..65689545349fa 100644
-> --- a/drivers/net/ethernet/freescale/fec_main.c
-> +++ b/drivers/net/ethernet/freescale/fec_main.c
-> @@ -2928,10 +2928,7 @@ static int fec_enet_clk_enable(struct net_device *=
-ndev, bool enable)
->  		fec_enet_phy_reset_after_clk_enable(ndev);
->  	} else {
->  		if (fep->clk_ptp) {
-> -			spin_lock_irqsave(&fep->tmreg_lock, flags);
-> -			fep->ptp_clk_on =3D false;
-> -			spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> -
-> +			fec_ptp_clock_off(fep);
->  			clk_disable_unprepare(fep->clk_ptp);
->  		}
->  		clk_disable_unprepare(fep->clk_enet_out);
+Wei Fang (14):
+  net: enetc: use an ID-indexed array to track NTMP table versions
+  net: enetc: decouple MAFT logical config from hardware wire format
+  net: enetc: decouple IPFT logical config from hardware wire format
+  net: enetc: decouple FDBT logical config from hardware wire format
+  net: enetc: decouple VFT logical config from hardware wire format
+  net: enetc: decouple ETT logical config from hardware wire format
+  net: enetc: decouple BPT logical config from hardware wire format
+  net: enetc: add generic ntmp_add_entry_by_id() helper
+  net: enetc: simplify callers of ntmp_query_entry_by_id()
+  net: enetc: add kernel-doc for ntmp_delete_entry_by_id()
+  net: enetc: share NTMP add and update handling by entry ID
+  net: enetc: convert ntmp_ect_update_entry() to the generic update
+    helper
+  net: enetc: add a generic helper to add an NTMP entry by key
+  net: enetc: convert the RSST to the generic NTMP entry helpers
 
-[Severity: Medium]
-Is it safe for fec_enet_clk_enable() to perform FEC_TCSR MMIO when called
-from fec_suspend() with Wake-on-LAN enabled?
+ drivers/net/dsa/netc/netc_main.c              |  231 ++-
+ drivers/net/dsa/netc/netc_ptp.c               |   28 +-
+ drivers/net/dsa/netc/netc_switch.h            |    9 +-
+ .../ethernet/freescale/enetc/enetc4_debugfs.c |   10 +-
+ .../net/ethernet/freescale/enetc/enetc4_pf.c  |   19 +-
+ drivers/net/ethernet/freescale/enetc/ntmp.c   | 1256 ++++++++++-------
+ .../ethernet/freescale/enetc/ntmp_private.h   |  149 +-
+ include/linux/fsl/ntmp.h                      |  218 ++-
+ 8 files changed, 1139 insertions(+), 781 deletions(-)
 
-In fec_suspend(), fec_stop() sets FEC_ECR_SLEEP and
-fec_enet_stop_mode(fep, true) asserts IPG_STOP before fec_enet_clk_enable()
-runs; symmetrically, fec_resume() exits stop mode before touching ENET
-registers.
+-- 
+2.34.1
 
-Writing and reading FEC_TCSR inside fec_ptp_clock_off() after stop mode is
-entered risks hanging the peripheral bus or failing to disarm the channel on
-i.MX SoCs with stop-mode support.  Calling fec_ptp_clock_off() before
-fec_enet_stop_mode(fep, true) in fec_suspend() would avoid this.
-
-> diff --git a/drivers/net/ethernet/freescale/fec_ptp.c b/drivers/net/ether=
-net/freescale/fec_ptp.c
-> index 2e634d3effddb..9170df7b4cb83 100644
-> --- a/drivers/net/ethernet/freescale/fec_ptp.c
-> +++ b/drivers/net/ethernet/freescale/fec_ptp.c
-
-[ ... ]
-
-> @@ -847,6 +882,33 @@ void fec_ptp_restore_state(struct fec_enet_private *=
-fep)
->  	}
->  }
-> =20
-> +void fec_ptp_clock_off(struct fec_enet_private *fep)
-> +{
-> +	bool cancel_timer =3D false;
-> +	unsigned long flags;
-> +
-> +	spin_lock_irqsave(&fep->tmreg_lock, flags);
-> +	if (fep->ptp_clk_on && fep->ptp_clock) {
-> +		/* Clear pending TF (W1C) and disable TIE/TMODE/TDRE before
-> +		 * gating clk_ptp so a level-triggered PPS IRQ cannot remain
-> +		 * asserted (e.g. on dual-FEC SoCs sharing clk_ptp) and
-> +		 * FEC_TCSR does not stay armed across soft resets.  Preserve
-> +		 * fep->pps_enable so fec_ptp_restore_state() re-enables PPS
-> +		 * on reopen/resume, while clearing fep->perout_enable since
-> +		 * PEROUT is not restored across close/reopen.
-> +		 */
-> +		writel(FEC_T_TF_MASK, fep->hwp + FEC_TCSR(fep->pps_channel));
-> +		readl(fep->hwp + FEC_TCSR(fep->pps_channel));
-> +		cancel_timer =3D true;
-> +	}
-
-[Severity: Medium]
-Is a single writel() and discarded readl() of FEC_TCSR enough to ensure TF,
-TIE, and TMODE have cleared before setting fep->ptp_clk_on =3D false and ga=
-ting
-clk_ptp?
-
-Both fec_ptp_enable_pps() and fec_pps_interrupt() poll FEC_TCSR because
-updates synchronize across the IPG and 1588 clock domains and do not always
-take effect on the first readback.  If a compare event is pending or races
-with fec_ptp_clock_off(), TF or TMODE can remain set after fep->ptp_clk_on
-becomes false, leaving a level-triggered PPS IRQ asserted while
-fec_pps_interrupt() returns IRQ_NONE.
-
-Bounded polling (for example with readl_poll_timeout_atomic(), re-writing
-FEC_T_TF_MASK while TF stays set) until TF, TIE, and TMODE read back 0 would
-ensure the channel is actually disarmed before gating clk_ptp.
-
-> +	fep->perout_enable =3D false;
-> +	fep->ptp_clk_on =3D false;
-> +	spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> +
-> +	if (cancel_timer)
-> +		hrtimer_cancel(&fep->perout_timer);
-> +}
-> +
->  void fec_ptp_stop(struct platform_device *pdev)
->  {
->  	struct net_device *ndev =3D platform_get_drvdata(pdev);
-> @@ -857,6 +919,8 @@ void fec_ptp_stop(struct platform_device *pdev)
-> =20
->  	cancel_delayed_work_sync(&fep->time_keep);
->  	hrtimer_cancel(&fep->perout_timer);
-> -	if (fep->ptp_clock)
-> +	if (fep->ptp_clock) {
->  		ptp_clock_unregister(fep->ptp_clock);
-> +		fep->ptp_clock =3D NULL;
-> +	}
->  }
-
-[Severity: High]
-Does clearing fep->ptp_clock here cause fec_ptp_clock_off() to skip disarmi=
-ng
-FEC_TCSR during device removal when PEROUT is active?
-
-In fec_drv_remove(), fec_ptp_stop() runs before unregister_netdev().  When
-PEROUT is enabled, fec_ptp_stop() does not disarm it and
-ptp_clock_unregister() does not disable PEROUT either (its PPS disable
-callback fails with -EBUSY).
-
-When unregister_netdev() then calls fec_enet_close() ->
-fec_enet_clk_enable(ndev, false) -> fec_ptp_clock_off(), the fep->ptp_clock
-check fails, so FEC_TCSR stays armed and perout_timer is not cancelled while
-fep->ptp_clk_on is cleared.
-
-Because fec_pps_interrupt() is registered via devm_request_irq() and freed
-only after free_netdev(ndev), the armed channel can keep asserting the
-level-triggered PPS IRQ (with fec_pps_interrupt() returning IRQ_NONE) and c=
-an
-trigger a use-after-free of ndev after free_netdev() runs.
-
-Calling fec_ptp_pps_disable() in fec_ptp_stop() would disarm PEROUT before
-clearing fep->ptp_clock.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210060936.3482=
-778-1-shunsheng1218@gmail.com?part=3D2
