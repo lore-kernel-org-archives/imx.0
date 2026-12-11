@@ -1,56 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.86.107.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796991889;
-	b=C11DaU9PdjLrUDhqUOBfY8LAtjspoWx8IgxZfljvahUWha1aeYZtsQFaAr3wkSRRlq00
-	 06UlyEK58XBUJCpwnbs3kmYpNWA62avTWzqcuPN+3sSOxc0bL59Rt4CI/U/etO7UwxRCL
-	 UCsFJtYJThNoRPEBJmR1aFxFLVeXi84P3WQXyN2SCMlYHNYBy9+CROZ+K9xkUh3a0ee5s
-	 9QXYH0HacHieuJ83/7l/Q+FkIXAFGKD1tHruDIDYoKyK41TP23d+aMRToJPrVuHpJOHqV
-	 zqrySoLTnYTNB0EH+E5ATfIc7aZVTYtqkJmzl97LHlcZdTQCZs+G7kiuB7pXaShpEoQ==
+	t=1796994510;
+	b=Q5clfkHZfaRKg94mMC1XvokZbgAsRiQv95seoCjz54QPZ238YyQbPmeZYUhNq2eLL4TY
+	 EXG8GwDSGLiI0do4jtJUoarkHd3bSKtEuulohadaebr1maS6lkGe8mu+zoo0F3rBTlXMI
+	 Zlaag2Tntdaq8gKeErJrhwcG1uRWu20K5osfNRpZL1idTTwPe7RGLdzknqOU/JDk+HKFP
+	 N2Aowx2LUGDE/5Y9yvMpR/Lql8AYkl+JyFF/XWOz6JGDcIL4FkJYRYjLQbwSbjsMbZhPz
+	 3rYewRm5aJ7xIMUq+Rd+gfSd4Yrm8/WI0wyOJgFqoGoMYjwZdrLbIwu+uFdHsU4kZpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796991889;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=niSr6agE/UF5tVgVV27hD/P3ke+WBAehnLU7SUQNty4=;
-	b=wMH81aPIEd26X+CAtciM2myvVRJ4rhlayYAt1zVDEFQclOehtnLKmHHkmJ3iy7p+oMdd
-	 KOknUWcHX5uv88hQCcag/3Vod95QPtujoX0fkL15owQSIhTWZJc4R2bHRz6abWkV5D0RO
-	 Dr9IkYealpMlLSRY/zABY0KOFKpyNpENblOo1Y4JbvPzQFMvIcDGof5UrZP5VCoGZCI1/
-	 pzMmow/8VI9HNzO2pRjaIG9mvG9Ea5wKHwdeSCGABfuCOuSbF9wv7yI27xxg7PGQqzWbj
-	 P5CzaZDWDeRt4qFca9yP46Y7U08dU7qSAxIjxOEainVFrYgyFdhOYla+Ia7FOkt30vw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796994510;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=EGDXwiyIlIBgOBy+n+To9MS4SLw83pg4zSkuIhFUQZ0=;
+	b=E6esiYI0tx+gyFsIoKhe6CzJZp9YyKgqkPbil+llkWuGSiCSK1yfuG9v4ptQISdCLkrT
+	 8XvZiCuianFfyDjnONJtcmaevU5UbQvFmPou6REqKByr/k2n5SzuNkGA7hOy8HNjAWNQb
+	 sKz0xCa9OEUls0WbPyN4087JFZ8/9d0BUvZj4xIHdqKrxqEwOJGbzqi2PstarR47V0gbZ
+	 rjS+5ZXZiiwgGcg8arJXgexLSCIxAZMUfdnVgPbC8rNhPTqPANbCaZ2xne/ilCv7/iyZ1
+	 gRC/18Gab+ed0a+GcaLbX4WJ3hy+cPjvvQPRTf7XhRftr5D1KI7Llhlr+EtvCBIokoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=GGnSTXNX;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dmarc=pass header.from=rendec.net;
+	spf=pass smtp.mailfrom=rendec.net;
+	dkim=pass header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=0U1H9bjR;
+	arc=none smtp.remote-ip=80.86.107.70
+Received: from mail.mindbit.ro (xs1.mindbit.ro [80.86.107.70])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08594606A31A
-	for <imx@lists.linux.dev>; Fri, 11 Dec 2026 12:24:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08594606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E95D0606A325
+	for <imx@lists.linux.dev>; Fri, 11 Dec 2026 13:08:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E95D0606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=rendec.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rendec.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=GGnSTXNX
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709bbcd82;
-	Fri, 11 Dec 2026 20:24:42 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: linux-watchdog@vger.kernel.org,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>
-Cc: Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	imx@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] watchdog: imx2_wdt: request the pretimeout IRQ with the clock enabled
-Date: Fri, 11 Dec 2026 20:24:39 +0800
-Message-ID: <20261211122440.1167525-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <sashiko-outbox-263037@kernel.org>
-References: <sashiko-outbox-263037@kernel.org>
+	dkim=pass (2048-bit key) header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=0U1H9bjR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=rendec.net;
+	s=default; t=1796994507;
+	bh=JxLmIPCsZTadHP9Y+T1mlL6w+bpNkvVah0XrDu3X+HE=;
+	h=From:Date:Subject:To:Cc:From;
+	b=0U1H9bjRNXZ/HVNEiSMLTAVbti/QR3i1SKFRKKg6QK1vrkVTEykkXifQrM2cX4mH1
+	 kWSxtLDNnhfwzKrMoxKS3mKJe5h+ncihak1G5lpGum+ixX9LfmzvULmaOrV4B9+ybE
+	 dHryf6ynn0ZsoemnbZdDiLS39vX+ytYQ9rA4kUaZtrfNNNJ9vhZ9VMf42YksmX4u0o
+	 m3f9nd4ZsXkoHjOF8ZqL0nhGzWaQUTDf+MU2iGjIUWNEZv7sQFktJYXL+51uSr1klZ
+	 rAJXKGhgNcKx6djImh8s1b5D+oKggkJZ6wVqun7j/OZel81jgoKk3Rb8PVukgF09hS
+	 b/HXg7dqaakgg==
+Received: from dog.kanata.rendec.net (pool-174-112-193-187.cpe.net.cable.rogers.com [174.112.193.187])
+	by mail.mindbit.ro (Postfix) with ESMTPSA id 6381D1C01E4;
+	Fri, 11 Dec 2026 15:08:26 +0200 (EET)
+From: Radu Rendec <radu@rendec.net>
+Date: Fri, 11 Dec 2026 08:08:11 -0500
+Subject: [PATCH RFC] arm64: dts: imx8mp-evk: Fix pcie0 initialization on
+ newer kernels
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -60,85 +59,81 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26510155203a1kunm8cd104dfdbca7
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHkwfVhlMHRhNSU1CGE9KHlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
-	VKS0tVSkJLQlkG
-DKIM-Signature: a=rsa-sha256;
-	b=GGnSTXNXJLhMTP9eROV4SvDmyHrAmutyspx1E7u29oYv5ASHjYjqsHObHcJ3ewErBkrEF0M+tKGtIUBlxwnTtOF/NL6JJfpbwFQsDTwFiJldjl7KkB888nkvsXBHz/kS/MTeFz5zwFhwSvbG2xEUKUCq9XV6uaIwvyahOpxobvc=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=niSr6agE/UF5tVgVV27hD/P3ke+WBAehnLU7SUQNty4=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-imx8mp-evk-pcie-gpio-v1-1-f603e8a2d6c6@rendec.net>
+X-B4-Tracking: v=1; b=H4sIALr1G2sC/x3MPQqAMAxA4atIZgOmg3+r4AFcxUHbVIOopQUpi
+ He3OH7Dew8E9sIB2uwBz7cEuc4EyjPQ23yujGKSQRWqJEWEcsT6cMj3jk4L4+rkwrLiZSHbKNN
+ YSKnzbCX+2xGGvoPpfT8hiK2iawAAAA==
+X-Change-ID: 20261211-imx8mp-evk-pcie-gpio-67ebb1f92d9f
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org, Radu Rendec <radu@rendec.net>
+X-Mailer: b4 0.14.2
 
-imx2_wdt_probe() requests the pretimeout interrupt before
-clk_prepare_enable() and before watchdog_set_drvdata().  A pretimeout
-interrupt left pending by the bootloader is delivered as soon as
-devm_request_irq() returns, and imx2_wdt_isr() writes IMX2_WDT_WICR
-while the peripheral clock is still gated.  Registering the IRQ before
-the devres clock action also makes teardown disable the clock before
-freeing the IRQ on probe failure or unbind, leaving the handler able
-to run with the clock off.
+Commit 396fbe9a028d ("arm64: dts: imx8mp: Add Root Port node and PERST
+property") added a root port node, including the "reset-gpios" node,
+which is now present in both the pcie0 node and its nested root port
+node.
 
-Move the IRQ request after clk_prepare_enable(), the devres clock
-action and watchdog_set_drvdata().
+With more recent changes to the GPIO core, the pcie0 initialization
+fails. Because the same GPIO pin is referenced by two different nodes,
+the GPIO core assumes GPIOD_FLAG_SHARED and takes a different path,
+which fails with -517. The error is propagated through the return path
+of the whole initialization stack, making the pcie0 initialization fail
+too. For the record, this is the (failing) call stack:
+  gpiod_find_and_request
+  devm_fwnode_gpiod_get_index
+  devm_fwnode_gpiod_get
+  pci_host_common_parse_perst
+  pci_host_common_parse_port
+  pci_host_common_parse_ports
+  imx_pcie_host_init
+  dw_pcie_host_init
+  imx_pcie_probe
 
-Fixes: 39487f6688a5 ("watchdog: imx2_wdt: add pretimeout function support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Remove the legacy "reset-gpios" node immediately under the pcie0 node.
+This breaks compatibility with older kernels.
+
+Signed-off-by: Radu Rendec <radu@rendec.net>
 ---
- drivers/watchdog/imx2_wdt.c | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+I'm sending this as a RFC because I'm not convinced it's the right way
+to fix the issue. Clearly the "reset-gpio" was kept in its original
+place to preserve compatibility with older kernels, which is now broken
+by the fix. But I don't have a better idea.
 
-V1 -> V2: Move the IRQ request after clk_prepare_enable(), the devres
-    clock action and watchdog_set_drvdata() instead of only moving the
-    drvdata assignment, so the handler can neither run with the clock
-    gated nor outlive the devres clock action.  Suggested by the sashiko
-    review of v1.
+One thing that comes to mind is that perhaps the GPIO core should not
+set GPIOD_FLAG_SHARED if the same pin is referenced by two nodes where
+one is a descendant of the other. But that sounds more like a hack and
+it can easily create confusion and/or problems when that scenario is
+intentional and the GPIO pin really is used by both nodes.
+---
+ arch/arm64/boot/dts/freescale/imx8mp-evk.dts | 2 --
+ 1 file changed, 2 deletions(-)
 
-Link: https://lore.kernel.org/r/20261211091851.556369-1-yuanfuxie@stu.pku.edu.cn
+diff --git a/arch/arm64/boot/dts/freescale/imx8mp-evk.dts b/arch/arm64/boot/dts/freescale/imx8mp-evk.dts
+index 7bdd641292fb61d11acd488837c387c7d97a7b7e..8986a0e2d727089b4989e4985e187d7a2406f5fa 100644
+--- a/arch/arm64/boot/dts/freescale/imx8mp-evk.dts
++++ b/arch/arm64/boot/dts/freescale/imx8mp-evk.dts
+@@ -819,8 +819,6 @@ &pcie_phy {
+ &pcie0 {
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&pinctrl_pcie0>;
+-	/* This property is deprecated, use reset-gpios from the Root Port node. */
+-	reset-gpio = <&gpio2 7 GPIO_ACTIVE_LOW>;
+ 	/* This property is deprecated, use power supply from the Root Port node. */
+ 	vpcie-supply = <&reg_pcie0>;
+ 	vpcie3v3aux-supply = <&reg_pcie0>;
 
-The v2 module was rebuilt out of tree against the v7.3 forensic
-source; default and W=1 builds report no compiler warnings (the three
-modpost warnings are watchdog-core symbols that the test shim provides
-at runtime).  With the same fake imx2-wdt platform device, the same
-3 s window after request_threaded_irq() and a pretimeout injection
-every 20 ms, the handler ran more than ten times inside and after the
-window without any KASAN report or Oops, and the guest powered off
-cleanly.  Reproducer available on request.
+---
+base-commit: 17e6e84b2d0a9fe8d44fb3bf491cfea0729ebc19
+change-id: 20261211-imx8mp-evk-pcie-gpio-67ebb1f92d9f
 
-diff --git a/drivers/watchdog/imx2_wdt.c b/drivers/watchdog/imx2_wdt.c
-index 4240732b2c34..f3655f2a391c 100644
---- a/drivers/watchdog/imx2_wdt.c
-+++ b/drivers/watchdog/imx2_wdt.c
-@@ -305,12 +305,6 @@ static int __init imx2_wdt_probe(struct platform_device *pdev)
- 
- 	wdev->data = of_device_get_match_data(dev);
- 
--	ret = platform_get_irq(pdev, 0);
--	if (ret > 0)
--		if (!devm_request_irq(dev, ret, imx2_wdt_isr, 0,
--				      dev_name(dev), wdog))
--			wdog->info = &imx2_wdt_pretimeout_info;
--
- 	ret = clk_prepare_enable(wdev->clk);
- 	if (ret)
- 		return ret;
-@@ -342,6 +336,13 @@ static int __init imx2_wdt_probe(struct platform_device *pdev)
- 	wdev->no_ping = !of_device_is_compatible(dev->of_node, "fsl,imx7d-wdt");
- 	platform_set_drvdata(pdev, wdog);
- 	watchdog_set_drvdata(wdog, wdev);
-+
-+	ret = platform_get_irq(pdev, 0);
-+	if (ret > 0)
-+		if (!devm_request_irq(dev, ret, imx2_wdt_isr, 0,
-+				      dev_name(dev), wdog))
-+			wdog->info = &imx2_wdt_pretimeout_info;
-+
- 	watchdog_set_nowayout(wdog, nowayout);
- 	watchdog_set_restart_priority(wdog, 128);
- 	watchdog_init_timeout(wdog, timeout, dev);
+Best regards,
 -- 
-2.43.0
+Radu Rendec <radu@rendec.net>
 
