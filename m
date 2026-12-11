@@ -1,23 +1,20 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.55
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.5
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796973718;
-	b=wS28BEhQa/E4yxz7jEj0X9usdsdCNyg6YU1X3rQwG3gVa3crpal/JbpYcmcgzXTnInjP
-	 nUQ3DvpBciNl2bJfJ6bW9i/3fS4AZxK1AKIr2s1RXGxGKxDbDt/rfi5t/L2hw9/ttoawz
-	 DjFpmazJ+hpD8xdYdsJ6gw5EAvTBmQVsBoncMiXoBhl90IQSfkAggDAHs5ujytE3XNdus
-	 L0RAONCRRC0i9808qb2W7aOXbbwpVRgLjEusTkDVmz4RyCwZ86NtmdIfoc/WBVXQ/eOR8
-	 HcCAaO/H8wMwLNVGMfaF2I425CaYK/VsT3FZu3Qy86/YspyR3v6hofeyv+z6KbvWRsA==
+	t=1796975928;
+	b=DFH3BzgJzwsGRzbH1fYCwqxrVo/OI9i97qC1suDxLEhJKBGkyJY50vCm3L8LwgQ/cCwo
+	 p2ws2WNXb34pf6ViNMI8q9Q6qThZpq6oPivGKykfXdpnDXEfOTShKXQYB5sXt+4KGme3k
+	 FI0EhtSrtr3oM60tZEPo+0d/OQmUeu+FQIHH4zAYWpBsubfmDW0qqlqGL7MedA0uqe9+P
+	 jsvwlRVHo8ZoCF896491tgpprxx408Q4/feNqkYQUx8CHVemZfxzeihD02SfNEwFbyJQ1
+	 slCVjau5h2g7xs/ce3iTtvQWq0hTPAenmptGnAnaz+9XaUP0rpF1NdLngQdX187L/dA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796973718;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796975928;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
 	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SharedMailbox-RoutingAgent-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
@@ -27,72 +24,73 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Wkzz97icvuvw41T4WpSWVjySzEnt7SycO7yGdKlgPLs=;
-	b=b0RSfMOjxcUQOO3Feg/ulVLGr9f8LLJ9a/LdC5eKq0tzbVp/QVohgejvUnLWqu+1UTFJ
-	 NJOXjGmyp25g9xzTgHtZZb6yy0abLUZ7DMv7BKlgevWApKuxEn6u0aIV7SeGA8MxVrjF+
-	 8uXId62P+mhvtAwmBeWwsntraW70kcI+MQM10aX+RyLRhpdG/tVRKj90sf1viHScrTN66
-	 h/bqfq7PTjd2qBrLbsk69I0JsvJxYY5VM9OXBcb1Tv3aCBMkVHSTw65x+YWepHYHwMghf
-	 5GWEh84zyyJ1TaCN96a8hGOWFDQ8RD5zNiW9Im/Ifpikux9TdVyFLgRbbQggi46GgOQ==
+	bh=wVwz1tQdVYrdwP3QPFoBEAQOot1PbaGqS3Ps/j3z3Ag=;
+	b=5B8b0Q/CbNoEMVSewV8+eWJuA3nCt6gUMM60ak44jg2WJFrzAnv16XkADVvb+EFMFv1f
+	 VdoAfW6DzWVotIoe1N6snx6dV+bGR8ct+pXwrazNGGsd+d9KxUi/+suPGHluunvtNGGDC
+	 aSM18z/A5shwruLT70hQDmzaosCdyAnfaI5iZwQ1xDXxupgPbJYQOIpDWSznN8ow/tUT9
+	 NaZVGutbORWDION1OtyLraovqOOK4pWapoevILCJQBOmzJVcO3ensePeeo7VygeGYh6T2
+	 cpxZl2uG788lS6avhGU+VUPPnFtzRrW+qi8GBFT5IKzWbjTpjZhD265oLI8Ztay6t3Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.nxp.com;
 	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ZHbZ1T+Q;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.55
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013055.outbound.protection.outlook.com [52.101.83.55])
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=vy4AdkpN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.5
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013005.outbound.protection.outlook.com [52.101.83.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D986606A33B;
-	Fri, 11 Dec 2026 07:21:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D986606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A951F606A31D
+	for <imx@lists.linux.dev>; Fri, 11 Dec 2026 07:58:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A951F606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ZHbZ1T+Q
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=vy4AdkpN
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=BDrirg+/j9xMG9wGIrfwBlSRRl/WpPqD7rrkYiTfCLPoh2e40tbZYrqfxVisBI2oTcN+Nn3e/vEmyW1N+yrBGswLGY5t4sTqbezFLN8TSqYNA12cr3D5RhCc9dwBeusxPie75thtLG66yq14goMp3calkuLso9+ggu0o/dPkektPU/OFTQmWUfII2dSZHH1bzSHUkEouUPPNVnGeFcwrMLVc6CVHtD36XfLaSXauL1cgOXrLvHCU3mfZITpuLI7gMgUFs0SsxJ/P7MDaJ74XhnbG8OM7g9j7wp4815Y7q2Xl8BT3k81vSTAldF5Lmqn9TyTxuxpfurH26FHbYhy3yQ==
+ b=zRddTs7MTMx3kKwhR6x8Zh61BiU1Zkgp/i124bx+EbdNPhrSM6rlV1dpLLFoAsRx4wRoCvKgDJ0SyD/B+gUX+bzEbPDn1ADPXC0z9bbSIa1imGy8IkYGV9wAQuanAo7AaYIhznBHvZ2mNQ/ugIrm/DQY8oURjbNfYkRaHbJ399ilDtOtUZiMwoSduVHtIy05L3BTQpah4/mZzt4/eF9yITT5YqWy+dAWMpwMzoJlExA1G76+EF5VDV7TQxviYxltjt/oQROMhfTN81GEc961SRgU5SjsR+C4N/Jcok9q0ryd1r9QroOvuQUO1XHU2ZPGyxMgsFsOG6k8VpxrrLINDQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Wkzz97icvuvw41T4WpSWVjySzEnt7SycO7yGdKlgPLs=;
- b=frNGGmJj/Z4NfgbrJQ6ZpkKjbrsDnbbnJ0mEo8LknEndU+wVjE6nd1MryWQfcdyms27lCgZAFGXhBEcEPsyl1bDGKB3QhjIuxD5nItXgygPIzuRH9TZ2/DkBAp5m78mMilKOB75yNG8muD+AtSuCMoXIQUWeEj40+o5DrKUDV9qo8uGwqjb2BXlJUbqNdZ0sBNs/+hGimivBKvWWs+ZQV2sdUHgTdMiy7akMAwJ8FWBTc+APdJCMzxHbpj2oe/HIGhLdeXlyV9EER4QDcTmzuWGSVAgulrXx/03ibkKyrMjXnXf4/+WHh2pa82HVsXwVzJV8bGCbs/hgRD1ygw3PYQ==
+ bh=wVwz1tQdVYrdwP3QPFoBEAQOot1PbaGqS3Ps/j3z3Ag=;
+ b=zQnNH2nG2TiRlJxm7Sy6Md9vpcEgm7KvDJduAAgCnNhUl6SOicduc49Pc13mUpLn0TlxwMzQYosS8usoY5Nhjf2Suepct3Hd7Vt2w83gW0HNF4GniKQmWHHVl9SM8TPnDrIv7wgd96uzZgg9mFT3yWCfLUSMQNNUOAhJJ0EHDj069+RbWPEI39svT+sueutL2DzKudt9/+Zy6lreNdhRXsoF/cAU8SMFMe0ZDBewaDdxTQX4WObxHQ0XySif6L6z8o8xouUUEWoX9EDJoc06ZnC5aRAyI3saC76e0o6nIqWPLiQx0OpxXGQ08h18CaWh1mq/dy/no2iCTknTxqQXlA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Wkzz97icvuvw41T4WpSWVjySzEnt7SycO7yGdKlgPLs=;
- b=ZHbZ1T+Q+nBYYTsozAs7/roTh1TW84tj6Nn7i1f5fNzJ89WvUYaY9do9wMAnBhgIyGk5Uqwi0u0SWDe87fk3PRfy8DzF/kgc7tz2jh7CYM0pkxN0YLNaTZuU9jxhEjX9Ms17MptUu3/ZlZtOHybrwU27H6IrUGgNqhz79i0M7GDGpHIZf3zrL93atWPZPHKn7wr8RU2vry3z9Cxk0/f+uTtPkP6NWYGdLOx/5dHbIFI5y8NNbikRb/nJg9fohuy5f7zubkJplb3iPvAJoRNVrY8tGJ8fHrcGyVklsuGYg822MeS/kxk5aGIe8cffSZ9vXFl3kYmiXN/cxuSFxtD/Ow==
+ bh=wVwz1tQdVYrdwP3QPFoBEAQOot1PbaGqS3Ps/j3z3Ag=;
+ b=vy4AdkpNcWXItMREN23tb1XZ/tXSBgG7xTYatHsLhI7ugVQYD1V7tyG6Qs1jBiTntin8M3YFQOR6PBxF5D739FpTq8OiK12SNM8wJoSeNF1Re196n+qMpT5/YIfWe+9vaRPC+ft0UjUlBqjb8UwMTc159zbr4MaOpNMOq6H4llvPRdvSxeyXAzEkF+WxTpYUyLpSNh5JWlzUnboma6Y4ICHxN2IcTB41T8Hmzh6HLuDqzOh8CcgtBdgvdUi5UBmY4/IORJ2moZjbnd0GUXh2E7uXv3TCOJRqzuQyrXdci0G4bUfIWHGc9wQpmce8EnqkovUtSKiJbHKGubJd6KdoMg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from GV2PR04MB12558.eurprd04.prod.outlook.com
- (2603:10a6:150:368::10) by GV1PR04MB517044.eurprd04.prod.outlook.com with
- HTTP via P2P; Fri, 11 Dec 2026 07:21:53 +0000
-Received: from GV2PR04MB12558.eurprd04.prod.outlook.com
- ([fe80::cd9f:102:ea58:4c49]) by GV2PR04MB12558.eurprd04.prod.outlook.com
- ([fe80::cd9f:102:ea58:4c49%5]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 07:21:53 +0000
-Message-ID: <5a1ab235-f073-458e-b6ae-99cd46d6fba6@oss.nxp.com>
-Date: Fri, 11 Dec 2026 09:21:51 +0200
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v12 13/14] ufs: s32n7: Add NXP S32N79 UFS host controller
- driver
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-scsi@vger.kernel.org, imx@lists.linux.dev,
- devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
- Frank.Li@kernel.org, wsa+renesas@sang-engineering.com
-References: <20261204-b4-ufs-s32n7-v12-0-4cf32fc871a0@oss.nxp.com>
- <20261204-b4-ufs-s32n7-v12-13-4cf32fc871a0@oss.nxp.com>
- <sashiko-outbox-249455@kernel.org>
-Content-Language: en-US
-From: Larisa Ileana Grigore <larisa.grigore@oss.nxp.com>
-In-Reply-To: <sashiko-outbox-249455@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: AS4P191CA0003.EURP191.PROD.OUTLOOK.COM
- (2603:10a6:20b:5d5::18) To GV2PR04MB12558.eurprd04.prod.outlook.com
- (2603:10a6:150:368::10)
+Received: from PAXPR04MB9351.eurprd04.prod.outlook.com (2603:10a6:102:2b6::17)
+ by GVXPR04MB901471.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
+ 2026 07:58:43 +0000
+Received: from PAXPR04MB9351.eurprd04.prod.outlook.com
+ ([fe80::1058:a430:52c1:5aa]) by PAXPR04MB9351.eurprd04.prod.outlook.com
+ ([fe80::1058:a430:52c1:5aa%5]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
+ 07:58:43 +0000
+From: shengjiu.wang@oss.nxp.com
+To: Vinod Koul <vkoul@kernel.org>,
+	Frank Li <Frank.Li@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Robin Gong <yibin.gong@nxp.com>,
+	Lucas Stach <l.stach@pengutronix.de>,
+	dmaengine@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Cc: Shengjiu Wang <shengjiu.wang@nxp.com>
+Subject: [PATCH] dmaengine: imx-sdma: Reclaim descriptors on idle channel termination
+Date: Fri, 11 Dec 2026 16:00:43 +0800
+Message-Id: <20261211080043.2727148-1-shengjiu.wang@oss.nxp.com>
+X-Mailer: git-send-email 2.34.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SI2PR04CA0012.apcprd04.prod.outlook.com
+ (2603:1096:4:197::14) To PAXPR04MB9351.eurprd04.prod.outlook.com
+ (2603:10a6:102:2b6::17)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -102,203 +100,172 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-TrafficTypeDiagnostic: GV2PR04MB12558:EE_|GV1PR04MB517044:EE_
+X-MS-TrafficTypeDiagnostic: PAXPR04MB9351:EE_|GVXPR04MB901471:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 0f5ec334-1502-470c-b332-4ec4edeb0e1c
-request-id: 712586d1-19bc-4d0d-575c-08df57576e1e
-X-MS-Office365-Filtering-Correlation-Id: 712586d1-19bc-4d0d-575c-08df57576e1e
-X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
+client-request-id: f6b78539-1ee4-4b6d-ae32-fbee3faf3133
+request-id: 9f1748e1-a9a4-4d96-0c01-08df575c934f
+X-MS-Office365-Filtering-Correlation-Id: 9f1748e1-a9a4-4d96-0c01-08df575c934f
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|1800799024|366016|23010399003|376014|11063799006|56012099006|4143699003|5023799004|6133799003|3023799007|22082099003|18002099003|261028144727099003|261102123227099003|261026121527099003|261026140227099003|10067099003|261021121427099003|261009223027099003|261022075727099003|261022105027099003;
+	BCL:0;ARA:13230040|19092799006|23010399003|1800799024|376014|366016|11063799006|261009223027099003|921020|18002099003|56012099006|261022075727099003|261021121427099003|261022105027099003|261102123227099003|261028144727099003|261026140227099003|261021123027099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	He3XFRJ2hGjRrhhY+OR5GmOtXoXATerKscF5n578W8lWtM8NVa6lWuAvKJh+U+S56pvvmjH6iHzHrqqm8Xlg1M+7ES02bW/1sSKxrBlapITHW085O1kt7NeKGnRv7/iDb5qVoqCIUr1CG7iglWrRtnirK29BDIZwuyPgg7Z+HIRcbQqaKXuBL3DpqT9UlJIzFXgKNpEFJahL6te/Rc0Oubg7udAp5BUCO7ZG3O+cBj6FXJurdrJxoWHpSjp5UzO9O63xjS01EfYrC+NKpyfXsvUlgQ+9fTJn2sz+1zWYtOd5qtkCG1Wu63odUG4JhUVvXaMUw04oiZ8/883rVwQb1pCUStsIQ/knUbS1sXh7wBzBB8ESS3yzqtplAi/Fxrq3FEROwVhonPxFvdSszfiVM4yWTY1+RKNsT260nLT2vnuPWCsGJ6uUzaEjlHE7mqMp4jFQjgOtLjK4geZ55uH27Gzh9aOicmBSZJEQxsRZKvCw4ioAWEFFgae3A9OaO65CTFW02wQgRjffOhnpz3BXko4kISaJ6FUryldlKStROzPUf7s0EmHaoucMOGauv653a7hG+Uzm9vq6zGgggztpSrgcpUfn4JRapUbP94urL6X4gHU74od2JNyDImkbT30KA3Smq4uiw5nvTL0CgaUVgr2MJyxTXv1nJnCjPq40qCM=
+	6+dyEQcBQpExFZ6bGItU4RDTUd33niZslNBXbdZWE+YmT6vgfCvZveIQrhGmgjTA+108ZZ3bpR5IDZeVUsohicRFj5j2JgKtiWgD/iR8SE3oB5lMp4l5IRTG2SuPP51K+9ZW1GEj+NIu0fAySqbS7BJ10AOisi0aGSr/63ubrN8DQS9M698xvOoagLEjsx1pHKY43hbZMWcptmiax66CgUEsMCHS7fJRxfHHzOlgFaDelVJkaH7EKQhs59LQVsknSPk2FXznpu4CH6TuszRiCeq1uttqitYgQeUeRHtHTrDLqqsSx3ufI1lxVGhBCAyeJcDCYurYC7Clg9yP1bl5WXMpR2ZvXc7fVs9IH8v/YjMNXVB1sgd63h/tpgSdtqaCVzdRtYote+KsF6ZoXw2cacfW2XpsKUin3Jm6+Mlp/C8mcveIg1C85IpiGztijtxzJcsmhfZ0NC7kzhkSKtjrhfTbphd/Ablw/qY2mIfn1wuX6fYlLqiSeb/R1/f4rh6i0oNAkKNfOJPe/qHUxKAr3fr0PnCr+JovcDH4cAyS//TNQNwhaoWLkAclhJZi/McGHrSQZ5JI3tZMI8g76/7kocgXW5g/lOurfN58nzToiYOtCmDz/1zTpK8EB4ReoL+8CWTfjhwrVrJIzdXRzKld3TUP8fJBf13tpC3nXWi0ZCMZ+No+C2XHSttyMFxQESg1mm9F7hi47n/NR420cpyVtQ==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(1800799024)(366016)(23010399003)(376014)(11063799006)(56012099006)(4143699003)(5023799004)(6133799003)(3023799007)(22082099003)(18002099003)(261028144727099003)(261102123227099003)(261026121527099003)(261026140227099003)(10067099003)(261021121427099003)(261009223027099003)(261022075727099003)(261022105027099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(1800799024)(376014)(366016)(11063799006)(261009223027099003)(921020)(18002099003)(56012099006)(261022075727099003)(261021121427099003)(261022105027099003)(261102123227099003)(261028144727099003)(261026140227099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?T1JndEUvM0hET3MrcHVMcS9XQWdRa0J6S0tBZTczTUxDTGtRTXB4Skl2WjBJ?=
- =?utf-8?B?R21uMi92cFh0WnZhRURUbzZQT3FYbmEzZ1NxcER3S0V0Yk42RGlobHNDSnFQ?=
- =?utf-8?B?cytrNURUZDZnWFlNWlVkQ1N3bG5KYVN4RGZjSXcxVmxzOXNPTm8zNU50bmJn?=
- =?utf-8?B?eEpxd1pFaGJIRXJoQU1YVXNENW0xcjBYVG8yQTc3dTBNVEdMVHFyaVUrOXZt?=
- =?utf-8?B?Ly9xbWR4TXdkK1B1OEpJWURnUDJYdlhWN0M5Wnk3SHkxV0tmeVBHWW90eWRu?=
- =?utf-8?B?SXkzdkxqTTlFU3p3b25jVnhIdWx6NENaNm5ndUdTZW9BQmg1cnRGZnpXQjNS?=
- =?utf-8?B?Z21qVzdlYVo4cy90end4ZHRBMGx3K1cxb0pIeFJEbjhYb3RadjZZTjcweFBq?=
- =?utf-8?B?eWFDU2ZpbzhVNjFaQm5kaDhPUmJpdlVvbFlQci9nNVBWSlVDd2dTRVZpK3Ju?=
- =?utf-8?B?TGpnakJJd1FxbEdYYU9OWDNadGRDUEZFdStjQnhIREMvZjF6aXVnczJxdERs?=
- =?utf-8?B?ejE2WXFUSDJwV1J6YVZ0b0VHQzZZL01Ya1krMVBNUFZHUXJwaWw5ZWRPaUtM?=
- =?utf-8?B?MW5PdHB1WFFwc0lvV2taODU5VjFYbFlzTzUvbFMrcE0rK1F1ajFKcTdhNGJW?=
- =?utf-8?B?eWdQUVd3Sk4rS2ZTT3VoUTY2UlpldWtWOThsZzdCcjdubjlSN1ZzWGIvZmNG?=
- =?utf-8?B?bElodTJzZmlsVkVJNXF2OUtrcUxiZDhNVE9JRThneGlDZHRBS0U5aUh3R01M?=
- =?utf-8?B?KzJxZjZaN2ZILzFZeU13eTBtMEMwUTBPUU5VeEJocGs3WUlIYWZmNnhmQlp6?=
- =?utf-8?B?RWRiakw3UGF0M0xVbHM0Y1pwZzVPczdHUDNPVUtZWklCb2c3ZG5iTjZNUGFp?=
- =?utf-8?B?UEV0cXBzQTJRUVI5MnRyb3YzY1hpVFlJWGlGdkdCaWlIREJnYS83SWJhYzlB?=
- =?utf-8?B?VTEwV1JFMDBjSmYzdlIxellHVjhjL0Z6dmFWalIwRk5jbjM1Ykx1MFZIZGtC?=
- =?utf-8?B?SFVxd2JOQW1iOHZ3M1l3RGdZeFV5eWVxbVM1c2ZISUlRWUhjc3Y1QzJ4WVVh?=
- =?utf-8?B?NkFDbWJFNkFkTDBMN2xJYmMzd05tQWxVTGxYaTZlcVUyaXBpMUpIbXJWaTBR?=
- =?utf-8?B?R0I2d2J0MGc3SVhOaHJvYXFrWjR5RTNNQXQvdmhjT3hNUm9mU2lSVGplUWU2?=
- =?utf-8?B?ZjVmTTY5QnNnTi84ckVDcmNCTmxQVXk0ejdOWC9YdGR6MVJCbFA5V0grZVJD?=
- =?utf-8?B?VTJ0dGZ1ZE1GdWtLNmFyVzQxbUFnOE5uWlc0ZUpYRHVBZDhpdDlDWEZFd0E2?=
- =?utf-8?B?cWU4WG9qUGZNNCtEblpaNWtGNTkxUEhjb0gxQ2Yyem1TYmxxYXFVZDRQUCtW?=
- =?utf-8?B?QXZrUzhLZS8yTTZZRGJTTUZGSEtKbUdUY1lWYlMwTTBsRm51SkwvdnhMN0lK?=
- =?utf-8?B?V2hORmNCa3pxUVZxdFduZlo4anVIdmExdXpESVRKVS80dmdMNW1vK0xLeHBt?=
- =?utf-8?B?V2FDVVVTUExYajFBTWRKd01MTi91UEdFY0c2NTAvQzhJeTVGRTJLb2xEb3Yz?=
- =?utf-8?B?WGdlY3RqN1VUclRlUCtkQldHNGxDTVVDNGpYMnJNL3p5azRNSElITmNzR01U?=
- =?utf-8?B?OUJwcDcyNVg3eXhpenlPbnRHQ2NENXZ0Z2ljUmkrZWdSY1RjYk9iZFhKa0hY?=
- =?utf-8?B?TENnQlZsNWZuMXFaZlJSUDRIb21mc0R1OEduOEUzVGJiRWJQTmg3RWtJeG9h?=
- =?utf-8?B?SEFLRTVtbXZ4aEtUT0YvRW5mZWtNWUxNOHNMWk9vbWdtVDg0WDF0SDl1eVVj?=
- =?utf-8?B?TVNDRVJJQjlvanR0MFAxTi9RcSs4RnB5MFdhQ25ndXBYdkU4YlhMU0VaWnow?=
- =?utf-8?B?R0dlOWFZMnhRU2dvQkdkVEl2T2plU0FBdkx0bkFQdG9oVFMxN2VBT0s0YSta?=
- =?utf-8?B?bFdGdXUyaDh5SDFPMVJIa2hCZTFHTDVVaFlSZlZoMmZQR2IrSW1kbHZIRzkv?=
- =?utf-8?B?ZXh1ZDBSUVZLQ2o4K2hNMXQ2NGpKUElKMkxVVzhBRXNpS3Q4LzBIRS83UFBy?=
- =?utf-8?B?NlRpdko3a3pZSHlUNndBZ1RIcGFkTW82ejRQNFdMS0Yvc3k5cDNPMnVWVm1x?=
- =?utf-8?B?b095Szlhc0srT1FBNzB3RFE1akU5cWN5SlNXa0E2ZlRPdEJ2WGxUSGE0MWJC?=
- =?utf-8?B?cTdyTWQ0MXRRenBuWWFtaWtpcGQrL09ERUZDWFp5TnZBNFpPa0tQc1NLKytE?=
- =?utf-8?B?S3BsbTlHN2xjbnpCZUJpU2VMaXJIMG5vRTYzNTBSazRPRmtXenJlZEpiZFJu?=
- =?utf-8?B?RktFVFliNzJYNXZLYklMMjBUZU1BdTU3cnh5R0FrbVkwMUk2VUpsQT09?=
+	=?us-ascii?Q?fzcId9tsHvdocOonkjeSXkMwD02jMcUUNE+B+4RoiuYBmOPyon/iIJlXt4Fs?=
+ =?us-ascii?Q?FBrorVlu2TIu/CiM6ue0S0AS5wfi8HBFhWc1whGqQimJQnQ7RTUU1a4RUqRS?=
+ =?us-ascii?Q?upl00KwyfJl3xtQoy0xEcMvxN5tbncg1pJmRrHWrBACmbMo8JyVnMhLzgYmx?=
+ =?us-ascii?Q?4+Cir0zuaBlz/QXAbyKffUxmUPWYLX1fm6YOT+ivdaFN5QS7c34MMccmZQmW?=
+ =?us-ascii?Q?5Jn6ZaAG2Q+hXIZn4amYvvSdhzVV7pkjCYl7s5miv/2DlftMXPejBhRv0JhE?=
+ =?us-ascii?Q?j8Ek3XrxeYIRO/4EXmXKFjRwh1zNOYjz9If1jY51lqaAAI3RIjbg9tk+2m7e?=
+ =?us-ascii?Q?cIn9ZCLgCuw8G7FA2/LByfwpVslCLoruEX+gg96E3PIOAjwf8xEWQcv6ipNy?=
+ =?us-ascii?Q?F9JInQkP/dr03PL9ZGkDx1TizoMVuHx3LlQQGNWzWmCXfyIKG8clGpvWikJM?=
+ =?us-ascii?Q?QF8Jldo0N5kUgoxLE/9CSEB7jQc8R9GBVgIPdSZ3R3q4dv1bfvU0VYtH+T9b?=
+ =?us-ascii?Q?jVpMVBy2PmFuQGPVBw3erCQ6U6Y4dSHXkgRG3hxxkMxZcmQpb3BmHEZYhAJT?=
+ =?us-ascii?Q?gGrPHG57INJnpAqGcR1YeyOIHPHAktEe9rIslxnDcYY5qyiMpc9x3I8slwif?=
+ =?us-ascii?Q?59kJ1+0u65wqiBTKghSpJt8lZPcRwYJ2ba+k6oNa5yQK3fBxv5LFAzELhXVa?=
+ =?us-ascii?Q?J2de9knv4fa/G+Hbf7I7Z3a4Ogd1HR7JwAbY8b5EsBjtN/GIfqODzoZhTiK+?=
+ =?us-ascii?Q?wvXJRKlMlCl2hCyAoI9icNNj9V24vqR79z6Xon6/8zMGSbPA+Ye9tXz+4DrW?=
+ =?us-ascii?Q?whPn+kbgi2+z3Uxps++/p669N5eRVXMOUfXc/+3iX3HC61N3SJb93aVQUxcc?=
+ =?us-ascii?Q?4ZHDpivOdN9DsHiTFnlh6ZOppuLoq5ZOb+dq4dB9Gu2TVIIwOswb7e/kb7WQ?=
+ =?us-ascii?Q?7mOvYT9PuorhyM3chV2jo30bEKmsZB6oZgxwT02m6gIjfmyEIs/5bAABCiVE?=
+ =?us-ascii?Q?8j6jCebbXmYiViv/l0hVVKB7C+I1K/KauXfPgMuNdJue0gTjGS5WC1I4QkgM?=
+ =?us-ascii?Q?RL1EShNIlaoJFr7RJSyZF7tHlFREZPlWDvovn3ErJmPVwLYiGd5Bdn9rPmi5?=
+ =?us-ascii?Q?zRfJKqP15Ttl/DGWy3v5LKexWpEsqsYGD6SCUqLe2zlL5rm8kvdwaMPAL33W?=
+ =?us-ascii?Q?r5EoWO/t8sQj4PFu/XTI8DOmjk1+ZFBljJldhymBSNzLOrz1ZePt+4NRquXM?=
+ =?us-ascii?Q?G74wnBViCGZdgEdZHgMwPLeZs8riNj7yAGO6rI2FXbg+xiiG44FqMlAlNgVw?=
+ =?us-ascii?Q?lEKa1ddndpxTmCGgmuTDUboVe3ORFF9eIX/U1yD/rh4G8EtftecONeiIkUgp?=
+ =?us-ascii?Q?agEHGAwOojWS6TGsmbwpTcvPHgLBzSkjsyGodQ2uXncN8fuqdA9e/+QvM32X?=
+ =?us-ascii?Q?M3BBnSFf2wRlepUkGQ6ySufQlkTwIrAiqJBzBfLBDs2psW8Zs/Gn6vXlJFpA?=
+ =?us-ascii?Q?Gp86uENvafo8hRLElkv+ClUKAXnNP1N5u5UoEa8Xk7zHhJsBIkvuAP1De8LJ?=
+ =?us-ascii?Q?MiDnOh/i9TDNt3Q38ITLE8lsGOTNI0/ZUbWQ0YsBUc5AsxaRUSOLCblYWiPq?=
+ =?us-ascii?Q?IEIyJdXjjLXfw5k8Ujxu2ZYggu6aT8rl633q9nXkGLTnHkAx3No1ou9SICN2?=
+ =?us-ascii?Q?p8vWoWTc8GdleozKPcay/yG3VaAVpPUMwg7BFAHyjTBmPiBHuXn12+z6nXAY?=
+ =?us-ascii?Q?HZn9jPFWTZrPzZNpLkVnJw4+DVjV+16tyAIAaBOAYcHJZqW5vw6J?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 712586d1-19bc-4d0d-575c-08df57576e1e
-X-MS-Exchange-CrossTenant-AuthSource: GV2PR04MB12558.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9f1748e1-a9a4-4d96-0c01-08df575c934f
+X-MS-Exchange-CrossTenant-AuthSource: PAXPR04MB9351.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 07:21:53.2590
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 07:58:43.2608
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: MeQPzqP0PcG4ONHXBXl7Iv9mgnxJfIkTYqOrTjBxsfSpAlodMvtLjpG5QCkULm5N2UKb9Z33zuXerjA3vUZQVw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR04MB517044
+X-MS-Exchange-CrossTenant-UserPrincipalName: 5x3bQ/VECShhsTzEiuItz0z6qYcvXj2F0yfzdd5QO+BUg2NfI4U6FwlFkl994myje8iyJrOqPRFNfYDwXBNYA2IMWN3sBLYrYCWf/bt3v3W0Te5LN8nGtplTkX1CkPIP
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR04MB901471
 
-On 12/4/2026 11:03 AM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] ufs: s32n7: core clock validation deferred to ignored
->    PRE_CHANGE callback
-> - [Medium] ufs: s32n7: missing rx_ack handshake poll and RMW on M-PHY CR
->    registers
-> --
-> 
-> commit 71fbee8676eb46720c3c097be12d5179f583c74a
-> Author: Larisa Grigore <larisa.grigore@oss.nxp.com>
-> 
-> ufs: s32n7: Add NXP S32N79 UFS host controller driver
-> 
-> This patch adds a platform UFS host controller driver for the NXP S32N79
-> SoC built on top of the UFSHCD DWC and platform glue.
-> 
->> diff --git a/drivers/ufs/host/ufs-nxp-s32n7.c b/drivers/ufs/host/ufs-nxp-s32n7.c
->> new file mode 100644
->> index 0000000000000..8d73a7179d992
->> --- /dev/null
->> +++ b/drivers/ufs/host/ufs-nxp-s32n7.c
->> @@ -0,0 +1,546 @@
-> 
-> [ ... ]
-> 
->> +static int ufs_s32n7_configure_clocks(struct ufs_hba *hba)
->> +{
->> +	struct s32n7_ufs *ufs = ufshcd_get_variant(hba);
->> +	struct device *dev = hba->dev;
->> +	struct ufs_clk_info *clki;
->> +	unsigned long clk_rate = 0;
->> +	unsigned long one_us_tick;
->> +
->> +	/*
->> +	 * The core reference clock is managed by the UFS core (it is listed in
->> +	 * the DT via clock-names as a fixed rate clock and added to
->> +	 * hba->clk_list_head). Read its rate from there to derive
->> +	 * ONE_US_TICK/HCLKDIV.
->> +	 */
->> +	list_for_each_entry(clki, &hba->clk_list_head, list) {
->> +		if (!IS_ERR_OR_NULL(clki->clk) &&
->> +		    !strcmp(clki->name, "core")) {
->> +			clk_rate = clk_get_rate(clki->clk);
->> +			break;
->> +		}
->> +	}
->> +
->> +	if (!clk_rate) {
->> +		dev_err(dev, "Failed to get valid clock rate.\n");
->> +		return -EINVAL;
->> +	}
->> +
->> +	one_us_tick = clk_rate / USEC_PER_SEC;
->> +	if (one_us_tick == 0 || one_us_tick > MAX_VALID_ONE_US_TICK) {
->> +		dev_err(dev, "Invalid one_us_tick value: %lu (clk_rate: %lu Hz).\n",
->> +			one_us_tick, clk_rate);
->> +		return -EINVAL;
->> +	}
-> 
-> [Severity: Medium]
-> Can an invalid or missing "core" clock slip past probe when validated here?
-> 
-> ufs_s32n7_configure_clocks() only runs from
-> ufs_s32n7_link_startup_pre_change(), and ufshcd_link_startup() ignores the
-> return value of ufshcd_vops_link_startup_notify(hba, PRE_CHANGE) before
-> calling ufshcd_dme_link_startup().
-> 
-> If the DT omits the "core" clock or reports an out-of-range rate, returning
-> -EINVAL skips SCM_ONE_US_TICK, DWC_UFS_REG_HCLKDIV, PHY reset, and M-PHY
-> calibration, yet link startup still runs and can silently succeed if
-> firmware left the PHY active.
-> 
-> Validating and caching one_us_tick in ufs_s32n7_init() (whose return value
-> aborts probe in ufshcd_hba_init()) while keeping the register writes in
-> ufs_s32n7_link_startup_pre_change() would reject bad clock setups cleanly.
-> 
+From: Shengjiu Wang <shengjiu.wang@nxp.com>
 
-Agree, will be moved in ufs_s32n7_init() in v13.
+sdma_terminate_all() only collects virtual descriptors when a transfer
+is active. Prepared and queued descriptors can exist without an active
+transfer, so terminating or releasing an idle channel can leave them
+allocated.
 
-> [ ... ]
-> 
->> +static int ufs_s32n7_pwr_change_pre_change(struct ufs_hba *hba,
->> +					   const struct ufs_pa_layer_attr *pwr)
->> +{
->> +	/*
->> +	 * RX rate-select override sequence: assert the override, then deassert
->> +	 * the value, then drop the override enable so normal operation resumes.
->> +	 */
->> +	static const struct s32n7_phy_reg pwr_change_phy_regs[] = {
->> +		{ RX_OVRD_IN_1(0), MPHY_RX_OVRD_EN | MPHY_RX_OVRD_VAL },
->> +		{ RX_OVRD_IN_1(1), MPHY_RX_OVRD_EN | MPHY_RX_OVRD_VAL },
->> +		{ RX_OVRD_IN_1(0), MPHY_RX_OVRD_EN },
->> +		{ RX_OVRD_IN_1(1), MPHY_RX_OVRD_EN },
->> +		{ RX_OVRD_IN_1(0), 0x0 },
->> +		{ RX_OVRD_IN_1(1), 0x0 },
->> +	};
-> 
-> [Severity: Medium]
-> Can writing RX_OVRD_IN_1 back-to-back without polling RX_PCS_OUT break the
-> RX rate-select handshake during HS power mode changes?
-> 
-> If the M-PHY RX PCS has not asserted rx_ack (MPHY_RX_ACK_MASK in
-> RX_PCS_OUT) before MPHY_RX_OVRD_VAL is cleared, or deasserted it before
-> MPHY_RX_OVRD_EN is dropped, the 4-phase rx_req/rx_ack handshake is
-> violated and the HS rate change can fail or leave RX PCS wedged.
-> 
-> In drivers/ufs/host/ufs-amd-versal2.c, ufs_versal2_phy_ratesel() operates
-> on the same shared RX_OVRD_IN_1 and RX_PCS_OUT registers using
-> read-modify-write and polling MPHY_RX_ACK_MASK for 1 and then 0.
-> 
+Collect descriptors on every termination and schedule the worker only
+when that call adds descriptors. This lets the worker reclaim idle
+channel descriptors without requeueing it for an existing backlog.
 
-I will move ufs_versal2_phy_ratesel() into ufshcd-dwc and use it in the 
-S32N7 driver.
+Detach the pending list and its stop-delay flag under the channel lock
+before freeing the batch. Wait for hardware to stop only if the batch
+includes a stopped active transfer. An idle-only batch needs no delay,
+and a transfer stopped after the worker detaches a batch gets its own
+delay in a later batch.
 
-> Raw writes to RX_OVRD_IN_1 here, FAST_FLAGS in s32n79_calib_mphy_disabled[],
-> and FW_CALIB_CCFG in s32n79_calib_mphy_enabled[] also clear all other bits
-> in those 16-bit CR registers instead of preserving reset or ROM defaults
-> with read-modify-write as ufs_versal2_setup_phy() does.
-> 
+Fixes: b8603d2a5795 ("dmaengine: imx-sdma: implement channel termination via worker")
+Signed-off-by: Shengjiu Wang <shengjiu.wang@nxp.com>
+---
+ drivers/dma/imx-sdma.c | 40 ++++++++++++++++++++++++++++++----------
+ 1 file changed, 30 insertions(+), 10 deletions(-)
 
-FAST_FLAGS and the RX_DAC_CTRL* registers are programmed with the full 
-values mandated by the S32N79 M-PHY integration sequence, so a full 
-write is intended there.
-RAWAONLANEN_DIG_FW_CALIB_CONFIG is likewise documented in the S32N79 
-reference manual as a single FW_CALIB[15:0] field ("Generic FW 
-Calibration configurations") with no individually defined bits, so the 
-driver programs the complete 0x0100 value from the validated NXP M-PHY 
-initialization sequence.
+diff --git a/drivers/dma/imx-sdma.c b/drivers/dma/imx-sdma.c
+index 049d08ee9dce..82c6c374f1e2 100644
+--- a/drivers/dma/imx-sdma.c
++++ b/drivers/dma/imx-sdma.c
+@@ -435,6 +435,7 @@ struct sdma_desc {
+  * @data:		specific sdma interface structure
+  * @terminate_worker:	used to call back into terminate work function
+  * @terminated:		terminated list
++ * @terminate_wait:	pending descriptors include a stopped active transfer
+  * @is_ram_script:	flag for script in ram
+  * @n_fifos_src:	number of source device fifos
+  * @n_fifos_dst:	number of destination device fifos
+@@ -466,6 +467,7 @@ struct sdma_channel {
+ 	struct imx_dma_data		data;
+ 	struct work_struct		terminate_worker;
+ 	struct list_head                terminated;
++	bool				terminate_wait;
+ 	bool				is_ram_script;
+ 	unsigned int			n_fifos_src;
+ 	unsigned int			n_fifos_dst;
+@@ -1178,21 +1180,33 @@ static void sdma_channel_terminate_work(struct work_struct *work)
+ {
+ 	struct sdma_channel *sdmac = container_of(work, struct sdma_channel,
+ 						  terminate_worker);
++	unsigned long flags;
++	LIST_HEAD(head);
++	bool wait;
++
++	spin_lock_irqsave(&sdmac->vc.lock, flags);
++	list_splice_init(&sdmac->terminated, &head);
++	wait = sdmac->terminate_wait;
++	sdmac->terminate_wait = false;
++	spin_unlock_irqrestore(&sdmac->vc.lock, flags);
++
+ 	/*
+ 	 * According to NXP R&D team a delay of one BD SDMA cost time
+ 	 * (maximum is 1ms) should be added after disable of the channel
+ 	 * bit, to ensure SDMA core has really been stopped after SDMA
+ 	 * clients call .device_terminate_all.
+ 	 */
+-	usleep_range(1000, 2000);
++	if (wait)
++		usleep_range(1000, 2000);
+ 
+-	vchan_dma_desc_free_list(&sdmac->vc, &sdmac->terminated);
++	vchan_dma_desc_free_list(&sdmac->vc, &head);
+ }
+ 
+ static int sdma_terminate_all(struct dma_chan *chan)
+ {
+ 	struct sdma_channel *sdmac = to_sdma_chan(chan);
+ 	unsigned long flags;
++	LIST_HEAD(head);
+ 
+ 	spin_lock_irqsave(&sdmac->vc.lock, flags);
+ 
+@@ -1200,15 +1214,21 @@ static int sdma_terminate_all(struct dma_chan *chan)
+ 
+ 	if (sdmac->desc) {
+ 		vchan_terminate_vdesc(&sdmac->desc->vd);
+-		/*
+-		 * move out current descriptor into terminated list so that
+-		 * it could be free in sdma_channel_terminate_work alone
+-		 * later without potential involving next descriptor raised
+-		 * up before the last descriptor terminated.
+-		 */
+-		vchan_get_all_descriptors(&sdmac->vc, &sdmac->terminated);
+ 		sdmac->desc = NULL;
+-		schedule_work(&sdmac->terminate_worker);
++		sdmac->terminate_wait = true;
++	}
++
++	/*
++	 * Reclaim prepared and queued descriptors even if none is active.
++	 * Collect them now so the worker cannot free a later transfer.
++	 */
++	vchan_get_all_descriptors(&sdmac->vc, &head);
++	if (!list_empty(&head)) {
++		bool queue = list_empty(&sdmac->terminated);
++
++		list_splice_tail_init(&head, &sdmac->terminated);
++		if (queue)
++			schedule_work(&sdmac->terminate_worker);
+ 	}
+ 
+ 	spin_unlock_irqrestore(&sdmac->vc.lock, flags);
+-- 
+2.34.1
 
-Best regards,
-Larisa
