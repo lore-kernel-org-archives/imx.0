@@ -1,62 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797003027;
-	b=Txi5mVyIuRWTf6LJ+kw+L2M7I3Az+T3R1LNJR1cWeY4e9PjGbnL/5UNo7ARvwnsyUQRT
-	 TM1uPMq3jazY20Hckw42R4TdxWp6uasnQtmmzOAJ8r5Ac8OXalvIi07996OMbUgDCMt4B
-	 CSdCUeXyuZhb1jRMJ8j++Qmd4to7+Jd4hxJjj61oM7qaRupbfU84cax5P3XVzUB/6Z17p
-	 Q2cZpF70GErGlrEbl9fndKbfDF+hnVDtH73QCBHH3O+O1jQpnEwd+077d7tY2A0IGiw8S
-	 ML5McxcXPR0S9oLULed8yyl1lplK9GCJJuQwX6/Wl/m543U0OCKLT98ScFw8YVVm4eg==
+	t=1797004547;
+	b=yoMIBzfP+SWeQhtzgPqeE0Hu+wDkhX64Tc73ZXB9QRIa0EnO7padih511px8fUKrpwjt
+	 cETf0X5bO5qQ3omUwDGWz5bLD394BdFxcyqKQXPUZO6oauBirV4tQO9mcNoZPXNyyBCo5
+	 atSF2W6jNg7LcxXtCCdFDOPBrJfTTHsVnsH8E150cPCXpukFWw/QW3JE90Q/TY15C6LXU
+	 eeM9EApGYg7JQU6VAn5BkllpWASJqOv6DPQmAYJ14LKni4X0wKRynCE1/cCfG8+pRnDqy
+	 VzRc5Abg22iTyRnzL6w9t8ABjbNraMqCaTIHw6kdGYzksmx47ZFjzF5vm8aSFy1jsYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003027;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xJWRLSEByigqbwDnp/Y9LKeBZ0zWtUmfsQEgs0Y4JdI=;
-	b=TwYnxVVDKurK8LuIhAxqpLlhAAl7PNO4HXJQXblEhYsCTcjQvNZI+lcnNsA1N/Qp5Ovl
-	 mMMggfpOcO0SdZ0l3SWnZO7CgWD3DLqzsXQ96vuDv8Gr1yJY5PIkDrCMP3/GO2RnQwI93
-	 wkykLSGCYWlHkZxAYPxi0iG2GklnfUaiVvj7tqK50QCfXknb6Qj+5iGFgLtqQtCvmhXia
-	 VzGz4CfAp5dyrHaqS8PAGgmeVtgzIhgE/QPzFW91wrq15zRNbYwFvNkBCGT7WhtCUonF6
-	 af6sIGRq4T8ETTPvaoXulOlISuHpCwMIRY0W1bPa4RuQ3lLh1vc23x9ReNYMyqp25hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797004547;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/ueeJRnh70W+In8vG2zIpj6jQRui2YOxHK1vDfyVRr0=;
+	b=yG0Q6UEUQv50wuYwp6mMydIfHj4salHWJDAZcSFiWiHIQBVecnNAZKmpG00EKl/JTvPZ
+	 3vGJH6aRQyVZqahZwHnGJVGY0SUH6kSGc3P635zvt2FLhbC4g02e83lKTZQVZWPRJ/3WO
+	 a6F3Pohz6O7k9x2WaAHeJsjCxC+j1KrViPk5LzMZ9dZSQMn352vXY713bRMVoiX/Sa1dn
+	 L4s0U/0JnO5nHDwgToNVLEabRCObKzzJUjRqZb79VECkRsnKo66We9ldEdWnxLo9I34ly
+	 dTMUYtTJ9uMeT3QKVRlosO6Jwl+Iys8YdmGeCHrXJZd9L3GfQ0VDQXKSH6fmGwj4R5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WyNgLxW6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lMwNvN7h;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E219A606A31A;
-	Fri, 11 Dec 2026 15:30:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 933A3606A31D
+	for <imx@lists.linux.dev>; Fri, 11 Dec 2026 15:55:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 933A3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WyNgLxW6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D7211F01562;
-	Fri, 11 Dec 2026 15:30:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797003026;
-	bh=xJWRLSEByigqbwDnp/Y9LKeBZ0zWtUmfsQEgs0Y4JdI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WyNgLxW6xJe8RaRtLhFgLP1vpTcNTWV1Bb5BV7ZOqiQfsu0YQ74WnwMGg/YTvo4rz
-	 J+pk0kZA1EYrlxQ8oDWJh6SIfK10LBugCCi+RkrVT6Wj06WYz8ijBL7aguJaLx5W7d
-	 P/bIN2qMTmU+pas+7HEde46xVR26QUbj5qbkG3Okczu8cZwobQrj2FhCfCgUO0mdAb
-	 RZIrWMYzJY1UpXfq41KnFnaFj3yxqqyxghMRcrPRYyLiXXUPWMpddwFzv86EzyK0UE
-	 mwZiJZSVmcEEfXQxZcjHztC5yT3aiTZ+EAi6tuBABplqPxvqQ7lA00J8tXiaNvKVSh
-	 uUX/kiBuc/ttw==
-Date: Fri, 11 Dec 2026 16:30:23 +0100
-From: Maxime Ripard <mripard@kernel.org>
-To: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-Cc: Valeriy.Yatsenko@bshg.com, simon.holesch@bshg.com, 
-	michael@amarulasolutions.com, linux-amarula@amarulasolutions.com, 
-	Leonhard Hesse <leonhard.hesse@bshg.com>, =?utf-8?B?TcOgeGlt?= Pedraza Padilla <maximpedraza@gmail.com>, 
-	David Airlie <airlied@gmail.com>, Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Marek Vasut <marex@denx.de>, 
-	Pengutronix Kernel Team <kernel@pengutronix.de>, Sascha Hauer <s.hauer@pengutronix.de>, 
-	Simona Vetter <simona@ffwll.ch>, Stefan Agner <stefan@agner.ch>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org, imx@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH v2 4/6] drm/mxsfb: Implement hw state readout
-Message-ID: <axwWzDCCK_OHmxZl@houat>
-References: <20261202103901.577431-1-dario.binacchi@amarulasolutions.com>
- <20261202103901.577431-5-dario.binacchi@amarulasolutions.com>
- <axlyHTzqvNwrLoRA@houat>
- <CABGWkvqoSV6c+Jc1jMxyLyGrW+DLw-3Nrm0xO8JXL_Y8y00svg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lMwNvN7h
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-386bd881d39so1967441eec.1
+        for <imx@lists.linux.dev>; Fri, 11 Dec 2026 07:55:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797004546; x=1797609346; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/ueeJRnh70W+In8vG2zIpj6jQRui2YOxHK1vDfyVRr0=;
+        b=lMwNvN7hhcI69BpyM70B5CjRnzqp3KCe6cLsD96cUo5jTjiAkAjgGkTBcDSGfrpXTt
+         E2hJ+uWwYn1vWFz9fd4Pr6gep4L5SQCuiq3FMTKCKOxEy49FdOiAQeYm23tPGVOc2THX
+         KoxB36IgMGfhYmzaYendLgtzpMd+WkPiGkT8qqdwy7uxKXzpNE9XmlHTRIUM4H5PiDJn
+         dTCOm1WJMCIuPEWEi6I1cR+SbI7YUt7EhfFjFzFmXMxykJfKQl/KYEjR6c8XoVsHCMsE
+         eYnEGDiezqkKLF/8rvGy/jhD8Z3EBHgR/O1qx6YfiIPvrLBcGT0YfONNUKO2ESfCewLP
+         huEg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797004546; x=1797609346;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/ueeJRnh70W+In8vG2zIpj6jQRui2YOxHK1vDfyVRr0=;
+        b=jJVAht+kAH+ZaWbCv2Eb+WA+mpPBMbL742/EArXVyAqaXUTIaX6PVcGUFuejtNhl3q
+         XoIv0wMowUrbbq+3/xzlV4YkhpayrzJLRlq+oCgnDembbbvEKQascvVoUMpxdnRwpZGV
+         Vk206qPxOU/nEpfB4be+1STXcqQKNgNpLh51ZxuLkhgm3YrYocI4Z7qI/3g8L+oFPdE1
+         HLse4e3thy7G5IsNC9JaTbRH359Uw3x3FGi1ThczvtlkPZEVYdrEdpZZWqFkMmnFeVqC
+         pe0/z8rHSaZJQpGOBtW4g07z1bXyDs/ArDJ+Z3Jr5eWnNfldi+5KKFMiXGt4gGpuHy+Z
+         g/oA==
+X-Forwarded-Encrypted: i=1; AL+hErEHsDNz6oVugxyidGtSHNGTOr/lKfavJ2XA6wTNbZKR/+kF07Jzgb4EH4Zy7GL8FzthArA=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHZbjUP4xt86JSFWh5t69IKS6AteOBjJPnUeJhxlIlJSEKS2+kJ
+	c/Ft0Ww7fgDuExtINzBLH2jJA35n+DqT2T5t1QQ0sioN0oR0CgGU53yn
+X-Gm-Gg: AZFdTZffokLQ3lTY1ejQLUMERlzE6Fqg2be8V94H2mnLKhN4KtZRoAXEAFaqAxOtM/b
+	lvhwkofUC6ejBv+B71Mq1WSRTFx/M3CbSP+59Ilc2llW9WJOGd9IESv5rq2QPjWbuY6UdjUyPCr
+	IdfdvJNGF9qpRJVmyY/jY3+uAeQ94rL3JPLkzFscWBtGDd0fjsXyEjYXjJmjFlvUIlMhkrGmDHS
+	d1AhLZPMNS0j5yzcLXzQHak/Zaxz74ohKkaMfLbvLcxJBb2pMsT9NK5g+LNYkA6/vNE2W0cxS0d
+	Dg32AIvlSlzMb4i0TxRuEddGywLLRtx89oIID/1/W7PFzVDEFTpAb+1oSIYqw8VpGNSr2/fU8fR
+	g9daueH8Etu4nY1k0eOnUTn0Om1J05rSWcAJXKPXiq89H9sYQ7W5C/hp6hcAnLmLWmW4b//Hkx+
+	tuJzAMFqOVIgpNCrChT/cuTY8CpLzDYksdH9p/rpLvy72S5beSgadYq9QL1aQETBFrS5CBu5jW2
+	3bNINt85PKhP5NQU+erEYM2IW1LltF6D6tX/kpZE/UuRB8Kl43YYjfGjD5PE+JCsAY+9fcydibU
+	Vj+OQMW1sIAVZ/TMrFJiTL0FGgUJxfPZPY3zhzXiNPyATEy/HnY1EyhBZIT696gylRKASl9FXWt
+	uNCz2aihEEVZu9+A4jppF9yY=
+X-Received: by 2002:a05:7300:2148:b0:381:9593:9984 with SMTP id 5a478bee46e88-389e3660ef3mr3245730eec.37.1797004545513;
+        Fri, 11 Dec 2026 07:55:45 -0800 (PST)
+Received: from fabio-X870-EAGLE-WIFI7.tail2bb604.ts.net ([2804:1b3:a800:cdd0:dd60:6cdf:dbc4:2f17])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e773d7c5sm8985608eec.8.2026.12.11.07.55.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 07:55:44 -0800 (PST)
+From: Fabio Estevam <festevam@gmail.com>
+To: Frank.Li@nxp.com
+Cc: gary.bisson@boundarydevices.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	Fabio Estevam <festevam@gmail.com>
+Subject: [PATCH 1/2] ARM: dts: imx6qdl: Describe Boundary Devices PHY addresses
+Date: Fri, 11 Dec 2026 12:55:35 -0300
+Message-ID: <20261211155536.916824-1-festevam@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -66,61 +101,312 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha384;
-	protocol="application/pgp-signature"; boundary="zkn4birumtkqahjo"
-Content-Disposition: inline
-In-Reply-To: <CABGWkvqoSV6c+Jc1jMxyLyGrW+DLw-3Nrm0xO8JXL_Y8y00svg@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
 
+The Nitrogen6 Lite, Nitrogen6X and SABRE Lite describe an MDIO PHY
+without a unit address or reg property, which causes dt-schema
+warnings:
 
---zkn4birumtkqahjo
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [RFC PATCH v2 4/6] drm/mxsfb: Implement hw state readout
-MIME-Version: 1.0
+mdio: Unevaluated properties are not allowed ('ethernet-phy' was unexpected)
+ethernet-phy (ethernet-phy-ieee802.3-c22): 'reg' is a required property
 
-On Fri, Dec 11, 2026 at 03:43:49PM +0100, Dario Binacchi wrote:
-> Hi Maxime,
->=20
-> On Wed, Dec 9, 2026 at 4:24=E2=80=AFPM Maxime Ripard <mripard@kernel.org>=
- wrote:
-> >
-> > Hi,
-> >
-> > On Wed, Dec 02, 2026 at 11:38:52AM +0100, Dario Binacchi wrote:
-> > > +     /* The clock rate is rounded and may not match the one of the m=
-ode */
-> > > +     if (!drm_atomic_helper_sro_find_refresh_from_clk(mxsfb->drm, mx=
-sfb->clk,
-> > > +                                                      mode->htotal,
-> > > +                                                      mode->vtotal,
-> > > +                                                      &pixel_clock))
-> > > +             return -EINVAL;
-> > > +
-> > > +     mode->clock =3D DIV_ROUND_CLOSEST(pixel_clock, 1000);
-> > > +
-> >
-> > Why do you need to round things down here? the helper above should make
-> > that unnecessary?
->=20
-> You are right, a plain division is enough. Dropped in v3.
+The PHY samples its address straps at reset, and the jack LED wiring
+can affect the address. The mainline U-Boot v2026.10 nitrogen6x board
+code has a probe mask for addresses 4 through 7:
 
-That's not what I meant, I was wondering why you were rounding down the
-clock returned by the helper, but I just realized that it's because
-mode->clock is in khz, when the helper returns a frequency in hertz.
+https://github.com/u-boot/u-boot/blob/v2026.10/board/boundary/nitrogen6x/nitrogen6x.c#L287-L294
 
-Maxime
+Describe the candidate addresses in a shared include and retain the
+RGMII skew settings at each address. Omit phy-handle so FEC can attach
+to the PHY found on the bus.
 
---zkn4birumtkqahjo
-Content-Type: application/pgp-signature; name="signature.asc"
+Signed-off-by: Fabio Estevam <festevam@gmail.com>
+---
+ .../dts/nxp/imx/imx6qdl-boundary-fec.dtsi     | 87 +++++++++++++++++++
+ .../boot/dts/nxp/imx/imx6qdl-nit6xlite.dtsi   | 23 +----
+ .../dts/nxp/imx/imx6qdl-nitrogen6_max.dtsi    | 23 +----
+ .../boot/dts/nxp/imx/imx6qdl-nitrogen6x.dtsi  | 23 +----
+ .../boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi   | 23 +----
+ 5 files changed, 91 insertions(+), 88 deletions(-)
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6qdl-boundary-fec.dtsi
 
------BEGIN PGP SIGNATURE-----
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6qdl-boundary-fec.dtsi b/arch/arm/boot/dts/nxp/imx/imx6qdl-boundary-fec.dtsi
+new file mode 100644
+index 000000000000..a3e1394b9cc9
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6qdl-boundary-fec.dtsi
+@@ -0,0 +1,87 @@
++// SPDX-License-Identifier: GPL-2.0 OR X11
++/*
++ * Copyright 2013, 2015 Boundary Devices, Inc.
++ * Copyright 2011 Freescale Semiconductor, Inc.
++ * Copyright 2011 Linaro Ltd.
++ */
++
++&fec {
++	mdio {
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		/*
++		 * The PHY samples address straps at reset. The Ethernet jack
++		 * LED wiring can change the resulting address. Exactly one of
++		 * these addresses is populated, so FEC selects the PHY found
++		 * on the bus without a phy-handle.
++		 */
++		ethernet-phy@4 {
++			compatible = "ethernet-phy-ieee802.3-c22";
++			reg = <4>;
++			txen-skew-ps = <0>;
++			txc-skew-ps = <3000>;
++			rxdv-skew-ps = <0>;
++			rxc-skew-ps = <3000>;
++			rxd0-skew-ps = <0>;
++			rxd1-skew-ps = <0>;
++			rxd2-skew-ps = <0>;
++			rxd3-skew-ps = <0>;
++			txd0-skew-ps = <0>;
++			txd1-skew-ps = <0>;
++			txd2-skew-ps = <0>;
++			txd3-skew-ps = <0>;
++		};
++
++		ethernet-phy@5 {
++			compatible = "ethernet-phy-ieee802.3-c22";
++			reg = <5>;
++			txen-skew-ps = <0>;
++			txc-skew-ps = <3000>;
++			rxdv-skew-ps = <0>;
++			rxc-skew-ps = <3000>;
++			rxd0-skew-ps = <0>;
++			rxd1-skew-ps = <0>;
++			rxd2-skew-ps = <0>;
++			rxd3-skew-ps = <0>;
++			txd0-skew-ps = <0>;
++			txd1-skew-ps = <0>;
++			txd2-skew-ps = <0>;
++			txd3-skew-ps = <0>;
++		};
++
++		ethernet-phy@6 {
++			compatible = "ethernet-phy-ieee802.3-c22";
++			reg = <6>;
++			txen-skew-ps = <0>;
++			txc-skew-ps = <3000>;
++			rxdv-skew-ps = <0>;
++			rxc-skew-ps = <3000>;
++			rxd0-skew-ps = <0>;
++			rxd1-skew-ps = <0>;
++			rxd2-skew-ps = <0>;
++			rxd3-skew-ps = <0>;
++			txd0-skew-ps = <0>;
++			txd1-skew-ps = <0>;
++			txd2-skew-ps = <0>;
++			txd3-skew-ps = <0>;
++		};
++
++		ethernet-phy@7 {
++			compatible = "ethernet-phy-ieee802.3-c22";
++			reg = <7>;
++			txen-skew-ps = <0>;
++			txc-skew-ps = <3000>;
++			rxdv-skew-ps = <0>;
++			rxc-skew-ps = <3000>;
++			rxd0-skew-ps = <0>;
++			rxd1-skew-ps = <0>;
++			rxd2-skew-ps = <0>;
++			rxd3-skew-ps = <0>;
++			txd0-skew-ps = <0>;
++			txd1-skew-ps = <0>;
++			txd2-skew-ps = <0>;
++			txd3-skew-ps = <0>;
++		};
++	};
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6qdl-nit6xlite.dtsi b/arch/arm/boot/dts/nxp/imx/imx6qdl-nit6xlite.dtsi
+index cebfd622df68..409fc889fbcd 100644
+--- a/arch/arm/boot/dts/nxp/imx/imx6qdl-nit6xlite.dtsi
++++ b/arch/arm/boot/dts/nxp/imx/imx6qdl-nit6xlite.dtsi
+@@ -4,6 +4,7 @@
+  */
+ #include <dt-bindings/gpio/gpio.h>
+ #include <dt-bindings/input/input.h>
++#include "imx6qdl-boundary-fec.dtsi"
+ 
+ / {
+ 	chosen {
+@@ -181,34 +182,12 @@ &fec {
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&pinctrl_enet>;
+ 	phy-mode = "rgmii";
+-	phy-handle = <&ethphy>;
+ 	phy-reset-gpios = <&gpio1 27 GPIO_ACTIVE_LOW>;
+ 	/delete-property/ interrupts;
+ 	interrupts-extended = <&gpio1 6 IRQ_TYPE_LEVEL_HIGH>,
+ 			      <&intc 0 119 IRQ_TYPE_LEVEL_HIGH>;
+ 	fsl,err006687-workaround-present;
+ 	status = "okay";
+-
+-	mdio {
+-		#address-cells = <1>;
+-		#size-cells = <0>;
+-
+-		ethphy: ethernet-phy {
+-			compatible = "ethernet-phy-ieee802.3-c22";
+-			txen-skew-ps = <0>;
+-			txc-skew-ps = <3000>;
+-			rxdv-skew-ps = <0>;
+-			rxc-skew-ps = <3000>;
+-			rxd0-skew-ps = <0>;
+-			rxd1-skew-ps = <0>;
+-			rxd2-skew-ps = <0>;
+-			rxd3-skew-ps = <0>;
+-			txd0-skew-ps = <0>;
+-			txd1-skew-ps = <0>;
+-			txd2-skew-ps = <0>;
+-			txd3-skew-ps = <0>;
+-		};
+-	};
+ };
+ 
+ &hdmi {
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6qdl-nitrogen6_max.dtsi b/arch/arm/boot/dts/nxp/imx/imx6qdl-nitrogen6_max.dtsi
+index f8a7218b13ef..5cdca81b8773 100644
+--- a/arch/arm/boot/dts/nxp/imx/imx6qdl-nitrogen6_max.dtsi
++++ b/arch/arm/boot/dts/nxp/imx/imx6qdl-nitrogen6_max.dtsi
+@@ -4,6 +4,7 @@
+  */
+ #include <dt-bindings/gpio/gpio.h>
+ #include <dt-bindings/input/input.h>
++#include "imx6qdl-boundary-fec.dtsi"
+ 
+ / {
+ 	chosen {
+@@ -322,34 +323,12 @@ &fec {
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&pinctrl_enet>;
+ 	phy-mode = "rgmii";
+-	phy-handle = <&ethphy>;
+ 	phy-reset-gpios = <&gpio1 27 GPIO_ACTIVE_LOW>;
+ 	/delete-property/ interrupts;
+ 	interrupts-extended = <&gpio1 6 IRQ_TYPE_LEVEL_HIGH>,
+ 			      <&intc 0 119 IRQ_TYPE_LEVEL_HIGH>;
+ 	fsl,err006687-workaround-present;
+ 	status = "okay";
+-
+-	mdio {
+-		#address-cells = <1>;
+-		#size-cells = <0>;
+-
+-		ethphy: ethernet-phy {
+-			compatible = "ethernet-phy-ieee802.3-c22";
+-			txen-skew-ps = <0>;
+-			txc-skew-ps = <3000>;
+-			rxdv-skew-ps = <0>;
+-			rxc-skew-ps = <3000>;
+-			rxd0-skew-ps = <0>;
+-			rxd1-skew-ps = <0>;
+-			rxd2-skew-ps = <0>;
+-			rxd3-skew-ps = <0>;
+-			txd0-skew-ps = <0>;
+-			txd1-skew-ps = <0>;
+-			txd2-skew-ps = <0>;
+-			txd3-skew-ps = <0>;
+-		};
+-	};
+ };
+ 
+ &hdmi {
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6qdl-nitrogen6x.dtsi b/arch/arm/boot/dts/nxp/imx/imx6qdl-nitrogen6x.dtsi
+index 9fe52e0ca7aa..9de171a2cede 100644
+--- a/arch/arm/boot/dts/nxp/imx/imx6qdl-nitrogen6x.dtsi
++++ b/arch/arm/boot/dts/nxp/imx/imx6qdl-nitrogen6x.dtsi
+@@ -6,6 +6,7 @@
+  */
+ #include <dt-bindings/gpio/gpio.h>
+ #include <dt-bindings/input/input.h>
++#include "imx6qdl-boundary-fec.dtsi"
+ 
+ / {
+ 	chosen {
+@@ -255,34 +256,12 @@ &fec {
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&pinctrl_enet>;
+ 	phy-mode = "rgmii";
+-	phy-handle = <&ethphy>;
+ 	phy-reset-gpios = <&gpio1 27 GPIO_ACTIVE_LOW>;
+ 	/delete-property/ interrupts;
+ 	interrupts-extended = <&gpio1 6 IRQ_TYPE_LEVEL_HIGH>,
+ 			      <&intc 0 119 IRQ_TYPE_LEVEL_HIGH>;
+ 	fsl,err006687-workaround-present;
+ 	status = "okay";
+-
+-	mdio {
+-		#address-cells = <1>;
+-		#size-cells = <0>;
+-
+-		ethphy: ethernet-phy {
+-			compatible = "ethernet-phy-ieee802.3-c22";
+-			txen-skew-ps = <0>;
+-			txc-skew-ps = <3000>;
+-			rxdv-skew-ps = <0>;
+-			rxc-skew-ps = <3000>;
+-			rxd0-skew-ps = <0>;
+-			rxd1-skew-ps = <0>;
+-			rxd2-skew-ps = <0>;
+-			rxd3-skew-ps = <0>;
+-			txd0-skew-ps = <0>;
+-			txd1-skew-ps = <0>;
+-			txd2-skew-ps = <0>;
+-			txd3-skew-ps = <0>;
+-		};
+-	};
+ };
+ 
+ &hdmi {
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi b/arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi
+index 308db8af7371..d7c2785ba9b1 100644
+--- a/arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi
++++ b/arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi
+@@ -9,6 +9,7 @@
+ #include <dt-bindings/gpio/gpio.h>
+ #include <dt-bindings/input/input.h>
+ #include <dt-bindings/media/video-interfaces.h>
++#include "imx6qdl-boundary-fec.dtsi"
+ 
+ / {
+ 	chosen {
+@@ -283,30 +284,8 @@ &fec {
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&pinctrl_enet>;
+ 	phy-mode = "rgmii";
+-	phy-handle = <&ethphy>;
+ 	phy-reset-gpios = <&gpio3 23 GPIO_ACTIVE_LOW>;
+ 	status = "okay";
+-
+-	mdio {
+-		#address-cells = <1>;
+-		#size-cells = <0>;
+-
+-		ethphy: ethernet-phy {
+-			compatible = "ethernet-phy-ieee802.3-c22";
+-			txen-skew-ps = <0>;
+-			txc-skew-ps = <3000>;
+-			rxdv-skew-ps = <0>;
+-			rxc-skew-ps = <3000>;
+-			rxd0-skew-ps = <0>;
+-			rxd1-skew-ps = <0>;
+-			rxd2-skew-ps = <0>;
+-			rxd3-skew-ps = <0>;
+-			txd0-skew-ps = <0>;
+-			txd1-skew-ps = <0>;
+-			txd2-skew-ps = <0>;
+-			txd3-skew-ps = <0>;
+-		};
+-	};
+ };
+ 
+ &hdmi {
+-- 
+2.43.0
 
-iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCaxwXCgAKCRAnX84Zoj2+
-dveXAYCcmJX1dwTPqgo6te7FL9oeTa07Gyu4tPh2AORCrekwWKVhn3hexnq3uOyg
-jkdVEU8BgKm5PGYM4GSoXUrPXAu5QGgMJc9UKmL4OzPvPgFB/TzjYYsyiaoQPi9V
-8QXHpRuRmA==
-=1gol
------END PGP SIGNATURE-----
-
---zkn4birumtkqahjo--
