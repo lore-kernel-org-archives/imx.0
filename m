@@ -1,100 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.86.107.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797004549;
-	b=XcxIi0/Pqbw+WlcKUaqY0TvVvQeSj9JKZ5dUXPsbWRG0lJXG4ueGJIPYdSYVO55hIL3p
-	 qZbytlC8E4N8PzQuGsc3OZ9zq0HbQBpUXqJ4OaQo4WIIaljySbn7uL+QJMKJIEOgCPiRu
-	 1p7n1nm6u9X7OdTMth4kgNQjQzPqG4ajsQ9fmg0liPRe7N6oa3VpkpkaeL1q4ijI8c3RI
-	 bu+zcT0SgnZ4JobYwWyFgOVMe07Kka4juaXGkjPdsNY709C/fquwKIjczhTabMl0LaNA4
-	 AjhIWZvs5ItsjxMXjKxhPXeH6V6ekLRSUW1tj5eXOzXyXXiL0Nnrxq1DAPZ+ghMzxFQ==
+	t=1797005207;
+	b=VRKAcmkIe9mcpHHLZnLZuL7f5kRoXUvU7JVRUzrQtIAAQknAwIHJ9tZL8ERTFsn891nE
+	 ypza+bCTAHBqvon9jT4CFTCctL9pPWsoZdDEYIQBOQsI5d84FyD/V6tS5Cm5yWiojt+wE
+	 RcPixEuFEIgYXC6uFbSiVesygcRrjcaLMJchJ8rfBuQd0ExfMT3CwWt4D6cn2vQe0bHZo
+	 Sx4lRrIUeRJrPYYnE0v7VlgeA39B8S6/YOBcmbfhNdS1f5RCS1/MHCPmocReFB0m6h3vP
+	 kLMG8DhC46/M7GY9tEWno6ZWhC/bRGI09I1WYct5P/Oppz7YQIetJID/6DudFNpOK1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797004549;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ovt/ccxNM8rO15l7kgZjwDjO6Utz4D0QhOTiIrOgpkM=;
-	b=fuFIu8ZmT4gobaQGNZL772t7NfLjLnzsu3kJEUzY6K8nKZGwOdW2aZFEc1l8BqVE113X
-	 AibKpvnVR8Sm7yIDy/tSh4B9wu52TDbOXSssYXdczTllqdwos18b5kx9lXCeIHfUc0S3y
-	 nREHTY42iuFLP466o+m0UrieF3Wmlo0uppWJ+6e7yS8xyyC7txp5fGIrQNKRDxsZk5UdL
-	 3BU3rsii/96qioJ5JrmrVqjbifWu2KS5PVGUd8s6BljjgCWt53HiAM89CfGUUejLLYLL+
-	 qitaNFo3VmgP+HHf0I3vXdgyjMu6RaxBkjXzCcV1HB5+UfGY12vJWvDey/djZF1tLoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797005207;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=6Ic//i2wdNkeCnGLTj7Sa6dpSM5JYpBb0s4RcBUkX0I=;
+	b=LU7bll4ZKv/KfenawmZA2H9DswHQeqlseNni9qd2CYUCztCX9GKjY3Ovi39QzcJglJw9
+	 DpFRF8xfhrJmwsbRsYcpsRmFLVhbA0PWx5gll/lC8KwhSy7YUrBx6dUouEZMp9GbySauB
+	 qijVs4sM3k4D4vDeN2qTvIoKCWLeq/nLPNZpRzoyuSTbMXFW0mVJxMaHNUgt/vlKoq8lt
+	 SNaXo5pSxj1regj3f9hynpOFa3pVw/NOmztlTjHOLoHIGTNf7M6bnXaEX4ZKInsxUJwD0
+	 G9NOzu8JMahyeDyGL4PSXB52GKZqLR/qSRdSNZItdnjcQMFlzgE0O62jhdq/JJnlBnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="pOG/oxIR";
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=rendec.net;
+	spf=pass smtp.mailfrom=rendec.net;
+	dkim=pass header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=S69iO87y;
+	arc=none smtp.remote-ip=80.86.107.70
+Received: from mail.mindbit.ro (xs1.mindbit.ro [80.86.107.70])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E027606A31D
-	for <imx@lists.linux.dev>; Fri, 11 Dec 2026 15:55:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E027606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77A15606A31A
+	for <imx@lists.linux.dev>; Fri, 11 Dec 2026 16:06:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77A15606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=rendec.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rendec.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pOG/oxIR
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-386d1859e1cso678424eec.0
-        for <imx@lists.linux.dev>; Fri, 11 Dec 2026 07:55:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797004548; x=1797609348; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ovt/ccxNM8rO15l7kgZjwDjO6Utz4D0QhOTiIrOgpkM=;
-        b=pOG/oxIR/GQ5ezKBQWlxjujaI6gvRY4mso7x+b1cJ2raHrwkMgnqb1DsOOMSeIM0Ec
-         OwjLVsqw8g0tXzQBJRdcLzXxWPuTNGQ894YbHY/yFrI89Ypgdq7qAqY0c1ccSFheWSxL
-         dHL4a6AcKirmfpQkyNw7RtBWShrG0I+FJfp18g+j8SnJy2HkkErGMvIw6PdeQReuTKLm
-         5sUcs1+8sd7bYgO1/VwLJRp1qcq3gvsFIrTGDTXt7xMF0aoZgcd9rxpWsvAC1F6F3cld
-         uRWAq7Lhv13NznyNnCjnaxopa8tDiycRlbV4Y1uaJkIIhi1SDRr/6pyzkFPcsVxTK/Nk
-         79Jg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797004548; x=1797609348;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ovt/ccxNM8rO15l7kgZjwDjO6Utz4D0QhOTiIrOgpkM=;
-        b=cE4QTBfcDj07FAwgvFfrxMNdY9yE1ozB4+zDVb3ujW7vgFr5XbQu9LfVu6vArEX9nM
-         kHQB/ZdQO4RBSQA7C+dji5ubzboJIxgNik0PDWKMy36NlcMlc9aC1iYrCMrPwK5oD+od
-         UK2yOLhC64P0yTig8s9+7//GftCCyPWP/JwzxukzeBwZlVzsjUl+e3J2K/IuTS3TynrH
-         8GQb/FDwbubhV4ia6+r0xVcAXJ/t9tIJfINfLMnVVK3ZxC5EFcUFdpQWmbmwKcrfqS1v
-         Xg+eW7gmK4+mLm2eRiitrve+ZavpsrvuoUbNoPV+q1n9w4GHFx+9CbMRo1ilsTQ66Iy8
-         tL0A==
-X-Forwarded-Encrypted: i=1; AL+hErFveCuzlnkD/wmirTeUVKNlGOL/fFb+pd8q+ubGqz9wKrWRh3L3IhJQhXOdE2PibDOI55w=@lists.linux.dev
-X-Gm-Message-State: APuU4Z/mXv6hNnoY4FEYWF4V4N2yCYsaEzjyW0era6XfoSvtbd2M1Z9/
-	xeZYa+Iv3sUuXyC/I00MTyStfoo1fLsMYWuEC3ROSY0/j35qlPgtF4pi
-X-Gm-Gg: AZFdTZfP0vzBneLjyRpbheRYHAM5Uoq1ID/WkEcYmhth2GikPiSC9w63HLeMseZhO3d
-	6D1jTQ7pYMrg4M3Vrj5JQR56N7xwt2iyVeocRocqyEpoVHuxKM9DdazvDu8WWHcgTZa+Kf+JcCV
-	lQPMJPxxQtvucI4cy5yQAM0pTOKfW/xYpJGc24L+bBGlUCdWlfWgc6pfsoQNGZLeNVcaw+Ql9Nc
-	gBki4Gnaj8Ptllz9PuUBu702/yvgXj4JpiP9Midj3uBT/xReK998n3VGUeuhv89brV2vy0ZcqwO
-	ltSYl9Cw1AnkN8gmv+tTcOvZQfe4Hqknu+MF82hIWPUlXPSgcMB+dlECo4RB3+l8Dzk6qH3m3/q
-	BAsbdL+qkqWT41jw5brKD+D+t1PJafeXdcGemx9xqSOHgq3S7lS3iXeKIOxaqH1E2dFmzCYlLLS
-	Socjy6b8Z6fl2LXE/+yvTbwFPyUsAKEP4h8b6UG1AeAH/LTKCK1/jV7gOGy42Lkvw14mQ3EjmFF
-	k0lLWuTyXAVvGezsxO/Uh+auawMPuPxrkIJYHAkU02MWd3i94wfO64i/z8Pfy6tB4NysH+iCagn
-	1R7s0X1GYt/6bnoDsOeum047E2akQlTuoATJjrfV3x1Lxm5h8eD2EuI9SDkPiya2lbGHQN60yR+
-	qSua94J04e3WwdMJTq8krgzY+c1uv5HR87HNz07m71oC8
-X-Received: by 2002:a05:7300:bb8a:b0:386:9e9c:867 with SMTP id 5a478bee46e88-389e7e1bf61mr2354311eec.10.1797004548378;
-        Fri, 11 Dec 2026 07:55:48 -0800 (PST)
-Received: from fabio-X870-EAGLE-WIFI7.tail2bb604.ts.net ([2804:1b3:a800:cdd0:dd60:6cdf:dbc4:2f17])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e773d7c5sm8985608eec.8.2026.12.11.07.55.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 07:55:47 -0800 (PST)
-From: Fabio Estevam <festevam@gmail.com>
-To: Frank.Li@nxp.com
-Cc: gary.bisson@boundarydevices.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	Fabio Estevam <festevam@gmail.com>
-Subject: [PATCH 2/2] ARM: dts: imx6q-novena: Describe the Ethernet PHY address
-Date: Fri, 11 Dec 2026 12:55:36 -0300
-Message-ID: <20261211155536.916824-2-festevam@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211155536.916824-1-festevam@gmail.com>
-References: <20261211155536.916824-1-festevam@gmail.com>
+	dkim=pass (2048-bit key) header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=S69iO87y
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=rendec.net;
+	s=default; t=1797005201;
+	bh=gUYqLGr9OQmDOjvHMHaHX9heC6z/z1wi/hpFBK4sBg8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
+	b=S69iO87y2iy7Q7aqXUf8++dIcLm9u4d8Ez4MMZp8AxdEMUOMGdrYGtMfpT05H9wJm
+	 erAfI4te6lym84VN/KXHz6EfcpNwBQ1R9XuGTz05WILB2cHHA/Ej4izCPunz0rW5gg
+	 RnWm1KCzvSRGL58TkzEVc3ANBizHlY2VC0BoEoNKrSgXZKd2Q1Ngm+50oDzN+CJu5H
+	 3yBADrdxw4hgnfg4omaan5X5sHGn+9nob6GJYNtuJx3dUPF7FFeXzNXpiRICyOCRfS
+	 F9qhHZW7yeswKItWS3bWNPSOKNMOgyh3Tm4aoFAMWxB1GcfyPz3hRvrnK3qwv8fsUw
+	 1wT6e9VxkMnlA==
+Received: from bat.kanata.rendec.net (unknown [172.21.6.1])
+	by mail.mindbit.ro (Postfix) with ESMTPSA id 8D12E1C01DE;
+	Fri, 11 Dec 2026 18:06:38 +0200 (EET)
+Message-ID: <e5f8f1994ed233e7b9a8566f3032739dd74c0760.camel@rendec.net>
+Subject: Re: [PATCH RFC] arm64: dts: imx8mp-evk: Fix pcie0 initialization on
+ newer kernels
+From: Radu Rendec <radu@rendec.net>
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+  Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, Sascha
+ Hauer <s.hauer@pengutronix.de>,  Pengutronix Kernel Team	
+ <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, 
+	devicetree@vger.kernel.org, imx@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org
+Date: Fri, 11 Dec 2026 11:06:17 -0500
+In-Reply-To: <axwLkS5ZadCC4ElF@SMW015318>
+References: <20261211-imx8mp-evk-pcie-gpio-v1-1-f603e8a2d6c6@rendec.net>
+	 <axwLkS5ZadCC4ElF@SMW015318>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -104,39 +73,97 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-The Novena Ethernet PHY node has no unit address or reg property, causing
-dt-schema warnings:
+On Fri, 2026-12-11 at 08:41 -0600, Frank Li wrote:
+> On Fri, Dec 11, 2026 at 08:08:11AM -0500, Radu Rendec wrote:
+> > Commit 396fbe9a028d ("arm64: dts: imx8mp: Add Root Port node and PERST
+> > property") added a root port node, including the "reset-gpios" node,
+> > which is now present in both the pcie0 node and its nested root port
+> > node.
+> >=20
+> > With more recent changes to the GPIO core, the pcie0 initialization
+> > fails. Because the same GPIO pin is referenced by two different nodes,
+> > the GPIO core assumes GPIOD_FLAG_SHARED and takes a different path,
+> > which fails with -517. The error is propagated through the return path
+> > of the whole initialization stack, making the pcie0 initialization fail
+> > too. For the record, this is the (failing) call stack:
+> > =C2=A0 gpiod_find_and_request
+> > =C2=A0 devm_fwnode_gpiod_get_index
+> > =C2=A0 devm_fwnode_gpiod_get
+> > =C2=A0 pci_host_common_parse_perst
+> > =C2=A0 pci_host_common_parse_port
+> > =C2=A0 pci_host_common_parse_ports
+> > =C2=A0 imx_pcie_host_init
+> > =C2=A0 dw_pcie_host_init
+> > =C2=A0 imx_pcie_probe
+> >=20
+> > Remove the legacy "reset-gpios" node immediately under the pcie0 node.
+> > This breaks compatibility with older kernels.
+>=20
+> I think we have to go through this way.
 
-mdio: Unevaluated properties are not allowed ('ethernet-phy' was unexpected)
-ethernet-phy (ethernet-phy-ieee802.3-c22): 'reg' is a required property
+Thanks, Frank! Sashiko's reply [1] suggests that if the GPIO proxy
+driver (controlled by CONFIG_GPIO_SHARED_PROXY) is available at the
+time when the PCIe controller probing occurs, the device tree as it is
+today (with the duplicated pin reference) should work.
 
-Use MDIO address 7, which the original mainline U-Boot Novena board
-configuration specified as CONFIG_FEC_MXC_PHYADDR:
+I don't know anything about how GPIO proxy is supposed to work, and I
+haven't had a chance to look at the code yet (will do tonight and
+follow up here). But if that's true, making the GPIO proxy driver a
+prerequisite for this board on newer kernels may be less horrible than
+breaking backwards compatibility.
 
-https://github.com/u-boot/u-boot/blob/f91c09acf5c58cde552e4036fe48b8e47e92d69c/include/configs/novena.h#L130-L140
+By the way, can someone please educate me as to why Sashiko replies
+only to a subset of the email addresses in the original message?
 
-Signed-off-by: Fabio Estevam <festevam@gmail.com>
----
- arch/arm/boot/dts/nxp/imx/imx6q-novena.dts | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Thanks again,
+Radu
 
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6q-novena.dts b/arch/arm/boot/dts/nxp/imx/imx6q-novena.dts
-index fce04448d932..12aa5d144f07 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6q-novena.dts
-+++ b/arch/arm/boot/dts/nxp/imx/imx6q-novena.dts
-@@ -231,8 +231,9 @@ mdio {
- 		#address-cells = <1>;
- 		#size-cells = <0>;
- 
--		ethphy: ethernet-phy {
-+		ethphy: ethernet-phy@7 {
- 			compatible = "ethernet-phy-ieee802.3-c22";
-+			reg = <7>;
- 			rxc-skew-ps = <3000>;
- 			rxdv-skew-ps = <0>;
- 			txc-skew-ps = <3000>;
--- 
-2.43.0
+[1] https://lore.kernel.org/all/sashiko-outbox-263497@kernel.org/
 
+> Frank
+>=20
+> >=20
+> > Signed-off-by: Radu Rendec <radu@rendec.net>
+> > ---
+> > I'm sending this as a RFC because I'm not convinced it's the right way
+> > to fix the issue. Clearly the "reset-gpio" was kept in its original
+> > place to preserve compatibility with older kernels, which is now broken
+> > by the fix. But I don't have a better idea.
+> >=20
+> > One thing that comes to mind is that perhaps the GPIO core should not
+> > set GPIOD_FLAG_SHARED if the same pin is referenced by two nodes where
+> > one is a descendant of the other. But that sounds more like a hack and
+> > it can easily create confusion and/or problems when that scenario is
+> > intentional and the GPIO pin really is used by both nodes.
+> > ---
+> > =C2=A0arch/arm64/boot/dts/freescale/imx8mp-evk.dts | 2 --
+> > =C2=A01 file changed, 2 deletions(-)
+> >=20
+> > diff --git a/arch/arm64/boot/dts/freescale/imx8mp-evk.dts b/arch/arm64/=
+boot/dts/freescale/imx8mp-evk.dts
+> > index 7bdd641292fb61d11acd488837c387c7d97a7b7e..8986a0e2d727089b4989e49=
+85e187d7a2406f5fa 100644
+> > --- a/arch/arm64/boot/dts/freescale/imx8mp-evk.dts
+> > +++ b/arch/arm64/boot/dts/freescale/imx8mp-evk.dts
+> > @@ -819,8 +819,6 @@ &pcie_phy {
+> > =C2=A0&pcie0 {
+> > =C2=A0	pinctrl-names =3D "default";
+> > =C2=A0	pinctrl-0 =3D <&pinctrl_pcie0>;
+> > -	/* This property is deprecated, use reset-gpios from the Root Port no=
+de. */
+> > -	reset-gpio =3D <&gpio2 7 GPIO_ACTIVE_LOW>;
+> > =C2=A0	/* This property is deprecated, use power supply from the Root P=
+ort node. */
+> > =C2=A0	vpcie-supply =3D <&reg_pcie0>;
+> > =C2=A0	vpcie3v3aux-supply =3D <&reg_pcie0>;
+> >=20
+> > ---
+> > base-commit: 17e6e84b2d0a9fe8d44fb3bf491cfea0729ebc19
+> > change-id: 20261211-imx8mp-evk-pcie-gpio-67ebb1f92d9f
+> >=20
+> > Best regards,
+> > --
+> > Radu Rendec <radu@rendec.net>
+> >=20
+> >=20
