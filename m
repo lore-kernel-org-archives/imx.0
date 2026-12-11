@@ -1,21 +1,20 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=52.101.83.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797010928;
-	b=ujI7d61amGPmUY2xukhVFbkWRZiVWDff8hlm/vnzqdJcQ/9NzwuA9ndvRFZl8+lZ+y9M
-	 LzBP/IiZYpoI9g8wrSXOWIgHpLnt9otw6lPlzIQHnOfRByMZjbOkodBsTfuk1OO1WbRgv
-	 DR30Wp6dRUV9vlb5QqsPs+PLZAHu8Oid7YmZSCUeqSfkakdWoHMylcg2B7SMiJ1HfkXLR
-	 cLZBvr25AHwaUXXR5or+j/cxirPHHpwkYgOvxtADvznr/KZ/m5/XatAjsQ3BcKygaFnkG
-	 KYGrFpSzGNubtGp3E+DywlrwxfknAZxRLbU449rh6y7BGIa21zZtt5CJcvvXSnwGBAw==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.70
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797011031;
+	b=jF9HcPy5q6T3T/N0zJ6OVDF+hKOwrNk3Uz+TZRHi0PNl6nJlx653XFuoPg3eOx4Mqy7j
+	 zRA6qZy9aE23o5Rzzk//ye6QUQfx/oHogdCUHDRgnxL/pug5+BqxXWyntoR1O1Lbwb+uJ
+	 /nPcayPE2m0xdGoFWUzd0Z18UbEAS37lO1icAsck+xQqYTiO1yvXlHJO12PYPW4WCzvR8
+	 UK6HCnM9EC8VBFVeJqmCqthqA2XwpZl0e6U9SWN4obaSNGz0oduwZJw4DNc1zuGXiZwxx
+	 uzPPVyHFMz70Qg1itHg6xBAzCjJbfr+9cl9IUWIFrEn4oWM7XFpzrXH3E/pcY24dNkg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797010928;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011031;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
@@ -25,73 +24,66 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=fIHcdPaZoE4pFL2TzEf64j5SnO7lbb4pMGkmT477KtY=;
-	b=psAzW7uHcuKDeft1YouPYwuLLx81eb9/MnDkTWsRvEVUSXGcr/g7szCs8UFhU7CwLnb2
-	 E3FvIHwIPgJftFJ3LI25Ccjvr2bgZ4ZsVrcaKWofsG0Wchsq5sCp3PvQs9oMpv5iR6OX7
-	 qSW/llImKfPCjNFi6T5+VkTWzXdi6KKTSt0uT/upI0iFmoqVpJYuBIutmmCG2IlwF0R+D
-	 xfSdmZWjmCZgEsyPlMWTaiJ0fH8Js06zu/TuUY45y8ezxfVojAlUlPLMfXePVBdOGLs9k
-	 OYHZxHb+/BSzl5/zA/STxOrXfhJzWx9BnlkeBiyQbhsJfcnfqoDha1TCMV8p2d/ucUg==
+	bh=qu0gElMD9pR6SSr1RhYkVfmWS+37tHSn4xHWuGo73nA=;
+	b=vIJH176O7nLm8T9Hb7hZo76+7jC1jJsLXh0nloSLN+X/HKHce8KFEzuI9Zg1lkavlJt8
+	 4Db5bj0qy/42ao8oRmldzsCmQc7+wmpyeM8AlYbaxGK7AZ8l059C6w8/z1WMnyz5327kc
+	 D8RxAR2qBJchQEequSwA2zY4hOWllFs7F9WbYV5+xTxNedof7CnOWOpuiH1uiyMFvTwub
+	 TpGINLhTjbhGABoBa9fup/RTbuWa+GqET8y7LwCt7LCNABT4NRGj72LR0/ZarsGJvtA61
+	 INSkzEZHQ764itpwBRT8fINfl0MZrRnNGTP/a3ZK7t9WP9ESkrDFj2ITDnIIQrYMP1A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.nxp.com;
 	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=fail reason="signature verification failed" header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=vJWfsBnQ;
-	arc=fail smtp.remote-ip=52.101.83.54
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013054.outbound.protection.outlook.com [52.101.83.54])
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=mnvHfuue;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.70
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013070.outbound.protection.outlook.com [52.101.83.70])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF8BA606A31D
-	for <imx@lists.linux.dev>; Fri, 11 Dec 2026 17:42:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF8BA606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85869606A31A
+	for <imx@lists.linux.dev>; Fri, 11 Dec 2026 17:43:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85869606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=vJWfsBnQ
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=mnvHfuue
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=uCX1SiI82A7QD5lryU9Brp8o5AjAKU1tKJnKrtOWAPz9K+Ip16qSr8+Jmqfkwt9q0o295mOcKsGQx5b7C/dW5uSL6vLr6CO1QcwaS3NMFHq6gBn7eGxaU/PcNaKEbfBU4YsKO5Jsim/TdE5LPtEA58v8BJ3q2T0jTrnfdwnWYVE3Kmbtv2ZR5+gWNtKzWL0Hc+Rs6C5zoXF0p0+1QF+M5jCbM4k85/oAqjySr7NhsJR3dKx64aKtWxYxlyXQer0BDCcFkbCnE65C19weAOiRwUMD2zi8vyIAiDmHRIx6SlZfbvjxG4JZvEonygRwqIe+CmcBxI5gOuUA8c1vBEkxjQ==
+ b=WRmB7K0l0J1o3Kii5MaKFz9sHEndo4jesiugP10Gz7y2MM7/QkC0M9uOHwrqkI1CUgsK2B/D05q5nLuQRX8xBZ2VwjcvYKjGpIyGqSUmVFIqvv7XjZKvVgJu0MAEt0djOs3WXKkgnUNsY32h+1tVsdtZlT9A8ay38j+H5WoeqNOhgueG+vPOcH0ZaCZmarg3iUEPhZpzqNWxlQEYXihXXN0zrsi8d3wz/lZyqRxsRgBgaUdl89pKvEPKvncXUYczX9jlAIEWeSV08I/K0XyNHafAkbwfeOFJZnZDrNlnOYADcPNOMrexZXTZkURCGSv2DQ5/q8d1VHjXpiN5OlQRXQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=E2WEYM9KfVHMRjYliQVLW7BAI34P97y2PNdZaX6V//0=;
- b=Bu7JQJJrQ8C7F5hTqTU2o3DrXs/1j9pouvRWNsHBHcZzDyEoRQMqA4qvdsKzK+XfI1I8PJYv+DUQZe/n9HfAmBTw8uwvvPLTRARo48mJo+35+4tF8oe8XcteBQU1BrbClmIdahxm549ysPQ5wNERPSr85SzMfXKDlHPjz9Gde7H2uzeRku6rMB5XDm8vWJqLB+w9Rzh0k5V0zuXmdBUKJukjG5Bi1x8+VdrgPT142El0+IYOwhnITamK1HBac6op3cbvvZmcvNYNDuhqF0V5kerTzYqIEkCa3uQthg1gY/HXbTGmCB7bj0jttu5bsoQ+55ziCKlb1jCTPShBjDKG+Q==
+ bh=qu0gElMD9pR6SSr1RhYkVfmWS+37tHSn4xHWuGo73nA=;
+ b=GmTLtzhJSfsdGZzLRoGXwp7AuLrLOORY/HSqzevF96djh8o/T0YZKX7p5Uwy+HzigBTratlml8o5DvaXBMBJwwHl1WuDJK70ibYiZRij2AKxeO4ygbvoMeDMY7DDj8CwtCWU9zu1qVEB76eH8pK4FL4rVeSH3DA5//XQmU3EnpnIuc7nNu7KnFqCYe8mI7FEcTzmyvw4v6xT8XOIfRERSwt0pbYTED4aBQED2DoOJF1W0M74SkVKZKAzDp+IUAswv/ZDSL6BWIUySePiNBd2c6Lrvhiws7SEGpqNVGoGCCPyI+0ktaNg9OJdsg3vholOT5Gf4iDS9W7C24QuKmql4w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=E2WEYM9KfVHMRjYliQVLW7BAI34P97y2PNdZaX6V//0=;
- b=vJWfsBnQWytifestmIJnvnMh9bcl59SuYXP+drqwrDu0LtNGRXAvBYURpkYxIVsaDEOif0QsBNA6L/Asw8pBjfrfmz1vWYF1zMSJoXH5GIYnLHv+WVQifXp6806+3dZzWNwQM0C0RGefQ47t0tmu8/Yxm+J7nXKYTMmoOHkDTXuideZ4KADWDxmiCzB+kWeIIgHBF6h3ILGDCM2N1hfnWocqd9+jUJoZ3k6ENa9hGtjBpK3uWGpxuM4Y9nWGVj16Bo7lhBkBEpbw8JbXufaybX3c4CtFm+IVV3hHy9wVKB5a2gFMBU1JFayNaDZYhiAy7eTJH+6KQFxUGHtqBQNodQ==
+ bh=qu0gElMD9pR6SSr1RhYkVfmWS+37tHSn4xHWuGo73nA=;
+ b=mnvHfuueAm7ZlsWXBZS4Lqkp+WaPAv4f6rU7Wv36aHeXaRxGOxd+BQnkZiRM8+6OuvzWYNp2841X710djAbMlOtiGZ1MZzviO9QZNHzWKmkwRbvdHlT9HrEoinJLArCto8jNVvZTnHnQi1aHDItIrNq8vMV1LPZsgtHW0ZweKJCvY1Kkvyk77AJxGlQqjJcv55DJvPHWmEN2NYpNc+J0xIvj9IICxrhwGvPg20eqP24/UMlU5v1m+JQI49aMYhFHEB+OQ+tSS5+VRRfMVqu8mPLwdXlBxLtPr9+Sy3gWYmN4bcrvUA1qJh2DbqjWjGy9CE11BuZqIODDN5eVGPTIZw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
  by VI1PR04MB7088.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
- 2026 17:42:03 +0000
+ 2026 17:43:47 +0000
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 17:42:03 +0000
-Date: Fri, 11 Dec 2026 11:41:56 -0600
+ 17:43:47 +0000
+Date: Fri, 11 Dec 2026 11:43:37 -0600
 From: Frank Li <Frank.li@oss.nxp.com>
-To: Radu Rendec <radu@rendec.net>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, devicetree@vger.kernel.org,
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH RFC] arm64: dts: imx8mp-evk: Fix pcie0 initialization on
- newer kernels
-Message-ID: <axw15OH1F69w2pRb@SMW015318>
-References: <20261211-imx8mp-evk-pcie-gpio-v1-1-f603e8a2d6c6@rendec.net>
- <axwLkS5ZadCC4ElF@SMW015318>
- <e5f8f1994ed233e7b9a8566f3032739dd74c0760.camel@rendec.net>
-Content-Type: text/plain; charset=iso-8859-1
+To: Angelo Dureghello <angelo@kernel-space.org>
+Cc: Frank Li <Frank.Li@nxp.com>, Vinod Koul <vkoul@kernel.org>,
+	Frank Li <Frank.Li@kernel.org>, imx@lists.linux.dev,
+	dmaengine@vger.kernel.org
+Subject: Re: [PATCH v2] dmaengine: edma: update email address
+Message-ID: <axw2SbmbiTHwuu5T@SMW015318>
+References: <20261211-master-v2-1-75a3a23e856d@kernel-space.org>
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <e5f8f1994ed233e7b9a8566f3032739dd74c0760.camel@rendec.net>
-X-ClientProxiedBy: CPBP307CA0007.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:380:1::10) To MI3PR04MB12438.eurprd04.prod.outlook.com
+In-Reply-To: <20261211-master-v2-1-75a3a23e856d@kernel-space.org>
+X-ClientProxiedBy: PH8P223CA0027.NAMP223.PROD.OUTLOOK.COM
+ (2603:10b6:510:2db::22) To MI3PR04MB12438.eurprd04.prod.outlook.com
  (2603:10a6:290:76::14)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
@@ -104,160 +96,126 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI1PR04MB7088:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: f34e4486-229c-42e8-a1cd-b3ce085a3e48
-request-id: 4918dcba-8f3a-4925-7933-08df57ae113e
-X-MS-Office365-Filtering-Correlation-Id: 4918dcba-8f3a-4925-7933-08df57ae113e
+client-request-id: 5b935f07-8a73-460d-9e05-db84ab726742
+request-id: 406e7e55-bbac-46fe-f49b-08df57ae4edd
+X-MS-Office365-Filtering-Correlation-Id: 406e7e55-bbac-46fe-f49b-08df57ae4edd
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|23010399003|7416014|376014|19092799006|22082099003|18002099003|10067099003|56012099006|261021121427099003|261028144727099003|261021123027099003|261022075727099003|261102123227099003|261022105027099003|261026121527099003|261026140227099003|261009223027099003|6133799003|4143699003|11063799006;
+	BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|19092799006|22082099003|18002099003|10067099003|56012099006|261021121427099003|261028144727099003|261021123027099003|261022075727099003|261102123227099003|261022105027099003|261026140227099003|261009223027099003|11063799006;
 X-Microsoft-Antispam-Message-Info:
-	dEBsr3Ix2oyHdOuz6oULTxW1NCQArwdAMn6hdMylEuuqOSOTDHbMTsoKEhTmF+x1NllTLTjiode2YFemZ/q670hmIbvmGsI822Fn+As1+OvbBRH+Q4LkSZPrAP3kKbgT801+6h7z/8nrsCV1FmOgRdc6TOc8pHT7zJRBHkf6BiTMzZeCswe/3wSFny2bvrxWnaDRPs0kH6ZyJ1WbsiakXgCYk8VHHuxw+/vGZZD2jqLTgci71uMdxOHKrtYWbam3GrqfeEAeARC4jgyT//MXhhc2KrrmlTigJaEzM6MROMq8D8vkwO1ijhI3ELscxB6pE8M+wFT1+ejdkIyCVAlbIR5fScz5Ib0AFv5Dp1EfT4yS9kJ+gk3z8CFaQrzecPQ10HlUCH46WoKvSXMMIkOrE3cS31EgvWDtENhr9ctWVFtb9ygrYd6gTJJgpjOZzeMMkSkF5CZeIGEOeza/J0LL+7xKBAeGu52ACOn+zazOBuDPJlu7FhYW9SkdMX+ZQOpZ9yfnzIzZXIGkbOatImi2MU8+TJKp1Ebu43fyFEZtbMVD9lCALsK9FYDF3vHk3+VsD70N7+EbT8/tebDa+R9bJZzp0OMulvbHwegiRZZKjrR3aGTTCWncml2ZHhfihC1t
+	y+RCKtVLiozW5dQ1BE88lpmiY14EamZ9Zirbebj01OEbZPFYItFam5pzBlVxzXCqP2dZFfkGAgBYghFC8JMx+WZ77+YoMwyISfOMHIt7rtWkTNdjhFlE5bLckg5YSKMMzrST9pBq3VJVaCnXL/844i7+iR5faSx9ilI8Vo5/vN/nsJNdo6PrRcrnoPtlKGOiC0yzfj7eXpUrOuiil3+8NF2W0p9VyiuLbc4IYhTdwqnRcT0NJj2S2JWXS6A8yaEqB+u6+dEV/iMjp0GH7Cb2BB0aukwsfmsZ5K9tzHmTAwdJkjh8wH5KPQEOUT9TadEYB1QvFQ8PqMqMztPBRmWytSvrT4Qy0UUZjwzusundHMPfhk6WaNwJguueiEeICVmNCGpV6lDSToZoDvIWLsCJ6V4mvilPM8ebNQBBMBhglKL9jN1hnCwmWFmpYNBGTabsKW5BqwEMHC8ehmEseFffCZ2eXAsGaV7+hK0ZxCAX+EzHviY65AwHzvlWWsvIFDTD47epAxTgjbqQBRFQiMrvnVJzeqqs8EBD1k+TSl+rcHffYTedVsGQ87FPjbNidOuCxSdDbzn9Ae7mO3eWoikRZvi50FsURHOGr3N65SPS4YWjViiIgZ2tUuJ78Yb7xFIA
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(7416014)(376014)(19092799006)(22082099003)(18002099003)(10067099003)(56012099006)(261021121427099003)(261028144727099003)(261021123027099003)(261022075727099003)(261102123227099003)(261022105027099003)(261026121527099003)(261026140227099003)(261009223027099003)(6133799003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(19092799006)(22082099003)(18002099003)(10067099003)(56012099006)(261021121427099003)(261028144727099003)(261021123027099003)(261022075727099003)(261102123227099003)(261022105027099003)(261026140227099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?iso-8859-1?Q?3TxTF/EGt24kTjfusIXMxdCbrE+eMQaxu5ZfzHsKT5LDUK/JKOjJ4eJ39A?=
- =?iso-8859-1?Q?8rg28UK0AisX0w4aUXzlp7ZzGccjUYUtvY+21Agwd+CJHKLY9YlquJc7R0?=
- =?iso-8859-1?Q?rJkeTIxu/h15Tqqx7XvAqc9YDNJ1VyDgXP3AtQg0IyuHHZgks7BDnb6Pra?=
- =?iso-8859-1?Q?ZS9/zr4AvsAizgoqwR64Jf3A6YXQz71VFClnShz0ISYdmVqJNyD42GvuU0?=
- =?iso-8859-1?Q?13Va6hSbJwREPiEO9k9uDECVwi03mj+shabOuHv8eBDQy8mJioyAb4ZUP7?=
- =?iso-8859-1?Q?bFv7nxJUAdYvJJFr/Ovc9P3eCMyU2wmeLMsBeCmIjbMhotA0GJ+5gJbrdr?=
- =?iso-8859-1?Q?dAtCIzEl5n8dORhlZne7plsBrwkm9ljkxz+6EPJqeDrutB9WtDPjbnK/2i?=
- =?iso-8859-1?Q?eg+oDb7cwwQ7mLj4bRwdarb8qj1WqqXygXqCYhb61BFoHDdVZkEj420Bqm?=
- =?iso-8859-1?Q?ql5ITeMCjkOfQI3n+GjxnNryxMQPhi84mcQE8XjuTsdP3WI0Re7tVjnnRn?=
- =?iso-8859-1?Q?DTqDHVU4YJKhC7Ru4upmqRcccvk3L1rHiDExEbwnBKy1g/j2pWaG9DGFuj?=
- =?iso-8859-1?Q?JH6Ct85PlKf9EQ6+YIl1zD64SqMgXWwce7x8T4nsl4Uhf0JL+lszlyZu48?=
- =?iso-8859-1?Q?U1l3fJ1R/Jr+dfSR5yxh8wnUAHdqbzaNRyOJoUHYDmSg4iyUXrfLB77nQ/?=
- =?iso-8859-1?Q?yHwxDsF91jeJPnNeoxw8p63QaIyIdqDT5UOBpy7iOI0mdRuScLWZy8NSYG?=
- =?iso-8859-1?Q?LPTaQcpaRrMa7r54tOItklyfAypZzNoXx/RAI/pLyQxrwuKz8nHiZTGNX4?=
- =?iso-8859-1?Q?d8KFLwUw6MPfbo3QV8P+uHeRgp6IqUeFLahckyP4j51NfjSg8xhSXRKh7l?=
- =?iso-8859-1?Q?Xi2ZJp6vjorOCK1PZOdo6sXwshssM9nLE9+K1Hugab6QImQeNTxgfmzjHw?=
- =?iso-8859-1?Q?nv34zWy14SbK2LTnEr6Vos1YhP4NCrDyN4fkWNJZ679cyVH8ylscHBrQ82?=
- =?iso-8859-1?Q?ZALkuBq45DrRrTyHVkQu5YgClM55r7ltFRLWATnfANckf45x3HWzowqqFN?=
- =?iso-8859-1?Q?qNdC3Rc0bVEV+mEwZDv5c8SPRl13UTpiDDkTrSgPskTu3HQBkH15gzDUKI?=
- =?iso-8859-1?Q?Sb+EKVHh2WbFD0M6hbF2Hg90C5tusNerqzI4YDnGL63KKAsPIC/zIsRgF2?=
- =?iso-8859-1?Q?WNE021S9DJvS4iyA27iqgws9LKRT/O/6GuTup/GSrr8q76LNznNbdsgGp0?=
- =?iso-8859-1?Q?8bub2okNuJAcBgPKCKTJYrgR+9YCAgaN3SG3S11haf0yJOBUw7QaNC8+62?=
- =?iso-8859-1?Q?r/NDOp56icRxKdzvPowy5UXg8N0i/BhRFOogZtqswYCKcGAUCQRb90HdpX?=
- =?iso-8859-1?Q?RIiqajl9dUWne1kmOuG0Co9CNEDmS6wMB8x+KivUjN+uJz8M2B5trJ3Xkr?=
- =?iso-8859-1?Q?iSo4LEyXCiqB0H2vxEpx2EhxDSoK9/wUm8qPNw9By/Au4wYw500lZEr+i7?=
- =?iso-8859-1?Q?OlTMGkk+xSWbY25EPv8HfpZEsX9TNSlSEp7sVE0z7sKHez7+V+ak4hZ5vZ?=
- =?iso-8859-1?Q?2JNZpyq+hlCRnXrPbSJOp3ot0WPTfYUzeOH1U270ZO+EmniKrn4SCd1Kzx?=
- =?iso-8859-1?Q?HXlhuu9gpgYbVChVerU+fcw3jIzs+NjeWoWsZvxXQtYmeb3G1D6N7EgdIX?=
- =?iso-8859-1?Q?xoR5W7QRNu/H8BKkCYNLtn6tIs8wwl5K9NPRhAYhEMvWaBtFNXWiu/sfL4?=
- =?iso-8859-1?Q?ieWPdknNg7Ynq4JSVxolA9eOHdLGOYUp9EE7YSRfucROTaZicAjOwbowqn?=
- =?iso-8859-1?Q?qrtnKJRgPDAzKGqsgdKd/eiOJgNHPzoFhAHWYJYrVtPylYSylU5I?=
+	=?us-ascii?Q?hRcOOtPlgSeKrOb9A3myJo6Wamzue2nVxnKeS0WJJpxLGsRpa990DCIm2ajh?=
+ =?us-ascii?Q?6qU1zpWyZTBqtTTiKwyNEmd1BySIBp5EnJyYBMRd5F8KEr+IZ6uG7tFDn03L?=
+ =?us-ascii?Q?a4tpwBHIKeac2JHl2UD9Mo9KELElBtFaafd6maOPJDV14J90/+twMhxH7Z6Y?=
+ =?us-ascii?Q?zOYD0B6c38nC9ZJTgslgBAuWFtdMfc9dSVuoAkkZ77Prxd5MMRUS/tsscxJs?=
+ =?us-ascii?Q?5NG1AU4M7lBrN2ddhlCMPJADa4YH2sEKqT0OykV5rkSAMHqM/NP8xuoVHljR?=
+ =?us-ascii?Q?FxxwbPkXtx7ZoYSc213vQZpWf0b+4mgkBX90gOe2+1Hqz/+1zV9jghZPul1K?=
+ =?us-ascii?Q?hA8H2wJzlENX0YUA5TFCqWiouH1sWJiBkd4y4sAfzNWCmA9Y0tanC5XYw1u2?=
+ =?us-ascii?Q?/kt3/Air05RNNkU+bn2Cqs/iB46kZag8uIP/PxxCOZlQmQsoKvNlVOeoHSle?=
+ =?us-ascii?Q?HkWe0aHFG/upWfIPpGXRbUYDvjsHlw+03oJCDsKzOu++XqhbCyLe8ThYTQSH?=
+ =?us-ascii?Q?xANeYJ7iXuYCTTEXBrtxX7tAfsWF68G8/1Vpn/ycqOV0LtJ3DokXO8Ti7n55?=
+ =?us-ascii?Q?C4izvPAQU/61abkT5hEIbdXg5fRsnF0sEgtFjaJpRBRuxoTbCW2E5ZWiZRLm?=
+ =?us-ascii?Q?U7cF53J3C3JGQwgklkS7snBwtkBfJFl+oUL/0GWgR3hb1OeRTJXP5CBKHJok?=
+ =?us-ascii?Q?492G0s7UulowGngtqa09YnlHTAQMH118GD3iSstGTGzprBdVpOR+BUZLwGru?=
+ =?us-ascii?Q?JaJ2LVYgD/PWZwAAAWp+lb6el4laMmXiyKEpkV+I0TDN0pGzFhwuQ+p8jFYo?=
+ =?us-ascii?Q?aKT2SiWHh0pbMMmwgGL0rAop4Sy4uCFEcjyaUtQbFYvu92IVf/jG9AsrB1HZ?=
+ =?us-ascii?Q?0sqR8caK0LRgPiEoWd40T39Kqkk7evWdAYfG7Opoqa2TZf0UUd/WgFsDCuat?=
+ =?us-ascii?Q?rT5nUU9z5GHqot4AqAveYCVDh9/Ui84Gv4SFl9z1K0IINdrSAfCm0i0K9Mpa?=
+ =?us-ascii?Q?tP30wWcG7WE6OMzu/9kQq3cSEfWqhSVae4ERlKipItktzmAiqrskmHgh5lS1?=
+ =?us-ascii?Q?s3fOHw/B5lEBjhQOjzvSHPJzXkZdvi4yr7cyy1Id7gN0KV0oHH+ulkMkjbNa?=
+ =?us-ascii?Q?wv+6YRh1aOX4xrddcEBTcSLL2oURG4U/uxeRN8RBjEHvKjQlg9ow4j63gr7f?=
+ =?us-ascii?Q?EfupO9PzuoyIp9/6o97tJphEm14vyj7PjlZZsTp+EtFXwELS46R3binFXoX/?=
+ =?us-ascii?Q?sLHY7VmmijePjpTl7/D2Saf+9BuXkoBBmR8PhyjwE5dSS7OaljQ9+yHi3ON+?=
+ =?us-ascii?Q?kqP/SodKKCayTMgr7huXlWZb4QJfwvjp//99/PQODrI6Qoir6+ZM5wGbxPfW?=
+ =?us-ascii?Q?IE77qtqPU9e1O2yIXTI1D4/68zVvLBZmlPLx7Ltj95y7vay/F7Y68w2SLQxm?=
+ =?us-ascii?Q?VwnKG9tji3ZF57LLpFVKS5X6h+y8xOKmNrgjm2N5vBmrsqwHPhloz8tK4uVk?=
+ =?us-ascii?Q?nBx+IglReYgolF2MosVnp6jZ5L+g+b+4ZcIlNCNKZmlO1H1/rycwl1GbeB93?=
+ =?us-ascii?Q?eFYekgG7abUK80ymnR2B5Qsh1+6duyLOXeiSNsmrXetnrUJ/EcETlOWStBGN?=
+ =?us-ascii?Q?MNRlPHPCzh0lMkVBeAQMlSlt2sgD31Bu/BbxGuR7ORyqaTm9hloC/9gQvrgG?=
+ =?us-ascii?Q?oEgj8xAU1/gqm1gEs4DAiUSTy7JgbmrSIL3lFL4hOYFXpSaCoq+nXYpDF6VP?=
+ =?us-ascii?Q?lLSImucLFLc3bQiHHYjCOwz9/j5dn8hCnUkLw31wDGGRUxP36FHo?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4918dcba-8f3a-4925-7933-08df57ae113e
+X-MS-Exchange-CrossTenant-Network-Message-Id: 406e7e55-bbac-46fe-f49b-08df57ae4edd
 X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 17:42:03.7409
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 17:43:47.1281
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: jLiDUUXffhVZkQjhK6BiZrVvovfj8jkNqWmRS3V5ToGhCVCnXbXyNJTJDF1wL6/gQ3ssfxBY8dVenjH7RM+CC7pX9za4gQEUNfA7w1bAF0rOqwulCBq/rYVO2pcfvWI5
+X-MS-Exchange-CrossTenant-UserPrincipalName: 5vYzUekh0c+OlkSz1A6jIDdJ5zhhVt88hW3f4mVbl4x6M8sefUQedj2scfakj56FZPeK98ZLg1iWIn3/CLackDjywjGIu9TTqVPrJyu26LtQ/qaXYJkOQPj2GXJOc0vs
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR04MB7088
 
-On Fri, Dec 11, 2026 at 11:06:17AM -0500, Radu Rendec wrote:
-> On Fri, 2026-12-11 at 08:41 -0600, Frank Li wrote:
-> > On Fri, Dec 11, 2026 at 08:08:11AM -0500, Radu Rendec wrote:
-> > > Commit 396fbe9a028d ("arm64: dts: imx8mp: Add Root Port node and PERST
-> > > property") added a root port node, including the "reset-gpios" node,
-> > > which is now present in both the pcie0 node and its nested root port
-> > > node.
-> > >
-> > > With more recent changes to the GPIO core, the pcie0 initialization
-> > > fails. Because the same GPIO pin is referenced by two different nodes,
-> > > the GPIO core assumes GPIOD_FLAG_SHARED and takes a different path,
-> > > which fails with -517. The error is propagated through the return path
-> > > of the whole initialization stack, making the pcie0 initialization fail
-> > > too. For the record, this is the (failing) call stack:
-> > >   gpiod_find_and_request
-> > >   devm_fwnode_gpiod_get_index
-> > >   devm_fwnode_gpiod_get
-> > >   pci_host_common_parse_perst
-> > >   pci_host_common_parse_port
-> > >   pci_host_common_parse_ports
-> > >   imx_pcie_host_init
-> > >   dw_pcie_host_init
-> > >   imx_pcie_probe
-> > >
-> > > Remove the legacy "reset-gpios" node immediately under the pcie0 node.
-> > > This breaks compatibility with older kernels.
-> >
-> > I think we have to go through this way.
+On Fri, Dec 11, 2026 at 06:40:58PM +0100, Angelo Dureghello wrote:
+> Company name changed from Sysam to kernelspace (all minor). Updating email
+> address too.
 >
-> Thanks, Frank! Sashiko's reply [1] suggests that if the GPIO proxy
-> driver (controlled by CONFIG_GPIO_SHARED_PROXY) is available at the
-> time when the PCIe controller probing occurs, the device tree as it is
-> today (with the duplicated pin reference) should work.
+> Signed-off-by: Angelo Dureghello <angelo@kernel-space.org>
+> ---
 
-Yes, we already use it for some phy's reset pin
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-
+> Update company name and email in same lines.
+> ---
+> Changes in v2:
+> - Copyright reverted, no relevant code changed.
+> - Link to v1: https://patch.msgid.link/20261211-master-v1-1-b489f1181e50@kernel-space.org
+> ---
+>  drivers/dma/fsl-edma-common.c | 2 +-
+>  drivers/dma/fsl-edma-common.h | 2 +-
+>  drivers/dma/mcf-edma-main.c   | 2 +-
+>  3 files changed, 3 insertions(+), 3 deletions(-)
 >
-> I don't know anything about how GPIO proxy is supposed to work, and I
-> haven't had a chance to look at the code yet (will do tonight and
-> follow up here). But if that's true, making the GPIO proxy driver a
-> prerequisite for this board on newer kernels may be less horrible than
-> breaking backwards compatibility.
+> diff --git a/drivers/dma/fsl-edma-common.c b/drivers/dma/fsl-edma-common.c
+> index 513b0f4e5be2..a5565846b5dd 100644
+> --- a/drivers/dma/fsl-edma-common.c
+> +++ b/drivers/dma/fsl-edma-common.c
+> @@ -1,7 +1,7 @@
+>  // SPDX-License-Identifier: GPL-2.0+
+>  //
+>  // Copyright (c) 2013-2014 Freescale Semiconductor, Inc
+> -// Copyright (c) 2017 Sysam, Angelo Dureghello  <angelo@sysam.it>
+> +// Copyright (c) 2017 kernelspace, Angelo Dureghello <angelo@kernel-space.org>
 >
-> By the way, can someone please educate me as to why Sashiko replies
-> only to a subset of the email addresses in the original message?
-
-It's depend on a yaml file at sashakio, difference subsystem have
-difference reply policy. Some subsystem maintainer only reply to author
-and maintainers.
-
-Frank
-
+>  #include <linux/bitfield.h>
+>  #include <linux/cleanup.h>
+> diff --git a/drivers/dma/fsl-edma-common.h b/drivers/dma/fsl-edma-common.h
+> index cbb077e98f55..64ee450bd7a3 100644
+> --- a/drivers/dma/fsl-edma-common.h
+> +++ b/drivers/dma/fsl-edma-common.h
+> @@ -1,7 +1,7 @@
+>  /* SPDX-License-Identifier: GPL-2.0+ */
+>  /*
+>   * Copyright 2013-2014 Freescale Semiconductor, Inc.
+> - * Copyright 2018 Angelo Dureghello <angelo@sysam.it>
+> + * Copyright 2018 Angelo Dureghello <angelo@kernel-space.org>
+>   */
+>  #ifndef _FSL_EDMA_COMMON_H_
+>  #define _FSL_EDMA_COMMON_H_
+> diff --git a/drivers/dma/mcf-edma-main.c b/drivers/dma/mcf-edma-main.c
+> index 77a73cf679e1..3d961cd52132 100644
+> --- a/drivers/dma/mcf-edma-main.c
+> +++ b/drivers/dma/mcf-edma-main.c
+> @@ -1,7 +1,7 @@
+>  // SPDX-License-Identifier: GPL-2.0+
+>  //
+>  // Copyright (c) 2013-2014 Freescale Semiconductor, Inc
+> -// Copyright (c) 2017 Sysam, Angelo Dureghello  <angelo@sysam.it>
+> +// Copyright (c) 2017 kernelspace, Angelo Dureghello  <angelo@kernel-space.org>
 >
-> Thanks again,
-> Radu
+>  #include <linux/module.h>
+>  #include <linux/interrupt.h>
 >
-> [1] https://lore.kernel.org/all/sashiko-outbox-263497@kernel.org/
+> ---
+> base-commit: c283b6cbdd9cc1c8e658d629297abf7a8a309273
+> change-id: 20261211-master-d2cde3996407
 >
-> > Frank
-> >
-> > >
-> > > Signed-off-by: Radu Rendec <radu@rendec.net>
-> > > ---
-> > > I'm sending this as a RFC because I'm not convinced it's the right way
-> > > to fix the issue. Clearly the "reset-gpio" was kept in its original
-> > > place to preserve compatibility with older kernels, which is now broken
-> > > by the fix. But I don't have a better idea.
-> > >
-> > > One thing that comes to mind is that perhaps the GPIO core should not
-> > > set GPIOD_FLAG_SHARED if the same pin is referenced by two nodes where
-> > > one is a descendant of the other. But that sounds more like a hack and
-> > > it can easily create confusion and/or problems when that scenario is
-> > > intentional and the GPIO pin really is used by both nodes.
-> > > ---
-> > >  arch/arm64/boot/dts/freescale/imx8mp-evk.dts | 2 --
-> > >  1 file changed, 2 deletions(-)
-> > >
-> > > diff --git a/arch/arm64/boot/dts/freescale/imx8mp-evk.dts b/arch/arm64/boot/dts/freescale/imx8mp-evk.dts
-> > > index 7bdd641292fb61d11acd488837c387c7d97a7b7e..8986a0e2d727089b4989e4985e187d7a2406f5fa 100644
-> > > --- a/arch/arm64/boot/dts/freescale/imx8mp-evk.dts
-> > > +++ b/arch/arm64/boot/dts/freescale/imx8mp-evk.dts
-> > > @@ -819,8 +819,6 @@ &pcie_phy {
-> > >  &pcie0 {
-> > >  	pinctrl-names = "default";
-> > >  	pinctrl-0 = <&pinctrl_pcie0>;
-> > > -	/* This property is deprecated, use reset-gpios from the Root Port node. */
-> > > -	reset-gpio = <&gpio2 7 GPIO_ACTIVE_LOW>;
-> > >  	/* This property is deprecated, use power supply from the Root Port node. */
-> > >  	vpcie-supply = <&reg_pcie0>;
-> > >  	vpcie3v3aux-supply = <&reg_pcie0>;
-> > >
-> > > ---
-> > > base-commit: 17e6e84b2d0a9fe8d44fb3bf491cfea0729ebc19
-> > > change-id: 20261211-imx8mp-evk-pcie-gpio-67ebb1f92d9f
-> > >
-> > > Best regards,
-> > > --
-> > > Radu Rendec <radu@rendec.net>
-> > >
-> > >
+> Best regards,
+> --
+> Angelo Dureghello <angelo@kernel-space.org>
+>
