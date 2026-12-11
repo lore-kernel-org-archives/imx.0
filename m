@@ -1,55 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796999704;
-	b=vQdyWKnsVkmxQ4YXZy3LAjTL7TD+UEDhztlQsKQhiKlvWwQ3wJi0s9oy6b2jGLHAh79B
-	 ePkuyD4+P37aqG3ECGtShYKu0W+8GXgb/Vx4KVp7A5nlpLqC6hF5jUqPoYx45ganm2Tsr
-	 XOdVca0q1azszn7z3+h7iOiNwTsBvgqQO9D/RD+L+Qj3lpiA7/l6dcT2fBKPXU51UaGTt
-	 LvvbRbiMU626bnMhr3oBQIfWU5Xd/K3dPc0LKO97XB2qElnEnxHwWUQAD/h+ve6gleq7i
-	 gejT0IpAo1eSl99JW21+UT7Mf/5ayjEA6smq8enCavB04dIGeGc0qtbCRfmaeOScz8A==
+	t=1796999739;
+	b=JgmbnrVbg4BMDc1XSBS8PbBnsXLo5HTLx8zun0Cv2f4cT+mEK/zkKt6CLil32zffphRX
+	 TkaMLDvPJJaCUHZtrwYz2pABGXFEg19o0/QTfLQQMSl4X4rN7sBXpYkn50zcQxbyD+icM
+	 Iwha4sjIuHoHh6LAodDiUchY4ovzGfV/YycL7bUGvzbUB2JG+Nt643f/3iqHV+efNPgQO
+	 El1yYHD2gyBIbHaFTeEbzXmKfEUqTTYYATJ3IRSMBG3VGSJJujy8vDwPEP7kZ8pR9yh/Q
+	 rEIHyJqUm5Dmoauj6Y/72yMHy65zh6LI29ZhHKBSsqxb4hUUaGk+jrCw9uwj/Gfe6LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796999704;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:To:
-	 From:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=GGzEj2p3YQPdhRXMjEfIFczh2ZLzdt/oluhOe4rQ8sw=;
-	b=t60E6wi5sgFPyZPVerq3xo6Xr7Zt50caCwlcaNJ5yWwQQsOQVZdvz21U9b4kxgHmGx36
-	 /xzMeAZt5QF6ZunAftmbD9NB8VMQG2ZV0/fcmiKnxrprjxujC4iAwLT1ssLpvBGONgQmM
-	 s4akc1h4wJ0plIbm+NL17HqiGciBW1CE2Ib8am/+ROI1/2AQOfBxIttet4MTSktTY0Hlm
-	 VdIjVV1YPNvjzkzrASc6gRY898wpe8bdhQUepqNdAWLtcWsouow1DSfLIZWvEUOLd+mDE
-	 lVhvMh6AdtQy91Dn51tElJuNSuMiuV730wBpaEo94y7+Sa07MDdzczxBI+7p2BfJxog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796999739;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=jNUQOj/gNQ9ZcaFMvWgDIYtAvh1gFamRN0aj3XImEJU=;
+	b=yPCKmCND2xsM0YJKJzADbAXNGLtxZElGgV2Y3fDZsQV90IXwH/PUBbz48a4+5Z62nmwI
+	 9SIwvhQVcZmVKrsdbwv3Sy2NmOQTYU/isKELNKAuAer3rc9I7FDjPK1iWBUd4SkYW4tGx
+	 4FpR6tGswN3stSrvwbMz9SVL8InMHBXry8w2uWjGzwRXvZQx5oEcVVjUmSO+KzmLI3inG
+	 6dDxC8lbz88YvRcO/jdaWo+9Zhv2O3uO3gQc2jLFv3p240UPGeUTbdc9yCpfpj8rahO91
+	 g753eyjWEjTVQ3iZ5rAHPEtFJAJJqaEwHoNB0n38zQxp5j5EjarcgSr2V/Ot9SfSalQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zBMygM7U;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=amarulasolutions.com;
+	spf=pass smtp.mailfrom=amarulasolutions.com;
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=glVOsdN4;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68A35606A330
-	for <imx@lists.linux.dev>; Fri, 11 Dec 2026 14:35:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68A35606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FA2D606A691
+	for <imx@lists.linux.dev>; Fri, 11 Dec 2026 14:35:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FA2D606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zBMygM7U
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id BC6F74E4196D;
-	Fri, 11 Dec 2026 14:34:59 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 775A960223;
-	Fri, 11 Dec 2026 14:34:59 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D3BB111ED0A02;
-	Fri, 11 Dec 2026 15:34:52 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796999694; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=GGzEj2p3YQPdhRXMjEfIFczh2ZLzdt/oluhOe4rQ8sw=;
-	b=zBMygM7U/lXkKf0fd/0eZuLH3emFjgcU2Mv5G/6vfArujo546YwGp+j59gY/20ewKZ4ebI
-	QJloMiAxdRvU7u2WZ6rV9saMUZLEfv34YJ8iFrsaS2nVE+yDXPnwJixpNkUwdQCK7X1pxf
-	2xbakjL1Qwz72ERBzk0nYN9qhFjAq+AJzCMpux/rUheFGQJnOLWQaA00x0i4SlC8IjKMFE
-	gnO2dEyDX78v8CxIgZFmq5xlcpG+esYsnZyPlnxSG153h0l5Cp36sm3yUhMSnyyHwTHYg2
-	RJnQJ+j0Lb10E8huyTQofiDjdhkruqgOW5PKl2PZDMPJbSYEfaskBp1oAIWMsQ==
+	dkim=pass (1024-bit key, unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=glVOsdN4
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so725948f8f.1
+        for <imx@lists.linux.dev>; Fri, 11 Dec 2026 06:35:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amarulasolutions.com; s=google; t=1796999737; x=1797604537; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jNUQOj/gNQ9ZcaFMvWgDIYtAvh1gFamRN0aj3XImEJU=;
+        b=glVOsdN4psKPgnHyZKm/p7uiExo1m0xyv7Bv43G/stWKnFEpmBv6dSUQ9752R9kPDi
+         LezZ8KrLu17gdzkCQL27qZSjGVJQiwB6jRq7rGELkCHRb/AviX/0pE7vHVlKeic3aQDZ
+         e58VdiYUxd4eylfjfcEjoS1fNjueIivvQniaw=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796999737; x=1797604537;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jNUQOj/gNQ9ZcaFMvWgDIYtAvh1gFamRN0aj3XImEJU=;
+        b=JXNIA/J+3IVPt813wxopAcc+GOvVFz8SsXjD51O8HFYjID3bhgxUCZCnDlmCokCWV1
+         4SyIIVivqBFghel1M2f4CWmx4M1UoA1tmi7o8wt0Kd1jA7n7+5aGjjZkGC/Cv/mj8drL
+         FfKBx01bWtvfF0iZ5I/BtEivQAzQ0w5tT+UtHGLKh/Sdq4iqOZ8KrtYamVWVfJG/2+MP
+         Xx/Q9YR5+o7P98m3vFDjkspzO+3Cs4nXQ9HYwPkujHD2SfYbcXrljrIUX8eNzkfvVYbF
+         lpHBzntptDpZKA4e00uXdYCj1Pxq+FXW2lf5/pldgv4fikOyZKqXhjihHWLBEO/kC8BF
+         pWwQ==
+X-Forwarded-Encrypted: i=1; AL+hErGRax+KYTJLLWMtOepXy2L52Wjfc/0z4XbxDKBYrU6yzvQLea9F15a1wO1MYVTMMJQYxZI=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFuRd1ggwhVK1ltlHgJ1hPZSa7m47/pN9YPhx8UCzfFpPofZUZ/
+	+viCohWW+MU0GSoTVZJWWNtZ7T2iJx003sYDCri3c43+MK3BGmrAUvI1r24zKfk8yWo=
+X-Gm-Gg: AZFdTZdhvR0IEQYAuFYVo3eCOI4b8TZzeT7+5QWY/8bAcsAZiRsjiKbt+CnOO0Gjsx+
+	VN1bE3Is5q0u8dgqO8zuOuO3SxChytJ9/Q95qq9G9gqiUwxh1hMcswrSQ/22fRaIpHFHhr0puqt
+	wK/WzdY+gFpSecuKA50IlNnjR6+WSAEX2oTovC/WEvXk80e2ZlwUVz9CaQU0HAMciwVsC93b6w5
+	P5pbRY10gXGuKBg9ZBp4ncvR6zv5NZVOdQ1EgXM1c5w7Rp7Ui7pJf5j/xosvgAZLUkmX17jJYhm
+	s6Tgw2OpD09lDarOixnhQke4MSVYn0igom7rBlbB6JUtSwSPd2bI4Tb5swjxL8oUah+tJNJfq18
+	0RKu44sphafx3RwazPu6qimwpBvek9sDZhrSPmJBegwl0/rsQqRvVbS3xU+O/wfgM4kRgzLumUj
+	NxmU2Vi8Shmca3RjGOHRtclnxM5nHdvsLdS0MRrYYbZjuf7YZMg4wi1Nbvw7o6VVZJX26moYWeI
+	/YtlRdMHhveWSVMOl+vip7EL/RfdgI2SaJbuXG1e+eeOg3Dmn47Dk9n6jIVEMj5EuTKki6AfNVB
+	iNGcG6/+uyvOlFQJkTlpJB1ozIcIdFDQ2DThmWenskXJE7Z/m4duSxdDIaRtbAAsqctTHx3vxwK
+	/34kxSb4cvTk5S+JaIPm6cGa+zVBfbxQ4oBXn9Maf8epohCcR6gPA+pYXEBUi1Bjl/c1OZRXkFd
+	6Gy9o3L8oz26LFUzH/JFL9NSuPIl5R2A==
+X-Received: by 2002:a5d:5958:0:b0:4ad:5e91:8fcb with SMTP id ffacd0b85a97d-4e33dee8194mr3649539f8f.25.1796999737274;
+        Fri, 11 Dec 2026 06:35:37 -0800 (PST)
+Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it (host-82-88-50-146.business.telecomitalia.it. [82.88.50.146])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e341e7ab52sm6229904f8f.28.2026.12.11.06.35.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 06:35:36 -0800 (PST)
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+To: Maxime Ripard <mripard@kernel.org>
+Cc: linux-amarula@amarulasolutions.com,
+	michael@amarulasolutions.com,
+	=?UTF-8?q?M=C3=A0xim=20Pedraza=20Padilla?= <maximpedraza@gmail.com>,
+	simon.holesch@bshg.com,
+	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+	Andrzej Hajda <andrzej.hajda@intel.com>,
+	David Airlie <airlied@gmail.com>,
+	Fabio Estevam <festevam@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Inki Dae <inki.dae@samsung.com>,
+	Jagan Teki <jagan@amarulasolutions.com>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Marek Vasut <marex@denx.de>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Robert Foss <rfoss@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Simona Vetter <simona@ffwll.ch>,
+	Stefan Agner <stefan@agner.ch>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	dri-devel@lists.freedesktop.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH v3 0/6] drm: State readout for the i.MX8MN display pipeline
+Date: Fri, 11 Dec 2026 15:35:05 +0100
+Message-ID: <20261211143522.1625424-1-dario.binacchi@amarulasolutions.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -58,143 +121,86 @@ List-Subscribe: <mailto:imx+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Date: Fri, 11 Dec 2026 15:34:52 +0100
-Message-Id: <DNHZ8619J1KJ.11T9RPMUJIS9V@bootlin.com>
-Subject: Re: [PATCH v4 06/32] drm/connector: add
- drm_connector_hdmi_dynamic_init()
-Cc: <dri-devel@lists.freedesktop.org>, <imx@lists.linux.dev>,
- <Frank.Li@kernel.org>, "Maxime Ripard" <mripard@kernel.org>, "Javier
- Martinez Canillas" <javierm@redhat.com>
-To: <sashiko-reviews@lists.linux.dev>, "Luca Ceresoli"
- <luca.ceresoli@bootlin.com>
-From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-X-Mailer: aerc 0.22.0
-References: <20261125-drm-bridge-hotplug-v4-0-822722850492@bootlin.com>
- <20261125-drm-bridge-hotplug-v4-6-822722850492@bootlin.com>
- <sashiko-outbox-233916@kernel.org>
-In-Reply-To: <sashiko-outbox-233916@kernel.org>
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-Hello,
+This series implements the hardware state readout [1] for the display
+pipeline of the i.MX8MN (LCDIF, Samsung DSIM, Synaptics R63353 panel),
+so that the splash screen shown by the bootloader stays on, without a
+modeset, until a client draws.
 
-On Wed Nov 25, 2026 at 7:10 PM CET, sashiko-bot wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] drm/connector: dynamic HDMI init creates non-refcounted
->   drm_property post-reg
-> --
->
-> commit 3a8f2d8e52f1964bd9a6d73f9170a7532ea70354
-> Author: Luca Ceresoli <luca.ceresoli@bootlin.com>
->
-> drm/connector: add drm_connector_hdmi_dynamic_init()
->
-> This commit adds drm_connector_hdmi_dynamic_init() to initialize dynamica=
-lly
-> created HDMI connectors for hotpluggable bridges.
->
->> diff --git a/drivers/gpu/drm/drm_connector.c b/drivers/gpu/drm/drm_conne=
-ctor.c
->> index 20120b6a05d52..021f2e120fdc7 100644
->> --- a/drivers/gpu/drm/drm_connector.c
->> +++ b/drivers/gpu/drm/drm_connector.c
->> @@ -704,6 +704,49 @@ int drmm_connector_hdmi_init(struct drm_device *dev=
-,
->>  }
->>  EXPORT_SYMBOL(drmm_connector_hdmi_init);
->>
->> +/**
->> + * drm_connector_hdmi_dynamic_init - Init a preallocated dynamic HDMI c=
-onnector
->> + * @dev: DRM device
->> + * @connector: A pointer to the HDMI connector to init
->> + * @funcs: callbacks for this connector
->> + * @hdmi_funcs: HDMI-related callbacks and capabilities for this connec=
-tor
->> + * @connector_type: user visible type of the connector
->> + * @ddc: optional pointer to the associated ddc adapter
->> + *
->> + * Initialises a preallocated dynamic HDMI connector. Connectors can be
->> + * subclassed as part of driver connector objects.
->> + *
->> + * See drm_connector_dynamic_init(), the same constraints apply here. T=
-his
->> + * is just the HDMI version.
->> + *
->> + * Returns:
->> + * Zero on success, error code on failure.
->> + */
->> +int drm_connector_hdmi_dynamic_init(struct drm_device *dev,
->> +				    struct drm_connector *connector,
->> +				    const struct drm_connector_funcs *funcs,
->> +				    const struct drm_connector_hdmi_funcs *hdmi_funcs,
->> +				    int connector_type,
->> +				    struct i2c_adapter *ddc)
->> +{
->> +	int ret;
->> +
->> +	ret =3D drm_connector_hdmi_sanity_checks(dev, connector, hdmi_funcs, c=
-onnector_type);
->> +	if (ret)
->> +		return ret;
->> +
->> +	ret =3D drm_connector_dynamic_init(dev, connector, funcs, connector_ty=
-pe, ddc);
->> +	if (ret)
->> +		return ret;
->> +
->> +	ret =3D drm_connector_hdmi_initialize(dev, connector, hdmi_funcs);
->> +	if (ret)
->> +		drm_connector_cleanup(connector);
->> +
->> +	return ret;
->> +}
->> +EXPORT_SYMBOL(drm_connector_hdmi_dynamic_init);
->
-> [Severity: High]
-> Can drm_connector_hdmi_initialize() be called safely after drm_dev_regist=
-er()
-> has registered the DRM device?
->
-> On a fresh connector, drm_connector_hdmi_initialize() calls
-> drm_connector_attach_max_bpc_property() and
-> drm_connector_attach_color_format_property(), which create new drm_proper=
-ty
-> objects via drm_property_create_range() and drm_property_create_enum().
-> Because DRM properties are non-refcounted mode objects (obj_free_cb is NU=
-LL),
-> calling drm_property_create() -> drm_mode_object_add() when dev->register=
-ed is
-> true triggers:
->
-> drivers/gpu/drm/drm_mode_object.c:__drm_mode_object_add() {
-> 	WARN_ON(!dev->driver->load && dev->registered && !obj_free_cb);
-> }
->
-> In addition, drm_property_create() adds the property to
-> dev->mode_config.property_list without locking and publishes it in
-> dev->mode_config.object_idr before initializing its fields and enum_list,
-> allowing a concurrent drm_mode_getproperty_ioctl() to observe an
-> uninitialized property.  Finally, drm_connector_cleanup() does not destro=
-y
-> connector->max_bpc_property or connector->color_format_property, so those
-> properties and their mode object IDs are leaked if
-> drm_connector_attach_color_format_property() fails or each time an HDMI
-> connector is hot-unplugged and re-plugged.
+The first patch adds the hook a panel needs to acquire its resources
+when it is found enabled, without being reset and initialized again.
+It is standalone and takes the place of the last patch of [1].
 
-This was a can of worms. In the end I adopted the same approach as DP MST:
-create per-drm_device properties for HDMI (max_bpc and color_format) in
-dev->mode_config before the drm_Device is registered, and use them later
-for all dynamic HDMI connectors.
+The series is based on [1] without its last patch, and on the fix of
+the panel reset polarity [2]. It needs [3] to keep the power domains
+of the display on, and a bootloader that sets up the pipeline as
+Linux does [4].
 
-That will be in v5.
+Tested on i.MX8MN (BSH SMM S2 PRO).
 
-Luca
+[1] https://lore.kernel.org/r/20261127-drm-state-readout-v10-0-0259582d45a8@kernel.org
+[2] https://lore.kernel.org/r/20261211135659.1610084-1-dario.binacchi@amarulasolutions.com
+[3] https://lore.kernel.org/r/20261122205136.138173-1-dario.binacchi@amarulasolutions.com
+[4] https://lore.kernel.org/r/20261207165536.1403238-1-dario.binacchi@amarulasolutions.com
 
---
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+Changes in v3:
+- Rename the hook to atomic_sro_enable_resources
+- Make the patch standalone. It no longer depends on "drm/panel:
+  Prepare and enable panels read out as active"
+- Reword the comment on the rate of the clock
+- Drop the rounding of the mode clock
+- Rename the hook to atomic_sro_enable_resources
+- Rebase on the fix of the reset GPIO polarity
+- Request the reset GPIO deasserted at probe instead of as is
+- Drop the check of the reset line from the hook
+- Rebase on drm-misc-next and on the fix of the panel reset polarity
+- Make the panel hook patch standalone
+
+Changes in v2:
+- Rename the hook to sro_enable_resources
+- Call the hook from the panel bridge install state added by the
+  state readout series
+- Set the atomic_sro_install_state hook of the mode config helpers
+- Use drm_atomic_helper_sro_find_refresh_from_clk() for the mode
+  clock
+- Use drm_atomic_helper_sro_create_gem_dma_object() for the
+  framebuffer read out
+- Use drm_atomic_helper_plane_compare_state()
+- Update the atomic_sro_install_state hook to its new prototype
+- Save the mode read out from the hardware, as no mode_set is run and
+  the PLL is configured from it when the bridge is enabled again
+- Rename the hook to sro_enable_resources
+- Rebase on v10 of the state readout series
+- Drop "drm/bridge: Add atomic_sro_install_state hook", part of the
+  state readout series
+- Drop "drm/mxsfb: Switch to drm_mode_config_create_initial_state()",
+  merged in drm-misc-next
+
+Dario Binacchi (6):
+  drm/panel: Add atomic_sro_enable_resources hook
+  drm/mxsfb: Use the bridge connector
+  drm/mxsfb: Stop the controller in hw_reset
+  drm/mxsfb: Implement hw state readout
+  drm/bridge: samsung-dsim: Implement hw state readout
+  drm/panel: synaptics-r63353: Support hw state readout
+
+ drivers/gpu/drm/bridge/samsung-dsim.c         | 130 +++++-
+ drivers/gpu/drm/drm_panel.c                   |  23 ++
+ drivers/gpu/drm/mxsfb/Kconfig                 |   2 +
+ drivers/gpu/drm/mxsfb/mxsfb_drv.c             |  26 +-
+ drivers/gpu/drm/mxsfb/mxsfb_kms.c             | 369 +++++++++++++++++-
+ drivers/gpu/drm/mxsfb/mxsfb_regs.h            |   3 +
+ .../gpu/drm/panel/panel-synaptics-r63353.c    |  23 +-
+ include/drm/drm_panel.h                       |  10 +
+ 8 files changed, 557 insertions(+), 29 deletions(-)
+
+---
+base-commit: 973326bb9e75dd0eabf6a860b3eb61c09d50f5e5
+branch: bsh-sro-rfc
+
+-- 
+2.43.0
+
