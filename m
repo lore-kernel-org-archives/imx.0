@@ -1,57 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796947289;
-	b=YTyVk+SohndTARVH1rYGMzJDMLe4cybr7AHdS5c3yOS8dpwWm88g3bfNzLIC04zDmZCu
-	 8Y7/SnP72h8DmZ26DW6GkpJzqKXCm+Mu6yFhfi6kayBmiOmMNGMGM2xGgq8iGv5XqMwSU
-	 c2c+BbrsVW+barR6mummBV3903Kd1hcoBmgl9ewZrVrtYUOLQT7b25wkxC+kUY/keYIWd
-	 f9UrOmmwm4MLSINLcebL7FVpTSYmOwliaRR+OUSgGrl3E8I70tTnWblL4HXpHuj+75/kO
-	 tEQMXYcu5P//vseu7eWHV8Cq+oCm2RxnBrAtCnZDFB7bQDbgs6Whkfk97cwvECzcDSg==
+	t=1796947602;
+	b=Hrkj5gIDIWNSwkyPcXtpiTudnbXaRQtMV1iNgDDskfDEiADy0VxcLtVBIljDyQvopq8i
+	 Cl4RcP5qaW25eH+cXsnFlmyPX0JIq9+mx+++PPLX5ClRd54AAwTak+xGL++UZxQhSFFe3
+	 gq0orQguMT36EMQfsa5p+aMFVNtwofm/UHVQQcmRNlpMGodfLbePguxclidaOrWQRizQx
+	 pvlFVDV5zq9wCIUF9QRlVXnON79ZDd+qg4h/1Vb5q8MqLLo6Z9jISGoh1OhFoo1CuMxOk
+	 GiwyrfMWA7VY6NUY3KPOYlqxxMEHGF5XLMMdsbBrHwKblvKs0e9TwsFQYysQ2WxrYJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796947289;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=aUEkPWybCVdSGnB32MSK/C3WYIz614qIIG91KTx9wlE=;
-	b=GppbVvO8205dMtF8/39IGrOsSjJteVKr4/lHnqDiAweqz+NnRukuUmtiTDj23hNnSDIH
-	 kUTrvgH/t/O9+m9L2mBrIK4zZU2D6uO580mntHdESdlhdBjUwHXORXuWjJuzQOtAw1Csj
-	 i9BDl8TMTURW/OdDIFXslEeWIYfIOFfXUxeDgF5xonnD1faWuDUzS+LXjLg1X6ktSGxgN
-	 em17J357IowxsJRKRPeOvthH1zsQAXGD2f8fzL1nDj6Ps4R/U8pp4oUjLsd4Hm/LVs+0A
-	 r5Um1JhRO+JcJDId72j/UyV684LC78RTfcEGsXRF7t7XuZnKmtcCdDFJ94co3dwgpig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796947602;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=bpQILe9SnKJFZ437Txj3iS2YSz/v745+0NNEFCA7xuA=;
+	b=VuTajXMkV3mu/uUAOXvb5tholXcKEk+VPlltTWbbM2aKdZ62au9tuVUAnieoKJKQOrIs
+	 oc2Heic8sfHvtfZ0I+tZN2gSUJfedTItTqnOxWMKD2FU25FZqyLkr7E6HiFgvFmoA5B6Y
+	 +zj0GpToZL0BkdAI+Z88wRncR+O8VIyuPSeFE/PHq+hRN2VOsiCe+jBg3VIOIbNsrvoZE
+	 AKPq3QJoPCysNOQJaHOgYsvC3SOGJ53w2eFvyImZvu+Mdv1FjXrYPfHghOItWkU7onQZt
+	 hQMqzRrd7C4ma/xLu1nY4UivgnSfxoJpBT/KSp//jYR9SmAQHeOHwalh69SNNNw395g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MHI0BhMd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=free.fr;
+	spf=pass smtp.mailfrom=free.fr;
+	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=llx4ToOM;
+	arc=none smtp.remote-ip=212.27.42.6
+Received: from smtp6-g21.free.fr (smtp6-g21.free.fr [212.27.42.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A745A606A31A;
-	Fri, 11 Dec 2026 00:01:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBDD2606A325
+	for <imx@lists.linux.dev>; Fri, 11 Dec 2026 00:06:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBDD2606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MHI0BhMd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4607F1F0092B;
-	Fri, 11 Dec 2026 00:01:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796947289;
-	bh=aUEkPWybCVdSGnB32MSK/C3WYIz614qIIG91KTx9wlE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MHI0BhMdcf7IAgkv/573NoB0luKMWTht7s8GvnnlFKQsIF896RfoXuDZQEaHocxKa
-	 R8NyiHSJn2HjD0lvkRTT7wdn0cpp9uZ2cd0sZt0aG18V/JzzwA+XF219xF3NGdYORs
-	 36dbrv59LN/OFsGVQOQL8Jzp00r1+IkAsWXidqROqNursBBPmclpf3AMbp350b9gi+
-	 DHip9f+3fCGdtxSicluUsOQEQdDaFCHV7FEDmfTQ+pY0J1TORXh7j1TBPCzwCk8SGb
-	 sVKpCa8Xs8UhJ9xgD9inaeWeV7SMcbvVCW40KuZizfnPbLZ5IDcCvCTJVYdjKd5BEx
-	 28jdax7pbhjug==
-Message-ID: <sashiko-outbox-262227@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 1/2] arm64: dts: lx2160a: describe the pad muxes as
- the DCFG RCW override
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Vincent Jardin" <vjardin@free.fr>
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261211-for-upstream-lx2160a-rcw-pinmux-v1-v9-1-9a25ae5b2aa0@free.fr>
-References: <20261211-for-upstream-lx2160a-rcw-pinmux-v1-v9-0-9a25ae5b2aa0@free.fr>
- <20261211-for-upstream-lx2160a-rcw-pinmux-v1-v9-1-9a25ae5b2aa0@free.fr>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=llx4ToOM
+Received: from L30177.local (unknown [IPv6:2a01:e0a:ac2:22b0:f051:2d02:32e9:bf9a])
+	(Authenticated sender: vjardin@free.fr)
+	by smtp6-g21.free.fr (Postfix) with ESMTPSA id 2B665780316;
+	Fri, 11 Dec 2026 01:06:16 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
+	s=smtp-20201208; t=1796947593;
+	bh=FF0n7r8Oon+Fd1cmEgypQjSMFsLa7xVggULRc/eb6vc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=llx4ToOMzDJPzx2D/CW7BHrVboKgVhHB3KGogs5qZzyJIG1IclQgWwSePq8s2sXct
+	 dUnwF3gZRIgoPKtTJUQKBS27iooGnNPBEhqP9rB7mIdX9EIrKC0Tza2QG8pgxJt+PW
+	 4lJQXodgSpfryovBSskjzWoiDEJmOKO9ieTe1hmyXwmVVERohtIllx8x2542sBXER6
+	 buPsWRAssDdjDxDJvDP3WcLI2Ju0bm8Kz5TbkLB9LrmYUJCshwMhMe8N75ImO1/MwR
+	 Dx/7QXjN2P7ij3549j9U5brOL0gUJR2RgNgPUl1kaDDnMcBsH6xZ1Yaz/AFpJzMZgq
+	 RHgzEgOqXdJEA==
+Date: Fri, 11 Dec 2026 01:06:14 +0100
+From: Vincent Jardin <vjardin@free.fr>
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Linus Walleij <linusw@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, devicetree@vger.kernel.org,
+	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev,
+	Vladimir Oltean <vladimir.oltean@nxp.com>,
+	Ioana Ciornei <ioana.ciornei@nxp.com>
+Subject: Re: [PATCH v6 3/5] soc: fsl: guts: add the RCW override of the pad
+ muxes
+Message-ID: <axs-duckfxF24kCO@L30177.local>
+References: <20261115-for-upstream-lx2160a-rcw-pinmux-v1-v6-0-fbdce4565a5c@free.fr>
+ <20261115-for-upstream-lx2160a-rcw-pinmux-v1-v6-3-fbdce4565a5c@free.fr>
+ <avs4l1otw6ACW5P4@SMW015318>
+ <avs9fmJqYShOIPMK@l3017729.home>
+ <CAD++jLnF07h3Ng5O=xcgKhTEkV9ij2ptzktAfi2Kt45smdEjpw@mail.gmail.com>
+ <awebHKtul2FHepc7@SMW015318>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -61,79 +80,21 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 00:01:28 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <awebHKtul2FHepc7@SMW015318>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] arm64: dts: lx2160a: missing fsl,lx2160a-rcw-pinmux driver
-  defers probe
-- [Medium] arm64: dts: lx2160a: dcfg simple-mfd and pinctrl@12c fail
-  dtbs_check
---
+Hi Frank,
 
-commit 33b0ed94996ba748bf9dcff536c8d5986f75df53
-Author: Vincent Jardin <vjardin@free.fr>
+On Wed, Nov 25, 2026 at 08:36:12PM -0600, Frank Li wrote:
+> Patch 1..4 through pinctrl, after that, I can pickup 5.
 
-arm64: dts: lx2160a: describe the pad muxes as the DCFG RCW override
+Linus Walleij applied patches 1 to 4 to the pinctrl tree for v7.5:
+  https://git.kernel.org/pub/scm/linux/kernel/git/linusw/linux-pinctrl.git/log/?h=devel&qt=author&q=Vincent
 
-This commit replaces the standalone pinctrl-single node in
-fsl-lx216x.dtsi with a pinctrl@12c child node under dcfg using
-compatible "fsl,lx2160a-rcw-pinmux" and adds the DCSR register window
-and simple-mfd compatible to dcfg.
+The two DTS patches are also rebased on imx/dt64 as a v9,
+can you pick them up ?
+  https://lore.kernel.org/all/20261211-for-upstream-lx2160a-rcw-pinmux-v1-v9-0-9a25ae5b2aa0@free.fr/
 
-> diff --git a/arch/arm64/boot/dts/freescale/fsl-lx216x.dtsi b/arch/arm64/b=
-oot/dts/freescale/fsl-lx216x.dtsi
-> index 66c738fec3a25..b0bb7bf944059 100644
-> --- a/arch/arm64/boot/dts/freescale/fsl-lx216x.dtsi
-> +++ b/arch/arm64/boot/dts/freescale/fsl-lx216x.dtsi
-> @@ -669,9 +669,209 @@ clockgen: clock-controller@1300000 {
->  		};
-> =20
->  		dcfg: syscon@1e00000 {
-> -			compatible =3D "fsl,lx2160a-dcfg", "syscon";
-> -			reg =3D <0x0 0x1e00000 0x0 0x10000>;
-> +			compatible =3D "fsl,lx2160a-dcfg", "syscon", "simple-mfd";
-> +			reg =3D <0x0 0x1e00000 0x0 0x10000>,
-> +			      <0x7 0x00100000 0x0 0x10000>;
-> +			reg-names =3D "dcfg_ccsr", "dcfg_dcsr";
-> +			ranges =3D <0x0 0x0 0x1e00000 0x10000>;
-> +			#address-cells =3D <1>;
-> +			#size-cells =3D <1>;
->  			little-endian;
-> +
-> +			pinmux_i2crv: pinctrl@12c {
-> +				compatible =3D "fsl,lx2160a-rcw-pinmux";
-> +				reg =3D <0x12c 0xc>, <0x168 0x4>;
-
-[Severity: High]
-Does removing the pinctrl-single node here permanently defer probing of
-consumers such as i2c0..i2c7, fspi, and esdhc0?
-
-There is no driver matching "fsl,lx2160a-rcw-pinmux" in the tree, and
-drivers/soc/fsl/guts.c has no LX2160A soc_data or RCW override helper.
-With CONFIG_MODULES=3Dy (as in arm64 defconfig), really_probe() ->
-pinctrl_bind_pins() -> dt_to_map_one_config() returns -EPROBE_DEFER when
-no pinctrl_dev registers for pinctrl@12c, leaving all referencing
-peripherals permanently unbound.
-
-With CONFIG_MODULES=3Dn, pinmuxing, I2C bus recovery, and board hogs
-silently stop working instead.  This also breaks DTB compatibility with
-existing kernels that lack the new driver.
-
-The fsl,lx2160a-rcw-pinmux driver and its fsl-guts support should be
-merged first before switching fsl-lx216x.dtsi away from pinctrl-single.
-
-[Severity: Medium]
-Will this break make dtbs_check for LX2160A and LX2162A device trees?
-
-Documentation/devicetree/bindings/soc/fsl/fsl,layerscape-dcfg.yaml only
-allows fsl,lx2160a-dcfg with syscon (restricting simple-mfd to
-fsl,ls1028a-dcfg) and sets additionalProperties: false with only
-clock-controller child nodes allowed, so pinctrl@12c is rejected.
-
-In addition, no binding schema documents "fsl,lx2160a-rcw-pinmux".  The
-binding updates should land before or together with this DTS change.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-for-upstre=
-am-lx2160a-rcw-pinmux-v1-v9-0-9a25ae5b2aa0@free.fr?part=3D1
+Thank you,
+  Vincent
