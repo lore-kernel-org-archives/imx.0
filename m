@@ -1,105 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797026283;
-	b=WyhRM1W5IJ7/851hvDZL9uXJSjmlVvLzA7SiPiklyJJK5mEkV0qv5X5vhPYgzZedYHTt
-	 7aZtRJfVapNTBXKgPfcHTD3RRIdCi6THuYYe/hczkDDeP1vA54R3LY8iW8UdB8dMKZfZT
-	 +w1R+ypdLPE5GDRFPKouGGYfvs/s4CcoUrGfDkTCEArKWLJnPr5Dz2L12GYVndcW7MDTB
-	 /qWzAXgQA6L+10WVmWixEs0HBp9AGjkjg/xtINgCq4rKQZEiphD/Dchih9HgHyWCQ0dyM
-	 cWSDTmOdAu2pgs6BJmXJXcFTO9vzsLZ6+SF4l4l6Yuh1D3zvwi/Dn6i714awpaAOEQA==
+	t=1797026756;
+	b=wk1t/SuqkOdiYg11nB1uqg0Geovih6JNye7zdCvQuidbf+Q/VUCo34QjccqrcUmJgaIH
+	 XY7XiBBJxIOEv89BWXi9EZW7YCG/DiR7MATTrcQxCar7+4KSaBkd6GCR6cANSVYxW0hkz
+	 jklENe7B8LMPou7dz6n34lj40zsUSoasPdpGdKKGDWj+H+rSwLmX0ffnGHsCvG4wVO+HQ
+	 1+8etxL4iuLm9gBi1505r5TEPqbYoVZ4BzdJ9UdnfeQ1UUGwwtiKBB5lylH7umVzn7px1
+	 GOsvo6eCVl7Xcimg4hE55V9XrJ7w09VuoMwTAmPnVLWDNmNYBSnN87uNm5f18gui5PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797026283;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797026756;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=5istc6TnZt4w7YbZD7c01zLW/7cgPi+saNRkRITD2Rs=;
-	b=3Dl59/baeEg5VboRRRa6VG5/49qs1SnUdQUeBIYHux/CPA7qOSHzcGoif/51Ank8Cnz3
-	 pqPm13Dd7FfbwZ3Two2LI/Z+LXKbhQLpGUHb+hqeFWei/i1JpB6pSpTAfOvLR9YZ3WNOz
-	 RwCzITcUK+2CPWUZTSLl2gPSZmUg04DJk/XVCz3kCMb7QN1oL2Ct0B8CfYN6f6YhLylyj
-	 G9FQgy7lbbwczyffVmf2xNdO1pza/Kxv43VTAvys82bh07Iu8VFIqBOvDPm8D2HKMi77D
-	 Rk7P9tihOjbUW0mCMLBWQRiKanD7Vp79KmuPYMzMMe8cr38Z1y2xQ3gGpjSa/gmut2A==
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=Jdp0eGr5pcDB1huuFC/W7kANkgtdp6vT7tjI9dUl4Hs=;
+	b=47C5ehQhk5tz/xuAzXH1ki3zeA2uPUPaVjFFPP7nYPL/C6X151oDZqPRNKadiJKEC0eh
+	 uXkhLZ5BGfM3IxqNkPhPNx2z/kIzZb9U/VByCPQUZ+xpfcZT/iX6Kqby1mnGOQ+wVHsmC
+	 uP45nmSQ8KmW8031VTevxs4H7CNK4q10ACwBshB8rZghuMcp+TCG4H7Aukq2CjI5iyZnt
+	 /0bPc3aPT657LqnRr/8EF/Y+tZt438nQmye5eD6S9rWECRBWXD1Md6UkXj9Y3Oq/n7UPc
+	 h0jti95+7dGIRSIjYcgiGm2cv8gepWiguB2vQVTh2UKEW7+W7ibG94YTTAv0zvFcLWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PT4h1xIb;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WqcM3kYV;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C428D606A325
-	for <imx@lists.linux.dev>; Fri, 11 Dec 2026 21:58:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C428D606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC609606A325
+	for <imx@lists.linux.dev>; Fri, 11 Dec 2026 22:05:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC609606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PT4h1xIb
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bc1c1fd5bfso12533055e9.1
-        for <imx@lists.linux.dev>; Fri, 11 Dec 2026 13:58:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WqcM3kYV
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso847215f8f.1
+        for <imx@lists.linux.dev>; Fri, 11 Dec 2026 14:05:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797026281; x=1797631081; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5istc6TnZt4w7YbZD7c01zLW/7cgPi+saNRkRITD2Rs=;
-        b=PT4h1xIbdaBlIFyfbnmDQvD4v/D1BKGmBLrER7sU9IUdKVfVedkEUA9xGzrp00l8a9
-         EcrqMC4eEMX9Agdl7n+4AHyf6cyciGFMflGCc4+qrhiLUZfV8m0txMyqYG0BQUIYJWvp
-         Xby/jyUNdDhGj+GHXY844fH8wZgiX7fc+r1SeY0gXuXeeOUqdxh3fIb961iIdokqqoUS
-         yeMxOfJI7gcxrmTYIZow3JI0EXPyCnw6SRF08ITrYNyEPGfVgO7L08xrQNLd1r/n9ZkW
-         4qHbi3vYlUDN4DFOKEWmkU0hak4MJQ3KJSLDZBYSDsOsyBH9dyFsVUu+fQsRTtrU1JhP
-         N6QQ==
+        d=gmail.com; s=20260707; t=1797026754; x=1797631554; darn=lists.linux.dev;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=Jdp0eGr5pcDB1huuFC/W7kANkgtdp6vT7tjI9dUl4Hs=;
+        b=WqcM3kYVmHLY33/vG5uhde3Atd7gKUrZHg/4Kw/yalMV82YbxvSXgu2U1ATgPs3ySL
+         fnE/GiC+H7eXk+8hCwos1hibX/gd6tM3sDLI5SsWpN4QOZSOgXGXKztsVPLuXaEPQ/CB
+         K17EHxwqe6pdimp9lv2JmXy3mysg4hJ3y2kX9O/7Lmo3ZM9mkIGjldSUDbYJtTFEACmc
+         2xzOVqjEFHFcH0WH1qSIUUynNlL2Jh+e9Sqj6jD3/RVs1yD2NJrWgRcHGavzJTX/wzLf
+         bmUsG4IQ8N6J6XeK5vWgHKUWvn4UKUso97pKJeJiH+w4FeQ4z7kbyD7iZUQQ56XMoD9D
+         Z/0A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797026281; x=1797631081;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5istc6TnZt4w7YbZD7c01zLW/7cgPi+saNRkRITD2Rs=;
-        b=J/s3kdvDaVN2DhSCXxjNfJyczpirz+eQ/oJt44+0ARBOJXQB5BNRbh6/jLiZBSz99k
-         kMXqHJDdOE5pDO2qbsibCoAOi0ynRLTWjfGGBnOH20LtTU6+eYbSTwZI7UORQ0v1mK3j
-         Wx+7Nm70Fwh7gXbWvpDmV5fkSWhS+fw3Le/KXz3McU+kc1WOLmlEJW1bUTN0X0gUZVFu
-         LVal/PM0XuRbf4f/ar73fl/jjw4kcw0fwaEhRhE5MtiRtGXMtKa2VRnhd2X4oLsE+N+/
-         xYNKZnp4XKU+j4X+q0GhJc+/MHWT35glb3cDXYmEG+9kIXzOSTVioqIexFsXYH4rv6R4
-         zodw==
-X-Forwarded-Encrypted: i=1; AL+hErHzgs/rqcMcZ0544GyA8S0v5rW6B9AcwyyhtCR4st5vMC75hQi8PfFr4y4FKKJ+bXqfKL4=@lists.linux.dev
-X-Gm-Message-State: APuU4Z8FG5eX003xabAjYdwc1MYXLKHtl+Td+HT8D9lTCJp5Z4Koo2RF
-	iBwIB7lJzpsKSK8q44X84rq+aX9aRVF4AqtpoRwFuIIxYRzo1Gmqpy0I
-X-Gm-Gg: AZFdTZfD9hC8KgHhQAB65yLrW7HS9nvg5jCrHOty3YrniAk1HXMF9k4L/I2QOtQj9ic
-	mM+4ixHf2xg5EfPZUYwWqcr1XzfND08zrKfH37aDDUUoy6YBeuE/g9ojhRqIuoVtyq2jR/9U5Xe
-	L+gQDtcDF+UxkTq4sBvWSscBJY3h2+coLK51jkT/65OfztOXeIFdAz/P9AtqF19og7QqDk2apJo
-	tb9Wm0Qw8Rw+rAv5iLPwYEDs5NAFzU4FMY1S6WVYtVJziOtBJ5Ei6bx+RmCCjmmauU/92lOthzJ
-	UGvARKaVyZ3/XfXiY7/vSXRDVDreQ1hxZJopHWe8GUSajxCmMfQOMhRjRsWAcQHFYdlWefQAgIm
-	16TlVC/FtCzG2xsqMr9I8pucxeEJh1qKzNF9kgZYQm9zOCU6nlnzVf5/61YxvAN2q/R997JnST2
-	EIgbZvll8LD58aeLbe6GGLxvQAnvXfY5/7ZPKld0Vh2rR1WQwpvM0zXbhrsOZIS3tl6+UCBMOj0
-	J86KOW2aTcpESBIVewVZk4STnHHzJ/svpHya6UAMuXzIxjJHnM69K/np4PsMntPaRScwmRZAJoF
-	gomWVmbRpSkjP32Fl8PlGLdi8WtDTQZUBj9vE9jWigA1QDEAb18FsZQ=
-X-Received: by 2002:a05:600c:c173:b0:4bb:fb24:c500 with SMTP id 5b1f17b1804b1-4bc27b8fcb2mr85853335e9.20.1797026280927;
-        Fri, 11 Dec 2026 13:58:00 -0800 (PST)
-Received: from vitor-21h1cto1ww ([2001:8a0:c4c6:f00:19ef:241b:a094:3f5e])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a79d7fdsm57393505e9.10.2026.12.11.13.57.59
+        d=1e100.net; s=20260707; t=1797026754; x=1797631554;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Jdp0eGr5pcDB1huuFC/W7kANkgtdp6vT7tjI9dUl4Hs=;
+        b=Of+iyWc3GSpSpjjwJbu05A5CXH2vVZO5sWjGj8zhG8K0WI8Qq0XXT7Y+yFT6CGi3vH
+         2cLIMlkqTA8aE3EmqasYGwZlj08wn9t92sY5cZgm2ej/TFbqphWXGdAmZcTSa/DiAx1i
+         VMk/IMkdCcejwT2Tb0drOpUFx8pw1qwU+Ot5P21J0PiYgex6R0UGymgFtJ0RVm4DYp2f
+         G+XHfbEhpDElmWU2GIwdjqwHERUbOqgbdVqGTCmMIMkaO4kzBvLHlqIPQwWPCMnW3RuX
+         4F7BrhvDM55TbfA4v0OHWrspAcSLAFeUGOhyLW/Nap7QNJr6ogcGYsGmVJjUrhmaKD3P
+         JbrA==
+X-Forwarded-Encrypted: i=1; AL+hErFiPrua6EC1KLEOils61odqP5FrG1KToIchnXr67ZkPhwOnUcvKdbgY2GsQhnLpEL2qews=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGox0Ph39fTvfc5+ZZjH0a3PPgoUzfJnUmOsSAPjlHcDG6azYKL
+	eIo9ye7FoVOWTmjOEvuWOXH6KRaJuIYVh4wzde9D+HBj1+er6lUfkIwb
+X-Gm-Gg: AZFdTZfx4S7TjUa4+6b2pXy4f9xpStUcP+ZKAT6kL6wlPUUfXPlwm/0nhOjYKefwKm8
+	QNAcFmmsljtsMt195j20cDGjZlAnsJBJJV85GDr2EKBITDBAGmBKMmm9EvoB/tkN4VI6BP+rxTN
+	zNJHGv0qq1zfCO8apnxXPIF5tp9PfIhjNPX1RBUCVpZ3KKBXdCUcs43ZcAtM79jJQ3jidx5rBlH
+	cBpXdA4oOTx2AeCv//07pMpIQPdxZtBa2OuiJGZt3qOXWbzfpuTUuHNu/Lf5HYBU+Lw5M5CTNW3
+	jdMpeGywD+NOW8Uipy1lnpyNrv0cVBT2E4YMCGPiCs0pc7ZAdHig5LzxbD9pFT3i7U0GVxv2qY7
+	epS6D4qX11E4gu7qiW1B5m5uCT8McNzDJo6j36pY/Me0YCA8psQabZBODBwo50RkOnug1AG5Ozd
+	MMTLLDZ4H9aJTZm+Q1RJVq3+E+6KzofaxRqQ4WVzp2H8YDqOZcCcnmFx0O98IWDYHfSuJs5driL
+	/sgCrgZO94+3c5e00T4ekSL/cg3LLkQD7XHjGrLlC8S1sDYx7/E0z/1xIn708Dk4hKdiE/vbKNP
+	rXyP8Y7hg1JGLbNRjQCnfdKBwz4TLwSyn5nCIAj5mcjcuHBdvLvqKg7hq8WkKn3TC2HHy+EWH4T
+	gZpKM2ohmCX6LdVyY
+X-Received: by 2002:a05:6000:4412:b0:4aa:5396:a7bc with SMTP id ffacd0b85a97d-4e33db0e440mr5413704f8f.40.1797026753806;
+        Fri, 11 Dec 2026 14:05:53 -0800 (PST)
+Received: from ?IPv6:2001:8a0:c4c6:f00:19ef:241b:a094:3f5e? ([2001:8a0:c4c6:f00:19ef:241b:a094:3f5e])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e4707d41cfsm1978977f8f.32.2026.12.11.14.05.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 13:58:00 -0800 (PST)
+        Fri, 11 Dec 2026 14:05:53 -0800 (PST)
+Message-ID: <ac8f895eeeda8ec28cdee4b838d626cb4956ef9a.camel@gmail.com>
+Subject: Re: [PATCH v2 0/2] pmdomain: imx: fix suspend/resume order of the
+ blk-ctrl virtual devices
 From: Vitor Soares <ivitro@gmail.com>
-To: Ulf Hansson <ulfh@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>
-Cc: Vitor Soares <vitor.soares@toradex.com>,
-	linux-pm@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	Marek Vasut <marex@nabladev.com>,
-	Adam Ford <aford173@gmail.com>,
-	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
-	stable@vger.kernel.org,
-	Advait Dhamorikar <advaitd@mechasystems.com>,
-	Lucas Stach <l.stach@pengutronix.de>,
-	Francesco Dolcini <francesco.dolcini@toradex.com>,
-	Peng Fan <peng.fan@nxp.com>,
-	Alexander Stein <alexander.stein@ew.tq-group.com>
-Subject: [PATCH v3] pmdomain: imx8m-blk-ctrl: fix suspend/resume order
-Date: Fri, 11 Dec 2026 21:57:50 +0000
-Message-ID: <20261211215751.510915-2-ivitro@gmail.com>
-X-Mailer: git-send-email 2.53.0
+To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Cc: Ulf Hansson <ulfh@kernel.org>, Frank Li <Frank.Li@nxp.com>, Sascha Hauer
+	 <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>,
+  Fabio Estevam <festevam@gmail.com>, Vitor Soares
+ <vitor.soares@toradex.com>, linux-pm@vger.kernel.org, 	imx@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, 	linux-kernel@vger.kernel.org, Lucas
+ Stach <l.stach@pengutronix.de>, Advait Dhamorikar
+ <advaitd@mechasystems.com>, Marek Vasut <marex@nabladev.com>, Peng Fan
+ <peng.fan@nxp.com>,  Adam Ford <aford173@gmail.com>
+Date: Fri, 11 Dec 2026 22:05:50 +0000
+In-Reply-To: <CAPx+jO8trn3vjCUfkWnzFo5vA8m011YQMrBd8WpcAUX6-VM4fQ@mail.gmail.com>
+References: <20261126164058.2373605-4-ivitro@gmail.com>
+	 <CAPx+jO8trn3vjCUfkWnzFo5vA8m011YQMrBd8WpcAUX6-VM4fQ@mail.gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -109,168 +109,37 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Vitor Soares <vitor.soares@toradex.com>
+Hi Ulf,
 
-The GPC domains behind a blk-ctrl are driven with runtime PM on the
-virtual devices from dev_pm_domain_attach_by_name(). Runtime PM is
-disabled in the noirq phase, this is why the ->suspend callback exists:
-it keeps the virtual devices runtime active, so the runtime PM calls in
-imx8m_blk_ctrl_power_on() and imx8m_blk_ctrl_power_off() do not fail in
-the noirq phase, while the genpd core powers the GPC domains off and on
-through the virtual devices. This requires the virtual devices to resume
-before the consumers of the blk-ctrl domains: genpd_resume_noirq() of a
-consumer calls imx8m_blk_ctrl_power_on(), which accesses the blk-ctrl
-registers expecting the bus domain to be on.
+On Thu, 2026-12-10 at 19:00 +0100, Ulf Hansson wrote:
+> Right, but rather than using runtime PM to control the parents, can't
+> we use the genpd power on/off notifiers to control the sequence of the
+> reset/clocks? I did have a look at the code a while back and to me it
+> looked doable, but I may be wrong.
+>=20
+> More importantly, the problem with using runtime PM for these kinds of
+> cases,  is that I think it just works because of luck. For example,
+> what happens if user space writes a value to the runtime PM's sysfs
+> control node for the device? I believe that could break the required
+> sequence, right?
 
-Nothing orders the virtual devices in dpm_list: they have no parent and
-no device link to the blk-ctrl or its consumers. On i.MX8MM the VPU
-codecs resume before the virtual devices and the CPU hangs in
-genpd_resume_noirq() of 38310000.video-codec. The system never resumes
-from suspend to mem; with a watchdog running, the board is eventually
-reset. The same happens on i.MX8MP with the media blk-ctrl, where the
-CPU hangs in genpd_resume_noirq() of the MIPI CSI-2 receiver, and with
-the VPU blk-ctrl when the hantro-vpu module is loaded after the blk-ctrl
-has probed.
+I have no answer yet to these two points; I need to look at them in
+detail first.
 
-Add a stateless device link from the blk-ctrl to each virtual device,
-bus domain included, so they are suspended after and resumed before the
-blk-ctrl and its consumers.
+>=20
+>=20
+> The above said, I still think the series makes sense, at least as an
+> intermediate step.
+>=20
+> Due to conflicts with queued changes for
+> drivers/pmdomain/imx/imx8m-blk-ctrl.c, I only applied patch2 for
+> fixes.
+>=20
+> Please rebase patch1 on my next branch and send a new version.
 
-Fixes: 2684ac05a8c4 ("soc: imx: add i.MX8M blk-ctrl driver")
-Cc: stable@vger.kernel.org
-Reported-by: Advait Dhamorikar <advaitd@mechasystems.com>
-Closes: https://lore.kernel.org/all/CAAPs2HTo=4+AEw1+vcU6c9vt_O2BfF+gv3FFvx9G3KLLzCOsHw@mail.gmail.com/
-Closes: https://lore.kernel.org/all/fccbb040330a706a4f7b34875db1d896a0bf81c8.camel@gmail.com/
-Suggested-by: Lucas Stach <l.stach@pengutronix.de>
-Co-developed-by: Francesco Dolcini <francesco.dolcini@toradex.com>
-Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
-Reviewed-by: Peng Fan <peng.fan@nxp.com>
-Tested-by: Advait Dhamorikar <advaitd@mechasystems.com>
-Tested-by: Alexander Stein <alexander.stein@ew.tq-group.com> # TQMa8MPxL/MBa8MPxL
-Signed-off-by: Vitor Soares <vitor.soares@toradex.com>
----
-Changes in v3:
-- Rebase on ulfh/linux-pm next, on top of the boot-on series from Dario
-- Patch 2/2 of v2 was applied for fixes; this is the remaining patch
-- Collect Reviewed-by and Tested-by tags
+Thanks for picking up patch 2. v3 of patch 1, rebased on next:
+https://lore.kernel.org/all/20261211215751.510915-2-ivitro@gmail.com/
 
-Changes in v2:
-- Link the bus domain virtual device too (Francesco)
-- Add the per-domain links right after attaching, before pm_genpd_init(),
-  so the error paths stay symmetric (Francesco)
-- Rewrite the commit message: v1 described the ordering as a
-  parent/child effect, but the virtual devices have no parent; their
-  dpm_list position relative to the consumers depends on probe order
-- Explain why the ->suspend callback is needed, as asked by Ulf on v1
-- Add the i.MX8MP media blk-ctrl report from Advait
-- Drop Lucas' Reviewed-by, the diff changed
-- Update the ->suspend comment, the order now comes from the device
-  links
-- Rebase on ulfh/linux-pm fixes
-
-v2: https://lore.kernel.org/all/20261126164058.2373605-5-ivitro@gmail.com/
-v1: https://lore.kernel.org/all/20240418155151.355133-1-ivitro@gmail.com/
----
- drivers/pmdomain/imx/imx8m-blk-ctrl.c | 31 ++++++++++++++++++++++++---
- 1 file changed, 28 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/pmdomain/imx/imx8m-blk-ctrl.c b/drivers/pmdomain/imx/imx8m-blk-ctrl.c
-index 680a76b49ac4..0b70797e758a 100644
---- a/drivers/pmdomain/imx/imx8m-blk-ctrl.c
-+++ b/drivers/pmdomain/imx/imx8m-blk-ctrl.c
-@@ -341,11 +341,21 @@ static int imx8m_blk_ctrl_probe(struct platform_device *pdev)
- 					     "failed to attach power domain \"bus\"\n");
- 	}
- 
-+	/*
-+	 * Make the genpd virtual devices suppliers of the blk-ctrl so that
-+	 * they are suspended after and resumed before the blk-ctrl and all
-+	 * its consumers.
-+	 */
-+	if (!device_link_add(dev, bc->bus_power_dev, DL_FLAG_STATELESS)) {
-+		ret = dev_err_probe(dev, -EINVAL, "failed to link to \"bus\"\n");
-+		goto cleanup_bus;
-+	}
-+
- 	bc->power_nb.notifier_call = bc_data->power_notifier_fn;
- 	ret = dev_pm_genpd_add_notifier(bc->bus_power_dev, &bc->power_nb);
- 	if (ret) {
- 		dev_err_probe(dev, ret, "failed to add power notifier\n");
--		goto cleanup_bus;
-+		goto cleanup_bus_link;
- 	}
- 
- 	if (bc_data->boot_state_readable) {
-@@ -406,6 +416,15 @@ static int imx8m_blk_ctrl_probe(struct platform_device *pdev)
- 			goto cleanup_pds;
- 		}
- 
-+		if (!device_link_add(dev, domain->power_dev, DL_FLAG_STATELESS)) {
-+			ret = -EINVAL;
-+			dev_err_probe(dev, ret,
-+				      "failed to link to \"%s\"\n",
-+				      data->gpc_name);
-+			dev_pm_domain_detach(domain->power_dev, true);
-+			goto cleanup_pds;
-+		}
-+
- 		domain->genpd.name = data->name;
- 		domain->genpd.power_on = imx8m_blk_ctrl_power_on;
- 		domain->genpd.power_off = imx8m_blk_ctrl_power_off;
-@@ -417,6 +436,7 @@ static int imx8m_blk_ctrl_probe(struct platform_device *pdev)
- 			dev_err_probe(dev, ret,
- 				      "failed to init power domain \"%s\"\n",
- 				      data->gpc_name);
-+			device_link_remove(dev, domain->power_dev);
- 			dev_pm_domain_detach(domain->power_dev, true);
- 			goto cleanup_pds;
- 		}
-@@ -473,6 +493,7 @@ static int imx8m_blk_ctrl_probe(struct platform_device *pdev)
- 	for (i--; i >= 0; i--) {
- 		pm_genpd_remove(&bc->domains[i].genpd);
- 		imx8m_blk_ctrl_put_boot_on(&bc->domains[i]);
-+		device_link_remove(dev, bc->domains[i].power_dev);
- 		dev_pm_domain_detach(bc->domains[i].power_dev, true);
- 	}
- 
-@@ -481,6 +502,8 @@ static int imx8m_blk_ctrl_probe(struct platform_device *pdev)
- 
- cleanup_notifier:
- 	dev_pm_genpd_remove_notifier(bc->bus_power_dev);
-+cleanup_bus_link:
-+	device_link_remove(dev, bc->bus_power_dev);
- cleanup_bus:
- 	dev_pm_domain_detach(bc->bus_power_dev, true);
- 
-@@ -499,11 +522,13 @@ static void imx8m_blk_ctrl_remove(struct platform_device *pdev)
- 
- 		pm_genpd_remove(&domain->genpd);
- 		imx8m_blk_ctrl_put_boot_on(domain);
-+		device_link_remove(&pdev->dev, domain->power_dev);
- 		dev_pm_domain_detach(domain->power_dev, true);
- 	}
- 
- 	dev_pm_genpd_remove_notifier(bc->bus_power_dev);
- 
-+	device_link_remove(&pdev->dev, bc->bus_power_dev);
- 	dev_pm_domain_detach(bc->bus_power_dev, true);
- }
- 
-@@ -518,8 +543,8 @@ static int imx8m_blk_ctrl_suspend(struct device *dev)
- 	 * can power down our domains and more importantly power them up again
- 	 * after resume, without tripping over our usage of runtime PM to
- 	 * control the upstream GPC domains. Things happen in the right order
--	 * in the system suspend/resume paths due to the device parent/child
--	 * hierarchy.
-+	 * in the system suspend/resume paths due to the device links to the
-+	 * genpd virtual devices added in probe.
- 	 */
- 	ret = pm_runtime_resume_and_get(bc->bus_power_dev);
- 	if (ret < 0)
-
-base-commit: 054c7e3b45d84e3f710471756775a3fe0740cd17
--- 
-2.53.0
-
+Best regards,
+Vitor
