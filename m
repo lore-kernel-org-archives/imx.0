@@ -1,69 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.86.107.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797005207;
-	b=VRKAcmkIe9mcpHHLZnLZuL7f5kRoXUvU7JVRUzrQtIAAQknAwIHJ9tZL8ERTFsn891nE
-	 ypza+bCTAHBqvon9jT4CFTCctL9pPWsoZdDEYIQBOQsI5d84FyD/V6tS5Cm5yWiojt+wE
-	 RcPixEuFEIgYXC6uFbSiVesygcRrjcaLMJchJ8rfBuQd0ExfMT3CwWt4D6cn2vQe0bHZo
-	 Sx4lRrIUeRJrPYYnE0v7VlgeA39B8S6/YOBcmbfhNdS1f5RCS1/MHCPmocReFB0m6h3vP
-	 kLMG8DhC46/M7GY9tEWno6ZWhC/bRGI09I1WYct5P/Oppz7YQIetJID/6DudFNpOK1Q==
+	t=1797005442;
+	b=ANTgAEzhcLz+fYC3GhKWGQQMhrflHq9BzfirNZZtz3dvhr18f5i+ijTBDDTDzQJIVTdO
+	 xNetq9E0Pp+09/0w0jGEYvb/MAkoS3jwSc88Pe87ov3+o1cZFcALxnN7WkiuKZjpUGT7T
+	 a2NxC4SiQpTihRvOkG25ylGj8+IQ+jwMMo0W4Gog3a5m8S3IEh9hndj455xyPyKl9g4Lr
+	 j00JYsLZAqvzY2hJlqxlgtIDC3uEADDH1YRSu8ZcTtQAgLrKUUmMpJ2+4lKyguZe6jb8E
+	 vTyVRsA78OwzWls+lh/z3hiTFUnGAAvefJcQe2ZSicItt7B6CY8ynxXjJMZ8LJGqa7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797005207;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=6Ic//i2wdNkeCnGLTj7Sa6dpSM5JYpBb0s4RcBUkX0I=;
-	b=LU7bll4ZKv/KfenawmZA2H9DswHQeqlseNni9qd2CYUCztCX9GKjY3Ovi39QzcJglJw9
-	 DpFRF8xfhrJmwsbRsYcpsRmFLVhbA0PWx5gll/lC8KwhSy7YUrBx6dUouEZMp9GbySauB
-	 qijVs4sM3k4D4vDeN2qTvIoKCWLeq/nLPNZpRzoyuSTbMXFW0mVJxMaHNUgt/vlKoq8lt
-	 SNaXo5pSxj1regj3f9hynpOFa3pVw/NOmztlTjHOLoHIGTNf7M6bnXaEX4ZKInsxUJwD0
-	 G9NOzu8JMahyeDyGL4PSXB52GKZqLR/qSRdSNZItdnjcQMFlzgE0O62jhdq/JJnlBnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797005442;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=LCPeJ4jCENX9swesTCXvBIe7kVAuxJku+QUuVG9B5Bs=;
+	b=QdQbZLVXV0zffPyal9Ur+6sVPy+6C9muB+hL8uqPqktOQzltJND4l1gnWMgqc4+tNxgE
+	 5dTfEBjozgHSiqTwkP1GANOEblYcXu7SxM6y5giegGRDp5m5KwKgLtlzxqS7VJhSUKVZF
+	 AnS4gjiD6gnLV5rWdte5zbrs1ulf7KVwpcKKVpIqXmIwllflkr948lS5SEZDVaBmrC5eF
+	 aKtwd0P7/9ckfbIDtG4XwnUb9e3jnwfgIbQjHc5nk5J8bkIKZjVQr02jZIJYvk9wYJUyY
+	 Hp3CU36Gw2AKJdXuCkKaGzGM3C3arY5IHB+QrxcGMhHkRKaGpinZJYBWKe4SHsL1FUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rendec.net;
-	spf=pass smtp.mailfrom=rendec.net;
-	dkim=pass header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=S69iO87y;
-	arc=none smtp.remote-ip=80.86.107.70
-Received: from mail.mindbit.ro (xs1.mindbit.ro [80.86.107.70])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kjAMEpKb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77A15606A31A
-	for <imx@lists.linux.dev>; Fri, 11 Dec 2026 16:06:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77A15606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=rendec.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rendec.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0BDC606A31A;
+	Fri, 11 Dec 2026 16:10:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=S69iO87y
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=rendec.net;
-	s=default; t=1797005201;
-	bh=gUYqLGr9OQmDOjvHMHaHX9heC6z/z1wi/hpFBK4sBg8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
-	b=S69iO87y2iy7Q7aqXUf8++dIcLm9u4d8Ez4MMZp8AxdEMUOMGdrYGtMfpT05H9wJm
-	 erAfI4te6lym84VN/KXHz6EfcpNwBQ1R9XuGTz05WILB2cHHA/Ej4izCPunz0rW5gg
-	 RnWm1KCzvSRGL58TkzEVc3ANBizHlY2VC0BoEoNKrSgXZKd2Q1Ngm+50oDzN+CJu5H
-	 3yBADrdxw4hgnfg4omaan5X5sHGn+9nob6GJYNtuJx3dUPF7FFeXzNXpiRICyOCRfS
-	 F9qhHZW7yeswKItWS3bWNPSOKNMOgyh3Tm4aoFAMWxB1GcfyPz3hRvrnK3qwv8fsUw
-	 1wT6e9VxkMnlA==
-Received: from bat.kanata.rendec.net (unknown [172.21.6.1])
-	by mail.mindbit.ro (Postfix) with ESMTPSA id 8D12E1C01DE;
-	Fri, 11 Dec 2026 18:06:38 +0200 (EET)
-Message-ID: <e5f8f1994ed233e7b9a8566f3032739dd74c0760.camel@rendec.net>
-Subject: Re: [PATCH RFC] arm64: dts: imx8mp-evk: Fix pcie0 initialization on
- newer kernels
-From: Radu Rendec <radu@rendec.net>
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-  Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, Sascha
- Hauer <s.hauer@pengutronix.de>,  Pengutronix Kernel Team	
- <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, 
-	devicetree@vger.kernel.org, imx@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org
-Date: Fri, 11 Dec 2026 11:06:17 -0500
-In-Reply-To: <axwLkS5ZadCC4ElF@SMW015318>
-References: <20261211-imx8mp-evk-pcie-gpio-v1-1-f603e8a2d6c6@rendec.net>
-	 <axwLkS5ZadCC4ElF@SMW015318>
-Content-Type: text/plain; charset="UTF-8"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kjAMEpKb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AAEC1F01567;
+	Fri, 11 Dec 2026 16:10:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797005441;
+	bh=LCPeJ4jCENX9swesTCXvBIe7kVAuxJku+QUuVG9B5Bs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=kjAMEpKb3N80Tl0LWCNEPW4WOBaZpF3fz7PN4zpuratH216MyFlF0yiwqGRrgHEGw
+	 lfX4AEFQzifObUSBK0oZ7A+H6v9bFfETqzhbp3jJkVP4xK3gcw9u3yDvXzz+dCfJZz
+	 jSrt6NTRwglXIhloRW7jkKXsQ8igDsJwdQ9vlbhNKiFS9az4IBPQtZK4Y5BUv4Q5RX
+	 yiHRHwzSAi7qBNTPj2aWHY8e+eSEx+0wVxxSCtL9NmElY6UAhjWVgE+dfEAHxOGzpg
+	 xj1SFflfdcVez9XEt8k+UscWU842bgbuPZ927VpAr2upaanfB4jmTNG6jumGM68NNR
+	 HCIn2U70vXivQ==
+Message-ID: <sashiko-outbox-263922@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] ARM: dts: imx6qdl: Describe Boundary Devices PHY
+ addresses
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Fabio Estevam" <festevam@gmail.com>
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261211155536.916824-1-festevam@gmail.com>
+References: <20261211155536.916824-1-festevam@gmail.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -73,97 +60,73 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Date: Fri, 11 Dec 2026 16:10:40 +0000
 
-On Fri, 2026-12-11 at 08:41 -0600, Frank Li wrote:
-> On Fri, Dec 11, 2026 at 08:08:11AM -0500, Radu Rendec wrote:
-> > Commit 396fbe9a028d ("arm64: dts: imx8mp: Add Root Port node and PERST
-> > property") added a root port node, including the "reset-gpios" node,
-> > which is now present in both the pcie0 node and its nested root port
-> > node.
-> >=20
-> > With more recent changes to the GPIO core, the pcie0 initialization
-> > fails. Because the same GPIO pin is referenced by two different nodes,
-> > the GPIO core assumes GPIOD_FLAG_SHARED and takes a different path,
-> > which fails with -517. The error is propagated through the return path
-> > of the whole initialization stack, making the pcie0 initialization fail
-> > too. For the record, this is the (failing) call stack:
-> > =C2=A0 gpiod_find_and_request
-> > =C2=A0 devm_fwnode_gpiod_get_index
-> > =C2=A0 devm_fwnode_gpiod_get
-> > =C2=A0 pci_host_common_parse_perst
-> > =C2=A0 pci_host_common_parse_port
-> > =C2=A0 pci_host_common_parse_ports
-> > =C2=A0 imx_pcie_host_init
-> > =C2=A0 dw_pcie_host_init
-> > =C2=A0 imx_pcie_probe
-> >=20
-> > Remove the legacy "reset-gpios" node immediately under the pcie0 node.
-> > This breaks compatibility with older kernels.
->=20
-> I think we have to go through this way.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ARM: dts: imx6qdl: omitting phy-handle exposes fec_probe()
+  dev_id leak
+--
 
-Thanks, Frank! Sashiko's reply [1] suggests that if the GPIO proxy
-driver (controlled by CONFIG_GPIO_SHARED_PROXY) is available at the
-time when the PCIe controller probing occurs, the device tree as it is
-today (with the duplicated pin reference) should work.
+commit 244aea896ddc139ee8443b6236c8e6fb40361f47
+Author: Fabio Estevam <festevam@gmail.com>
 
-I don't know anything about how GPIO proxy is supposed to work, and I
-haven't had a chance to look at the code yet (will do tonight and
-follow up here). But if that's true, making the GPIO proxy driver a
-prerequisite for this board on newer kernels may be less horrible than
-breaking backwards compatibility.
+ARM: dts: imx6qdl: Describe Boundary Devices PHY addresses
 
-By the way, can someone please educate me as to why Sashiko replies
-only to a subset of the email addresses in the original message?
+This commit moves the Boundary Devices i.MX6Q/DL FEC MDIO PHY descriptions
+into a shared imx6qdl-boundary-fec.dtsi with candidate addresses 4 through 7
+and removes phy-handle from the four board devicetrees so FEC attaches to
+whichever PHY responds on the bus.
 
-Thanks again,
-Radu
+> diff --git a/arch/arm/boot/dts/nxp/imx/imx6qdl-nit6xlite.dtsi b/arch/arm/=
+boot/dts/nxp/imx/imx6qdl-nit6xlite.dtsi
+> index cebfd622df688..409fc889fbcdf 100644
+> --- a/arch/arm/boot/dts/nxp/imx/imx6qdl-nit6xlite.dtsi
+> +++ b/arch/arm/boot/dts/nxp/imx/imx6qdl-nit6xlite.dtsi
 
-[1] https://lore.kernel.org/all/sashiko-outbox-263497@kernel.org/
+[ ... ]
 
-> Frank
->=20
-> >=20
-> > Signed-off-by: Radu Rendec <radu@rendec.net>
-> > ---
-> > I'm sending this as a RFC because I'm not convinced it's the right way
-> > to fix the issue. Clearly the "reset-gpio" was kept in its original
-> > place to preserve compatibility with older kernels, which is now broken
-> > by the fix. But I don't have a better idea.
-> >=20
-> > One thing that comes to mind is that perhaps the GPIO core should not
-> > set GPIOD_FLAG_SHARED if the same pin is referenced by two nodes where
-> > one is a descendant of the other. But that sounds more like a hack and
-> > it can easily create confusion and/or problems when that scenario is
-> > intentional and the GPIO pin really is used by both nodes.
-> > ---
-> > =C2=A0arch/arm64/boot/dts/freescale/imx8mp-evk.dts | 2 --
-> > =C2=A01 file changed, 2 deletions(-)
-> >=20
-> > diff --git a/arch/arm64/boot/dts/freescale/imx8mp-evk.dts b/arch/arm64/=
-boot/dts/freescale/imx8mp-evk.dts
-> > index 7bdd641292fb61d11acd488837c387c7d97a7b7e..8986a0e2d727089b4989e49=
-85e187d7a2406f5fa 100644
-> > --- a/arch/arm64/boot/dts/freescale/imx8mp-evk.dts
-> > +++ b/arch/arm64/boot/dts/freescale/imx8mp-evk.dts
-> > @@ -819,8 +819,6 @@ &pcie_phy {
-> > =C2=A0&pcie0 {
-> > =C2=A0	pinctrl-names =3D "default";
-> > =C2=A0	pinctrl-0 =3D <&pinctrl_pcie0>;
-> > -	/* This property is deprecated, use reset-gpios from the Root Port no=
-de. */
-> > -	reset-gpio =3D <&gpio2 7 GPIO_ACTIVE_LOW>;
-> > =C2=A0	/* This property is deprecated, use power supply from the Root P=
-ort node. */
-> > =C2=A0	vpcie-supply =3D <&reg_pcie0>;
-> > =C2=A0	vpcie3v3aux-supply =3D <&reg_pcie0>;
-> >=20
-> > ---
-> > base-commit: 17e6e84b2d0a9fe8d44fb3bf491cfea0729ebc19
-> > change-id: 20261211-imx8mp-evk-pcie-gpio-67ebb1f92d9f
-> >=20
-> > Best regards,
-> > --
-> > Radu Rendec <radu@rendec.net>
-> >=20
-> >=20
+> @@ -181,34 +182,12 @@ &fec {
+>  	pinctrl-names =3D "default";
+>  	pinctrl-0 =3D <&pinctrl_enet>;
+>  	phy-mode =3D "rgmii";
+> -	phy-handle =3D <&ethphy>;
+>  	phy-reset-gpios =3D <&gpio1 27 GPIO_ACTIVE_LOW>;
+
+[Severity: Medium]
+Does removing phy-handle here (and in imx6qdl-nitrogen6_max.dtsi,
+imx6qdl-nitrogen6x.dtsi, and imx6qdl-sabrelite.dtsi) break PHY attachment if
+FEC is re-probed?
+
+Previously, phy-handle caused fec_enet_mii_probe() to connect via
+of_phy_connect(), which ignores fep->dev_id.  Without phy-handle,
+fep->phy_node is NULL and fec_enet_mii_probe() uses fep->dev_id to pick a P=
+HY
+on the MDIO bus:
+
+drivers/net/ethernet/freescale/fec_main.c:fec_enet_mii_probe() {
+    ...
+		/* check for attached phy */
+		phy_dev =3D phy_find_first(fep->mii_bus);
+		if (fep->dev_id && phy_dev)
+			phy_dev =3D phy_find_next(fep->mii_bus, phy_dev);
+
+		if (!phy_dev) {
+			netdev_info(ndev, "no PHY, assuming direct connection to switch\n");
+			phy_dev =3D fixed_phy_register_100fd();
+    ...
+}
+
+In fec_probe(), fep->dev_id comes from a static dev_id counter that
+fec_drv_remove() never decrements.  Because fec depends on ocotp via
+nvmem-cells in imx6qdl.dtsi, unbinding and rebinding imx_ocotp unbinds and
+re-probes fec through fw_devlink with fep->dev_id set to 1.
+
+On re-probe, phy_find_next() skips the sole PHY on the bus and falls back to
+fixed_phy_register_100fd(), breaking real Ethernet PHY operation until rebo=
+ot
+or reloading the fec driver.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211155536.9168=
+24-1-festevam@gmail.com?part=3D1
