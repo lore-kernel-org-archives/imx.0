@@ -1,70 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.38.245.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006530;
-	b=Ad9eN9+pMu1F3y8RjAPMGKSwdMlD65wznaYgunoDcu4nmhZjXw0MqIu20oHH0ITtLqgL
-	 UWH2bn08XxOhQ8z03P7/aWGtyaZJSOANmZq6BlBnCYy2QWqEp5UYx+tZls/y25v2XJyDw
-	 bCBRShzRnbC0RNYV8blCCKLRbNv26EM3ut+6eeXVW5+WzGPrzkgxm/KsaT5Euwi8i3Grq
-	 fvJvuU3/uF5nLKieKrb4B/R6B5w9KkXqCal3PnIn3yiz6olfUMAm1QY79Kc+yxTrMz9TY
-	 0mtL24VgJDBhzYPR0BkGBqr7L27GxELBB5LmwooT/3BW5EgfwZUFI47pdWVjLlEaEgw==
+	t=1797008981;
+	b=XujWJe0ToAZysZ3z4z8bxu8Q1q5BRERwGPyBP/W/mZykPlHSuduPCOq7Vk4zR+PDH3pK
+	 jbSqpMDTrG+O8uIWCZ3In7ztcWy2DEe0ZWyjDe8Bd4pAAd7Sbd4wIr57ctnlI2X/gEMDn
+	 OsGKS5VJuVysSziOuZYcr1O4LerT/9pG09UNFtmRTYj8ZayJ6s1miKIVOfRsFcuIHnmYx
+	 +pc/zRvFPNHJV/ZjAHuZEgMshX/SA9HwVbUuOGsywE+BVkwmRI1uj87Hm4z0OBxv+ef81
+	 e+7a+7TUpwqq6+o7/Zcj6mb29WX7RnJ3K5VsSmu/7bRaar6Snok2lWp7TIp6mkA7fDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006530;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=W4yA3UFOf2ROIMbVRYFu4ZRsm9dboUXXViVuidm+1Ig=;
-	b=ULGODAGtREaY6ectSUEJxDKJsXTl3VW+fCkkK74iaLgz++g+WJ+afYdYyxQRDo2h263g
-	 bcbzgFTd6Ea2/gk6wQbIRSwZw2RB8BLjP0LMrR8DX8Ch49GmZ53w0IKm/GPDrLQquanXZ
-	 2KW9Whm/4KqIGlTAoYLuvE9/rOFzJ+SWaTaAWAbWfBJIbgobXHXCG+Gt37YaITDEqTBxc
-	 SOfG6k5nvwQN+4auacYdj5X+6Iv8PvQEBot2Mzj4+F4jWZewxQ5ZrXWFTWTXBBnY1retU
-	 LXeGqGjUg5G0dXhBXoJkw4vJ6dFOCVLnw+JwiZIvEVwLFygfdZ/VbmGk5ERHqdLfqUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797008981;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=K96/RgJABuuon66QSNQ1JvsRqK1UnSVd9pzP+NaQdM0=;
+	b=F0dN05ggzHqFYY5y9M9mfWJESn8ITzrFZ++Vhyt63FcXpiPi7XE4p5bw1BDvBzzZatub
+	 3jqT1e9TSRnODf31GUn+dA3GTF6Ey8ILZNYFzkG+zbheHQ+GBR/W7JgpC8qa6NqxW4FYM
+	 vaWn5vAZtVngvVENtCtkng6aqmrYI1UqT49/8a8VqqT+bFNGd4X5tJmvapyzdguN3wdnH
+	 6IyFH1FbOgC8ANCGhKt0NByTR2CohGWdLkZZlkTXifNyr6EV4M7VeNIKIMnuVmgbzWjkR
+	 Gxzdg4SF6fijjpOs89yfy98P8BYLVNsAs2zNBmU3tDWNsPIKafFzn3nKBbXQ1pj1KZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fo7VrT2J;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=kernel-space.org;
+	spf=pass smtp.mailfrom=kernel-space.org;
+	dkim=pass header.d=kernel-space.org header.i=@kernel-space.org header.a=rsa-sha256 header.s=s1 header.b=JpslguH7;
+	arc=none smtp.remote-ip=46.38.245.6
+Received: from mail.kernel-space.org (v2202511311555398556.powersrv.de [46.38.245.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 337B0606A684;
-	Fri, 11 Dec 2026 16:28:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6545C606A31A
+	for <imx@lists.linux.dev>; Fri, 11 Dec 2026 17:09:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6545C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernel-space.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel-space.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fo7VrT2J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2504A1F01563;
-	Fri, 11 Dec 2026 16:28:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797006530;
-	bh=W4yA3UFOf2ROIMbVRYFu4ZRsm9dboUXXViVuidm+1Ig=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fo7VrT2JdpyssfDCkYu4SEnJZ3MZzH7XAJGklmwAFOYfhYVlRrJMrADsBE/KXafR+
-	 pzbr8rCeZkDKMwlbfMeHXSyxxsXWe9fkXhnFN9eCn0WFWtooEf9na0PjH1NV6hg5cH
-	 RfPGApm0hJGCp13g4/hmDUq/vb6wW3DBftCtKrK5bvA2hHlEuHmUYBgTSIgSg90mDL
-	 lxgQfvUXj2p29M2Nf/Q7klBomgm+BipmYSQhEMVAHHEs6aUGZL58SRnm2hvA2gxOJM
-	 mpOkfS7VTvOqv21GUeeuWLnHIkwhNYcY7DG7NijUtn5bFpB/O1/w4OBvRp7vHiF/S7
-	 kMgkpj7UTCf6w==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Minghuan Lian <minghuan.Lian@nxp.com>,
-	Mingkai Hu <mingkai.hu@nxp.com>,
-	Roy Zang <roy.zang@nxp.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Jeff Barnes <jeffbarnes@linux.microsoft.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-pci@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	imx@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 07/12] PCI: layerscape: Read populated phandle argument instead of uninitialised stack slot
-Date: Fri, 11 Dec 2026 16:26:16 +0000
-Message-ID: <20261211162734.32596-8-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261211162734.32596-1-lee@kernel.org>
-References: <20261211162734.32596-1-lee@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=kernel-space.org header.i=@kernel-space.org header.a=rsa-sha256 header.s=s1 header.b=JpslguH7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel-space.org;
+	s=s1; t=1797008971;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=K96/RgJABuuon66QSNQ1JvsRqK1UnSVd9pzP+NaQdM0=;
+	b=JpslguH7DqANegFwll29jb7lAohRtXlzq25T9YEgfbbt09em5ZiPbsoSF/yajRW9rWailL
+	L6F1my3sOkpKD2sUuCn2dZV1AbO0rAl6pDdMxAoWyN15iS+Kdi5kG7iJOOn5OebZsgPeUp
+	yaQBnnYSD8EpJdmnBshn4lB90lxs8Fc=
+Received: from [192.168.0.2] (host93-7-32-195.dimensionesrl.eu [195.32.7.93])
+	by oreshnik (OpenSMTPD) with ESMTPSA id 7bae8fd7 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Fri, 11 Dec 2026 17:09:31 +0000 (UTC)
+From: Angelo Dureghello <angelo@kernel-space.org>
+Date: Fri, 11 Dec 2026 18:09:24 +0100
+Subject: [PATCH] dmaengine: edma: update email address
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -74,53 +57,75 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-master-v1-1-b489f1181e50@kernel-space.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0ND3dzE4pLUIt0Uo+SUVGNLSzMTA3MloOKCotS0zAqwQdGxEH5xaVJ
+ WanIJSLdSbS0Au5xSpGoAAAA=
+X-Change-ID: 20261211-master-d2cde3996407
+To: Frank Li <Frank.Li@nxp.com>, Vinod Koul <vkoul@kernel.org>
+Cc: Frank Li <Frank.Li@kernel.org>, imx@lists.linux.dev, 
+ dmaengine@vger.kernel.org, Angelo Dureghello <angelo@kernel-space.org>
+X-Mailer: b4 0.15.2
 
-ls_pcie_probe() passes arg_count == 1 to
-syscon_regmap_lookup_by_phandle_args(), which populates only index[0],
-and then assigns pcie->index from the uninitialised stack element
-index[1].
+Company name changed from Sysam to kernelspace (all minor). Updating email
+address and refreshing copyright.
 
-Replace u32 index[2] with a single u32 index and assign pcie->index
-from it.
-
-Fixes: 149fc35734e5 ("PCI: layerscape: Use syscon_regmap_lookup_by_phandle_args")
-Closes: https://sashiko.dev/#/bug/linux-8ffdafa5-5a21-45d2-be37-1b51f2bf47a8
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
+Signed-off-by: Angelo Dureghello <angelo@kernel-space.org>
 ---
- drivers/pci/controller/dwc/pci-layerscape.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Update company name, email and refreshing copyrights in same lines.
+---
+ drivers/dma/fsl-edma-common.c | 2 +-
+ drivers/dma/fsl-edma-common.h | 2 +-
+ drivers/dma/mcf-edma-main.c   | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/pci/controller/dwc/pci-layerscape.c b/drivers/pci/controller/dwc/pci-layerscape.c
-index b3ffd6a765d3..d1b905b10a00 100644
---- a/drivers/pci/controller/dwc/pci-layerscape.c
-+++ b/drivers/pci/controller/dwc/pci-layerscape.c
-@@ -317,7 +317,7 @@ static int ls_pcie_probe(struct platform_device *pdev)
- 	struct dw_pcie *pci;
- 	struct ls_pcie *pcie;
- 	struct resource *dbi_base;
--	u32 index[2];
-+	u32 index;
+diff --git a/drivers/dma/fsl-edma-common.c b/drivers/dma/fsl-edma-common.c
+index 513b0f4e5be2..afc330e1561f 100644
+--- a/drivers/dma/fsl-edma-common.c
++++ b/drivers/dma/fsl-edma-common.c
+@@ -1,7 +1,7 @@
+ // SPDX-License-Identifier: GPL-2.0+
+ //
+ // Copyright (c) 2013-2014 Freescale Semiconductor, Inc
+-// Copyright (c) 2017 Sysam, Angelo Dureghello  <angelo@sysam.it>
++// Copyright (c) 2026 kernelspace, Angelo Dureghello <angelo@kernel-space.org>
  
- 	pcie = devm_kzalloc_obj(dev, *pcie);
- 	if (!pcie)
-@@ -346,13 +346,13 @@ static int ls_pcie_probe(struct platform_device *pdev)
- 		pcie->scfg =
- 			syscon_regmap_lookup_by_phandle_args(dev->of_node,
- 							     "fsl,pcie-scfg", 1,
--							     index);
-+							     &index);
- 		if (IS_ERR(pcie->scfg)) {
- 			dev_err(dev, "No syscfg phandle specified\n");
- 			return PTR_ERR(pcie->scfg);
- 		}
+ #include <linux/bitfield.h>
+ #include <linux/cleanup.h>
+diff --git a/drivers/dma/fsl-edma-common.h b/drivers/dma/fsl-edma-common.h
+index cbb077e98f55..cad677e76fa5 100644
+--- a/drivers/dma/fsl-edma-common.h
++++ b/drivers/dma/fsl-edma-common.h
+@@ -1,7 +1,7 @@
+ /* SPDX-License-Identifier: GPL-2.0+ */
+ /*
+  * Copyright 2013-2014 Freescale Semiconductor, Inc.
+- * Copyright 2018 Angelo Dureghello <angelo@sysam.it>
++ * Copyright 2026 Angelo Dureghello <angelo@kernel-space.org>
+  */
+ #ifndef _FSL_EDMA_COMMON_H_
+ #define _FSL_EDMA_COMMON_H_
+diff --git a/drivers/dma/mcf-edma-main.c b/drivers/dma/mcf-edma-main.c
+index 77a73cf679e1..4aca008c4a6b 100644
+--- a/drivers/dma/mcf-edma-main.c
++++ b/drivers/dma/mcf-edma-main.c
+@@ -1,7 +1,7 @@
+ // SPDX-License-Identifier: GPL-2.0+
+ //
+ // Copyright (c) 2013-2014 Freescale Semiconductor, Inc
+-// Copyright (c) 2017 Sysam, Angelo Dureghello  <angelo@sysam.it>
++// Copyright (c) 2026 kernelspace, Angelo Dureghello  <angelo@kernel-space.org>
  
--		pcie->index = index[1];
-+		pcie->index = index;
- 	}
- 
- 	if (!ls_pcie_is_bridge(pcie))
--- 
-2.56.1.987.g2ec0ab4260-goog
+ #include <linux/module.h>
+ #include <linux/interrupt.h>
+
+---
+base-commit: c283b6cbdd9cc1c8e658d629297abf7a8a309273
+change-id: 20261211-master-d2cde3996407
+
+Best regards,
+--  
+Angelo Dureghello <angelo@kernel-space.org>
 
