@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797009906;
-	b=MqUbf/By2OLX7CAKjPVg/FDYfz0qMj63S4EjXci2qiMyjUmWnSlZ7kGL0YvHYc1KpL8E
-	 QUJ6NeXjeoB1z3xoVn1/4Obb82IqO7K7l/UnRMGjKVuswh6SYoNJcFLD3ThQBotB5Ov5A
-	 6dqDCFKc7O/YsFNyNG8HEkqzLFePDkaIMglYUPjviUKtDXvIEH8tgXIYfQu4gRGzAKdep
-	 bROpvhQxwiU9znRFS2ZZAu4YC1687Rfw2HfLoH6Shl6tDciCKWiA4lyrBuKaE51RhufSx
-	 aZOPmxWKPuYmEI6z99SEeOib8sUyrSjzqBgyf13XyUaeEZyPAKgeiw8Jckx7jMe/Ieg==
+	b=P7cEljguyEfr9hebVFVNEeCp+onC9Zevtpkt8/J8SWZgq0OMqbbcMtuJmH0yZ2vSzbQe
+	 VO9dQdl0lF4PChmJenODgLaUBidcDCixOXO17e2ZglUo7pxleWTq2/7U9QsqsvQ5ETMLm
+	 0oO7/Uz4zHzpAg+2phWsG0fJlFZvaRiYicPszKNSZmf0Z5szQMEZ2G20gfMiws8NmRkUW
+	 exepWTAX7HIVJ5x9iZEosYN33qACUwkzEwE94IM4Q4adlKPjUrT82SIkw7IppDLFHw7Em
+	 rPuGomgIGw2sdQpsX9SNmMcyUMKyggYpun6/3Y7EnNCQ4n0V5Lecy7OcYBG2GjtNd7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797009906;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=TOducyG0eKKBUDuAxJsnnAETmSWw7WU9dD8WHnUQjRc=;
-	b=D26bH5Ch8RdO4AzTD3FCOAyBbFeYdMT9bD/PaNYfERef40spjRu9fvh9o/xD+p3lEMhM
-	 LZqbQ1eYJDWDiHSH9+lIHjgk94IPfTVGH03gYFDOtxjFGfnaVwVO8Tre883VYs7JuwWT0
-	 KF6DWN3EkXTbp4UxwPNLnkRCDvDUQ8Hdbpnp/yKpBzHCiWwQanW/+Xs7rhFBP9FKUU/ze
-	 sdC2w8mfdGG4YEPJz0a6dx7fnnpK1GC3ek53wwiW1vNhcttZfzFy7QkZ7wy/8gFA1i2Fv
-	 P9ady6MpGAzbTu4U1T3qpaFBi5GROsN++KLIzBtGcJVIGmWqqHc3Zqn6NCGoEPcKMjA==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=tSesA7uVGo+hk+H7EBaoEN0gmEjx5yruq2sHmeNPSQE=;
+	b=MQXXEbd0YGxCjBlO4A6Rvxf42Q/BRpXqpvYyGoumQffze/0tfyXUcA/vHAGr1+tp8FRg
+	 iaq5TCxtxGL/Hd8ubeLlDVuIcajmGFtiSHrKZkDmEDlkySq38E8UFt06qq7cItAZGlKsg
+	 Y/zJ2AdgBOErqhiV3FDAg7H6cw4bWR5Dvgicrs7Aa/4mEHUWjl9laK8A6JL3ZMJO3sp4N
+	 1F1TJez8WGOhCgVrZWcpWNu8wo/iEqAcH9hWlea1ODdE2Sb3mhS+Qw0eFVb93qFK+hZeQ
+	 gWBnQgM5ohqBSHjktzs+Z4BvER3cOfohTvlvrRXRI7TckbV95h5xdyPzmc50ZBujRBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=dolcini.it;
 	spf=pass smtp.mailfrom=dolcini.it;
-	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=f07vQWgg;
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=jpwQLbL9;
 	arc=none smtp.remote-ip=217.194.8.81
 Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20BAE606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42DA9606A325
 	for <imx@lists.linux.dev>; Fri, 11 Dec 2026 17:25:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20BAE606A31A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42DA9606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=f07vQWgg
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=jpwQLbL9
 Received: from francesco-nb.. (93-49-2-63.ip317.fastwebnet.it [93.49.2.63])
-	by mail11.truemail.it (Postfix) with ESMTPA id 20310234C2;
-	Fri, 11 Dec 2026 18:25:04 +0100 (CET)
+	by mail11.truemail.it (Postfix) with ESMTPA id 71764234BB;
+	Fri, 11 Dec 2026 18:25:03 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
-	s=default; t=1797009904;
-	bh=TOducyG0eKKBUDuAxJsnnAETmSWw7WU9dD8WHnUQjRc=; h=From:To:Subject;
-	b=f07vQWggObsKGRaKEsv09oUpSriYXs9S4Aet9ZfMu5+34CcyK0W/0XjY5VTEcaG+6
-	 QLqQuW5CYSoh/7ckwV0zk8WqYepgjbp3leQQNa0oz9SRdUoCtdHR1Z+pTllp8ypG5M
-	 W5fh2IfMibMnNsOgeS3yq1Fy0wur+xgwO4birvDjchUWoTSIsG3VZ+t/SroD7a0iTX
-	 i4YQJVVhETTROsafU+sSL65RJt/thRVWVtz84qSkMx22FNUyjTlR86FotN+SESZWe8
-	 yDmNeh/1kPhORZ9yB+fuJd06dRoE/rwf+ji/5mywAx6MGrXmgJGV+OsTpI731Kike+
-	 U5OVJ5Fzm+vnw==
+	s=default; t=1797009903;
+	bh=tSesA7uVGo+hk+H7EBaoEN0gmEjx5yruq2sHmeNPSQE=; h=From:To:Subject;
+	b=jpwQLbL9DGEyMQKnDnpM30AMVkCcy7l1geH4pkP7xek2JpRvb2Ec2T3A2Z+tW5LV+
+	 OD58+kLYmA+81rzsas1Qw3wCXGNqRfGuwZ4Xp2aqRSABSIRVN4ghjl/JaWV4yDL1dn
+	 ukvUTbFpGkcJnapmDROsbC8c8X3MJ0SUgVpVOOUFVa9fi9thEJArQy9dhUWszL7J9x
+	 qFgn5CbWqT5xgabdMLJWQ64smas+JaBP9ja4OQLy3Eq9b5OttJjx2QKl64iT4br8ns
+	 UV0oKzBYgemwhGmSrM6lam06KE5W2kw/P6+MsBAEB/X5No8R40eIwlXJlJQhktSan2
+	 12i0/UGKriHTw==
 From: Francesco Dolcini <francesco@dolcini.it>
 To: Francesco Dolcini <francesco.dolcini@toradex.com>,
 	Rob Herring <robh@kernel.org>,
@@ -59,12 +58,10 @@ Cc: linux-bsp@toradex.com,
 	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v1 1/6] arm64: dts: imx95-verdin: Fix Zinnia UART_2 CTS GPIO pin group name
-Date: Fri, 11 Dec 2026 18:24:49 +0100
-Message-ID: <20261211172456.218207-2-francesco@dolcini.it>
+Subject: [PATCH v1 0/6] arm64: dts: imx-verdin: Assorted collections of small fixes
+Date: Fri, 11 Dec 2026 18:24:48 +0100
+Message-ID: <20261211172456.218207-1-francesco@dolcini.it>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261211172456.218207-1-francesco@dolcini.it>
-References: <20261211172456.218207-1-francesco@dolcini.it>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -78,29 +75,26 @@ Content-Transfer-Encoding: 8bit
 
 From: Francesco Dolcini <francesco.dolcini@toradex.com>
 
-The Zinnia SODIMM 143 GPIO pin group uses the node name uart8ctsgrp,
-the same as the SoM UART_2 CTS group, so dtc merges the two and
-pinctrl_uart8_cts muxes the pad as GPIO instead of LPUART8_CTS_B.
+Assorted collections of small fixes and cleanup for Toradex Verdin i.MX based
+boards.
 
-Fixes: 828a9ac30954 ("arm64: dts: freescale: imx95-verdin: Add Zinnia")
-Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
----
- arch/arm64/boot/dts/freescale/imx95-verdin-zinnia.dtsi | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Francesco Dolcini (6):
+  arm64: dts: imx95-verdin: Fix Zinnia UART_2 CTS GPIO pin group name
+  arm64: dts: imx95-verdin: Fix usdhc3 200 MHz data pin comments
+  arm64: dts: imx95-verdin: Use lowercase hex in CMA alloc-ranges
+  arm64: dts: imx8mm-verdin: Fix CPU core name in UART_4 comment
+  arm64: dts: imx8mp-verdin: Configure the ETH_1 PHY interrupt pad
+  arm64: dts: imx8mm/imx8mp/imx95-verdin-ivy: Drop unused mux.h include
 
-diff --git a/arch/arm64/boot/dts/freescale/imx95-verdin-zinnia.dtsi b/arch/arm64/boot/dts/freescale/imx95-verdin-zinnia.dtsi
-index 6409a6ead713..5717e6a8db16 100644
---- a/arch/arm64/boot/dts/freescale/imx95-verdin-zinnia.dtsi
-+++ b/arch/arm64/boot/dts/freescale/imx95-verdin-zinnia.dtsi
-@@ -412,7 +412,7 @@ &usdhc2 {
- };
- 
- &scmi_iomuxc {
--	pinctrl_uart8_cts_gpio: uart8ctsgrp {
-+	pinctrl_uart8_cts_gpio: uart8ctsgpiogrp {
- 		fsl,pins = <IMX95_PAD_GPIO_IO14__GPIO2_IO_BIT14	0x51e>; /* SODIMM 143 */
- 	};
- 
+ arch/arm64/boot/dts/freescale/imx8mm-verdin-ivy.dtsi   |  1 -
+ arch/arm64/boot/dts/freescale/imx8mm-verdin.dtsi       |  2 +-
+ arch/arm64/boot/dts/freescale/imx8mp-verdin-ivy.dtsi   |  1 -
+ arch/arm64/boot/dts/freescale/imx8mp-verdin.dtsi       |  2 +-
+ arch/arm64/boot/dts/freescale/imx95-verdin-ivy.dtsi    |  1 -
+ arch/arm64/boot/dts/freescale/imx95-verdin-zinnia.dtsi |  2 +-
+ arch/arm64/boot/dts/freescale/imx95-verdin.dtsi        | 10 +++++-----
+ 7 files changed, 8 insertions(+), 11 deletions(-)
+
 -- 
 2.47.3
 
