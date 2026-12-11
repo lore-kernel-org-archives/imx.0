@@ -1,55 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797009750;
-	b=gwXEJzb/UXRRARuQBcL6B+eTfm9x3K1bTq4qX4EQ9AtgJ5FdTHLWqJ2UOvRS2V5T8FnH
-	 oj+pH2MiSeQiGaDAwbQOEcSHJ5g94oDoWZY1ZxvL+yPlwHKakaDHKD8Xwfe+g8gb8daHD
-	 mvyI8hjOOx0R/KlCA4RpF2yTgG1SjJcYbQvzNmmamY+dNjpUuG9DmLtY6SC6/+2LVU2Xy
-	 HWtnWjLMwX7TexHZfWAPUwvr9pOYoKFTrHEo+XImRSk9KaAZNj+nRbvAan9sBV8quqdbk
-	 F1HFmwtq7dRsdRjLoPygGzDKtJcyianKq/xbRK+XluuhgatPrwEVZhbSF9BGrEjRtGA==
+	t=1797009906;
+	b=MqUbf/By2OLX7CAKjPVg/FDYfz0qMj63S4EjXci2qiMyjUmWnSlZ7kGL0YvHYc1KpL8E
+	 QUJ6NeXjeoB1z3xoVn1/4Obb82IqO7K7l/UnRMGjKVuswh6SYoNJcFLD3ThQBotB5Ov5A
+	 6dqDCFKc7O/YsFNyNG8HEkqzLFePDkaIMglYUPjviUKtDXvIEH8tgXIYfQu4gRGzAKdep
+	 bROpvhQxwiU9znRFS2ZZAu4YC1687Rfw2HfLoH6Shl6tDciCKWiA4lyrBuKaE51RhufSx
+	 aZOPmxWKPuYmEI6z99SEeOib8sUyrSjzqBgyf13XyUaeEZyPAKgeiw8Jckx7jMe/Ieg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009750;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=sxGn4lmp1aTFrYicrwA6fIyF8Ct6KA0NcpO/mo66G5s=;
-	b=iK3sfrEW1TlMmO0fl2HZxLt1EUhUzmNGWQuW56fc3EIGXpOhhflqeJO9fBMGOEZps5G9
-	 GvpRfVIangmkwjtmvLU5t1zUue9bNOxM2Bas21xFeJSh1IeEExnzgv4MZQAn0OvarYbe5
-	 lb7r7atljnhRc4tsqpnX4FpY6PedgZrZjiRb/bb450XNlxqQuhlFVm15RT4ANsAR5t+W1
-	 nsGmiT0ME6O7R57vsfnL47OLC+iREz6j86+ZN8p/MSh3d5PEyy1YarP7RDYKmjgw97bdZ
-	 Iae065kTR68f0mBdi8hpayk85k6ZtjqAM6+FbFTw7Mbi/aw9HNH5k1bvWjA80Iq/XOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009906;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=TOducyG0eKKBUDuAxJsnnAETmSWw7WU9dD8WHnUQjRc=;
+	b=D26bH5Ch8RdO4AzTD3FCOAyBbFeYdMT9bD/PaNYfERef40spjRu9fvh9o/xD+p3lEMhM
+	 LZqbQ1eYJDWDiHSH9+lIHjgk94IPfTVGH03gYFDOtxjFGfnaVwVO8Tre883VYs7JuwWT0
+	 KF6DWN3EkXTbp4UxwPNLnkRCDvDUQ8Hdbpnp/yKpBzHCiWwQanW/+Xs7rhFBP9FKUU/ze
+	 sdC2w8mfdGG4YEPJz0a6dx7fnnpK1GC3ek53wwiW1vNhcttZfzFy7QkZ7wy/8gFA1i2Fv
+	 P9ady6MpGAzbTu4U1T3qpaFBi5GROsN++KLIzBtGcJVIGmWqqHc3Zqn6NCGoEPcKMjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WKBBy9+E;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=dolcini.it;
+	spf=pass smtp.mailfrom=dolcini.it;
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=f07vQWgg;
+	arc=none smtp.remote-ip=217.194.8.81
+Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59681606A31D;
-	Fri, 11 Dec 2026 17:22:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20BAE606A31A
+	for <imx@lists.linux.dev>; Fri, 11 Dec 2026 17:25:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20BAE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WKBBy9+E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B68471F01562;
-	Fri, 11 Dec 2026 17:22:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797009750;
-	bh=sxGn4lmp1aTFrYicrwA6fIyF8Ct6KA0NcpO/mo66G5s=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WKBBy9+EMb2kfC8GurcGczJq16y7tJM89Gw63U2FNNFbs6ejKIjT8D7M0xz9fnc5e
-	 IgQ6rn0ZEwa/SggFWFAlbsH0FK+DALZdAqEEnS25rPF8meddYOV8hrntsUQo9NjN57
-	 zg46xFVYlFwAAoaWF5ZvTMGUfrfIe2+2z4gPe1xVHXSH0zjo9NBsT2vaw3zBFgx6I5
-	 b2IsRElpVd5qf8emB0KCuOYU0Ni4vEdzhkg7peaSGiLizZt4IoZSeuY3FmSNGsMFT2
-	 QyPVuS9kLqQiN7w8rvNj0fpj8r3WqoDTc7/jTuRaZPPRtaUmOECETZW4eC4mctC/5N
-	 zaKZGH4yBXzrQ==
-Message-ID: <sashiko-outbox-264106@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] dmaengine: edma: update email address
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Angelo Dureghello" <angelo@kernel-space.org>
-Cc: imx@lists.linux.dev, dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261211-master-v1-1-b489f1181e50@kernel-space.org>
-References: <20261211-master-v1-1-b489f1181e50@kernel-space.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=f07vQWgg
+Received: from francesco-nb.. (93-49-2-63.ip317.fastwebnet.it [93.49.2.63])
+	by mail11.truemail.it (Postfix) with ESMTPA id 20310234C2;
+	Fri, 11 Dec 2026 18:25:04 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
+	s=default; t=1797009904;
+	bh=TOducyG0eKKBUDuAxJsnnAETmSWw7WU9dD8WHnUQjRc=; h=From:To:Subject;
+	b=f07vQWggObsKGRaKEsv09oUpSriYXs9S4Aet9ZfMu5+34CcyK0W/0XjY5VTEcaG+6
+	 QLqQuW5CYSoh/7ckwV0zk8WqYepgjbp3leQQNa0oz9SRdUoCtdHR1Z+pTllp8ypG5M
+	 W5fh2IfMibMnNsOgeS3yq1Fy0wur+xgwO4birvDjchUWoTSIsG3VZ+t/SroD7a0iTX
+	 i4YQJVVhETTROsafU+sSL65RJt/thRVWVtz84qSkMx22FNUyjTlR86FotN+SESZWe8
+	 yDmNeh/1kPhORZ9yB+fuJd06dRoE/rwf+ji/5mywAx6MGrXmgJGV+OsTpI731Kike+
+	 U5OVJ5Fzm+vnw==
+From: Francesco Dolcini <francesco@dolcini.it>
+To: Francesco Dolcini <francesco.dolcini@toradex.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>
+Cc: linux-bsp@toradex.com,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v1 1/6] arm64: dts: imx95-verdin: Fix Zinnia UART_2 CTS GPIO pin group name
+Date: Fri, 11 Dec 2026 18:24:49 +0100
+Message-ID: <20261211172456.218207-2-francesco@dolcini.it>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261211172456.218207-1-francesco@dolcini.it>
+References: <20261211172456.218207-1-francesco@dolcini.it>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -59,76 +74,33 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 17:22:29 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dmaengine: edma: original copyright years erased and replaced
-  with 2026
---
+From: Francesco Dolcini <francesco.dolcini@toradex.com>
 
-commit c95857822a20b52636e82a938703c03574cd9470
-Author: Angelo Dureghello <angelo@kernel-space.org>
+The Zinnia SODIMM 143 GPIO pin group uses the node name uart8ctsgrp,
+the same as the SoM UART_2 CTS group, so dtc merges the two and
+pinctrl_uart8_cts muxes the pad as GPIO instead of LPUART8_CTS_B.
 
-dmaengine: edma: update email address
+Fixes: 828a9ac30954 ("arm64: dts: freescale: imx95-verdin: Add Zinnia")
+Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
+---
+ arch/arm64/boot/dts/freescale/imx95-verdin-zinnia.dtsi | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-This commit updates the company name, email address, and copyright year in
-the file headers of the Freescale/ColdFire eDMA drivers.
+diff --git a/arch/arm64/boot/dts/freescale/imx95-verdin-zinnia.dtsi b/arch/arm64/boot/dts/freescale/imx95-verdin-zinnia.dtsi
+index 6409a6ead713..5717e6a8db16 100644
+--- a/arch/arm64/boot/dts/freescale/imx95-verdin-zinnia.dtsi
++++ b/arch/arm64/boot/dts/freescale/imx95-verdin-zinnia.dtsi
+@@ -412,7 +412,7 @@ &usdhc2 {
+ };
+ 
+ &scmi_iomuxc {
+-	pinctrl_uart8_cts_gpio: uart8ctsgrp {
++	pinctrl_uart8_cts_gpio: uart8ctsgpiogrp {
+ 		fsl,pins = <IMX95_PAD_GPIO_IO14__GPIO2_IO_BIT14	0x51e>; /* SODIMM 143 */
+ 	};
+ 
+-- 
+2.47.3
 
-> diff --git a/drivers/dma/fsl-edma-common.c b/drivers/dma/fsl-edma-common.c
-> index 513b0f4e5be21..afc330e1561f0 100644
-> --- a/drivers/dma/fsl-edma-common.c
-> +++ b/drivers/dma/fsl-edma-common.c
-> @@ -1,7 +1,7 @@
->  // SPDX-License-Identifier: GPL-2.0+
->  //
->  // Copyright (c) 2013-2014 Freescale Semiconductor, Inc
-> -// Copyright (c) 2017 Sysam, Angelo Dureghello  <angelo@sysam.it>
-> +// Copyright (c) 2026 kernelspace, Angelo Dureghello <angelo@kernel-spac=
-e.org>
-> =20
->  #include <linux/bitfield.h>
->  #include <linux/cleanup.h>
-> diff --git a/drivers/dma/fsl-edma-common.h b/drivers/dma/fsl-edma-common.h
-> index cbb077e98f55c..cad677e76fa53 100644
-> --- a/drivers/dma/fsl-edma-common.h
-> +++ b/drivers/dma/fsl-edma-common.h
-> @@ -1,7 +1,7 @@
->  /* SPDX-License-Identifier: GPL-2.0+ */
->  /*
->   * Copyright 2013-2014 Freescale Semiconductor, Inc.
-> - * Copyright 2018 Angelo Dureghello <angelo@sysam.it>
-> + * Copyright 2026 Angelo Dureghello <angelo@kernel-space.org>
->   */
->  #ifndef _FSL_EDMA_COMMON_H_
->  #define _FSL_EDMA_COMMON_H_
-> diff --git a/drivers/dma/mcf-edma-main.c b/drivers/dma/mcf-edma-main.c
-> index 77a73cf679e1f..4aca008c4a6bb 100644
-> --- a/drivers/dma/mcf-edma-main.c
-> +++ b/drivers/dma/mcf-edma-main.c
-> @@ -1,7 +1,7 @@
->  // SPDX-License-Identifier: GPL-2.0+
->  //
->  // Copyright (c) 2013-2014 Freescale Semiconductor, Inc
-> -// Copyright (c) 2017 Sysam, Angelo Dureghello  <angelo@sysam.it>
-> +// Copyright (c) 2026 kernelspace, Angelo Dureghello  <angelo@kernel-spa=
-ce.org>
-> =20
->  #include <linux/module.h>
->  #include <linux/interrupt.h>
-
-[Severity: Low]
-Should these headers keep the original 2017 and 2018 copyright years instead
-of replacing them with 2026?
-
-Overwriting 2017 and 2018 drops the original publication years and implies
-copyright began in 2026, even though this patch makes no copyrightable code
-changes.
-
-Contributor email changes are normally tracked in .mailmap; if these header
-lines are updated in place, the original 2017 and 2018 years should be
-preserved.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-master-v1-=
-1-b489f1181e50@kernel-space.org?part=3D1
