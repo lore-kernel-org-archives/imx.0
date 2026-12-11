@@ -1,90 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.70
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797011031;
-	b=jF9HcPy5q6T3T/N0zJ6OVDF+hKOwrNk3Uz+TZRHi0PNl6nJlx653XFuoPg3eOx4Mqy7j
-	 zRA6qZy9aE23o5Rzzk//ye6QUQfx/oHogdCUHDRgnxL/pug5+BqxXWyntoR1O1Lbwb+uJ
-	 /nPcayPE2m0xdGoFWUzd0Z18UbEAS37lO1icAsck+xQqYTiO1yvXlHJO12PYPW4WCzvR8
-	 UK6HCnM9EC8VBFVeJqmCqthqA2XwpZl0e6U9SWN4obaSNGz0oduwZJw4DNc1zuGXiZwxx
-	 uzPPVyHFMz70Qg1itHg6xBAzCjJbfr+9cl9IUWIFrEn4oWM7XFpzrXH3E/pcY24dNkg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011031;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=qu0gElMD9pR6SSr1RhYkVfmWS+37tHSn4xHWuGo73nA=;
-	b=vIJH176O7nLm8T9Hb7hZo76+7jC1jJsLXh0nloSLN+X/HKHce8KFEzuI9Zg1lkavlJt8
-	 4Db5bj0qy/42ao8oRmldzsCmQc7+wmpyeM8AlYbaxGK7AZ8l059C6w8/z1WMnyz5327kc
-	 D8RxAR2qBJchQEequSwA2zY4hOWllFs7F9WbYV5+xTxNedof7CnOWOpuiH1uiyMFvTwub
-	 TpGINLhTjbhGABoBa9fup/RTbuWa+GqET8y7LwCt7LCNABT4NRGj72LR0/ZarsGJvtA61
-	 INSkzEZHQ764itpwBRT8fINfl0MZrRnNGTP/a3ZK7t9WP9ESkrDFj2ITDnIIQrYMP1A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=mnvHfuue;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.70
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013070.outbound.protection.outlook.com [52.101.83.70])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797011327;
+	b=SsAGCBP+wxe3WDSGcqCFReYbEY7EUIvHcPQnG4t37RjOkr1DCmXKBVvJ2drV/Kyla5kL
+	 W2/9S3uNVX9vOZ+LQoGsy2Y5419fvWFIwje4KYJrKupQskkwgGA4k0wwfbbtOFfk/Y7Se
+	 L97QXMJvWTgdCEPyC1a2NO0XXTljj2Vd3gHdSFLFtJ9jgszldXBPFKrhk6GF4ET+G3L9V
+	 S/dBoS8k7P7dzm+qp2HrlDLt2qWaoUCc20w5Lv57xM0HeefWlTdE/e7U4EFCV5195iGMe
+	 4BQcqemfyjbbi+agXqzJx1P7AarPP073Z8lztP8ytJnbB0CYoiUqLmGvk/lXR68YvGA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011327;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=vT0M6zJi8tUlrRq8j7aVochFeK5vb4kGtp0wM+KkTqU=;
+	b=zL4oFBB0e/XDmwBpqTsxU8+bA3GE9Lw5oyeTinEhjkhLYJBdkSboRqeUNuUHo5L0EkXv
+	 F32iMYAh9SS+vxs+nWwjGVqiq9rC+AX9Q4qT177yEWvzPbXiadpbMTNu9/a6bcgDsu1GS
+	 uPEjTQWDBQjE4XBoOdjPRLpgsjF5ELaBwxbE8GtLO+KdtIA4cZvjWNUZ581Cb2VMrr5/k
+	 j/0JKPHzzmJC6FLmKpBMC5JlO2wcgqsxsxIuHc1G6MgOnJOeynZ4xuVrv85YCeegzBdEa
+	 wiATe19YrOu84Nnef8B85kmQCPxRxkTEDcKn4VqVwMHbs1jPKZRWhCBC/SuZlqbTckA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=ijC3ruVU;
+	arc=none smtp.remote-ip=199.89.1.16
+Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85869606A31A
-	for <imx@lists.linux.dev>; Fri, 11 Dec 2026 17:43:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85869606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB4E7606A33F
+	for <imx@lists.linux.dev>; Fri, 11 Dec 2026 17:48:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB4E7606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=mnvHfuue
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WRmB7K0l0J1o3Kii5MaKFz9sHEndo4jesiugP10Gz7y2MM7/QkC0M9uOHwrqkI1CUgsK2B/D05q5nLuQRX8xBZ2VwjcvYKjGpIyGqSUmVFIqvv7XjZKvVgJu0MAEt0djOs3WXKkgnUNsY32h+1tVsdtZlT9A8ay38j+H5WoeqNOhgueG+vPOcH0ZaCZmarg3iUEPhZpzqNWxlQEYXihXXN0zrsi8d3wz/lZyqRxsRgBgaUdl89pKvEPKvncXUYczX9jlAIEWeSV08I/K0XyNHafAkbwfeOFJZnZDrNlnOYADcPNOMrexZXTZkURCGSv2DQ5/q8d1VHjXpiN5OlQRXQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=qu0gElMD9pR6SSr1RhYkVfmWS+37tHSn4xHWuGo73nA=;
- b=GmTLtzhJSfsdGZzLRoGXwp7AuLrLOORY/HSqzevF96djh8o/T0YZKX7p5Uwy+HzigBTratlml8o5DvaXBMBJwwHl1WuDJK70ibYiZRij2AKxeO4ygbvoMeDMY7DDj8CwtCWU9zu1qVEB76eH8pK4FL4rVeSH3DA5//XQmU3EnpnIuc7nNu7KnFqCYe8mI7FEcTzmyvw4v6xT8XOIfRERSwt0pbYTED4aBQED2DoOJF1W0M74SkVKZKAzDp+IUAswv/ZDSL6BWIUySePiNBd2c6Lrvhiws7SEGpqNVGoGCCPyI+0ktaNg9OJdsg3vholOT5Gf4iDS9W7C24QuKmql4w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=qu0gElMD9pR6SSr1RhYkVfmWS+37tHSn4xHWuGo73nA=;
- b=mnvHfuueAm7ZlsWXBZS4Lqkp+WaPAv4f6rU7Wv36aHeXaRxGOxd+BQnkZiRM8+6OuvzWYNp2841X710djAbMlOtiGZ1MZzviO9QZNHzWKmkwRbvdHlT9HrEoinJLArCto8jNVvZTnHnQi1aHDItIrNq8vMV1LPZsgtHW0ZweKJCvY1Kkvyk77AJxGlQqjJcv55DJvPHWmEN2NYpNc+J0xIvj9IICxrhwGvPg20eqP24/UMlU5v1m+JQI49aMYhFHEB+OQ+tSS5+VRRfMVqu8mPLwdXlBxLtPr9+Sy3gWYmN4bcrvUA1qJh2DbqjWjGy9CE11BuZqIODDN5eVGPTIZw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by VI1PR04MB7088.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
- 2026 17:43:47 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 17:43:47 +0000
-Date: Fri, 11 Dec 2026 11:43:37 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Angelo Dureghello <angelo@kernel-space.org>
-Cc: Frank Li <Frank.Li@nxp.com>, Vinod Koul <vkoul@kernel.org>,
-	Frank Li <Frank.Li@kernel.org>, imx@lists.linux.dev,
-	dmaengine@vger.kernel.org
-Subject: Re: [PATCH v2] dmaengine: edma: update email address
-Message-ID: <axw2SbmbiTHwuu5T@SMW015318>
-References: <20261211-master-v2-1-75a3a23e856d@kernel-space.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211-master-v2-1-75a3a23e856d@kernel-space.org>
-X-ClientProxiedBy: PH8P223CA0027.NAMP223.PROD.OUTLOOK.COM
- (2603:10b6:510:2db::22) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=ijC3ruVU
+Received: from localhost (localhost [127.0.0.1])
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jmHB45vGyzlqdrB;
+	Fri, 11 Dec 2026 17:48:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1797011318; x=1799603319; bh=vT0M6zJi8tUlrRq8j7aVochF
+	eK5vb4kGtp0wM+KkTqU=; b=ijC3ruVUscTvig1Sqte3tf1ioOFQ1uUuUYhvtKYN
+	tv+7B2bqA9yacWYRARz1p+8c3AbxEzGJHFKoZYBj379y7r37pl0bXtMM98xjT0Ci
+	Q7dxYFQVLntlOo1Dnrf12/pPuObO/7h5UzLwxCszCdfIH/kggloAHvgMV8ivGZKv
+	kgE0gJIQYFMWirBAoBMGWEZEHVg7Kn8/ZEmYsVUa5jXkcDWUeMIqawxTSDJR9gqD
+	Hq+WPUiMCYL3PZoJbtMmbTUUPK7hypu2dajXMD1VpQmK3SHz075s1Q/2HEGE067S
+	D3hCmU+CO7wQOScGlJyVxbTFA9X4PexNl879EHH0+MApZQ==
+X-Virus-Scanned: by MailRoute
+Received: from 013.lax.mailroute.net ([127.0.0.1])
+ by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id I9Yvov7AzACk; Fri, 11 Dec 2026 17:48:38 +0000 (UTC)
+Received: from [IPV6:2a00:79e0:2ed2:d:84ef:7533:5981:7d5] (unknown [104.135.182.41])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jmH9w2lC8zlgy0Z;
+	Fri, 11 Dec 2026 17:48:36 +0000 (UTC)
+Message-ID: <c53d72a5-9dff-4c65-b83f-a9936ac63883@acm.org>
+Date: Fri, 11 Dec 2026 09:48:35 -0800
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -94,128 +70,53 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI1PR04MB7088:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 5b935f07-8a73-460d-9e05-db84ab726742
-request-id: 406e7e55-bbac-46fe-f49b-08df57ae4edd
-X-MS-Office365-Filtering-Correlation-Id: 406e7e55-bbac-46fe-f49b-08df57ae4edd
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|19092799006|22082099003|18002099003|10067099003|56012099006|261021121427099003|261028144727099003|261021123027099003|261022075727099003|261102123227099003|261022105027099003|261026140227099003|261009223027099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	y+RCKtVLiozW5dQ1BE88lpmiY14EamZ9Zirbebj01OEbZPFYItFam5pzBlVxzXCqP2dZFfkGAgBYghFC8JMx+WZ77+YoMwyISfOMHIt7rtWkTNdjhFlE5bLckg5YSKMMzrST9pBq3VJVaCnXL/844i7+iR5faSx9ilI8Vo5/vN/nsJNdo6PrRcrnoPtlKGOiC0yzfj7eXpUrOuiil3+8NF2W0p9VyiuLbc4IYhTdwqnRcT0NJj2S2JWXS6A8yaEqB+u6+dEV/iMjp0GH7Cb2BB0aukwsfmsZ5K9tzHmTAwdJkjh8wH5KPQEOUT9TadEYB1QvFQ8PqMqMztPBRmWytSvrT4Qy0UUZjwzusundHMPfhk6WaNwJguueiEeICVmNCGpV6lDSToZoDvIWLsCJ6V4mvilPM8ebNQBBMBhglKL9jN1hnCwmWFmpYNBGTabsKW5BqwEMHC8ehmEseFffCZ2eXAsGaV7+hK0ZxCAX+EzHviY65AwHzvlWWsvIFDTD47epAxTgjbqQBRFQiMrvnVJzeqqs8EBD1k+TSl+rcHffYTedVsGQ87FPjbNidOuCxSdDbzn9Ae7mO3eWoikRZvi50FsURHOGr3N65SPS4YWjViiIgZ2tUuJ78Yb7xFIA
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(19092799006)(22082099003)(18002099003)(10067099003)(56012099006)(261021121427099003)(261028144727099003)(261021123027099003)(261022075727099003)(261102123227099003)(261022105027099003)(261026140227099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?hRcOOtPlgSeKrOb9A3myJo6Wamzue2nVxnKeS0WJJpxLGsRpa990DCIm2ajh?=
- =?us-ascii?Q?6qU1zpWyZTBqtTTiKwyNEmd1BySIBp5EnJyYBMRd5F8KEr+IZ6uG7tFDn03L?=
- =?us-ascii?Q?a4tpwBHIKeac2JHl2UD9Mo9KELElBtFaafd6maOPJDV14J90/+twMhxH7Z6Y?=
- =?us-ascii?Q?zOYD0B6c38nC9ZJTgslgBAuWFtdMfc9dSVuoAkkZ77Prxd5MMRUS/tsscxJs?=
- =?us-ascii?Q?5NG1AU4M7lBrN2ddhlCMPJADa4YH2sEKqT0OykV5rkSAMHqM/NP8xuoVHljR?=
- =?us-ascii?Q?FxxwbPkXtx7ZoYSc213vQZpWf0b+4mgkBX90gOe2+1Hqz/+1zV9jghZPul1K?=
- =?us-ascii?Q?hA8H2wJzlENX0YUA5TFCqWiouH1sWJiBkd4y4sAfzNWCmA9Y0tanC5XYw1u2?=
- =?us-ascii?Q?/kt3/Air05RNNkU+bn2Cqs/iB46kZag8uIP/PxxCOZlQmQsoKvNlVOeoHSle?=
- =?us-ascii?Q?HkWe0aHFG/upWfIPpGXRbUYDvjsHlw+03oJCDsKzOu++XqhbCyLe8ThYTQSH?=
- =?us-ascii?Q?xANeYJ7iXuYCTTEXBrtxX7tAfsWF68G8/1Vpn/ycqOV0LtJ3DokXO8Ti7n55?=
- =?us-ascii?Q?C4izvPAQU/61abkT5hEIbdXg5fRsnF0sEgtFjaJpRBRuxoTbCW2E5ZWiZRLm?=
- =?us-ascii?Q?U7cF53J3C3JGQwgklkS7snBwtkBfJFl+oUL/0GWgR3hb1OeRTJXP5CBKHJok?=
- =?us-ascii?Q?492G0s7UulowGngtqa09YnlHTAQMH118GD3iSstGTGzprBdVpOR+BUZLwGru?=
- =?us-ascii?Q?JaJ2LVYgD/PWZwAAAWp+lb6el4laMmXiyKEpkV+I0TDN0pGzFhwuQ+p8jFYo?=
- =?us-ascii?Q?aKT2SiWHh0pbMMmwgGL0rAop4Sy4uCFEcjyaUtQbFYvu92IVf/jG9AsrB1HZ?=
- =?us-ascii?Q?0sqR8caK0LRgPiEoWd40T39Kqkk7evWdAYfG7Opoqa2TZf0UUd/WgFsDCuat?=
- =?us-ascii?Q?rT5nUU9z5GHqot4AqAveYCVDh9/Ui84Gv4SFl9z1K0IINdrSAfCm0i0K9Mpa?=
- =?us-ascii?Q?tP30wWcG7WE6OMzu/9kQq3cSEfWqhSVae4ERlKipItktzmAiqrskmHgh5lS1?=
- =?us-ascii?Q?s3fOHw/B5lEBjhQOjzvSHPJzXkZdvi4yr7cyy1Id7gN0KV0oHH+ulkMkjbNa?=
- =?us-ascii?Q?wv+6YRh1aOX4xrddcEBTcSLL2oURG4U/uxeRN8RBjEHvKjQlg9ow4j63gr7f?=
- =?us-ascii?Q?EfupO9PzuoyIp9/6o97tJphEm14vyj7PjlZZsTp+EtFXwELS46R3binFXoX/?=
- =?us-ascii?Q?sLHY7VmmijePjpTl7/D2Saf+9BuXkoBBmR8PhyjwE5dSS7OaljQ9+yHi3ON+?=
- =?us-ascii?Q?kqP/SodKKCayTMgr7huXlWZb4QJfwvjp//99/PQODrI6Qoir6+ZM5wGbxPfW?=
- =?us-ascii?Q?IE77qtqPU9e1O2yIXTI1D4/68zVvLBZmlPLx7Ltj95y7vay/F7Y68w2SLQxm?=
- =?us-ascii?Q?VwnKG9tji3ZF57LLpFVKS5X6h+y8xOKmNrgjm2N5vBmrsqwHPhloz8tK4uVk?=
- =?us-ascii?Q?nBx+IglReYgolF2MosVnp6jZ5L+g+b+4ZcIlNCNKZmlO1H1/rycwl1GbeB93?=
- =?us-ascii?Q?eFYekgG7abUK80ymnR2B5Qsh1+6duyLOXeiSNsmrXetnrUJ/EcETlOWStBGN?=
- =?us-ascii?Q?MNRlPHPCzh0lMkVBeAQMlSlt2sgD31Bu/BbxGuR7ORyqaTm9hloC/9gQvrgG?=
- =?us-ascii?Q?oEgj8xAU1/gqm1gEs4DAiUSTy7JgbmrSIL3lFL4hOYFXpSaCoq+nXYpDF6VP?=
- =?us-ascii?Q?lLSImucLFLc3bQiHHYjCOwz9/j5dn8hCnUkLw31wDGGRUxP36FHo?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 406e7e55-bbac-46fe-f49b-08df57ae4edd
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 17:43:47.1281
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 5vYzUekh0c+OlkSz1A6jIDdJ5zhhVt88hW3f4mVbl4x6M8sefUQedj2scfakj56FZPeK98ZLg1iWIn3/CLackDjywjGIu9TTqVPrJyu26LtQ/qaXYJkOQPj2GXJOc0vs
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR04MB7088
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v13 02/15] ufs: dwc: Return a negative error if the link
+ is down
+To: Larisa Grigore <larisa.grigore@oss.nxp.com>,
+ Alim Akhtar <alim.akhtar@samsung.com>, Bean Huo <beanhuo@micron.com>,
+ Stanley Jhu <stanleyjhu@google.com>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>,
+ Adrian Hunter <adrian.hunter@intel.com>,
+ Asutosh Das <quic_asutoshd@quicinc.com>, Can Guo <quic_cang@quicinc.com>,
+ Pedro Sousa <pedrom.sousa@synopsys.com>,
+ Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>,
+ Ajay Neeli <ajay.neeli@amd.com>, Manivannan Sadhasivam <mani@kernel.org>,
+ Peter Griffin <peter.griffin@linaro.org>,
+ Krzysztof Kozlowski <krzk@kernel.org>, Peter Wang <peter.wang@mediatek.com>,
+ Chaotian Jing <chaotian.jing@mediatek.com>,
+ Stanley Jhu <chu.stanley@gmail.com>,
+ Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+ Heiko Stuebner <heiko@sntech.de>, Orson Zhai <orsonzhai@gmail.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Chunyan Zhang <zhang.lyra@gmail.com>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ NXP S32 Linux Team <s32@nxp.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
+Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-samsung-soc@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ linux-renesas-soc@vger.kernel.org, linux-rockchip@lists.infradead.org,
+ imx@lists.linux.dev, devicetree@vger.kernel.org, eballetb@redhat.com,
+ Frank Li <Frank.Li@nxp.com>
+References: <20261211-b4-ufs-s32n7-v13-0-9c196a0a00a8@oss.nxp.com>
+ <20261211-b4-ufs-s32n7-v13-2-9c196a0a00a8@oss.nxp.com>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <20261211-b4-ufs-s32n7-v13-2-9c196a0a00a8@oss.nxp.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 11, 2026 at 06:40:58PM +0100, Angelo Dureghello wrote:
-> Company name changed from Sysam to kernelspace (all minor). Updating email
-> address too.
->
-> Signed-off-by: Angelo Dureghello <angelo@kernel-space.org>
-> ---
-
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-
-> Update company name and email in same lines.
-> ---
-> Changes in v2:
-> - Copyright reverted, no relevant code changed.
-> - Link to v1: https://patch.msgid.link/20261211-master-v1-1-b489f1181e50@kernel-space.org
-> ---
->  drivers/dma/fsl-edma-common.c | 2 +-
->  drivers/dma/fsl-edma-common.h | 2 +-
->  drivers/dma/mcf-edma-main.c   | 2 +-
->  3 files changed, 3 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/dma/fsl-edma-common.c b/drivers/dma/fsl-edma-common.c
-> index 513b0f4e5be2..a5565846b5dd 100644
-> --- a/drivers/dma/fsl-edma-common.c
-> +++ b/drivers/dma/fsl-edma-common.c
-> @@ -1,7 +1,7 @@
->  // SPDX-License-Identifier: GPL-2.0+
->  //
->  // Copyright (c) 2013-2014 Freescale Semiconductor, Inc
-> -// Copyright (c) 2017 Sysam, Angelo Dureghello  <angelo@sysam.it>
-> +// Copyright (c) 2017 kernelspace, Angelo Dureghello <angelo@kernel-space.org>
->
->  #include <linux/bitfield.h>
->  #include <linux/cleanup.h>
-> diff --git a/drivers/dma/fsl-edma-common.h b/drivers/dma/fsl-edma-common.h
-> index cbb077e98f55..64ee450bd7a3 100644
-> --- a/drivers/dma/fsl-edma-common.h
-> +++ b/drivers/dma/fsl-edma-common.h
-> @@ -1,7 +1,7 @@
->  /* SPDX-License-Identifier: GPL-2.0+ */
->  /*
->   * Copyright 2013-2014 Freescale Semiconductor, Inc.
-> - * Copyright 2018 Angelo Dureghello <angelo@sysam.it>
-> + * Copyright 2018 Angelo Dureghello <angelo@kernel-space.org>
->   */
->  #ifndef _FSL_EDMA_COMMON_H_
->  #define _FSL_EDMA_COMMON_H_
-> diff --git a/drivers/dma/mcf-edma-main.c b/drivers/dma/mcf-edma-main.c
-> index 77a73cf679e1..3d961cd52132 100644
-> --- a/drivers/dma/mcf-edma-main.c
-> +++ b/drivers/dma/mcf-edma-main.c
-> @@ -1,7 +1,7 @@
->  // SPDX-License-Identifier: GPL-2.0+
->  //
->  // Copyright (c) 2013-2014 Freescale Semiconductor, Inc
-> -// Copyright (c) 2017 Sysam, Angelo Dureghello  <angelo@sysam.it>
-> +// Copyright (c) 2017 kernelspace, Angelo Dureghello  <angelo@kernel-space.org>
->
->  #include <linux/module.h>
->  #include <linux/interrupt.h>
->
-> ---
-> base-commit: c283b6cbdd9cc1c8e658d629297abf7a8a309273
-> change-id: 20261211-master-d2cde3996407
->
-> Best regards,
-> --
-> Angelo Dureghello <angelo@kernel-space.org>
->
+On 12/11/26 1:41 AM, Larisa Grigore wrote:
+> ufshcd_dwc_link_is_up() returns 1 when the UniPro link is not up, and it
+> ignores the return value of ufshcd_dme_get(), so a failed read of
+> VS_POWERSTATE is also reported as "link down" with the value 1.
+> 
+> A subsequent patch exports this helper for use by other DWC glue
+> drivers. Before doing so, make it follow the usual kernel convention:
+> return -ENOLINK when the link is down, and report a failed
+> ufshcd_dme_get() as a negative errno instead of its positive UIC result.
+> Declare dme_result as u32 to match the ufshcd_dme_get() parameter type.
+Reviewed-by: Bart Van Assche <bvanassche@acm.org>
