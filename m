@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.86.107.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796994510;
-	b=Q5clfkHZfaRKg94mMC1XvokZbgAsRiQv95seoCjz54QPZ238YyQbPmeZYUhNq2eLL4TY
-	 EXG8GwDSGLiI0do4jtJUoarkHd3bSKtEuulohadaebr1maS6lkGe8mu+zoo0F3rBTlXMI
-	 Zlaag2Tntdaq8gKeErJrhwcG1uRWu20K5osfNRpZL1idTTwPe7RGLdzknqOU/JDk+HKFP
-	 N2Aowx2LUGDE/5Y9yvMpR/Lql8AYkl+JyFF/XWOz6JGDcIL4FkJYRYjLQbwSbjsMbZhPz
-	 3rYewRm5aJ7xIMUq+Rd+gfSd4Yrm8/WI0wyOJgFqoGoMYjwZdrLbIwu+uFdHsU4kZpw==
+	t=1796995387;
+	b=sT3eRfha06cpMhdlLMLiB9MC2ua74xkPryMhBrxKtOO7Q4XG14PBdOyqNZu3J1tQjpe7
+	 t9P14/3Mx8ybNO/lBRCcChcR0J/P7x+z00PSzUAEvyheXneZe8OO7CNPV1gcU1hYWkneM
+	 72sVC9ntDfnaA8yC4K5R2o/BfUjIuAjcE5QN3WqIz6ZZgZwEV8W9eSXbPPhaidvDnEdlz
+	 8lHrn8xoFIxf5iLt1auNrEnyUvARh8myb+9/2BQkbksDn8i+QWKzussOGhVAGt0qtlLRW
+	 6lItV8DZcSYjEYdgebEwv8c8tLot8cNz9wcjvN9WpEI0YReahDGkYFkwyciU4cNjNlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796994510;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer;
-	bh=EGDXwiyIlIBgOBy+n+To9MS4SLw83pg4zSkuIhFUQZ0=;
-	b=E6esiYI0tx+gyFsIoKhe6CzJZp9YyKgqkPbil+llkWuGSiCSK1yfuG9v4ptQISdCLkrT
-	 8XvZiCuianFfyDjnONJtcmaevU5UbQvFmPou6REqKByr/k2n5SzuNkGA7hOy8HNjAWNQb
-	 sKz0xCa9OEUls0WbPyN4087JFZ8/9d0BUvZj4xIHdqKrxqEwOJGbzqi2PstarR47V0gbZ
-	 rjS+5ZXZiiwgGcg8arJXgexLSCIxAZMUfdnVgPbC8rNhPTqPANbCaZ2xne/ilCv7/iyZ1
-	 gRC/18Gab+ed0a+GcaLbX4WJ3hy+cPjvvQPRTf7XhRftr5D1KI7Llhlr+EtvCBIokoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796995387;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Pw6JnflO25/kUOKJo7TIUcMMxlMCPwMlxtjHgXprCoo=;
+	b=KRs6FG1tD2vKuWemYS9tLbkF1FY+4iyao7UlCMaNSUXS+xWEW2cgXHQ/y1Ju12DEYzkD
+	 eZpvmtxr8fABvFRIVIyrD9Rd/xoF1aJ/eA44F1gnYHzQ0l2sYjMYyf5LpcK8daxqTo1Kp
+	 kRJzyc6G/rKj696C8bMOrirr78eIxjkdOQzkto8nYUW3kx0Xyl8xuBkTCdLlW6Mb9Gc4n
+	 RMC9VLfxeAM3Q0GNmBRBBLsl2+qL1r2VOyZWg9aXYKVouhKpK38Rqnoch9UPJ/RWJGqqm
+	 p9QE4mFoByNXzRP8qI7FDTsKfbjqZKOjPUGqQQdy/uPUuMFVfT1BgmwZu+QuygeYLew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rendec.net;
-	spf=pass smtp.mailfrom=rendec.net;
-	dkim=pass header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=0U1H9bjR;
-	arc=none smtp.remote-ip=80.86.107.70
-Received: from mail.mindbit.ro (xs1.mindbit.ro [80.86.107.70])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c0sLHFaU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E95D0606A325
-	for <imx@lists.linux.dev>; Fri, 11 Dec 2026 13:08:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E95D0606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=rendec.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rendec.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3299606A31A;
+	Fri, 11 Dec 2026 13:23:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=0U1H9bjR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=rendec.net;
-	s=default; t=1796994507;
-	bh=JxLmIPCsZTadHP9Y+T1mlL6w+bpNkvVah0XrDu3X+HE=;
-	h=From:Date:Subject:To:Cc:From;
-	b=0U1H9bjRNXZ/HVNEiSMLTAVbti/QR3i1SKFRKKg6QK1vrkVTEykkXifQrM2cX4mH1
-	 kWSxtLDNnhfwzKrMoxKS3mKJe5h+ncihak1G5lpGum+ixX9LfmzvULmaOrV4B9+ybE
-	 dHryf6ynn0ZsoemnbZdDiLS39vX+ytYQ9rA4kUaZtrfNNNJ9vhZ9VMf42YksmX4u0o
-	 m3f9nd4ZsXkoHjOF8ZqL0nhGzWaQUTDf+MU2iGjIUWNEZv7sQFktJYXL+51uSr1klZ
-	 rAJXKGhgNcKx6djImh8s1b5D+oKggkJZ6wVqun7j/OZel81jgoKk3Rb8PVukgF09hS
-	 b/HXg7dqaakgg==
-Received: from dog.kanata.rendec.net (pool-174-112-193-187.cpe.net.cable.rogers.com [174.112.193.187])
-	by mail.mindbit.ro (Postfix) with ESMTPSA id 6381D1C01E4;
-	Fri, 11 Dec 2026 15:08:26 +0200 (EET)
-From: Radu Rendec <radu@rendec.net>
-Date: Fri, 11 Dec 2026 08:08:11 -0500
-Subject: [PATCH RFC] arm64: dts: imx8mp-evk: Fix pcie0 initialization on
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c0sLHFaU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57DB91F0092B;
+	Fri, 11 Dec 2026 13:23:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796995387;
+	bh=Pw6JnflO25/kUOKJo7TIUcMMxlMCPwMlxtjHgXprCoo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=c0sLHFaUMkw2w2YSOI4TRagemKiEpW6MnKEE3n8+b5CXkWPOPPZNWoOWVikZiZqGi
+	 ApkDUZpEOpS6M+o/g8jr8v+yy/OG+i4L7oP/kjwNzj4QWc+W+M/5dGNJ/udc08YMg0
+	 Z7hSY5TtEMQRj9BPpAFiTaBC8kLMSF04q1NOE2kxnkmBMvHJ7Rkowe48dK2H6RnUEc
+	 n4KS3Ao6nPu3ijuVhD7HoCiWCl6VbCmhvJaR+yPTscRlQDmGf1SF/J4RTL7N3PQDLi
+	 j5ZBVUQCuiZpIIhes5vBNYS4HGehHJl3kbTbbCozMPfxT0IFwq7jGcsiQLgeINmNod
+	 Rb+fqjkYei1Lw==
+Message-ID: <sashiko-outbox-263497@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC] arm64: dts: imx8mp-evk: Fix pcie0 initialization on
  newer kernels
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Radu Rendec" <radu@rendec.net>
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261211-imx8mp-evk-pcie-gpio-v1-1-f603e8a2d6c6@rendec.net>
+References: <20261211-imx8mp-evk-pcie-gpio-v1-1-f603e8a2d6c6@rendec.net>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -59,81 +60,92 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-imx8mp-evk-pcie-gpio-v1-1-f603e8a2d6c6@rendec.net>
-X-B4-Tracking: v=1; b=H4sIALr1G2sC/x3MPQqAMAxA4atIZgOmg3+r4AFcxUHbVIOopQUpi
- He3OH7Dew8E9sIB2uwBz7cEuc4EyjPQ23yujGKSQRWqJEWEcsT6cMj3jk4L4+rkwrLiZSHbKNN
- YSKnzbCX+2xGGvoPpfT8hiK2iawAAAA==
-X-Change-ID: 20261211-imx8mp-evk-pcie-gpio-67ebb1f92d9f
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, Radu Rendec <radu@rendec.net>
-X-Mailer: b4 0.14.2
+Date: Fri, 11 Dec 2026 13:23:05 +0000
 
-Commit 396fbe9a028d ("arm64: dts: imx8mp: Add Root Port node and PERST
-property") added a root port node, including the "reset-gpios" node,
-which is now present in both the pcie0 node and its nested root port
-node.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] arm64: dts: imx8mp-evk: removing pcie0 reset-gpio breaks
+  old-kernel DT ABI
+- [Low] arm64: dts: imx8mp-evk: missing Fixes trailer and inaccurate
+  property name
+--
 
-With more recent changes to the GPIO core, the pcie0 initialization
-fails. Because the same GPIO pin is referenced by two different nodes,
-the GPIO core assumes GPIOD_FLAG_SHARED and takes a different path,
-which fails with -517. The error is propagated through the return path
-of the whole initialization stack, making the pcie0 initialization fail
-too. For the record, this is the (failing) call stack:
-  gpiod_find_and_request
-  devm_fwnode_gpiod_get_index
-  devm_fwnode_gpiod_get
-  pci_host_common_parse_perst
-  pci_host_common_parse_port
-  pci_host_common_parse_ports
-  imx_pcie_host_init
-  dw_pcie_host_init
-  imx_pcie_probe
+commit 04211e9ae227c85e7cc320ecec0d12742779e0bf
+Author: Radu Rendec <radu@rendec.net>
 
-Remove the legacy "reset-gpios" node immediately under the pcie0 node.
-This breaks compatibility with older kernels.
+> arm64: dts: imx8mp-evk: Fix pcie0 initialization on newer kernels
+>
+> Commit 396fbe9a028d ("arm64: dts: imx8mp: Add Root Port node and PERST
+> property") added a root port node, including the "reset-gpios" node,
+> which is now present in both the pcie0 node and its nested root port
+> node.
+>
+> With more recent changes to the GPIO core, the pcie0 initialization
+> fails. Because the same GPIO pin is referenced by two different nodes,
+> the GPIO core assumes GPIOD_FLAG_SHARED and takes a different path,
+> which fails with -517. The error is propagated through the return path
+> of the whole initialization stack, making the pcie0 initialization fail
+> too. For the record, this is the (failing) call stack:
+>   gpiod_find_and_request
+>   devm_fwnode_gpiod_get_index
+>   devm_fwnode_gpiod_get
+>   pci_host_common_parse_perst
+>   pci_host_common_parse_port
+>   pci_host_common_parse_ports
+>   imx_pcie_host_init
+>   dw_pcie_host_init
+>   imx_pcie_probe
+>
+> Remove the legacy "reset-gpios" node immediately under the pcie0 node.
+> This breaks compatibility with older kernels.
+>
+> Signed-off-by: Radu Rendec <radu@rendec.net>
 
-Signed-off-by: Radu Rendec <radu@rendec.net>
----
-I'm sending this as a RFC because I'm not convinced it's the right way
-to fix the issue. Clearly the "reset-gpio" was kept in its original
-place to preserve compatibility with older kernels, which is now broken
-by the fix. But I don't have a better idea.
+[Severity: Low]
+This fixes a duplicate GPIO reference introduced by commit 396fbe9a028d
+("arm64: dts: imx8mp: Add Root Port node and PERST property").  Should
+this include:
 
-One thing that comes to mind is that perhaps the GPIO core should not
-set GPIOD_FLAG_SHARED if the same pin is referenced by two nodes where
-one is a descendant of the other. But that sounds more like a hack and
-it can easily create confusion and/or problems when that scenario is
-intentional and the GPIO pin really is used by both nodes.
----
- arch/arm64/boot/dts/freescale/imx8mp-evk.dts | 2 --
- 1 file changed, 2 deletions(-)
+  Fixes: 396fbe9a028d ("arm64: dts: imx8mp: Add Root Port node and PERST pr=
+operty")
 
-diff --git a/arch/arm64/boot/dts/freescale/imx8mp-evk.dts b/arch/arm64/boot/dts/freescale/imx8mp-evk.dts
-index 7bdd641292fb61d11acd488837c387c7d97a7b7e..8986a0e2d727089b4989e4985e187d7a2406f5fa 100644
---- a/arch/arm64/boot/dts/freescale/imx8mp-evk.dts
-+++ b/arch/arm64/boot/dts/freescale/imx8mp-evk.dts
-@@ -819,8 +819,6 @@ &pcie_phy {
- &pcie0 {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&pinctrl_pcie0>;
--	/* This property is deprecated, use reset-gpios from the Root Port node. */
--	reset-gpio = <&gpio2 7 GPIO_ACTIVE_LOW>;
- 	/* This property is deprecated, use power supply from the Root Port node. */
- 	vpcie-supply = <&reg_pcie0>;
- 	vpcie3v3aux-supply = <&reg_pcie0>;
+Also, the commit message refers to a "reset-gpios" node under pcie0,
+whereas the diff removes the singular reset-gpio property (the plural
+reset-gpios property is under pcie0_port0).
 
----
-base-commit: 17e6e84b2d0a9fe8d44fb3bf491cfea0729ebc19
-change-id: 20261211-imx8mp-evk-pcie-gpio-67ebb1f92d9f
+> diff --git a/arch/arm64/boot/dts/freescale/imx8mp-evk.dts b/arch/arm64/bo=
+ot/dts/freescale/imx8mp-evk.dts
+> index 7bdd641292fb6..8986a0e2d7270 100644
+> --- a/arch/arm64/boot/dts/freescale/imx8mp-evk.dts
+> +++ b/arch/arm64/boot/dts/freescale/imx8mp-evk.dts
+> @@ -819,8 +819,6 @@ &pcie_phy {
+>  &pcie0 {
+>  	pinctrl-names =3D "default";
+>  	pinctrl-0 =3D <&pinctrl_pcie0>;
+> -	/* This property is deprecated, use reset-gpios from the Root Port node=
+. */
+> -	reset-gpio =3D <&gpio2 7 GPIO_ACTIVE_LOW>;
+>  	/* This property is deprecated, use power supply from the Root Port nod=
+e. */
+>  	vpcie-supply =3D <&reg_pcie0>;
+>  	vpcie3v3aux-supply =3D <&reg_pcie0>;
 
-Best regards,
--- 
-Radu Rendec <radu@rendec.net>
+[Severity: Medium]
+Does removing reset-gpio from &pcie0 break PCIe initialization when
+booting this DTB on kernels older than commit 250eea5c06f5 ("PCI: imx6:
+Parse 'reset-gpios' in Root Port nodes")?  Those kernels only look up
+the reset GPIO on &pcie0 and ignore &pcie0_port0.
 
+The -517 error is -EPROBE_DEFER from gpio_desc_table_match() when
+gpio_device_find_by_label() cannot find the shared-GPIO proxy chip.  On
+arm64, CONFIG_GPIO_SHARED is always y so gpiochip_setup_shared() routes
+the pin to the proxy, while CONFIG_GPIO_SHARED_PROXY defaults to m.
+
+Because CONFIG_PCI_IMX6_HOST is built-in in arm64 defconfig, the proxy
+driver is not registered when pcie0 probes.  Addressing the shared-GPIO
+proxy Kconfig or gpiolib handling avoids breaking old-kernel DT ABI
+compatibility on this board.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-imx8mp-evk=
+-pcie-gpio-v1-1-f603e8a2d6c6@rendec.net?part=3D1
