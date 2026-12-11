@@ -1,95 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.56
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797000701;
-	b=WGFYLfbxWayFqARttiCB+ACbsgnBxfKX+VWjRoyFmSqFcvpJjBl/AtIQgSH9vXXLsXZo
-	 BiiMCft04Fxizyg9v7xVswdRxgAf2Zzd9zzioaWCREmbPjSY/E48JPW/+CDX/wPCEGmFj
-	 fbQyfyf9GINCIEVHfrB+e1q1DaXxMPlL6YQrorKj8XavahBcBkIKwuaZRI5Pqfiu3bKhp
-	 /TkN/3fbaKyLpWXOCqD2AInFS+zJb0kJLRLsh3LOwaTOjuBLWaovgyEDrhBvPryOPN/lR
-	 /SViVNVWyGtlwAANhJEn1TZ4mAwf5OoLPim/aSKd2RVbasXQZsU7rP0VgeaBwyvDirg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000701;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=dR3gS4LzQ9G4O0hViVW0qhznaUdvG5cCgDtIDSf8neY=;
-	b=k20Nn9XEHfwEX+R6j/Vn8wyhpfr3cPoM43E5hxFDXmu3dKaMcG6JnC/ew2EA3QzCVfnq
-	 coOLYtEbwdE5gqKzLWTH8CAdt6M8zq9O74lENGNPDDEru1yvh4kIfN3SjfqpLVJxD7CvZ
-	 5pFkIMUsOriBD+G11kZYCadmrCVhjDPGSsDfdORCqCKhX2oAg/TTnr1wglOG8wLTBTCjE
-	 6WY7v2JO08s2OPR5kvGeIWjJAyvf+wF0dJCoOPuINLvecsdD+mxd4L25Zi3xWoUN3eUCP
-	 WUxHZk56NYHAizvo/GA3C7VV6GKJQLSyp13Vs1kWI/LrCpylfoXsLc95Dp4KEB9KOhQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=aDAVZOeZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.56
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011056.outbound.protection.outlook.com [52.101.65.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797002326;
+	b=d1PU+/DXKVrUTnK1xpe3KCoOCeG0pHI1gozd3MEL1dRBUMAcu2f1he43Oivx57PDtb8k
+	 nEQli7GNr2D/zynxFNBg4FZSIALPC/3H91lHy8K8/B5u7zh0CPkGKgYJEynYuZFht0fzZ
+	 yuCScSlmDc4+tmfT0Ti/CJJjGDd/Lh3jfFh6Ml8V2Wcs/szIu9/WzmJDo41Xe4wid3+H/
+	 D/V8MBy4+fkzOe+UCRt9I0el364eDy9Cpa0v6KljI9N4Gjll9PMZ0GWlSUTLWkrfFYG1k
+	 eVl3eRstGGk6mZVvr8piw7ks532tbmHhoG9lnLqBK19mJtExLWGaaQICgC/6nGhAPYg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002326;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=aBwMlW/F7TmnTFlVXG9FEW4xHPV77zIhCBh6J6wW/qU=;
+	b=5OqS75JetNTM6GNanBLvsyDq6bWSX4TPnB+XdHatuvCqtVO5mJniDokY2uN5kXmo+QHx
+	 +vVPfJs9B03/sNaTOl0nsMj61bwuXdDYZ2rLqUO7QwNxsTX6QYEXmQ34ZbWswOh/CKcHi
+	 FubTY5u52YkaZuOky8TR4yCnSgofZrqQizWrAZfMezCExWBOchLAxI0et2BZ/LIWuEcao
+	 WxsOhn5OMCiXiIApIKbPPV7IQlSGLXVoyPsT1FB++/A4XYxGntImENrVPCYl47RLnxYyf
+	 jvs2pu5vQM3bCngDAv5kKJFc3nn1/Q11TQpNq6y6glK5ijGwWm02OBteVIcz9tbLHtw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g8U9+y7B;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97934606A325
-	for <imx@lists.linux.dev>; Fri, 11 Dec 2026 14:51:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97934606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3A98606A31D
+	for <imx@lists.linux.dev>; Fri, 11 Dec 2026 15:18:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3A98606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=aDAVZOeZ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=f50T8hLEXdGA4Qk/9C2JFAtNrLSa1ZE3V7NkvpBnOJ8VJDnvye+N11UkoLDeQqbHGGC5XJXeMelPAp3SMFbstZokiSZ2BjOZBSN3bJ9AXy5Zaq1Dj37fJx8fB6LnCNBpcIOUifLtci8WjKEHOwacdDyfVcv7WUw2t9MtpK0izDTjkD0Jqk31ITyCk1dUpHitUjazyhJ7zae/nqrThVA52IjDRyPA/0Csz0zDdDXYfoW/7HNJgPPmTbExvpSvDsrHa+A0vG0oRFCXFDz0ABKMnnpeT23voWAeL7MWHeD3AG/97F+EKlGTcU9VVP1oNx1UU7uLN4Lo2Zey0TtmQk6W9A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=dR3gS4LzQ9G4O0hViVW0qhznaUdvG5cCgDtIDSf8neY=;
- b=jj6T9CBj++wufWLcR8uQUEl+yGGEVfARU6+fR3Kyl/pBV0qEKTI7ydongf4S/5zLreBJ3skb0NPKz5rYHCP6dQVCyLhyTvAqjKH6k+awM3npFqbF943b8/vgPdZIQFXa2N3QlmglMhNaiGjRBuqcZ4s1UlXBFadg3vXMFY1xLgZncrKnOa4JXRyvLvQ0H0rOb2WTNM+/16+2nF8ACoLS+nmUksStLjqlK0h4AshXVpL6WxiXstEE9cDVbrw6ZMd5hOMwV62BT10vUv6tKj3mE3K92EFW76JqKnpW9NgDg6AaYrMFRt9jJ/kN8iFVSdAGO/m9KATHlRhXTHN9W+25vA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=dR3gS4LzQ9G4O0hViVW0qhznaUdvG5cCgDtIDSf8neY=;
- b=aDAVZOeZkNTZUO4YTLNNG/G8SXLyA/iIykJMJd9YvChJ5F2xBrMT99rS3lmd8/DwZWchBtdl+VVxgeOHjU+Vs8qNPgM1QR6JO6FrtF3irDsmpeCSGlvx1B+zYSybNiFsyK0JpKuD74g0a/t8Hy48NSkA4vl76EysJcxFerNwUPSLR565IxT/2l1NFVZNdJv8c6HnFHrsw9d4bp8WNNW2pZ1497K/PlDp08i7SB9ae1StoRse0OIa69OxZMiHG5m0YPKyuys95GBHJ9oRdyzfbDCgqWlzzdwc8zPuAj77teFZg7X87gschMSTqBF7/5Oe4kRdfVaekwWwCZ1YcxIh5g==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by DBBPR04MB7740.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
- 2026 14:51:37 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 14:51:37 +0000
-Date: Fri, 11 Dec 2026 08:51:26 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: Mirela Rabulea <mirela.rabulea@nxp.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, imx@lists.linux.dev,
-	linux-media@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] media: imx-jpeg: free the IRQ before releasing m2m_dev
-Message-ID: <axwN7lMS5LpxJk0d@SMW015318>
-References: <20261211090753.2073660-1-haojiang@stu.pku.edu.cn>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211090753.2073660-1-haojiang@stu.pku.edu.cn>
-X-ClientProxiedBy: PH0PR13CA0002.namprd13.prod.outlook.com
- (2603:10b6:510:343::25) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g8U9+y7B
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38747f42472so1512889eec.0
+        for <imx@lists.linux.dev>; Fri, 11 Dec 2026 07:18:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797002325; x=1797607125; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aBwMlW/F7TmnTFlVXG9FEW4xHPV77zIhCBh6J6wW/qU=;
+        b=g8U9+y7Bx9YxQMfuRHobkKl0hOAVxe4B86EgjMiPhKVm8/EL4xEGrr5tcna42k1MqT
+         IAS2uJyN/xdB+sJlYa/IjOgSHGclBcc30YkuvAY3SQXPpb6VvL/Cm3YglMFQxaKubfqw
+         +lSPUURNaEZCgP4V1O/ZTQ2outM7plJrr+NewxUVhNyaZwafXYPkAf9nW8qzelfFwIOh
+         nVqoy3CDfJHJsYcU0XMjjcFLVFcphJsQQRamliVegZkVQLuGW2I26z0/CxLjlta7P9N6
+         fleRDoNf9sBpJNStDqvZinfL+Og/VL8niKQpDsfodDyHm1/FRkpGyOUYCwmXv3kJG7jg
+         39Fg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797002325; x=1797607125;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aBwMlW/F7TmnTFlVXG9FEW4xHPV77zIhCBh6J6wW/qU=;
+        b=keq3lJz7Z/8ScLX17156TodYnhIp9tR1V1jkNEu7rNZotHcscru/Y31s3OBYji4VO4
+         /cUZyzCEHnP00tk/hVrNne3Lx3cKpm8VTRw65h7MXBaPBC+dX7PcqRhE5hcM/IKDsGY6
+         MoHjseuCss4KYZSuLwgmOCLXUaorYcqamqR37nAd0COiuUkVO5IhsG68vMbF3s9j+a2c
+         f0rr/F3XuP+AzorrZUUCSiKMz2/fkDv4LMlanyHwFy93x1YMu6mhaxJYRL597F11YN+Y
+         5zY3vOl6UBChOLF/SpIzDDFLjoU7eFKCRtcqE9fbUtMLxBjb1fsJzvbPMzOVX1ogrhNr
+         S8Aw==
+X-Forwarded-Encrypted: i=1; AL+hErFEhvr4aER3r2r2aTrPSsxQuMigaSVzScf4TvXv9T18ydL8fQkrFWXpdjPW4X+jvfzqcDY=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHGVlExS6bMi7Zk3l9ak+ex/bOHWhHQ9yFWhYxg6OmY/HY2FygA
+	fCdgePyCrTRwV5ShGvBuLiXiss+KbU1mLveXkAGxQ0pjXfpbylWTPiAS
+X-Gm-Gg: AZFdTZdKcGMe1JrFV7ZW3KcUv9kKaG5ae4xPYTCHjWlI+F3tKP/e0JI5wcFR67w227s
+	IsfMDXQYV88T3+L360yHnR9GHbJxKq1y2B0GicI/t6X+RSWN2nzxOsYbqBObM9qMQvCA50iJW9S
+	bja5S6BBM//8Cif24qELEwYtoltVkUNjv1zXQSq+pEtnKty/F94CyPUAvIN7YHu4X/A0rQD2XUq
+	Z1wkXdBLkDtY87C2UPrkty7mjMi3+x7uInGgsMmiNRCnRELMqxauLzmDILELXmtTp7kVxfcx2k+
+	nryKygCScvpJYpNzTZ7ZepGAiD3PGnrnkftgmd8olqou8T4jOVnLl2rY0G0BVfvCINPj3ciElt1
+	iIcFC66Nr1606wkC3I2yCyxYHBisj6nxs1zUl8OhqQbj5/dRbi7qZlztAMxV69SOHgwfF5Q9pdW
+	rX0DPz0dSRmvhs4pZZK1M68scLJNb37BcyZv0YBZHKvgljx7DJmbvjiZnvcc9N/Ucl8sGNbUaPT
+	TAYAmXSipw4v9Gj9Eu1CGlirXQoBz77szzUdwU/SdeMsRO2Wk/3Z18uCKsnQnrvhtFs6iV/BGnc
+	MYlMBctFH1kcXrTDzftMsmChXtVSShrutQZ2VXgtW9dzoKYLC/+wOg49hUvHmKYochp3oa+IaVP
+	iFZs4oa7SRXC75lt9EbuGff4=
+X-Received: by 2002:a05:7300:6c84:b0:387:db0:ed7d with SMTP id 5a478bee46e88-389e361240amr2882195eec.15.1797002324912;
+        Fri, 11 Dec 2026 07:18:44 -0800 (PST)
+Received: from fabio-X870-EAGLE-WIFI7.tail2bb604.ts.net ([2804:1b3:a800:cdd0:dd60:6cdf:dbc4:2f17])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e77f1dd7sm6483332eec.28.2026.12.11.07.18.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 07:18:44 -0800 (PST)
+From: Fabio Estevam <festevam@gmail.com>
+To: Frank.Li@nxp.com
+Cc: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	stefano.r@variscite.com,
+	Fabio Estevam <festevam@gmail.com>
+Subject: [PATCH] ARM: dts: imx6ul-var-som: Encode Micrel RMII clock select as <1>
+Date: Fri, 11 Dec 2026 12:18:31 -0300
+Message-ID: <20261211151831.898287-1-festevam@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -99,147 +101,57 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DBBPR04MB7740:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 29c9ffa7-3e32-442f-9b4b-5eda8864d8ea
-request-id: 5b7fb395-b108-4b08-ad6c-08df579641a5
-X-MS-Office365-Filtering-Correlation-Id: 5b7fb395-b108-4b08-ad6c-08df579641a5
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|19092799006|366016|1800799024|376014|7416014|11063799006|56012099006|18002099003|261021123027099003|10067099003|261022075727099003|261026140227099003|261028144727099003|261009223027099003|261021121427099003|261102123227099003|261026121527099003|261022105027099003|22082099003;
-X-Microsoft-Antispam-Message-Info:
-	+B9KZWYFyWMhYIH8iXtlviF474pTaefsYsU7hKUduJpUKANtVaOux/Ylf8x2OxOwk8wncoYhwauk5WrpZ6yX8oPtiZwkO5aFaPKt6kFuR/uiYCdDU6HV9Au4eD4UlHdYZxtQNW0L8pKpdOIijHyQrSGpdVJ4WfqP2YwK/eT1YKp8wEP2pRtHlVr09paEyD5egZIaWcVNm1Kax0OeMJyD8viEQGFKt1BxkGa2XQLSwz2O2IGG2h3el1aASfZaAEjvT6KC2u3/h5auzP//VHnR80MBYsSHSmi7jvHSq9f+YKsYfsGDvLwsjtpdAVtWhCLGZ6zX+aKmDitMkG02IqXnR63us23VfrxaCzu8+qJD3RKkLT6yhtbkRcUd8TeciF5GdUKXdpdVsTIxjTsOyfLCr03IXlv9pQmxsEQ0HDKDBXGFau6E9s+ADbrcvozd2K9Md5VOrab88ndkWLK0DXxV2VpCpJDjddzDcECt3tnap2DdahXcPG5gWmyFPvr2LS8ogY9OYycGkMSoDQTK6SzGwrigQwlpO8ym6x7PVcmdD3ydFwFSESyxNtq2sZTetkh565SVmVA7ghVd0Ahy5yc2f+ly+FVDZK3axlxx4X66cWuMTqbhA8ZwMm6uRdQF7nDzcy/Bp5WcwgKarxf38EIwp7P6Q18l5wPFa7ukcxv3Op8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(19092799006)(366016)(1800799024)(376014)(7416014)(11063799006)(56012099006)(18002099003)(261021123027099003)(10067099003)(261022075727099003)(261026140227099003)(261028144727099003)(261009223027099003)(261021121427099003)(261102123227099003)(261026121527099003)(261022105027099003)(22082099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?czvdyBXgl2CELKtsrDLS+5r02VhS0BDLalu3BJqVdFFwKymxve5+RSSe03yC?=
- =?us-ascii?Q?USo0/b8lzhsaLe8xiIKGhJf6WKG0M2Hf6i3E7MH8Iiv0j+Sq2jYrj8LBCV2+?=
- =?us-ascii?Q?fXaALIyVPSlvTZSnYYYt+nVIkbDlYF5jsMy2JFVATb6Lp45GGNEzcnW9+q1+?=
- =?us-ascii?Q?SWi9+8sxwUrSrIueot7N2td3bOWROI51Cv/V/nWCLhS4NJ95JUMJ6qWRZjD9?=
- =?us-ascii?Q?/MywFn4bQHaKsnBN7ZC/LUZrBZu3jzGFBp1Wpjv7CvEw4AoTVxv/17oDZULX?=
- =?us-ascii?Q?Iu7DbKDk9gKqWKFfnf0PIT3Jdt8f0bxuJ64CoPH2mHxp6bFIPPrjlEVToqgY?=
- =?us-ascii?Q?0LHk0i1ViceJPKspdqtp+eYQwCgxWZbjag2hQXfUdAYr/my9KoCOKNOok7kG?=
- =?us-ascii?Q?wf6eA0FOISCncGJVi48rPHLfX4wIRSzKb59mQ6MmyFAljUIb3az8SW2upIAl?=
- =?us-ascii?Q?cZTZxmxzNNyYT9BLFUnua/vqxDkqXliebhqamjGLpc0MmkHLt6YLVGyfTYyI?=
- =?us-ascii?Q?UqmKLmcYYFl3489RNpRmBobIZaOQ2oYHLHh4W/vKNO+JcT49nc3weCyksyu1?=
- =?us-ascii?Q?XIPm1qCUFwPECZ4Eiv55em7P7WEpQAFaeJytO4WYY27aoTvppyKhRP3mknfA?=
- =?us-ascii?Q?opDplJhUAxvWDRES30rz8vtKIqnTTbARHZbNWgbNzvTdDqCbI5ZiyblNssnM?=
- =?us-ascii?Q?5vKjeTG1K720JXbVVgTWRJGojRy1SWiMIcE2HoIJemY4htWW2bN0qP5FdOje?=
- =?us-ascii?Q?u+wSN2uxPcbPPZyzd2dqxvacAnfxrq4ThdOF0ANVmBqwja8Ek3Biv21HDz7B?=
- =?us-ascii?Q?y0kVibQ3Dk1OMnbPYfHKABHRrQEmuA/Jte2XnyuJljLML/x/cjukpH/Chrca?=
- =?us-ascii?Q?DjxpzmikiONSi9URxttCLVOC8K4FQ1K8IAKFkzmb0l7jR+gVDZI7DLOxRCqM?=
- =?us-ascii?Q?cmi069T4BoxxENdgjuFZIj4lm5KGzEE3UB776xOXbgksnxlVF0vctFzPYErH?=
- =?us-ascii?Q?XwYm4kOa6R/ufhyoNcEbYuMDpE4wIeY5FRfXnwi5KosMLRtVJ4q1/DqPF4gH?=
- =?us-ascii?Q?TsMJiGkjpyTAsQG6d33zgQ+eQuhGOwuxG7bedKcdn5ppT1q3zkq3n9dKXSak?=
- =?us-ascii?Q?85RofvBDeo1SFi2cZkfAh0bcZ4sLtkk/qPNuCkWl7j5uLyM8BMvx5DuEGIKs?=
- =?us-ascii?Q?csvLHP/AQXVE+u/006YOO/QlRIV+2esvqqQkF2aW3qUQsjbkICNU/kM1g7Cu?=
- =?us-ascii?Q?GVyKTd+3oB46+eOq349jzILTo1/xTrhf15V1pRZC4tO8UnK9xXwEUx6HW9ow?=
- =?us-ascii?Q?9xeOUde3P7W3IRiakHGniuoI0RkgOQzoTP05eIZ1DZKVTOyGKi7NgCGp7jA/?=
- =?us-ascii?Q?S4KgBFYRIRO8G6zK3ykqYEPO4Tue8HZCDZfFrxYVSmcakSNFIJo7SkMhwQ2D?=
- =?us-ascii?Q?pjauB5kOXGPb0+fuNJmVxWdyD89fM77+dBLi3jDUivfn+N6DJnWBbMyVk9SY?=
- =?us-ascii?Q?ZT1+en22knkPHLe0AUm2qBNaDzmczXjA7oa6JrylPW+xNbQJJcAY3sgWb6Q4?=
- =?us-ascii?Q?neYLCKQq5Ubgf6JadgafmInJ70IT2JPoLMRbvzsBofF2xUqY93egMPNwIGMA?=
- =?us-ascii?Q?MJEGFeqaj/26PZCGgGuV5v6Dzj7qd2Yzz+Z46pkMb1yAhPRlNmpGbEjPpJZu?=
- =?us-ascii?Q?iiSyTWS1Op+J/POl3i/G959bpMLT9wIIwAZhvAnnLbv1x5H0S96IRGqef/UO?=
- =?us-ascii?Q?4FZ0tB6aogeZmJaZdf6BXx/z4LOAsBAAsdxA7tcCFHY3IdmnuPbN?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5b7fb395-b108-4b08-ad6c-08df579641a5
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 14:51:37.0222
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: RBsDH6Mjxxiza4mUod+pkn91EPp42nZwpKp/OxRPtfBEu1lNJ07+IbdCBOrUb+m7c1ozB+qQTccHPxWYn/GAcQa+t6i+KujGUyajZr3at3hYLG/PZrbJNpsPUh/cyAI3
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBBPR04MB7740
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 11, 2026 at 05:07:53PM +0800, Hao Jiang wrote:
-> [You don't often get email from haojiang@stu.pku.edu.cn. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
->
-> mxc_jpeg_remove() frees jpeg->m2m_dev with v4l2_m2m_release() while the
-> interrupt handler registered by mxc_jpeg_probe() is still installed.
-> Probe requests the IRQ with devm_request_irq(), so the action is only
-> removed by devres_release_all() after mxc_jpeg_remove() returns; the
-> remove path never calls devm_free_irq().  An interrupt delivered in that
-> window enters mxc_jpeg_dec_irq(), which calls v4l2_m2m_get_curr_priv() and
-> takes job_spinlock in the m2m_dev that v4l2_m2m_release() has already
-> freed.  The window is short in normal operation, which is why it has not
-> been seen without widening it in the test environment.
->
-> On 7.4-rc6 (292ac9b693fa) and on current mainline (07aa4b02beee) with the
-> unmodified mxc-jpeg module, unbinding the driver while an interrupt is
-> pending gives the KASAN report below: slab-use-after-free in
-> _raw_spin_lock_irqsave(), reading job_spinlock of the m2m_dev that
-> v4l2_m2m_init() allocated in mxc_jpeg_probe() and v4l2_m2m_release() freed
-> in mxc_jpeg_remove().  An excerpt is included below the --- line.
->
-> Free the interrupt before the object it uses: call devm_free_irq() after
-> video_unregister_device(), before v4l2_m2m_release().  devm_free_irq()
-> matches the same device, irq and dev_id that devm_request_irq() installed,
-> and free_irq() waits for a running handler to finish, so mxc_jpeg_dec_irq()
-> cannot run or be delivered after it returns.  It also drops the devres
-> entry, so the later devres_release_all() does not free the IRQ a second
-> time.  The change is one call in the remove path and takes no lock that
-> the driver holds at this point.
->
-> Fixes: 2db16c6ed72c ("media: imx-jpeg: Add V4L2 driver for i.MX8 JPEG Encoder/Decoder")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
-> ---
-> Tested in QEMU on 7.4.0-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y) with the
-> unmodified mxc-jpeg module and a stub platform device that supplies MMIO, a
-> fake virq and a fake OF node; only the test environment was modified.  The
-> remove() window was widened with a kretprobe in the test environment only;
-> the driver source and the module under test were not changed.  Unbinding the
-> driver produces the report below in 3 of 3 boots without this patch.  With
-> the patch applied the same unbind gives no KASAN report and no warning in
-> 1 of 1 boot, while the window was still widened and 4 interrupts were still
-> injected.  A reproducer is available privately on request.
->
-> [   11.191454] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
-> [   11.191474] Read of size 1 at addr ffff88800bd7f230 by task mxc_poc_kick/83
-> [   11.191497] CPU: 1 UID: 0 PID: 83 Comm: mxc_poc_kick Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
-> [   11.191530] Call Trace:
-> [   11.191536]  <IRQ>
-> [   11.191713]  _raw_spin_lock_irqsave+0x3b/0x60
-> [   11.191770]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
-> [   11.191815]  mxc_jpeg_dec_irq+0x6e/0x5f0 [mxc_jpeg_encdec]
-> [   11.192024]  </IRQ>
-> [   11.192444] Allocated by task 82:
-> [   11.192498]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
-> [   11.192540]  mxc_jpeg_probe+0x57c/0xb40 [mxc_jpeg_encdec]
-> [   11.192801] Freed by task 95:
-> [   11.192852]  kfree+0x31f/0x500
-> [   11.192863]  mxc_jpeg_remove+0x53/0x70 [mxc_jpeg_encdec]
-> [   11.192975]  which belongs to the cache kmalloc-1k of size 1024
-> [   11.192985]  freed 1024-byte region [ffff88800bd7f000, ffff88800bd7f400)
->
->  drivers/media/platform/nxp/imx-jpeg/mxc-jpeg.c | 1 +
->  1 file changed, 1 insertion(+)
->
-> diff --git a/drivers/media/platform/nxp/imx-jpeg/mxc-jpeg.c b/drivers/media/platform/nxp/imx-jpeg/mxc-jpeg.c
-> --- a/drivers/media/platform/nxp/imx-jpeg/mxc-jpeg.c
-> +++ b/drivers/media/platform/nxp/imx-jpeg/mxc-jpeg.c
-> @@ -3145,6 +3145,7 @@
->         mxc_jpeg_free_slot_data(jpeg);
->
->         video_unregister_device(jpeg->dec_vdev);
-> +       devm_free_irq(&pdev->dev, platform_get_irq(pdev, 0), jpeg);
+The Micrel binding now requires a value of 1 for
+micrel,rmii-reference-clock-select-25-mhz. The shared Variscite ENET1
+and ENET2 descriptions still use a bare flag, which triggers the
+following dt-schema warning:
 
-This should not happen at real hardware. So disable imx-jpeg irq and sync
-irq before mxc_jpeg_free_slot_data().
+micrel,rmii-reference-clock-select-25-mhz: True is not of type 'array'
 
-Ideally should provide devm version video_unregister_device() and  other
-function to simple tear down.
+Encode the property as <1> in both includes to fix the warning.
 
-Frank
+Signed-off-by: Fabio Estevam <festevam@gmail.com>
+---
+ arch/arm/boot/dts/nxp/imx/imx6ul-var-som-enet1.dtsi | 2 +-
+ arch/arm/boot/dts/nxp/imx/imx6ul-var-som-enet2.dtsi | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
->         v4l2_m2m_release(jpeg->m2m_dev);
->         v4l2_device_unregister(&jpeg->v4l2_dev);
->         mxc_jpeg_detach_pm_domains(jpeg);
-> --
-> 2.34.1
->
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-enet1.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-enet1.dtsi
+index 6b1e34347bec..083a13a19180 100644
+--- a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-enet1.dtsi
++++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-enet1.dtsi
+@@ -39,6 +39,6 @@ ethphy0: ethernet-phy@1 {
+ 		reset-gpios = <&gpio5 0 GPIO_ACTIVE_LOW>;
+ 		reset-assert-us = <100000>;
+ 		micrel,led-mode = <1>;
+-		micrel,rmii-reference-clock-select-25-mhz;
++		micrel,rmii-reference-clock-select-25-mhz = <1>;
+ 	};
+ };
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-enet2.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-enet2.dtsi
+index b29fcdc079e3..d410dcca4866 100644
+--- a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-enet2.dtsi
++++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-enet2.dtsi
+@@ -34,7 +34,7 @@ ethphy0: ethernet-phy@1 {
+ 			reset-gpios = <&gpio5 0 GPIO_ACTIVE_LOW>;
+ 			reset-assert-us = <100000>;
+ 			micrel,led-mode = <1>;
+-			micrel,rmii-reference-clock-select-25-mhz;
++			micrel,rmii-reference-clock-select-25-mhz = <1>;
+ 		};
+ 
+ 		ethphy1: ethernet-phy@3 {
+@@ -45,7 +45,7 @@ ethphy1: ethernet-phy@3 {
+ 			reset-gpios = <&gpio5 5 GPIO_ACTIVE_LOW>;
+ 			reset-assert-us = <100000>;
+ 			micrel,led-mode = <0>;
+-			micrel,rmii-reference-clock-select-25-mhz;
++			micrel,rmii-reference-clock-select-25-mhz = <1>;
+ 		};
+ 	};
+ };
+-- 
+2.43.0
+
