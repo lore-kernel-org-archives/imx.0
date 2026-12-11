@@ -1,56 +1,105 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797005442;
-	b=ANTgAEzhcLz+fYC3GhKWGQQMhrflHq9BzfirNZZtz3dvhr18f5i+ijTBDDTDzQJIVTdO
-	 xNetq9E0Pp+09/0w0jGEYvb/MAkoS3jwSc88Pe87ov3+o1cZFcALxnN7WkiuKZjpUGT7T
-	 a2NxC4SiQpTihRvOkG25ylGj8+IQ+jwMMo0W4Gog3a5m8S3IEh9hndj455xyPyKl9g4Lr
-	 j00JYsLZAqvzY2hJlqxlgtIDC3uEADDH1YRSu8ZcTtQAgLrKUUmMpJ2+4lKyguZe6jb8E
-	 vTyVRsA78OwzWls+lh/z3hiTFUnGAAvefJcQe2ZSicItt7B6CY8ynxXjJMZ8LJGqa7g==
+	t=1797006465;
+	b=MCy6l6VT//0vJO4BvKyMW35l+ucrFxRco+44YRTSNTz2+WdxVljuizu1exwKosU49Bvw
+	 xd2Bunjans31cHstWtkrYOI/+j/ASDpQ90sITAyw00FNHlq+ZcCQWDAYNlTh/oYRHjtXg
+	 S7QX62AEMEyq3eFPenIPpRAy5hB3qTFVztyuErNONVxiVSeGsbis3qGLDpKBMCcAPYH8z
+	 iym92c/k4b6awQmhZskLQF7YmYtZpwnWSGKQINsfHMD1vtkW1mXxcGAq3jJoh1fXsAb9M
+	 h+cJCBoRpQjwW2bYHwS3iukcFk5Um1uf7YdY47ZoBqjXZ1U907k1FXoyS21WCb19MEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797005442;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=LCPeJ4jCENX9swesTCXvBIe7kVAuxJku+QUuVG9B5Bs=;
-	b=QdQbZLVXV0zffPyal9Ur+6sVPy+6C9muB+hL8uqPqktOQzltJND4l1gnWMgqc4+tNxgE
-	 5dTfEBjozgHSiqTwkP1GANOEblYcXu7SxM6y5giegGRDp5m5KwKgLtlzxqS7VJhSUKVZF
-	 AnS4gjiD6gnLV5rWdte5zbrs1ulf7KVwpcKKVpIqXmIwllflkr948lS5SEZDVaBmrC5eF
-	 aKtwd0P7/9ckfbIDtG4XwnUb9e3jnwfgIbQjHc5nk5J8bkIKZjVQr02jZIJYvk9wYJUyY
-	 Hp3CU36Gw2AKJdXuCkKaGzGM3C3arY5IHB+QrxcGMhHkRKaGpinZJYBWKe4SHsL1FUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006465;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=fQutiI53fzDzWLOYYZ0NLdcf4R+mWKhC/UijnlYawjs=;
+	b=4Ar0IGujdjfoatC6UjMm3iXySA6upzXyd98JyxPcpn1BfL9TfpQLUJ7cPM561INXENa6
+	 uvUoGpLbqkx3+wbn5WBIR+XfFocqfEpMHyN9AQAM1J2gSUbql24Mmzvf9GRxo2OI/s48i
+	 WKKhLbBOWMtWt/6BbeW0IRTyAjalRQ4J8axGQHs0ey09gCaqc2YngkPJAJgk+1M9KcUOn
+	 H6m4+Q+d0VEre3Ny4JCQFwqWelGcbOr+f8RlLduMMMus+pqz7uKzCvMTei/O1B+bWBoVw
+	 NfQVa0oikUVajCrOKEZpOFr6hGk7ls9Jw5rJHDjA2B5XcZ7WfopAXrwfwEY6SHdpmIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kjAMEpKb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=llhhAjme;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0BDC606A31A;
-	Fri, 11 Dec 2026 16:10:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A061606A31A;
+	Fri, 11 Dec 2026 16:27:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kjAMEpKb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AAEC1F01567;
-	Fri, 11 Dec 2026 16:10:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=llhhAjme
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC2861F01563;
+	Fri, 11 Dec 2026 16:27:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797005441;
-	bh=LCPeJ4jCENX9swesTCXvBIe7kVAuxJku+QUuVG9B5Bs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kjAMEpKb3N80Tl0LWCNEPW4WOBaZpF3fz7PN4zpuratH216MyFlF0yiwqGRrgHEGw
-	 lfX4AEFQzifObUSBK0oZ7A+H6v9bFfETqzhbp3jJkVP4xK3gcw9u3yDvXzz+dCfJZz
-	 jSrt6NTRwglXIhloRW7jkKXsQ8igDsJwdQ9vlbhNKiFS9az4IBPQtZK4Y5BUv4Q5RX
-	 yiHRHwzSAi7qBNTPj2aWHY8e+eSEx+0wVxxSCtL9NmElY6UAhjWVgE+dfEAHxOGzpg
-	 xj1SFflfdcVez9XEt8k+UscWU842bgbuPZ927VpAr2upaanfB4jmTNG6jumGM68NNR
-	 HCIn2U70vXivQ==
-Message-ID: <sashiko-outbox-263922@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] ARM: dts: imx6qdl: Describe Boundary Devices PHY
- addresses
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fabio Estevam" <festevam@gmail.com>
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261211155536.916824-1-festevam@gmail.com>
-References: <20261211155536.916824-1-festevam@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797006465;
+	bh=fQutiI53fzDzWLOYYZ0NLdcf4R+mWKhC/UijnlYawjs=;
+	h=From:To:Cc:Subject:Date;
+	b=llhhAjmebl7xgcG1J4NYXFrshsmKEVBaX2Llr395/2iONIVDkm4JSSiKRPsYqO5+K
+	 9oZJJDYrq/Xid4dacqmwRUl9zW594hyrF+rs5cGOUe7DhrdSJPqSFS9Dgh2jWk0wO3
+	 mRM4A0uBqi0bc7bQH59E/cVvOFtqQTKfZKrT9i8WsfYwMBuwzoQWjal2rWhpZn+hkn
+	 KGEb/sf3zyMZfiQgqcOCc9neu4MBg8yTQv9mravp5JQYcjxq883CUp27qYpuuoAAyI
+	 gTs/zbud+CiAZn371DiJ+pF0Y/ShfNkYwR51ID63k+pi/pK2vU5JW17FVPpYyfAQk1
+	 dOvDu/NZ2//tQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Cc: =?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Ajit Khaparde <ajit.khaparde@broadcom.com>,
+	Allen Hubbe <allenbh@gmail.com>,
+	Alyssa Rosenzweig <alyssa@rosenzweig.io>,
+	Andy Gospodarek <andrew.gospodarek@broadcom.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Dexuan Cui <decui@microsoft.com>,
+	Frank Li <Frank.Li@kernel.org>,
+	Gustavo Pimentel <gustavo.pimentel@synopsys.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Honghui Zhang <honghui.zhang@mediatek.com>,
+	imx@lists.linux.dev,
+	Jake Oshins <jakeo@microsoft.com>,
+	Jeff Barnes <jeffbarnes@linux.microsoft.com>,
+	Jingoo Han <jingoohan1@gmail.com>,
+	Jon Derrick <jonathan.derrick@intel.com>,
+	Jon Mason <jdmason@kudzu.us>,
+	Jonathan Derrick <jonathan.derrick@linux.dev>,
+	Keith Busch <kbusch@kernel.org>,
+	Kishon Vijay Abraham I <kishon@kernel.org>,
+	Koichiro Den <den@valinux.co.jp>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	linux-hyperv@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Mark Kettenis <kettenis@openbsd.org>,
+	Michael Kelley <mhklinux@outlook.com>,
+	Minghuan Lian <minghuan.Lian@nxp.com>,
+	Mingkai Hu <mingkai.hu@nxp.com>,
+	Nirmal Patel <nirmal.patel@linux.intel.com>,
+	ntb@lists.linux.dev,
+	Peter Geis <pgwipeout@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Roy Zang <roy.zang@nxp.com>,
+	Ryder Lee <ryder.lee@mediatek.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Simon Xue <xxm@rock-chips.com>,
+	Sunil Muthuswamy <sunilmut@microsoft.com>,
+	Szymon Durawa <szymon.durawa@linux.intel.com>,
+	Van Tassell <Eric.VanTassell@amd.com>,
+	Wei Huang <wei.huang2@amd.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Ye Bin <yebin10@huawei.com>
+Subject: [PATCH 00/12] PCI: Fix endpoint, IRQ teardown, and bounds issues
+Date: Fri, 11 Dec 2026 16:26:09 +0000
+Message-ID: <20261211162734.32596-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -60,73 +109,104 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 16:10:40 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ARM: dts: imx6qdl: omitting phy-handle exposes fec_probe()
-  dev_id leak
---
+These issues were reported by Sashiko.
 
-commit 244aea896ddc139ee8443b6236c8e6fb40361f47
-Author: Fabio Estevam <festevam@gmail.com>
+This series fixes twelve endpoint NTB/vNTB, chained-IRQ and domain
+teardown, MSI-X SRCU ordering, and bounds bugs across PCI core and
+controller drivers.
 
-ARM: dts: imx6qdl: Describe Boundary Devices PHY addresses
+Cc: "Krzysztof Wilczyński" <kwilczynski@kernel.org>
+Cc: Ajit Khaparde <ajit.khaparde@broadcom.com>
+Cc: Allen Hubbe <allenbh@gmail.com>
+Cc: Alyssa Rosenzweig <alyssa@rosenzweig.io>
+Cc: Andy Gospodarek <andrew.gospodarek@broadcom.com>
+Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Arnd Bergmann <arnd@arndb.de>
+Cc: Bjorn Helgaas <bhelgaas@google.com>
+Cc: Dave Jiang <dave.jiang@intel.com>
+Cc: Dexuan Cui <decui@microsoft.com>
+Cc: Frank Li <Frank.Li@kernel.org>
+Cc: Gustavo Pimentel <gustavo.pimentel@synopsys.com>
+Cc: Haiyang Zhang <haiyangz@microsoft.com>
+Cc: Heiko Stuebner <heiko@sntech.de>
+Cc: Honghui Zhang <honghui.zhang@mediatek.com>
+Cc: imx@lists.linux.dev
+Cc: Jake Oshins <jakeo@microsoft.com>
+Cc: Jeff Barnes <jeffbarnes@linux.microsoft.com>
+Cc: Jingoo Han <jingoohan1@gmail.com>
+Cc: Jon Derrick <jonathan.derrick@intel.com>
+Cc: Jon Mason <jdmason@kudzu.us>
+Cc: Jonathan Derrick <jonathan.derrick@linux.dev>
+Cc: Keith Busch <kbusch@kernel.org>
+Cc: Kishon Vijay Abraham I <kishon@kernel.org>
+Cc: Koichiro Den <den@valinux.co.jp>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-hyperv@vger.kernel.org
+Cc: linux-mediatek@lists.infradead.org
+Cc: linux-pci@vger.kernel.org
+Cc: linux-rockchip@lists.infradead.org
+Cc: linuxppc-dev@lists.ozlabs.org
+Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>
+Cc: Manivannan Sadhasivam <mani@kernel.org>
+Cc: Marc Zyngier <maz@kernel.org>
+Cc: Mark Kettenis <kettenis@openbsd.org>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>
+Cc: Michael Kelley <mhklinux@outlook.com>
+Cc: Minghuan Lian <minghuan.Lian@nxp.com>
+Cc: Mingkai Hu <mingkai.hu@nxp.com>
+Cc: Nirmal Patel <nirmal.patel@linux.intel.com>
+Cc: ntb@lists.linux.dev
+Cc: Peter Geis <pgwipeout@gmail.com>
+Cc: Rob Herring <robh@kernel.org>
+Cc: Roy Zang <roy.zang@nxp.com>
+Cc: Ryder Lee <ryder.lee@mediatek.com>
+Cc: Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Simon Xue <xxm@rock-chips.com>
+Cc: Sunil Muthuswamy <sunilmut@microsoft.com>
+Cc: Szymon Durawa <szymon.durawa@linux.intel.com>
+Cc: Van Tassell <Eric.VanTassell@amd.com>
+Cc: Wei Huang <wei.huang2@amd.com>
+Cc: Wei Liu <wei.liu@kernel.org>
+Cc: Ye Bin <yebin10@huawei.com>
 
-This commit moves the Boundary Devices i.MX6Q/DL FEC MDIO PHY descriptions
-into a shared imx6qdl-boundary-fec.dtsi with candidate addresses 4 through 7
-and removes phy-handle from the four board devicetrees so FEC attaches to
-whichever PHY responds on the bus.
+Lee Jones (12):
+  PCI: endpoint: pci-epf-vntb: Cache spad_offset in epf_ntb and
+    bounds-check scratchpad index
+  PCI: endpoint: pci-epf-vntb: Prevent integer overflow in scratchpad
+    BAR allocation
+  PCI: endpoint: pci-epf-ntb: Order cmd_handler start and stop across
+    both EPC interfaces
+  PCI: endpoint: pci-epf-ntb: Guard epf_ntb_unbind() against partial or
+    duplicate unbinds
+  PCI: hv: Pass hwirq to hv_pci_vec_irq_free() and unwind parent IRQ on
+    error
+  PCI/TPH: Use unsigned index in write_tag_to_st_table()
+  PCI: layerscape: Read populated phandle argument instead of
+    uninitialised stack slot
+  PCI: dwc: Synchronise in-flight MSI handlers after clearing chained
+    handlers
+  PCI: rockchip-dwc: Tear down INTx handler and IRQ domain on host init
+    failure
+  PCI: apple: Remove MSI parent IRQ domain on probe failure or removal
+  PCI: mediatek: Tear down port IRQs and domains on probe failure
+  PCI: vmd: Free MSI-X IRQs before cleaning up SRCU in vmd_remove()
 
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6qdl-nit6xlite.dtsi b/arch/arm/=
-boot/dts/nxp/imx/imx6qdl-nit6xlite.dtsi
-> index cebfd622df688..409fc889fbcdf 100644
-> --- a/arch/arm/boot/dts/nxp/imx/imx6qdl-nit6xlite.dtsi
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6qdl-nit6xlite.dtsi
+ drivers/pci/controller/dwc/pci-layerscape.c   |  6 +--
+ .../pci/controller/dwc/pcie-designware-host.c | 13 +++++-
+ drivers/pci/controller/dwc/pcie-dw-rockchip.c |  4 ++
+ drivers/pci/controller/pci-hyperv.c           | 23 ++++++----
+ drivers/pci/controller/pcie-apple.c           | 13 +++++-
+ drivers/pci/controller/pcie-mediatek.c        | 41 ++++++++++++------
+ drivers/pci/controller/vmd.c                  | 20 +++++++--
+ drivers/pci/endpoint/functions/pci-epf-ntb.c  | 23 +++++++++-
+ drivers/pci/endpoint/functions/pci-epf-vntb.c | 43 ++++++++++++-------
+ drivers/pci/tph.c                             |  5 ++-
+ 10 files changed, 140 insertions(+), 51 deletions(-)
 
-[ ... ]
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
-> @@ -181,34 +182,12 @@ &fec {
->  	pinctrl-names =3D "default";
->  	pinctrl-0 =3D <&pinctrl_enet>;
->  	phy-mode =3D "rgmii";
-> -	phy-handle =3D <&ethphy>;
->  	phy-reset-gpios =3D <&gpio1 27 GPIO_ACTIVE_LOW>;
-
-[Severity: Medium]
-Does removing phy-handle here (and in imx6qdl-nitrogen6_max.dtsi,
-imx6qdl-nitrogen6x.dtsi, and imx6qdl-sabrelite.dtsi) break PHY attachment if
-FEC is re-probed?
-
-Previously, phy-handle caused fec_enet_mii_probe() to connect via
-of_phy_connect(), which ignores fep->dev_id.  Without phy-handle,
-fep->phy_node is NULL and fec_enet_mii_probe() uses fep->dev_id to pick a P=
-HY
-on the MDIO bus:
-
-drivers/net/ethernet/freescale/fec_main.c:fec_enet_mii_probe() {
-    ...
-		/* check for attached phy */
-		phy_dev =3D phy_find_first(fep->mii_bus);
-		if (fep->dev_id && phy_dev)
-			phy_dev =3D phy_find_next(fep->mii_bus, phy_dev);
-
-		if (!phy_dev) {
-			netdev_info(ndev, "no PHY, assuming direct connection to switch\n");
-			phy_dev =3D fixed_phy_register_100fd();
-    ...
-}
-
-In fec_probe(), fep->dev_id comes from a static dev_id counter that
-fec_drv_remove() never decrements.  Because fec depends on ocotp via
-nvmem-cells in imx6qdl.dtsi, unbinding and rebinding imx_ocotp unbinds and
-re-probes fec through fw_devlink with fep->dev_id set to 1.
-
-On re-probe, phy_find_next() skips the sole PHY on the bus and falls back to
-fixed_phy_register_100fd(), breaking real Ethernet PHY operation until rebo=
-ot
-or reloading the fec driver.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211155536.9168=
-24-1-festevam@gmail.com?part=3D1
