@@ -1,77 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.19.12.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796969353;
-	b=qy7TvDOsZJyMw9pCwo7HGVjYysxG11cLhg2JeOx/LvJp5B7oF4nZjsPOcNY4iyWlji5T
-	 jAtVFYc9sVFpwDToy1Qbth0nWjy65jhfO7KD6aC2rc6JL6KokQthp2uDeB/4nE1kw+s62
-	 Cc1cEvrBYgX2E8tEk5zTb+mGXPg8yPb4kbdkgJq3IaqtWqmmRsRZBuTk0mZ1r63HkbmMe
-	 S0DPNBN4ULGWgW1fwtsAU3DZyDBchkbqzSIQADdgF/gL3ZXCs35ryRn9mH8kJ7fHFDtx2
-	 fkfUDu0DGFWTkBYhDi9H9xGcw/CbmTpFgVklOrrfh+QkK+e+5OPlvN/7+XMt9DXjaSg==
+	t=1796969412;
+	b=5gkSbWZ7swHYG5m1CMHOA8EhtanFswzfk2iplZzMCU35dn427yUTOT+SaXuyc2PWcRxL
+	 dtapDFXh1PFFxqfb12KabMZTr5Lm4NJSpROko41D/HZRWEARYUrOlU74tClKFABywI5Oe
+	 KaJw6QdJyzyzd2ctBZDTYm/Q7GYeH+xIifwhRH3dofyTXqGcKQg4og2bscBRQGycUNTgx
+	 UQ36QV2vgBJ6klCyzOj6HbZPa/O01m7fgp+YO3phNVo5YFZ0DDEimyRlMc1anG1WRZmym
+	 niHz10vO14Phltl343X7UkYtoz/s9g+MV7xlbYujQ9hyWbg7ksPVBjIuO3kUtJAVnRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796969353;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-Get-Message-Sender-Via:X-Authenticated-Sender:X-Source:
-	 X-Source-Args:X-Source-Dir;
-	bh=aR9lg0zdlytMNRoqR1jae+vu0Ubzy5fEq8GcUfOtD20=;
-	b=2i6XGlhU19JH35tJ3Vu6zjb6XMnsOXRecmbDwnNIkatOvP96nzdWb2LRSPjXTrtvR4XK
-	 WVyKbe3Ktpg5643gzDTTaEWf5WPVQSHeHL7LRahata0fq836CpbdHZdKNLJOFF4N0cgA6
-	 Z+O9j8ARxTZ+GRI5pDh/4dBkTBhXA5R9zMh40BLA2q691ieZc/RPFotxobxqND1wxM890
-	 E4e/143KcatpJ8Xd53U22HfA/MSdAwDCac/qzP85p3Qhc1CRz+edi2UDhR5Rk5EY578N7
-	 3jTLb7RpZtP5bz5rBZBvDqXDxOT8H6XS8uZYYT1ULRMjBpTcs/KEOV16CUpkgchkBCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796969412;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=1uKMwh5KFWTmgc7jmbPEh8S8U0Dz2eu5Z3CSwWaU0U4=;
+	b=nZyanGyNr6mz0qIgfPX6bdfNBIIwelKrw6TORrvTgqTVjxoxlqerTZAWyU5jdBI3akzy
+	 TKGOvhNHUktyz+TmjZplYqGB7Z1yMRYq09D375ah/JdzzY9zqSoMmGvmr/hzG5c4yujD0
+	 8D12tMqsXIyid27qmwn1fvTpf4a3j0cIGPbH0y8bJ8S9RAuoe/LAdxYQrAQJnO0HZ+GEf
+	 NehzLVk/CDdl7zYYxJYrfLXKn9LxdMLkzAGwv5IgOQhxgXgykN2u08ffMvJn8r6vvDdnv
+	 o8OlQVmxq28HiDMT84FjSB0SABRt0pKmtzr7cmmuXrNvBBtFiuT3N8Wd7KOhX66V9ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=norik.com;
-	spf=pass smtp.mailfrom=norik.com;
-	dkim=pass header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=FXy0eHXm;
-	arc=none smtp.remote-ip=46.19.12.180
-Received: from cp2.siel.si (cp2.siel.si [46.19.12.180])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e6ouVjfU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C49BB606A31D
-	for <imx@lists.linux.dev>; Fri, 11 Dec 2026 06:09:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C49BB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=norik.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=norik.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 784C6606A689
+	for <imx@lists.linux.dev>; Fri, 11 Dec 2026 06:10:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=FXy0eHXm
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=norik.com;
-	s=default; h=Content-Transfer-Encoding:MIME-Version:Message-Id:Date:Subject:
-	Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=aR9lg0zdlytMNRoqR1jae+vu0Ubzy5fEq8GcUfOtD20=; b=FXy0eHXmudZg4LsFqYM7YUatc/
-	XHioCjzbaWf2N9MO+VApOvxPpAUuYwFtb/7uxrEMJhVM2uyl+W/750gR9DdaccvZJY6Py1BnXJsyC
-	78yBSFnJV0ry+aXEOyeLLZI0bwHi9WjEfyBpcBF6VqUygpPVIdnV2Mrgr+aVNxiaNGC986Iv7tigi
-	AnBEU5HResMEoT1g5iJJz3lj2sBr229KoiG5ukZcAWtbKq/JBuhYa23sbxbk9pc1aOA/8KTIBrSFP
-	eOlXcnfrDOmkBtsQFKBCuxH0WP5qrp7yAOuMCBRTVjwGDkbRQR+exyMNpaI6Lk+8OR1tqbjZMSXkN
-	ryFxa/LQ==;
-Received: from 89-212-21-243.static.t-2.net ([89.212.21.243]:38256 helo=and-HP-Z4..)
-	by cp2.siel.si with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <andrej.picej@norik.com>)
-	id 1xbtob-00000002eih-2Z03;
-	Fri, 11 Dec 2026 07:09:09 +0100
-From: Andrej Picej <andrej.picej@norik.com>
-To: Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: kernel@pengutronix.de,
-	Fabio Estevam <festevam@gmail.com>,
-	Teresa Remmet <t.remmet@phytec.de>,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	upstream@lists.phytec.de,
-	Andrej Picej <andrej.picej@norik.com>
-Subject: [PATCH v3] arm64: dts: imx8mm-phyboard-polis-rdk: Keep WLAN powered in suspend
-Date: Fri, 11 Dec 2026 07:08:57 +0100
-Message-Id: <20261211060857.3998466-1-andrej.picej@norik.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e6ouVjfU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F383E1F00A1B;
+	Fri, 11 Dec 2026 06:10:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796969412;
+	bh=1uKMwh5KFWTmgc7jmbPEh8S8U0Dz2eu5Z3CSwWaU0U4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=e6ouVjfUovdQ2F2GBMXreKFXwAoxp9Yeq+IVVcc9RtsJuiFPkGi6cegnXWqIAzWqK
+	 YutFCDn5VoQ1rxLiw8ej8E+M4iPOLrd7ZNgPPtRaYiQmWVLLRMoqxKzPAPjKIQm0ay
+	 jArTowTOTBjAF9NCml4X5B06dbne597g126JK2HMV1tKkPvCndOc8YGHrSoKOq8oq7
+	 C+K7QvC2b0yWh7So59UdWb5eQSxhHf2lxMPMny1CT5cyje2nmJtdCVpBoR+uKP/DJX
+	 dr/SRnJ7agwR+L4KEH3fF4NQ3zXgqDrZtTa44pDdOfNY3FJlEh4w3GR0Eo9CtBBRvz
+	 LmlqpQI5IQDsA==
+Message-ID: <sashiko-outbox-262634@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v3 2/3] net: fec: ptp: guard PTP register accesses
+ when PTP clock is disabled
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yaohan Li" <shunsheng1218@gmail.com>
+Cc: imx@lists.linux.dev, Frank.Li@kernel.org
+In-Reply-To: <20261210060936.3482778-3-shunsheng1218@gmail.com>
+References: <20261210060936.3482778-1-shunsheng1218@gmail.com>
+ <20261210060936.3482778-3-shunsheng1218@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -81,70 +61,166 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - cp2.siel.si
-X-AntiAbuse: Original Domain - lists.linux.dev
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - norik.com
-X-Get-Message-Sender-Via: cp2.siel.si: authenticated_id: andrej.picej@norik.com
-X-Authenticated-Sender: cp2.siel.si: andrej.picej@norik.com
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
+Date: Fri, 11 Dec 2026 06:10:11 +0000
 
-Without cap-power-off-card, brcmfmac keeps the WLAN card powered during
-suspend and requests MMC_PM_KEEP_POWER. usdhc1 does not advertise it, so
-mmc_sdio_suspend() warns and the card stops responding (-110).
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] net: fec: ptp: fec_ptp_clock_off() skips FEC_TCSR disarm on
+  PEROUT remove
+- [Medium] net: fec: fec_ptp_clock_off() accesses FEC_TCSR after stop
+  mode in suspend
+- [Medium] net: fec: fec_ptp_clock_off() does not poll FEC_TCSR clear
+  before clock-off
+--
 
-Add keep-power-in-suspend to usdhc1. As the card stays powered, also keep
-NVCC_SD1, the I/O supply of the usdhc1 pins and WL_REG_ON, on at 3.3 V in
-suspend.
+commit f8090eb88ac6ecd8d9a61cc606f4b29e9e202f49
+Author: Yaohan Li <shunsheng1218@gmail.com>
 
-Signed-off-by: Andrej Picej <andrej.picej@norik.com>
----
-Changes in v3:
-- Set the NVCC_SD1 suspend voltage to 3.3 V, so that LDO1_STBY_VOLT is
-  programmed and does not depend on the PMIC OTP default (Sashiko review)
-- Link to v2: https://lore.kernel.org/all/20261208123514.1960035-1-andrej.picej@norik.com/
+net: fec: ptp: guard PTP register accesses when PTP clock is disabled
 
-Changes in v2:
-- Also keep NVCC_SD1 (reg_nvcc_sd1) on in suspend, it supplies the usdhc1
-  pins and WL_REG_ON of the powered card (Sashiko review)
-- Link to v1: https://lore.kernel.org/all/20261203130049.2041041-1-andrej.picej@norik.com/
----
+This commit checks fep->ptp_clk_on under fep->tmreg_lock across the remaini=
+ng
+PTP register access paths and adds fec_ptp_clock_off() to disarm FEC_TCSR a=
+nd
+cancel perout_timer before gating clk_ptp.
 
- .../boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts   | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Link: https://lore.kernel.org/all/AS4PR04MB9338FA575C86EB22B071D85588572@AS=
+4PR04MB9338.eurprd04.prod.outlook.com/
+Link: https://lore.kernel.org/all/sashiko-outbox-256326@kernel.org/
+Link: https://lore.kernel.org/all/AS4PR04MB93388C602C9956393B26A6BB88552@AS=
+4PR04MB9338.eurprd04.prod.outlook.com/
+Link: https://lore.kernel.org/all/179684288104.3148.2757972105626924328@ker=
+nel.org/
 
-diff --git a/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts b/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
-index 6043e7d16306..efbe7a309616 100644
---- a/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
-+++ b/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
-@@ -218,6 +218,15 @@ &pcie_phy {
- 	status = "okay";
- };
- 
-+&reg_nvcc_sd1 {
-+	regulator-state-mem {
-+		/delete-property/ regulator-off-in-suspend;
-+		regulator-on-in-suspend;
-+		regulator-suspend-max-microvolt = <3300000>;
-+		regulator-suspend-min-microvolt = <3300000>;
-+	};
-+};
-+
- /* RTC */
- &rv3028 {
- 	interrupt-parent = <&gpio1>;
-@@ -304,6 +313,7 @@ &usdhc1 {
- 	assigned-clocks = <&clk IMX8MM_CLK_USDHC1>;
- 	assigned-clock-rates = <200000000>;
- 	bus-width = <4>;
-+	keep-power-in-suspend;
- 	mmc-pwrseq = <&usdhc1_pwrseq>;
- 	non-removable;
- 	no-1-8-v;
--- 
-2.34.1
+> diff --git a/drivers/net/ethernet/freescale/fec_main.c b/drivers/net/ethe=
+rnet/freescale/fec_main.c
+> index 804bad7fb1f12..65689545349fa 100644
+> --- a/drivers/net/ethernet/freescale/fec_main.c
+> +++ b/drivers/net/ethernet/freescale/fec_main.c
+> @@ -2928,10 +2928,7 @@ static int fec_enet_clk_enable(struct net_device *=
+ndev, bool enable)
+>  		fec_enet_phy_reset_after_clk_enable(ndev);
+>  	} else {
+>  		if (fep->clk_ptp) {
+> -			spin_lock_irqsave(&fep->tmreg_lock, flags);
+> -			fep->ptp_clk_on =3D false;
+> -			spin_unlock_irqrestore(&fep->tmreg_lock, flags);
+> -
+> +			fec_ptp_clock_off(fep);
+>  			clk_disable_unprepare(fep->clk_ptp);
+>  		}
+>  		clk_disable_unprepare(fep->clk_enet_out);
 
+[Severity: Medium]
+Is it safe for fec_enet_clk_enable() to perform FEC_TCSR MMIO when called
+from fec_suspend() with Wake-on-LAN enabled?
+
+In fec_suspend(), fec_stop() sets FEC_ECR_SLEEP and
+fec_enet_stop_mode(fep, true) asserts IPG_STOP before fec_enet_clk_enable()
+runs; symmetrically, fec_resume() exits stop mode before touching ENET
+registers.
+
+Writing and reading FEC_TCSR inside fec_ptp_clock_off() after stop mode is
+entered risks hanging the peripheral bus or failing to disarm the channel on
+i.MX SoCs with stop-mode support.  Calling fec_ptp_clock_off() before
+fec_enet_stop_mode(fep, true) in fec_suspend() would avoid this.
+
+> diff --git a/drivers/net/ethernet/freescale/fec_ptp.c b/drivers/net/ether=
+net/freescale/fec_ptp.c
+> index 2e634d3effddb..9170df7b4cb83 100644
+> --- a/drivers/net/ethernet/freescale/fec_ptp.c
+> +++ b/drivers/net/ethernet/freescale/fec_ptp.c
+
+[ ... ]
+
+> @@ -847,6 +882,33 @@ void fec_ptp_restore_state(struct fec_enet_private *=
+fep)
+>  	}
+>  }
+> =20
+> +void fec_ptp_clock_off(struct fec_enet_private *fep)
+> +{
+> +	bool cancel_timer =3D false;
+> +	unsigned long flags;
+> +
+> +	spin_lock_irqsave(&fep->tmreg_lock, flags);
+> +	if (fep->ptp_clk_on && fep->ptp_clock) {
+> +		/* Clear pending TF (W1C) and disable TIE/TMODE/TDRE before
+> +		 * gating clk_ptp so a level-triggered PPS IRQ cannot remain
+> +		 * asserted (e.g. on dual-FEC SoCs sharing clk_ptp) and
+> +		 * FEC_TCSR does not stay armed across soft resets.  Preserve
+> +		 * fep->pps_enable so fec_ptp_restore_state() re-enables PPS
+> +		 * on reopen/resume, while clearing fep->perout_enable since
+> +		 * PEROUT is not restored across close/reopen.
+> +		 */
+> +		writel(FEC_T_TF_MASK, fep->hwp + FEC_TCSR(fep->pps_channel));
+> +		readl(fep->hwp + FEC_TCSR(fep->pps_channel));
+> +		cancel_timer =3D true;
+> +	}
+
+[Severity: Medium]
+Is a single writel() and discarded readl() of FEC_TCSR enough to ensure TF,
+TIE, and TMODE have cleared before setting fep->ptp_clk_on =3D false and ga=
+ting
+clk_ptp?
+
+Both fec_ptp_enable_pps() and fec_pps_interrupt() poll FEC_TCSR because
+updates synchronize across the IPG and 1588 clock domains and do not always
+take effect on the first readback.  If a compare event is pending or races
+with fec_ptp_clock_off(), TF or TMODE can remain set after fep->ptp_clk_on
+becomes false, leaving a level-triggered PPS IRQ asserted while
+fec_pps_interrupt() returns IRQ_NONE.
+
+Bounded polling (for example with readl_poll_timeout_atomic(), re-writing
+FEC_T_TF_MASK while TF stays set) until TF, TIE, and TMODE read back 0 would
+ensure the channel is actually disarmed before gating clk_ptp.
+
+> +	fep->perout_enable =3D false;
+> +	fep->ptp_clk_on =3D false;
+> +	spin_unlock_irqrestore(&fep->tmreg_lock, flags);
+> +
+> +	if (cancel_timer)
+> +		hrtimer_cancel(&fep->perout_timer);
+> +}
+> +
+>  void fec_ptp_stop(struct platform_device *pdev)
+>  {
+>  	struct net_device *ndev =3D platform_get_drvdata(pdev);
+> @@ -857,6 +919,8 @@ void fec_ptp_stop(struct platform_device *pdev)
+> =20
+>  	cancel_delayed_work_sync(&fep->time_keep);
+>  	hrtimer_cancel(&fep->perout_timer);
+> -	if (fep->ptp_clock)
+> +	if (fep->ptp_clock) {
+>  		ptp_clock_unregister(fep->ptp_clock);
+> +		fep->ptp_clock =3D NULL;
+> +	}
+>  }
+
+[Severity: High]
+Does clearing fep->ptp_clock here cause fec_ptp_clock_off() to skip disarmi=
+ng
+FEC_TCSR during device removal when PEROUT is active?
+
+In fec_drv_remove(), fec_ptp_stop() runs before unregister_netdev().  When
+PEROUT is enabled, fec_ptp_stop() does not disarm it and
+ptp_clock_unregister() does not disable PEROUT either (its PPS disable
+callback fails with -EBUSY).
+
+When unregister_netdev() then calls fec_enet_close() ->
+fec_enet_clk_enable(ndev, false) -> fec_ptp_clock_off(), the fep->ptp_clock
+check fails, so FEC_TCSR stays armed and perout_timer is not cancelled while
+fep->ptp_clk_on is cleared.
+
+Because fec_pps_interrupt() is registered via devm_request_irq() and freed
+only after free_netdev(ndev), the armed channel can keep asserting the
+level-triggered PPS IRQ (with fec_pps_interrupt() returning IRQ_NONE) and c=
+an
+trigger a use-after-free of ndev after free_netdev() runs.
+
+Calling fec_ptp_pps_disable() in fec_ptp_stop() would disarm PEROUT before
+clearing fep->ptp_clock.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210060936.3482=
+778-1-shunsheng1218@gmail.com?part=3D2
