@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796985960;
-	b=1a51vJXSfhiwzpC/Zl5s9CvKDjzcg36ySYBm9MlM6fgyrlVJQHOumhF7zCbwYxGeCZfx
-	 oVPr7jk+9rQZZZWPH/521G8DMNUu7glTNv6QSO/ySQMs2jUSl5GAur1fHuAWrpooDjwk3
-	 FqO3O0ttDNQyJ7Zd7hsvzO+YAWzyE5FqLk+NF+RxjotJdB4niNfQ5xBXfHsNmA14fGi77
-	 eT1k1YGeXR7UdXf6mfxNU/pBHwa9SKfwPPT368GivaM4kZbpG9BuKyxb2bPdnLUXCRbZG
-	 Hg56Ey/5rpcjZH32QNOHLJ+x2POr/jXncZClvPWl7rFwD8MbvKbyqIJM0hpMGMioxfw==
+	t=1796991889;
+	b=C11DaU9PdjLrUDhqUOBfY8LAtjspoWx8IgxZfljvahUWha1aeYZtsQFaAr3wkSRRlq00
+	 06UlyEK58XBUJCpwnbs3kmYpNWA62avTWzqcuPN+3sSOxc0bL59Rt4CI/U/etO7UwxRCL
+	 UCsFJtYJThNoRPEBJmR1aFxFLVeXi84P3WQXyN2SCMlYHNYBy9+CROZ+K9xkUh3a0ee5s
+	 9QXYH0HacHieuJ83/7l/Q+FkIXAFGKD1tHruDIDYoKyK41TP23d+aMRToJPrVuHpJOHqV
+	 zqrySoLTnYTNB0EH+E5ATfIc7aZVTYtqkJmzl97LHlcZdTQCZs+G7kiuB7pXaShpEoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796985960;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=1XfNkWZCJmcHfR+cIxXVgSdqInqIU8ZCcpz/zM2YPT8=;
-	b=XZe5DegdXpmX+UadVF0Ee0ZyezJ6skwl3XM/6Pb2busoGWvIVC9uR0exl0V1ktKSml/I
-	 Y2IIqfw4+hajX8MqT9zM0S3Ji5uP7bZKk1s6vIqP1uVcPjfTpEXKRwKuupFiiue9D8im9
-	 ipWbbwRWZZANLjyoVaYfFbhlCz2k33BiggfRX8ORXFWpDlgclS+kHr1zfUhQG1fyC7YlV
-	 96y2TKXl38QTrnrvldR3XhUd8+0wGb6ReHJFSZXuAyVodpe3YXThtHDsID/cfamgxHgrS
-	 l5xGcV14rlmqI5gprwT/4MmHg+e123bpFOhUkvUpmrQyW8xYFVMViPxIW7yzqOLKTpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796991889;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=niSr6agE/UF5tVgVV27hD/P3ke+WBAehnLU7SUQNty4=;
+	b=wMH81aPIEd26X+CAtciM2myvVRJ4rhlayYAt1zVDEFQclOehtnLKmHHkmJ3iy7p+oMdd
+	 KOknUWcHX5uv88hQCcag/3Vod95QPtujoX0fkL15owQSIhTWZJc4R2bHRz6abWkV5D0RO
+	 Dr9IkYealpMlLSRY/zABY0KOFKpyNpENblOo1Y4JbvPzQFMvIcDGof5UrZP5VCoGZCI1/
+	 pzMmow/8VI9HNzO2pRjaIG9mvG9Ea5wKHwdeSCGABfuCOuSbF9wv7yI27xxg7PGQqzWbj
+	 P5CzaZDWDeRt4qFca9yP46Y7U08dU7qSAxIjxOEainVFrYgyFdhOYla+Ia7FOkt30vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CQ3ZLIP8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=GGnSTXNX;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E2FB606A31D;
-	Fri, 11 Dec 2026 10:46:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08594606A31A
+	for <imx@lists.linux.dev>; Fri, 11 Dec 2026 12:24:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08594606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CQ3ZLIP8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 114481F0092B;
-	Fri, 11 Dec 2026 10:46:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796985960;
-	bh=1XfNkWZCJmcHfR+cIxXVgSdqInqIU8ZCcpz/zM2YPT8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CQ3ZLIP8JiGCSm7ZAf/ybUmTmyOlTuaK6ktnkdAGZzrO1LgRP4oa11RccL/jKiqaM
-	 FoNnjYPOnboyKw5HmV+T0A+3PJMqDGEjM3yb3OCqeRF2kRrnaFtF/PglsY149jjjpy
-	 6oYtqwMwlReneNd/8iuKqr1yXi41VgjowqtMEaQTbcCwMvh+vgDS0D7blfTLDIcDRx
-	 mB2RV2ZPnn1z/qgWTYXAlm8Rsg6O9cnfItVsPw1iDg/ej7/mh5nuJw5e3DMcYDr0bx
-	 Tgf+x4zWtFO1wlLMSMm7vhJqss4azB8Usmxih13D9LRJQ0ZiePbtENwHHQ33oDonNN
-	 RpXE99uh9cMkQ==
-Message-ID: <sashiko-outbox-263145@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] arm64: dts: imx8mn-bsh-smm-s2/pro: Fix the panel
- reset polarity
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dario Binacchi" <dario.binacchi@amarulasolutions.com>
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261211101618.1473593-3-dario.binacchi@amarulasolutions.com>
-References: <20261211101618.1473593-1-dario.binacchi@amarulasolutions.com>
- <20261211101618.1473593-3-dario.binacchi@amarulasolutions.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=GGnSTXNX
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 709bbcd82;
+	Fri, 11 Dec 2026 20:24:42 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: linux-watchdog@vger.kernel.org,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>
+Cc: Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	imx@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] watchdog: imx2_wdt: request the pretimeout IRQ with the clock enabled
+Date: Fri, 11 Dec 2026 20:24:39 +0800
+Message-ID: <20261211122440.1167525-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <sashiko-outbox-263037@kernel.org>
+References: <sashiko-outbox-263037@kernel.org>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -61,57 +60,85 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 10:45:59 +0000
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26510155203a1kunm8cd104dfdbca7
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHkwfVhlMHRhNSU1CGE9KHlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
+	VKS0tVSkJLQlkG
+DKIM-Signature: a=rsa-sha256;
+	b=GGnSTXNXJLhMTP9eROV4SvDmyHrAmutyspx1E7u29oYv5ASHjYjqsHObHcJ3ewErBkrEF0M+tKGtIUBlxwnTtOF/NL6JJfpbwFQsDTwFiJldjl7KkB888nkvsXBHz/kS/MTeFz5zwFhwSvbG2xEUKUCq9XV6uaIwvyahOpxobvc=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=niSr6agE/UF5tVgVV27hD/P3ke+WBAehnLU7SUQNty4=;
+	h=date:mime-version:subject:message-id:from;
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] arm64: dts: panel reset polarity flip breaks DT ABI and
-  cross-tree merges
---
+imx2_wdt_probe() requests the pretimeout interrupt before
+clk_prepare_enable() and before watchdog_set_drvdata().  A pretimeout
+interrupt left pending by the bootloader is delivered as soon as
+devm_request_irq() returns, and imx2_wdt_isr() writes IMX2_WDT_WICR
+while the peripheral clock is still gated.  Registering the IRQ before
+the devres clock action also makes teardown disable the clock before
+freeing the IRQ on probe failure or unbind, leaving the handler able
+to run with the clock off.
 
-commit 2c3f999b10f449d6b8101a6c16b96d31f79aa856
-Author: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Move the IRQ request after clk_prepare_enable(), the devres clock
+action and watchdog_set_drvdata().
 
-arm64: dts: imx8mn-bsh-smm-s2/pro: Fix the panel reset polarity
+Fixes: 39487f6688a5 ("watchdog: imx2_wdt: add pretimeout function support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/watchdog/imx2_wdt.c | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-This commit changes the panel reset GPIO polarity in the
-imx8mn-bsh-smm-s2 display devicetree from GPIO_ACTIVE_HIGH to
-GPIO_ACTIVE_LOW.
+V1 -> V2: Move the IRQ request after clk_prepare_enable(), the devres
+    clock action and watchdog_set_drvdata() instead of only moving the
+    drvdata assignment, so the handler can neither run with the clock
+    gated nor outlive the devres clock action.  Suggested by the sashiko
+    review of v1.
 
-> diff --git a/arch/arm64/boot/dts/freescale/imx8mn-bsh-smm-s2-display.dtsi=
- b/arch/arm64/boot/dts/freescale/imx8mn-bsh-smm-s2-display.dtsi
-> index 98dec3c420604..5e4c3f00412fa 100644
-> --- a/arch/arm64/boot/dts/freescale/imx8mn-bsh-smm-s2-display.dtsi
-> +++ b/arch/arm64/boot/dts/freescale/imx8mn-bsh-smm-s2-display.dtsi
-> @@ -96,7 +96,7 @@ panel@0 {
->  		backlight =3D <&backlight>;
->  		dvdd-supply =3D <&reg_3v3_dvdd>;
->  		avdd-supply =3D <&reg_v3v3_avdd>;
-> -		reset-gpios =3D <&gpio4 29 GPIO_ACTIVE_HIGH>;
-> +		reset-gpios =3D <&gpio4 29 GPIO_ACTIVE_LOW>;
+Link: https://lore.kernel.org/r/20261211091851.556369-1-yuanfuxie@stu.pku.edu.cn
 
-[Severity: High]
-Does flipping reset-gpios to GPIO_ACTIVE_LOW break DT ABI compatibility
-and independent merges or stable backports of this DTS change?
+The v2 module was rebuilt out of tree against the v7.3 forensic
+source; default and W=1 builds report no compiler warnings (the three
+modpost warnings are watchdog-core symbols that the test shim provides
+at runtime).  With the same fake imx2-wdt platform device, the same
+3 s window after request_threaded_irq() and a pretimeout injection
+every 20 ms, the handler ran more than ten times inside and after the
+window without any KASAN report or Oops, and the guest powered off
+cleanly.  Reproducer available on request.
 
-DTS and DRM patches normally go through separate trees, and this commit
-carries a standalone Fixes tag for 33f1be2df81a ("arm64: dts:
-imx8mn-bsh-smm-s2/pro: add display setup").
+diff --git a/drivers/watchdog/imx2_wdt.c b/drivers/watchdog/imx2_wdt.c
+index 4240732b2c34..f3655f2a391c 100644
+--- a/drivers/watchdog/imx2_wdt.c
++++ b/drivers/watchdog/imx2_wdt.c
+@@ -305,12 +305,6 @@ static int __init imx2_wdt_probe(struct platform_device *pdev)
+ 
+ 	wdev->data = of_device_get_match_data(dev);
+ 
+-	ret = platform_get_irq(pdev, 0);
+-	if (ret > 0)
+-		if (!devm_request_irq(dev, ret, imx2_wdt_isr, 0,
+-				      dev_name(dev), wdog))
+-			wdog->info = &imx2_wdt_pretimeout_info;
+-
+ 	ret = clk_prepare_enable(wdev->clk);
+ 	if (ret)
+ 		return ret;
+@@ -342,6 +336,13 @@ static int __init imx2_wdt_probe(struct platform_device *pdev)
+ 	wdev->no_ping = !of_device_is_compatible(dev->of_node, "fsl,imx7d-wdt");
+ 	platform_set_drvdata(pdev, wdog);
+ 	watchdog_set_drvdata(wdog, wdev);
++
++	ret = platform_get_irq(pdev, 0);
++	if (ret > 0)
++		if (!devm_request_irq(dev, ret, imx2_wdt_isr, 0,
++				      dev_name(dev), wdog))
++			wdog->info = &imx2_wdt_pretimeout_info;
++
+ 	watchdog_set_nowayout(wdog, nowayout);
+ 	watchdog_set_restart_priority(wdog, 128);
+ 	watchdog_init_timeout(wdog, timeout, dev);
+-- 
+2.43.0
 
-If it is merged or backported without commit "drm/panel:
-synaptics-r63353: Fix the reset GPIO polarity", the older driver drives
-the reset pin physically low in r63353_panel_power_on(), holding the
-panel permanently in reset.
-
-Conversely, of_gpio_try_fixup_polarity() in drivers/gpio/gpiolib-of.c has
-no polarity quirk for sharp,ls068b3sx02 or syna,r63353, so booting an
-existing GPIO_ACTIVE_HIGH DTB with the updated driver (or bisecting at
-the driver commit) also holds the panel in reset during power-on.
-
-Adding an active-low quirk in of_gpio_try_fixup_polarity() alongside the
-driver change would keep existing DTBs working, and this DTS change
-should not be merged or backported independently of the driver patch.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211101618.1473=
-593-1-dario.binacchi@amarulasolutions.com?part=3D2
