@@ -1,64 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797067798;
-	b=JFwmQ3qOE6kzV7l15GNLuGZwLzG2jVw7snsSiXmQY6lNIsWVktfTsK1w/fPZrcTxJupa
-	 oiwqq4AwYiG2P990Skw1/NsfrEvumVoW9q0iPCcdqDxokJmlzQ/3Cu56Bpb/2svR3bc/S
-	 W5JcH6Fwkx2GOE9eJnP92+i9rcql1v579T4TpBf3xp6CdxuPX27gPiUwu50R4gt7vbPnB
-	 GYo2FOt2E9zxT5w73Sqpi340qaHGZgLmDt2MPb99d3xYHxCuRfa6A6wT6e2KHGCw8dJ6J
-	 lAsaa3gvNRVuRZiLXrIN6LXz8oy5m67I16gfOMS2b+3WD6ERqPHRtpbi4F1G0KmD6pQ==
+	t=1797069884;
+	b=B+/1Ww0AuKXchTjjnHv+ztu0vPVscVRre87D48/nIDibhRGRot0c69Z89rqLSzwJ3h5F
+	 DW3gkVKs52qHwNOWxilWIJ+sbiK4p4+iw7uJd8A6yRzuBYTKklaTogYnjySyc+aNE8DwY
+	 JtvgiMSuHmL52m70IwW9xeyD+f96WtJ36ysyq8/d7jHVqP2EnBr0J9jH8bDS6E9I3mMks
+	 m+V4M4h9cGN2gEzLdLm5sW/RVf45qTrl3nvNExMoVL+7O3vFOLNxjII6IS4hkQ43S8Hmk
+	 rI7blZaXC2LvB82idHnJ01vt3mirE6lT6U9yBF3o8nXRTCWOthaX+X+zV3iwndAC3Dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797067798;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=mKF719BiwwQkFcNnfGdMkn6Im6TDJDN0kVPY89Uok68=;
-	b=Nr6vIZ4ACld0kHMtSv1yK6hNBJNol3jj8/MIe0OFEf+7Bh3xirmXdI6Or7DHaLso2Rn4
-	 4nFeZznlVB3dAhwxie2OICLeeadwH8qf5RFX6fxfrupYOMu3PXnyFdsUbYLmVF9qD6TX9
-	 yhh4XI8tamhxPQ1WjLb87MIhce1su3d4B+OtXHXtu+/D2a49szi9dRPYjEnCcnjeDgjGz
-	 JvdXIMl83U76QkOqLKvSd9hhuI9u+KgImd0Wen66s1kTjV/mIlgIOVr0rBdgWQ0ITrDv2
-	 GLPdJxsdhJ5n1p02OoS/B8Jo0wOrAlZMuz/4jfrXgyGb9IK1O9U6X5W7qZdWySBthgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797069884;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
+	bh=obgK1XAh0HznjEMtA9kf8ePFl4FtW2qFUcFFY50DneA=;
+	b=rcHctG78YXQYArkglJzJGVyk65GGiT0q3a2R79uGMasOFUKQGgpTSd4l842lnsR+Nb9R
+	 PsLykA4BeOtC+b+P9B2vA+rOPnxfCY/A2iBEX+ScUhSLLnW0Xzlt3SmE+qcBmpD9gW8Se
+	 7RKAGXl74pDaWo2zPvyOXWhSeVGyn7eCGlCmBIVmQa7HZHRRkN66Elf4FctellGShb7hM
+	 nuE5yHEnpGoeWth+f7VD8YoV6bIVuQqRJZ3Mdsymj+hVcuCzmxXx1+sAVYYybHBG9yxCI
+	 73OhgR7Kq1TTPJHKhOnTwv+WqoT3s6R/N4TPxuODyw0jR8Dmr1C1dCtK8GoaH99w4qA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=IRk64+DL;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vr3QoodZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92B5F606A31D
-	for <imx@lists.linux.dev>; Sat, 12 Dec 2026 09:29:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92B5F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EEB3606A31A;
+	Sat, 12 Dec 2026 10:04:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=IRk64+DL
-Received: from PKU.. (unknown [61.148.245.227])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad94ab4;
-	Sat, 12 Dec 2026 17:29:53 +0800 (GMT+08:00)
-From: Hao Jiang <haojiang@stu.pku.edu.cn>
-To: Shengjiu Wang <shengjiu.wang@gmail.com>,
-	Xiubo Li <Xiubo.Lee@gmail.com>,
-	Fabio Estevam <festevam@gmail.com>,
-	Nicolin Chen <nicoleotsuka@gmail.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	Hao Jiang <haojiang@stu.pku.edu.cn>,
-	linux-sound@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	imx@lists.linux.dev,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vr3QoodZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1C8E1F00936;
+	Sat, 12 Dec 2026 10:04:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797069884;
+	bh=obgK1XAh0HznjEMtA9kf8ePFl4FtW2qFUcFFY50DneA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Vr3QoodZqyrQMZlR1K2JJqCEr4fnR9iBlyxnsjN9nFMYMNej7KtD10w94UkVoGhNY
+	 g3Y9e+566QJ5I3rX2UWfMHMkyzKlgZgMI23gBU+QcUbbqkseYPJQmnV8KHPSwfNykV
+	 R4sb2/sd25y9AOErySlEGHvvgZ3MBjaG1A6rEl0qzfMxNjDY9h98oxquGNtMk/y5Gh
+	 bE3tAnjiIf9gY1UC/4MMIIi5NyBNNmu1C8w3BcN7U4wdsMkV2hisActkFndoWeQtyl
+	 W6vG5RtgiKXVWyvrlCbFt7plPTWcY8MnWLW9KQOpzTehhtfrWO3Lyq94XcNkLPlrjV
+	 RGIdv8IN0tW6Q==
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+To: linuxppc-dev@lists.ozlabs.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ASoC: imx-pcm-rpmsg: fix workqueue use-after-free on unbind
-Date: Sat, 12 Dec 2026 17:29:52 +0800
-Message-Id: <20261212092952.2753714-1-haojiang@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	Vladimir Oltean <vladimir.oltean@nxp.com>
+Cc: Christophe Leroy <chleroy@kernel.org>,
+	Scott Wood <oss@buserror.net>,
+	Claudiu Manoil <claudiu.manoil@nxp.com>,
+	Madalin Bucur <madalin.bucur@nxp.com>,
+	Anthony Pighin <anthony.pighin@nokia.com>,
+	imx@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH 0/2] DPAA1 QBMan fixes
+Date: Sat, 12 Dec 2026 11:04:10 +0100
+Message-ID: <179706983801.3104288.6212347362514087531.b4-ty@kernel.org>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261208201803.645869-1-vladimir.oltean@nxp.com>
+References: <20261208201803.645869-1-vladimir.oltean@nxp.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -68,88 +67,30 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+X-Developer-Signature: v=1; a=openpgp-sha256; l=826; i=chleroy@kernel.org; h=from:subject:message-id; bh=/LEr93pTYxfS02D8DAueOFO3oeMM3O1x/qjpbwuCz3k=; b=owGbwMvMwCV2d0KB2p7V54MZT6slMWTLyqh/v/8t0tTIfjnnzJRJCYvnSru+l24vmZhi8uHu1 JPyxb17O0pZGMS4GGTFFFmO/+feNaPrS2r+1F36MHNYmUCGMHBxCsBEbA0Z/koYqag1qp27aPcz 4JEK0++O37eZ9xY+O1u5aG3NAYEt6dEM/73WGpz52uXk9X1yz7/f6w80lz43X1u8jbNB9o7MzpT 95dwA
+X-Developer-Key: i=chleroy@kernel.org; a=openpgp; fpr=10FFE6F8B390DE17ACC2632368A92FEB01B8DD78
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2699664a703a1kunme1fa5d291111aa
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGU4aVkIeGB5OQxlIHUtDTFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKT0NVSU9OVUlJTFlXWRYaDxIVHRRZQVlPS0hVSktISk
-	9ITFVKS0tVSkJLS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=IRk64+DLxYRZTbqEt8sCmMnCB9R8a8n57Y+ZLHTjO5pSzyIwCEZy58eA8kNAh0RIiyjBQda8sC9zxg75Vpsu40au8AzU5tzMgmLZ1frMHzr5n9k0H7MBehjszz3z2maw/VKfHPTSYA81aQsFkorxj+TtpVlz0XCJ6J4mj8i32vk=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=mKF719BiwwQkFcNnfGdMkn6Im6TDJDN0kVPY89Uok68=;
-	h=date:mime-version:subject:message-id:from;
 
-imx_rpmsg_pcm_remove() destroys the workqueue that probe() allocated while
-the ASoC component registered by devm_snd_soc_register_component() is still
-registered.  The component is only unregistered by devres after remove()
-returns, and that unregistration leads to snd_soc_unbind_card() and then
-snd_card_disconnect_sync(), which waits until all open PCM file descriptors
-are closed.  If userspace closes the PCM descriptor in that window,
-imx_rpmsg_pcm_hw_free() calls flush_workqueue() on the workqueue that
-remove() has already destroyed, so the freed workqueue structure is read
-again; the flush then continues and dereferences it once more in
-flush_workqueue_prep_pwqs().
 
-The problem reproduces on 7.4-rc6 (292ac9b693fa) with CONFIG_KASAN=y: the
-report below was printed on 3 of 3 boots while the platform device was
-unbound with a PCM descriptor held open.  The allocation stack shows
-__alloc_workqueue() called from imx_rpmsg_pcm_probe(), and the object is
-freed through the pool_workqueue release worker of destroy_workqueue(),
-which is the only destruction path of that workqueue.
+On Tue, 08 Dec 2026 22:18:01 +0200, Vladimir Oltean wrote:
+> This is a set of two fixes on the DPAA1 BMan and QMan drivers, that came
+> about as a result of this discussion:
+> https://lore.kernel.org/linux-arm-kernel/20261203160158.766599-1-anthony.pighin@nokia.com/
+> 
+> Real world issues have led to investigating these areas, but they are so
+> rare that it is not yet known whether the fixes presented here will make
+> those issues go away completely or not.
+> 
+> [...]
 
-Unregister the component before destroying the workqueue.  With
-snd_soc_unregister_component(&pdev->dev) the component is removed from the
-card while rpmsg_wq is still alive, so any hw_free() that the card teardown
-has to wait for flushes a live workqueue, and destroy_workqueue() runs
-afterwards.  The devres action installed by
-devm_snd_soc_register_component() still runs later, but the component is no
-longer found then and the call becomes a no-op, so the component is not
-unregistered twice.  The probe failure path needs no change because no
-component has been registered there.
+Applied, thanks!
 
-Fixes: 3c00eceb2a53 ("ASoC: imx-pcm-rpmsg: Add platform driver for audio base on rpmsg")
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
----
-Tested in QEMU on 7.4.0-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
-CONFIG_DEBUG_OBJECTS_WORK=y, CONFIG_LOCKDEP=y).  Without this change the
-KASAN report appears in 3/3 boots; with this change the same steps complete
-with no KASAN report in 2/2 boots and the guest shuts down normally.
-A reproducer is available privately on request.
+[1/2] soc: fsl: qbman: fix race between finding and filling an RCR entry
+      commit: 2d7c619ca6c7a7ae779350ada95debf80bf83364
+[2/2] soc: fsl: qbman: flush qm_set_memory() on Arm64 as well
+      commit: dad67106b0653d804241bf0f90a1a23c7cdf18ed
 
-[   14.930786] BUG: KASAN: slab-use-after-free in touch_wq_lockdep_map+0x1a/0xd0
-[   14.930825] Read of size 8 at addr ffff88800c21e170 by task reproducer/91
-[   14.930888] Call Trace:
-[   14.931016]  touch_wq_lockdep_map+0x1a/0xd0
-[   14.931032]  __flush_workqueue+0xdc/0x860
-[   14.931158]  imx_rpmsg_pcm_hw_free+0x3a/0x50 [imx_pcm_rpmsg]
-[   14.931179]  snd_soc_pcm_component_hw_free+0xd7/0x150
-[   14.931217]  soc_pcm_hw_clean+0x186/0x2a0
-[   14.931248]  snd_pcm_release_substream.part.0+0x15d/0x180
-[   14.931288]  __fput+0x1f1/0x4b0
-[   14.931351]  __x64_sys_close+0x50/0x90
-[   14.931491] Allocated by task 82:
-[   14.931545]  __alloc_workqueue+0x78/0xb40
-[   14.931569]  imx_rpmsg_pcm_probe+0x86/0x2d0 [imx_pcm_rpmsg]
-[   14.931817] Freed by task 0:
-[   14.931868]  kfree+0x31f/0x500
-[   14.931879]  rcu_core+0x3f8/0xdc0
-[   14.931991]  pwq_release_workfn+0x444/0x610
-
- sound/soc/fsl/imx-pcm-rpmsg.c | 1 +
- 1 file changed, 1 insertion(+)
-diff --git a/sound/soc/fsl/imx-pcm-rpmsg.c b/sound/soc/fsl/imx-pcm-rpmsg.c
-index 6852f49a1..a852d76ea 100644
---- a/sound/soc/fsl/imx-pcm-rpmsg.c
-+++ b/sound/soc/fsl/imx-pcm-rpmsg.c
-@@ -759,6 +759,7 @@ static void imx_rpmsg_pcm_remove(struct platform_device *pdev)
- {
- 	struct rpmsg_info *info = platform_get_drvdata(pdev);
- 
-+	snd_soc_unregister_component(&pdev->dev);
- 	if (info->rpmsg_wq)
- 		destroy_workqueue(info->rpmsg_wq);
- }
+Best regards,
 -- 
-2.34.1
+Christophe Leroy (CS GROUP) <chleroy@kernel.org>
