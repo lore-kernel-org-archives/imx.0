@@ -1,56 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797032464;
-	b=ujbdv5Ie+pTegNDkSQ6X5zt3PgQVLgtBRSZlGNWXXjz3/sRm0biwWqGTzrvKRzlOJ3v4
-	 0l/3M26ltQRmuXPHvULy1RjjOsvoIVN8yv76hLVGRogI86AEDQeY64vXyyREYLa4ZcTrk
-	 XCT4kgbGaelXvf9K3FEml3oG9OOUBITREvRqeaguWkMKt824CNRAgZGwmGF3GeYV4IC1W
-	 EEBNe4p3OIE7ZLkgR5wFY29wvEDSj/xUGlKkL/MQbZPV5JYZAlfysplDoX9XT5VKEr6N2
-	 1B9SN97W5vJ5GiidNCw15fCVmZ2ri33Zhy4vwEcowyqUgRqz33s/Q0gECBZgk3rjmVQ==
+	t=1797036283;
+	b=To9QKnPOTXPrZCAlomLdG11Q36Bku7A5MO6KAbuEMhbTd/AbUOSYnA68KcKW8FDDMJNz
+	 wayYpbuNefLveZ7GPiFggAzvc3+1XrXmFjrbhL5K8TequJPVfEWOBjftnS00dA8qvrFGZ
+	 ngc6xTmT+a6csROF5NQsMAVZOHKvIa2hb9qMIsb2T03tkU5z0wwWdmL/K7QGu17TwWdPH
+	 kO5o10Xr2xQkRubupGpf1S9Vy2NqWK0/6vILyoFDwxzv7y+6v4ZT/CKxIxQjY/toAq28Q
+	 wypgb5ewarsVFcQn8AI+b/59q1Es693COChIibHYdv/ctW6xpGLyIvAcXV/0yNioFoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797032464;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=OAGy6SBO98QCyKR2g1vzAnk54TA3b3HN/6hfuUiNL2c=;
-	b=Xg4MslTPJm/9XniCoiUS5eGR+NhApWLIlCv2TpPfduKunAiJJ4c8d6nTDVnsXnrsUQlJ
-	 B3HJkZBE2c1vTnsxr8yJMDNn781FnAzTynsXKi3n+4VKXMZFoBH5GEhhvo29ynohmjIwO
-	 P6x04hhRZsRu52kh4zZ/ufn+SVWZeO47R7PqATARu8p3hZBKPsUu1PvGEQoEYDeOUBSki
-	 iYiYo3QiNbDL5CNbQqRyNNIgAvBpP+sPls//HUksUohyOXvhNV1VSAJXNfmYsXNdON5yF
-	 ydlDqraz1fonHBBNnkjCs8Jooo7X8Hzu7wZorhxOIRrW9wlFDi+NdwwjsBDT67iP82g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797036283;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ASfsRMFqvdoyAzo2npxC68u35Zb3tJUIg1nTDmWIczU=;
+	b=UHN94cC6hOipHe8RrSKKo5pv+2FYzO5zAIwe7L0ua9bQnK5Pj0JScPd3ueY+ffAKL1y7
+	 iHiXCIL+riAfMHX451w+rywNInJrHX6U/W2ZLC5RsTnmFnfCOeW4M6rwLbLjApn6WreKS
+	 6o1bv0R3bI8t02Grrp3WX1/D3urYteRGj0mV46WUmYPvC9BmfnmqZV8D0xqgiC9kEYelL
+	 meCQI4z9mU6+9mi8G7AbbZGmkYTA8HvaVKMWI00EYyyBVIs8zN0t0WSOgYlSNOqhuBTiU
+	 BNB3IN7LmMnAN+yJOJzWa357UZnBZs4aeK7W73ylIuCExAL6zA6Y5L3QMVReX9wBSXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B3TKNZd3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wjQTII6A;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 705A5606A31A;
-	Fri, 11 Dec 2026 23:41:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A164F606A330
+	for <imx@lists.linux.dev>; Sat, 12 Dec 2026 00:44:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A164F606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B3TKNZd3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A48B1F01562;
-	Fri, 11 Dec 2026 23:41:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797032464;
-	bh=OAGy6SBO98QCyKR2g1vzAnk54TA3b3HN/6hfuUiNL2c=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=B3TKNZd3LGRLhAch8LQlVTfclk8Hn9DpF+PmsgkzqvCMisBhXnCtx5ftl8P2/Iz6R
-	 vj8l9OaZzbJ3MlpGzGIBhI3N5x7JtYcHyOBX3P7Rl9WYHQ242/MV+DYMnubQigUbnf
-	 M+Xrg0/z3JMhTlZQfueyVBtJu4O9KeLGp9R2kF9pN1+rqpLOwg5fZbKUkRWsYwyg/3
-	 bzkhKX3hUtXLS/CnJKdFwzUvfybt+vw7qAadeMDArl9X0JYDczHkz9Lur/Xt+b0lk6
-	 AwWSxcXfrT/zQ1/3dQ9nNvamt+JPyrAx7afxtOFkCzAxK41zO6xLbvP74QXVhXa/Y+
-	 h5obgfl//5uLw==
-Date: Fri, 11 Dec 2026 17:41:02 -0600
-From: Rob Herring <robh@kernel.org>
-To: Ernest Van Hoecke <ernestvanhoecke@gmail.com>
-Cc: sashiko-reviews@lists.linux.dev, devicetree@vger.kernel.org,
-	imx@lists.linux.dev, conor+dt@kernel.org, Frank.Li@kernel.org
-Subject: Re: [PATCH v4 1/4] dt-bindings: connector: Add Toradex camera
- connector
-Message-ID: <20261211234102.GA2438715-robh@kernel.org>
-References: <20261210-verdin-imx8mp-hmp-camera-ready-v4-0-cdd99c8793e2@toradex.com>
- <20261210-verdin-imx8mp-hmp-camera-ready-v4-1-cdd99c8793e2@toradex.com>
- <sashiko-outbox-261587@kernel.org>
- <3sdt7uhemzo2oiva3piagqfvkzz5axbc4h57gsreoqpvjdonsi@ihkograacajs>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wjQTII6A
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so1038593f8f.0
+        for <imx@lists.linux.dev>; Fri, 11 Dec 2026 16:44:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797036281; x=1797641081; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ASfsRMFqvdoyAzo2npxC68u35Zb3tJUIg1nTDmWIczU=;
+        b=wjQTII6AKPITRO8C3MrJY2NG5ibqUsX2s+XWZvvlBOh7hW/9eco5vqRdN86ASLhYx1
+         LdR0QUopS61D3QWsB7Ge2nLq8hYeC72QBrcwptTyVSQhwurgK2imDasxaX/voGFSw0Pp
+         bfYmW9Jrwrd6ZR88J5mRZ33+HsZewmcI1DoNRWvnBIsMJBBms4xIUIauujzHUBIZ9p7v
+         qkMmPlkXDPfC0Vwurlp2rI12sn9KnYt1c3f0QRP0o6VE7O+DqBsbpSr/GkAR2ykO5Ur2
+         Tt8zdGjJ0A/djq/OPuEIJJbk4jbO09zL8G9oIZ7m2YJXZXOvYOtpoZFgj24V1mqkUe8Q
+         1JfA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797036281; x=1797641081;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ASfsRMFqvdoyAzo2npxC68u35Zb3tJUIg1nTDmWIczU=;
+        b=lBU+PsIqE7Uwiyfx1Trl0/SBVyeNfUV6ul16yBL4tbCkKNnM8eim5Dng4Z5dff8i+5
+         L5kNI62SXOgjAgpPnkxcW6pj5PmjCyowchhFalv7I5nyavyDm4mz86DLBnaTarsbQWCM
+         KQ5KKGWE9lbWoX1R2P+845xCLbx7JbRm/867lk+Z9Yii84p5OiUJ5IVyj0sGZ/PekJw3
+         Kj4CgjHIjv0IDsv3O0siOzUkBKnPQKNCq+us0fzNN8rhl2+/B7/tyYDPbZqVFPP7t3qD
+         oh41b4TyJER0rdb0TOmjT8J1zWhV17LnqzpjcUZQAkERsVB0Ed2WKc0V5m0SQpziwTe9
+         u4gQ==
+X-Forwarded-Encrypted: i=1; AL+hErHfmZ8pBFxJr1/QbZaksB2dgHn0cdB+7MSApJLfmDNTbND4rBukaU72sWo/1XZdIUtJQZk=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEZ+BUx4S5MCz1MtCGoFUX1DJdFxid9qzwk1SDFpWLPyt7Rjao6
+	P0mSCIHsw7Ej5ZGZChg3/PoEuie3SnpdpLEr131UzcpVcVr3YetviZ8=
+X-Gm-Gg: AZFdTZeXtrlHiQnwpVRkYUv3MWdLSOx+5C6MIu2ousq44apd74K11J5Zx044HWo/g8E
+	LNeECejNs85wvZNN5zPVUesQwDRJy+SRIATVQ00nkdCYcJXIwYHtxldaJVH1Lrfcmxj89+sh7Px
+	CSub9rR426BNoUrPEi9CVLuEYikU/oLqCUjE4ZLkQH7wQv4I+ymavgE5o7Uap5rxWurQbJo4CSE
+	d4WWLAHLqW95SkbO2IO57CdQ4cibZSELG0lj8iBgyW0lUU1tnda+k7lCYNuwo3X1cUzmNZ8784h
+	72gxtPdWPJdzoNZy8dXaCXbd8c2iZYQx8BWG5zaUeBo8DJHpCra2mDIpYrS/DBOM9xfr1nAfvjn
+	veeAxuttSpRzWAhPF2SzvJBs34Rj84JenA6VUnMRe7RGEq9sn1/ZOEMFH5xF8iU/DbusA7PJ8D3
+	0xTRJMOfD+CLsxfl6j5+bwWAtGoJscFb6s/D5xMRcyrPmBJLlKQuKB1S/IvwUUlBVR5F8M1GOPJ
+	Vk8rObcYCzCBOyEhKujg4KwScyylfLt9NeMymNfHBIfPeaDN2MIRIE75qMbkxMddtsh60Ts8XT1
+	M76CBS0CArZxfAd9axQddYJQPKKdTpizAe/YjqtsGMDoBH6cHodJAxg0An9wOrwgd6WAesQ=
+X-Received: by 2002:a05:6000:40cd:b0:4a7:150e:cfe5 with SMTP id ffacd0b85a97d-4e4e81934cdmr571359f8f.42.1797036281128;
+        Fri, 11 Dec 2026 16:44:41 -0800 (PST)
+Received: from gm-5411 ([193.207.133.9])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e341e7ab52sm9159988f8f.28.2026.12.11.16.44.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 16:44:40 -0800 (PST)
+From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+To: Andi Shyti <andi.shyti@kernel.org>
+Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Qii Wang <qii.wang@mediatek.com>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	linux-i2c@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Marek Vasut <marex@denx.de>,
+	Wolfram Sang <wsa@kernel.org>,
+	Matthias Schiffer <matthias.schiffer@ew.tq-group.com>,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH 2/4] i2c: mxs: terminate and unmap DMA before releasing bounce buffer
+Date: Sat, 12 Dec 2026 01:44:14 +0100
+Message-ID: <20261212004418.25588-3-gianfranco.mariotti94@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261212004418.25588-1-gianfranco.mariotti94@gmail.com>
+References: <20261212004418.25588-1-gianfranco.mariotti94@gmail.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -60,61 +110,71 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <3sdt7uhemzo2oiva3piagqfvkzz5axbc4h57gsreoqpvjdonsi@ihkograacajs>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 05:56:25PM +0100, Ernest Van Hoecke wrote:
-> On Thu, Dec 10, 2026 at 04:20:31PM +0000, sashiko-bot@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 2 potential
-> > issues to consider:
-> > - [Medium] of: property: fw_devlink does not traverse gpio-map nexus
-> >   nodes
-> > - [Low] dt-bindings: connector: toradex,camera-connector uses base.yaml
-> >   meta-schema
-> > --
-> > 
-> > commit f71219e77617983b4e772f46312d56eb51c457d2
-> > Author: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
-> > 
-> > dt-bindings: connector: Add Toradex camera connector
-> > 
-> > This commit adds a Devicetree binding schema for the Toradex 24-pin camera
-> > connector, modeling its sideband reset, power-down, identification, and
-> > power-control signals as a GPIO nexus.
-> > 
-> > Link: https://developer.toradex.com/hardware/hardware-resources/peripherals/toradex-camera-connector/
-> > 
-> > > diff --git a/Documentation/devicetree/bindings/connector/toradex,camera-connector.yaml b/Documentation/devicetree/bindings/connector/toradex,camera-connector.yaml
-> > > new file mode 100644
-> > > index 0000000000000..27fee3defde7e
-> > > --- /dev/null
-> > > +++ b/Documentation/devicetree/bindings/connector/toradex,camera-connector.yaml
-> > > @@ -0,0 +1,81 @@
-> > > +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> > > +%YAML 1.2
-> > > +---
-> > > +$id: http://devicetree.org/schemas/connector/toradex,camera-connector.yaml#
-> > > +$schema: http://devicetree.org/meta-schemas/base.yaml#
-> > 
-> > [Severity: Low]
-> > Should $schema reference meta-schemas/core.yaml# instead of base.yaml#?
-> > 
-> > Using base.yaml# causes dt-doc-validate during make dt_binding_check to skip
-> > the core DT binding meta-schema checks (such as cell, GPIO, phandle, and
-> > keyword validation).  base.yaml# is reserved for generic common
-> > consumer/provider schemas, whereas concrete bindings use core.yaml#.
-> > 
-> 
-> with core.yaml, dt-doc-validate fails with "'gpio-controller' is a
-> dependency of '#gpio-cells'". A pure GPIO nexus has #gpio-cells but no
-> gpio-controller, so it can only use base.yaml.
-> 
-> Since the binding has been discussed before and was Acked by Conor, I
-> think we're ok here.
+Fix three DMA buffer lifetime issues in mxs_i2c_xfer_msg() and
+mxs_i2c_dma_irq_callback():
 
-Congrats on figuring out how to bypass most of the meta-schema. You must 
-use core.yaml and that will need to be fixed if it doesn't work. I'm 
-adding handling of gpio-map now.
+1. On transfer timeout, i2c_put_dma_safe_msg_buf() freed dma_buf before
+   the timeout path unmapped sg_io or stopped the DMA channel, causing a
+   use-after-free during DMA teardown/unmap.
+2. mxs_i2c_dma_irq_callback() called complete() before
+   mxs_i2c_dma_finish(), racing dma_unmap_sg() against
+   i2c_put_dma_safe_msg_buf() on SMP and risking a double unmap if the
+   callback raced with wait_for_completion_timeout().
+3. i2c_put_dma_safe_msg_buf() was unconditionally passed xferred = true,
+   overwriting msg->buf on timeout or controller error.
 
-Rob
+Leave only complete() in mxs_i2c_dma_irq_callback(), terminate the DMA
+channel with dmaengine_terminate_sync() on timeout, unmap sg_io in
+mxs_i2c_xfer_msg() before calling i2c_put_dma_safe_msg_buf(), and only
+sync back to msg->buf when the transfer succeeded.
+
+Fixes: 62885f59a261 ("MXS: Implement DMA support into mxs-i2c")
+Fixes: 5190417bdf72 ("i2c: mxs: ensure that DMA buffers are safe for DMA")
+Cc: stable@vger.kernel.org
+Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+---
+ drivers/i2c/busses/i2c-mxs.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/i2c/busses/i2c-mxs.c b/drivers/i2c/busses/i2c-mxs.c
+index 0e634c23919b3..4bfd90e4383d2 100644
+--- a/drivers/i2c/busses/i2c-mxs.c
++++ b/drivers/i2c/busses/i2c-mxs.c
+@@ -174,7 +174,6 @@ static void mxs_i2c_dma_irq_callback(void *param)
+ 	struct mxs_i2c_dev *i2c = param;
+ 
+ 	complete(&i2c->cmd_complete);
+-	mxs_i2c_dma_finish(i2c);
+ }
+ 
+ static int mxs_i2c_dma_setup_xfer(struct i2c_adapter *adap,
+@@ -609,11 +608,14 @@ static int mxs_i2c_xfer_msg(struct i2c_adapter *adap, struct i2c_msg *msg,
+ 
+ 		time_left = wait_for_completion_timeout(&i2c->cmd_complete,
+ 						msecs_to_jiffies(1000));
+-		i2c_put_dma_safe_msg_buf(dma_buf, msg, true);
+ 		if (!time_left)
+-			goto timeout;
++			dmaengine_terminate_sync(i2c->dmach);
+ 
++		mxs_i2c_dma_finish(i2c);
+ 		ret = i2c->cmd_err;
++		i2c_put_dma_safe_msg_buf(dma_buf, msg, time_left && !ret);
++		if (!time_left)
++			goto timeout;
+ 	}
+ 
+ 	if (ret == -ENXIO) {
+@@ -645,7 +647,6 @@ static int mxs_i2c_xfer_msg(struct i2c_adapter *adap, struct i2c_msg *msg,
+ 
+ timeout:
+ 	dev_dbg(i2c->dev, "Timeout!\n");
+-	mxs_i2c_dma_finish(i2c);
+ 	ret = mxs_i2c_reset(i2c);
+ 	if (ret)
+ 		return ret;
+-- 
+2.25.1
+
