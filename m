@@ -1,123 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.68
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797074413;
-	b=UEvcY0LP0WcIqTtIh97VHjUizBPpkh5s2OEdPv3OZt6Wg7FP1ek83WQAlPiGvH9j3Rkg
-	 d3ndXttmBuUa4mdZpomOgrofaOd7n1KhuU46I89DC+bm2IKONozSciAYgKX1/KIYXq9y/
-	 lVeZtt3ezU2QW28Ks8VfUfTl9Q28LJCiS99MkWgo+qcms9k7rZl/QlgvqU8nF71yXuOC0
-	 +/PMrPTAzcp9LfYLT9h5BRKe0Z4et0nBBBc0GaYIFcKtTp3uU3LjjeLImW/yEkFbILb+y
-	 d5kDal84Yw82yFhYn+vLdD+h9OLivvB6yLnTyTym8aSa0Qwf5xwq1Z6Yiy9ftjHhwyA==
+	t=1797076331;
+	b=yzPP/7Eov03YNmJWKjMjBQWSRW79y15Wg35Tgp+Cuuy6omXCVBUfmKl3bZm5wb9hP/Cv
+	 ftJu4OdU9nwx15jyLXQfaTYuyNlJAylO2wP9rsGuwRLzUNwIzHbr/qD/GcNcBbhdVay3J
+	 grK7PFyWEtdiHaCYbq5YGWO4iSAzmRf3qpmoAjcbPw17XKfHKoLnVsbozOnCUMIW3SFob
+	 5pI3dqLwhE6sAwugSlsoAKdpDAoENs7QqTAv2OKPBwSB85RAPihMq5+7YyxBrKpCK9LNX
+	 MpJaxdyG5rw1CZED5EQiog6ktww6hdrZV+dHV7cdGPKC3ulotGFecyNvbQtMJRA0h8g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797074413;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=nLCSSNl6OyknEHnSptiqpAoGq7DiuD+ZgeGGI1NIyNA=;
-	b=N8QuhleYAEuFgSIHyFpHyfoJqR4wFFE63yotgOS83abMMK0vDrtCSauaE2mg7+Pldx6Y
-	 0xyL5z2O6rqlkaGkxYiaSBcYT4MyuA7XdZfQmMeeYiognk/F2D1PBB6b2TaS2UNxjmpzp
-	 pYuQt8iZQjvwA9kjuK4/bgpdTW49QNlbjKHLaT2hjRSMd9GIv+9yWC2T/jxf4Ow3jJaIH
-	 JMMPtJl0P++HBIBo+8gCaeGG0FPxzDoF7c5y6PCLMTkB7qVPJGPswdufkI9vT4hc3upVH
-	 yIOd3/8HrPbWqhBYhV3ulKFIprIpEKmxcXlBMlbvN6/yo2h5HXUuC7V4pmWm748dwQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797076331;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ICttCQyOCe2Uc5c87T+ZIuTUDPPdfPn/Zw2xIv9Byn0=;
+	b=VP3eYTeIUxJZIz87C2ZtyCVHsF4FhtolWDoMI3WCeNohpI/ZGzYyWUFU26ZNHpSPxg50
+	 scx/A9xkdxNUwZ3+g75yxqtLHYH95RCMDquVwAKRKUi4/6znultUd4lFdcK1qgmZYg5iW
+	 A22FC/V3EKiCJb8EhwC/hNeGcfxWNtrTJaTTM7s0hbksQkVW9c9Fjlp5FZoM2vIz+M4Yj
+	 b7QQ2vqlq+hrX28LSIn2IrxXoGzTJkdx4vk4T3EAs/DLyw9oJwfmE7a6vHsUsHNgI/KhN
+	 YxQc5qjczlfRuvDQtRZmilzf2lWGMG8DZ6dmP90sRqAtEMqHJejppcGzHn1P+AM9Q7g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=V1OGtote;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BLgFm8gP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=JjuVu0fC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.68
+Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011068.outbound.protection.outlook.com [40.107.130.68])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 838F9606A334
-	for <imx@lists.linux.dev>; Sat, 12 Dec 2026 11:20:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 838F9606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D26FD606A31A
+	for <imx@lists.linux.dev>; Sat, 12 Dec 2026 11:52:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D26FD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=V1OGtote;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BLgFm8gP
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BC58XtG1661832
-	for <imx@lists.linux.dev>; Sat, 12 Dec 2026 11:20:11 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	nLCSSNl6OyknEHnSptiqpAoGq7DiuD+ZgeGGI1NIyNA=; b=V1OGtotekOiL9rvs
-	Ck75aNL/DQsoBjfGjF3rUC2R3Tlk1juFMM/Mhl8gVtNjbRMtFq0vs2lY/ARPiN1l
-	JYsc0yZdOrPA42+yGk1i9o4v53lnBLX0WHjDLUXW6gkQaWuyKoWZ3FmyNGHfiJp6
-	9pUaXYED91aN0pBgyvnGCExrhgyLXZkku3kFVnqTcK8opTrkgH45DMq2Q6eXzk3d
-	IbKpa70ZUua+/qACGPrv8fusA0984J7rs5PqKFFHFUu28u9/ZvAqxX6z742E94L8
-	a5gLYiK8c3G4YjFE2u3iXbBvAIND6B2gA3tMaURiqevzVqXTYPpFK0Cu7VzcSi5G
-	79kedw==
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgygt8kae-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <imx@lists.linux.dev>; Sat, 12 Dec 2026 11:20:11 +0000 (GMT)
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e0a705db8dso1144452b3a.3
-        for <imx@lists.linux.dev>; Sat, 12 Dec 2026 03:20:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797074410; cv=none;
-        d=google.com; s=arc-20260327;
-        b=c8k/L7uaPasZpIMOdn11+MoeDpCoRDgeaoAV+KXxMuTUR6jKCxw/4SYcRHDGwIfwzo
-         xrAgpnUrlB23QHRNfGFmdkDHveeuFLUODLs2UBLTuQSK5EIOFj1O3Bad9b0FbaLI6NOc
-         JG2N5mg84+vZt1dkU5YGKexSkvCyRQBor57uNcwKKD4n9JOCgn4cslVZlJqIltBwBnGU
-         hEEFESELM4NyZhED08mQ/rt15pdA1Tv5zEf2kjO7cDbl9NFVqOiLz/tg4+M0QatbsDY4
-         qlRSkiq8nQ7wyYEdg72qT6+t/uwPFkQe+5vtuzVZawpvf4kf1XV2qytR3aCgfyr0Ll5x
-         rheA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=nLCSSNl6OyknEHnSptiqpAoGq7DiuD+ZgeGGI1NIyNA=;
-        fh=VwlahQTFecmELp1tpOJNfyKsweCabadAhI7RLI86dss=;
-        b=e3rUmiozaf+B+Ai/StSC1AZDGwYF2T7VCLRJGaG+maeQNpWwOQIImhOBWWQpDiZY2G
-         fXDFA140uXzwgbFNCSxVqrQt8dW2cfJ3Qnm3JSspsM7ktCyJg8060Ke7vtgBXis0fA0d
-         L5qUhVyc+g5uTcilYLurTbDqxlYp8dqL01mlTqh+XLe4Yo3WivgRQPZSFpAo3tNUKMkI
-         s5mhHn2jpqUmbI/F4EOZ6CLJy4LcIqL7sw0HuXP6g659hnW7TxR4amLpTUBAhC4gMKlD
-         wyLBv9vbRoL9uF34k1W1vjAigHr0Oq8r+aMahbxkfqHftRw89rBx5QgCuqWgcM+AUG1x
-         aa5A==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797074410; x=1797679210; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nLCSSNl6OyknEHnSptiqpAoGq7DiuD+ZgeGGI1NIyNA=;
-        b=BLgFm8gPtJygnZlS9SoBUfZe4BZST+OG5Rz7pqiHWDMyGrLssOFck+wOwKAPCrF5Pv
-         YhVKUhl9+S65+cRe44BsNTfBwr/SHeymnAlCDTC1zusYJ/cef6dCM+05Bd8AhUxMk7ho
-         fHcOfsUoS5oneXB3YwfMpzlAkI+rdv5QOt/KvAuCyorvhYkR9CTnKorqV+UOWRW/7WLb
-         d2snBC/ylGNk3iuJxi3g7TDYPQgVvTkJ/71Nj23i8GrdHuyMTsMJEWnscN1nyhuyeCfh
-         w+rng4cz3B70qsQxVtRyB8Hupf6ZfvHu9C7xIkrQ5h1lceETXRdbF0P5XD8Y3dK2kXfO
-         NIXQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797074410; x=1797679210;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nLCSSNl6OyknEHnSptiqpAoGq7DiuD+ZgeGGI1NIyNA=;
-        b=1My7xv0JjgltM8aLqnHtIbVAx/No9tlIDjQvsvLQSmdGjrXWpaxhooOTFJLggmD0pO
-         nbq2kCK9ZYYfFmipXNfRvIhO6WIMgVcu4yZDmtlWZq62CzqxV5CdKBIJ/TCE4jSlMRWF
-         l5X+WY/bY+Jz5nrFcq1/5Sl7j/4KeIeDfS7cU1cY7dtrBcxGzNacPpBIZpeNFUnXo/AJ
-         LLyanjB45o3nHo4UehQIueAXmC6LJyWaGVwUH2dTYa7VyEmv6MgB+xcZUTOSDm/3CWu4
-         TVW3UWMkDigGmcklQM2c/BpGfMXDTotMGMtWlNV27GXGWg46fg0zQvgI5HXhsXZ5CFBC
-         b+sQ==
-X-Forwarded-Encrypted: i=1; AL+hErFNXtRjyk/5lW9ZVgXfXbQJL1aROLDgQDmhFnfDPHDZ6+jr1PLeLpfJ1s3RJcyKTIClUUM=@lists.linux.dev
-X-Gm-Message-State: AB4q+uF60gc3fx+DgDUao88vR3V59etc4PUYzG3EswfSNC0OIGBksLhM
-	05BHIPXOr1/sosTo1o+A1W/1EbRmJMXPDH/PuFBP0cprWlNguuDaRR10Wi9S0w6xETMQB54ul47
-	3TdNSDB3eKPzaFsLmYcCOtAPLVqTYFLmSf45o4ieUeTSvXQS8DBL71b6YHdiXoiKeXJozavWyGG
-	6AIbaayr2CDAABqiU6t3QEKFmE8Iixmw==
-X-Gm-Gg: AZFdTZfTiayHD9uJOiu2W5nCaBjIWKht88l7Qa49kOFo/xOoiqvXLWoJl75XjYelEdY
-	asz/w+shTjDzm3b4eprXRlneNa0LJ7gotiavQcLP2VdkdPdERUEilmDR2Jrec8mcxUi0d1TbgsZ
-	wpXALeByYrFCiAPsMuM1i7HIubqdllrXfd1WteV4uDz9WL7vdSKkXpA1eVucYfi8FeQaBs
-X-Received: by 2002:a05:6a00:94c1:b0:8e0:3ea0:803b with SMTP id d2e1a72fcca58-8e97e69e27cmr1268872b3a.0.1797074410327;
-        Sat, 12 Dec 2026 03:20:10 -0800 (PST)
-X-Received: by 2002:a05:6a00:94c1:b0:8e0:3ea0:803b with SMTP id
- d2e1a72fcca58-8e97e69e27cmr1268847b3a.0.1797074409742; Sat, 12 Dec 2026
- 03:20:09 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=JjuVu0fC
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=l/RuqMt4qGax4SFJZaIlepums0mK3HxNaiTjxgJB8o121+tcSkofWMsFozRThsRCraxYVZs/VdtFs2I1m3ryAf8p/dUUGeqGU0S/Z55OJhC1DDY6LwFbFunLk3es97Q8iwj/eMeIz+TVDUB6PyPRBGmvfjE6+1VSaARBh0F839YtvubZWRO8/+XU6sRzCrR3WnKHEtR9bZor0rlnEKaStXQqldPQbnkfRXQKdVLtFRUmamZQYrjs4vRRvcyE8WTE365Xm1BdrgH+wtioVyrNDJSHn776itFR5D57JyR+WBE4PPR4vPO8eEpZZ2nICrAMrT26nf3DNEM+4uzbTiAjsw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ICttCQyOCe2Uc5c87T+ZIuTUDPPdfPn/Zw2xIv9Byn0=;
+ b=ReKsNPCJt6sKH1liSBLrDE7Jt0q0OCMy8bGhc5ddB/xOJd84EuwcuraFWzIYhCPN/Q+0u7cpvXJNuxc4H1QBE6CmofN16mMZ5dwUqgklAfjzpjjb7+qcxrBCnHddtATpN6grAovixvJ9HX13s0DmlaFqkWjK/mYr3rBYw8mL8gq//jl0WwtyIDq9zdNxDZlPPW3fBleEuXsma2RJPDSD9pdYESbS4Q0lqXcq3WXpvMOGx101B4pNQZOttTG+6ddZBKps0AS0EheMDHvJtx+xtY42KcaWZmBbSU7Jn49WEkYzxgi0rNU1ID7JiLxnrtTv8l3upmvmjp25RE7Ed599rw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ICttCQyOCe2Uc5c87T+ZIuTUDPPdfPn/Zw2xIv9Byn0=;
+ b=JjuVu0fCF14ahNME1yqQuZcHDmpYqTrskNvkdPslAH++gEHZjWVpawSP6X2Gw5x6mtiIm6VwLGSalHRweFBrEDaqK+HY1WHr3IlLRnkqnwO7VV8TkJEjhcYJIv7PyNk1cNkP64XJgWq64Ldcyt/yCzNIZTts9tZY7JanXQSZx4Pi4Nhe/xZ7s8tUaD64c79KoouP2JOJ+xcxErSijQmFfDkglZoEoY6F0F0pe6qTrpOkgOtZ0eyiuhOFqqQ75fqYLAS28VpfCypTW7/pJIVngAHSROOeaj43CBf1kLRQGA26LB/h3nU8Q5AePn95C3ui4xy7k8TmJ96aOVZ6AIBn/A==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from AM8PR04MB7874.eurprd04.prod.outlook.com (2603:10a6:20b:24d::9)
+ by AM9PR04MB7682.eurprd04.prod.outlook.com with HTTP via P2P; Sat, 12 Dec
+ 2026 11:52:07 +0000
+Received: from AM8PR04MB7874.eurprd04.prod.outlook.com
+ ([fe80::ac38:1699:6f18:c5d9]) by AM8PR04MB7874.eurprd04.prod.outlook.com
+ ([fe80::ac38:1699:6f18:c5d9%5]) with mapi id 15.21.0709.009; Sat, 12 Dec 2026
+ 11:52:07 +0000
+From: "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
+To: Andrej Picej <andrej.picej@norik.com>
+Cc: Peng Fan <peng.fan@oss.nxp.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	kernel@pengutronix.de,
+	Fabio Estevam <festevam@gmail.com>,
+	Teresa Remmet <t.remmet@phytec.de>,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	upstream@lists.phytec.de,
+	Peng Fan <peng.fan@nxp.com>
+Subject: Re: [PATCH v3] arm64: dts: imx8mm-phyboard-polis-rdk: Keep WLAN powered in suspend
+Date: Sat, 12 Dec 2026 19:48:26 +0800
+Message-ID: <20261212114827.1635347-1-peng.fan@oss.nxp.com>
+X-Mailer: git-send-email 2.51.0
+In-Reply-To: <20261211060857.3998466-1-andrej.picej@norik.com>
+References:
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SI1PR02CA0024.apcprd02.prod.outlook.com
+ (2603:1096:4:1f4::12) To AM8PR04MB7874.eurprd04.prod.outlook.com
+ (2603:10a6:20b:24d::9)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -127,252 +108,73 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211215751.510915-2-ivitro@gmail.com>
-In-Reply-To: <20261211215751.510915-2-ivitro@gmail.com>
-From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Date: Sat, 12 Dec 2026 12:19:55 +0100
-X-Gm-Features: Aa3M54qxcv6ILIVKowXFLkbLSxFY_mwe_CF7mjmC2rSk5RpqX5jm0UZ2ydrVUeY
-Message-ID: <CAPx+jO_NES6uYiH=Y83fHbBBXyHqd1XEkokQMO0WNiQT9YkWMg@mail.gmail.com>
-Subject: Re: [PATCH v3] pmdomain: imx8m-blk-ctrl: fix suspend/resume order
-To: Vitor Soares <ivitro@gmail.com>
-Cc: Ulf Hansson <ulfh@kernel.org>, Frank Li <Frank.Li@nxp.com>,
-        Sascha Hauer <s.hauer@pengutronix.de>,
-        Pengutronix Kernel Team <kernel@pengutronix.de>,
-        Fabio Estevam <festevam@gmail.com>,
-        Vitor Soares <vitor.soares@toradex.com>, linux-pm@vger.kernel.org,
-        imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-        Marek Vasut <marex@nabladev.com>, Adam Ford <aford173@gmail.com>,
-        Dario Binacchi <dario.binacchi@amarulasolutions.com>,
-        stable@vger.kernel.org, Advait Dhamorikar <advaitd@mechasystems.com>,
-        Lucas Stach <l.stach@pengutronix.de>,
-        Francesco Dolcini <francesco.dolcini@toradex.com>,
-        Peng Fan <peng.fan@nxp.com>,
-        Alexander Stein <alexander.stein@ew.tq-group.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Authority-Analysis: v=2.4 cv=FayiV5+6 c=1 sm=1 tr=0 ts=6b1d2deb cx=c_pps
- a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=yx91gb_oNiZeI1HMLzn7:22 a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=m8ToADvmAAAA:8
- a=1sDxc9piAAAA:8 a=8AirrxEcAAAA:8 a=8f9FM25-AAAA:8 a=cHuTVevf-bZDx-Y_8jAA:9
- a=QEXdDO2ut3YA:10 a=2VI0MkxyNR6bbpdq8BZq:22 a=kCrBFHLFDAq2jDEeoMj9:22
- a=SbZ2-jNbB10f3ECG57Fo:22 a=ST-jHhOKWsTCqRlWije3:22 a=uSNRK0Bqq4PXrUp6LDpb:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA0NCBTYWx0ZWRfXzyDsldHURDIv
- +nCJW5M5nOzllh62qC48nmQcGrf7Qs1/moBD/6BHn/G+1IK6viUR6qMy0iB9b3ILZHZsBr9/EWT
- QOR18OQGzIYvZIYGHod6MbrRlmgljborLh48QOXETTlnYk2XTSWChzbjwkBBy4D6AND2UySDUMz
- 8YVXLDTDTTSKrvQf66ABvDRys1JY4eHc8B7rq20pmT8FbvC/QBulhmUGyGTd39/e/q74Ko3uG+i
- u3PV1+WB1ps+FFz4zBRIbC5TWRzadiHthQ9ZEwmV7xorSt1nVSYIUDMKk2IiYaBcePvmAPSErPy
- dNd4ZLjWERB7+SMlNUkIw388U52LA2dbsSJtACxoLzhNXeA1ebmrqILeOiSZQvBVxze48c0YGR6
- D4Bs8G513x0LjT57WewpTBQV1jXh3jqThr3wUpjJMDnqN4JH98QFvMGQOlELwqfMT5KLNNUccwV
- kAa+lFrqDK+4fryYuQw==
-X-Proofpoint-ORIG-GUID: G2rsAZL2qWMOPquKpF8i6pC8wVvXNuAR
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA0NCBTYWx0ZWRfX/eBDnjn9Em3k
- 5wNql5ngQf+sqRHKd54hho91Ekugr7xKV3GJwUNJLE4K40uYiCFXrsBuAvzpfW94R++JJl4eE6m
- jKXAIweBc1AlwXtnc2kDBZcvyBpwRNs=
-X-Proofpoint-GUID: G2rsAZL2qWMOPquKpF8i6pC8wVvXNuAR
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_06,2026-12-12_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 impostorscore=0 spamscore=0 clxscore=1015 suspectscore=0
- adultscore=0 bulkscore=0 phishscore=0 malwarescore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612120044
+X-MS-TrafficTypeDiagnostic: AM8PR04MB7874:EE_|AM9PR04MB7682:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 00a6298d-3ca0-4dfe-b096-e88d61a1e1e3
+request-id: 91cc13c2-c6c8-4b09-4bd0-08df584658bd
+X-MS-Office365-Filtering-Correlation-Id: 91cc13c2-c6c8-4b09-4bd0-08df584658bd
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|23010399003|366016|1800799024|376014|7416014|56012099006|11063799006|18002099003|22082099003|261022075727099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	Y+R+UmdR/7TGA9VstxK7NHwvZ7k+6uyP2mwe8zeAcNRfo3JjPiBkWICSemszXW9Uu58vw2ddDSHgKH3KWAA4v5i2K6eDwirrpLZCamhlf4N2lmY7QHfjjOemTSneXTC5mPmWtS3pKIjuYtxlQMXE0LLxFK4U0VmrfCOmGDnQLwLkhlw2ljJuF8Nvg7SPYvrMACc9DIUwA6x7VRPxN90r5xa4UeA1ZdXrJyA84XNZ6apXmZ29ZD3Owews3UGwVv/NZvODhW8qzXh8ZjPNU+BHT31fJxZcWJn8T4p971ci64BMvKroR3U+FPlQhm2I73TxXTdJZIvNKaupHXkaoM7sv8EH3x8nYlzLwLLGaK9XxmpWU1sbV6TlM9OjPJzO/XZNLT0jxAz2T4W855K9hM254VbcnzghiAjT4R+mfLrwxyO7qFZvw3lp+ZWEZ+tlgENCQxV3fuZOtucCSGeFRCk9QydENdDhNImw6l5jFbVHeAZ7pAXNYRyZay4GziGxQjZH9BNaNmPWfxjhDU6QMQHBX7Dtm66a2LAS5B26qoRcL/MQ75p5nbKA0YJ2RTCYccUWAle4wnI29CX1zg3UYgpsbYMmRoI/TrZfUfy0cfVq2J8QVYihxPEX/xr/wc6bo/jXZqdvSOaSkdFmIBZ5SPxg53kRBbQWUBq6glYnhp22gnw=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(366016)(1800799024)(376014)(7416014)(56012099006)(11063799006)(18002099003)(22082099003)(261022075727099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?W5Zg9+9FMBvI49Kp0HmjmVROJVgA7emwzY3KP1xPsCfzLqCygt+UtuygAjJL?=
+ =?us-ascii?Q?R58KQiquXXoKvOW+zj33owAfZq7UTuvBdcBauQjBNtOxHfyDNcEhLosM1YcA?=
+ =?us-ascii?Q?Ix2Ox0twKomNyiEwHNjp9n1qxjANM6ezIaID94cCDhiko9X2Z/gHz16Qy3Qf?=
+ =?us-ascii?Q?69gHPoIGCK9ao7AcvPC86ClJikPXQHz4BHxJK4wsFWACMXyP1By08lRgtooE?=
+ =?us-ascii?Q?awuCRgKNLwN4QkYSc4IOQpIQVvxp20vTKTw4MEXHn55NFSWAbqcBgaMUl7OX?=
+ =?us-ascii?Q?dfgLSI/zv56wjDf/bv2tX5+/IeST8sc3kxxs8T4TrJqORWCAaAni5XgCsGJr?=
+ =?us-ascii?Q?lyCGdJgTRV+U9P2imX0WAcKufpbcK24nBi9dVWr7fCHoU/WzBnn3Lh07CKrZ?=
+ =?us-ascii?Q?HDzfM9Bg/7s338G0B2Kx8VZZJjucfcskGfwBdmDtJb2HOkprmV2OGA4ihgNl?=
+ =?us-ascii?Q?+E9L7IEEv7qsZnfVIxH2VnmQSzu5hZjwGL8G/Zx+GgNVZlJmUPvo4In/itjw?=
+ =?us-ascii?Q?9bKHnaxAaPoAwqD3Nxsjr5DIL9UiRo69b00zWNgNaeD5LTexPKB+wdC/QvqK?=
+ =?us-ascii?Q?rbDw0KlU3aiQ7jZkoV3AFE6f5ZZpjDG1K70R+AWuyzsPdv161RgYZn276Hr2?=
+ =?us-ascii?Q?Sjw3p8H5WTf7gy8gnGaV+UWNAkfiJFQ1yDtLBB1Qe426MAriWFpxwgPPQH7F?=
+ =?us-ascii?Q?i9/TMbm95bOBda+tgdVpRhnQPuoIXRpWUsrxiRA/d0Q2tKpcyndAdreGFTGv?=
+ =?us-ascii?Q?+0RDkhn95m6/COfAhCD2uNRHJizo390k4eCn2UHHsjLYiyGF2Z+WwEDGZ4lh?=
+ =?us-ascii?Q?5+SbtqEqVld6PqxgdQy5oWKMG0hLjYln8itqr8cI3PC/2MmlesTR0VdNCfn6?=
+ =?us-ascii?Q?04jX0TdDyvtGJg0c8fJyUEgWd44H8rtdlc3bMwMc8QqRzfZLEx5eHT7xxSyN?=
+ =?us-ascii?Q?Ze9c+ma6pb+4mq2SS4SwfDeSsOLsse3IWfdGkUsOT6o6A6PEkIw6ISHGV9vu?=
+ =?us-ascii?Q?3rTXg9leZQm5L0laH5PDCeszY5rRTsahH+VGn4NgGIojITYHS97RqsKOBsAb?=
+ =?us-ascii?Q?Y4COTdwu03W6TY4oFk9Dd2igRkUd6AGKaJHO2CcxaCpaLGFvfaEkBwm6gQOI?=
+ =?us-ascii?Q?76ilkt4/hyMDvPOrP4mDvO2Uxx8YdFXMhQf9EoRFWJnozK3f1qa4cWy9ADxS?=
+ =?us-ascii?Q?c90Yf3YDeGy2arhvHUm9VmCvBjG9uUqZTxWPbd+crnAAHFGDHiR7E5k0/QX0?=
+ =?us-ascii?Q?ZRLnmIaPag5FURf54XE/D1cT7IyGqwb18rIS8EoqGF8Le7FOCd6nVX2ttvOQ?=
+ =?us-ascii?Q?t3zF15f7Zw7QE3EPuJDSl3N35m6xwZhMgovWkdso2xT+sWTAbyZjuSJPSKgk?=
+ =?us-ascii?Q?l2uSYFf2Kk8ABiYVS35HmFF+DetWp1OUPuhb4BAG0/iV3Jtz3m/NVgvMaYnG?=
+ =?us-ascii?Q?s+AuF1O5A2qsaVfOHXQxWxjxMiKnac+5yEdl3GrexIRjkQr7RlUqC5HHxgZA?=
+ =?us-ascii?Q?48zVBKbmJoALBkAlAGK+cITvIet+QnOHV2MBzzqfgbLW9uKfveNNc0Emnz3K?=
+ =?us-ascii?Q?RG/yy2Sc0q7MwZYh+N53iZsKZrbo+monrTpl9jQa1Czn6LTugZFds9CCts5+?=
+ =?us-ascii?Q?YrCQcZTgUoQUPbDEGqmeJRtX6tog6QXIE4DEvQ6IMmfYYVqyUaCa57tooP/6?=
+ =?us-ascii?Q?pjXbpcIMz9P7+hPvJH0FLknbKs6YqK92NzA/BwAl8tsl0HFvtslK2PfcSl7e?=
+ =?us-ascii?Q?aLIOanYc4on/DyJ6HvdlxDM7f6cL0mshwR+4fmLzFlcwKHPjUZWw?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 91cc13c2-c6c8-4b09-4bd0-08df584658bd
+X-MS-Exchange-CrossTenant-AuthSource: AM8PR04MB7874.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 12 Dec 2026 11:52:07.2379
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: uL0gtge5jF8r2qpRaCFBbz8Fbx64vtZlTN/vOawKQInDQVe8w+g14TsusU/JO3QzKNYUVf/zOIan3A6EGW6qmUJ/Iu7gYEssSiBBu3ZmES+NmTc0tpJRHvt2Q7POokhi
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9PR04MB7682
 
-On Fri, Dec 11, 2026 at 10:58=E2=80=AFPM Vitor Soares <ivitro@gmail.com> wr=
-ote:
->
-> From: Vitor Soares <vitor.soares@toradex.com>
->
-> The GPC domains behind a blk-ctrl are driven with runtime PM on the
-> virtual devices from dev_pm_domain_attach_by_name(). Runtime PM is
-> disabled in the noirq phase, this is why the ->suspend callback exists:
-> it keeps the virtual devices runtime active, so the runtime PM calls in
-> imx8m_blk_ctrl_power_on() and imx8m_blk_ctrl_power_off() do not fail in
-> the noirq phase, while the genpd core powers the GPC domains off and on
-> through the virtual devices. This requires the virtual devices to resume
-> before the consumers of the blk-ctrl domains: genpd_resume_noirq() of a
-> consumer calls imx8m_blk_ctrl_power_on(), which accesses the blk-ctrl
-> registers expecting the bus domain to be on.
->
-> Nothing orders the virtual devices in dpm_list: they have no parent and
-> no device link to the blk-ctrl or its consumers. On i.MX8MM the VPU
-> codecs resume before the virtual devices and the CPU hangs in
-> genpd_resume_noirq() of 38310000.video-codec. The system never resumes
-> from suspend to mem; with a watchdog running, the board is eventually
-> reset. The same happens on i.MX8MP with the media blk-ctrl, where the
-> CPU hangs in genpd_resume_noirq() of the MIPI CSI-2 receiver, and with
-> the VPU blk-ctrl when the hantro-vpu module is loaded after the blk-ctrl
-> has probed.
->
-> Add a stateless device link from the blk-ctrl to each virtual device,
-> bus domain included, so they are suspended after and resumed before the
-> blk-ctrl and its consumers.
->
-> Fixes: 2684ac05a8c4 ("soc: imx: add i.MX8M blk-ctrl driver")
-> Cc: stable@vger.kernel.org
-> Reported-by: Advait Dhamorikar <advaitd@mechasystems.com>
-> Closes: https://lore.kernel.org/all/CAAPs2HTo=3D4+AEw1+vcU6c9vt_O2BfF+gv3=
-FFvx9G3KLLzCOsHw@mail.gmail.com/
-> Closes: https://lore.kernel.org/all/fccbb040330a706a4f7b34875db1d896a0bf8=
-1c8.camel@gmail.com/
-> Suggested-by: Lucas Stach <l.stach@pengutronix.de>
-> Co-developed-by: Francesco Dolcini <francesco.dolcini@toradex.com>
-> Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
-> Reviewed-by: Peng Fan <peng.fan@nxp.com>
-> Tested-by: Advait Dhamorikar <advaitd@mechasystems.com>
-> Tested-by: Alexander Stein <alexander.stein@ew.tq-group.com> # TQMa8MPxL/=
-MBa8MPxL
-> Signed-off-by: Vitor Soares <vitor.soares@toradex.com>
+On Fri, 11 Dec 2026 07:08:57 +0100 Andrej Picej <andrej.picej@norik.com> wrote:
 
-Applied for next, thanks!
+> Without cap-power-off-card, brcmfmac keeps the WLAN card powered during
+> suspend and requests MMC_PM_KEEP_POWER. usdhc1 does not advertise it, so
+> mmc_sdio_suspend() warns and the card stops responding (-110).
+> 
+> Add keep-power-in-suspend to usdhc1. As the card stays powered, also keep
+> NVCC_SD1, the I/O supply of the usdhc1 pins and WL_REG_ON, on at 3.3 V in
+> suspend.
+> 
+> Signed-off-by: Andrej Picej <andrej.picej@norik.com>
 
-Kind regards
-Uffe
-
-
-> ---
-> Changes in v3:
-> - Rebase on ulfh/linux-pm next, on top of the boot-on series from Dario
-> - Patch 2/2 of v2 was applied for fixes; this is the remaining patch
-> - Collect Reviewed-by and Tested-by tags
->
-> Changes in v2:
-> - Link the bus domain virtual device too (Francesco)
-> - Add the per-domain links right after attaching, before pm_genpd_init(),
->   so the error paths stay symmetric (Francesco)
-> - Rewrite the commit message: v1 described the ordering as a
->   parent/child effect, but the virtual devices have no parent; their
->   dpm_list position relative to the consumers depends on probe order
-> - Explain why the ->suspend callback is needed, as asked by Ulf on v1
-> - Add the i.MX8MP media blk-ctrl report from Advait
-> - Drop Lucas' Reviewed-by, the diff changed
-> - Update the ->suspend comment, the order now comes from the device
->   links
-> - Rebase on ulfh/linux-pm fixes
->
-> v2: https://lore.kernel.org/all/20261126164058.2373605-5-ivitro@gmail.com=
-/
-> v1: https://lore.kernel.org/all/20240418155151.355133-1-ivitro@gmail.com/
-> ---
->  drivers/pmdomain/imx/imx8m-blk-ctrl.c | 31 ++++++++++++++++++++++++---
->  1 file changed, 28 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/pmdomain/imx/imx8m-blk-ctrl.c b/drivers/pmdomain/imx=
-/imx8m-blk-ctrl.c
-> index 680a76b49ac4..0b70797e758a 100644
-> --- a/drivers/pmdomain/imx/imx8m-blk-ctrl.c
-> +++ b/drivers/pmdomain/imx/imx8m-blk-ctrl.c
-> @@ -341,11 +341,21 @@ static int imx8m_blk_ctrl_probe(struct platform_dev=
-ice *pdev)
->                                              "failed to attach power doma=
-in \"bus\"\n");
->         }
->
-> +       /*
-> +        * Make the genpd virtual devices suppliers of the blk-ctrl so th=
-at
-> +        * they are suspended after and resumed before the blk-ctrl and a=
-ll
-> +        * its consumers.
-> +        */
-> +       if (!device_link_add(dev, bc->bus_power_dev, DL_FLAG_STATELESS)) =
-{
-> +               ret =3D dev_err_probe(dev, -EINVAL, "failed to link to \"=
-bus\"\n");
-> +               goto cleanup_bus;
-> +       }
-> +
->         bc->power_nb.notifier_call =3D bc_data->power_notifier_fn;
->         ret =3D dev_pm_genpd_add_notifier(bc->bus_power_dev, &bc->power_n=
-b);
->         if (ret) {
->                 dev_err_probe(dev, ret, "failed to add power notifier\n")=
-;
-> -               goto cleanup_bus;
-> +               goto cleanup_bus_link;
->         }
->
->         if (bc_data->boot_state_readable) {
-> @@ -406,6 +416,15 @@ static int imx8m_blk_ctrl_probe(struct platform_devi=
-ce *pdev)
->                         goto cleanup_pds;
->                 }
->
-> +               if (!device_link_add(dev, domain->power_dev, DL_FLAG_STAT=
-ELESS)) {
-> +                       ret =3D -EINVAL;
-> +                       dev_err_probe(dev, ret,
-> +                                     "failed to link to \"%s\"\n",
-> +                                     data->gpc_name);
-> +                       dev_pm_domain_detach(domain->power_dev, true);
-> +                       goto cleanup_pds;
-> +               }
-> +
->                 domain->genpd.name =3D data->name;
->                 domain->genpd.power_on =3D imx8m_blk_ctrl_power_on;
->                 domain->genpd.power_off =3D imx8m_blk_ctrl_power_off;
-> @@ -417,6 +436,7 @@ static int imx8m_blk_ctrl_probe(struct platform_devic=
-e *pdev)
->                         dev_err_probe(dev, ret,
->                                       "failed to init power domain \"%s\"=
-\n",
->                                       data->gpc_name);
-> +                       device_link_remove(dev, domain->power_dev);
->                         dev_pm_domain_detach(domain->power_dev, true);
->                         goto cleanup_pds;
->                 }
-> @@ -473,6 +493,7 @@ static int imx8m_blk_ctrl_probe(struct platform_devic=
-e *pdev)
->         for (i--; i >=3D 0; i--) {
->                 pm_genpd_remove(&bc->domains[i].genpd);
->                 imx8m_blk_ctrl_put_boot_on(&bc->domains[i]);
-> +               device_link_remove(dev, bc->domains[i].power_dev);
->                 dev_pm_domain_detach(bc->domains[i].power_dev, true);
->         }
->
-> @@ -481,6 +502,8 @@ static int imx8m_blk_ctrl_probe(struct platform_devic=
-e *pdev)
->
->  cleanup_notifier:
->         dev_pm_genpd_remove_notifier(bc->bus_power_dev);
-> +cleanup_bus_link:
-> +       device_link_remove(dev, bc->bus_power_dev);
->  cleanup_bus:
->         dev_pm_domain_detach(bc->bus_power_dev, true);
->
-> @@ -499,11 +522,13 @@ static void imx8m_blk_ctrl_remove(struct platform_d=
-evice *pdev)
->
->                 pm_genpd_remove(&domain->genpd);
->                 imx8m_blk_ctrl_put_boot_on(domain);
-> +               device_link_remove(&pdev->dev, domain->power_dev);
->                 dev_pm_domain_detach(domain->power_dev, true);
->         }
->
->         dev_pm_genpd_remove_notifier(bc->bus_power_dev);
->
-> +       device_link_remove(&pdev->dev, bc->bus_power_dev);
->         dev_pm_domain_detach(bc->bus_power_dev, true);
->  }
->
-> @@ -518,8 +543,8 @@ static int imx8m_blk_ctrl_suspend(struct device *dev)
->          * can power down our domains and more importantly power them up =
-again
->          * after resume, without tripping over our usage of runtime PM to
->          * control the upstream GPC domains. Things happen in the right o=
-rder
-> -        * in the system suspend/resume paths due to the device parent/ch=
-ild
-> -        * hierarchy.
-> +        * in the system suspend/resume paths due to the device links to =
-the
-> +        * genpd virtual devices added in probe.
->          */
->         ret =3D pm_runtime_resume_and_get(bc->bus_power_dev);
->         if (ret < 0)
->
-> base-commit: 054c7e3b45d84e3f710471756775a3fe0740cd17
-> --
-> 2.53.0
->
+Reviewed-by: Peng Fan <peng.fan@nxp.com>
