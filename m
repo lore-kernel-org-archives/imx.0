@@ -1,60 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065487;
-	b=x/d0Wk1BUEXZn/AnmzOesAO6GvOyrVXo08K28pYSYLnIG0lhnDqSN8pLmuGvn1PTCzRf
-	 5vqVTuhuEx57AgxRdTUFAa2F7FkWvu84Z+XhM9eFmXuJw/9WdqGVuAoacBBNv6tYWz0KK
-	 WnmHsV+Wa43P8vezSVWtJjnECja0fclXLYq8bHUuPMkqf/tXZ95z5YmB65524qvBony1V
-	 nlz0meKBoDzgZopfiTVRe85qLtdBaHJd69gd69WoUQcU/eNqp2Z5Pm0TnQ6ZwW77NAxzY
-	 ErgT5RXYXDEnwIC3UMUL6Qmfh7jqEEESJmF6l/QVkCFwJvlhAP+AYK/XUYp9PF4D2Nw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065487;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=/Rxcea55LEnp9NF37wuOLdVuMz2SSSkzHAz1f9ntY/w=;
-	b=fvOnFNiLcVGBRQAkRm0940TA2edL6o7ixz/yndwz84w4jMUAgYhMigrtYeCMByC8OIE2
-	 QnsAYxWGAg0yJS6Hcz2Fzf/YYSYuWvJjwVxMseXLLklzVuP5HQFLM1x4kqIOEXu3uIRwE
-	 EYQWCAmzfdTw9jbyYK3EQoH2xyBA8bz8bDzLUosu17BqhQCJnClFT8Gh/xAm7CYrDUbdG
-	 gRybkO1wrJeHlt5gvXavwQgGzKluzVT5BXGHunZaOm0mi/akoGgKCvTT2Aq1TEoxKy7Re
-	 by6pkMO0pfs+AR+Yhl34hlg8GuNDtBlIaFjitzfSmMYbCIeM3RaM1XdWBDMugNUPt2Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=YQ4vcVSi;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.16
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797065544;
+	b=KVQIYOXupGrluqeAyRQ9SMA7cwP/cOf1Mrfuy4t5zYN72m1syZUkiQE5ROpStOx/yBWc
+	 d2DtGIyNyCziA4tYq7/olaeRqbv5RuIXkU3rtLhQd5MbW2tsYFn/UCT1xMevisP6j1EpS
+	 6LK4+MeOyJgRv4DeXh3I6FYGORLirAcu84YBnucXUwQXR+BVqo47DdPiFi0QYpncd9wLi
+	 EWgeRkLfM4nj8pZN9NE0/ArNRjOWvlJmCexhBnQsOjQXbYrJFjf4gh6CiIUwS0XsRxLA7
+	 ciPil9N85xpNnsMKUhepc8o7reHPODirZMeUDBV7OrQoZij2WJMFbAU/iEGsWW7BPwQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065544;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=zeUwEqR4fW7uyBORnZjlbSX8ceik/9oP5vzec29O3LY=;
+	b=0N5D2+AXxMQq5/ariqitBmW67rSDW0pRADgIBte7xKKzQ+YZfBcalmH5HQuTLKj1JjTC
+	 4AydgAqXXRKnRRX/HJfRJIXKid/Qkal8ZlV4rt3hpvTzUD0ppEFw+5RViWaPzWyBxrbbM
+	 oe6sfxAbDFKZL15v2IzSUn1sF+rFrLu5jaZnmIkNOChZHgCV2yz37CnKKXBF5HkC6jhb9
+	 bTd/yvrkpjsJa6AEftPnBDI2zPD49Zmrk6u+bILdYtxeYSOugbL1o7Eklttfc6RSIZ0qf
+	 EBOHwp12KRVEL4bwg/2h7+kGUJve4sLi/AJlw7Dh78ThfkTl04SAB9tAMsH6Jl6+zZg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=FwbGo0nI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.16
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010016.outbound.protection.outlook.com [52.101.84.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87521606A31A
-	for <imx@lists.linux.dev>; Sat, 12 Dec 2026 08:51:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87521606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D08A6606A31A
+	for <imx@lists.linux.dev>; Sat, 12 Dec 2026 08:52:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D08A6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=YQ4vcVSi
-Received: from PKU.. (unknown [223.104.3.225])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad23ebc;
-	Sat, 12 Dec 2026 16:51:20 +0800 (GMT+08:00)
-From: Hao Jiang <haojiang@stu.pku.edu.cn>
-To: Philipp Zabel <p.zabel@pengutronix.de>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>
-Cc: Hao Jiang <haojiang@stu.pku.edu.cn>,
-	linux-media@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=FwbGo0nI
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=x9Kl8sWufImQ/uP7Z6KrCu16R2dhwScKTxB3yaDlGjabkXGFqXB22SoU6xYkN6UAtMbE8HUGR/fD7aLfn+sQuKUiFTXcGBbq7/Q3uzv0mRUe6Zg/yDlNqIIMD0in2zXdgJ4w1aDLOSTR0dR+W3Xvy66f6iInm6uI0swaScaIqXrx5h7ja5z+xJVkCQ31Fmv+y05t9E/XAfZym2BNknJ6Sau+aLgqsEWxBgWBWIVXEkDh0qNF7UJ0WYjZy3dR/IHy9lkiAiH8QaxUtYPcKd0iKCLfBskV5vbUgQu79vKZdfR5sLfX5iAoRq9jK+oMYBTXzVTKPNeeFS6Rcatxlarw1A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=zeUwEqR4fW7uyBORnZjlbSX8ceik/9oP5vzec29O3LY=;
+ b=h0xC3vWGwLlsjDeY2CwoHZ5PQKiSTt4ctGPvTpQsewvVjHJToALv3TaT+WkcRC4RQebZzNZsB5HehWRfxmubJcSfsmawA7muPnmcj8sAEH/M7hkZNYsiuq6ZMa8vBcSDc0q+1aR2gy0w/IHM5zs0yINV8qRUBw8zgxLZqNpR0B3pdtwDmTOJaimnTlvarCB/MEc11nsSdhfKBNG34oIkaTIzlON8jfuLU/XV2/xhrA3RY1bZIOmBZVlcMXyo+nAffNa+kO9RXfewKdAVBbH7R8vHGay3yK+V4bxTgHoPR8pPvZ0ua3He7EbFlghHrlTdND5mkFS4EyrngwxDC9ng2Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=zeUwEqR4fW7uyBORnZjlbSX8ceik/9oP5vzec29O3LY=;
+ b=FwbGo0nILIUks3u0LLbSw+lBKoHxu345yi8Bdx9RFeRGWjLZ1Ey9Qb0Y6WTKB9LsFSw8y/mGi3m/sUxALSFv90n2eLP5rbFnPxZ0d6fiI0QuLWOqZPBjpiiqAetjlrYiSWNunDXHV0JhUHXBQhgx9Fde4WM+HFo1+A4m322Swt8irOAlmHk2UZ+ROltBDwoImYve2Bm5NicaVe/UmZj04MPdC2EgrrZvn4sVE3CSEf89LbOtfVig7+cdq2NjYWnCZJ4zs5fpQA54D5TJFj+vm8LIksgHsN1rK6JpLjkjQP8kI+VUJvshfYFe60TvdH0F0VFbz1iIXx/gcDqB+nhCmQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from DBBPR04MB7883.eurprd04.prod.outlook.com (2603:10a6:10:1e9::23)
+ by DB9PR04MB8233.eurprd04.prod.outlook.com with HTTP via P2P; Sat, 12 Dec
+ 2026 08:52:20 +0000
+Received: from DBBPR04MB7883.eurprd04.prod.outlook.com
+ ([fe80::3a91:cf25:36c9:c3bb]) by DBBPR04MB7883.eurprd04.prod.outlook.com
+ ([fe80::3a91:cf25:36c9:c3bb%7]) with mapi id 15.21.0709.009; Sat, 12 Dec 2026
+ 08:52:20 +0000
+From: "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
+To: Fabio Estevam <festevam@gmail.com>
+Cc: Peng Fan <peng.fan@oss.nxp.com>,
+	Frank.Li@nxp.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org,
 	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Subject: [PATCH v2] media: imx-pxp: manage the m2m device lifetime with devres
-Date: Sat, 12 Dec 2026 16:49:59 +0800
-Message-Id: <20261212084959.2721190-1-haojiang@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <667fe7ade76b609f2c32d9ae7c60094fc528bb90.camel@pengutronix.de>
-References: <667fe7ade76b609f2c32d9ae7c60094fc528bb90.camel@pengutronix.de>
+	stefano.r@variscite.com
+Subject: Re: [PATCH] ARM: dts: imx6ul-var-som: Encode Micrel RMII clock select as <1>
+Date: Sat, 12 Dec 2026 16:48:41 +0800
+Message-ID: <20261212084842.1569261-1-peng.fan@oss.nxp.com>
+X-Mailer: git-send-email 2.51.0
+In-Reply-To: <20261211151831.898287-1-festevam@gmail.com>
+References:
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SG2P153CA0005.APCP153.PROD.OUTLOOK.COM (2603:1096::15) To
+ DBBPR04MB7883.eurprd04.prod.outlook.com (2603:10a6:10:1e9::23)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -64,157 +101,101 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa269731add03a1kunm02de282010f3ef
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGhgeVktPHUIdSEpJGk0fSVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVSktPVUhVSUlOWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
-	VKS0tVSkJLQlkG
-DKIM-Signature: a=rsa-sha256;
-	b=YQ4vcVSi/NEUamLDpp32fA0uWywSu88TtRlUhN6kSN+0LLqdoFPVy5NooQchc7kfDWWIn4EA55FjNyRqZ2FMaiiT/W0RtK6MOs4gtfnl23IU2c8XfVy4MwclCl3QUOJTz0sO9CyB6Xv5wAHJWU5p1e6Hw93hCJwFQ3e6q8hszMY=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=/Rxcea55LEnp9NF37wuOLdVuMz2SSSkzHAz1f9ntY/w=;
-	h=date:mime-version:subject:message-id:from;
+X-MS-TrafficTypeDiagnostic: DBBPR04MB7883:EE_|DB9PR04MB8233:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 47788717-a713-4bc1-b2ae-09cb19925a8f
+request-id: 4f31c29a-4cbf-46e4-bc92-08df582d3af1
+X-MS-Office365-Filtering-Correlation-Id: 4f31c29a-4cbf-46e4-bc92-08df582d3af1
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|376014|22082099003|18002099003|10067099003|261022105027099003|261021123027099003|261009223027099003|261026140227099003|261021121427099003|261102123227099003|261028144727099003|6133799003|56012099006|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	HZK2aPOUlF4RuuKU8NoZ8WLF/VlNg9Svej3iIa658kpI19O6RKeCElW/cPHRfdvbuj7F9wgs59qee2FOtCPR4xZ4NkKRAj6awkMuixpmhKWuJeSvZqftwkiv8W4she1rcmH7/x2cr/IQr3DUXa2+/iralsRfUV1pfsjzmwaSjUJ9g5ZlrVPRNrWde86TlfyPz5IxvRjt55BrXv38kn9xb9IwWWQJpTDjmsPpFGJeRMNSRoj+gDZLMRpXpL3s8y8Yl8NKKbDWg2k5h4s3XfxkCpnlhF/hASxTrGxdvCuq4Lb4mcT4BtkDL33iv5vphdEfihhdJ3lMZd0c6fsCGWnqJ9wzV98DPCmSL6DUqX4nEDx/MGYNdRLzdH64nYB+AkRAUDAma2UGvlvAQ744kcO0nR8UcFWLtiq6xuz299iDnh4KGOcvInoxF6WF89xsJMHqjQO9IZwb/x5XoJDdv5koaCqNRlyeTsAXvcihTbafkXdBqAeQ35vWYHMLhRXDWLbYlaEUVun0RYzt8azT6HWYexolaPgzhVLf9lcCzrJd3OMVBeAgO1ocYaVDTEhsAaongj0l4LEQvVBOIoYiu1iakOxopaFDfZIjQEhyFcVD164UNseI+sq95BR8QWkvmloq
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(376014)(22082099003)(18002099003)(10067099003)(261022105027099003)(261021123027099003)(261009223027099003)(261026140227099003)(261021121427099003)(261102123227099003)(261028144727099003)(6133799003)(56012099006)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?aXLu3EHOcaJ5XmkeIEJ5kvrO0AhPnb6igkP+ecIRoUszef3NwTnUq3sJrekE?=
+ =?us-ascii?Q?M4+RVMj7PrAGTZvS/XHO+hTjbjOR9yFcxRj8cDYELRTXJn2QMJ2VIA9A0/9M?=
+ =?us-ascii?Q?woFqm4Ba8h+awEAVdkdz2m6z/GNq2rOPBmJ+jYKASHxKI3RtV7/mdf7loFHl?=
+ =?us-ascii?Q?wl+1fmzyIuIXJ5pFUv1cTc5gNiyYiz2dmIdZI1cr4dKB+bklH2+b3oM9kgLn?=
+ =?us-ascii?Q?d9bP9ARz/W9ukCxHQNDsgeWLW3OmP+Xcx1tqESOTVdHOE72TDY24T0CtsJSb?=
+ =?us-ascii?Q?Nfol8C1Umlx65uz1j/ldhEmFz0yKn4EN7Qxkvp8jh9SP0C8vvYnEm+qB7sOz?=
+ =?us-ascii?Q?zM2h6VBCzr9Nyq5GKMRgLzyoPGvYv5j8cg1S+moMWwKTIZJp8nnvvo9Of1ro?=
+ =?us-ascii?Q?9DZAGfLxBWasVfQmiwHX98ZZvX/umd1RjT1o4OVCNHTiAgc1l+Y8AYN0+LBg?=
+ =?us-ascii?Q?eUrIK40REodpsaw510zeXUdaFMsgbOaMTg66GkrhwNY6Xa9EQVKmj65U2955?=
+ =?us-ascii?Q?3aG7M9fI3qamTNFwI6w9fRp5yuPgz/tXYuOPVzZXNmyLjvMKmaYG1Dzhtjtp?=
+ =?us-ascii?Q?RDRTVezIjoWEZKlvkng/1TQXiXZ2r/AXp/nAMLSpgwIITdl3cD+EGA9nJIav?=
+ =?us-ascii?Q?0bWltDN3LWATdW2ggUKtd00YlLZ2VscvAYQ6i4FF5BiNTSzsKvtKx1Q4UdjY?=
+ =?us-ascii?Q?2MX2kZC9upnAwSEHmHvkWswCVFVpufIR5FbdEmvCAJNbYyRbe9V2Y1h2JX3H?=
+ =?us-ascii?Q?YJIW7rMrIoa/p8Iy5q9nuOZ4a7o3r8GlykmyNJvmOAlu3AsygAZ3lTkynNM4?=
+ =?us-ascii?Q?0ZtBkC/w5goTm7dnWjR1zcz2rkxRcAN2QWDcyRHvHCVndqPLLtDNpnq4QUzB?=
+ =?us-ascii?Q?f8E0IHan1i35GV0UWwsVxuijZM0Kz8lH25I+NuAQi1nlfgVAhPYj8igJFKMA?=
+ =?us-ascii?Q?Dx9bLnb/0Mh0s/6HOhbXPw5hg2CcfsZ5Q6J/sn5gyC22lyRBqSeIY2uopxzD?=
+ =?us-ascii?Q?LDt79QPdaZQbg0Ioz9menJRHtAqpFM9FVP+CUyocR4pKVg9krXq3UjPBa7hU?=
+ =?us-ascii?Q?A9DrRnTVBrEYB5wSetfRAZM+7n/e5rizzP++mEH8YMzmWt1jhGsOnLjjqhn1?=
+ =?us-ascii?Q?AqF+BD2JHaMo/gwbj7CEnuufaQL9LmyE4P40zE1IO6Qf9BmpmUHkSuRgNN0S?=
+ =?us-ascii?Q?wnV7iYIN+yr6Vc3wJIG8o7I53f4LWBQkfjsRQlZ2LzrgZHhVr4L3wUqihQXe?=
+ =?us-ascii?Q?9C7+zhhUUFSPit1/LOYA2YRY3tGrouyYMTckAYFGFF+HQUXLlL/OmGj7ARF9?=
+ =?us-ascii?Q?J/XLedMKA4zVQWF5WoyIDK5Os94iIq3eMPktP+x3xyS3wYcpauau0dxtMJmu?=
+ =?us-ascii?Q?sjyLQbifWYX+xC33su0vvssv9C99Q8CF5WIEnouwT3tR0nTgr2FuYuK9JxLz?=
+ =?us-ascii?Q?dZlGmKHN//JXL6YXWQcPv0M8s0rc3hraFGw0b6zlEFwfsT58nSC0wbGwwPD6?=
+ =?us-ascii?Q?fdNKsl4Qm1Yisr4P5USfNXE/iUU/YJkTbSqtZNgbolXgDjcCZ5GmGmoIX0DH?=
+ =?us-ascii?Q?DBLmfRBNrZQ9Ug6bbHwZWG8DOgg2EVBmnjMPEHXXWytDtyu2KcQ9WEAbpjwu?=
+ =?us-ascii?Q?ih9ZJOqFRpZmjt3iCm92gH/wOzxd795Tt1gGkXdWFije9DXqZDWvXp9rk3Rf?=
+ =?us-ascii?Q?8+YGN+QSJD7ndKrxLuzmC78d+FZGxfmebxaTDeSxB4pDzzzI9/Hp2kIyxUaA?=
+ =?us-ascii?Q?ZvNoeWRJtt5O6Wpta6XXFAXuGZy8nj92qzOzv8Jb0Oz2Ph/2fE3v?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4f31c29a-4cbf-46e4-bc92-08df582d3af1
+X-MS-Exchange-CrossTenant-AuthSource: DBBPR04MB7883.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 12 Dec 2026 08:52:19.8716
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: l/BSH8P1FluoJq6DFXDT7fc14+8Zc8uvUXkFATFkMuL4SiX3Y8J19MnLqtKKGRNy6b77RG9d34zQ+AgexEvCAy88lBvUoWWQuRf60/kpnDMIm6WgVm4Cf87puVhOmpwy
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR04MB8233
 
-pxp_remove() releases dev->m2m_dev with v4l2_m2m_release() while the
-interrupt handler registered by pxp_probe() is still installed.  Probe
-requests the IRQ with devm_request_irq() before the clock and the m2m
-device are set up, so the action is only removed by devres_release_all()
-after pxp_remove() returns; the remove path never calls devm_free_irq().
-An interrupt delivered in that window enters pxp_irq_handler(), which
-calls pxp_job_finish() and then v4l2_m2m_get_curr_priv(); the latter takes
-job_spinlock in the m2m_dev that v4l2_m2m_release() has already freed.
+On Fri, 11 Dec 2026 12:18:31 -0300 Fabio Estevam <festevam@gmail.com> wrote:
 
-Manage the m2m device lifetime with devres instead of adding an explicit
-free_irq(): call v4l2_m2m_init() before devm_request_irq() and register
-v4l2_m2m_release() with devm_add_action_or_reset().  devres actions run in
-reverse order, so the IRQ action registered afterwards is released first
-and the m2m device is released only after the interrupt handler has been
-removed.  The explicit v4l2_m2m_release() calls in pxp_remove() and in the
-probe rollback path are dropped; devm_add_action_or_reset() also releases
-the m2m device if probe fails after it has been created.
+> The Micrel binding now requires a value of 1 for
+> micrel,rmii-reference-clock-select-25-mhz. The shared Variscite ENET1
+> and ENET2 descriptions still use a bare flag, which triggers the
+> following dt-schema warning:
+> 
+> micrel,rmii-reference-clock-select-25-mhz: True is not of type 'array'
+> 
+> Encode the property as <1> in both includes to fix the warning.
+> 
+> Signed-off-by: Fabio Estevam <festevam@gmail.com>
+> ---
+>  arch/arm/boot/dts/nxp/imx/imx6ul-var-som-enet1.dtsi | 2 +-
+>  arch/arm/boot/dts/nxp/imx/imx6ul-var-som-enet2.dtsi | 4 ++--
+>  2 files changed, 3 insertions(+), 3 deletions(-)
+> 
+> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-enet1.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-enet1.dtsi
+> index 6b1e34347bec..083a13a19180 100644
+> --- a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-enet1.dtsi
+> +++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-enet1.dtsi
+> @@ -39,6 +39,6 @@ ethphy0: ethernet-phy@1 {
+>  		reset-gpios = <&gpio5 0 GPIO_ACTIVE_LOW>;
+>  		reset-assert-us = <100000>;
+>  		micrel,led-mode = <1>;
+> -		micrel,rmii-reference-clock-select-25-mhz;
+> +		micrel,rmii-reference-clock-select-25-mhz = <1>;
 
-Fixes: 51abcf7fdb70 ("media: imx-pxp: add i.MX Pixel Pipeline driver")
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
----
-Changes in v2:
-- Manage the m2m device lifetime with devres as suggested: v4l2_m2m_init()
-  is called before devm_request_irq() and v4l2_m2m_release() is registered
-  with devm_add_action_or_reset(), instead of calling devm_free_irq() from
-  pxp_remove() and the probe error paths.
-- Drop the explicit v4l2_m2m_release() calls; devres releases the m2m
-  device after the IRQ action.
+Per the schematic [1] [2], this board is not using 25Mhz for phy XI/XO.
+unless I checked wrong schematic, otherwise this property and the
+rmii_ref_clk should be dropped. The XI is driven by SOC TX_CLK 125MHz.
 
-On the single-core question: this is not about the device raising a new
-interrupt after the reset.  The IRQ stays enabled while pxp_remove() runs
-and is not masked before v4l2_m2m_release(); a previously latched
-interrupt can be delivered in process context at any instruction
-boundary, including between v4l2_m2m_release() and the
-devres_release_all() call that removes the action.  The test injects an
-interrupt into exactly that window to make the ordering deterministic; on
-real hardware it would be a late delivery of an already-pending
-interrupt rather than a new one.
+Stefano may help confirm.
 
-Test notes:
-- QEMU, Linux 7.4.0-rc6, CONFIG_KASAN=y and CONFIG_DEBUG_SHIRQ=y; the
-  imx-pxp driver is unmodified, a stub platform device supplies MMIO, a
-  fake virq, a fake OF node and a fake clock.
-- The removal window is widened with a kretprobe in the test environment
-  only, and a fake interrupt is injected after v4l2_m2m_release() returns
-  and before devres_release_all().
-- Without the patch the same unbind gives the report below in 3 of 3
-  boots.  With this version the window is still widened and the interrupt
-  is still injected in 1 of 1 run, but no KASAN report and no warning
-  appears; probe and unbind complete normally.
-- A reproducer is available privately on request.
+[1] https://variscite.com/wp-content/uploads/2019/07/Concerto-Board-Schematics-VAR-SOM-6UL.pdf
+[2] https://variscite.com/wp-content/uploads/2017/12/VAR-6ULCustomboard-Schematics.pdf
 
-[   10.885363] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
-[   10.885385] Read of size 1 at addr ffff88800c2ae230 by task sh/93
-[   10.885450]  <IRQ>
-[   10.885697]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
-[   10.885742]  pxp_irq_handler+0xdc/0x2f0 [imx_pxp]
-[   10.885959]  </IRQ>
-[   10.886694] Allocated by task 81:
-[   10.886748]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
-[   10.886790]  pxp_probe+0x55e/0x7d0 [imx_pxp]
-[   10.886989] Freed by task 93:
-[   10.887040]  kfree+0x31f/0x500
-[   10.887051]  pxp_remove+0xda/0xf0 [imx_pxp]
-[   10.887163]  which belongs to the cache kmalloc-1k of size 1024
-[   10.887172]  freed 1024-byte region [ffff88800c2ae000, ffff88800c2ae400)
+Same to enet2.
 
- drivers/media/platform/nxp/imx-pxp.c |   27 +++++++++++++++------------
- 1 file changed, 16 insertions(+), 11 deletions(-)
-
-diff --git a/drivers/media/platform/nxp/imx-pxp.c b/drivers/media/platform/nxp/imx-pxp.c
-index abad39d74..ffa8a8db9 100644
---- a/drivers/media/platform/nxp/imx-pxp.c
-+++ b/drivers/media/platform/nxp/imx-pxp.c
-@@ -1768,6 +1768,11 @@ static int pxp_soft_reset(struct pxp_dev *dev)
- 	return 0;
- }
- 
-+static void pxp_m2m_release_action(void *data)
-+{
-+	v4l2_m2m_release(data);
-+}
-+
- static int pxp_probe(struct platform_device *pdev)
- {
- 	struct pxp_dev *dev;
-@@ -1805,6 +1810,16 @@ static int pxp_probe(struct platform_device *pdev)
- 
- 	spin_lock_init(&dev->irqlock);
- 
-+	dev->m2m_dev = v4l2_m2m_init(&m2m_ops);
-+	if (IS_ERR(dev->m2m_dev))
-+		return dev_err_probe(&pdev->dev, PTR_ERR(dev->m2m_dev),
-+				     "Failed to init mem2mem device\n");
-+
-+	ret = devm_add_action_or_reset(&pdev->dev, pxp_m2m_release_action,
-+				       dev->m2m_dev);
-+	if (ret)
-+		return ret;
-+
- 	ret = devm_request_irq(&pdev->dev, irq, pxp_irq_handler, 0,
- 			       dev_name(&pdev->dev), dev);
- 	if (ret < 0) {
-@@ -1845,17 +1860,10 @@ static int pxp_probe(struct platform_device *pdev)
- 
- 	platform_set_drvdata(pdev, dev);
- 
--	dev->m2m_dev = v4l2_m2m_init(&m2m_ops);
--	if (IS_ERR(dev->m2m_dev)) {
--		v4l2_err(&dev->v4l2_dev, "Failed to init mem2mem device\n");
--		ret = PTR_ERR(dev->m2m_dev);
--		goto err_v4l2;
--	}
--
- 	ret = video_register_device(vfd, VFL_TYPE_VIDEO, 0);
- 	if (ret) {
- 		v4l2_err(&dev->v4l2_dev, "Failed to register video device\n");
--		goto err_m2m;
-+		goto err_v4l2;
- 	}
- 
- #ifdef CONFIG_MEDIA_CONTROLLER
-@@ -1886,8 +1894,6 @@ static int pxp_probe(struct platform_device *pdev)
- err_vfd:
- 	video_unregister_device(vfd);
- #endif
--err_m2m:
--	v4l2_m2m_release(dev->m2m_dev);
- err_v4l2:
- 	v4l2_device_unregister(&dev->v4l2_dev);
- err_clk:
-@@ -1912,7 +1918,6 @@ static void pxp_remove(struct platform_device *pdev)
- 	v4l2_m2m_unregister_media_controller(dev->m2m_dev);
- #endif
- 	video_unregister_device(&dev->vfd);
--	v4l2_m2m_release(dev->m2m_dev);
- 	v4l2_device_unregister(&dev->v4l2_dev);
- }
- 
--- 
-2.34.1
+Regards
+Peng.
