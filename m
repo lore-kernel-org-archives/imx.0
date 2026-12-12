@@ -1,101 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.31
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797070042;
-	b=1cBMurl3ZS6SVJMjs+9UPBEfZyb8IvJ8vY4VjJRq8DknLWqRwVtyAusWnOFvHdwJeIjQ
-	 sO28qEGK3p6nT7LbSIkSCByFVRi3Ydybj89U9Y1+/xE7mAuppIxsxDzwMe1UXqwHuApiS
-	 S7rOuYocjfyEvL7p+kDxrvT4Hwge58qx0Mry65eXVBr1mN5IebUdQUp7Dl+5DHxy3uOsY
-	 hzU8uy6POHafZiJ3o2JUzF3dn86G9ax2y5KPjCSNGPvMc70XFNKFQ+SZnB1N/n/kPgKRh
-	 hO47Z3K6bC6Pv0cCv1tXlK8wvVVZlnAz4fCqUHMwSSKYIvp8XvhXUtn9bxhM0dHNmcA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797070042;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=mLXOvvaMIyLV8/Zl4s049QslXpbUAsHyHyOYcNdbSDo=;
-	b=mCaIoD6JA/p9XeaQ5dNH8Gp/GQOqV2Uwvz3wUF0M3CkCwPXAIsJP4xuR+jfPJlias7Os
-	 fWigF8j7MZsjVUML7Za+GetcKZSmlxnfoXbzixt2+uhIs8oxHyU/V9bfrkMb/fID+zdUb
-	 6Jzv7lNNGtrxzL0/acrAmIiUGkdO9kWPDqwT+pBmqgqzkm+izWVRf40Yx75t674gwuqHD
-	 eIGNLGFQhzA9ZgglAx6Ccwdl16sedMHsHZp0w4vAZEpftMjmsKi20Rqowin9Oz3drxqXJ
-	 l/dDJskOLqVXfyQHtIZjx3aUdPquSiggctQEAcRB42iqMaK5HfmqfVaw7BvTD/TZBmg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=dZr0EenJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.31
-Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010031.outbound.protection.outlook.com [52.101.69.31])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797072139;
+	b=uggqiquGB/aJgPmgIOTSpkNO5c0E5OxAIijCGiaV9xQoDrmETO50vINPXTTO5320bclw
+	 ZhC4PUsPVObHnAUWwWkm3t1NqeNsowPEJubLLqb9z9Ff5zETuRwQOiZYf2VpNdrqcmpnF
+	 2brUYclPPlCirpuDxONuN8CTLqqU8AO7Safzw2IGX+z1GWJc2eaBiB0gsf2Rm/ErSzpNK
+	 AO8L8wWzn0JSQf0Y7MdwDFfEYd4ES6d36ynVCx45oNnwX52ENZsXCsfBLmTi/X96ZJVBb
+	 PavgK1Zuwx0Mqvh+NJFlXJAt8pISVuF2slJ/bF7IYKNn1Oe5KaQAJq73xdIM5MDObdg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797072139;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=9uWS3rku3bRQgoCORX5fjF+rKG3HZiDraxH2BCYP1b4=;
+	b=alZjvf5HovUzghcpi0hb5MdTu0uHHOPPZMcO5JZCVIt2cd+liDcDfiQ2o3HgWoZoD/u2
+	 MeosLeNTqim/g696nFaCOOIWAyax2fQloKj/kX4B5Td/EQUNYAv3ao+I+lJmytXHcRi5T
+	 ML8V0v2VdcZ88G9IBbWTZ3PvRDG6kbWtBWd7UfpG40wy32dNdp6pz2BAhVaPcz63glw8x
+	 V02+695VHGskkvDojcPGL76of72xq9g14YF5LPiQ4q14b/5gXLVRiXFBPEyWn2vV5sB3p
+	 Tza97vmNmAtXESN8IFRuJ8Y+qat2dLL8TjZr0IpdBHLkmby2W7mAWOUmu5IaOdtc4lQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lB6AjuGO;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B88AA606A31D
-	for <imx@lists.linux.dev>; Sat, 12 Dec 2026 10:07:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B88AA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38E0E606A31D
+	for <imx@lists.linux.dev>; Sat, 12 Dec 2026 10:42:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38E0E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=dZr0EenJ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=blIZIIHbFTN6regsRfcVJ2Ji0bjmuK0ZN+RIU+oMTZclIYxtTqinKN+JwKBZ6gTDXQV+drx5ykX78FplGpSCbbo0D9cextVd4QHhBC0VVhH2Kq9R0fiZDOT2otBrVBI4IZMUPpf4PTrpq8MdgPvTYXnnx/UnOqtUjHMWY5yaRm8a4GuCW9B3ma11632pYwJCafqlRMPUsO6i/VBSE0hz4UL9RYEUhQs/BbpLXBF5YwxmcA8fYlmgYk1phIMrplLQJ73Rda1FaO4Q7wme8PtmbTowgrVoUEZkvIQqVaftCDuEWB8kMg/IzSX2PIaqEgqw9qpnaSPCU+nspeCUoNLj0w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=mLXOvvaMIyLV8/Zl4s049QslXpbUAsHyHyOYcNdbSDo=;
- b=DITNChHLZhpWiRPPY08MKXflNpi+daUQ4UTebzn72PgVhoWslVY0inBYjfqi/gL5UPeNjGZEpbAECIXG6UrT/GmPvFTR8xgVzaEIIjt17KmkezKQPtmDcR7zPC6lnhH4d0Z3vz0pnqxWjUhkJFEkXl4SUrWSx/6g2qdXjdqhRilBXBDd1gewQLl/MZ8UuZZFOLV0X2Wun3Jd4Cguu6fR77WkPlbXXrDVLKXq2H9ip79wPrITLUOLYbV8xfkTIxyb1+ISLK0Rd4ytW+xaR7n+0Lz5GQe08kNLRl+WixoGWbUrxKlhyNf+bE0cDWkqLWqV29qSMxwbjfbQ2nsuhNgQtw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=mLXOvvaMIyLV8/Zl4s049QslXpbUAsHyHyOYcNdbSDo=;
- b=dZr0EenJo2c/qA8ZGX5UCv0I7q1EgzDzVfzjEXBJAldnmHTJmWX3UlDgPjLXdLpHbVUeMhl7+NrP6fFIHvjBhoFne34vyLCZqiXOpbgsb9Qj//0x/ECiqNrWaH5PDBFrf57sLtpQfDJrd0r/AyjQf/ilkyLYYJwY+t+t9UGETkleFabot2l1P6qfKOUilmDn0pyHEmvhMJQxwPBezQMpTn2Jv2Q96Pvyo6bcFDCRwIm32q3MIh6rlHboUVvz950ZRGoAepQ4+VgRGWOdWVvL28snGV8GT3uhQc/63famaR90CfDKJm6jGCHt/keEjccGFG7280UvJ2w2Zzaw45aFxg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from DBBPR04MB7883.eurprd04.prod.outlook.com (2603:10a6:10:1e9::23)
- by AS8PR04MB8008.eurprd04.prod.outlook.com with HTTP via P2P; Sat, 12 Dec
- 2026 10:07:16 +0000
-Received: from DBBPR04MB7883.eurprd04.prod.outlook.com
- ([fe80::3a91:cf25:36c9:c3bb]) by DBBPR04MB7883.eurprd04.prod.outlook.com
- ([fe80::3a91:cf25:36c9:c3bb%7]) with mapi id 15.21.0709.009; Sat, 12 Dec 2026
- 10:07:16 +0000
-From: "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Peng Fan <peng.fan@oss.nxp.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>,
-	linux-crypto@vger.kernel.org,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lB6AjuGO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=9u
+	WS3rku3bRQgoCORX5fjF+rKG3HZiDraxH2BCYP1b4=; b=lB6AjuGO7oWuwUYn6t
+	5abKItsq7MBoAeqn+5tbACnpjuP2EjU0vwaJj/e9cgw3g0aX3JzahUkePiBD30fV
+	/jEeta4sJU/2IH0EI4R/4mM8eeaPhuLTqg2/h0vtFWk0h5fVu5/QbcZcmUFy/5yv
+	vtdqCzynOv0+ILfng1yrStWdU=
+Received: from Precision-7960.. (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgDHZJjbJB1rccmsLQ--.2060S2;
+	Sat, 12 Dec 2026 18:41:33 +0800 (CST)
+From: Hans Zhang <18255117159@163.com>
+To: bhelgaas@google.com,
+	lpieralisi@kernel.org,
+	kwilczynski@kernel.org,
+	mani@kernel.org,
+	minghuan.Lian@nxp.com,
+	mingkai.hu@nxp.com,
+	roy.zang@nxp.com
+Cc: robh@kernel.org,
+	linux-pci@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
 	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Peng Fan <peng.fan@nxp.com>
-Subject: Re: [PATCH] crypto: mxs-dcp - initialize queues before requesting IRQs
-Date: Sat, 12 Dec 2026 18:03:37 +0800
-Message-ID: <20261212100338.1604031-1-peng.fan@oss.nxp.com>
-X-Mailer: git-send-email 2.51.0
-In-Reply-To: <20261211085759.495219-1-yuanfuxie@stu.pku.edu.cn>
-References:
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SG2PR04CA0203.apcprd04.prod.outlook.com
- (2603:1096:4:187::22) To DBBPR04MB7883.eurprd04.prod.outlook.com
- (2603:10a6:10:1e9::23)
+	Hans Zhang <18255117159@163.com>,
+	Liwen Gan <1006811761@qq.com>
+Subject: [PATCH] PCI: layerscape-ep: Use threaded IRQ for PME event handler
+Date: Sat, 12 Dec 2026 18:41:30 +0800
+Message-ID: <20261212104130.2574701-1-18255117159@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -105,79 +69,47 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: DBBPR04MB7883:EE_|AS8PR04MB8008:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 8857f216-98c3-4bbe-84b9-8fd2dd980b14
-request-id: 2d8a4ae7-5054-46f6-2899-08df5837b2e5
-X-MS-Office365-Filtering-Correlation-Id: 2d8a4ae7-5054-46f6-2899-08df5837b2e5
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|376014|7416014|1800799024|19092799006|366016|22082099003|18002099003|10067099003|261028144727099003|261022075727099003|261022105027099003|261026140227099003|261009223027099003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	MAWcxU+N7T27Frt7oC3LQB5M2wXvaGjUl59XCyug+bUCbQzmtWAq/CM/SsPy/Nx6ruAq1YylovAQSEc1qiJovTrR7oAIV3po8razlibIGx+OhmFA+6pNpeRhgoYfCme55+JqB9HiCzIsfv8ZvdPLot1FINzANu850C+BA0x+efvGej5yeUefJCRimChbptP3REdBrfQ24jFUeivfl8YuvRU9YmfSBvpUhrai3/68t21XWODRPh8oLjDlP4pAZ1AS+zIOAO6jFp/dPPpxoO45q7fJhifhMvNtF9TL4EcMsdDbObIFYyy2+lZKNOXPeBpQ7Fgy4o2JLGGegOOGbTWxl8vKLN1uQGY2N4U/3qIOT2iOsItUfOvn6wjszXyqWjEp/zjnMVqPXh9KYqNzBN56Btd/wn0ZXia+45JqVS1TmJxxThRHTwSn+bXPOdhw3ikOnAj0sD1xpZ85TstzGUhjYzMBVqWTmInaZWaOshUn0RW8dydm2SlPkpXjVRlftX2KH8u6BP00eUKgHFVvU5UIOOXwCFxE0SpEECn06pmTb4HTXUmZhg9f6psXk4jAUXKtQR8rBZhI1OXuB8d05A7Wp8TSc50ilNSTyQ8snk9UNQmJ+wkroFQ+B3KCAgnqLBs9REWbbHmPzNZrdx2C9zjH5OokXMjbbwO5RoZDl0+9KIk=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(7416014)(1800799024)(19092799006)(366016)(22082099003)(18002099003)(10067099003)(261028144727099003)(261022075727099003)(261022105027099003)(261026140227099003)(261009223027099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?8eo3kzw2T/nOudpJqgobcmiQbFY9gRxX9f87Sztvtx/wnn2L5zNbXs+iR4NK?=
- =?us-ascii?Q?enR5NARjm9KhS5HN1rl/LskQve5PII5rvE2S3mXHvQbYJ9PEEj5CePApm2Vv?=
- =?us-ascii?Q?3ttlajJO4AlztwZRUuCt+AKE0LjikcDgWQEd6yb0waNL//jMPJybRdWs0vfE?=
- =?us-ascii?Q?2cAY5i0W1FwSRbBBY+zwU9X6L2+zZqKYiydvS0Vo5EMv6bbA43JLcv3mNxHF?=
- =?us-ascii?Q?ko6KWoQkNJXEGch0V1ese64AKHuDl8Z/DoVLpAZq5knO3C6xAa6keuKprbjm?=
- =?us-ascii?Q?2HEczp0N0vbLEppnhjFWUshf0wc3EkFBPJIYau6gAdcpuTxHJOaCP+4lypbg?=
- =?us-ascii?Q?f/E7f0Hr09y4za4oYi3aHpvVYUgnXhMgKuRKPvBmm0EhjEuuFpSU9ESLJQuA?=
- =?us-ascii?Q?ToLc5udLNXurAnPCt/q/ZEOuCVYyK+zPAIY4YHvcl3LU/VWgSE4vNTm0Q5zT?=
- =?us-ascii?Q?XvU0dJp1uaAAUs0V6CptL6lDcW07GSLOJ6ML5eeI1hrNsnrDO4K+DQwkZNXM?=
- =?us-ascii?Q?nW/F1SChxd1x7qS8cq+9ABpM0+mz3L+jSaAEa6lWtMwVG6suR/D55b+sRVMq?=
- =?us-ascii?Q?anY8FAzPcQpoEmyKU6IW01idiIJOuIxtRfMPtRh2lPvJb8uJ7e9083KWHGXF?=
- =?us-ascii?Q?mX0nUFzSQolrgIiP3wIDAtMn2hUjEVHSgrtH+bS8VcWpDqEtFj//XmOC2pGB?=
- =?us-ascii?Q?7z5P4YfPy7am7f9DBaUX1nrgnnr0hDi82m/dNsV58Iz8PwBJ3YGpNGULCqND?=
- =?us-ascii?Q?OOLCxpu6U4Ut8KkrT6s722FuXc8pKSKRjd+CkaUqduTS8wBVVn8xTrZWDQlH?=
- =?us-ascii?Q?Ml1yTJCbHWoRolxLwsibkaX9m5rUPjBLKgFD92pn/KGyx3tZbekC3kHgW1v0?=
- =?us-ascii?Q?dPL1WHRoAypICKEJpyQoodf0z1GZJN/ISYxAn3JtMSFlYEhufkpU4p4ADhL+?=
- =?us-ascii?Q?cT3BLdXCE8NkcKfUIcydCZGVCZlc9SI+tWsRcPndM27vwJLw85f9RmJYMSTQ?=
- =?us-ascii?Q?+t17KKY1SLHSnDn0mRrASn3mvrdtDTmxMatq/DPMwwz0HHmE6SS3yACyGZdb?=
- =?us-ascii?Q?lLd0f/Al2HdvxV68Kagz19T/VeE7hbQqkFsaH5wOQ+cqYcYuOW5sBAVr6gt5?=
- =?us-ascii?Q?YQsYxnF7Skh+KiRRKMztFraUchqVV9qbmi6tU6MnPuXB8cax/n2xTkpqchUl?=
- =?us-ascii?Q?nAdwVKGjuLklEmvKhkc+7vmvUHazcvn9Ofp9/13tbFQIqQDpC+2vOlL/UQ7o?=
- =?us-ascii?Q?XW6MU5W1YpeRyFBzvT7KjtJZH13QNpJmazeO984vZ4P3BYKSNPJ/2qqiCZ5C?=
- =?us-ascii?Q?I+IT0RZVtiPpxWHD/vQbE8LfIuHBife63ONaZCHUTim53HWW36xrVjqnUEOf?=
- =?us-ascii?Q?34xkxX5L/z0b/GyN5eLWb38tPJPyCQ0o66+N0ZERncAQlv70gTlLPbcBqb+W?=
- =?us-ascii?Q?PrmtX66bIwkAIhrEI5MwLZoric21o8wdVkiJnzA2oQIEWMnH4d0O+6eaPqxT?=
- =?us-ascii?Q?oIQpIz/f9abqzdRczYXTR6VA0hqvmgWd0M1lKoGX3mr6UURo2suHXIC7FWlW?=
- =?us-ascii?Q?Y9mATlPP3D+Jsew1sRaq2LpiRQZby/Vh1ULxK4/2zsnX3ims9MJ7ij70GQ4Q?=
- =?us-ascii?Q?8EgZre2FrSopM/FTYa9mQJnauPvqaz0Bq13dUeY11ZEh1otyOrwUaZa3zOd5?=
- =?us-ascii?Q?MPCTwz2BgklZAVYs4FPONLAxc2wPBFITz73CVNNkNMdfU3ThIPkbvOWwnjgq?=
- =?us-ascii?Q?WnPbZYbddVGEXmM3aU/A7HLKgsGNotUlz96K8FOKL8zamxb1sSiy?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2d8a4ae7-5054-46f6-2899-08df5837b2e5
-X-MS-Exchange-CrossTenant-AuthSource: DBBPR04MB7883.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 12 Dec 2026 10:07:16.4311
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: b5mlgtjPXpil1w+yC9JFwNJHg3Fjsl0iS2xRejnC6x9mXwAi76P/y+fPYu/xlRsv81EKkhfqi9xHNH93AgbSc/XqI8DUML96E7pSc8GAViGfpzw3jJFAeQmc3+DHHM6e
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR04MB8008
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgDHZJjbJB1rccmsLQ--.2060S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Kr1UGr13XF47Cry7CF1kGrg_yoW8XFW7pa
+	yrJF4Yyr10vr4Svr4Yv3WDuF1akFsxC3yUt3yqgw1avr9rZ3y5t34rJry3tFySgrWkAr1j
+	yFWYqa17uF4akF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRFzuJUUUUU=
+X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC6x1iBmsdJN0c8gAA3z
 
-On Fri, 11 Dec 2026 16:57:58 +0800 Yuanfu Xie <yuanfuxie@stu.pku.edu.cn> wrote:
+ls_pcie_ep_event_handler() is registered with devm_request_irq() as a
+hard IRQ handler and calls dw_pcie_ep_linkup()/dw_pcie_ep_linkdown() on
+Link Up/Down events. Those call pci_epc_linkup()/pci_epc_linkdown(), which
+take the epc->list_lock mutex, so they must not run in atomic context.
 
-> mxs_dcp_probe() calls devm_request_irq() for both interrupt lines before
-> the per-channel spinlocks and completions are initialized. The lines are
-> started by request_irq() and mxs_dcp_irq() completes
-> sdcp->completion[chan] whenever the matching MXS_DCP_STAT bit is set, so
-> an interrupt pending at probe time runs complete() on a zero-initialized
-> completion and dereferences a bogus wait list in hardirq context.
-> 
-> The pending status can be left by the bootloader, by kexec, or by a
-> previous user of the block: the driver resets the block and clears
-> MXS_DCP_STAT only after it has requested the interrupts.
-> 
-> Initialize the per-channel state before the interrupts are published.
-> 
-> Fixes: 15b59e7c3733f90ff1f7dd66ad77ae1c90bcdff5 ("crypto: mxs - Add Freescale MXS DCP driver")
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Register the handler with devm_request_threaded_irq() so it runs in
+process context.
 
-Reviewed-by: Peng Fan <peng.fan@nxp.com>
+Fixes: 061cbfab09fb35 ("PCI: layerscape: Add the endpoint linkup notifier support")
+Co-developed-by: Liwen Gan <1006811761@qq.com>
+Signed-off-by: Liwen Gan <1006811761@qq.com>
+Signed-off-by: Hans Zhang <18255117159@163.com>
+---
+ drivers/pci/controller/dwc/pci-layerscape-ep.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/pci/controller/dwc/pci-layerscape-ep.c b/drivers/pci/controller/dwc/pci-layerscape-ep.c
+index b69621a6513e..74613cee7dae 100644
+--- a/drivers/pci/controller/dwc/pci-layerscape-ep.c
++++ b/drivers/pci/controller/dwc/pci-layerscape-ep.c
+@@ -122,8 +122,10 @@ static int ls_pcie_ep_interrupt_init(struct ls_pcie_ep *pcie,
+ 	if (pcie->irq < 0)
+ 		return pcie->irq;
+ 
+-	ret = devm_request_irq(&pdev->dev, pcie->irq, ls_pcie_ep_event_handler,
+-			       IRQF_SHARED, pdev->name, pcie);
++	ret = devm_request_threaded_irq(&pdev->dev, pcie->irq, NULL,
++					ls_pcie_ep_event_handler,
++					IRQF_SHARED | IRQF_ONESHOT,
++					pdev->name, pcie);
+ 	if (ret) {
+ 		dev_err(&pdev->dev, "Can't register PCIe IRQ\n");
+ 		return ret;
+-- 
+2.43.0
+
