@@ -1,95 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797056363;
-	b=pj32cp3oJz2EwVGQjfNKhl0x/T1OeeV13wIrGZOlbld1LbCKH1KXxzYbCp1JAisyHvmn
-	 jdJOQNjO4D38Os5RU1nvlZbKhACIkChfPquGJLw/xEdeghdNd0+mPRltQnEm5t+ZLKyeQ
-	 YLhpybLDMSx5Jmed0Kh/0sh3pk9RaiUlAeJbkz0ndjTHnBabJ7G5JQOXfj6x1ah6dEWOg
-	 wAlvnlKG+FVrGAJSHb9nAseC/xopcSsyONQxvft3phpuVlFeSFYwXeahHNWE5DXWaal4b
-	 WQSUTkTrAdYH50EsM2VlRNEWPxiqhnrf8vqP8aEl0Y5PFg9FUKonHua9zwQWu+HebYA==
+	t=1797065186;
+	b=aqI20LjxhMXPF7PowCJ1+hotvHkgf6m8EOZSXIBsF5Jto+3Qb2OlEJTAu5skjSuAX+kn
+	 tT1WJKR36HLxgnruE917jFSUswFjroVM3pF+wMvBORalGHnj3+rl19g1tlMIKbSpGZVHQ
+	 vPVHdxRdfUy5cuSvU6zV8LtySC5YGuq+Q3vNJRJLUug4m18c7WsvxOI/97K1iXuKgGEH0
+	 eKeUcrQu10VpXZHYgf23g2sr+U9DZwY3oCTaG9DFlrT6WsPUP5pLqG6t5qYQ8mRXKg1iR
+	 twj3hQFb6P7AdVKMRkebu9MPkipFVQ+axyhnkgOd1dNt1KiGQ1ygKttAmNA9zgWEnJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797056363;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=KcfOpTA43M1BvpW76BZvWUgSEhrmAY/n+KN4C+F4eDQ=;
-	b=jAqakdyfEitFGk41fek0tqL6ffvXVV0w/UgRxFXaa6Yv2GwBCDgJioOTtpdfpBNO3nGQ
-	 6aByXGDLVtQvfgpinJQKsBCSERcfGed7f+6TGwT7er39m9Nb8BCEp8zs4BTw9cvdtZnB9
-	 5SXXKZwRJybwldzicDEV79Vq8NreYC/MH/WN9U62gKWbOGHl4GL62tn7uwCv8BcfR23EH
-	 6anXtZONTmvuDPvY6+EZ9Zb1Xasv0Z8bWBTAwLJbTzPfKTtIz993mftYzotokUXH7aYx8
-	 iqejRNidKwW9lqb4sJQw4gsvAjXoZojc8t7natAb+mSw1RsFFxMBSMNJgE1JXbKoIIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065186;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=lCmv01/iZYPuJa5q12IVAHs2h8ULFkl6/0R9M68xRao=;
+	b=gEJCLL9mXeD0sUs2V0+POG9xnEq5CJ2EORcgwfEd8IdESQRDsEVSISTZ+JuvSmOrXBA+
+	 +Ky2ifYV4x3Zb/hhZ4H4fQxus31ndA2WAGqr2r5j2dIg2yvhS3/3DMktMOPhT6WyhP4R4
+	 DGNhl5njR3b3xPU0ousSiG9Wxt5iScHjKOSLqN+c7f4gSQz+48A0O0sDpQfgCDeW/NaDp
+	 wWZhz6vYmZsVYO8jZlXYRnKhmJQEp7WZjvwKKsZcIqK3zG/r6LZcxXF6wPEuNjkNgRNIF
+	 GSBz8+0BMtuDnY+8ch+8UeqKrmjkBru4szX19qZe5w+sJ24cttQN7bsCuTB7lic3WYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b35A1ufz;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=eBzeWomz;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95989606A325
-	for <imx@lists.linux.dev>; Sat, 12 Dec 2026 06:19:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95989606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4687A606A31A
+	for <imx@lists.linux.dev>; Sat, 12 Dec 2026 08:46:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4687A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b35A1ufz
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f045b921caso10176805ad.3
-        for <imx@lists.linux.dev>; Fri, 11 Dec 2026 22:19:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797056363; x=1797661163; darn=lists.linux.dev;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KcfOpTA43M1BvpW76BZvWUgSEhrmAY/n+KN4C+F4eDQ=;
-        b=b35A1ufzAXGxb/0usRHY4hhwgGH0QAoTNga3YIUclQU+dsKnu+yaLcczKD2HRD+IQn
-         DUzLwcc0sM6HDyAF87gHYNhTHJQDgb0yYe7Z/LUsk2gpifaZ4ZIkeW58Om1oTu9pUvuD
-         C5NYOFTenrNrNZm8CCeZwHB0hRCfq7gwYvlab17Ftbqc7Hi69RJTH10SCwa1ecU+wGZ5
-         6WpAWlYNM7YT0nMF1XXgWP4YwIsAPVUEaQHG6mnYjLbdR3Swczrht1MylCxogxjJzEV2
-         sFZl1pRJiDSKCsQ359ddpRgPKBM0moo38qKvdMbiENc37JS8zzT4sVLFuWfBfo5/+Xse
-         5rVg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797056363; x=1797661163;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KcfOpTA43M1BvpW76BZvWUgSEhrmAY/n+KN4C+F4eDQ=;
-        b=uDqadBcBDmo2g5ef9ynxYt2HpC54g1dN79+N70aqQcRgbPKj1bhFqvR5YfoMLrMlcF
-         Y20kV9N8Wfwr/U0bocdTy7nz7Hv8osRtrtHW0IJEvx67Unm7T37HepSRTaGOe3fAdnpw
-         jAjvKs2ahrwmv+X99mC7FFCRTAtrxLnypd3cV2/BgbKRAP1dW0TkFHvoPlRQ/RBDvpnL
-         +DB2CZ6JqyVYTcZMcKuTQmzRZwM/YyB/FJZll8TRQY8qIudXLSP6iXaIBhycBFn5I++6
-         ctvwau7IBCtsB+uTi/rpSsysBHLlFc5+mx6Es+xxJKxQOM/UZM3wpAmkxEoNmKc6c6fx
-         JERA==
-X-Forwarded-Encrypted: i=1; AL+hErFvUnGK9vcvGqNgUUmR4wMbIahmCzxy4exBFvCRV/XlJRm45o/9U4111+Y5efarBZ0ZLDA=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFqusln/wekhMW+xKcYg+qQCosaknc6XpxqfMuZvxP7teK1GYhc
-	t7fXy41AABKZG7q/D13Cjamj3QSH2WTS1ZXpJapEmzhmjfATxeSuG1D9
-X-Gm-Gg: AZFdTZcB25Ggo2K02aIGUkBLnLsTasCdBMvJo1cil9aWRspdSEbh31N4vNLgJegojxi
-	rz0x6aEzWCFkcwOuA/lgzCp550IS3zjIaoE5MavUY9djQOoTpNkamwd4Si5JpiT+p1qJ6zbsn5s
-	ZuKRKn2mHw3VWWa9dcdFjngD4C5tjB6gULvfFZBf0faY7s6d6Qrs3is6KcKkatW259xBoRrqZTs
-	ko/ylp7NfsrFaGR9sID3S8r52S9tKuUkUgCz/koid4Zfz634meGB/XPI06+E1Rq6gyetQmAMtOX
-	m/HXxzPbJ3JycWD/0wpQPW9Day9aGYd6veOuQmxwwpXJF16P7Ak6NogJS/7VZ9ZZWPGeGPM3Ggc
-	RHnqTmM65tq1meoQAqB5bswBP08uklbLzI1bYpZK1lmRb+DZO9zgNzOI5GGHKmauf8S5ww/jV46
-	MR0dtnGUvFrcl3g4mAveIdq9CgEFa9UduPU4d4xzfK+qmrEsDKLOykxv+xIj2u1BLbZki0HMaLJ
-	s64ghHCb9Yf8BukxB+ht//sKqCHJBz02NT+hMWI9RkYpa4DW1J6weAP9UW5llCR8M+TBeOPVUqK
-	qfHVEjK8/+9OpUVu1yYKiYIlczLk60eKURWcpZQXId5+DMB4YPYXZlOyzP4E9J4DdZ7AjiMgnOe
-	YMgEWL6B6ASv5i+1aIa3Qk84g
-X-Received: by 2002:a17:90b:398b:b0:39e:21a7:5df5 with SMTP id 98e67ed59e1d1-3b8ba6b834dmr4291084a91.24.1797056362963;
-        Fri, 11 Dec 2026 22:19:22 -0800 (PST)
-Received: from [127.0.1.1] ([74.176.208.23])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf05aa10sm6727860a91.10.2026.12.11.22.19.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 22:19:22 -0800 (PST)
-From: Yaohan Li <shunsheng1218@gmail.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: Wei Fang <wei.fang@nxp.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Frank Li <frank.li@nxp.com>, Shenwei Wang <shenwei.wang@nxp.com>, Richard Cochran <richardcochran@gmail.com>, imx@lists.linux.dev, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v2 2/3] net: fec: ptp: guard PTP register accesses when PTP clock is disabled
-Date: Sat, 12 Dec 2026 14:19:10 +0800
-Message-ID: <179705635065.412186.6167219179164990146@gmail.com>
-In-Reply-To: <179690356036.3148.13891591782729937713@kernel.org>
-References: <20261207114906.2893788-1-shunsheng1218@gmail.com> <20261207114906.2893788-3-shunsheng1218@gmail.com> <179690356036.3148.13891591782729937713@kernel.org>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=eBzeWomz
+Received: from PKU.. (unknown [223.104.3.225])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad15cf3;
+	Sat, 12 Dec 2026 16:46:19 +0800 (GMT+08:00)
+From: Hao Jiang <haojiang@stu.pku.edu.cn>
+To: Mirela Rabulea <mirela.rabulea@nxp.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>
+Cc: Hao Jiang <haojiang@stu.pku.edu.cn>,
+	imx@lists.linux.dev,
+	linux-media@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH v2] media: imx-jpeg: disable the IRQ before freeing the slot data
+Date: Sat, 12 Dec 2026 16:45:57 +0800
+Message-Id: <20261212084557.2719366-1-haojiang@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <axwN7lMS5LpxJk0d@SMW015318>
+References: <axwN7lMS5LpxJk0d@SMW015318>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -99,23 +64,98 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2696e80ab03a1kunmec9b648f10efd7
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTRpNVkMdTU0fHkhPQx9DQ1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVSktPVUhVSUlOWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
+	VKS0tVSkJLQlkG
+DKIM-Signature: a=rsa-sha256;
+	b=eBzeWomzKNWJp3rT1U/ki1VsNTN+Igte7keOU6SdoyoEPh3wB1NZaU3abPuPKhRIv4q5n6MjuV57DzJ7bVCndc9zdY8ji/GcqSj1gVDKg6EPbdttCtWJXFl0nY70mpHYWSXD0q0ztz84oChzv1CtmNUkUPzbr2/3EjITpK168N0=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=lCmv01/iZYPuJa5q12IVAHs2h8ULFkl6/0R9M68xRao=;
+	h=date:mime-version:subject:message-id:from;
 
-Thanks for the review.
+mxc_jpeg_remove() frees the slot data with mxc_jpeg_free_slot_data()
+while the interrupt handler registered by mxc_jpeg_probe() is still
+installed.  Probe requests the IRQ with devm_request_irq(), so the action
+is only removed by devres_release_all() after mxc_jpeg_remove() returns.
+An interrupt delivered in that window enters mxc_jpeg_dec_irq(), which
+calls v4l2_m2m_get_curr_priv() and takes job_spinlock in the m2m_dev that
+v4l2_m2m_release() has already freed.
 
-The stable dependency concern is valid: in v3, the prerequisite patch 1/3
-still lacks Cc: stable and the dependency note in patch 2/3 is below the
-"---" separator.  I will add Cc: stable to patch 1/3 and move the
-dependency note into the commit message above "---" in patch 2/3 in v4.
+Disable the IRQ at the beginning of mxc_jpeg_remove(), before
+mxc_jpeg_free_slot_data().  disable_irq() prevents mxc_jpeg_dec_irq()
+from being invoked and waits for a handler that is already running, so
+the slot data can no longer be accessed by the handler.  The IRQ stays
+owned by devm_request_irq() and is released later by
+devres_release_all(), so no explicit free_irq() is needed.
 
-The other v2 code points were addressed in v3
-(https://lore.kernel.org/all/20261210060936.3482778-1-shunsheng1218@gmail.com/),
-and a subsequent Sashiko review on v3 (<sashiko-outbox-262634@kernel.org>)
-identified additional remove, WoL suspend, and FEC_TCSR polling issues.
-I will address the stable tags together with those v3 fixes in v4 rather
-than reposting solely for metadata.
+Fixes: 2db16c6ed72c ("media: imx-jpeg: Add V4L2 driver for i.MX8 JPEG Encoder/Decoder")
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+---
+Changes in v2:
+- Disable the IRQ before freeing the slot data instead of calling
+  devm_free_irq() from mxc_jpeg_remove(), as suggested.
+- Keep the IRQ owned by devm_request_irq(); it is released by devres.
 
-The broader PTP-core enable/disable serialization remains outside the
-scope of this series.
+On the hardware question: the report was produced with the remove window
+widened in the test environment, so this is a cheap ordering guarantee
+rather than a behaviour change.  A devm version of
+video_unregister_device() and the other teardown helpers would make this
+kind of driver simpler; that is V4L2 core work and is out of scope for
+this patch.
 
-Thanks,
-Yaohan
+Test notes:
+- QEMU, Linux 7.4.0-rc6, CONFIG_KASAN=y and CONFIG_DEBUG_SHIRQ=y; the
+  mxc-jpeg driver is unmodified, a stub platform device supplies MMIO, a
+  fake virq and a fake OF node.
+- The removal window is widened with a kretprobe in the test environment
+  only, and four fake interrupts are injected into it.
+- Without the patch the same unbind gives the report below in 3 of 3
+  boots.  With this version the window is still widened and the four
+  interrupts are still injected in 1 of 1 run, but no KASAN report and no
+  warning appears; the interrupts are discarded because the IRQ is
+  disabled.  Probe and unbind complete normally.
+- A reproducer is available privately on request.
+
+[   11.191454] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
+[   11.191474] Read of size 1 at addr ffff88800bd7f230 by task reproducer/83
+[   11.191497] CPU: 1 UID: 0 PID: 83 Comm: reproducer Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
+[   11.191530] Call Trace:
+[   11.191536]  <IRQ>
+[   11.191713]  _raw_spin_lock_irqsave+0x3b/0x60
+[   11.191770]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
+[   11.191815]  mxc_jpeg_dec_irq+0x6e/0x5f0 [mxc_jpeg_encdec]
+[   11.192024]  </IRQ>
+[   11.192444] Allocated by task 82:
+[   11.192498]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
+[   11.192540]  mxc_jpeg_probe+0x57c/0xb40 [mxc_jpeg_encdec]
+[   11.192801] Freed by task 95:
+[   11.192852]  kfree+0x31f/0x500
+[   11.192863]  mxc_jpeg_remove+0x53/0x70 [mxc_jpeg_encdec]
+[   11.192975]  which belongs to the cache kmalloc-1k of size 1024
+[   11.192985]  freed 1024-byte region [ffff88800bd7f000, ffff88800bd7f400)
+
+ drivers/media/platform/nxp/imx-jpeg/mxc-jpeg.c |   5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/drivers/media/platform/nxp/imx-jpeg/mxc-jpeg.c b/drivers/media/platform/nxp/imx-jpeg/mxc-jpeg.c
+index 6054cd595..da65abf89 100644
+--- a/drivers/media/platform/nxp/imx-jpeg/mxc-jpeg.c
++++ b/drivers/media/platform/nxp/imx-jpeg/mxc-jpeg.c
+@@ -3141,6 +3141,11 @@ static const struct dev_pm_ops	mxc_jpeg_pm_ops = {
+ static void mxc_jpeg_remove(struct platform_device *pdev)
+ {
+ 	struct mxc_jpeg_dev *jpeg = platform_get_drvdata(pdev);
++	int irq;
++
++	irq = platform_get_irq(pdev, 0);
++	if (irq > 0)
++		disable_irq(irq);
+ 
+ 	mxc_jpeg_free_slot_data(jpeg);
+ 
+-- 
+2.34.1
