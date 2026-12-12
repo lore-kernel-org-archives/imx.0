@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797047378;
-	b=XgCuKnqF0jTiQFMbunbXAZfMoUjGqvq9ckazm8NOIyqftxu5SJM5RJW/DRGdgg4e3g0u
-	 WT3YuGTND9yZyPFEGL1VkAutgoUhUjDf8MBYQR3HdqMls+5Rctqo2YDs0iH2MwMqJyIjK
-	 HLWDtd7PhysAB53emCgGQ/olO/j0wc/9adnzXHkfqq/RsFEUvFRJ/suR3WrrGEVLVwlPS
-	 L0BoSVUEs0M5C6U8JOEMvoD6XWEXMto1+sqhxtKjTALbe/SjD7Gj1GIaASFEqZvnxQizy
-	 4yMgDxmsltjfisJiILJS3nLtPmwGrG3TbsoOR+KLCwTXjs8GYoZuMHtgRXVE8EoDozw==
+	t=1797047856;
+	b=Emdus6uhsbBszqS/0NLKxTVXu0nyTpRK5FVWQD3FVlvF5zvQ0FMp4KpurICQ62/CEfl/
+	 FxQvBKeRgQO+yqkSXKqRkWswHjWnaIYa6tcs/J3WFlbk5AM1wX6dWmEPUfmuVn0nL1nRc
+	 jNnEWiJ4HXre/cuzQQB0OxmMi2dQ0yxLOMJW1IQMTRS+fN9TO+SNqceQz37AbLbso1ou+
+	 LEoSsjuE2lTzlhaMFz5gUBnPyAuPQae12hqtAHHv4v+GysSodc2ajDvtQ/BnM9ZWKN57Q
+	 /eHTUcGi/6McrhAIRdNY/BQ4tfut12TogXTOuBDTyoKUDNBrKv+GVHbmYor3SV0VOSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797047378;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=s4IrmuNynOKpbHAFFjZ4lkWq3bnYW0JhPrtjzQnWfZU=;
-	b=zlDvS5ZtSzC3Y7j+hGyBU1Kxe9N/M3kqve06RIxzDsPVBUQiHZzGWOP6yHHPF89NYJAE
-	 yBarcnURl3nKBMWo0lQdYcVaWlWT+DehDJaXYhn//w3/TroDeIVgi8HEPwB8u3wQRcMG5
-	 owp6/bGVbkPznalUOWwBgornwAFOoQI+pVgRQGVAb1v2OnasfEeb06lALw9eHuSNI4exG
-	 oVe6HYIeRwo0Xcex315yTIMQzleSuukzgxAV7cUA5xhrXzfM3SX1IyVtzeL4wpxYmze+B
-	 7wD93wtckqOSNV4CPQxaZ+2MjvLHUMigk1NtUE48KO2EArj/P3xsX/KyqqZk7N8c/BA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797047856;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Q2ev34i6e1t5w5+aOauC1Rg+nlX5UpkDvATL8egllMA=;
+	b=2kSN1Sz1u/MN7+OkZpAIcqWR2+Wq8tIDL7K3JB8+5GUdayQceesZsjO/O0M+NyK91q8O
+	 QlcU09Q15kZRq8gKyJjqRWioxcfhbXHWfpYoqZgI2CkPyVOn8R6LxiX1mgXrakNar1Zwp
+	 5TeHaAkxBQH4a/nwScnPmMMMsesZVy5y5QzhrsKUzAH/nmsv+frUgYL3hgwJQhtZlEj/D
+	 iNC/GTwt1a6CuHoWSaqd+LFD/VZYuLBEkQzTWTZSKn907dZ0QxZdUsIEnSkld3tqZMjr/
+	 cNNPhNoQuwlXbB75SOLP15qU4Z4u+Bvg+GiXUN390jS8EnNUXak792EpMVJA23sRPFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=SCmsdhMU;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LvLtGxOx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3582606A31A
-	for <imx@lists.linux.dev>; Sat, 12 Dec 2026 03:49:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3582606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A213C606A31A
+	for <imx@lists.linux.dev>; Sat, 12 Dec 2026 03:57:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=SCmsdhMU
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70a979fdb;
-	Sat, 12 Dec 2026 11:49:33 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Haibo Chen <haibo.chen@nxp.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	linux-iio@vger.kernel.org
-Cc: David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	imx@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] iio: adc: vf610: initialize completion before request_irq()
-Date: Sat, 12 Dec 2026 11:49:31 +0800
-Message-ID: <20261212034932.2884411-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LvLtGxOx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 300E41F00936;
+	Sat, 12 Dec 2026 03:57:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797047856;
+	bh=Q2ev34i6e1t5w5+aOauC1Rg+nlX5UpkDvATL8egllMA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LvLtGxOx9CsqzlqwCjwj0iPoPlD75WzhEe7xiL5waJ1UEP7qoX0/cIseuhZGxeSfK
+	 J4mNseZpNZbj2cezYKpvAMh0QEXU3KL3QgjPnSctz9Ai7Ez6+17uJhy4NgfMTRBv3W
+	 XoY4ct/XjiR/EjjqfRSZnUaHNnWrJPQiKXpcGAmxz6B5rDu9AriJnqhXDodkfsBCbk
+	 QCJ+qJkvXmFLNH4b4FepVCtyE58q1s8YGBUxBFw4+YqV5IpPlh+XyRs8K06k/ETJeZ
+	 KMuxfQEWg9sVtsxiKI8mxoC2yDos1qJueWQ1IB1zLOe58aXLyqXy8DnX5DFqydzNQY
+	 R6Tc9xG5/pngA==
+Message-ID: <sashiko-outbox-264970@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] iio: adc: vf610: initialize completion before
+ request_irq()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>
+Cc: imx@lists.linux.dev, Frank.Li@kernel.org
+In-Reply-To: <20261212034932.2884411-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261212034932.2884411-1-yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -59,112 +60,65 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2685ecef503a1kunm2e4641ac1009f8
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSRhMVh5KTU4YTB0YSxkaTlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=SCmsdhMUmIL4zFxU2fIbhXqjd2NpFSFKIAXo64seSww0nZGZUYvXql9ZIp7cSs9vW8h3yLroMoBANeyrVM6ME2U5d5HLgdg0XnevaBqzVfTO/PitGey8vco3Cnw+wIOM9lsb6W/Yj39wEZAcpmlsmSZDnd/eoz5/2KhZgFGrr/s=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=s4IrmuNynOKpbHAFFjZ4lkWq3bnYW0JhPrtjzQnWfZU=;
-	h=date:mime-version:subject:message-id:from;
+Date: Sat, 12 Dec 2026 03:57:35 +0000
 
-vf610_adc_probe() calls devm_request_irq() at
-drivers/iio/adc/vf610_adc.c:849 and only calls
-init_completion(&info->completion) at :880.  The interrupt is requested
-without IRQF_NO_AUTOEN and without IRQF_SHARED, so __setup_irq() installs
-the action and starts the line inside the call; vf610_adc_isr() can
-therefore run as soon as devm_request_irq() returns, before the completion
-exists.  The window is longer than a handful of instructions: it spans
-devm_clk_get_enabled() at :855, devm_regulator_get() at :859,
-regulator_enable() at :863, devm_add_action_or_reset() at :867,
-regulator_get_voltage() at :871 and the device-property reads at :873 and
-:876.  The clock and regulator calls take mutexes and can sleep; the devm
-calls allocate with GFP_KERNEL.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] iio: adc: vf610: missing reinit_completion() in
+  vf610_adc_calibration()
+--
 
-info lives in the private area of devm_iio_device_alloc(), which is
-kzalloc()ed, so until init_completion() runs info->completion is all
-zeros.  In the ISR, when HS.COCO0 reads as set and iio_buffer_enabled()
-is false (currentmode is still zero at this point), the else branch calls
-complete() on that zeroed completion.  complete() takes x->wait.lock and
-calls swake_up_locked(); with task_list.next zero, list_empty() reports
-the list as non-empty and list_first_entry() yields NULL -
-offsetof(struct swait_queue, task_list), 0xfffffffffffffff8, which
-try_to_wake_up() then reads.
+commit 1936959e8ee5d5c77ac045efd78be4d864ea5997
+Author: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-With lockdep the zeroed spinlock is reported first as "trying to register
-non-static key", followed by:
+iio: adc: vf610: initialize completion before request_irq()
 
-  BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
-  Read of size 8 at addr fffffffffffffff8 by task swapper/1/0
-  Call Trace:
-  <IRQ>
-  kasan_report+0x96/0xd0
-  complete+0x5f/0xe0
-  vf610_adc_isr+0x184/0x1b0 [vf610_adc]
-  __handle_irq_event_percpu+0x115/0x430
-  handle_irq_event+0x59/0xc0
-  handle_simple_irq+0xdf/0x100
-  ...
-  </IRQ>
-  Kernel panic - not syncing: Fatal exception in interrupt
+This commit moves init_completion(&info->completion) ahead of
+devm_request_irq() in vf610_adc_probe() so that an early interrupt cannot
+call complete() on an uninitialized completion.
 
-Without debug options the same read faults: 0xfffffffffffffff8 is a
-canonical address with no mapping, and on x86 the Oops in interrupt
-context becomes a panic.
+> diff --git a/drivers/iio/adc/vf610_adc.c b/drivers/iio/adc/vf610_adc.c
+> index bcbeb482e7142..46599f8f179f9 100644
+> --- a/drivers/iio/adc/vf610_adc.c
+> +++ b/drivers/iio/adc/vf610_adc.c
+> @@ -846,6 +846,8 @@ static int vf610_adc_probe(struct platform_device *pd=
+ev)
+>  	if (irq < 0)
+>  		return irq;
+> =20
+> +	init_completion(&info->completion);
+> +
+>  	ret =3D devm_request_irq(info->dev, irq,
+>  				vf610_adc_isr, 0,
+>  				dev_name(&pdev->dev), indio_dev);
+> @@ -877,8 +879,6 @@ static int vf610_adc_probe(struct platform_device *pd=
+ev)
+> =20
+>  	platform_set_drvdata(pdev, indio_dev);
+> =20
+> -	init_completion(&info->completion);
+> -
+>  	indio_dev->name =3D dev_name(&pdev->dev);
+>  	indio_dev->info =3D &vf610_adc_iio_info;
+>  	indio_dev->modes =3D INDIO_DIRECT_MODE;
 
-Move init_completion() to just before devm_request_irq(), so the
-completion is usable before the handler can run.  init_completion() reads
-no probe state and fails never, so the error paths between the two old
-positions are unaffected.
+[Severity: Medium]
+Can an early interrupt now leave info->completion signalled and cause
+vf610_adc_calibration() to return before calibration finishes?
 
-Fixes: a775427632fd ("iio:adc:imx: add Freescale Vybrid vf610 adc driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
+With init_completion() moved before devm_request_irq(), an early IRQ with
+VF610_ADC_HS_COCO0 set calls complete(&info->completion) in
+vf610_adc_isr().  Later, vf610_adc_hw_init() calls vf610_adc_calibration(),
+which does not call reinit_completion(&info->completion).
 
-Tested in a QEMU guest on a 7.4-rc6 debug kernel with KASAN and lockdep,
-with vf610_adc built from the kernel tree source.  QEMU has no Vybrid ADC,
-so a stub platform device provides the fsl,vf610-adc device, a fake
-register page in which HS.COCO0 reads as set, and a virtual IRQ; a
-kretprobe holds probe for 1000 ms right after devm_request_threaded_irq()
-returns, and the IRQ fires from CPU 1 in that window.  Unmodified driver:
-the report above in 6/6 runs.  With this patch applied, the same run gives
-no report in 3/3 runs (the window is opened the same way, the IRQ fires,
-and the probe completes).  Runs without the widener were not tried.  The
-driver object builds with no new warnings on v7.3 and on 7.4-rc6, with
-and without W=1, before and after the patch;
-checkpatch --strict is clean, and the patch applies to master b3b75d4f18c4.
+wait_for_completion_timeout() then consumes the stale completion and
+returns immediately, so vf610_adc_calibration() checks VF610_REG_ADC_GS
+prematurely and vf610_adc_hw_init() overwrites VF610_REG_ADC_CFG via
+vf610_adc_cfg_set() while calibration is still running.
 
-A reproducer is available privately on request.
+Calling reinit_completion(&info->completion) in vf610_adc_calibration()
+before starting calibration avoids consuming a stale completion.
 
- drivers/iio/adc/vf610_adc.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/iio/adc/vf610_adc.c b/drivers/iio/adc/vf610_adc.c
-index bcbeb482e714..46599f8f179f 100644
---- a/drivers/iio/adc/vf610_adc.c
-+++ b/drivers/iio/adc/vf610_adc.c
-@@ -846,6 +846,8 @@ static int vf610_adc_probe(struct platform_device *pdev)
- 	if (irq < 0)
- 		return irq;
- 
-+	init_completion(&info->completion);
-+
- 	ret = devm_request_irq(info->dev, irq,
- 				vf610_adc_isr, 0,
- 				dev_name(&pdev->dev), indio_dev);
-@@ -877,8 +879,6 @@ static int vf610_adc_probe(struct platform_device *pdev)
- 
- 	platform_set_drvdata(pdev, indio_dev);
- 
--	init_completion(&info->completion);
--
- 	indio_dev->name = dev_name(&pdev->dev);
- 	indio_dev->info = &vf610_adc_iio_info;
- 	indio_dev->modes = INDIO_DIRECT_MODE;
--- 
-2.43.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212034932.2884=
+411-1-yuanfuxie@stu.pku.edu.cn?part=3D1
