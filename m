@@ -1,88 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797078935;
-	b=lKKF4YvKmZ1ZR+9+6mQF2+99kjyCCymfIEMbV1vrDw7ZE5UpZl8FsoWVqCGNlljUxOos
-	 3ydypVMa7UbbTWvhvDNyZyj2jj/mCG/vNzkcZulSECvu0ejS8En2PH0o4XGcVBFQpYT21
-	 ASfofxxcsHN5ulu5avvTmBmOHyK5OheaHtWNbKL+GBMrz3CQutrVzTxKVF7Qd2YPGLSkb
-	 7Zhrue4V4/2GNpizBRHWNRgIbrxNTBnzf+tXLCwXh6WNt5peKA5T/5L/c2KhyMa925t0X
-	 2jAHJLFQfBmb1w/GwsBVB8Dz383lJ/g6zSHEH3ANsuTOcgA5v01Gj6RF5xB4r1mUsmQ==
+	t=1797083640;
+	b=D7xjQDgYdshlCuk3CfnDL3D85XKp2LrToCHi+704EPOAfc+lqqYEGKzTC4y9ZpBN8E7v
+	 69qCv+jedSisyHHyReBMVSuCM6OrtT6b3ppv08TwicFycbf2pmNIBHVtB/t9QpTaGYUNA
+	 VfGym2/UW+HP4eRSUeNvGnn0HejsdDFMAOIkJQKvMkKlzE+0E/SeRR5Jj+SBiFreRIKJl
+	 MUNpbeGEq3YHLR5PU9f6f11m9gOKFEa2KZn8s+0r4yOA84Dx0s0jEoi+2332EXFz6VgM6
+	 Xv/HXXXg4sz5Atj/7g03qoIN3Q19gVB0rWYtE4Z0df67xuEykzW2dkEdhzh9pLlNNwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797078935;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Subject:From:To:Cc:
-	 Date:Message-ID;
-	bh=j1HWdfFXDKcrXmCXveMOvO1TBiWBmYU90+Ij7QueLWg=;
-	b=NhmPC3letTdi4VxfapYbnCQcWpuZWcFZw5c9/LQs4QCKD2wT8WOBazrHkIB7LWeQr6LA
-	 3gmueKkQbKwT7sFGFqE4iD3ho4zZBmTM0AZKnSk+d4eHdxIruYh2Xur9NcypiorMHw3Xr
-	 EGXupe3Kn85WM9Rr7IG/zGUQp6/LUVYrToSx32oRlHpZobseUjZVRxjpBkW4l9xVE8rEl
-	 c+vD5ESiPhPM4WfaEfz0I9m8AtMf4PahCtnUQVE1AR/A3TemId7Gg6QVIxGVDkhjxjgVF
-	 yUOgQrfRuj6ByflL5HxOBScl39cWd3SEaDtZwgokkZ9h/VS7icMlacGrp6nbhfBrzXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797083640;
+	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:In-Reply-To:
+	 References:To:Cc:X-Mailer:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=M/QuzVkJgOGEGL+XyIx9TuUZOXzBasjjtPe2/1fKONU=;
+	b=oyhziG4FkpZ5F8n4u3hTpxT6s2762nHAkZ8NKEJP0lumh5YnxFDqqjkR0QozbSnyS9hT
+	 Qp06M6Cfc/G2BcrfhtSLW9B+HfK8nVeoSldCxwZM9ckJNuSFM2tycNd7A4WKFmpJbXuLA
+	 BnyJed+EI8pxfEFYsseU4Aown8CulCJBAe+bW6bbOJV1nG8xUXrje2po5IomArVeVhsU4
+	 Ue6Un3c/eCUsyAKlPmSHt2hDeIJtOcPStEcSWZ9gnqRRzEWNGcoP2NvirDdHVFAvHXkJ8
+	 Gy9pEhsn2uOXTHDYBpfsFNPvIBaGhWGnphifw+l1PDIO7oo31JicCEmglv9V3GsznhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a4xDY01p;
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=clSUwyw+;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17232606A325
-	for <imx@lists.linux.dev>; Sat, 12 Dec 2026 12:35:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17232606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20421606A339
+	for <imx@lists.linux.dev>; Sat, 12 Dec 2026 13:53:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20421606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a4xDY01p
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b53db3d0a5so986000a91.0
-        for <imx@lists.linux.dev>; Sat, 12 Dec 2026 04:35:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797078934; x=1797683734; darn=lists.linux.dev;
-        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=j1HWdfFXDKcrXmCXveMOvO1TBiWBmYU90+Ij7QueLWg=;
-        b=a4xDY01pfzgwSW+58g2JvkO/1X+X2sqx6dKzaL0MMu/WFJajn0TthpLFH2J1SkeIfC
-         7lWIhVLQJ7wRH5dxABS9szQE3GoNvfdlvs4PA07Vdz9gCIKN6/6nF2XEqXQLbD4E0VD4
-         2EAIBYlkC5QhxlZ0aXX3CENc8FOOl/3F1kQHx2+jXiHsOQzVigkeEO67MYLJ6gOh5BjT
-         1qEIHgeq0j7C6xnD/wil0VlzTs4H7tHcb3BqHta7/DDgoBxVY+0EMdWkTNPiB+yULIor
-         0WOqxuoCpkfzyTNezLLDx3BlviLcHwJoFxmbrZMyX+LnxaIh/ON0yuixXBpfInpTFt3B
-         /roA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797078934; x=1797683734;
-        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=j1HWdfFXDKcrXmCXveMOvO1TBiWBmYU90+Ij7QueLWg=;
-        b=sZb9+P1gFC96BIzAxdrFFG22HUIqmqL0xAAGK9QF5Bl2unUAbH7keCJOJcNfdGOSBr
-         I+MmVXapx6WkdDyrlixX9ilG3zz5kw5RLAiYNmDBbIzIvidKd2tsO8vSHTNH8BqbEUY7
-         LS1AriTvHtekFciu7JG53OLuSly/P8bSIREdtPr6+9vm+DQ09zeUGCwXeUiCllghz8Ni
-         emdCA8NP0z1KZ02jjLUrbeGZkiQDcllxiHfFGwuirkBIcedDD4ZpaBJNjFzyrrw9gnKM
-         nt4zIxujV1w/vBjQtT+pN+4MzaZjy+j9e1edg/tTyDznN6/zBrEN9vwZBhP/scuTFlyj
-         bxbw==
-X-Gm-Message-State: AB4q+uF0crX9xc37qsHIihpPow5QX1BLdSFTT70cVd7787mFvE9eyM3r
-	7V1ugk41lXBklmLOYFdfJ0pKwnnDrTCSdLvxcAB6M1lBMQcNKa/7wSAh
-X-Gm-Gg: AZFdTZfeFhCU1z+pP/z8jE9esQpvlWYC4TAQy0jS9iwJnd/ARQv/MkSXpsY3paWnCgi
-	heAjkbF5RE+88fTYrhaOb2uN7lNVgzicCcCGJSjjD8Yixb2UJiXJDwWMHCpVhTiBHj38pBu/Glx
-	HdYoLUX7ql5+LVzjkb7M74yDAOMlJla63j/zdueH2TsDFEdOxzsPgtsTv7OWJUemcY7GnKlD4rN
-	0LXZ0m/4jf4OEdu4jTMTRERypIyIJkso3HR+6FkvXhmY3A7W6t0bDAPfle4q+4dqIfSblgTTyQo
-	Sa5ruGomVfCwOcrnRW1m2IBx1i98FujKRVmQJxkZ8Kg3NuBxDJ49SpEYl0rZR1Z/ACx8KuKFSsG
-	FbGus8yQlHHr4KvQtmVbu/7OLS1J82SZ1Sa1QlquRO/3u1ScWZ1Rx0a3NCRMAvfuD0pug3Uf1Fb
-	xFSUYwSCfBCZJHB9rJiSTIIGCznYgEyHwodNvzvmriv9xkRQv91AEvtiXX78fCldNtDUUxdxw95
-	+m+DtaD6iik/A+SCb+V3++LqNMvyl9NKBaEx9slwtOZOi8BOC2rzDZMDxYhSFJPBxTpe61iGpfE
-	h9UcYEtKMiNn/pOLnJHNp4LssNzA8uMTsb1B8ahnsceAYBds3rn5s+02n9h+n8I=
-X-Received: by 2002:a17:90b:37c3:b0:3ac:b2e6:3181 with SMTP id 98e67ed59e1d1-3b8ea02ca6emr548445a91.37.1797078934397;
-        Sat, 12 Dec 2026 04:35:34 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc43a4b3sm4716242a91.4.2026.12.12.04.35.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 04:35:34 -0800 (PST)
-Subject: [PATCH net] net: dsa: netc: Hide multicast entries from FDB dump
-From: Alex Guo <alexguo1023@gmail.com>
-To: Wei Fang <wei.fang@nxp.com>, Clark Wang <xiaoning.wang@nxp.com>,
- Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: imx@lists.linux.dev, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Sat, 12 Dec 2026 12:35:28 +0000
-Message-ID: <179707892888.2591688.1855358136182186576@gmail.com>
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=clSUwyw+
+Received: from [127.0.1.1] (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70afe69df;
+	Sat, 12 Dec 2026 21:53:54 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Date: Sat, 12 Dec 2026 21:53:55 +0800
+Subject: [PATCH v2] iio: adc: vf610: initialize completion before
+ request_irq()
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -91,73 +49,148 @@ List-Subscribe: <mailto:imx+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261212-b188-v2-v2-1-93da167e98b3@stu.pku.edu.cn>
+X-B4-Tracking: v=1; b=H4sIAPJRHWsC/z3MQQqDMBCF4avIrJvgTILErnqP4iLVWIdClMQER
+ bx7Uxdd/o/Hd0B0gV2Ee3VAcJkjz74E3SroJ+vfTvBQGqimBglJvNAYkUn01jZK18qOLUJ5L8G
+ NvF3Ssys9cVznsF9wxt/6N2qlW0WSjNEaUaDYk/Vj2tg94prk8knSDUn2HrrzPL+Fju4fowAAA
+ A==
+In-Reply-To: <20261212034932.2884411-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261212034932.2884411-1-yuanfuxie@stu.pku.edu.cn>
+To: haibo.chen@nxp.com, linux-iio@vger.kernel.org, jic23@kernel.org
+Cc: dlechner@baylibre.com, linux-kernel@vger.kernel.org, nuno.sa@analog.com, 
+ andy@kernel.org, stable@vger.kernel.org, imx@lists.linux.dev
+X-Mailer: b4 0.13.0
+X-HM-Tid: 0aa26a881b1703a1kunme9fe067711e15b
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGB0fVkNKSEwdGUNKHUhKQlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=clSUwyw+D2luuxBtN1JQNyyrEGIE4AcsfwfScPGlXtlbRRz8cdE5uGc0bS8B7lRKhbWtngxWBxx4/kW3aLADp5I8Y2WUUHmx5Fy88NF55y7fr3dbnrIveiQ6QPxlkXVf93n5HbjENtsphSL2GUXkzA91QStlA0gCpKSLKSIMvQo=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=M/QuzVkJgOGEGL+XyIx9TuUZOXzBasjjtPe2/1fKONU=;
+	h=date:mime-version:subject:message-id:from;
 
-The NETC switch keeps FDB and MDB entries in the same hardware FDB
-table: netc_port_mdb_add() simply calls netc_port_fdb_add().
-netc_port_fdb_dump() walks the table for the port and reports every
-entry it finds to the DSA dump callback, so groups added with "bridge
-mdb add" (or by snooping) show up in "bridge fdb show" as static FDB
-entries of the port.
+vf610_adc_probe() calls devm_request_irq() at
+drivers/iio/adc/vf610_adc.c:849 and only calls
+init_completion(&info->completion) at :880.  The interrupt is requested
+without IRQF_NO_AUTOEN and without IRQF_SHARED, so __setup_irq() installs
+the action and starts the line inside the call; vf610_adc_isr() can
+therefore run as soon as devm_request_irq() returns, before the completion
+exists.  The window is longer than a handful of instructions: it spans
+devm_clk_get_enabled() at :855, devm_regulator_get() at :859,
+regulator_enable() at :863, devm_add_action_or_reset() at :867,
+regulator_get_voltage() at :871 and the device-property reads at :873 and
+:876.  The clock and regulator calls take mutexes and can sleep; the devm
+calls allocate with GFP_KERNEL.
 
-Skip multicast addresses in the dump, as done for sja1105 and in commit
-d42bce414d1c ("net: dsa: b53: skip multicast entries for fdb_dump()").
-The skipped entries still count against the loop limit.
+info lives in the private area of devm_iio_device_alloc(), which is
+kzalloc()ed, so until init_completion() runs info->completion is all
+zeros.  In the ISR, when HS.COCO0 reads as set and iio_buffer_enabled()
+is false (currentmode is still zero at this point), the else branch calls
+complete() on that zeroed completion.  complete() takes x->wait.lock and
+calls swake_up_locked(); with task_list.next zero, list_empty() reports
+the list as non-empty and list_first_entry() yields NULL -
+offsetof(struct swait_queue, task_list), 0xfffffffffffffff8, which
+try_to_wake_up() then reads.
 
-Fixes: 46d6407692c8 ("net: dsa: netc: add FDB, STP, MTU, port setup and host flooding support")
-Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+With lockdep the zeroed spinlock is reported first as "trying to register
+non-static key", followed by:
+
+  BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
+  Read of size 8 at addr fffffffffffffff8 by task swapper/1/0
+  Call Trace:
+  <IRQ>
+  kasan_report+0x96/0xd0
+  complete+0x5f/0xe0
+  vf610_adc_isr+0x184/0x1b0 [vf610_adc]
+  __handle_irq_event_percpu+0x115/0x430
+  handle_irq_event+0x59/0xc0
+  handle_simple_irq+0xdf/0x100
+  ...
+  </IRQ>
+  Kernel panic - not syncing: Fatal exception in interrupt
+
+Without debug options the same read faults: 0xfffffffffffffff8 is a
+canonical address with no mapping, and on x86 the Oops in interrupt
+context becomes a panic.
+
+Move init_completion() to just before devm_request_irq(), so the
+completion is usable before the handler can run.  init_completion() reads
+no probe state and fails never, so the error paths between the two old
+positions are unaffected.
+
+An interrupt that arrives after init_completion() but before the
+calibration starts can complete the completion early, and the calibration
+wait would then consume that stale completion and stop waiting before
+calibration finishes.  Reinitialize the completion in
+vf610_adc_calibration() before enabling the calibration interrupt.
+
+Fixes: a775427632fd ("iio:adc:imx: add Freescale Vybrid vf610 adc driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
+Changes in v2:
+- Reinitialize the completion in vf610_adc_calibration() before enabling
+  the calibration interrupt, so an interrupt delivered between
+  init_completion() in probe and the calibration wait cannot satisfy the
+  wait early.
 
-    Evidence that the bug can trigger:
-    - "bridge fdb show" -> dsa_user_fdb_dump() net/dsa/user.c:560 ->
-      .port_fdb_dump (drivers/net/dsa/netc/netc_main.c:2412) ->
-      netc_port_fdb_dump() :1642 -> ntmp_fdbt_search_port_entry() :1665 ->
-      cb() :1676 for every hit, with no address class check.
-    - "bridge mdb add" -> .port_mdb_add netc_port_mdb_add() :1693-1697 ->
-      netc_port_fdb_add() -> netc_port_set_fdb_entry() stores the group in the
-      same table with port bitmap BIT(port) (:644, :693-694).
-    - The search matches the port bitmap (drivers/net/ethernet/freescale/enetc/
-      ntmp.c:790-792), so a group with this port as member is returned and
-      reported. Normal user (CAP_NET_ADMIN) action, wrong output.
-    - The check is written as "if (!multicast) { cb(); }" instead of
-      "continue" so the loop guard counter (++cnt) still runs for every entry.
-    
-    Similar fixes:
-    - 02c652f54650 net: dsa: sja1105: hide all multicast addresses from "bridge
-      fdb show" - the seed; same shared FDB/MDB table, same fix.
-    - d42bce414d1c net: dsa: b53: skip multicast entries for fdb_dump() - same
-      fix with is_multicast_ether_addr() before the callback.
-    
-    How it was found: by an LLM-based static analysis tool that starts from
-    existing bug fixes and looks for other code with a similar bug pattern,
-    then confirmed by reading the code. It has not been reproduced at
-    runtime. Compile-tested only (x86_64 allmodconfig); not tested on real
-    hardware.
+Link to v1: https://lore.kernel.org/r/20261212034932.2884411-1-yuanfuxie@stu.pku.edu.cn
 
- drivers/net/dsa/netc/netc_main.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+Testing: v1 was run in a QEMU guest on a 7.4-rc6 debug kernel with KASAN and
+lockdep, with vf610_adc built from the kernel tree source, a stub platform
+device whose HS.COCO0 reads as set, and a 1000 ms kretprobe after
+devm_request_threaded_irq() so the IRQ fires inside the window: the
+unmodified driver produced the zeroed-completion report in 6/6 runs; with
+the v1 patch the same run completed with no report in 3/3 runs. v2
+compile-tested with default and W=1; v2 runtime negative control was not rerun.
 
-diff --git a/drivers/net/dsa/netc/netc_main.c b/drivers/net/dsa/netc/netc_main.c
-index 1225ff8153d4..6097a6ec2193 100644
---- a/drivers/net/dsa/netc/netc_main.c
-+++ b/drivers/net/dsa/netc/netc_main.c
-@@ -1673,9 +1673,14 @@ static int netc_port_fdb_dump(struct dsa_switch *ds, int port,
- 		if (vid >= NETC_VLAN_UNAWARE_PVID(ds->max_num_bridges))
- 			vid = 0;
+A reproducer is available privately on request.
+---
+ drivers/iio/adc/vf610_adc.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/iio/adc/vf610_adc.c b/drivers/iio/adc/vf610_adc.c
+index bcbeb482e714..ce22e00df244 100644
+--- a/drivers/iio/adc/vf610_adc.c
++++ b/drivers/iio/adc/vf610_adc.c
+@@ -302,6 +302,8 @@ static void vf610_adc_calibration(struct vf610_adc *info)
+ 	if (!info->adc_feature.calibration)
+ 		return;
  
--		err = cb(keye->mac_addr, vid, is_static, data);
--		if (err)
--			break;
-+		/* The FDB table is shared by FDB and MDB entries, but
-+		 * "bridge fdb show" only wants to see unicast addresses.
-+		 */
-+		if (!is_multicast_ether_addr(keye->mac_addr)) {
-+			err = cb(keye->mac_addr, vid, is_static, data);
-+			if (err)
-+				break;
-+		}
++	reinit_completion(&info->completion);
++
+ 	/* enable calibration interrupt */
+ 	hc_cfg = VF610_ADC_AIEN | VF610_ADC_CONV_DISABLE;
+ 	writel(hc_cfg, info->regs + VF610_REG_ADC_HC0);
+@@ -846,6 +848,8 @@ static int vf610_adc_probe(struct platform_device *pdev)
+ 	if (irq < 0)
+ 		return irq;
  
- 		/* To prevent hardware malfunctions from causing an
- 		 * infinite loop.
++	init_completion(&info->completion);
++
+ 	ret = devm_request_irq(info->dev, irq,
+ 				vf610_adc_isr, 0,
+ 				dev_name(&pdev->dev), indio_dev);
+@@ -877,8 +881,6 @@ static int vf610_adc_probe(struct platform_device *pdev)
+ 
+ 	platform_set_drvdata(pdev, indio_dev);
+ 
+-	init_completion(&info->completion);
+-
+ 	indio_dev->name = dev_name(&pdev->dev);
+ 	indio_dev->info = &vf610_adc_iio_info;
+ 	indio_dev->modes = INDIO_DIRECT_MODE;
+
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261212-b188-v2-caa63403af91
+
+Best regards,
 -- 
-2.43.0
+Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
