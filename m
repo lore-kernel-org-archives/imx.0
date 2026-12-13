@@ -1,68 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797179266;
-	b=mknNXB5zWw9M17m2oyu1t1TRw6neVdynxGJN1Zli6ObjMMHxyM2Ja5wU5S2ngrjfeTLe
-	 SPau4Tifmgyyq1nIRw5URrgzQ4IsxBBB31xuA38/m4l5pEcoQN3o2uJ1vAuEiLXbPf+Dh
-	 XaRUOWeceJJdXBIifPF8WnZgP8L8ANE1CB8cIy3uKH6QgAaSMBQa246lfsHnHUaGMeew7
-	 tNgNcch6OdktiLXIQ6xKmoWrm028iYZ7+7UdCJB5crrCITszQ4B+ux0YqD3ULRRyxAc7P
-	 aP/gh0g3nO2G1hqwIcQ8c4Vcji0f6buw/DaB9JYcKBSbDsvT/rBd336Yw4pKuI/d1yw==
+	t=1797193035;
+	b=mxMi3IqT4mcPXLuAuj8E7rmRR9b8x86X4C601TTwH2sg05NRlEvYHUlLL4w1hb4r8mg+
+	 LXek2OIvaDnPqySAp+/QG4+Pg4IFID8qz5zImLo2kHzB+j3+SCXUcR1j8x36Vb+HALbGw
+	 9uH254u+6zmVdCnMIFzhLOWKUBiTN/u5+BukHzStwDvCNMDzUIo/hxGlBsc+Pz+ly3XUr
+	 XMjS0OWVWnhTu35n5kU5wE8XKTwILNWxp8a4BW0vcJUkMwuzWUa456fMMW08lVWok2qJr
+	 78q16+iu0x6LQtY7Ht5/lBkX8lpNW6YyQ51NNS2NtxMZRZUon6ziZREPt2qTxG6EhvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797179266;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797193035;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=g2YR+TThvlmiriKu3P3SQh/uEHzqOtVbJh2SoR0qUqM=;
-	b=cmzKvB3yhK6Uz7s5bHR3KlbU+MgKr455D4Z6c7zZmhgvUzY1I9w/k/ZEerdOhLBPetfN
-	 VY+dIadY1Mce5H9U+a+w0afwfuBd8wGMtci21L8sRr8+h46RPeT9jJvWVtfuSkwgwzxCP
-	 gtqy+H53NBZuXLTzoWC5mVIdRV4c2xXutrYrCeG2KSIuOtd9LDAP9wOytRusjWJZa6vbw
-	 rfIGEC8nnyXv9l54UkgYH7Cc7Jt4IZIdgdqWXzCVbP4wXMO6sQQ4lEmHgnjYy8d5RXG+n
-	 9GbY0fE/owp1ITZoT4Gw8ByE07ztcymTpTEju75RE7Hd3ABb7DqM7Ytj9YYg6Q+ZHnQ==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=TabfWEwbUh1DuGZUtNHgRFqVS43AjDuftbxJWB8Vk2U=;
+	b=sIjUC4zJJM6YOwF4CMnnsoP2F2yhI6VVT3IO9OgLFHZ5ZJ/Iri03qECqA0cZ7peq59Zw
+	 1XOF8J/3aocCLsun+9Dp7yxC7PDhs3iJOsowYYF6sledUjk4OzU59QDvWB9PXvs+ThKvy
+	 2pMdBGJh8CBC9UTO1PYjD3SbgjgC77QC+9Rxdc8zOKzN/fjNspNX+3CosgY+nZPs+cSza
+	 v3nXGMDkGwWk1AqHfs7dBy1NLP5Tu7mc/iucLdoIGmQRkIFY5LMEUjznBW9SCj5zEtpAG
+	 0JQ8HE2yNdFcwsmAkggRVYTvqSPtgVP+BTZsxYpXCyRfuEuUohF21trZFJYO78boyCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iBWe4bnF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHotqles;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5880D606A31D;
-	Sun, 13 Dec 2026 16:27:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CC42606A32F;
+	Sun, 13 Dec 2026 20:17:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iBWe4bnF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 876D91F01565;
-	Sun, 13 Dec 2026 16:27:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHotqles
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C4251F0156A;
+	Sun, 13 Dec 2026 20:17:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797179266;
-	bh=g2YR+TThvlmiriKu3P3SQh/uEHzqOtVbJh2SoR0qUqM=;
+	s=k20260515; t=1797193034;
+	bh=TabfWEwbUh1DuGZUtNHgRFqVS43AjDuftbxJWB8Vk2U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iBWe4bnFYFKrfgBYPtu6UBpLx7zFnrcB8fYtyJAPoXkmhjivu9mYBCG1FUVjnlcHx
-	 WodLNv/wkkNZFz+tXzlUswOn4zTRRQzmyRk6x89zR0j7aF9TV9r1sHW9VCymtnjqwp
-	 +TDH2e/05OqvJIo3KXU12RL6K+hueqbLMtgNlUiO9q6BJpJyvSTCwAIfnxGnkPVDAa
-	 KGVdHPWTnJePT+DW8OXWlfCq6NWDUCA/5nMxe5izJ79BKPj5dUBnxzbgHOSALuTo4p
-	 QV1HUwdVaLfySlSbGRf8t/dF/+j7rT8luao/t3/7qmzaA852HKbIBAIVt+NpYKoYxg
-	 k4qD3eLoluFng==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Minghuan Lian <minghuan.Lian@nxp.com>,
-	Mingkai Hu <mingkai.hu@nxp.com>,
-	Roy Zang <roy.zang@nxp.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-pci@vger.kernel.org,
+	b=gHotqlesoeABpWZFcI4UrdT1NYVa0h1O1QSJcn3GjSrqX5Xa045zHUhJbVbqdJ8O7
+	 6xTpkXi7DkukeFQjs1nq509H4xbQ2PsUH5Hlsrp1dqRCX45IO54xYQjp+g6stwSwLX
+	 lgGEe3QCDQLuTXV2zu35NgdOzDDL7xlfp8CcFhp7DxcP76sINj6pjvkVvO8EfhGcJZ
+	 gGR55vX7toOyKJY6Z2stL7rp61uthTsu1nNoEglWBr/kUiFjUr8NBLa+qAxXzamn1F
+	 1Q0LILvT/nhVuwXx6SGkZQMz+ED3ctWynaoWEgsZpbWRzxKm/dxOwhmTsYEuqlMgPo
+	 uEnl4pbo/qjOw==
+From: Will Deacon <will@kernel.org>
+To: Frank.li@nxp.com,
+	mark.rutland@arm.com,
+	Xu Yang <xu.yang_2@oss.nxp.com>
+Cc: catalin.marinas@arm.com,
+	kernel-team@android.com,
+	Will Deacon <will@kernel.org>,
+	s.hauer@pengutronix.de,
+	kernel@pengutronix.de,
+	festevam@gmail.com,
 	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
 	imx@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 07/11] PCI: layerscape: Read populated phandle argument instead of uninitialised stack slot
-Date: Sun, 13 Dec 2026 16:25:03 +0000
-Message-ID: <20261213162627.3282537-8-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261213162627.3282537-1-lee@kernel.org>
-References: <20261213162627.3282537-1-lee@kernel.org>
+Subject: Re: [PATCH v2] perf: imx9_perf: correct event IDs for counters 9 and 10
+Date: Sun, 13 Dec 2026 20:15:53 +0000
+Message-ID: <179717514201.1239793.13277101280933010077.b4-ty@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261202101309.3362388-1-xu.yang_2@oss.nxp.com>
+References: <20261202101309.3362388-1-xu.yang_2@oss.nxp.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -72,57 +68,28 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-ls_pcie_probe() passes arg_count == 1 to
-syscon_regmap_lookup_by_phandle_args(), which populates only index[0],
-and then assigns pcie->index from the uninitialised stack element
-index[1].
+On Wed, 02 Dec 2026 18:13:09 +0800, Xu Yang wrote:
+> The event IDs of several events for counters 9 and 10 were derived from
+> an earlier RM revision that contained incorrect values.
+> 
+> Update the driver to use the corrected event IDs from the latest i.MX93
+> and i.MX95 RM Rev 7.0.
+> 
+> 
+> [...]
 
-Replace u32 index[2] with a single u32 index and assign pcie->index
-from it.
+Applied to arm64 (for-next/perf), thanks!
 
-Fixes: 149fc35734e5 ("PCI: layerscape: Use syscon_regmap_lookup_by_phandle_args")
-Closes: https://sashiko.dev/#/bug/linux-8ffdafa5-5a21-45d2-be37-1b51f2bf47a8
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+[1/1] perf: imx9_perf: correct event IDs for counters 9 and 10
+      https://git.kernel.org/arm64/c/e8914949c062
 
-v1 => v2:
- - Rebase onto latest linux-next (no functional change)
-
- drivers/pci/controller/dwc/pci-layerscape.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/pci/controller/dwc/pci-layerscape.c b/drivers/pci/controller/dwc/pci-layerscape.c
-index ddc1868b7f0e..8b2e9d819768 100644
---- a/drivers/pci/controller/dwc/pci-layerscape.c
-+++ b/drivers/pci/controller/dwc/pci-layerscape.c
-@@ -325,7 +325,7 @@ static int ls_pcie_probe(struct platform_device *pdev)
- 	struct dw_pcie *pci;
- 	struct ls_pcie *pcie;
- 	struct resource *dbi_base;
--	u32 index[2];
-+	u32 index;
- 
- 	pcie = devm_kzalloc_obj(dev, *pcie);
- 	if (!pcie)
-@@ -354,13 +354,13 @@ static int ls_pcie_probe(struct platform_device *pdev)
- 		pcie->scfg =
- 			syscon_regmap_lookup_by_phandle_args(dev->of_node,
- 							     "fsl,pcie-scfg", 1,
--							     index);
-+							     &index);
- 		if (IS_ERR(pcie->scfg)) {
- 			dev_err(dev, "No syscfg phandle specified\n");
- 			return PTR_ERR(pcie->scfg);
- 		}
- 
--		pcie->index = index[1];
-+		pcie->index = index;
- 	}
- 
- 	if (!ls_pcie_is_bridge(pcie))
+Cheers,
 -- 
-2.56.1.987.g2ec0ab4260-goog
+Will
 
+https://fixes.arm64.dev
+https://next.arm64.dev
+https://will.arm64.dev
