@@ -1,65 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797148042;
-	b=KzPfmI0KSLizIL9mrrApmC+B+6SeW34QEo8K581gTfKXe7meyKosJ5KXzS5g9giPhkrA
-	 iywxAKkOTRg2XCme87Ro+qfmS1S+uhbLn4WCC3hoeI3RbUMqguPm005qlc8wfNuh9OHfQ
-	 4mFKLn8WoOXfQLzzV1pOODlAuV6egWHOOOxv44pxdj0dMYRAlBnJp+kftbJi0BmdcbZW5
-	 5x+T1ZcVOOtLuqwxpX+V8RqUJeb3XEMpYz+93OXV9ZYgUEYe3OzPOcro0akLtdJXFB4yE
-	 o/BPa2qL48YoRaKb0Jh1IwwUBBzF/9PFNRxogvvVOlARur8ISTX+bcdgEMuEC4Xtgkw==
+	t=1797150099;
+	b=3hK4dspSxNXwF8I0l2bnuKIYkX710EgdWAvQGpCNuPozJTZ9qr4s8fFiHC39F+6gIiAr
+	 a5d7BDreoaMfZ6SRjaSmspa7oe4qnDLiUeOWrszKbVvSlENUfl7ZiKEWlA+P6h1rlrvlS
+	 OZfHqjQ5+sLN8KYbmYz3diEyoDppY8tyVYyP2rAkXMGe2+ITlzFchc6JSLLkn9vdoU4gs
+	 O4kR/T3/aa14Xw3Ys1dWLbHcMj77xgvJW66KLnExQQPSkv253mtBSLi+AZgRToGA3hmTG
+	 Kxf10DACplFL9KGdrXaecFx6RtnJLLFwXNlEAt8vBb7n9w3OzFd4mRdmX4zjJFP6Lrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797148042;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=2VSwukR/s/eoPVctNncyc396QW86iUGWuv6QG4zt9I4=;
-	b=e3rluyILBgj9e6ya8gEj0Y93Cs8/W2qurg6MKFUIyEwOuRUyDrpzGKPFdv+YKRQqWP38
-	 koh3IPX4NqR6qgf1lT787Vr5kelUrg/3RooNFZolbvVqSCvoOT9MNKAUAHVmD+mliY/ih
-	 elMQlnUkAydXUyUAAGeM1DPumUY+MsP3tpvtDh3bpNwwV/aMvPDYs2qJevZZROdF/xEiQ
-	 yOkKcjvLaq4kSGLtDW8qZYxPJmSfEkPOm/HzYEqtdYDgd3qE14RJ71PPoeDZSuSnwoeOc
-	 0wC1U1vQBhU+pH8Kjdx75bZtYyfQ1zM4hG76E/O0YZ3RIsQeJNSATW4WhIaEdtMi5jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150099;
+	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=HvENfCjxnAAwefZBF4sPTFkzH6LFa6I1Es0cqjjsQeM=;
+	b=Wq9PTwk8avD2QuqioXccvOhHJO5RZdwR/s2bON8aYFYlR+1vDFELCZkRfIsMI4ttAkWZ
+	 wfGDDcbva1Ls8c4LFpz4gImJoJ6esX0Uxy9DDt0W4EaUNZPfNu+cJ9e/aI6fnqwmDEV5H
+	 cwCbKqJ3rzIqlXBSoZ5u+YOH7d4oHAtVm+IrYG1SziFm46lYELk6pELky/XaPVbQE8BwK
+	 3nnzwPUx0NCv5IyaEC8dyU9mjegnhHuyIEkhcOSx46ptLQnpB/r9QfSycwow43ncnfWiE
+	 IbM+y6iKUkrzfqADRDkWFi86ubw81o/Uk7dXYzHspkzx3VE2BG6MJVrvkzJuh9c/0xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=itm1Yk2I;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=KzCkOjCx;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C63E1606A327
-	for <imx@lists.linux.dev>; Sun, 13 Dec 2026 07:47:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C63E1606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB5FF606A697
+	for <imx@lists.linux.dev>; Sun, 13 Dec 2026 08:21:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB5FF606A697
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=itm1Yk2I
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=2V
-	SwukR/s/eoPVctNncyc396QW86iUGWuv6QG4zt9I4=; b=itm1Yk2IAZ6A/1q6Pl
-	7qLAk+3xYvtd0MPXLdvsXl0a9tp9WCx58Ftm/5xYarESJfDtYqR6n6Wj+eMoPXmb
-	YInomIW3PjzbOenA5V+riGfCcbr0mclyV6ah8dpL5TRo+/nkBqLXjQl6BQPCAnqd
-	r75Zold4azxHKqf8iF42XH3lU=
-Received: from DESKTOP-8BCJEBG.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD335FsTR5rbj+SOg--.63110S2;
-	Sun, 13 Dec 2026 15:46:52 +0800 (CST)
-From: Yi Lu <cod2643377464@163.com>
-To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-Cc: Yi Lu <amatri@whu.edu.cn>,
-	Jing Chen <chenjing@whu.edu.cn>,
-	Cong Wu <cnacwu@whu.edu.cn>,
-	Ruichao Liang <ruichao.liang@ntu.edu.sg>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	linux-pwm@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] pwm: mxs: Disable clock on invalid period divider
-Date: Sun, 13 Dec 2026 15:46:52 +0800
-Message-ID: <20261213074652.408-1-cod2643377464@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=KzCkOjCx
+Received: from [127.0.1.1] (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70b84063a;
+	Sun, 13 Dec 2026 16:21:35 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Date: Sun, 13 Dec 2026 16:21:36 +0800
+Subject: [PATCH v3] iio: adc: vf610: fix completion initialization and
+ calibration race
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -69,76 +49,101 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD335FsTR5rbj+SOg--.63110S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxJr4rtF43Cw45JF4UAw1UZFb_yoW8tr1fpF
-	WUGrWIvFWDXryI9anrZrZY9FnYv3yIvFWak3yrK3WYv3WayFyDWryrK3s2vFWSyF97Cr1x
-	Ar4IyFyUA3WUCw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jrdb8UUUUU=
-X-CM-SenderInfo: hfrgjlyuttllquwuqiywtou0bp/xtbC9AzQvmseTWzUSQAA3f
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261213-b188-v2-v3-1-1a1887f93b3e@stu.pku.edu.cn>
+X-B4-Tracking: v=1; b=H4sIAI9VHmsC/2WOQQqDMBBFryJZN8GZBJt01XuULqKONRS0JCYo4
+ t0bXQilMJv3+f8xKwvkHQV2K1bmKbngxiGDvBSs6e3wIu7azAxLrAABeQ1a84S8sbaSqpS2M8B
+ y++Opc/Nhejwz9y5Mo18OcYI9PR2lVEaiQK2VAuDAl2iHLs6O7mGK4vOOgtoomoHtooQ/4/OBf
+ MCNbC1UVzK6ln/jbdu+ZDvUdOAAAAA=
+To: Haibo Chen <haibo.chen@nxp.com>, Jonathan Cameron <jic23@kernel.org>, 
+ linux-iio@vger.kernel.org
+Cc: David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, imx@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+X-Mailer: b4 0.13.0
+X-HM-Tid: 0aa26e7e385a03a1kunm7b7da2d414b00f
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaT0pJVhhMHU1PHkMaHUsdSFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=KzCkOjCxTv5YN5Mot2o9EusuLKoPqIktVaN4xV09TwVojrizPZJHIkCJe8IHj5rblD0cXuSz6/G/4gZIUy2oCJE1RT5HSTuWeV6fw+jpCpJmhFQqki3HfGxhDB6l3xpPa0bMPXDFbT1YtJmYHLKcYsHUgV6Sf8kfEC0f0GEv+/o=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=HvENfCjxnAAwefZBF4sPTFkzH6LFa6I1Es0cqjjsQeM=;
+	h=date:mime-version:subject:message-id:from;
 
-From: Yi Lu <amatri@whu.edu.cn>
+vf610_adc_probe() requests the interrupt before init_completion(), and
+vf610_adc_calibration() reinitializes the completion without quiescing
+the interrupt, so a stale interrupt can complete the calibration wait
+early.  Initialize the completion before request_irq(), and disable the
+interrupt, clear pending status and synchronize_irq() before
+reinitializing it.
 
-When a PWM channel is currently disabled, mxs_pwm_apply() calls
-clk_prepare_enable(mxs->clk) so that it can query the clock rate and
-program the hardware registers.
-
-If the requested state->period is too large for the maximum divider
-(PERIOD_CDIV_MAX), reachable for example via the PWM sysfs interface,
-the divider search loop returns -EINVAL without disabling mxs->clk,
-leaking a clock enable reference on every failed call.
-
-Track whether mxs_pwm_apply() enabled the clock and call
-clk_disable_unprepare(mxs->clk) before returning -EINVAL, while leaving
-the clock running if the PWM channel was already enabled prior to the
-call.
-
-Found by static analysis and compile-tested with CONFIG_COMPILE_TEST=y,
-CONFIG_OF=y, CONFIG_PWM=y, and CONFIG_PWM_MXS=m.
-
-Fixes: bf29c2ff82fd ("pwm: mxs: Implement ->apply()")
+Fixes: a775427632fd ("iio:adc:imx: add Freescale Vybrid vf610 adc driver")
 Cc: stable@vger.kernel.org
-Reported-by: Jing Chen <chenjing@whu.edu.cn>
-Reported-by: Cong Wu <cnacwu@whu.edu.cn>
-Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
-Signed-off-by: Yi Lu <amatri@whu.edu.cn>
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/pwm/pwm-mxs.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Initialize the completion before request_irq() and quiesce the interrupt before reinitializing it for calibration.
+---
+ drivers/iio/adc/vf610_adc.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/pwm/pwm-mxs.c b/drivers/pwm/pwm-mxs.c
-index e1a3df6..a84ce79 100644
---- a/drivers/pwm/pwm-mxs.c
-+++ b/drivers/pwm/pwm-mxs.c
-@@ -50,6 +50,7 @@ static int mxs_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
- 			 const struct pwm_state *state)
- {
- 	struct mxs_pwm_chip *mxs = to_mxs_pwm_chip(chip);
-+	bool clk_enabled = false;
- 	int ret, div = 0;
- 	unsigned int period_cycles, duty_cycles;
- 	unsigned long rate;
-@@ -65,6 +66,7 @@ static int mxs_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
- 		ret = clk_prepare_enable(mxs->clk);
- 		if (ret)
- 			return ret;
-+		clk_enabled = true;
- 	}
+diff --git a/drivers/iio/adc/vf610_adc.c b/drivers/iio/adc/vf610_adc.c
+index bcbeb482e714..1249a8ecc1ed 100644
+--- a/drivers/iio/adc/vf610_adc.c
++++ b/drivers/iio/adc/vf610_adc.c
+@@ -153,6 +153,7 @@ struct vf610_adc {
+ 	struct device *dev;
+ 	void __iomem *regs;
+ 	struct clk *clk;
++	int irq;
  
- 	if (!state->enabled && pwm_is_enabled(pwm))
-@@ -78,8 +80,11 @@ static int mxs_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
- 		if (c < PERIOD_PERIOD_MAX)
- 			break;
- 		div++;
--		if (div >= PERIOD_CDIV_MAX)
-+		if (div >= PERIOD_CDIV_MAX) {
-+			if (clk_enabled)
-+				clk_disable_unprepare(mxs->clk);
- 			return -EINVAL;
-+		}
- 	}
+ 	/* lock to protect against multiple access to the device */
+ 	struct mutex lock;
+@@ -302,6 +303,16 @@ static void vf610_adc_calibration(struct vf610_adc *info)
+ 	if (!info->adc_feature.calibration)
+ 		return;
  
- 	period_cycles = c;
++	/*
++	 * Disable the interrupt and clear any pending conversion before
++	 * reinitializing the completion, so a stale interrupt cannot
++	 * complete the calibration wait early.
++	 */
++	writel(VF610_ADC_CONV_DISABLE, info->regs + VF610_REG_ADC_HC0);
++	readl(info->regs + VF610_REG_ADC_HS);
++	synchronize_irq(info->irq);
++	reinit_completion(&info->completion);
++
+ 	/* enable calibration interrupt */
+ 	hc_cfg = VF610_ADC_AIEN | VF610_ADC_CONV_DISABLE;
+ 	writel(hc_cfg, info->regs + VF610_REG_ADC_HC0);
+@@ -846,6 +857,9 @@ static int vf610_adc_probe(struct platform_device *pdev)
+ 	if (irq < 0)
+ 		return irq;
+ 
++	info->irq = irq;
++	init_completion(&info->completion);
++
+ 	ret = devm_request_irq(info->dev, irq,
+ 				vf610_adc_isr, 0,
+ 				dev_name(&pdev->dev), indio_dev);
+@@ -877,8 +891,6 @@ static int vf610_adc_probe(struct platform_device *pdev)
+ 
+ 	platform_set_drvdata(pdev, indio_dev);
+ 
+-	init_completion(&info->completion);
+-
+ 	indio_dev->name = dev_name(&pdev->dev);
+ 	indio_dev->info = &vf610_adc_iio_info;
+ 	indio_dev->modes = INDIO_DIRECT_MODE;
+
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261212-b188-v2-caa63403af91
+
+Best regards,
 -- 
-2.43.0
+Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
