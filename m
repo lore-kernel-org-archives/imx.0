@@ -1,66 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797141103;
-	b=Pk+4qZ2pWTFSH75gnq9ooK09oX68gjgQtNpP6vXZuk4J4DHfMGBJKq6UZB1CBdJfbKFE
-	 Cjkpz4DbXKH8MHLZ+xouI6rzdzjI7no/TKDtWOJeiSm0SjPR1FVvy2wL+ZVT6kjTC1lXC
-	 fKJOfrmXlD4vPksaxvKrmc0CESKvRw6T3NKSqGyDnG+5DqNc7fD8dqa6WE6EuK0tGL+iR
-	 VMui3oLX6ijPvkZd/JuPnS3ntISeKn8F5sAhW3yDVz02ib4XIyJWOTZ1YFdM9juQS5VY0
-	 M0amb7htJe9uk69mUdA1fH2wyt+xFJMMHVit3ug5CEOOMvKIO251lk2Fs/NYNURCcWA==
+	t=1797141596;
+	b=q+6iwKUNsGLG4fprltvDKbcTzBgPn3xyrK8QSoE7KQLqlJxPPI25VmlLmGAiNm7OuiGA
+	 KKDmuQlEi2/8M6GGnSiouOheatdmKGM7PjCGxWUUpyFi14tbKp2Hu8jR158QT+Ms6EfHY
+	 gayOR7vJiw6MEwvW88GZ3PbduzTLRsHDPuwKLc2Brar3yma76JGwItwJN3o2Z6VlQ095j
+	 O0TKxt6UhMdCbX7xj4Ebb9d+iQQoQSodbgcKEWL03ILCLnGKkADixEz9Fdt0sdwXFZV0x
+	 14f0wn1WlqMz74oJTJ9q528KuUTvecQ2Ksga5FQqZXwHaf0OtTll4/+olENHq5mmNQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797141103;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=qbKV/owhR49oDI3092+p5exjLdHl0fVaGPi64F9M32Y=;
-	b=ntjVbcB3cHIJh5aW22f61lXJcYub/6I6ge7I9fyEpsMFkRZSJEC7Wtrjk6u9uJnOeHC9
-	 rs67C8xBapyRzAgo28NzyLRUPm88LZH39dS2RpYSgqvKhabqXBwmvZbjx9CMfrS5hQ0KX
-	 CJOUxptaQMPEIg9ZD6F6C4WhxdXk5pbzx+RzG5GgZWlep/IiUmM0Tcotsf8ULie3z11B8
-	 WZP66ATOgnWLeW5j/+lpZqozPfsbeQbIV5q9fAGfIMv9eXUO8jriHEspagF1yPieHVWyA
-	 +choOXlkNiDYbKzQ3SsRKCaA7kmD492nUC8L+LBp2FYfDjfn7l8p7JoFvmhvIGY6/jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797141596;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=7vYwIjuh+Butn9c0/BAVM3E5fX7Y6veVxCBsEC6ReVQ=;
+	b=mbYjIqrnTKeKX4SIVWl9uirq8U5UysKQaB4bxUAJGvxQvxDdAAqlMR9bGvpzougXb9rv
+	 UWQnPtPdrj2fDaScEi0/Nff2kTieac73FFflqrG28vMMEs+qp42/IH2HIy3FW17jJmq5N
+	 7NmxhnfduiFH2QMpkKFevKT3abbdCcjX//ip1lgMu7vwMQXqEaTdteqZIEojVErTWrFLz
+	 Xq4XPof1guyR2vdkMbv1HrzGAsb6wAOB6ulBhdxbnOqfgphDlf+xLy37dK5gyAe05F9+P
+	 fGC6G5mBp/4tCzPlvvGC2DF8vl5sP4XlnjUEcOLXHuNbOdhIFkb7g51+iAKJATsvQVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jODjqXBz;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mLdMS2q/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D0C5606A31D
-	for <imx@lists.linux.dev>; Sun, 13 Dec 2026 05:51:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D0C5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0E60606A31D
+	for <imx@lists.linux.dev>; Sun, 13 Dec 2026 05:59:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jODjqXBz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=qb
-	KV/owhR49oDI3092+p5exjLdHl0fVaGPi64F9M32Y=; b=jODjqXBzmTgZ2Yurdv
-	KbwBN56PMCLgqZAtafY1fx95xlpxNE9nc+tKG46FOfYXLEe7JBu807MQ/HSyfx4k
-	LnyfW8QQYvIKFOMAklWSGR0YPy56aItGtRCtFf+jlzQX5QrrRB7uavihFap3my1O
-	rSvbHebwa47RKzUartmrvkxKU=
-Received: from asif-Lenovo-Legion-Y7000-1060.taile08325.ts.net (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD3dxVIMh5r25emOQ--.5642S2;
-	Sun, 13 Dec 2026 13:51:06 +0800 (CST)
-From: Wanhui Fu <fuwh1120@163.com>
-To: laurent.pinchart@ideasonboard.com,
-	Frank.Li@nxp.com,
-	martink@posteo.de,
-	rmfrfs@gmail.com,
-	kernel@puri.sm,
-	bod@kernel.org,
-	mchehab@kernel.org,
-	s.hauer@pengutronix.de,
-	kernel@pengutronix.de,
-	festevam@gmail.com
-Cc: imx@lists.linux.dev,
-	linux-media@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Wanhui Fu <fuwh1120@163.com>
-Subject: [PATCH] media: imx7-media-csi: Fix video device leak on registration failure
-Date: Sun, 13 Dec 2026 13:51:04 +0800
-Message-Id: <20261213055104.940957-1-fuwh1120@163.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mLdMS2q/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DB1F1F00936;
+	Sun, 13 Dec 2026 05:59:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797141596;
+	bh=7vYwIjuh+Butn9c0/BAVM3E5fX7Y6veVxCBsEC6ReVQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=mLdMS2q/fUi2h/R1eLvLlHtI33drzC6gIiieKYO5rzhLj1GsWztbu6HDLnfE9hx60
+	 iSZbfunPpmOlfgdHAKqj/eSwYfSqGFOhrFINuWn6Im2PhvRr0UEi51u9sw1zGNFAiV
+	 iqEbAAWwammeJT1iHanymcysBBMyaJg6GjloWq+VfIwpICuWoruhBsfdv2U1Vkds4K
+	 9dNPS71SnbzafG6CogbU3wVUmHUZF1Rwr1lTKoBR5QyMqKfSzWhz2W+4Bib78t8i2k
+	 PvvhyoGzA7QrcN7LViLiRzQwia6hwHH0mVc2Jrj3QdfGIf2mofqjabZGoqEGOMgXBu
+	 dPvyWWahX1yLg==
+Message-ID: <sashiko-outbox-266332@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] media: imx7-media-csi: Fix video device leak on
+ registration failure
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Wanhui Fu" <fuwh1120@163.com>
+Cc: imx@lists.linux.dev, Frank.Li@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261213055104.940957-1-fuwh1120@163.com>
+References: <20261213055104.940957-1-fuwh1120@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -70,41 +60,43 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3dxVIMh5r25emOQ--.5642S2
-X-Coremail-Antispam: 1Uf129KBjvdXoW7XF4DCrWfuFyDWrWDAFW5KFg_yoWkurgEkr
-	4F9F17Xr18Grsakr1jyr4fZrySyFyDurW7JFsIqFn3C348uFZrXw4DZr12grsIg3429Fyq
-	gry5KF43Gr9IkjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IUU8pntUUUUU==
-X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7goBoGseMkqdwAAA3V
+Date: Sun, 13 Dec 2026 05:59:55 +0000
 
-If video_register_device() fails, the release callback is not called
-and the video device allocated in imx7_csi_video_init() is leaked.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] media: imx7-media-csi: Fixes trailer cites wrong commit
+  05f634040c0d
+--
 
-Call video_device_release() only if video_register_device() fails.
-If media_create_pad_link() fails, imx7_csi_video_register() already
-calls video_unregister_device().
+commit f3dce9bcbdbecfb45d12d42a111eaa703747ed17
+Author: Wanhui Fu <fuwh1120@163.com>
 
-Found it by a self-developed static analysis tool and compile-test passed.
+> media: imx7-media-csi: Fix video device leak on registration failure
+>
+> If video_register_device() fails, the release callback is not called
+> and the video device allocated in imx7_csi_video_init() is leaked.
+>
+> Call video_device_release() only if video_register_device() fails.
+> If media_create_pad_link() fails, imx7_csi_video_register() already
+> calls video_unregister_device().
+>
+> Found it by a self-developed static analysis tool and compile-test passed.
+>
+> Fixes: 05f634040c0d ("media: staging/imx7: add imx7 CSI subdev driver")
+> Signed-off-by: Wanhui Fu <fuwh1120@163.com>
 
-Fixes: 05f634040c0d ("media: staging/imx7: add imx7 CSI subdev driver")
-Signed-off-by: Wanhui Fu <fuwh1120@163.com>
----
- drivers/media/platform/nxp/imx7-media-csi.c | 1 +
- 1 file changed, 1 insertion(+)
+[Severity: Low]
+Does the Fixes tag point to the right commit?  In 05f634040c0d ("media:
+staging/imx7: add imx7 CSI subdev driver"), imx7-media-csi.c delegated
+video device registration to imx-media-capture.c.
 
-diff --git a/drivers/media/platform/nxp/imx7-media-csi.c b/drivers/media/platform/nxp/imx7-media-csi.c
-index c6eb4cd5b0b5..3e084f2ffff3 100644
---- a/drivers/media/platform/nxp/imx7-media-csi.c
-+++ b/drivers/media/platform/nxp/imx7-media-csi.c
-@@ -1615,6 +1615,7 @@ static int imx7_csi_video_register(struct imx7_csi *csi)
- 	ret = video_register_device(vdev, VFL_TYPE_VIDEO, -1);
- 	if (ret) {
- 		dev_err(csi->dev, "Failed to register video device\n");
-+		video_device_release(vdev);
- 		return ret;
- 	}
- 
--- 
-2.25.1
+The video_register_device() failure path was imported into this driver by
+01ac6b754287 ("media: staging: media: imx: imx7-media-csi: Import video
+device helpers").  Should the trailer be:
 
+  Fixes: 01ac6b754287 ("media: staging: media: imx: imx7-media-csi: Import =
+video device helpers")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213055104.9409=
+57-1-fuwh1120@163.com?part=3D1
