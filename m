@@ -1,146 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.4
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797233065;
-	b=HFlwbPmdM4bOoLBUu3LDiuNk9Y7szpnk5Gj7I9PwSLQ6xsfNmJHfItQ786vHVFfJZkEx
-	 vRMRaiiZkYOqAcjfKff0ON8DkkQVaRNdcsz0cwLe5w71Evnj83QhM/O/aHr926R13e2zO
-	 bNLGsR9iKdw+DafYfGgB6+AbsXavb7fZQDGWj7iP/FU/ANlTk5GY/2tT2OQEr81rurSwS
-	 9W9u4XJhSA9O+y2gtkYZK5WEGCfez58AynM+z3u05llV62578hhYmLNlDSaO0kOZehH+K
-	 jJmzphpQZmalfzPi9NwaVjv/rFvSXUT61a/odtS9FUvE4PIo4QZeNUKu3IX9s+k5sYw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797233065;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ltrjCsvxDH7H07E8olcPFYstfXArGiLIjwmhg22so/A=;
-	b=zgV5SvB7on+uYSvjHxqf0OVnuW6/t1wR9LD+2LgJJ1RrXTQiIVjx+JRIXuDtoYPZ7qY8
-	 9ESlMYH5NqaGauTqSD9x44CpUVMm9F7+iIYs3j7lgYedIlDIifl95wUJI5PqZcjktxKM6
-	 uV1Y/agkSqd1iT3fADHXoQl5LFS2X6SSwtQoxg5JBsEkV47BHGV4Gnaue6Hm6DWvIBD4C
-	 sX0OoKWCSnRhgvw04EplBCtc66sorr27ztQAWB29cbadWBHW3ZnJVTW9Zg86v931toNx1
-	 lL4U2tEMzY2TzWSZQ7g/3QhrOFmKQoQ8rtlJr528j6v2/+liLUtmOFL2GJXB+l1ZQZA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=duEfb6n5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.4
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013004.outbound.protection.outlook.com [52.101.83.4])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797234467;
+	b=jI4WjuzAzHGY2cOe51ha2DHf50It4Zxga48idFDnFKz3cxQCs6JdXObev0kSevWr6D+d
+	 GhqTMXSsP3nILztJDlCT2Smu+4WlM/4zU7J9XmJp5/uNlKzcAGiMIJjA+II4nQpzNL53e
+	 wFCRx8QSE1p19FsmEGSFg2dN3ySDBYw3DHf19mvalM6iR75tdvjRIHGcoetz6PE1xlLRh
+	 /LQDR695RXwvL3ptZn15r/oom43ZSz5aHWqkWwYwULoxvGcDhZLPTi6ErzPXH3RtuqGzR
+	 ehxo9skS1fnf+Yh2Sjq9AOFw3ZI2LHG19QGlPrqTW8Dsb9zRljToiJX4BQsjJnvi5yA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797234467;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:Message-ID:Subject:From:To:CC:Date:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
+	 MIME-Version:X-MTK;
+	bh=BUH5eY+56ODFJEnJocPqZh/VlyI6xA06FCgrtQXzkSE=;
+	b=HYdtJmyah/whWIIVp9mi0q5OxcED03RWq7Q4y6p1atEGliKSFfJSHgHhoD4orTU6GHMl
+	 J1cBF2RBARect5+HnHQD4T2TCZ6zWh9GpTyrBY6A9gnNKLlNTf+VAzww79P+5/rs2U/gT
+	 Zh7m6rAQ4Wp0S6EQxecSsoHnyWftn+rq1ae5ZQXSa4ySpMm0Y5bRZvOWnO1Bth2SYPiCa
+	 QZQoBqsNNakFXSuwkWiuumdxfNLRwfRZ3dYllOD6pO3GT/NS+gWtj0zSqgMhD/ux7Yf9A
+	 d9lpRrFELdKJ1TKML/tXeepZ12d6dRcSjSjAf5hX5bRvflHnn1KRYJp1cFdq3LtpjYA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b="q/QtNexx";
+	arc=none smtp.remote-ip=210.61.82.184
+Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42D52606A327
-	for <imx@lists.linux.dev>; Mon, 14 Dec 2026 07:24:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42D52606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 242D9606A327
+	for <imx@lists.linux.dev>; Mon, 14 Dec 2026 07:47:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 242D9606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=duEfb6n5
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vn+piTBUjvNYHMPFMouICc+mDG51mvBL0hSmdtd47hHoiDhHqxkFQGRQkxZVVbsrWlra9lUmlQE7iyXwk/4Y/+998Sg4w56koRUpYMnehcRH/TqFaQV06y0qzq9nl5CBr+mUpm0F47+qrbQnOCRzA9mvYqRdQTZ23Q22cBpQAsUJ+I2wTkbzDSTAd38zHmh3JSF1bNGHD4Le6GeA+KD7z04jN+Et55BMrjIkOfQKnUDqj8oyykDF1ri9xB0VX7NJIanLSElUvHlxq+EawItWpQ+xwvcNBd0mD5/An4ir+OXYQDyRUBfXQ2sZt9ZpxZxGEUBy4BOrpPmfX3BeztfH2Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ltrjCsvxDH7H07E8olcPFYstfXArGiLIjwmhg22so/A=;
- b=PiQTHttvdEA9o/2CpIrD/a8SCWI8F+1WKF9LskrHlnAy09Aff9NyEtZ5fsQV7UE0sTURxYR/LY0xTweOD8BUP/K+29gBA1ijH/o0veVohP3jwpM1LvTITYwstPBfzhP2u4O3LCjOXwu+NcYrUN2HHbOXOG3qJKXK4Fv1ZBK6irYwuBDt0g6rTiuXw++ua8+xGZclweeCApcKhwu3hmLL7Lo0T8jpHRgi1R7K7zSS1GqfhVEqpeOiQAilPEssaU+9PddTVVQYAz5XaBylYEbKMQbtV+/3TFMyZgnzefap2qKtWXyRkIdFRXqg4NmD19RRpaKMZYQ9hgPpckCRbV/ZXw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ltrjCsvxDH7H07E8olcPFYstfXArGiLIjwmhg22so/A=;
- b=duEfb6n5Op2KiGzVKl1TboShcVA3AUX1WNmbS3TU4mthUq9379i2r6kXyWGr6wX40nNcUIoAgwKNS12p5VXAmpjTmZy+Ld4Z/5QT9/Wugx5anzATmayrmoLg/CrepLRGABN9JBAmJDpGIYgrsHljHzzDKJor4c2ziXs3d9jKhwgMtrD9bvqS8da2vQw8OJREFzAS1+TxGwyOWYYf4XMid3RhvQMBKoYjkMaUUAlzfsY+HyV5Zf2CaoIUeKTJKq6lqp51qr0pyZls9Q1mrplicOtiAqVfElKFMAFNu5pOiYqtuN/72r+CbWIJUmef4HBGKsTILWMPuvV1zjXfwNcBvQ==
-Received: from AS8PR04MB8820.eurprd04.prod.outlook.com (2603:10a6:20b:42f::13)
- by AMZPR04MB290137.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
- 2026 07:24:22 +0000
-Received: from AS8PR04MB8820.eurprd04.prod.outlook.com
- ([fe80::35d2:bfbc:a06e:fcb]) by AS8PR04MB8820.eurprd04.prod.outlook.com
- ([fe80::35d2:bfbc:a06e:fcb%4]) with mapi id 15.21.0709.009; Mon, 14 Dec 2026
- 07:24:21 +0000
-From: Bough Chen <haibo.chen@nxp.com>
-To: "yuanfuxie@stu.pku.edu.cn" <yuanfuxie@stu.pku.edu.cn>, Andy Shevchenko
-	<andriy.shevchenko@intel.com>
-CC: "imx@lists.linux.dev" <imx@lists.linux.dev>, "Frank.Li@kernel.org"
-	<Frank.Li@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
-	"linux-iio@vger.kernel.org" <linux-iio@vger.kernel.org>, David Lechner
-	<dlechner@baylibre.com>, =?iso-8859-1?Q?Nuno_S=E1?= <nuno.sa@analog.com>
-Subject: RE: [PATCH v3] iio: adc: vf610: fix completion initialization and
- calibration race
-Thread-Topic: [PATCH v3] iio: adc: vf610: fix completion initialization and
- calibration race
-Thread-Index: AQHditr941A5/5lRaUWQoQu01Kp5Nrdao3oAgAF63ZA=
-Date: Mon, 14 Dec 2026 07:24:21 +0000
-Message-ID:
- <AS8PR04MB8820C7BA8150B1ED9B7346AD90502@AS8PR04MB8820.eurprd04.prod.outlook.com>
-References: <20261213-b188-v2-v3-1-1a1887f93b3e@stu.pku.edu.cn>
- <sashiko-outbox-266431@kernel.org>
-In-Reply-To: <sashiko-outbox-266431@kernel.org>
-Accept-Language: en-US, zh-CN
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-x-ms-traffictypediagnostic: AS8PR04MB8820:EE_|AMZPR04MB290137:EE_
-x-ms-publictraffictype: Email
-client-request-id: c938bde2-3530-4d3c-96d6-d0b913b34460
-request-id: 7bdc775a-3c6c-46eb-f7fd-08df59b34603
-x-ms-office365-filtering-correlation-id: 7bdc775a-3c6c-46eb-f7fd-08df59b34603
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|376014|22082099003|38070700021|10067099003|56012099006|261026135527099003|261102123227099003|261026121527099003|261026140227099003|261026130827099003|261028144727099003|18002099003|261022075727099003|261022105027099003|261022113327099003|261022115727099003|261021135927099003|261021123027099003|261021133027099003|261021121427099003|261021130227099003|261009223027099003|6133799003|11063799006|4143699003|4133799003;
-x-microsoft-antispam-message-info:
- cnF/IjBIm+eYzl+lozNz6haAlsJ+KrXX+8HpPBVCZkTBzZ+Xdw1I/U79Kd3nTrvjADIHBdxIXzrfLObDn6GLwi1CV3Wu5aUeMJbDO4uGvmv/sMNaSNt4bwDw6fEFr+bJRpnApzQMrzUPLQ45isPdD8T9xMZrY6Ttj1eKGe3i/VRiwNSa+C6MsOQlSdUSb2iScfuvGMEnZ7q91rpRAIABZnjGF8G2RRMrZp62Q12cCbVlv+qtzeUnhI6tub6vzRk7Sj4aI2aonVxVuWy4DC6FpP7v9g1m1GL0+LOWtQqAtLTppJHj6cO1oOfEzJ/yqffXZTAW7uyMm0jwkRUUlUDm2m032xlF5MlcRiFDRpXqGhA/RZCvWAk2chMj+LpzuvAY0bckjIL+O84BBpRKV1PaeBqvGe64oWtk+PxfItdkLLKfOGdHZefVYEyWz0eeXRfzGu0YA4ot4GWm7MXV05++diz28GUEL/5LRh3glZb2CzZwKaOAOZgJAL/rqSdzmECCd5LRKw8Jhy2DSuEnJQJcUl8GqJ48y2RDuQFFk7Wb5LfKIGJ2Jns8kc2JrNb6e1ejkHHEQHd9g/De2eoQs2kahMLv2qw6gLCZ1auWkjj+rxq/HmUeEQGtOzCIG037UwocCS0kkbKkIfyCNsSrsS1a9xYZvWockgbIDEcO/BMZzGk=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(376014)(22082099003)(38070700021)(10067099003)(56012099006)(261026135527099003)(261102123227099003)(261026121527099003)(261026140227099003)(261026130827099003)(261028144727099003)(18002099003)(261022075727099003)(261022105027099003)(261022113327099003)(261022115727099003)(261021135927099003)(261021123027099003)(261021133027099003)(261021121427099003)(261021130227099003)(261009223027099003)(6133799003)(11063799006)(4143699003)(4133799003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?8C/Jngd2SK1Z45TpKreJ5QLWTNTJQCjftariAbzQSX+Q/5YgksVr/AuUKZ?=
- =?iso-8859-1?Q?wo+2O3DA3YXBydlrCfK3uq7t6uUCkCNLzldGDUfnHQVU945Q407dCSJ/Er?=
- =?iso-8859-1?Q?5aPvEd5IQk+jTlomXbxu+W12GsK+ZzJJC/iJYX3pZQyJ5UcHExniBIDCyB?=
- =?iso-8859-1?Q?qT29qAPlirlyE6jwYP630LleBbhsTHgSGffZ26mEZIjbAQF6jweh3GCRiD?=
- =?iso-8859-1?Q?eCSX1vpKA9/l05igC037UtzcPTSu0xwbfwVZscPT6T31pMDwYbL/sFGxWz?=
- =?iso-8859-1?Q?GqX4krO/qrkP8OusuGJIzoQW/aZxKZi2r7UM1I7RDfUa1sVehXoOm3AlnI?=
- =?iso-8859-1?Q?DfetKkhszGjLdQSN4RafErfJbUBu1ckyPdzDiK9TpHMnI3vTPJmY8vjQXK?=
- =?iso-8859-1?Q?iDbmVCDjQ0PW5endE5PUZW366rpHbSR8tcGuah1Vcp3h+lyZb64FT1+9Ei?=
- =?iso-8859-1?Q?AgAWUFalmCZtF5SiJQ96TjmcYAqO7vDJ2tBniaD1XqijmaQtaOBhwPQWOH?=
- =?iso-8859-1?Q?3lwkDkGw0jFifbakrCXS4TEM1jALYRzYDuAZyXm3OwrZHCslVSJMUoHH+w?=
- =?iso-8859-1?Q?GKDKVTdvUNhiEXJmkNDePeEe5V5DKp11VlhL8v5/RIlwGh0dVUNNjHL26g?=
- =?iso-8859-1?Q?g3hfSJrZpMgB41AdKX0HSVL6RU+JkpRluuNXdQ0pqI9hW3kDeX1g5pE3h+?=
- =?iso-8859-1?Q?ZP63CzkvMegxm9ZcJJO1semAbutKByZCetOTEarADJ4AbzcTgGcyL33T2E?=
- =?iso-8859-1?Q?gULHOHQKLPgQbnH4Tk/BXZqaPGNYPZwWh5qzDhYqJ3m7MdxnaQO1uLT3iC?=
- =?iso-8859-1?Q?7e8HZQuP+jyelPXjcM+new/SnmR/vTAGSNfnckN0oQlTQKR1qltcy+nyUq?=
- =?iso-8859-1?Q?Uo3/8lNUqzBQM0YWU/eptJK0iU92DyS/wT8ZNSzVNwWxYa+lEoTFTFJj2+?=
- =?iso-8859-1?Q?mnrVft9RfhtQPlbXLJbNkyxvrazMyg+4UtLApTR8myZReTAY44UOYoiY2r?=
- =?iso-8859-1?Q?V2icmATMvZr5687eNzfUOX2CxjwE2aJ6o4Kxk5pd4sgxl5UwvtJ0N8ZBSV?=
- =?iso-8859-1?Q?LRXIc5Bqm9iHTOawSxXeteog83Rj6JKksAjOBH4s7Bl/xaI42tEjnGmZNc?=
- =?iso-8859-1?Q?TFl3ez2BzMKwPNiwmXNW55ENVel4VeG31NPON5g80K2qVJhcavMD0cVJzF?=
- =?iso-8859-1?Q?aQ4HymkFpZciEueTz5BU2x4VN5/W+uoEj9ozkJO8+TI+JTooRPPHRHutIo?=
- =?iso-8859-1?Q?Nl5psQdo5k0wuV3pqIbgOIC8SFPIWLmZHd3QlNZnq4c/JHpVPZFhRP5bha?=
- =?iso-8859-1?Q?yJpQ37uXMsYIsSU8WVnMRg4CiDPnZdB6M9HV5Fh5GcLQWmbOOQDWTe1fk4?=
- =?iso-8859-1?Q?PfMN9UGsilN8hYHKV5UHNTBehbEr/EPL7qjxh4nzE16vRD9TF3ZFzz2peK?=
- =?iso-8859-1?Q?2/rungm5VhIyAKqwqBq+frhY+HxIO9FMEMuG73vahVlC8VliTFhP8Tvaxg?=
- =?iso-8859-1?Q?hUYIRdbNjeChGKRLr7aN40PPE7LHJiCqxMQuob5S0tiwYBo4/kq42v/8Cx?=
- =?iso-8859-1?Q?IV577WwSki2U9zZhcDto7hRaXYG3G7lMfpZw4ctajcC7r3J3t16vHPFUXM?=
- =?iso-8859-1?Q?dWF/gVsiV83iYSJGdP6EqRLwHvHeFq9jOVjLJF+1WAt+03L4ZwM44j1oSn?=
- =?iso-8859-1?Q?j0g3dDStyvEtyNbg0Q4h1Y0KGda7BtECqwl72wv1hFiXP+jdHWoP46iHZd?=
- =?iso-8859-1?Q?50it/HZyISSmvLaEJAySv/mp9f2+lGSBe90W2xKObacX5N?=
-Content-Type: text/plain; charset="iso-8859-1"
+	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=q/QtNexx
+X-UUID: a3a1d396f79211f1a7aecdb2598be72c-20261214
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:CC:To:From:Subject:Message-ID; bh=BUH5eY+56ODFJEnJocPqZh/VlyI6xA06FCgrtQXzkSE=;
+	b=q/QtNexxXZSWbX5Uowa2cg6j8WzNK7kcisnvI9MvXZpXOczTBQntqhDKlhZNbywL3sPZtCR/em4IYV7rtKSo7kcrlNvjGloickykz4zYqZI3BcAnJp0ZK/HypNh9PNyJLT4ciQPmAZPTsGcz2LpkwDMw190/G5uq+Mf9WHcnS2o=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:02f35516-021b-4825-9809-32822b2b03f1,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:92d3c5cc-f14d-4915-b97a-72e083d17f88,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|160|836|865|888|898,TC:-5,Cont
+	ent:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,B
+	EC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: a3a1d396f79211f1a7aecdb2598be72c-20261214
+Received: from mtkmbs10n1.mediatek.inc [(172.21.101.34)] by mailgw02.mediatek.com
+	(envelope-from <peter.wang@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 1972405136; Mon, 14 Dec 2026 15:47:40 +0800
+Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
+ mtkmbs11n1.mediatek.inc (172.21.101.185) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 14 Dec 2026 15:47:39 +0800
+Received: from [10.233.130.16] (10.233.130.16) by mtkmbs11n2.mediatek.inc
+ (172.21.101.73) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
+ Transport; Mon, 14 Dec 2026 15:47:39 +0800
+Message-ID: <f52dcc63abb3497de3097c8cd2bd676cd15481fb.camel@mediatek.com>
+Subject: Re: [PATCH v13 01/15] ufs: core: Return a negative errno from WLUN
+ suspend/resume
+From: Peter Wang <peter.wang@mediatek.com>
+To: Larisa Grigore <larisa.grigore@oss.nxp.com>, Alim Akhtar
+	<alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, Bean Huo
+	<beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, "James E.J.
+ Bottomley" <James.Bottomley@HansenPartnership.com>, "Martin K. Petersen"
+	<mkp@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, Asutosh Das
+	<quic_asutoshd@quicinc.com>, Can Guo <quic_cang@quicinc.com>, Pedro Sousa
+	<pedrom.sousa@synopsys.com>, Sai Krishna Potthuri
+	<sai.krishna.potthuri@amd.com>, Ajay Neeli <ajay.neeli@amd.com>, "Manivannan
+ Sadhasivam" <mani@kernel.org>, Peter Griffin <peter.griffin@linaro.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>, Chaotian Jing
+	<chaotian.jing@mediatek.com>, Stanley Jhu <chu.stanley@gmail.com>, Yoshihiro
+ Shimoda <yoshihiro.shimoda.uh@renesas.com>, Heiko Stuebner <heiko@sntech.de>,
+	Orson Zhai <orsonzhai@gmail.com>, Baolin Wang
+	<baolin.wang@linux.alibaba.com>, Chunyan Zhang <zhang.lyra@gmail.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>, NXP S32 Linux Team <s32@nxp.com>,
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+CC: <linux-scsi@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<linux-arm-msm@vger.kernel.org>, <linux-samsung-soc@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
+	<linux-renesas-soc@vger.kernel.org>, <linux-rockchip@lists.infradead.org>,
+	<imx@lists.linux.dev>, <devicetree@vger.kernel.org>, <eballetb@redhat.com>
+Date: Mon, 14 Dec 2026 15:47:39 +0800
+In-Reply-To: <20261211-b4-ufs-s32n7-v13-1-9c196a0a00a8@oss.nxp.com>
+References: <20261211-b4-ufs-s32n7-v13-0-9c196a0a00a8@oss.nxp.com>
+	 <20261211-b4-ufs-s32n7-v13-1-9c196a0a00a8@oss.nxp.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.52.3-0ubuntu1.1 
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -150,141 +106,30 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AS8PR04MB8820.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7bdc775a-3c6c-46eb-f7fd-08df59b34603
-X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Dec 2026 07:24:21.8501
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: ieh157eSHS8OCJiOJ+xSosphi5EKEahbLo+A33uzKmHhDk9rbSBr9j1o8OhJO/KaNHhFHYgOu4XnqUm9mVcGVA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMZPR04MB290137
+X-MTK: N
 
-> -----Original Message-----
-> From: sashiko-bot@kernel.org <sashiko-bot@kernel.org>
-> Sent: Sunday, December 13, 2026 4:33 PM
-> To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Cc: imx@lists.linux.dev; Frank.Li@kernel.org
-> Subject: Re: [PATCH v3] iio: adc: vf610: fix completion initialization an=
-d
-> calibration race
+On Fri, 2026-12-11 at 10:41 +0100, Larisa Grigore wrote:
+> __ufshcd_wl_suspend() and __ufshcd_wl_resume() may return a positive
+> result
+> code, e.g. from ufshcd_link_startup() when DME link startup fails
+> while
+> restoring the link.
 >=20
-> Thank you for your contribution! Sashiko AI review found 2 potential issu=
-es to
-> consider:
-> - [Medium] iio: adc: vf610: vf610_adc_calibration() reads ADC_HS instead
->   of ADC_R0
-> - [Low] iio: adc: vf610: commit message misstates prior
->   reinit_completion() call
-> --
+> The runtime PM core treats any non-zero value as a failure of the
+> WLUN,
+> but rpm_get_suppliers() only checks for a negative value. The LUs
+> consuming the WLUN are thus reported as resumed and receive I/O while
+> the WLUN is still suspended.
 >=20
-> commit 457c8e4844dbd21e0001db247f00114f4d6b71e4
-> Author: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Convert positive values to -EIO, as ufshcd_init() already does.
+> Do the same in __ufshcd_wl_suspend() for consistency, so that callers
+> always get a negative errno.
 >=20
-> iio: adc: vf610: fix completion initialization and calibration race
->=20
-> This commit moves init_completion() before devm_request_irq() in
-> vf610_adc_probe() and disables the ADC interrupt, reads the status regist=
-er,
-> calls synchronize_irq(), and reinitializes the completion before starting
-> calibration in vf610_adc_calibration().
->=20
-> > vf610_adc_probe() requests the interrupt before init_completion(), and
-> > vf610_adc_calibration() reinitializes the completion without quiescing
-> > the interrupt, so a stale interrupt can complete the calibration wait
-> > early.
->=20
-> [Severity: Low]
-> Is this description of vf610_adc_calibration() accurate?
->=20
-> Before this patch, vf610_adc_calibration() did not call reinit_completion=
-();
-> info->completion was only initialized once in vf610_adc_probe().  The mes=
-sage
-> also states that pending status is cleared, which reading VF610_REG_ADC_H=
-S
-> below does not do.
->=20
-> > diff --git a/drivers/iio/adc/vf610_adc.c b/drivers/iio/adc/vf610_adc.c
-> > index bcbeb482e7142..1249a8ecc1edb 100644
-> > --- a/drivers/iio/adc/vf610_adc.c
-> > +++ b/drivers/iio/adc/vf610_adc.c
->=20
-> [ ... ]
->=20
-> > @@ -302,6 +303,16 @@ static void vf610_adc_calibration(struct vf610_adc
-> *info)
-> >  	if (!info->adc_feature.calibration)
-> >  		return;
-> >
-> > +	/*
-> > +	 * Disable the interrupt and clear any pending conversion before
-> > +	 * reinitializing the completion, so a stale interrupt cannot
-> > +	 * complete the calibration wait early.
-> > +	 */
-> > +	writel(VF610_ADC_CONV_DISABLE, info->regs + VF610_REG_ADC_HC0);
-> > +	readl(info->regs + VF610_REG_ADC_HS);
-> > +	synchronize_irq(info->irq);
-> > +	reinit_completion(&info->completion);
-> > +
-> >  	/* enable calibration interrupt */
-> >  	hc_cfg =3D VF610_ADC_AIEN | VF610_ADC_CONV_DISABLE;
-> >  	writel(hc_cfg, info->regs + VF610_REG_ADC_HC0);
->=20
-> [Severity: Medium]
-> Does reading VF610_REG_ADC_HS actually clear a pending conversion
-> interrupt?
->=20
-> On VF610/i.MX6SX/i.MX6UL, VF610_REG_ADC_HS is a read-only status register=
-;
-> clearing VF610_ADC_HS_COCO0 requires reading VF610_REG_ADC_R0, as
-> vf610_adc_isr() -> vf610_adc_read_data() does.
->=20
-> Because the ADC interrupt is level-triggered high, a stale COCO0 flag lef=
-t
-> latched from before calibration will immediately assert the IRQ when
-> VF610_ADC_AIEN is re-enabled in VF610_REG_ADC_HC0, completing
-> info->completion before calibration starts.
->=20
-> Reading VF610_REG_ADC_R0 instead of VF610_REG_ADC_HS would both clear
-> any latched COCO0 flag and flush the VF610_REG_ADC_HC0 write.
+> Fixes: b294ff3e3449 ("scsi: ufs: core: Enable power management for
+> wlun")
+> Signed-off-by: Larisa Grigore <larisa.grigore@oss.nxp.com>
+> Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+> ---
 
-Hi Yuanfu,
-
-I prefer to use the V1 patch here:=20
-initialize the completion before requesting the IRQ, and leave the calibrat=
-ion path unchanged.=20
-
-The QEMU test demonstrates the initialization bug under an injected early I=
-RQ, but it does not=20
-establish that a real VF610 can raise that IRQ during normal probe.=20
-Please make that distinction clear in the commit message.
-
-If a real boot or firmware handoff path can leave the ADC interrupt pending=
-, I'd address that in=20
-a separate patch.=20
-
-Andy, Jonathan,  what's your opinion?=20
-
-One detail for that follow-up: VFxxx RM =A78.2.7.3 says that :
-"A COCOn bit is cleared when the respective ADC_HCn is written or when the =
-respective ADC_Rn is read."
-
-Regards
-Haibo Chen
-
->=20
-> --
-> Sashiko AI
-> review =B7 https://eur01.safelinks.protection.outlook.com/?url=3Dhttps%3A=
-%2F%2F
-> sashiko.dev%2F%23%2Fpatchset%2F20261213-b188-v2-v3-1-
-> 1a1887f93b3e%40stu.pku.edu.cn%3Fpart%3D1&data=3D05%7C02%7Chaibo.chen
-> %40nxp.com%7Cccfe436f96b749912efa08df58f3cebc%7C686ea1d3bc2b4c6fa92
-> cd99c5c301635%7C0%7C0%7C639327476308289657%7CUnknown%7CTWFpbG
-> Zsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsI
-> kFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=3D24VNYI%2BS6Dd
-> EOJ0pL%2FKR5%2Bri%2BqRwyAuC%2BMigfG63HVk%3D&reserved=3D0
+Reviewed-by: Peter Wang <peter.wang@mediatek.com>
 
