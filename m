@@ -1,55 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797256981;
-	b=095GY/CTJxL+0PKrZpF+989oMxWqjd+DPAHTDPhdJQLuABnq2efD5+/YgbwQdedJx+N9
-	 RDmszsH97bGRnIGKDBlUTfgIBB3I/fq4uesf7Vot4MAYNWlGqHMV//5iJcSkSTHktLqtF
-	 wVgQn3zntAdQEMkEE1gSeNe2iwmLG6+0r33LhCY20qwUJdMLAAP8ujgwOwKvB/Wcd6uNz
-	 gELnwRcE6vaOqsdJhTLF+OKupbBOpIOBnz8u2/FAaOI69HBPFrtFdaadz+Gs9O+30IXGW
-	 IZyzWL9h/AB5jucD/y40t/+/CPjMa+b8C+o1H8fxOG6bpSRXNZJ3Myf9/o6coxth72w==
+	t=1797257480;
+	b=oF0Afk7AKARZ9nMt/MCg6mP6g4r7a06QUx+PyUnMtyn0zN+81BM90MaUCNjSQkTsRJ2k
+	 5Qk2CydW96XiVnWdis9CIFADzjUPaSDD6n98smFBFM53ajtS62K6Fsaf/6pY9nicdTHjY
+	 BwYMtkqzyTNcYnXnxJv5jUNwkKDbIVv5UdmhusRJeAJs75Sodba9PPhj1L0pvQ5NzXvR7
+	 SMfC5NKXC4AYMeeyxh8SAugEjdT9/6T2oNUvv0v1MGRk5MfNkV0pMKDqar3kVZ8Ta9MS0
+	 KED4BKFtR5Ma6kXwT5x50Ust0fQWe4CmkU0r7nHNA7XdFvw9gVSjJlAidsOpMz1FGgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797256981;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=hDtpQRpmFj39PP+/YUY9TA1JSHsFwEp8FGH94Reih/Y=;
-	b=ZWt26a8BHn49iAiLWJ1yeYqfCkbS4lrejP30i35s/26UAlJhT9OLkE/HLCh1Y0iqeSKT
-	 cG0aYOdlUxZT4p622YnDHS3HPeBYYrAsidbFiKl/4CI301HIVMANlpHgKfhCFCpyDpFXr
-	 9LU5YNAnPr7OPID3u9yTLRM84A3SETTs8Cksai8sEcUO/g321JOZMSj/l4MzRRqaB+qhO
-	 JnmOi5PCkFjQBECloLnT2sIABv3/91Jjn9Q/Klyu7Hb1VYKZ8QFTzt6F44XDa2dbH8rwR
-	 RO5292taitmLg5KJNmGpJ7YzgdTt7VeT5UIQzCYka3PhYRxZsrAh1bKeWJWxu7WEKAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797257480;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=vkXheD+MLabEOyuxW/kZjRY77s/c4shKHDBXG1UN0CQ=;
+	b=VXqnorFMkpyglXIgOt4xFuIAi9JZC0241zonMlpRLrdSq0sIFlLCAgdHRWDbFylCiUVI
+	 sSK8klQtoRXz2TJup06dM73XkT0qIGmx4W3MNQKoytd2tPeC1TKG6Wzj/5h8OLMM7QXWb
+	 0dCZbE7WO3tNvnuHET3F94Rw0pag1vxSvrR0VOEtZ6AZnF6VgM8b+Wz5DWgAwj+5mMjEc
+	 oiSMoySqBm9rmSLZrdMgGRM4Ko3z+wpnvx5yQ9r0lpWdW02OqVInUeqMXezmtd0nAg39d
+	 HiWA9MwFkM9lmdntYggt69RBnjDxhcgCA3hpAN28K3P0Hl50pu2D6JVa85DJxQ3sytQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZlxqpDMZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rsAT9O2Y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 264E7606A31D;
-	Mon, 14 Dec 2026 14:03:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20961606A327;
+	Mon, 14 Dec 2026 14:11:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZlxqpDMZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 680431F0156C;
-	Mon, 14 Dec 2026 14:03:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797256980;
-	bh=hDtpQRpmFj39PP+/YUY9TA1JSHsFwEp8FGH94Reih/Y=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZlxqpDMZCwwtwdPayz/Hl1cRx48CDwW5zhkp/n8rre9/h4dD+dRhGxK4dCPVzJj4t
-	 ShVnsTy7LnJ0K3DSq/XY+14g7dE5P35TZP8fCOF6fbiFBLasfT0yExY6lZealahULk
-	 JBjszuyj8d9fGcJ3YlxsHOD6PMsjbHboDDMXcdT+JWOvXPS7ga8NYb7CsDh1wmTjwe
-	 dKj24Trks3N5ipCNkSP5LUd1+SgxIa3RE4vSimaKA/zMVok5O4pi1qFx+IIkxC5zux
-	 mSOaXphcr7HEh9hoKSgiv7sNqI43EtfmzBRw+GukeIcmu1vCwKY0G/H7mvKGgqibfY
-	 jo0KGTC8dCsjA==
-Message-ID: <sashiko-outbox-268661@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] arm64: dts: imx93: extend NPU SRAM to 384 KiB
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Stefan Ghetu" <stefan.ghetu@nxp.com>
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261214135337.2117379-1-stefan.ghetu@nxp.com>
-References: <20261214135337.2117379-1-stefan.ghetu@nxp.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rsAT9O2Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E52BA1F01564;
+	Mon, 14 Dec 2026 14:11:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797257479;
+	bh=vkXheD+MLabEOyuxW/kZjRY77s/c4shKHDBXG1UN0CQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=rsAT9O2YIdrTkmj8b4C0eC0lI6k9E+t0eZTDXLrkhSVAfaNOXp8Ya6RglIBWamm25
+	 85T0xtJCEBo3S5fKK5HPSmDfQpBVAuTRXj8iP9WzKgiLbYlBG18k4iDnbx2S0iW1ye
+	 EOXuzADtawPzL5lqR/B23ZKlxgs0Fs4CP7K8JbKk=
+Date: Mon, 14 Dec 2026 15:04:32 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Cc: Frank Li <Frank.Li@nxp.com>, Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Tejas Narendra Joglekar <Tejas.Joglekar@synopsys.com>,
+	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
+	"linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>,
+	"linux-samsung-soc@vger.kernel.org" <linux-samsung-soc@vger.kernel.org>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	"linux-rockchip@lists.infradead.org" <linux-rockchip@lists.infradead.org>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>,
+	=?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Neal Gompa <neal@gompa.dev>, Xu Yang <xu.yang_2@nxp.com>,
+	"asahi@lists.linux.dev" <asahi@lists.linux.dev>,
+	"imx@lists.linux.dev" <imx@lists.linux.dev>,
+	Fabio Estevam <festevam@gmail.com>
+Subject: Re: [PATCH v3] usb: dwc3: Allow glue drivers to override all
+ dwc3_properties
+Message-ID: <2026121416-glazing-reprint-87d0@gregkh>
+References: <a032dea1c7ffd863af1480c763466f8b127f830c.1797040684.git.Thinh.Nguyen@synopsys.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -59,56 +73,42 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 14:02:59 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <a032dea1c7ffd863af1480c763466f8b127f830c.1797040684.git.Thinh.Nguyen@synopsys.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] arm64: dts: imx93: unconfirmed TF-A/TRDC access for 384 KiB NPU
-  SRAM
---
+On Sat, Dec 12, 2026 at 02:10:36AM +0000, Thinh Nguyen wrote:
+> struct dwc3_properties holds all glue-overridable properties, but glue
+> drivers can only set needs_full_reinit and gsbuscfg0_reqinfo.
+> 
+> Replace the properties value in struct dwc3_probe_data with a
+> fixup_properties() hook. The core calls it after reading the DT
+> properties, so glue drivers can set properties that DT does not
+> provide, or override DT values, including clearing them, to correct
+> broken SoC settings. Convert imx, ls1028a and qcom to the hook.
+> 
+> Signed-off-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+> Tested-by: Xu Yang <xu.yang_2@nxp.com> # dwc3-imx.c
+> Reviewed-by: Frank Li <Frank.Li@nxp.com>
+> Acked-by: Sven Peter <sven@kernel.org>
+> Tested-by: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
+> Reviewed-by: André Draszik <andre.draszik@linaro.org>
+> ---
+>  Changes in v3:
+>  - Rebase on Greg's usb-testing branch, which has patches 1-2 of v2
+>  - Remove DWC3_DEFAULT_PROPERTIES from the new dwc3-rockchip glue
+>  - Link to v2: https://lore.kernel.org/linux-usb/cover.1796406074.git.Thinh.Nguyen@synopsys.com/
 
-commit a29fce187cb7f3d1a21875764a88e0bbeb399095
-Author: Jiwei.Fu <jiwei.fu@nxp.com>
+I get the following build error with this applied:
 
-arm64: dts: imx93: extend NPU SRAM to 384 KiB
+  CC [M]  drivers/usb/dwc3/dwc3-generic-plat.o
+drivers/usb/dwc3/dwc3-generic-plat.c:280:10: error: ‘const struct dwc3_generic_config’ has no member named ‘properties’; did you mean ‘fixup_properties’?
+  280 |         .properties = DWC3_DEFAULT_PROPERTIES,
+      |          ^~~~~~~~~~
+      |          fixup_properties
+drivers/usb/dwc3/dwc3-generic-plat.c:280:23: error: ‘DWC3_DEFAULT_PROPERTIES’ undeclared here (not in a function)
+  280 |         .properties = DWC3_DEFAULT_PROPERTIES,
+      |                       ^~~~~~~~~~~~~~~~~~~~~~~
 
-This commit extends the sram@20480000 node in imx93.dtsi from 96 KiB
-(0x18000) to 384 KiB (0x60000) so the Ethos-U65 NPU can use the full
-non-secure OCRAM region below BL31.
 
-> diff --git a/arch/arm64/boot/dts/freescale/imx93.dtsi b/arch/arm64/boot/d=
-ts/freescale/imx93.dtsi
-> index e926b6360a9d1..a6d4c391e6e57 100644
-> --- a/arch/arm64/boot/dts/freescale/imx93.dtsi
-> +++ b/arch/arm64/boot/dts/freescale/imx93.dtsi
-> @@ -62,10 +62,10 @@ npu@4a900000 {
-> =20
->  	sram: sram@20480000 {
->  		compatible =3D "mmio-sram";
-> -		reg =3D <0x0 0x20480000 0x0 0x18000>;
-> +		reg =3D <0x0 0x20480000 0x0 0x60000>;
->  		#address-cells =3D <1>;
->  		#size-cells =3D <1>;
-> -		ranges =3D <0x0 0x0 0x20480000 0x18000>;
-> +		ranges =3D <0x0 0x0 0x20480000 0x60000>;
->  	};
->  };
-
-[Severity: Low]
-Could older or alternate deployed i.MX93 TF-A / TRDC firmware
-configurations restrict non-secure CPU access to any part of
-0x20498000 - 0x204dffff?
-
-This rests on an external firmware detail that cannot be confirmed from
-the kernel source, and commit d213404642af ("arm64: dts: freescale:
-imx93: Add Ethos-U65 NPU and SRAM nodes") previously stated that 96 KiB
-was all that was available to the non-secure world.
-
-If TRDC restricts any block in 0x20498000 - 0x204dffff, sram_probe()
-maps the full 384 KiB with devm_ioremap_resource_wc() and ethosu_reset()
-unconditionally zeroes it with memset_io() on runtime-PM resume, which
-will trigger a bus fault or SError panic.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214135337.2117=
-379-1-stefan.ghetu@nxp.com?part=3D1
