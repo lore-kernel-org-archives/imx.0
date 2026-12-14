@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.38
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797262545;
-	b=hxcuoQmyH3lJsOjO7MG4TRo9dcFyHjeD8rSthkcdq4Stq4TTULPoHUfNcoaz+dt/0muJ
-	 utL81oZ2BfrBIMR350js0rp0eM9P85WF99kvvwQO5xAoWVbsFPyV8q+PHEJeC2zg6s/2R
-	 EVDRpU9oJIpZv+GdThfNaVbE2mAnmsl0pmdneZHt4ihbI1xbcpj8tFErqrjLQnF4BEGoU
-	 EeI4q69w9HmOCuxNTjgTzVaGm5V2zx5el5a+dIrVH8XvSyKM4k2bDMDaz38pWbjVt+yCk
-	 Qo4BjCfMFUVpuTngme/DxeoQGdcMitc2qnfvATfGrwMIN4ASNtMNVe5DnORAf7CCvrA==
+	t=1797262985;
+	b=VqgVKcqidgUh/gWhZJX+ymFXTpLnKD3jMrEURqUXOlb6l9BLqYhUA+7bzwk1O1DE31np
+	 sO5KJi2QlUdubYN4czJO3m6n77uh2btrsACY+B0QxkC/8Ze2XES8yb64R6oBwUR3Gj6ca
+	 Zu0KrslPWn5EtaglIF/3KIOsBUHtZUscahmrgRrOEF6w0QRYFd0fheIjKSbyo0RjHIAjt
+	 R2lVFWHxjVNp3+Z+5ejjbvIwRlCdh91KRuqv26gWjYi0KTMRfctf1k1nnchcpU+anuPx2
+	 /DdYmMvCKveofC0GE6unCSkULPLCroikQLRUQ2kLM2k6QrlMqWOUXgN/UVbnFw5U8GA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262545;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262985;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:Content-Type:Content-Disposition:
 	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
@@ -24,53 +24,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=q6UdDJZHgl38QTe13QRnvlGJVb0Bl8DnK1g1F90JwxQ=;
-	b=WMJEEoFxV/jLKzC0wjCRTIc66bYSW1mA7vxkP8IBTznWmHBPq7nSjK3WYDFbiZQ7CPTa
-	 RUXMnnXMDk9bdPR88DKaBSmpk3/GHR7bCd+OVEXLVRPp/TSVocbYy7s9LKScHCS0YPRJV
-	 pdI/T0YdNz1XwujG+4/9iRsQv89h1Ws8+hXhHE90RLiMSQatqmKtEBmwlsW3/OfGdQ8k2
-	 TKjTSH/1IMziJhVuS9www847352wHJZqt2K0BGJbPyJ1H4D27DPSPpw+GBzXfPu8Oj9+8
-	 aUBJj/U50nniSN9IriQ74DZ4RxfdDrHAV3FPDDi/1HNeFxtfFjzBqqp5NnY5vLcBlPg==
+	bh=R6rnIzJOQjn8xkhos6cTWxlxPluRajYs3W/tDR3v+iY=;
+	b=w47laUdkOxSXlJfEz9KWEpJGe4BPdHB/2hKJcQcMUxY87FNFVraKrf2CoF0dCMsIbhvP
+	 xDQx0fyTYd0xd1Zyr2ICAzxjRc0uUemmVU/2F+xS/LBQkIDpixa8nJJO7HcpYYlVYMVbI
+	 dPK9KHELpXyMojSLDNlbCgQ5fyT0yZsXZUkAk3qsE4n50a3tI0GV9NltrZXTUCyyidAmj
+	 8QU4vHean/yNzF2xfjLYz3AdLPfUz6xyV25+xdy4ezrfO2qZJ1jD0Dp22NCSiMZpA7GNb
+	 ZDgh9u+uLS2Yhc/YdOFSeHbhDAsmI2D7mtI/hk77Dhjcs5PYkcgOP/lop9X+Qm8X9UA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.nxp.com;
 	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=vibCQJpa;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.38
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011038.outbound.protection.outlook.com [52.101.70.38])
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=RF4fzY1a;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.53
+Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010053.outbound.protection.outlook.com [52.101.69.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 717C1606A31D
-	for <imx@lists.linux.dev>; Mon, 14 Dec 2026 15:35:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 717C1606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B204E606A31D
+	for <imx@lists.linux.dev>; Mon, 14 Dec 2026 15:43:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B204E606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=vibCQJpa
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=RF4fzY1a
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ZZnr/CnPTmoalxXzO+XOlTW7LERgLA3rt5gxtrjN3EkSWpSGEAyhUYiPO5tdCgm935O8ZF7eqhmp+5ouJU3g7TtkoOCc2E10rbuqGStGwJP3n3x2bsSoDQWDhxzG51M06yGtbYhRVFapw/rSc7r+dlGAuHmuulML8R+m4baK8PWN7PYNJHEiyVur4jQSM8SyXqRoBBJck2v7NBoxnUUJNCN0SwVGw33N5oRvrGVKra/yqOx8hP9lZNL0WPf/GM9nhOh/1BtJqw+x95iaeySQm1A6ueFFQWwwhcKZnk8IMgvlMpzwlAnyHfsN1UE/ixTmmzD2WoqKnuQ97EQoXe/orA==
+ b=WbIG3NlL9vDsGNJBGix+Pqb7XKfyjgba6RJYvExeBIzfpjeL8Z4RAl35sewpeIC/82T4CKmQKyRELZKl6Y1MFoUKcFi5FYspdVYaMr86qMxficVgvpw58O1CMU0TNMFukJ8BGsjED1gUABN7uvHS3qqcMkx65+jlh2gJEKgidsoYPDrNnET6JKnM/Z3I5h5lEH2MCyCvzecJ/KRBjwHt5Qs2baFErZtOhpAqVk4cXhxsnN1dWMxyZwDqIFzlXZ4XowZ9lLweH0pEXx8/mSsmTdmelpHNGSB1oEoTmWKuQIqULHry5ZFWV24COBdGiaMCAw8e2NFGuE/RdRmYY68bGg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=q6UdDJZHgl38QTe13QRnvlGJVb0Bl8DnK1g1F90JwxQ=;
- b=otGwFCyjryF7+r0ikJnmIiQgK61sZSW5B2Iosm8tzdp/LMswOUndIUEVcMoobSS+tSVOVesRh3eGNIk28JMooq2IB6nHGIzOSo33knCIwZunWSm+BhONFmppRuL+IilowXYUv432S1qu51jx1ERVY1vlzh9oZ/82f3xEHBegyUal3WOT2nIqJx5vzRo2pY3+4m+QV0Kv6H11/ZPNd7u0oRdOoKsL/HOES5WXeiHizBYQ2GTlfu2GZPFlM/SXWNznSRcUo0yXpOeahUXpWV/6hkUe7aHtR855LrVF3b0tKQ462YDfGtOdxzaIIoq02QS23Esc+qz7pQYan+UnsFq8kQ==
+ bh=R6rnIzJOQjn8xkhos6cTWxlxPluRajYs3W/tDR3v+iY=;
+ b=UaoSPeeDPe8r65attwLJOGZ8Rggk6z6i4uDwT4C2pkqbkM1xRhjWlR5HbNs6z8MOWE7bgVvsBVWm/XdDECZ1bg2zrMiPMjLZYMRdxWVP49Ah0v4XT5SWuxANM0O/8SKbObm/vvMeEnCxnQwOu7KXaJgfbV38lPsw77tQrQKME0bM5qky++hPCDdHJi0naMRzpopMubCalgaUezrPOeOKg7H2PaeM7mXKOE5vePTUrlNEG7zZ2EibjCdPqiQiKMSU4SzT4VpCErbcF8Vh2se5epB8brdKV3FUgUTKTxKAY4hZADFpC/ujQqSA6yPGcKevam+fBtbBPlQN3NSRVf+Z8Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=q6UdDJZHgl38QTe13QRnvlGJVb0Bl8DnK1g1F90JwxQ=;
- b=vibCQJpawBxgus/3a0DNxJraWI9aKfi/RCbjvX/4z8UAEJTMADflVk9snSAi841pUlaETZ9MmvnKXZG5CqtODvQmX5tBZxnnfeQ0O4OQGMXGE0BlwCgoHJObPvyoE/v5bUSZMaC7tZA3XQc6aftVqWX6V4NpXb1YJWDVD6dDEB0tIzbip+dQTDCEUJEvdjKSZ1wpw4oms/P6LCkj3OP1yjt/0yB0HznyaXXariKzQ4dsLgXHgwXIkXQVmovwszXI6KvF/BXxKFmLpMEwF0VUhgOBAis2YTgsN1n0n8YFZ2fNDuRzIaFBF//ATwCGr2d5AhsERlFf7i+VVJLSrOIEow==
+ bh=R6rnIzJOQjn8xkhos6cTWxlxPluRajYs3W/tDR3v+iY=;
+ b=RF4fzY1aqFIbaTe+9azhasPDF50NQ3krqP2vAg24bH2TdzM4MUPoom8GaV1SOMYgdBpcfuwooDyljFTU/Ye0Auu4lWNwqUlX66NxYSI7WiWVaqDRZBndSwFyTvhLO0SMmAn9Y8UBNJXXeTu2dg3jdMl8ju9z2K4s0lXpmrlN0iT+xjoRn9K8qkh+WHCbmtAwMBoHbJjyKitI5BxA/vdemnqtaStE7huXDTYNLMHwxH2JXL3EpUQ0+ncbWNB8LL9XpTziBxnP18rv5LWijZYQhHP1VK6PnyCNmEA+MAvP2GBNgMx5gZIc1/LNw4fyv+AI6QcgUGpEtQKHI+HH3/c3iA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by DU4PR04MB10364.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
- 2026 15:35:40 +0000
+ by PAXPR04MB9277.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
+ 2026 15:42:41 +0000
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 15:35:40 +0000
-Date: Mon, 14 Dec 2026 09:35:30 -0600
+ 15:42:41 +0000
+Date: Mon, 14 Dec 2026 09:42:34 -0600
 From: Frank Li <Frank.li@oss.nxp.com>
 To: Peng Fan <peng.fan@linux.dev>
 Cc: Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
@@ -81,16 +81,16 @@ Cc: Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
 	Fabio Estevam <festevam@gmail.com>, linux-clk@vger.kernel.org,
 	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
 	Peng Fan <peng.fan@nxp.com>
-Subject: Re: [PATCH 06/10] clk: imx: imx6q: Share identical clock parent
+Subject: Re: [PATCH 07/10] clk: imx: imx6sx: Share identical clock parent
  tables
-Message-ID: <ayAMwvVyrfwC6jvF@SMW015318>
+Message-ID: <ayAOarCFOiGraw4_@SMW015318>
 References: <20261214-imx-clk-improve-v1-0-847cca65b083@nxp.com>
- <20261214-imx-clk-improve-v1-6-847cca65b083@nxp.com>
+ <20261214-imx-clk-improve-v1-7-847cca65b083@nxp.com>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214-imx-clk-improve-v1-6-847cca65b083@nxp.com>
-X-ClientProxiedBy: PH8P220CA0024.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:510:345::20) To MI3PR04MB12438.eurprd04.prod.outlook.com
+In-Reply-To: <20261214-imx-clk-improve-v1-7-847cca65b083@nxp.com>
+X-ClientProxiedBy: CPH2EPF00000130.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:388::611) To MI3PR04MB12438.eurprd04.prod.outlook.com
  (2603:10a6:290:76::14)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
@@ -101,173 +101,115 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DU4PR04MB10364:EE_
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PAXPR04MB9277:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 2568938f-e62a-40fe-905e-e28b578faa64
-request-id: 486d25ee-3c17-495a-7516-08df59f7e837
-X-MS-Office365-Filtering-Correlation-Id: 486d25ee-3c17-495a-7516-08df59f7e837
+client-request-id: 4bd349c3-9f6d-40a6-ba29-ef56dfab5976
+request-id: e092f0cd-bc4b-408f-4bd5-08df59f8e392
+X-MS-Office365-Filtering-Correlation-Id: e092f0cd-bc4b-408f-4bd5-08df59f8e392
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|366016|7416014|376014|19092799006|22082099003|18002099003|10067099003|261026121527099003|261022075727099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|11063799006|56012099006|4143699003;
+	BCL:0;ARA:13230040|23010399003|19092799006|366016|376014|7416014|1800799024|56012099006|11063799006|4143699003|261009223027099003|18002099003|22082099003|261022075727099003|261028144727099003|261102123227099003|261021123027099003|261022105027099003|261026140227099003|261021121427099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	HCU9o1VnB+XttaIZ3c4hi6V2EwdbsHq135yOtcbfSXwDfG2TSQLKYkFHtQ53r9c4MBxTREwzj207LdbqBFKSHxov2RS+J8azpwS4ylVlY3tZwwb3B6vChMFqQmHaeR9ZEfO5VsSMO35hSer2JjbU8EjiO0dM8ZwKwAe+f+KVHNiKTfdOasXAplCV+v6o8YDGvGZrN17MZxCx9q1ZbLXM1X5XfH3V3BT3A9JMtPVCOmTctfCheiXodEHmWpJi3fKmqnkxQQkwFQSc+iLw68pJ9p14N1tex5n78tvaF0e2f4KwMdP15PqsoxhIQ7z9x91ptn18kza0gba84+7CxZSxFexYESCzbjhM91QvQe2u4ys6EvPazz2SYk3qesxhU/ElyNYDqx80yXdIbXnc0fWgfSkDGH7p48TQ5sR6o8Psew4jMQwnkrSI7hoCbhMNu4qUKdGAwZkBCuENjqPvLNIPKBykklZ82C1VE7Vj/oXZ8napt0AGueLbdTRMmp+4/YdMWh7gI3CR0psAtXTaEmppIKwrU7UktfLzQl7BnAnKjJTDrI/Jvtw7H/pUrUYZ8t4XJ64I/Os+h4xKOSeYEBrB+KOgvdmtJxd6PW6AYKv3DEqo8ac8WeH/ZTta3eeWEOMCM3ncxQayRYKgJn+s57Gb/GNTOdIjOFjsZF5eZHRt7PA=
+	bYDVKgHoRKgXyaj276x197z3XWu/mLZu6AZwv5bQ+KLhzh6Yj21yHX3use9gUdIQgOD2VFUSoBCS/n6WsasJ6iQhhYOXsD30+yH5DP28mtSTujivW4MEnGTJJC0GA1P59s6O068+zsYYyPSqBbWVE7NhSQVeQUhMs/kgkFTyaU8fsknXEl6GLVARadcZopi6QaxKFif3lFadbR5zUsx7BiAiwAfxrChL8/SaB00whAH8V1+s5dvJJtXhIbJsrbvQ0hO6qB+Tws0f9b3At7K0Ih4S7zcYk2tgGBhciYifjj2wjhNsMuHQ6Ms/x2E8KRi8v5LFpBXx60aE6ojkX/1pMfZQJPpOvjPZcHw+VO8tXBln2JVzYdS6cln3j9uxyZIYs8jJiprd2mgFy/qNENUpQXmuNLjT95ZMvv6iw23rXY1oYinKDlxUGGSuuoXpkW863ScvbxfLe2k9GjQf1nMY65jkzigAM3iz9yJb6llmHzEmkzz3h8GBLXnUecHYVPAGzj/Z+TYrw1U6aBXrUtrxs/pGYXjljbHi1igbK3BrsecIpdH/VGUAwzzY/vzsPVFVEhJp0KQkP/b4i6XomHtjK7ASVzVtNTMmKklrKwI3iaUNGADEJQTqh3atFhCwlDM3Z/w35EwFEMo3WUylebjOLfsE2Ki+S6dwUjAFTokccbk=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(7416014)(376014)(19092799006)(22082099003)(18002099003)(10067099003)(261026121527099003)(261022075727099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(19092799006)(366016)(376014)(7416014)(1800799024)(56012099006)(11063799006)(4143699003)(261009223027099003)(18002099003)(22082099003)(261022075727099003)(261028144727099003)(261102123227099003)(261021123027099003)(261022105027099003)(261026140227099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?UHHp+O/dR/xAF2/t6QcobuQAaTQlPoQ/MOtCAPQoaTep62YAWHdFK/1S4/3R?=
- =?us-ascii?Q?iQW8jZtpcN9M7XAYqqjEVhxsksPb6uIS2aCfYubJv+Sxupw4BDMM9PSbcDv1?=
- =?us-ascii?Q?EcW7fEeXFXWI+AM0Hch93GeJsA3vkJC0e/bUS2Pzh3Eqh/NnS8fH83orF1mm?=
- =?us-ascii?Q?HQwpre3uobrjyirP/6Sx9X+XMmUTn2tv6VS0otV1AQ31Rn8o5gwQT7Msbk7+?=
- =?us-ascii?Q?NTF/ClERcpM1L6NXdaXzuv3lhxDRXCBvq7DBR1gRZV2bx501jEVprkTaAfcg?=
- =?us-ascii?Q?WmsOngiTGfqVE6CLWPg0AV/UqZQjkf1C8hH7d0Uquy6c2OvmgLkDAbG6avAq?=
- =?us-ascii?Q?uKYavMv4Rec1CQdD8BcVrrHBOBf7LAPvEmXgb+XGjGthDzbU1KEQs6Mn674E?=
- =?us-ascii?Q?jRRNY3xTNd7yUaYH7bkpm4jml+l03rvx8172nP+CavWs6m78hGZ8uXh+swx0?=
- =?us-ascii?Q?4TkK9eRPus6S2lT+nWbzx6KXYBK6i185nsclAt4JwdQ6/z6H8q4DBF/Ypu2G?=
- =?us-ascii?Q?oFg8sr8HT4bXVmy675v0mISbbzUvEeERH4/ykqbjZ64GJVrszcgvpCzG22l0?=
- =?us-ascii?Q?d1gBQGAfsLkgAsA9E0iN3Jr0KdpjWCDuQQGNBxh1yKJXKUgGQFEBktLrwJo/?=
- =?us-ascii?Q?8aoff//1hPvt90VIrdaWlnyTuxJXdfFdpQgCDSEiAoNE0hioRQls6tQgjKss?=
- =?us-ascii?Q?TXqgyboIKN0cST1WrK7SilKrFEq7UY4s96VWrOyoIR08+upe4DY5lfpMKO4C?=
- =?us-ascii?Q?U3J65exJ5cA4AP1ZOlOXzptZyysP9s/ScSfcZYTt/3XxAnRgo/5+3J+jYbag?=
- =?us-ascii?Q?3uYavVriqMIem8df658lMJxSyOjkK/SsGx/ApEPk2UFLJLWH0wQesqRf2Wti?=
- =?us-ascii?Q?HeVLQumgdJN5xOcq3/qsLZS66wZDK3SLLruktyb8MP9zrQn0i+zXMxGUi2KZ?=
- =?us-ascii?Q?LIXnrUC58oQYgLShXmGyBsVH2QlsX6CfIb0hUPlAulafjnkZnKPhMYbYw6Kp?=
- =?us-ascii?Q?EhgMRgeLcM2LCtNSAsGgAvEYZ9Pidadefzx0eh9w/gYobUshbiicuf21aPAZ?=
- =?us-ascii?Q?DYanGygl3I0y3hT3R0WeJpv5o13woBN/qabkgtQ/IygXBvR7NU48cl6vuwTR?=
- =?us-ascii?Q?oDv6YblWKakvpt7hdgqp0QaosWM2u0VqFzbqQY1UqGMaT9AO2DLOt+a8eCmj?=
- =?us-ascii?Q?M8ZV34ApaO1VOreIfb7sVRpQIy+r14rVgZVVKfroSCCJUMk6F8dWzPp2H32R?=
- =?us-ascii?Q?I47KEuNRUqxFfER0XqNUWzjp4G7y+0Cp6e6iJlRJmXkU90cmuDvP45dQrWYZ?=
- =?us-ascii?Q?tNQvUju0kFJC5E4z1Qt1zVskBKClUqBC/6LjbmdMinogptrY3oEpCz84/xCB?=
- =?us-ascii?Q?bip91POjrBMyUF5X/l6BvmAqaSvKYYwQFLyTdngTjHIhjrvg5mGeOpga26Ao?=
- =?us-ascii?Q?WmrBNJeQD2d1EUSiMe3mRbMZtbN9BNwYVUh1ydo/Jn/54QJVkx0OlAaJwuUZ?=
- =?us-ascii?Q?OWoh420p0hvRUzqHaLeJ3HD4NMt5KaBXekH/VGAdRDjHyMjJGtzST0bqgg2b?=
- =?us-ascii?Q?oRBeY8DzX5gn3h7DqD545iIZJMUaWlLOLNgIWDXN0K3zMuHkVHDw7zBtE9iQ?=
- =?us-ascii?Q?sRoDjmnp1uICPvySu4SEaRuRTXit3usW0oeOwR8P9cQTwEzwwUge0NtKrkK6?=
- =?us-ascii?Q?/k/gkeN+S05DxuN4/DiTAJfAuIBphUcXQteVYScsFd17o4dVhBaN7tn3OPyv?=
- =?us-ascii?Q?ReQa+YLqexNfBk7JrEOJRvtmDSebLTRmIcOGxOMxKE31KowY4MYy?=
+	=?us-ascii?Q?zzM449VlI0mvT68I33AoSObSLftLsFK8Lft53ySG58Dft57Wq5sCg26GH2Vo?=
+ =?us-ascii?Q?UxY8Q8ME9IRwxTCmniXcoI3+WQmVh1P55LnK4PeMjVwaAznldMsT0+yaxHXA?=
+ =?us-ascii?Q?oKpdxAjmE33PDeMHeoTAxdS3P+eIIJ5hN20FXHoAYJZw/O4xIq4PStP4/KPw?=
+ =?us-ascii?Q?iK8gZJz5kPkjBMPq/xW+vGkETwTK8US5IXHd2JU4LnM1Ea15dLog+Xjd5oNf?=
+ =?us-ascii?Q?6kuBl/3ZuDo2n9JCCRMQ9iAwpFBT5RML/mhcgwK6R8IScpi897p4LpMWI5kR?=
+ =?us-ascii?Q?tcfI5zPl3Kbv7ItbKPLyOFMwOOz7rAh7sOjhBooM3iwboN+8d2MNiBtN0sIL?=
+ =?us-ascii?Q?OlYDeHhKgg2b0AOAbbUU/sM3ibatpGU64OzJyTMNtOpBWe8l6GOJ1fAX8i4a?=
+ =?us-ascii?Q?VbMBYXaamn4iBLj3kUZXnd0AntlRwjb6sPJJ4WniwvPLYRir5GiPBG18uUn+?=
+ =?us-ascii?Q?uvqMHdkEbtrCyHsIdMjNPZNtQF5MWV4cu3gsxSvgDiA/5ZTQ8b2X84MB+Yrn?=
+ =?us-ascii?Q?bxvJt5aYoUktyaIoXEEluGy2yTuL4uxiK5QWMwhggzIE1JolASXoI7t/CYsP?=
+ =?us-ascii?Q?ghaRxnjlL4NVtBwphqEDkSrsgv84qC7XyFP02W3sVLmnL1ajsRIOA2bIKNAY?=
+ =?us-ascii?Q?+OcVSIj5/N9CGMKMuBkwQTx3XnA/mKysGJfHCRfxpd8+E5v58WXhGKFDLtEO?=
+ =?us-ascii?Q?6ed5lC94G4xPbptPLhpfiCUOpjYfGLcEGwWJB+btoVjQi1j0V40i4SjuyyX7?=
+ =?us-ascii?Q?6yicO9XG9n2G8u8tujOBLu2macmybHXoe8I0IrDojf4pN/XVNTD3X682B3aB?=
+ =?us-ascii?Q?gbxHjh3EdjctvVBLcIVg0PqojgEzsjpWsDnvMOUXsFQ1kEApc0+wAAc8pwDC?=
+ =?us-ascii?Q?e93DsUpgcaYOv+0uGdzfxUTFeY2t8LMjrfakmcsZ319dQyjiVaDXW4bi8NMx?=
+ =?us-ascii?Q?lfvwLgPc63JZULOcZCh5oMJ//s5mQDpJngfSEceMovf8wQsdY7APzBrrH0nt?=
+ =?us-ascii?Q?iXV2dUyvKp5N+3nr+TjpV8g7hBqi3ckZLHC52Cb8NE2fg1tHKn9NTcVRH3Dw?=
+ =?us-ascii?Q?4KC9Pv3gkbdhixwIc67Dsad+XpTy6znR1W1DAfI303g9XmTLJPDbM5U8CDoU?=
+ =?us-ascii?Q?nz3bLDh/1vABTC7pjPIYxvXizWH5in9Edz00dkwc5J3zQR3w8+232N6zHLrK?=
+ =?us-ascii?Q?rO+BV39sozLaMrTZYO68pfMCfAK7gYidBxvQX5hC/gTW96ADWLzzNm44DKPT?=
+ =?us-ascii?Q?4XwuDg4XSMqwkD1Qv40Jnuczl2hJM/1sN/jEuYdqwdLwOhruhep94m6pTSrd?=
+ =?us-ascii?Q?qIT4rmWuCaGjPaRB5iufx2Nt8WMixJH035JMJdexCBwPSUHds4sO/PqSlQYz?=
+ =?us-ascii?Q?B2MykQbLyNbli0yfKpcI2BQ+ZndQlcwUi5a5sUiv+A3loetdsOT9/gCcedZd?=
+ =?us-ascii?Q?kzHhuFpdvn5wuANERW2BkyQXnIHOEHm2RPSd+lT5A87T8KEJvv/gJk01WIxm?=
+ =?us-ascii?Q?lWWGSleNr+I0J5jHUkXStfiY5Qn22tvHNe7U8ZKlobHWRNBPKWTBWSHSOxwF?=
+ =?us-ascii?Q?ybNtgIfWDzoPalETN6rrOY18AuefE2MXE8ehp6+LDTJw016VxyNj8WzJPKmI?=
+ =?us-ascii?Q?/OVgOuSq9hZ6X3MGvP95JM7nLCI2GBNxmy0e4vaZVZioAYyiyW5uAHHST+nr?=
+ =?us-ascii?Q?mVNPOWmK5DqaUW6FfFX+XSEX5tdqirfRHz3FyA6hQ4H2biBjQF+64OHZK7eL?=
+ =?us-ascii?Q?X1hoTYVgPpZ3zcoxwUR07Iw48dO4yzpwO9MsSe4FGmm2SxLK5BXD?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 486d25ee-3c17-495a-7516-08df59f7e837
+X-MS-Exchange-CrossTenant-Network-Message-Id: e092f0cd-bc4b-408f-4bd5-08df59f8e392
 X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 15:35:39.9978
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 15:42:41.6998
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: JeF02COs0LGNTy6FB06NR91EjSipIiTR4SbC4XuzZzwCYS21xu8s/ODld0q+SJm6Er9bJAhgRApkC0XgsMDyCHOsUfLAJx8pkWLOZgkBv1tXVM5XLVJLk9BAZBJgobe8
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU4PR04MB10364
+X-MS-Exchange-CrossTenant-UserPrincipalName: vW73mGxsC4IDxkAWpKBEWeS3C/Bd7zDMM6U7ImLMQXKhVJD3QRvNkjqB+MiJCXOM3sITwYg/whlex8MWXdXXa+8o/D3ciuCouVaGdO8ZKuQwbD9CYWv3WENM47LsK7YA
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR04MB9277
 
-On Mon, Dec 14, 2026 at 09:41:24PM +0800, Peng Fan wrote:
+On Mon, Dec 14, 2026 at 09:41:25PM +0800, Peng Fan wrote:
 > From: Peng Fan <peng.fan@nxp.com>
 >
 > Reuse a single const table for each identical ordered list of clock
 > parents. Preserve mux indices and clock registration arguments while
-> removing 4 redundant tables (40 bytes on 32-bit ARM).
+> removing 1 redundant table (24 bytes on 32-bit ARM).
 >
 > Signed-off-by: Peng Fan <peng.fan@nxp.com>
 > ---
 
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
->  drivers/clk/imx/clk-imx6q.c | 27 +++++++++++++--------------
->  1 file changed, 13 insertions(+), 14 deletions(-)
+>  drivers/clk/imx/clk-imx6sx.c | 10 ++++++----
+>  1 file changed, 6 insertions(+), 4 deletions(-)
 >
-> diff --git a/drivers/clk/imx/clk-imx6q.c b/drivers/clk/imx/clk-imx6q.c
-> index 35e6b59c01db..722dc2d1ceb6 100644
-> --- a/drivers/clk/imx/clk-imx6q.c
-> +++ b/drivers/clk/imx/clk-imx6q.c
-> @@ -30,12 +30,13 @@ static const char *periph_sels[]	= { "periph_pre", "periph_clk2", };
->  static const char *periph2_sels[]	= { "periph2_pre", "periph2_clk2", };
->  static const char *axi_sels[]		= { "periph", "pll2_pfd2_396m", "periph", "pll3_pfd1_540m", };
->  static const char *audio_sels[]	= { "pll4_audio_div", "pll3_pfd2_508m", "pll3_pfd3_454m", "pll3_usb_otg", };
-> -static const char *gpu_axi_sels[]	= { "axi", "ahb", };
-> -static const char *pre_axi_sels[]	= { "axi", "ahb", };
-> +static const char * const axi_ahb_sels[] = { "axi", "ahb", };
->  static const char *gpu2d_core_sels[]	= { "axi", "pll3_usb_otg", "pll2_pfd0_352m", "pll2_pfd2_396m", };
-> -static const char *gpu2d_core_sels_2[]	= { "mmdc_ch0_axi", "pll3_usb_otg", "pll2_pfd1_594m", "pll3_pfd0_720m",};
-> +static const char * const gpu2d_core_3d_shader_sels[] = {
-> +	"mmdc_ch0_axi", "pll3_usb_otg", "pll2_pfd1_594m",
-> +	"pll3_pfd0_720m",
+> diff --git a/drivers/clk/imx/clk-imx6sx.c b/drivers/clk/imx/clk-imx6sx.c
+> index a7266e20258d..d25da3810700 100644
+> --- a/drivers/clk/imx/clk-imx6sx.c
+> +++ b/drivers/clk/imx/clk-imx6sx.c
+> @@ -33,10 +33,12 @@ static const char *gpu_core_sels[]	= { "pll3_pfd1_540m", "pll3_pfd0_720m", "pll2
+>  static const char *ldb_di0_div_sels[]	= { "ldb_di0_div_3_5", "ldb_di0_div_7", };
+>  static const char *ldb_di1_div_sels[]	= { "ldb_di1_div_3_5", "ldb_di1_div_7", };
+>  static const char *ldb_di0_sels[]	= { "pll5_video_div", "pll2_pfd0_352m", "pll2_pfd2_396m", "pll2_pfd3_594m", "pll2_pfd1_594m", "pll3_pfd3_454m", };
+> -static const char *ldb_di1_sels[]	= { "pll3_usb_otg", "pll2_pfd0_352m", "pll2_pfd2_396m", "pll2_bus", "pll3_pfd3_454m", "pll3_pfd2_508m", };
+> +static const char * const ldb_di1_qspi1_sels[] = {
+> +	"pll3_usb_otg", "pll2_pfd0_352m", "pll2_pfd2_396m",
+> +	"pll2_bus", "pll3_pfd3_454m", "pll3_pfd2_508m",
 > +};
->  static const char *gpu3d_core_sels[]	= { "mmdc_ch0_axi", "pll3_usb_otg", "pll2_pfd1_594m", "pll2_pfd2_396m", };
-> -static const char *gpu3d_shader_sels[] = { "mmdc_ch0_axi", "pll3_usb_otg", "pll2_pfd1_594m", "pll3_pfd0_720m", };
->  static const char *ipu_sels[]		= { "mmdc_ch0_axi", "pll2_pfd2_396m", "pll3_120m", "pll3_pfd1_540m", };
->  static const char *ldb_di_sels[]	= { "pll5_video_div", "pll2_pfd0_352m", "pll2_pfd2_396m", "mmdc_ch1_axi", "pll3_usb_otg", };
->  static const char *ipu_di_pre_sels[]	= { "mmdc_ch0_axi", "pll3_usb_otg", "pll5_video_div", "pll2_pfd0_352m", "pll2_pfd2_396m", "pll3_pfd1_540m", };
-> @@ -48,14 +49,12 @@ static const char *ipu1_di1_sels_2[]	= { "ipu1_di1_pre", "dummy", "dummy", "ldb_
->  static const char *ipu2_di0_sels_2[]	= { "ipu2_di0_pre", "dummy", "dummy", "ldb_di0_podf", "ldb_di1_podf", };
->  static const char *ipu2_di1_sels_2[]	= { "ipu2_di1_pre", "dummy", "dummy", "ldb_di0_podf", "ldb_di1_podf", };
->  static const char *hsi_tx_sels[]	= { "pll3_120m", "pll2_pfd2_396m", };
-> -static const char *pcie_axi_sels[]	= { "axi", "ahb", };
->  static const char *ssi_sels[]		= { "pll3_pfd2_508m", "pll3_pfd3_454m", "pll4_audio_div", };
->  static const char *usdhc_sels[]	= { "pll2_pfd2_396m", "pll2_pfd0_352m", };
->  static const char *enfc_sels[]	= { "pll2_pfd0_352m", "pll2_bus", "pll3_usb_otg", "pll2_pfd2_396m", };
->  static const char *enfc_sels_2[] = {"pll2_pfd0_352m", "pll2_bus", "pll3_usb_otg", "pll2_pfd2_396m", "pll3_pfd3_454m", "dummy", };
->  static const char *eim_sels[]		= { "pll2_pfd2_396m", "pll3_usb_otg", "axi", "pll2_pfd0_352m", };
->  static const char *eim_slow_sels[]      = { "axi", "pll3_usb_otg", "pll2_pfd2_396m", "pll2_pfd0_352m", };
-> -static const char *vdo_axi_sels[]	= { "axi", "ahb", };
->  static const char *vpu_axi_sels[]	= { "axi", "pll2_pfd2_396m", "pll2_pfd0_352m", };
->  static const char *uart_sels[] = { "pll3_80m", "osc", };
->  static const char *ipg_per_sels[] = { "ipg", "osc", };
-> @@ -628,15 +627,15 @@ static void __init imx6q_clocks_init(struct device_node *ccm_node)
->  	hws[IMX6QDL_CLK_ASRC_SEL]         = imx_clk_hw_mux("asrc_sel",         base + 0x30, 7,  2, audio_sels,        ARRAY_SIZE(audio_sels));
->  	hws[IMX6QDL_CLK_SPDIF_SEL]        = imx_clk_hw_mux("spdif_sel",        base + 0x30, 20, 2, audio_sels,        ARRAY_SIZE(audio_sels));
->  	if (clk_on_imx6q()) {
-> -		hws[IMX6QDL_CLK_GPU2D_AXI]        = imx_clk_hw_mux("gpu2d_axi",        base + 0x18, 0,  1, gpu_axi_sels,      ARRAY_SIZE(gpu_axi_sels));
-> -		hws[IMX6QDL_CLK_GPU3D_AXI]        = imx_clk_hw_mux("gpu3d_axi",        base + 0x18, 1,  1, gpu_axi_sels,      ARRAY_SIZE(gpu_axi_sels));
-> +		hws[IMX6QDL_CLK_GPU2D_AXI]        = imx_clk_hw_mux("gpu2d_axi",        base + 0x18, 0,  1, axi_ahb_sels,      ARRAY_SIZE(axi_ahb_sels));
-> +		hws[IMX6QDL_CLK_GPU3D_AXI]        = imx_clk_hw_mux("gpu3d_axi",        base + 0x18, 1,  1, axi_ahb_sels,      ARRAY_SIZE(axi_ahb_sels));
->  	}
->  	if (clk_on_imx6qp()) {
->  		hws[IMX6QDL_CLK_CAN_SEL]   = imx_clk_hw_mux("can_sel",	base + 0x20, 8,  2, can_sels, ARRAY_SIZE(can_sels));
->  		hws[IMX6QDL_CLK_ECSPI_SEL] = imx_clk_hw_mux("ecspi_sel",	base + 0x38, 18, 1, ecspi_sels,  ARRAY_SIZE(ecspi_sels));
->  		hws[IMX6QDL_CLK_IPG_PER_SEL] = imx_clk_hw_mux("ipg_per_sel", base + 0x1c, 6, 1, ipg_per_sels, ARRAY_SIZE(ipg_per_sels));
->  		hws[IMX6QDL_CLK_UART_SEL] = imx_clk_hw_mux("uart_sel", base + 0x24, 6, 1, uart_sels, ARRAY_SIZE(uart_sels));
-> -		hws[IMX6QDL_CLK_GPU2D_CORE_SEL] = imx_clk_hw_mux("gpu2d_core_sel", base + 0x18, 16, 2, gpu2d_core_sels_2, ARRAY_SIZE(gpu2d_core_sels_2));
-> +		hws[IMX6QDL_CLK_GPU2D_CORE_SEL] = imx_clk_hw_mux("gpu2d_core_sel", base + 0x18, 16, 2, gpu2d_core_3d_shader_sels, ARRAY_SIZE(gpu2d_core_3d_shader_sels));
->  	} else if (clk_on_imx6dl()) {
->  		hws[IMX6QDL_CLK_MLB_SEL] = imx_clk_hw_mux("mlb_sel",   base + 0x18, 16, 2, gpu2d_core_sels,   ARRAY_SIZE(gpu2d_core_sels));
->  	} else {
-> @@ -644,9 +643,9 @@ static void __init imx6q_clocks_init(struct device_node *ccm_node)
->  	}
->  	hws[IMX6QDL_CLK_GPU3D_CORE_SEL]   = imx_clk_hw_mux("gpu3d_core_sel",   base + 0x18, 4,  2, gpu3d_core_sels,   ARRAY_SIZE(gpu3d_core_sels));
->  	if (clk_on_imx6dl())
-> -		hws[IMX6QDL_CLK_GPU2D_CORE_SEL] = imx_clk_hw_mux("gpu2d_core_sel", base + 0x18, 8,  2, gpu3d_shader_sels, ARRAY_SIZE(gpu3d_shader_sels));
-> +		hws[IMX6QDL_CLK_GPU2D_CORE_SEL] = imx_clk_hw_mux("gpu2d_core_sel", base + 0x18, 8,  2, gpu2d_core_3d_shader_sels, ARRAY_SIZE(gpu2d_core_3d_shader_sels));
->  	else
-> -		hws[IMX6QDL_CLK_GPU3D_SHADER_SEL] = imx_clk_hw_mux("gpu3d_shader_sel", base + 0x18, 8,  2, gpu3d_shader_sels, ARRAY_SIZE(gpu3d_shader_sels));
-> +		hws[IMX6QDL_CLK_GPU3D_SHADER_SEL] = imx_clk_hw_mux("gpu3d_shader_sel", base + 0x18, 8,  2, gpu2d_core_3d_shader_sels, ARRAY_SIZE(gpu2d_core_3d_shader_sels));
->  	hws[IMX6QDL_CLK_IPU1_SEL]         = imx_clk_hw_mux("ipu1_sel",         base + 0x3c, 9,  2, ipu_sels,          ARRAY_SIZE(ipu_sels));
->  	hws[IMX6QDL_CLK_IPU2_SEL]         = imx_clk_hw_mux("ipu2_sel",         base + 0x3c, 14, 2, ipu_sels,          ARRAY_SIZE(ipu_sels));
+>  static const char *pcie_axi_sels[]	= { "axi", "ahb", };
+>  static const char *ssi_sels[]		= { "pll3_pfd2_508m", "pll5_video_div", "pll4_audio_div", };
+> -static const char *qspi1_sels[]		= { "pll3_usb_otg", "pll2_pfd0_352m", "pll2_pfd2_396m", "pll2_bus", "pll3_pfd3_454m", "pll3_pfd2_508m", };
+>  static const char *perclk_sels[]	= { "ipg", "osc", };
+>  static const char *usdhc_sels[]		= { "pll2_pfd2_396m", "pll2_pfd0_352m", };
+>  static const char *vid_sels[]		= { "pll3_pfd1_540m", "pll3_usb_otg", "pll3_pfd3_454m", "pll4_audio_div", "pll5_video_div", };
+> @@ -280,7 +282,7 @@ static void __init imx6sx_clocks_init(struct device_node *ccm_node)
+>  	hws[IMX6SX_CLK_SSI3_SEL]           = imx_clk_hw_mux("ssi3_sel",         base + 0x1c,  14,     2,      ssi_sels,          ARRAY_SIZE(ssi_sels));
+>  	hws[IMX6SX_CLK_SSI2_SEL]           = imx_clk_hw_mux("ssi2_sel",         base + 0x1c,  12,     2,      ssi_sels,          ARRAY_SIZE(ssi_sels));
+>  	hws[IMX6SX_CLK_SSI1_SEL]           = imx_clk_hw_mux("ssi1_sel",         base + 0x1c,  10,     2,      ssi_sels,          ARRAY_SIZE(ssi_sels));
+> -	hws[IMX6SX_CLK_QSPI1_SEL]          = imx_clk_hw_mux("qspi1_sel",        base + 0x1c,  7,      3,      qspi1_sels,        ARRAY_SIZE(qspi1_sels));
+> +	hws[IMX6SX_CLK_QSPI1_SEL]          = imx_clk_hw_mux("qspi1_sel",        base + 0x1c,  7,      3,      ldb_di1_qspi1_sels,        ARRAY_SIZE(ldb_di1_qspi1_sels));
+>  	hws[IMX6SX_CLK_PERCLK_SEL]         = imx_clk_hw_mux("perclk_sel",       base + 0x1c,  6,      1,      perclk_sels,       ARRAY_SIZE(perclk_sels));
+>  	hws[IMX6SX_CLK_VID_SEL]            = imx_clk_hw_mux("vid_sel",          base + 0x20,  21,     3,      vid_sels,          ARRAY_SIZE(vid_sels));
+>  	hws[IMX6SX_CLK_ESAI_SEL]           = imx_clk_hw_mux("esai_sel",         base + 0x20,  19,     2,      audio_sels,        ARRAY_SIZE(audio_sels));
+> @@ -304,7 +306,7 @@ static void __init imx6sx_clocks_init(struct device_node *ccm_node)
 >
-> @@ -674,7 +673,7 @@ static void __init imx6q_clocks_init(struct device_node *ccm_node)
->  	hws[IMX6QDL_CLK_IPU2_DI0_PRE_SEL] = imx_clk_hw_mux_flags("ipu2_di0_pre_sel", base + 0x38, 6,  3, ipu_di_pre_sels,   ARRAY_SIZE(ipu_di_pre_sels), CLK_SET_RATE_PARENT);
->  	hws[IMX6QDL_CLK_IPU2_DI1_PRE_SEL] = imx_clk_hw_mux_flags("ipu2_di1_pre_sel", base + 0x38, 15, 3, ipu_di_pre_sels,   ARRAY_SIZE(ipu_di_pre_sels), CLK_SET_RATE_PARENT);
->  	hws[IMX6QDL_CLK_HSI_TX_SEL]       = imx_clk_hw_mux("hsi_tx_sel",       base + 0x30, 28, 1, hsi_tx_sels,       ARRAY_SIZE(hsi_tx_sels));
-> -	hws[IMX6QDL_CLK_PCIE_AXI_SEL]     = imx_clk_hw_mux("pcie_axi_sel",     base + 0x18, 10, 1, pcie_axi_sels,     ARRAY_SIZE(pcie_axi_sels));
-> +	hws[IMX6QDL_CLK_PCIE_AXI_SEL]     = imx_clk_hw_mux("pcie_axi_sel",     base + 0x18, 10, 1, axi_ahb_sels,     ARRAY_SIZE(axi_ahb_sels));
->
->  	if (clk_on_imx6qp()) {
->  		hws[IMX6QDL_CLK_IPU1_DI0_SEL]     = imx_clk_hw_mux_flags("ipu1_di0_sel",     base + 0x34, 0,  3, ipu1_di0_sels_2,     ARRAY_SIZE(ipu1_di0_sels_2), CLK_SET_RATE_PARENT);
-> @@ -691,7 +690,7 @@ static void __init imx6q_clocks_init(struct device_node *ccm_node)
->  		hws[IMX6QDL_CLK_ENFC_SEL]         = imx_clk_hw_mux("enfc_sel",         base + 0x2c, 15, 3, enfc_sels_2,         ARRAY_SIZE(enfc_sels_2));
->  		hws[IMX6QDL_CLK_EIM_SEL]          = imx_clk_hw_mux("eim_sel",      base + 0x1c, 27, 2, eim_sels,        ARRAY_SIZE(eim_sels));
->  		hws[IMX6QDL_CLK_EIM_SLOW_SEL]     = imx_clk_hw_mux("eim_slow_sel", base + 0x1c, 29, 2, eim_slow_sels,   ARRAY_SIZE(eim_slow_sels));
-> -		hws[IMX6QDL_CLK_PRE_AXI]	  = imx_clk_hw_mux("pre_axi",	base + 0x18, 1,  1, pre_axi_sels,    ARRAY_SIZE(pre_axi_sels));
-> +		hws[IMX6QDL_CLK_PRE_AXI]	  = imx_clk_hw_mux("pre_axi",	base + 0x18, 1,  1, axi_ahb_sels,    ARRAY_SIZE(axi_ahb_sels));
->  	} else {
->  		hws[IMX6QDL_CLK_IPU1_DI0_SEL]     = imx_clk_hw_mux_flags("ipu1_di0_sel",     base + 0x34, 0,  3, ipu1_di0_sels,     ARRAY_SIZE(ipu1_di0_sels), CLK_SET_RATE_PARENT);
->  		hws[IMX6QDL_CLK_IPU1_DI1_SEL]     = imx_clk_hw_mux_flags("ipu1_di1_sel",     base + 0x34, 9,  3, ipu1_di1_sels,     ARRAY_SIZE(ipu1_di1_sels), CLK_SET_RATE_PARENT);
-> @@ -709,7 +708,7 @@ static void __init imx6q_clocks_init(struct device_node *ccm_node)
->  		hws[IMX6QDL_CLK_EIM_SLOW_SEL]     = imx_clk_hw_fixup_mux("eim_slow_sel", base + 0x1c, 29, 2, eim_slow_sels,   ARRAY_SIZE(eim_slow_sels), imx_cscmr1_fixup);
->  	}
->
-> -	hws[IMX6QDL_CLK_VDO_AXI_SEL]      = imx_clk_hw_mux("vdo_axi_sel",      base + 0x18, 11, 1, vdo_axi_sels,      ARRAY_SIZE(vdo_axi_sels));
-> +	hws[IMX6QDL_CLK_VDO_AXI_SEL]      = imx_clk_hw_mux("vdo_axi_sel",      base + 0x18, 11, 1, axi_ahb_sels,      ARRAY_SIZE(axi_ahb_sels));
->  	hws[IMX6QDL_CLK_VPU_AXI_SEL]      = imx_clk_hw_mux("vpu_axi_sel",      base + 0x18, 14, 2, vpu_axi_sels,      ARRAY_SIZE(vpu_axi_sels));
->  	hws[IMX6QDL_CLK_CKO1_SEL]         = imx_clk_hw_mux("cko1_sel",         base + 0x60, 0,  4, cko1_sels,         ARRAY_SIZE(cko1_sels));
->  	hws[IMX6QDL_CLK_CKO2_SEL]         = imx_clk_hw_mux("cko2_sel",         base + 0x60, 16, 5, cko2_sels,         ARRAY_SIZE(cko2_sels));
+>  	hws[IMX6SX_CLK_LDB_DI1_DIV_SEL]    = imx_clk_hw_mux("ldb_di1_div_sel", base + 0x20, 11, 1, ldb_di1_div_sels, ARRAY_SIZE(ldb_di1_div_sels));
+>  	hws[IMX6SX_CLK_LDB_DI0_DIV_SEL]    = imx_clk_hw_mux("ldb_di0_div_sel", base + 0x20, 10, 1, ldb_di0_div_sels, ARRAY_SIZE(ldb_di0_div_sels));
+> -	hws[IMX6SX_CLK_LDB_DI1_SEL]        = imx_clk_hw_mux("ldb_di1_sel",     base + 0x2c, 12, 3, ldb_di1_sels,      ARRAY_SIZE(ldb_di1_sels));
+> +	hws[IMX6SX_CLK_LDB_DI1_SEL]        = imx_clk_hw_mux("ldb_di1_sel",     base + 0x2c, 12, 3, ldb_di1_qspi1_sels,      ARRAY_SIZE(ldb_di1_qspi1_sels));
+>  	hws[IMX6SX_CLK_LDB_DI0_SEL]        = imx_clk_hw_mux("ldb_di0_sel",     base + 0x2c, 9,  3, ldb_di0_sels,      ARRAY_SIZE(ldb_di0_sels));
+>  	hws[IMX6SX_CLK_LCDIF1_PRE_SEL]     = imx_clk_hw_mux_flags("lcdif1_pre_sel",  base + 0x38, 15, 3, lcdif1_pre_sels,   ARRAY_SIZE(lcdif1_pre_sels), CLK_SET_RATE_PARENT);
+>  	hws[IMX6SX_CLK_LCDIF1_SEL]         = imx_clk_hw_mux_flags("lcdif1_sel",      base + 0x38, 9,  3, lcdif1_sels,       ARRAY_SIZE(lcdif1_sels),     CLK_SET_RATE_PARENT);
 >
 > --
 > 2.56.0
