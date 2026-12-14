@@ -1,101 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.46
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.20
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797253864;
-	b=FtTdcGaV2kgFDZvOfuOtHOnTnrM3L3VRy7N54wRZMppt6GqLXsFguNHIYfVJtfYyVwEu
-	 7U7PGc1fw54M6/z0vjanoHYYfCMcSythQ8yhFEAtrYFdX57AAD7QAoV9LgD+WhzR4bjpT
-	 O1mVqAEDK6GcYeqXoZSx1WVJzkyFxMyS9gWWdu46+0Ip/qP8xJRtJOLNV2x1AYdD4qaOv
-	 XO4oC4yG6AtVM+2qj5b1cZf3Ao2j+SbKxJWKo7WHX8XmZANdNPTlMuCs9NyRW/74KkdAC
-	 P8tHEbLMS9Bm3iwU/ZIHduAxKpzdtf934viPbo0+fSEiHhdDLSa6vLrRP+ImyvWWIxw==
+	t=1797254589;
+	b=u3xOELs8vKhwUfovmA+pWlTbdiOgG54m6urBLGCPDvfg4+MWe9mMqRo5EyclKuIeXlMl
+	 eYG7K5F2/kf2xO6lA00RSeU2d6eNhoYEE4kFROozlx3LoxDO0rKL89lZxwF4BX9Cab72u
+	 4a4s6R5bDIKEXQfi0P/uU2ezXSBRSYW492qXoBPu9gZTWbo30QRx6DQ8hRPPwr4nI9Fw4
+	 iuejxBNEfmTfCUeh7kZwdNpFkCr6Rvyw7PWIpcMiuMdDLTrqsKbw0tx5+1OSKE96DJlJP
+	 Klba9wCmYKvrLYc7ZT7D0UZ1KTiznNUafPnqSIJCIZR2U+gHLZo3bqbkaumnyAaZyEQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253864;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=zw2ufzOFwgzJn220hhMPAsr0gYpuERXI3qqyKd9qeDI=;
-	b=nUPFSCe688irkAu4crzu9sNtjFDjSM9IZ4y/mdaEhP/TbcL6e69tdq38MIz+ee7kiPFS
-	 F+9mNA9NFmDVGvMR8bXSJgwHvdH5TScfKudMRoQS021Zv808S07AhkFh7jSJtFs5Oly4+
-	 qh6rHCRPPComMlrcWKEci+aPaNXjFpVHSVrgqksvN35fkEHgk78CO7xFxU+JpGD8+jl+R
-	 YL3zfGZxPUWI7DMxyWF/7ltZ2ZMXcYhFIiBgmO1tVTQL2lJCd5uz6ckO8unXkyBNxF3Ut
-	 cnaDtDzn4ELCnxl/fkGOgByeYwMhTnVHcGJa9Jmu0s7uIfpg3b/e6UtYjLl6NtvuXiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797254589;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=NiUizH41oR989+ASXpDTzecKrV+SlKREYwJCUsRK/kQ=;
+	b=pjZhOVKargFs0NvO3maAh0MR1z8M0QaM6YKXl7Ml/W5vuueMfg1vrSaRP7kZBQdDBqTD
+	 PdUjhX36F9FaXMi1R6IMCv+cX6B6ioaXU7mXUHtns1h9/ib5hCH54R7P89cFIE9f5vWUc
+	 Ni4+2mjKTdwNEGLM1wTuqsZguLYBSbYp6DYjbIfQ5yTHPGW4rMBg5fgPGsVVs6VMBwAnx
+	 hOAxLycFH/cVIqAxYJTG5o992BSjGK+aVtBvhG7d8q0VN3Ct1M/0DwnbouFeqLCr9uDSP
+	 WkncNJNoiU+UBmwxoPC5qIAMxQbZbMyAr7tRduJD/nSgjKE/5UquCG5Sn7ViZBj9IIA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bCgQz8W7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.46
-Received: from mail-lf1-f46.google.com (mail-lf1-f46.google.com [209.85.167.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=cBoKMnaR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.20
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013020.outbound.protection.outlook.com [40.107.162.20])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A09B2606A33F
-	for <imx@lists.linux.dev>; Mon, 14 Dec 2026 13:11:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A09B2606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA02D606A330
+	for <imx@lists.linux.dev>; Mon, 14 Dec 2026 13:23:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA02D606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bCgQz8W7
-Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c3a343c47bso2175007e87.1
-        for <imx@lists.linux.dev>; Mon, 14 Dec 2026 05:11:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797253862; cv=none;
-        d=google.com; s=arc-20260327;
-        b=QWu5Oolf8C1Vs/yM14PgDInd5ccVm1WyMbsQQPd1sgC/AYPuoh5sXHATihFCtlVTRo
-         cyrA5m85UWSmifW2fMHpBILE0E3pyxFR5h5llScPXrqEgWXRC3H+qXHcRF7H7/3/QEt8
-         N2wvI3RTg0g5dFD569/QJBSjbMnb4upDEwWqhLuik+E4oTL16muF59rndgo8nOb8PMrJ
-         iOMfwPp1HvqKfJpY6Nd0HPWbO3NBH0IynIfMck8mPOs5lMPGbl9mRC2OgWX2YT3UyO8R
-         r3kcBh4WudFtYk3tuHOlbsoEgX5KTW0gsPcsFdy6z+agpD61sqm97CPqGXlr3IZPT0em
-         jpZw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=zw2ufzOFwgzJn220hhMPAsr0gYpuERXI3qqyKd9qeDI=;
-        fh=4Dr5AChwcH5SMI+JQvg3OJVzjwFY+SNs18aYwRCpxcg=;
-        b=L92ghIyYVSb8zOEykQzb/hqhpy5YGOcZCK1k3OHFpXXFvZ/kZyRCgyj5TAWiNVg3Pg
-         Z1lgXK9pvYarjT+6RpEeGGOHC5lZXbuqXssftR/wz7KYhFnjjzcWL7skecLCinU9ngEZ
-         Ql+KwyW8jaIXDdQvieAA1ty67d6pvH0zAwT3gC1jmOgAMbPwNBeTOL14vkfqApJtzQa2
-         EG2qR1AyDvXZgQrY6yyVtlnq6hjVsAEKSe4a++rpq8OyZowldVCwp/5gY1KoLwwNt6Kd
-         rb2AefPl+USAofoe2bUzrFcaskT6yfIWlMIXfVvAtt9rrd2ghUeE6OqLTCZkR0J1pP5Q
-         SB2w==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797253862; x=1797858662; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zw2ufzOFwgzJn220hhMPAsr0gYpuERXI3qqyKd9qeDI=;
-        b=bCgQz8W7Z9cHk+at1bQNjhHah30IyHTab313dak45Jt0jAFj35vNTDWUBkgN3zZkTA
-         dFkqWcC5aOQob3hMUmHvJH39oXAU/qJYO2CBXewMZOnVBptCB/PchNU1bDIzbv2Nb34g
-         obym6E+MuDLq04OoCNu7O9c3XVgMiX0WtLFKH6sbtsYiQhOlhhxgY4XrGhK40wtcwEnr
-         vzKTgURosG4qGdL58sNe7tQhnJRXcCjiKIg/gNEoGMqYStT/v9q9AmEvrmgEUxcmRHG+
-         zszR8Hity04I30c9I2am49JuR4vuBIfgmTNFwNYJp7BIL5vD2/vk0aCRajsd4XH6Lj4E
-         z1rQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797253862; x=1797858662;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zw2ufzOFwgzJn220hhMPAsr0gYpuERXI3qqyKd9qeDI=;
-        b=ejLO9gpGIZ25mwZJtYyCBjaVOl0uLtZ9Obml09RdECg7WWz+tP9PfVVTvHh4H+k8Nj
-         8PjEbci/apuTvlVJIOmLBUa4rIt5tYhKfKYrvXlL6fuGQgjrZUkGgu5imbTEUVV+LM4L
-         y/7EQX80VUWbA2QfHiP6WY50u6CZA3Zikeud8BZsiP0bLFc6SW+h4BYwsB3FurHSYDt8
-         DN+C+QS0Ca6KGya+HPOKAIs5/MawxQUMreIgFi117G4KSrHLvYv+JEKZT2rSFf0bevBx
-         mDvSwqk9v3CqGyJz0ZL7nl73IZMu4xvEzASyChjzv8jkmks1h2wt//g/6q+w8eWBVIaJ
-         OddA==
-X-Forwarded-Encrypted: i=1; AL+hErG/Gto4WUptlblttzYeBuQL7qiXnjYLO8Xca8aUGFWBYGNAXc6WjMvkwvG0DtJq50o3vNM=@lists.linux.dev
-X-Gm-Message-State: AB4q+uH+3br+1BUX1eVLjJby/ldsMG2pMVOAGIWl0D7HqZFiwqcYGMMZ
-	X7panWiv+QjgIop+fhWgPwdWs5IG8xC+iT2Foazl7bBjbhgPg0CdjxPizdTei+ZMWXtpZGPDWhp
-	ZgSYeC6WYFgk8jJyp9RtU824ueRnMXnh2oA==
-X-Gm-Gg: AZFdTZeXbxXqil0BAYmmnuBFbN9svfuCXFTc0CG+Od8sMO1t2vsLCCGJqiMX0S+2xwN
-	De1ntYHGlCjY/0lekvhIugV7pJzg042hU8sRQycceoCdFnXvkCMawh8RV9cl9vFGffMFB3jqdCu
-	LHWt0Zziqc2ivADbJ7Q3EqdB4QVp6Yu7Nemp90pF+QnrK2a+pgElxaLiHwUsWvlqQxwPzJc2skI
-	PC4arqWasSbQZTlCtpIa+DvFwyvzecvMGQ0HlaY9nUZEhWeJrUylK4FEuCAWNvsiyMPy88YKcoO
-	tW9Cu1qv/bz/bWj7DGAMZhcL8RuZ4I6ktjHIqNQINmGdVeFRwjkn4IvhlSBfd/Q8s0t3OY6rIN0
-	Hv8n6/WYUy+NnhJ7Gwdil0ifBviUSqENYd7iVDYPs0Z2x9PPQv19ARoU0ywZ5vd8wIslqxvij5h
-	17uvp0q3T9bS3alv9rgy2ddBYxFA==
-X-Received: by 2002:a05:6512:124a:b0:5c3:94a3:883c with SMTP id
- 2adb3069b0e04-5c51836048bmr1650657e87.4.1797253861539; Mon, 14 Dec 2026
- 05:11:01 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=cBoKMnaR
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=RUFTeaJzoFxrUMu5saEPN0PT+AQzQOrX9NEUfydfZaBjtPdxwnUlzJALCv7diXCU/pOI1hCazlBLoDlBL2WJ4T0k0PrB0BT71yX8Dhv8YA6Hxx9AY5dOqw/TxDUaFJrURmeUZzofBZaecGoPWdczazvTHG+X2iLSI2nvrYO6IyoZKM1qmpYWQCf5yXgWoPsGIKPkeUEu8xb/SA8UNqTYN1RYEaJYB7p+upqI35H1vpXWULJlWPlltJ2oOWLP6mRoIGHUFvYzjgwtRu9uESXsLGJgjShGeQP+vwrExZLNXheH5KYd+Qi84diGoc7Gmj5YIJC8VyMb7S2xkGyT9is2CQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=NiUizH41oR989+ASXpDTzecKrV+SlKREYwJCUsRK/kQ=;
+ b=k0smCFueBSxYnV19m/VIEI8qMSzbAc9/U2h3iPRFJH1ye8v0c4DWPCePqzW8qiog8Uk+NENTGd3KGwEr/6tbaHpdpPtFMWXOd3GyITyLrAOcnvWYpue1tFhoZ32P2XsKcI/z8LAtAfdmQSPGrgWNY6tiI8q1BXjIAb2Fg75D6meTc4fwDHRnsKpQpwr61Irjr1e8FGVuXMrcU75G7ycQ3Squu/QwLMHagaKchjV4z2hkrfiAYCprI2dRlUZulSBuYh2rXYPAwJCshHpxzDCUqTu8eXeFBu1hlVrh/C+bSWQNCFfMQZhBuHp+dspmL2DZ88/gi49RSpbnN9yAnKFn4A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=NiUizH41oR989+ASXpDTzecKrV+SlKREYwJCUsRK/kQ=;
+ b=cBoKMnaRwc/b0pLy7chkHfv+cdK8N4sHMwo96mkkObPaZXGIOUZI2RBGsg/4lDcPxn0583na8KOyvtHcrQ3kII+VCI5xSxDK7dvxFl3dMeSXbEX6yrLg/3NEUMRyj3WaaINDQYT68GcHQvUNXAsFAwnBoHtm72ASlOBgxDz+ET8jGzMpjXX0kjOwHHQUda6gH+hGqi00AmJNBx9dZvY16ff2cPH2nVar1+rqM/E8nhCBj77cixjDh78yhnlW3KLRq2/5sKDDsYeZ71Tl6MHSBTy2nAfqVgxE197tVEg+BRgHT8uQH/URAfIXe8dXNxBsMkNjsLHgM0L4oYt1bYUQ3Q==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+Received: from DB7PR04MB4474.eurprd04.prod.outlook.com (2603:10a6:5:3c::17) by
+ AS4PR04MB9481.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec 2026
+ 13:23:02 +0000
+Received: from DB7PR04MB4474.eurprd04.prod.outlook.com
+ ([fe80::c22a:1b5e:12e7:8b3e]) by DB7PR04MB4474.eurprd04.prod.outlook.com
+ ([fe80::c22a:1b5e:12e7:8b3e%4]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
+ 13:23:02 +0000
+From: Stefan Ghetu <stefan.ghetu@nxp.com>
+To: Shawn Guo <shawnguo@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Dong Aisheng <aisheng.dong@nxp.com>,
+	LnxRevLi@nxp.com,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Stefan Ghetu <stefan.ghetu@nxp.com>
+Subject: [PATCH] firmware: imx: scu: reset rx_size before sending a new RPC
+Date: Mon, 14 Dec 2026 15:22:51 +0200
+Message-ID: <20261214132251.2110038-1-stefan.ghetu@nxp.com>
+X-Mailer: git-send-email 2.53.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: AM6P193CA0008.EURP193.PROD.OUTLOOK.COM
+ (2603:10a6:209:8e::37) To DB7PR04MB4474.eurprd04.prod.outlook.com
+ (2603:10a6:5:3c::17)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -105,41 +100,98 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211151831.898287-1-festevam@gmail.com> <20261212084842.1569261-1-peng.fan@oss.nxp.com>
-In-Reply-To: <20261212084842.1569261-1-peng.fan@oss.nxp.com>
-From: Fabio Estevam <festevam@gmail.com>
-Date: Mon, 14 Dec 2026 10:10:50 -0300
-X-Gm-Features: Aa3M54qA2x0a4PkUjFjLr9u9cVgd_jRVSZkYSpoKZhxi4tSOKCmpGO6Buqq8Yyg
-Message-ID: <CAOMZO5Ae==w4TtAEfy97VfuH_p3=VXKO_sgrQCnzMzn1nO-0XQ@mail.gmail.com>
-Subject: Re: [PATCH] ARM: dts: imx6ul-var-som: Encode Micrel RMII clock select
- as <1>
-To: "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
-Cc: Frank.Li@nxp.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	devicetree@vger.kernel.org, imx@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, stefano.r@variscite.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-TrafficTypeDiagnostic: DB7PR04MB4474:EE_|AS4PR04MB9481:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 34cfcecc-0fb0-49fd-96de-b9245fefd9e8
+request-id: 5e95b9c6-14c9-4bc1-7802-08df59e560f3
+X-MS-Office365-Filtering-Correlation-Id: 5e95b9c6-14c9-4bc1-7802-08df59e560f3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|23010399003|366016|1800799024|376014|56012099006|11063799006|261009223027099003|6133799003|18002099003|261028144727099003|261102123227099003|261026140227099003|261021121427099003|261022105027099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	M0WdSn1k7T24j2ZmQcWalILG4/u4P70HMvzQtmKcSRtrivVqsLchvzqk+kKAuyC9yTN7WfYFeHv9TmWOQzeNxQxMiVxdCxfHGSaOVTZhnpX/VtuYIXtqPU9zTC9HGinnf+l3/D7QzspehCaE+OphWiMk9ErPyM58iSNesPglYi5KedBI6x/U2q185fVfMdxvCI/TJGak6vBGoua+E8s+us7U7cKfL92GBDRoLqdcCRkZQWlIe/FF1TxC9K36Z788Q6dfwOqvJDxriWBd6QpooSpomwza594g6xDoRW41865eQjkjNbmtdRk6zfWO8DT7xHTMqXCpxjBTy2kQhmzElCtz5kdeQWHhcqGbeMOIkcQ30EI6CPfbV1kNJIpnMZ/8s5l/PJiipnbbzCbSwPLJd5nHkpf9Pwrh8sNYxq0832OCcMDFlpgc4f2SFCRoniIS8epNlCJ7j5ffdHvBJvj3PXHBN+bzCqpoRa79X/ySeTyhWITYHjjWEX1kFLOQhgOO221lHLBCOjAbd7KWFDZDhWKbBBs0HX7b06HYtURaH/fCjLffa8+hq9oPX61udNqqXPXvaykVpsBgEu/S3A+mkjvrOxNHIdG2DZFyCWj565C2oKRymrFQqgN+t9j0osHitRKzkLZw2ByuO/PcVpjZSmtsuQQKBTS08WfzUg+FVw0=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(366016)(1800799024)(376014)(56012099006)(11063799006)(261009223027099003)(6133799003)(18002099003)(261028144727099003)(261102123227099003)(261026140227099003)(261021121427099003)(261022105027099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?eIHwWokTyXvcevWIfNiSv9dcONNoPdt4Bybk+c37B6p7zvyDjA2wPESFJy0p?=
+ =?us-ascii?Q?a5wydLX398ZZNCsSFyM7CmCvEKFBCD9OtGSKWqND6OYYBtSxfVwZUwVLfkDJ?=
+ =?us-ascii?Q?Eer64RB+4medeNTLJXyh1tsZet62a9VqHHT4UCQzYnf1K8OZpe6V0JzlE98q?=
+ =?us-ascii?Q?17dHHZnIJFVP99x16NstqhPszbTHEnbaUZXHZ+VBQUZTzeVYeaYgUV3T3QXx?=
+ =?us-ascii?Q?31DhdorITukcRhGOpR8ukC9/ypc4JU1b6/h/0Wxr/i+l+WJMpZbRVKr8I1qK?=
+ =?us-ascii?Q?xUZIQNq8M1sfRYMB7wjyd681uqSxuWsO1Ovh2llgKfx6knB8qSIo05ofz4ob?=
+ =?us-ascii?Q?uIB/LzSqb3PiC+bFT0aLwNgX1/BNDp98Qt+x09U2eGzc/AacyW+ovEhyCq4I?=
+ =?us-ascii?Q?imF45n3PZAvhuoViBvSC2qz3TqhjTdeTD5lzNxnbVW4Lf6yaYmRUyCCa7RGY?=
+ =?us-ascii?Q?7C+f+vFHSkTRGGUrMXiyF+O/8+LsJZWTeLeEkcCYVSDtZ5pOjv1xDzu8Ue1z?=
+ =?us-ascii?Q?jTXvyzV+/mDMRQUp623isL4+gpXB1lGn1IzSXBPxZQ7kkHR+Hpqx405YMdDQ?=
+ =?us-ascii?Q?Ttq5nyBxFPF/8KEDDAHxx+h3ITBMfXsvo2wYk4u2uT6lB/T76/BtCYA7chCD?=
+ =?us-ascii?Q?JiGf4eDYvlOHz6V944yL0dUi3kWN6Fr+enyL5pTCwbk1RNNW8cUN9GnB2Qj0?=
+ =?us-ascii?Q?iaKSWxYNnHjyKbjTTCWz6qDNbdSGqGDTxFOAKFy99jIdauyu/gmJvexOzQS2?=
+ =?us-ascii?Q?V5ZdiydHa5OtEUztpg8dSg7sMeyD2I3ZWTWL+aDawgTxPc4hWxD4KhsxaTGk?=
+ =?us-ascii?Q?19kaOpqNpedtT6tzmoKSfUMqkYjvftu9jyHeDo8VuiMiicfNwPx3fYrgldjD?=
+ =?us-ascii?Q?pQWxjkmkxlnNnlWs3Ox7QGXMhvtJzFFbItl8JobRewxbP/fNoRwEixan8hmE?=
+ =?us-ascii?Q?iZ8jhy8mMiJvY2QfbYB7xC0/hvDhSELm16mTKUx7k285uC3JFki/SCzXz9+s?=
+ =?us-ascii?Q?Hd4q3mHT2DWGLvQibHzKxV3396S/Qcmaa8Bo5K4PhFywS4wHCMxeAPQXRgGd?=
+ =?us-ascii?Q?gcZZPS+YSRC9v5TArd3n8NT2Sc+tSBDrpGD+R1cDcuIjy+itMPzk5tDu5pUt?=
+ =?us-ascii?Q?PrWMWYNSvo4HmCtQL872mKJ50daElHXmckAulWaNZ5nqIj/b7MLCSlbHJpXQ?=
+ =?us-ascii?Q?As0KxGmt9UDagrdJfQLCDBDAlWw6kjDb8DVZBtExuCHusRCK+WM5qDT0zI8X?=
+ =?us-ascii?Q?6chWOnQgUCiQn6Lik8WMwPyhktW5bcCSDr5/soP6gg+UoA+6mLfDyc+JDdHM?=
+ =?us-ascii?Q?PUX2/xg5V7Vs4xkZVhDHj+ct3Jin3hQfmMqVs3M017NWzrOIvUQTg0PN7qL/?=
+ =?us-ascii?Q?3aZTQzNTYUWsSFS/QdTX+iMBMKQFFg3MVJU0/S+YWXOE+hyyFvnNQXZtzfy1?=
+ =?us-ascii?Q?lnoqDxYF+OBQ3r74eWj9RFHOfmoGR8b3+KBB3eTpOWIm1lIJEjA9wgXgGkFX?=
+ =?us-ascii?Q?cdwTiZ1QRk8Jq9wvVLHQmBP7+8dK7+PMf3HgvEdJhRJ0o+rotLfpyWZ31wCt?=
+ =?us-ascii?Q?p5Qy/YcQMMAOY7VXSxqv1iMoHg6OUupWguLuuFgEy3ySOQ0BVYxxtvaXI5ff?=
+ =?us-ascii?Q?XGBtJyXn6xK155EfxCoOBSqxn359IdtPofsKwaM38RMHDnUKRfNdfdama4Ih?=
+ =?us-ascii?Q?1HwaXdNjttAcGpHKgkdqHLSxU24k7kxWoYPeLxsJfqk4JG8pgaaYuodl9Vyr?=
+ =?us-ascii?Q?ckFWyLgXXw=3D=3D?=
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5e95b9c6-14c9-4bc1-7802-08df59e560f3
+X-MS-Exchange-CrossTenant-AuthSource: DB7PR04MB4474.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 13:23:01.9806
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: BDfX8FmRV/TAdnAZccR+g0Jhu5hEJyYt9aUs4ND7NJYmV5gA2tYILxaCreUzbNufDujTrXt0/bEWwzz+xBVyOQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS4PR04MB9481
 
-Hi Peng,
+From: Dong Aisheng <aisheng.dong@nxp.com>
 
-On Sat, Dec 12, 2026 at 5:52=E2=80=AFAM Peng Fan (OSS) <peng.fan@oss.nxp.co=
-m> wrote:
+imx_scu_call_rpc() resets sc_ipc->count before each request, but not
+sc_ipc->rx_size. rx_size is only updated when the header word of the
+reply is received on RX channel 0, so until then it still holds the
+size of the previous reply.
 
-> Per the schematic [1] [2], this board is not using 25Mhz for phy XI/XO.
-> unless I checked wrong schematic, otherwise this property and the
-> rmii_ref_clk should be dropped. The XI is driven by SOC TX_CLK 125MHz.
->
-> Stefano may help confirm.
->
-> [1] https://variscite.com/wp-content/uploads/2019/07/Concerto-Board-Schem=
-atics-VAR-SOM-6UL.pdf
-> [2] https://variscite.com/wp-content/uploads/2017/12/VAR-6ULCustomboard-S=
-chematics.pdf
->
-> Same to enet2.
+In the non-fast IPC path the RX callback completes the request when
+rx_size != 0 and count == rx_size. With a stale rx_size, this check
+compares the words received so far for the new reply against the size
+of the previous one, instead of waiting for the new header.
 
-That's a valid point. RMII is driven by 50MHz, not 125 MHz, though.
+Reset rx_size together with count before sending the request, so the
+RX state starts clean for every RPC and the completion check only
+triggers once the header of the current reply has been seen.
 
-Stefano, please confirm.
+Fixes: edbee095fafb ("firmware: imx: add SCU firmware driver support")
+Signed-off-by: Dong Aisheng <aisheng.dong@nxp.com>
+Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+---
+ drivers/firmware/imx/imx-scu.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Thanks
+diff --git a/drivers/firmware/imx/imx-scu.c b/drivers/firmware/imx/imx-scu.c
+index 203aac4212529..37c5119461d53 100644
+--- a/drivers/firmware/imx/imx-scu.c
++++ b/drivers/firmware/imx/imx-scu.c
+@@ -230,6 +230,7 @@ int imx_scu_call_rpc(struct imx_sc_ipc *sc_ipc, void *msg, bool have_resp)
+ 		saved_func = ((struct imx_sc_rpc_msg *)msg)->func;
+ 	}
+ 	sc_ipc->count = 0;
++	sc_ipc->rx_size = 0;
+ 	ret = imx_scu_ipc_write(sc_ipc, msg);
+ 	if (ret < 0) {
+ 		dev_err(sc_ipc->dev, "RPC send msg failed: %d\n", ret);
+-- 
+2.53.0
+
