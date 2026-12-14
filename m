@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.29
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.64
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797268961;
-	b=D6zDVMbESnEbdt2ryqdg2RCLbjV4gQAaSTBFM3/obTeLfWR8MG49u8uUxrMf0At+cG2F
-	 WUiwSu6SZBGpUYg/cnhtpbix+NiKn0fi+MU6kg/D05qBK5Ti3x6eimCdwuWjNfbvHVn/n
-	 urJRWPvj16vJEoyCC0vRgHqaG7BXEcERlZdNOgACgF6s/aP3agRhFp4Zi7xHZedb+XCah
-	 QoHADiuCMYANAbFao2Wj8PkrDOFchA1SUlCP3jTqdhGMOzHov9VOhdu6yHUhQQJy6zlK8
-	 fvUhODg/xvlae2lqadncj4rDcoSLuKM1ysNv9A3W2zT7gBD3PUUg9s0w+WfudSY1wfg==
+	t=1797269544;
+	b=c80z/DSRhMErjg27z2NAz5ikYWukt/DFtF9j90sQ2HHXfPL2uUCEauLe28vedT02IUtb
+	 ykiWq1xiORo4VKEG+55YNTjp7sR94HurD8gsK60gj13OnIFV7meGP3uRkgIhjMoxYRPzQ
+	 2kPAV8GJOGkVRksoAYsu3HwWFLaxAHKnpSYuRjZT0AHCQS8J0or0+T7e2fy1l2A+THzuO
+	 x0VbgSECDlnyvXoLdHFGGsbUCUYoTvlsJuD8DGT2EhGqv2EprW3s2sw9MvyU62RAEwWq7
+	 zvZIawSljFSGJXwwF3WVW08Odfpax3HT92JZLOBJP433m9VKEGZg0C9FmeiyX7KCNEQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797268961;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797269544;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:Content-Type:Content-Disposition:
 	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
@@ -24,53 +24,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=V2ajU2Jy1tksco3JZYh2M9QHBhNVw3Z0IxdYZOxh1/s=;
-	b=gImjIzcXLuj0qy9l8K6q17aEhNlzn+F+XhdfqV5AjbJHXYjXeN1U43Q+Dr/yPtJtnbyf
-	 +ddzj88QY88IW1B+QCyY90QjH5LtKJs/4wyKQ+MbvyHaCmxnnBP6CQggdUiBaFXAW9PKg
-	 Cj2MI9YGfS+V1mKSHeAmmbWUd6LVyzqIwgdFl6WALOqQBH7RaXjNbquibpiBByh2G1W+u
-	 /q+7WMt43ScZpzPp0LhNIGTUWDen7COb40AtpLv3UsqBi+wyDPA2JdRQgdh1A7eo9i2ev
-	 t4IEuPHrf0DhOcC/BMo3WrPWPlHSutmnWTAywVTAVGosgzoix+uOQIMo60nitTdkhtg==
+	bh=S+Dr9LSzk+SDMkasitmoCd5ZfMPW1JgRjyyYw7vmEBE=;
+	b=hjBRT0gMhCiDkNncktfHbsluW8WeiejZmZc1tRz6XOzMOivl69n08XM5esL+Dl1ABnZK
+	 1IjHmYnuADi9SGsy9+DRE0xazA9pYswf8SEyXrN1So5e1O+ddLXJSe97uZrWxNoIkRlGl
+	 VMD6zcYfolLz57ffziIGX/bjtZoaPe3GvTEHhj6gt31w9IBLe66CmGyqE4YauKmqw3Ejj
+	 qKdrZafMa+xAWQe/xIcKBen0ri5CUQ2MTRcjdlGsv2CpWIMNgRfOAx2IjiQvH2hQXPBbC
+	 mIlqAy8Gmi5Lew4wfT5wKY/jOxppSxEYa7uh4jp4v+GGkxrqGez49p6i5kweGYqs3nA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.nxp.com;
 	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Ph+YArTC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.29
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010029.outbound.protection.outlook.com [52.101.84.29])
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=fHzlNj64;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.64
+Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010064.outbound.protection.outlook.com [52.101.69.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9ED5606A31D
-	for <imx@lists.linux.dev>; Mon, 14 Dec 2026 17:22:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9ED5606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EF31606A32C
+	for <imx@lists.linux.dev>; Mon, 14 Dec 2026 17:32:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EF31606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Ph+YArTC
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=fHzlNj64
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sHK9XifFp5AQmmXOR6ue7amwTscbn/QV4SeKoiWDoK1aOqQbX/WTKoQRmY2aM94bj5nNi/VJlxeyKlWSTPO2225pgKUXN/zksLPGD/n2+QCcvT//6KNYySbdJcFE/uy1FTobSWz2Atxww/1TJ+6fWIHqOPNKGq9BvT6wdy8jRHUvvCqZ5kghS+VkJDNnD4josmV+T+IM0mEHyarkku0vTimTqZWf8M5LFogwf6pR6JwCdDz4wtT4+wMOdo4ZSxQuUdhf7tQE4NLJYNxvHi7etKxmsKdzvay1ZDOXx+pdzYw5jP/RXRmi+P4nBiCAcsZo2ZHOT2mobN7NiRmj5FHUSA==
+ b=tpscYkLHMn4tUiKjOQG5i5oiPgZJQatBR8J6jeEi8SHpbvKrmh+r4wQ2f7xhdbZc51EI0l760bLiNhqPUgsMVjJB27RYL1VFCLPdpX9XkBqtLlq2YcLOkniIU5Q3pTRnePk6HprT4WhseEf1Jr3Wcg1WXN8tm7SKE2sy1vp5UniTPhKpZmKuu+id3+YPN7UWup0R8ypubQSi1uSrGIQ0DIxnfzUhLPh/5fQmNJcNNBDc1jH9lk+IVoynEl7Ts0ivhckT8TiKUEp0pjHM9lp3aKd6FlIbnkTOFBVIuafs9rVxISJN/Hl2sfX3L//F6XdIU1Njw3pj9mJToFMGaXgDkA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=V2ajU2Jy1tksco3JZYh2M9QHBhNVw3Z0IxdYZOxh1/s=;
- b=SLZiMrgHzqgU8gjlhdhrFwHRXI+qt7N7+aeTZ+gqdAlZ18euZWUswSuaFvAhhuAN6rmdXMgwEwcH1MriplCSgUxgevG0UcITTQge6N2uD0DRaaVjKELHgWuaKnYtb6EQ5et50Vpeocp97foP+ZJkWpBb+FnZR70CvD4hW90gkklh7IJ5sJDX2XfaD2U8ctUD9L2Tzo3x5s2CkonSjVSpWI506RfwlY+S163SKjtSQ9GmNb0OqCCZ4nOj8vxjj4zc5HU7LpX+A/ibfhrCcJLDNr8bbkeHKl015/So5rZz2FpWktfrN4TQr5qPBDXUMm7xxHftpLpJXsAQafto+lDrNg==
+ bh=S+Dr9LSzk+SDMkasitmoCd5ZfMPW1JgRjyyYw7vmEBE=;
+ b=x0+4ELcaO2ZiRytsR/7xCtjlvs90hnlYzjsUbpLvT8CQGfBLyYCbIjyo/8VeJx/1IxUPFfgynjErhijpE5eJwAaiC2gVG0M2DFT3cpR4kk1XmecpkpKCKXmwFt+d6OQ2jMJpBiy6cFx0ji6B9snbAoAmERr8Qc9D+8B38DP/o0oeCIsebvLBnybZbyyQ6v8iapwk9VynjyztcPzcZiI2/0Rawl78wZC7z72Yij56LWulESnebA9NluZCnp+KGmikUNz7e0gijtpqhUkIw+ORaeAGDWH5r53fiBhEFSfsaTzaBGEIanOJrPWYdFcKaET/cm2Guo1NRxZoX9wnZjtfEQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=V2ajU2Jy1tksco3JZYh2M9QHBhNVw3Z0IxdYZOxh1/s=;
- b=Ph+YArTC8QDcEkChS++6k7L/GKHHoz4MEQENAdk2335DngIAR6kg7lEvvBkpRVJSKTn9obHtd+PqpNAZLlM9yg3jq6MuferJwr5sAiF17SawlWC3mIMQY2QN9z20j5gxpe/044SFcgZpAJIXjlUoPB7l15aD3Ql6uYj8JBreNUy83kDV/QKCSPbktTfsZjUD5PgZa6/m9tSzABTxL9SSFypmHzIi/S4ndGQJl9eBQBy9quLCZTCHBKPKKToOEm7duDalq+6JmQU4pznsVHI04pp/mTyg8lQ8/2PiRfK2zdt5XmeuhDHkHUNHWrG5soGYsxK2iZTW23eM4Qeucby0NQ==
+ bh=S+Dr9LSzk+SDMkasitmoCd5ZfMPW1JgRjyyYw7vmEBE=;
+ b=fHzlNj64ZMaDm7mZQSXOdrRf/s0INim4izGqTwP7DcRJB0dMHkMxXeNAtBeXH8iORM1av6S9qKjvE8tCdLUSKYp6m+fFE1RSw63BWoPeJcVYSIQCZIUkqjUP60ZXQoeCSWqeR6da+K+Bcs47xKm3cTy9KdIW2JxJoBxgcMccnGfNna3+JNd3OtFwP7s88CEfYS7zfc88HLxhgqv7urOZpqKj+uGrwaAmXW6is/x//rGSqXw1vUuuNaUImb+sPPf73yxxQhaahaRifP8ofrU33b04ljhid2E5uxhWXN5zuVSFAS/HFNpFT1q1WpdGJ09RhN6XCdNsXdOW/85S99OrBQ==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by GV2PR04MB11215.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
- 2026 17:22:37 +0000
+ by PA1PR04MB10796.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
+ 2026 17:32:18 +0000
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 17:22:37 +0000
-Date: Mon, 14 Dec 2026 11:22:26 -0600
+ 17:32:16 +0000
+Date: Mon, 14 Dec 2026 11:32:07 -0600
 From: Frank Li <Frank.li@oss.nxp.com>
 To: Tomas Paukrt <tomaspaukrt@email.cz>
 Cc: Herbert Xu <herbert@gondor.apana.org.au>,
@@ -82,16 +82,16 @@ Cc: Herbert Xu <herbert@gondor.apana.org.au>,
 	Leonard Crestez <cdleonard@gmail.com>, linux-crypto@vger.kernel.org,
 	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/6] crypto: mxs-dcp - Register only the hashes with a
- software fallback
-Message-ID: <ayAl0mU5_w33OucS@SMW015318>
+Subject: Re: [PATCH 3/6] crypto: mxs-dcp - Do not map the bounce buffers for
+ each transfer
+Message-ID: <ayAoFx4kz1K4yl2v@SMW015318>
 References: <20261213231310.397182-1-tomaspaukrt@email.cz>
- <20261213231310.397182-3-tomaspaukrt@email.cz>
+ <20261213231310.397182-4-tomaspaukrt@email.cz>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261213231310.397182-3-tomaspaukrt@email.cz>
-X-ClientProxiedBy: BY3PR05CA0051.namprd05.prod.outlook.com
- (2603:10b6:a03:39b::26) To MI3PR04MB12438.eurprd04.prod.outlook.com
+In-Reply-To: <20261213231310.397182-4-tomaspaukrt@email.cz>
+X-ClientProxiedBy: SJ0PR03CA0166.namprd03.prod.outlook.com
+ (2603:10b6:a03:338::21) To MI3PR04MB12438.eurprd04.prod.outlook.com
  (2603:10a6:290:76::14)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
@@ -102,101 +102,382 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|GV2PR04MB11215:EE_
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PA1PR04MB10796:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 0d557733-83e2-48be-97a7-bf39e5025616
-request-id: 35943d44-cfbf-4d35-7a69-08df5a06d94f
-X-MS-Office365-Filtering-Correlation-Id: 35943d44-cfbf-4d35-7a69-08df5a06d94f
+client-request-id: 3b3a331b-edbf-4a26-a848-6d2f2b475707
+request-id: f557cde7-8aa2-4f51-ff41-08df5a0832a3
+X-MS-Office365-Filtering-Correlation-Id: f557cde7-8aa2-4f51-ff41-08df5a0832a3
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|19092799006|7416014|366016|23010399003|1800799024|11063799006|56012099006|4143699003|261009223027099003|18002099003|22082099003|261026140227099003|261028144727099003|261026121527099003|261102123227099003|261022105027099003|261021121427099003|10067099003;
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|19092799006|22082099003|18002099003|10067099003|261009223027099003|261102123227099003|261026135527099003|261026140227099003|261021123027099003|261021135927099003|261021130227099003|261022075727099003|261022113327099003|261022115727099003|261022105027099003|261026121527099003|261028144727099003|261021133027099003|261021121427099003|261026130827099003|6133799003|11063799006|4143699003|56012099006|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	oEj4d16uHBl5FltS+LxlFlci27rzQoHcu7EeBxm1Qt150SDlGlvrOG0HUkAgVeuI5ibwWRBpOA/oPL5/S219dMtq6kGhHNmXCKciEZnFUCDSL7PhDpud89A5FHvRBUyEO/8OPADoK23G0c0nQNXt5nK11S2Ix90oIISbcqztHSIvF0xAIPjbKFXl48O7w2qeX/v2o9uBZrSIUruMWeAkp0qV1JGqx+Qn9HpA7uccKt5PauHyJ87wHGxpv0cJO8JcE7WHvZNbfS4sFBA6WSfyWscbOcV3FHP7mmyz97+RA3jelFGVPYzAg/fg6vWJIJwvujN5PKoMjb/0xAwEpwScSgAOt9hstiDdUADmXF4QDxZ1tcrq97tIFAz7MTUaR8XznqXkb5vFhwfjMd692BdMJaJIJJBJ1kfdnudGxrjViEs9jcqjgRzXgYOyFiSwKehUB5hr3a3/jZ7mxZT4652OC/TRe1AMHAA64VkpJURYonvs15wfQ2jRCxwhk+C2Dplll5wnBvosfZv1HjASwJtcztA1335yfcK/fXFTsA/laRfFrQQA2GMlB0J6QDYtPF4bgyiv6dlGpU4detkEkVc2RGgepeugmYop4AS01e6nrQ821m5Ej1Jr6E2+1FfWlCHXkOQ6FPh+0qsIxwPx/swFV4bG/HkmwmQcxP8XQA+CLIA=
+	1q1b7pRz14rKfLbPATQD7Vzi9w25k/dlud4w4hngupIEQZBwpkkpzChSPsxb4KyY+dRn/3l5XZU97DiwTy22Sx5cwosEjI3DXO6SiIwcvcrs65+pONW4ZI1Z6JjNuPZVfZCjvVkTZtf2pKvgrv497BPfEer7GWxTKIntGz45FlYXDyB9sEKwjRmG7STi2tsC8zwYBlYTLdsuzxrExehb5K0sYnvTVIZB8YDuNk6BWfKSXU4NUWJ32kAHDq0kgi/NIKsFMx6uG5DmMh9CuNnjdd3iaTn0F2glct5DQP3ymCN2zDtWxoTBuD9hlC5CVs/3do2SNeeKcwIWZHp2/RIb/ThzvpPUg4ipLmaw8E7huxOATQmRjWuZNgEdre79KHZ4g1nu9Ld5afoYhTwlE2u3wMckbDHS1zxrPLHsFd1Aw/jpd+nZ6G2w+MFgHZmVtBe/+3j+1pwxTvBv7bhcwQXDYBBsBUe6sQA8guYJnvTlFZCP+K2wqP1VHD+UjZYSmEg+F5klh/2RQvR1xrGojSwlL3xrqi0Gy/h7xWGkqjp+K6BgATX/11KcWjd2vVH0AHTIRZn0PAbTGnmCRl2opS1xAvM2UZDezzBzF6VKZqNqE/gUMgOfxBxQgXaPtRNTCJWVlgcj3sYEbebq52s1FVEczJyFU+FtXGM9vVE6IMIsiI8=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(19092799006)(7416014)(366016)(23010399003)(1800799024)(11063799006)(56012099006)(4143699003)(261009223027099003)(18002099003)(22082099003)(261026140227099003)(261028144727099003)(261026121527099003)(261102123227099003)(261022105027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(19092799006)(22082099003)(18002099003)(10067099003)(261009223027099003)(261102123227099003)(261026135527099003)(261026140227099003)(261021123027099003)(261021135927099003)(261021130227099003)(261022075727099003)(261022113327099003)(261022115727099003)(261022105027099003)(261026121527099003)(261028144727099003)(261021133027099003)(261021121427099003)(261026130827099003)(6133799003)(11063799006)(4143699003)(56012099006)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?1sXoAGVctWTKUsEqiwD7qZJvKzu6fgkkTwNg6KRGufMji9z09BoXcgIaZJbl?=
- =?us-ascii?Q?3sw6EmVSQH5aLqVRW5nL7rc0sgyVsJ1ce04vpXmAcx8yL3O3Cq8RAjtBZb28?=
- =?us-ascii?Q?n/zLAPJ0BG/cRfDXCKR0hLT/xOOw2MJwjSqAjop8dqSo3+Awqr8oVPboK2NR?=
- =?us-ascii?Q?UH8bYq4h44DLZj3hzWb4GiE6+zozMeNDzxkO4RtVkijFB/K7Xz5kBRcLNMXY?=
- =?us-ascii?Q?mt02NYIL8PZc1L1xm2kevlusDEWZ8aXh8qi24LmYOqtvOaSEn8Gmw4bVwLVn?=
- =?us-ascii?Q?OJt11ztgsdkBlw1MbLiiSFMeyDreemIzFI821eDdp80tuUJYGvf5A6vLtJVe?=
- =?us-ascii?Q?VV8B8zsCKOMs8chiJJJxbFWOs92Tv3xyHSRSsH7xVRfawShuA/WKN9If4JvW?=
- =?us-ascii?Q?FDjJZd+1V+fZcTTKEJ35DpaI2DKoPGPbL2YtrbI/xD6HgP4zp36NjKosmylR?=
- =?us-ascii?Q?wmQa9gVZbFHt/1Ibu1yJ80MAp2UFu//mVVD4l2QsdtlgR9KPruK4cvmOLV1u?=
- =?us-ascii?Q?MhH1ZFT3kS1Gf3xeJa+POwLa3DrhKL0CWXxDpMhxFPN9lN27dSzItBOXnAX9?=
- =?us-ascii?Q?PZuvkTzJzyseE/l9EQD7T8gDXmISK1RDpimkka1amzLIcOJ8Pm8K2oKvnoQq?=
- =?us-ascii?Q?MNByR5lkIcTQ3n5kT5Mvv53WZ5ycgKa60ZPXfV1Y6ILLutdTAxyL44uXKK4n?=
- =?us-ascii?Q?BA59USXkabLlANJf+QkYaUtUoJhBwgR8Z3VN1kz9RajQ3kON7foE9CAUS0UC?=
- =?us-ascii?Q?qvSBvZ0dpJLsY1m9QHRYzh24/zTJpW+luqUNHhKCfkPowyybiZFZMQXh4Pvz?=
- =?us-ascii?Q?+e8mfzhjZOJ0iuMBo0dXZDdEs8US/e7tlDIoykGpBfZgIIeTSz7Oe7rLn4LF?=
- =?us-ascii?Q?WmwTPADxiVeJxO+m/F1NAJsM2HLgsSjRbam7ruxXaX8K6vfmXFoj1aUQCYtM?=
- =?us-ascii?Q?ttW/iB6M+3Amy6PQOlXYClXXVQYPxTCewQfPvjJUJhwSGaf/dYw47a0ng49g?=
- =?us-ascii?Q?HItwe9Wq/DXTd5kbkawPu0jQ5lQFXBNV6fsirqnL23CeowEUZ0OBRAsrf1PE?=
- =?us-ascii?Q?9PcPZhbsfm3z6O98UW1hOvq5s/gTMCy3Z7j6hT1NaDXicjAii3yGaygJMidC?=
- =?us-ascii?Q?ipa+YKV6UF76J0SWXR2ozdkg6AHiLIJXjPYsAf+ltaPM3FJ6gRnp5TOUa8sI?=
- =?us-ascii?Q?7Nb9DhXzOSTsiW6cuC3ackOnuCNaMZhpuTNx6tgMYK0MEvrtjdeY8/Ad39ul?=
- =?us-ascii?Q?Hqq87sr0GkYDhDPzMdN+7rUyG92zAX4Iw3mQY2q+sGIweiTqM196NkVXhID0?=
- =?us-ascii?Q?kGGynJ4EuR7uFjmcXvucO7EuBoE/6AO+nYQeF6eaYEmJCCWoxcm5kbk0RCVv?=
- =?us-ascii?Q?32s6rXNxe6YY5KIiw/vMLWajYQDWt/3elq7igrspTUHbw8tJArXP4PPRnyys?=
- =?us-ascii?Q?7Jk1PvJiF4Dtx31/r/m7vEQ2tQwjxcVS7uuJCzstzeAlxOQYjhLYeJhweEsn?=
- =?us-ascii?Q?dQWvbaH3so+3oR3dDK1qehmtJte+xhHtwJ4eMkN6H3+Xpij7doAB+QG0Gw+C?=
- =?us-ascii?Q?1a6pn/tJqT/JBIEKcNlqUFBtW9m11MkX7xgwslFTfPhfeca2K5F0QtdrfV8K?=
- =?us-ascii?Q?yGaTFOC88Ty9clHezwQAE3itmhoZ/LAhM+KK35MGrRFLfKAshF5OQA4qaq73?=
- =?us-ascii?Q?iAd3ebmQJ4CG6a1bsMHLFDky29ZOlIj3jN2qn8rzxfzMWHhGDeVCAfeMXCn/?=
- =?us-ascii?Q?3vZkPHUFaFJMvCXeZhivhfebrXOG4pXjqJ60nR5KgFgJcot9osGt?=
+	=?us-ascii?Q?fTFjRUtf96+Lwzl2BTECGpyJGqXjjzDDO1+eYbPCYGeX11yey2gcwHwsYLnV?=
+ =?us-ascii?Q?RsyF4HSDSCNQanlj4nO70YUMoABSiYDurcNtf12E2EMFNlJEDkvQDn+RTPpU?=
+ =?us-ascii?Q?hGvOSekDinR3m965P3JIUxljM8JhGfQX9eQ8byv67VLZZ8KqmuMwwt28P2HF?=
+ =?us-ascii?Q?yMrC+5rNtRfAsHMwL35XoKfgdmvsXEnOzkpAAxnlNYSWOcE2UqnDW9X2BQwy?=
+ =?us-ascii?Q?mPPVmFW0LVw7khfOgp06cD0cTygC/PgsbRwmIVUODQ5jvaq6SWQ4LLlfOehr?=
+ =?us-ascii?Q?dfPNsT41w77DuO875h2KMkzxTQHU61ZozYxbibBjp6tB3Mzep9/Jeq6gATON?=
+ =?us-ascii?Q?9yt+jOC+rU6ctRAKT+N6pOvF3oU0hwyrK9NDXw7+DSi2lue9uX26N9peksba?=
+ =?us-ascii?Q?Kp8Sua9C90J+pfTpMfQW7daUbA2KxLyIXVNh4qhk7vik90OOgvDqvwJxwJHq?=
+ =?us-ascii?Q?lpYxHMREAZDcBefwZvwIUIXEglOi9EWBA8OSO2w28WCaE60l6vsUqgfsheNT?=
+ =?us-ascii?Q?Wfeu7eODXiBu4lDtbAlnicLja3s47EEM6yJchyhu0qMLhfppkXxBBdEY7cVl?=
+ =?us-ascii?Q?8PqvaaP29NRSeu8c/KkczOJC/l/c6jGn2YdLyY2bZLOy+ThWzmqPhsLrt8qJ?=
+ =?us-ascii?Q?qAGG4QmRacnJcLja4bmfIhkZsftxUoZcCZH8Lf4L8KMSsEDOjK0PN/Qt6kUW?=
+ =?us-ascii?Q?EzVDEbBCgxYC0LJv4DVEdb7mSzodLlomO0/e2CUiMhD0bMP7kCekJanRJ3/l?=
+ =?us-ascii?Q?6rZBW6xNAWHVgyw/G2kmyUzyfeGQq5L5KR3UwtrpiaHAHohLnjxC3fTSPskh?=
+ =?us-ascii?Q?e/8rh0VBVN73NVfy86B9Vj8YNajoJ0BaMEvbvJW4x4+IQjUqCwCasbrg2AfU?=
+ =?us-ascii?Q?Geb9Q7aPlekgpShG+jg5OvG3+JJGLV1+T44HZlEZoLixrCwkbSXdxrjkP0V7?=
+ =?us-ascii?Q?lVA4xfts3VJJC3sS73UNT+dGg76B0wybKi+JaQkqdAIj2VGRBPkQVjsqHbHL?=
+ =?us-ascii?Q?wUkWsgMhri0l3DJ3EfBwsy/O9B9JzxQGqSXMVAUEox4IlJCCloBrUwagyaub?=
+ =?us-ascii?Q?/N9o0x6V8/lsJhxhRc/13/HNG99qPseT2K3QDkA5jOXzuZM2AUjja8YusndO?=
+ =?us-ascii?Q?4Y53JTVOGZ7sQYyuEAj3P4e6cnQ7RZl9xIFwxNiwcuCBr2UTWxhJiBngY+bP?=
+ =?us-ascii?Q?LOzTHDY6nurS20JMeoAIZuj2H51xMpAcUSmqpI3kEnB1Xes1W+Z/YCNCpAqb?=
+ =?us-ascii?Q?oaLUy8PNpred3mWdztX0TG55/ZzqWNxtSZZ0aHikHHlTu8QS3wYamLDJZk/3?=
+ =?us-ascii?Q?/o3b2QGJaUETVrOzzCO8sM+C8H/+LrCjv3sWI742ZVuxFd9tYE79fuV9WQwl?=
+ =?us-ascii?Q?UFtt31KLAAQ2jv1oo3oQn8vTqUFj1Vz4ubFp3YcHgiipCc7M5Z2nd1R3wZie?=
+ =?us-ascii?Q?HRNuqpXqnPR9er20XhPG9g3ydZ7ZsaCsf73xucNNifWyxA2E5Khv37DLyBPs?=
+ =?us-ascii?Q?riKdzp1Ui11OPYHQtEpw+DqZR9kUIBiBtkp/xUhmLWgnwfugGFUVTAlJ6L0b?=
+ =?us-ascii?Q?yKtOq1FZUI5XoiBNPS8Af70Q6siinDiFbNnOoH2Sl7GRXKv7vDQFIcYyGNll?=
+ =?us-ascii?Q?l/dfsDqOuVTzALeSLEp12QPql81sUTOpo1zHLSSvsuvcU6zRwopBVbzNx401?=
+ =?us-ascii?Q?aQyrowqrsQN21cK/cydGdMoCVOaGSkefmipAmivver84XupBkSYe4l6jxvnm?=
+ =?us-ascii?Q?l0oqxN1kEbl8V7nQyW6/Tdko6R/Q0G0kLZNcT9PL8ILm7OLdlger?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 35943d44-cfbf-4d35-7a69-08df5a06d94f
+X-MS-Exchange-CrossTenant-Network-Message-Id: f557cde7-8aa2-4f51-ff41-08df5a0832a3
 X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 17:22:37.4289
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 17:32:16.7125
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: wFtUiMEx3Q0YSSYRhWzZS4+/Re1hPlVW8PJYy550NVGKW/lvqPH+N1a3FQLrGyJp5c6Pj2rHgxKdlBG1ZD3uLEReNI0taG7HUOzDN8JQ2NQjDOW3XKfeXBlzl6HDvYsb
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR04MB11215
+X-MS-Exchange-CrossTenant-UserPrincipalName: WQ0mFzZ8TEKohayQ4QURQvGbyXfRGdXiTe62+7oGrbiGimnixUA7HN3Jej58XuXQZ182tpMjCXwzx5f9G6K8g/+555i9U0w16ZoJRCqS1gzz+cBJhKOx67Ye+hu7tBYc
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR04MB10796
 
-On Mon, Dec 14, 2026 at 12:11:28AM +0100, Tomas Paukrt wrote:
+On Mon, Dec 14, 2026 at 12:11:29AM +0100, Tomas Paukrt wrote:
 > [You don't often get email from tomaspaukrt@email.cz. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
 >
-> The core allocates a synchronous fallback with the same algorithm name
-> for every hash that is asynchronous or does not support requests with
-> virtual addresses. Without CRYPTO_SHA1, the allocation of a sha1-dcp
-> transform therefore fails with -ENOENT, and the same applies to
-> sha256-dcp without CRYPTO_SHA256.
+> The descriptor, the payload and the bounce buffers are mapped and
+> unmapped for each transfer, so the cache lines of the whole 4 KB bounce
+> buffers are cleaned or invalidated for every transfer, even if only a
+> single block is processed.
+
+Suppose have performance by this patch. Can you put some test data here?
+
+Frank
 >
-> Register a hash only if its software implementation is available. The
-> driver does not select it, so that a kernel can be built without SHA-1.
+> Allocate the descriptors, the payloads and the input buffers, which the
+> CPU mostly writes, as coherent memory. As reading uncached memory is
+> slow, allocate the output buffer of the AES channel once as non-coherent
+> memory, which is synchronized for the length of each transfer only, and
+> copy the digest from the coherent memory at once.
 >
-> Fixes: 04bfa4c7d511 ("crypto: hash - Add HASH_REQUEST_ON_STACK")
+> This also removes the error handling of the mappings and the manual
+> alignment of the coherent block.
+>
 > Signed-off-by: Tomas Paukrt <tomaspaukrt@email.cz>
 > ---
-
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-
->  drivers/crypto/mxs-dcp.c | 6 ++++++
->  1 file changed, 6 insertions(+)
+>  drivers/crypto/mxs-dcp.c | 136 +++++++++++++++------------------------
+>  1 file changed, 52 insertions(+), 84 deletions(-)
 >
 > diff --git a/drivers/crypto/mxs-dcp.c b/drivers/crypto/mxs-dcp.c
-> index eb6170b90deb..0034be2be359 100644
+> index 0034be2be359..25d3e5c1862d 100644
 > --- a/drivers/crypto/mxs-dcp.c
 > +++ b/drivers/crypto/mxs-dcp.c
-> @@ -1178,6 +1178,12 @@ static int mxs_dcp_probe(struct platform_device *pdev)
->         /* Register the various crypto algorithms. */
->         sdcp->caps = readl(sdcp->base + MXS_DCP_CAPABILITY1);
+> @@ -28,8 +28,6 @@
+>  #define DCP_BUF_SZ     PAGE_SIZE
+>  #define DCP_SHA_PAY_SZ  64
 >
-> +       /* The core needs a software fallback for each hash. */
-> +       if (!IS_REACHABLE(CONFIG_CRYPTO_SHA1))
-> +               sdcp->caps &= ~MXS_DCP_CAPABILITY1_SHA1;
-> +       if (!IS_REACHABLE(CONFIG_CRYPTO_SHA256))
-> +               sdcp->caps &= ~MXS_DCP_CAPABILITY1_SHA256;
+> -#define DCP_ALIGNMENT  64
+> -
+>  /*
+>   * Null hashes to align with hw behavior on imx6sl and ull
+>   * these are flipped for consistency with hw output
+> @@ -59,7 +57,6 @@ struct dcp_dma_desc {
+>  /* Coherent aligned block for bounce buffering. */
+>  struct dcp_coherent_block {
+>         uint8_t                 aes_in_buf[DCP_BUF_SZ];
+> -       uint8_t                 aes_out_buf[DCP_BUF_SZ];
+>         uint8_t                 sha_in_buf[DCP_BUF_SZ];
+>         uint8_t                 sha_out_buf[DCP_SHA_PAY_SZ];
+>
+> @@ -75,6 +72,9 @@ struct dcp {
+>         uint32_t                        caps;
+>
+>         struct dcp_coherent_block       *coh;
+> +       dma_addr_t                      coh_phys;
+> +       uint8_t                         *aes_out_buf;
+> +       dma_addr_t                      aes_out_phys;
+>
+>         struct completion               completion[DCP_MAX_CHANS];
+>         spinlock_t                      lock[DCP_MAX_CHANS];
+> @@ -173,20 +173,19 @@ static struct dcp *global_sdcp;
+>
+>  #define MXS_DCP_CONTROL1_KEY_SELECT_SHIFT      8
+>
+> +/* DMA address of a member of the coherent block. */
+> +static dma_addr_t dcp_phys(struct dcp *sdcp, void *p)
+> +{
+> +       return sdcp->coh_phys + ((uint8_t *)p - (uint8_t *)sdcp->coh);
+> +}
 > +
->         if (sdcp->caps & MXS_DCP_CAPABILITY1_AES128) {
->                 ret = crypto_register_skciphers(dcp_aes_algs,
->                                                 ARRAY_SIZE(dcp_aes_algs));
+>  static int mxs_dcp_start_dma(struct dcp_async_ctx *actx)
+>  {
+> -       int dma_err;
+>         struct dcp *sdcp = global_sdcp;
+>         const int chan = actx->chan;
+>         uint32_t stat;
+>         unsigned long ret;
+>         struct dcp_dma_desc *desc = &sdcp->coh->desc[actx->chan];
+> -       dma_addr_t desc_phys = dma_map_single(sdcp->dev, desc, sizeof(*desc),
+> -                                             DMA_TO_DEVICE);
+> -
+> -       dma_err = dma_mapping_error(sdcp->dev, desc_phys);
+> -       if (dma_err)
+> -               return dma_err;
+>
+>         reinit_completion(&sdcp->completion[chan]);
+>
+> @@ -194,7 +193,7 @@ static int mxs_dcp_start_dma(struct dcp_async_ctx *actx)
+>         writel(0xffffffff, sdcp->base + MXS_DCP_CH_N_STAT_CLR(chan));
+>
+>         /* Load the DMA descriptor. */
+> -       writel(desc_phys, sdcp->base + MXS_DCP_CH_N_CMDPTR(chan));
+> +       writel(dcp_phys(sdcp, desc), sdcp->base + MXS_DCP_CH_N_CMDPTR(chan));
+>
+>         /* Increment the semaphore to start the DMA transfer. */
+>         writel(1, sdcp->base + MXS_DCP_CH_N_SEMA(chan));
+> @@ -214,8 +213,6 @@ static int mxs_dcp_start_dma(struct dcp_async_ctx *actx)
+>                 return -EINVAL;
+>         }
+>
+> -       dma_unmap_single(sdcp->dev, desc_phys, sizeof(*desc), DMA_TO_DEVICE);
+> -
+>         return 0;
+>  }
+>
+> @@ -225,7 +222,7 @@ static int mxs_dcp_start_dma(struct dcp_async_ctx *actx)
+>  static int mxs_dcp_run_aes(struct dcp_async_ctx *actx,
+>                            struct skcipher_request *req, int init)
+>  {
+> -       dma_addr_t key_phys, src_phys, dst_phys;
+> +       dma_addr_t key_phys;
+>         struct dcp *sdcp = global_sdcp;
+>         struct dcp_dma_desc *desc = &sdcp->coh->desc[actx->chan];
+>         struct dcp_aes_req_ctx *rctx = skcipher_request_ctx(req);
+> @@ -233,31 +230,13 @@ static int mxs_dcp_run_aes(struct dcp_async_ctx *actx,
+>         int ret;
+>
+>         if (key_referenced)
+> -               key_phys = dma_map_single(sdcp->dev, sdcp->coh->aes_key + AES_KEYSIZE_128,
+> -                                         AES_KEYSIZE_128, DMA_TO_DEVICE);
+> +               key_phys = dcp_phys(sdcp, sdcp->coh->aes_key + AES_KEYSIZE_128);
+>         else
+> -               key_phys = dma_map_single(sdcp->dev, sdcp->coh->aes_key,
+> -                                         2 * AES_KEYSIZE_128, DMA_TO_DEVICE);
+> -       ret = dma_mapping_error(sdcp->dev, key_phys);
+> -       if (ret)
+> -               return ret;
+> -
+> -       src_phys = dma_map_single(sdcp->dev, sdcp->coh->aes_in_buf,
+> -                                 DCP_BUF_SZ, DMA_TO_DEVICE);
+> -       ret = dma_mapping_error(sdcp->dev, src_phys);
+> -       if (ret)
+> -               goto err_src;
+> -
+> -       dst_phys = dma_map_single(sdcp->dev, sdcp->coh->aes_out_buf,
+> -                                 DCP_BUF_SZ, DMA_FROM_DEVICE);
+> -       ret = dma_mapping_error(sdcp->dev, dst_phys);
+> -       if (ret)
+> -               goto err_dst;
+> +               key_phys = dcp_phys(sdcp, sdcp->coh->aes_key);
+>
+>         if (actx->fill % AES_BLOCK_SIZE) {
+>                 dev_err(sdcp->dev, "Invalid block size!\n");
+> -               ret = -EINVAL;
+> -               goto aes_done_run;
+> +               return -EINVAL;
+>         }
+>
+>         /* Fill in the DMA descriptor. */
+> @@ -288,25 +267,21 @@ static int mxs_dcp_run_aes(struct dcp_async_ctx *actx,
+>                 desc->control1 |= sdcp->coh->aes_key[0] << MXS_DCP_CONTROL1_KEY_SELECT_SHIFT;
+>
+>         desc->next_cmd_addr = 0;
+> -       desc->source = src_phys;
+> -       desc->destination = dst_phys;
+> +       desc->source = dcp_phys(sdcp, sdcp->coh->aes_in_buf);
+> +       desc->destination = sdcp->aes_out_phys;
+>         desc->size = actx->fill;
+>         desc->payload = key_phys;
+>         desc->status = 0;
+>
+> +       /* Only the used part of the output buffer is synchronized. */
+> +       dma_sync_single_for_device(sdcp->dev, sdcp->aes_out_phys, actx->fill,
+> +                                  DMA_FROM_DEVICE);
+> +
+>         ret = mxs_dcp_start_dma(actx);
+>
+> -aes_done_run:
+> -       dma_unmap_single(sdcp->dev, dst_phys, DCP_BUF_SZ, DMA_FROM_DEVICE);
+> -err_dst:
+> -       dma_unmap_single(sdcp->dev, src_phys, DCP_BUF_SZ, DMA_TO_DEVICE);
+> -err_src:
+> -       if (key_referenced)
+> -               dma_unmap_single(sdcp->dev, key_phys, AES_KEYSIZE_128,
+> -                                DMA_TO_DEVICE);
+> -       else
+> -               dma_unmap_single(sdcp->dev, key_phys, 2 * AES_KEYSIZE_128,
+> -                                DMA_TO_DEVICE);
+> +       dma_sync_single_for_cpu(sdcp->dev, sdcp->aes_out_phys, actx->fill,
+> +                               DMA_FROM_DEVICE);
+> +
+>         return ret;
+>  }
+>
+> @@ -324,7 +299,7 @@ static int mxs_dcp_aes_block_crypt(struct crypto_async_request *arq)
+>
+>         const int out_off = DCP_BUF_SZ;
+>         uint8_t *in_buf = sdcp->coh->aes_in_buf;
+> -       uint8_t *out_buf = sdcp->coh->aes_out_buf;
+> +       uint8_t *out_buf = sdcp->aes_out_buf;
+>
+>         uint32_t dst_off = 0;
+>         uint8_t *src_buf = NULL;
+> @@ -607,21 +582,12 @@ static int mxs_dcp_paes_init_tfm(struct crypto_skcipher *tfm)
+>  static int mxs_dcp_run_sha(struct ahash_request *req)
+>  {
+>         struct dcp *sdcp = global_sdcp;
+> -       int ret;
+>
+>         struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
+>         struct dcp_async_ctx *actx = crypto_ahash_ctx(tfm);
+>         struct dcp_sha_req_ctx *rctx = ahash_request_ctx(req);
+>         struct dcp_dma_desc *desc = &sdcp->coh->desc[actx->chan];
+>
+> -       dma_addr_t digest_phys = 0;
+> -       dma_addr_t buf_phys = dma_map_single(sdcp->dev, sdcp->coh->sha_in_buf,
+> -                                            DCP_BUF_SZ, DMA_TO_DEVICE);
+> -
+> -       ret = dma_mapping_error(sdcp->dev, buf_phys);
+> -       if (ret)
+> -               return ret;
+> -
+>         /* Fill in the DMA descriptor. */
+>         desc->control0 = MXS_DCP_CONTROL0_DECR_SEMAPHORE |
+>                     MXS_DCP_CONTROL0_INTERRUPT |
+> @@ -631,7 +597,7 @@ static int mxs_dcp_run_sha(struct ahash_request *req)
+>
+>         desc->control1 = actx->alg;
+>         desc->next_cmd_addr = 0;
+> -       desc->source = buf_phys;
+> +       desc->source = dcp_phys(sdcp, sdcp->coh->sha_in_buf);
+>         desc->destination = 0;
+>         desc->size = actx->fill;
+>         desc->payload = 0;
+> @@ -646,32 +612,16 @@ static int mxs_dcp_run_sha(struct ahash_request *req)
+>                         (actx->alg == MXS_DCP_CONTROL1_HASH_SELECT_SHA1) ?
+>                         sha1_null_hash : sha256_null_hash;
+>                 memcpy(sdcp->coh->sha_out_buf, sha_buf, halg->digestsize);
+> -               ret = 0;
+> -               goto done_run;
+> +               return 0;
+>         }
+>
+>         /* Set HASH_TERM bit for last transfer block. */
+>         if (rctx->fini) {
+> -               digest_phys = dma_map_single(sdcp->dev, sdcp->coh->sha_out_buf,
+> -                                            DCP_SHA_PAY_SZ, DMA_FROM_DEVICE);
+> -               ret = dma_mapping_error(sdcp->dev, digest_phys);
+> -               if (ret)
+> -                       goto done_run;
+> -
+>                 desc->control0 |= MXS_DCP_CONTROL0_HASH_TERM;
+> -               desc->payload = digest_phys;
+> +               desc->payload = dcp_phys(sdcp, sdcp->coh->sha_out_buf);
+>         }
+>
+> -       ret = mxs_dcp_start_dma(actx);
+> -
+> -       if (rctx->fini)
+> -               dma_unmap_single(sdcp->dev, digest_phys, DCP_SHA_PAY_SZ,
+> -                                DMA_FROM_DEVICE);
+> -
+> -done_run:
+> -       dma_unmap_single(sdcp->dev, buf_phys, DCP_BUF_SZ, DMA_TO_DEVICE);
+> -
+> -       return ret;
+> +       return mxs_dcp_start_dma(actx);
+>  }
+>
+>  static int dcp_sha_req_to_buf(struct crypto_async_request *arq)
+> @@ -685,7 +635,7 @@ static int dcp_sha_req_to_buf(struct crypto_async_request *arq)
+>         struct hash_alg_common *halg = crypto_hash_alg_common(tfm);
+>
+>         uint8_t *in_buf = sdcp->coh->sha_in_buf;
+> -       uint8_t *out_buf = sdcp->coh->sha_out_buf;
+> +       uint8_t digest[SHA256_DIGEST_SIZE];
+>
+>         struct scatterlist *src;
+>
+> @@ -739,8 +689,9 @@ static int dcp_sha_req_to_buf(struct crypto_async_request *arq)
+>                 actx->fill = 0;
+>
+>                 /* For some reason the result is flipped */
+> +               memcpy(digest, sdcp->coh->sha_out_buf, halg->digestsize);
+>                 for (i = 0; i < halg->digestsize; i++)
+> -                       req->result[i] = out_buf[halg->digestsize - i - 1];
+> +                       req->result[i] = digest[halg->digestsize - i - 1];
+>         }
+>
+>         return 0;
+> @@ -1066,6 +1017,15 @@ static irqreturn_t mxs_dcp_irq(int irq, void *context)
+>         return IRQ_HANDLED;
+>  }
+>
+> +static void mxs_dcp_free_out_buf(void *data)
+> +{
+> +       struct dcp *sdcp = data;
+> +
+> +       dma_free_noncoherent(sdcp->dev, DCP_BUF_SZ,
+> +                            sdcp->aes_out_buf, sdcp->aes_out_phys,
+> +                            DMA_FROM_DEVICE);
+> +}
+> +
+>  static int mxs_dcp_probe(struct platform_device *pdev)
+>  {
+>         struct device *dev = &pdev->dev;
+> @@ -1107,13 +1067,21 @@ static int mxs_dcp_probe(struct platform_device *pdev)
+>                 return ret;
+>
+>         /* Allocate coherent helper block. */
+> -       sdcp->coh = devm_kzalloc(dev, sizeof(*sdcp->coh) + DCP_ALIGNMENT,
+> -                                  GFP_KERNEL);
+> +       sdcp->coh = dmam_alloc_coherent(dev, sizeof(*sdcp->coh),
+> +                                       &sdcp->coh_phys, GFP_KERNEL);
+>         if (!sdcp->coh)
+>                 return -ENOMEM;
+>
+> -       /* Re-align the structure so it fits the DCP constraints. */
+> -       sdcp->coh = PTR_ALIGN(sdcp->coh, DCP_ALIGNMENT);
+> +       /* The output buffer is synchronized for each transfer. */
+> +       sdcp->aes_out_buf = dma_alloc_noncoherent(dev, DCP_BUF_SZ,
+> +                                                 &sdcp->aes_out_phys,
+> +                                                 DMA_FROM_DEVICE, GFP_KERNEL);
+> +       if (!sdcp->aes_out_buf)
+> +               return -ENOMEM;
+> +
+> +       ret = devm_add_action_or_reset(dev, mxs_dcp_free_out_buf, sdcp);
+> +       if (ret)
+> +               return ret;
+>
+>         /* DCP clock is optional, only used on some SOCs */
+>         sdcp->dcp_clk = devm_clk_get_optional_enabled(dev, "dcp");
 > --
 > 2.43.0
 >
