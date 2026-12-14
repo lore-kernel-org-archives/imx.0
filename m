@@ -1,104 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797234857;
-	b=tzeLWHN8AObRkb50mseiEkAVuabp7HfUxWlU2Qyi/OWr/e6v0lBPC7Ex6sOyZtaLhYBx
-	 N9p96ryEQOBv8HUO9W2ueA2Jv/u2eEuGT8XadzwM2iCYhmoziXNPmqIrpd1WoS7jlGdru
-	 KbPk7HJ3Ory7KWD6z2f1gNq+i+feSxLM6/9sB8POYNXIKvEirnD8F/q3q+OkX+ryZGgT0
-	 IcAR2ij1NqUaPD26p5ipxBgxl5cdu1tVd2Vzh2n3VKHHQgbG4nHlAmhyhteMl8m92w82j
-	 9+vp47k1EBEOOUIAGPZzEXwDQLBPd6FgXcsTXOkbXVrIUTAA5/KS+lIeneHb9QxOqag==
+	t=1797236980;
+	b=lIzkqnjMgWIVjhoWY1ausgs+bFEzg/t9wqDu0Wu8GiUNh0XGCAMrQQcu8NbK6ZiztACh
+	 mahD0XL3yAMQV5gKVshzj9W2gEY199kUS5j828IoO+WAjybk6WsF8z35q0/S7IfUBX/1W
+	 RZ7T02KAdvo/fXAfZK60KqPhyMJ8yFK3LGA6NKatsRd544aWRhAucOELJzglx5xUGH0Dq
+	 0SsJAAynBQpqM1T9bhtfWoaF06C7OPm8r3T6w2hAv3ShIMeyYf0JeID5MB0oPsNM1Dj6Z
+	 0qvKyXPXUki7I38Luqg3PlZZ3Isv3S6q7NVydPYYpdRb0NmQfHzQ0iRRFu9cmPcGvPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797234857;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:Message-ID:Subject:From:To:CC:Date:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
-	 MIME-Version:X-MTK;
-	bh=Qu6uj+oJ6tOS8A62cxv/lrXoYOx1TPOD1nhWjIKbXn8=;
-	b=gNssQiqLcm5QJzx6447g+Q4f5f2F48VCATZdfJIVUQXyZ2CC+Wh0eW/WAgy8Drl62+oW
-	 w6AuXhwSJjvMvcF2pj+qRCNAZ0XtnLd0svI0KsNXZI8IrhVuMaDSIMoGMWmTAgwC5VIzJ
-	 z5ugIh+H7HQSq8JmvIvID2Z+bYHWcSj9I1/cApvCc6i03ub8WxjkFR5w3fie+xy5ijiNT
-	 Gvmg57U/YnfOwtjRIfp5zIPZ/2QB5YL4ZNiiA1sQShZIPLWJ+/Xwy68OWcpYkRoxTMhVr
-	 vNE4II7eAv9x7OE96FGflSQ7rWsbUyQ0OX8s0AAJG1fZRHbpxS7G2sQbf2MYIbnj80A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236980;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=Y8BtHnxrv5D/Ah4LIcb+heaurlx2zIwTnaWrWJYq+2U=;
+	b=PCmlEYbfS8NpCpSavrEPnnLI8qbMvWW2Fx+qp+sAmDD+bzH0F0CKDxblf4X62oZYWbHe
+	 0eoYJ0G+pbOUQ7CUwBKjATYPGrfZDkhugnQ5oiDu6dy33sF75VDwGFRoW6Zi6rCbGcDhA
+	 jl94UWO/eRx0m6eNduTj9+8Z7Hhdrn5RvIIXRYpWyG7zD/r2YHjGmjGlv1AOyBBN9p3fA
+	 0bmqX2h6HrAc4MDHCOYxdzmihWvYu+KlnLLJhKNGVhB7Vcdf9698NuUPlRgGTqDoYTuYF
+	 2J8yp/4GIgbqHG6xMaIAOJmYS8AKOZyZxiWKVR0Z8oGsvCIiLdbKY7s+d3Eb3Y4wEBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=J72wcS3n;
-	arc=none smtp.remote-ip=60.244.123.138
-Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=NvIQj72R;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35DA6606A327
-	for <imx@lists.linux.dev>; Mon, 14 Dec 2026 07:54:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35DA6606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42AE0606A696
+	for <imx@lists.linux.dev>; Mon, 14 Dec 2026 08:29:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42AE0606A696
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=J72wcS3n
-X-UUID: 8caf7912f79311f1b9cf3d4034dccee2-20261214
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:CC:To:From:Subject:Message-ID; bh=Qu6uj+oJ6tOS8A62cxv/lrXoYOx1TPOD1nhWjIKbXn8=;
-	b=J72wcS3nrtRKL/TsT3bamt1nSfmPIz11Qwn7Xj460Fc8yCoc5nq84dB0L3aT76aMyQFXZJuTC88w8ayxfkwcR9iDC8iyyycCBsdcO9PVXhV/i7abw972COGiYTNJ2HEGUlNbSPSyR79U6gNBhr5NfwgZp5wEtVFKe/3+qGbmJY0=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:baaeea23-8a18-4fad-bdb8-2540efec60e6,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:e8edc765-4590-48ff-b272-d50ba242e6dc,B
-	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|136|160|836|865|888|898,TC:-5,
-	Content:0|15|50|99,EDM:-3|-100,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil
-	,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:
-	0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 8caf7912f79311f1b9cf3d4034dccee2-20261214
-Received: from mtkmbs14n2.mediatek.inc [(172.21.101.76)] by mailgw01.mediatek.com
-	(envelope-from <peter.wang@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 2067134360; Mon, 14 Dec 2026 15:54:11 +0800
-Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
- mtkmbs13n2.mediatek.inc (172.21.101.108) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 14 Dec 2026 15:54:10 +0800
-Received: from [10.233.130.16] (10.233.130.16) by mtkmbs11n2.mediatek.inc
- (172.21.101.73) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Mon, 14 Dec 2026 15:54:10 +0800
-Message-ID: <f5d0a69c3487115851745eebce892dd7912e96b4.camel@mediatek.com>
-Subject: Re: [PATCH v13 07/15] ufs: dwc: Export common clock divider and
- link status helpers
-From: Peter Wang <peter.wang@mediatek.com>
-To: Larisa Grigore <larisa.grigore@oss.nxp.com>, Alim Akhtar
-	<alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, Bean Huo
-	<beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, "James E.J.
- Bottomley" <James.Bottomley@HansenPartnership.com>, "Martin K. Petersen"
-	<mkp@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, Asutosh Das
-	<quic_asutoshd@quicinc.com>, Can Guo <quic_cang@quicinc.com>, Pedro Sousa
-	<pedrom.sousa@synopsys.com>, Sai Krishna Potthuri
-	<sai.krishna.potthuri@amd.com>, Ajay Neeli <ajay.neeli@amd.com>, "Manivannan
- Sadhasivam" <mani@kernel.org>, Peter Griffin <peter.griffin@linaro.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>, Chaotian Jing
-	<chaotian.jing@mediatek.com>, Stanley Jhu <chu.stanley@gmail.com>, Yoshihiro
- Shimoda <yoshihiro.shimoda.uh@renesas.com>, Heiko Stuebner <heiko@sntech.de>,
-	Orson Zhai <orsonzhai@gmail.com>, Baolin Wang
-	<baolin.wang@linux.alibaba.com>, Chunyan Zhang <zhang.lyra@gmail.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
-	<angelogioacchino.delregno@collabora.com>, NXP S32 Linux Team <s32@nxp.com>,
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-CC: <linux-scsi@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<linux-arm-msm@vger.kernel.org>, <linux-samsung-soc@vger.kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
-	<linux-renesas-soc@vger.kernel.org>, <linux-rockchip@lists.infradead.org>,
-	<imx@lists.linux.dev>, <devicetree@vger.kernel.org>, <eballetb@redhat.com>,
-	"Frank Li" <Frank.Li@nxp.com>
-Date: Mon, 14 Dec 2026 15:54:10 +0800
-In-Reply-To: <20261211-b4-ufs-s32n7-v13-7-9c196a0a00a8@oss.nxp.com>
-References: <20261211-b4-ufs-s32n7-v13-0-9c196a0a00a8@oss.nxp.com>
-	 <20261211-b4-ufs-s32n7-v13-7-9c196a0a00a8@oss.nxp.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.52.3-0ubuntu1.1 
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=NvIQj72R
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70d389d97;
+	Mon, 14 Dec 2026 16:29:36 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Miquel Raynal <miquel.raynal@bootlin.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	linux-i3c@lists.infradead.org
+Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	imx@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] i3c: master: svc: initialize locks before requesting the IRQ
+Date: Mon, 14 Dec 2026 16:29:36 +0800
+Message-ID: <20261214082936.2497467-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -108,18 +57,68 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MTK: N
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa273abeb6703a1kunm4f4ec4db1902cf
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSk0eVkIdTUpISk5KSBlPT1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=NvIQj72R8dEAEQVFhNSF2kACdzKzxXRseb/ojMP9HzVHEe/Mwt/MaX8t8m7lShaC0WlRBFXqrtIfcDbTP2OOCUncT7B5w6rwmuWvl4LQ7f/k8K4SlaWzsINmWOAYoZS+RYaW8NarqH6KWXziJSmoQSbPFqXG3UXq7xR/H2V+iIY=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=Y8BtHnxrv5D/Ah4LIcb+heaurlx2zIwTnaWrWJYq+2U=;
+	h=date:mime-version:subject:message-id:from;
 
-On Fri, 2026-12-11 at 10:41 +0100, Larisa Grigore wrote:
-> Make ufshcd_dwc_program_clk_div() and ufshcd_dwc_link_is_up()
-> available to
-> DWC-based platform glue drivers. These helpers are needed by platform
-> drivers that must program the controller HCLK divider and verify link
-> state
-> during their vendor-specific initialization flows.
->=20
-> Signed-off-by: Larisa Grigore <larisa.grigore@oss.nxp.com>
-> Reviewed-by: Frank Li <Frank.Li@nxp.com>
-> ---
+svc_i3c_master_probe() requests the controller interrupt before it
+initializes master->xferqueue.lock and the IBI slot bookkeeping.  A
+leftover SLVSTART interrupt from the bootloader, or an IBI from a slave,
+delivered in that window reaches svc_i3c_master_ibi_isr(), which locks
+the zeroed xferqueue spinlock (the IBI bookkeeping is initialized later
+as well).
 
-Reviewed-by: Peter Wang <peter.wang@mediatek.com>
+Initialize the queue, locks and IBI slots before devm_request_irq().
+
+Fixes: dd3c52846d59 ("i3c: master: svc: Add Silvaco I3C master driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+Compile-tested on v7.3 (c03c1a14507d) with the default and W=1
+configurations: no new warnings.  The patch applies cleanly to
+v7.4-rc6 (292ac9b693fa).  Not runtime-tested: reaching the interrupt
+window needs a Silvaco I3C controller described in a device tree, which
+this x86 test environment does not have.
+
+ drivers/i3c/master/svc-i3c-master.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/i3c/master/svc-i3c-master.c b/drivers/i3c/master/svc-i3c-master.c
+index e700392f0801..659332bf7d39 100644
+--- a/drivers/i3c/master/svc-i3c-master.c
++++ b/drivers/i3c/master/svc-i3c-master.c
+@@ -2043,11 +2043,6 @@ static int svc_i3c_master_probe(struct platform_device *pdev)
+ 
+ 	mutex_init(&master->lock);
+ 
+-	ret = devm_request_irq(dev, master->irq, svc_i3c_master_irq_handler,
+-			       IRQF_NO_SUSPEND, "svc-i3c-irq", master);
+-	if (ret)
+-		goto err_disable_clks;
+-
+ 	master->free_slots = GENMASK(SVC_I3C_MAX_DEVS - 1, 0);
+ 
+ 	spin_lock_init(&master->xferqueue.lock);
+@@ -2063,6 +2058,11 @@ static int svc_i3c_master_probe(struct platform_device *pdev)
+ 		goto err_disable_clks;
+ 	}
+ 
++	ret = devm_request_irq(dev, master->irq, svc_i3c_master_irq_handler,
++			       IRQF_NO_SUSPEND, "svc-i3c-irq", master);
++	if (ret)
++		goto err_disable_clks;
++
+ 	platform_set_drvdata(pdev, master);
+ 
+ 	pm_runtime_set_autosuspend_delay(&pdev->dev, SVC_I3C_PM_TIMEOUT_MS);
+-- 
+2.43.0
+
