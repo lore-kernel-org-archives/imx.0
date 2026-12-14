@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.66
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.47
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797269884;
-	b=s0XYwb8TIxKO2RRFqgbcFJ9O3FQ7EwOE4iNpXhYI4J6hFn9oBHIauf+fzmoCGvmoD3zH
-	 vke7TpNLN7R11J1yaQpoQQEhDRKpRov381nuVAZcl3T6CbSpGOVXbvxAvvq3dvh6GpAzj
-	 g4/PMvWwJ6Mb2d8T/hpY6nIgU5XwPGVh7mIHmyx2zg8GzJy5tdiVaefrRxlamTlLBScop
-	 2roIwD+34l5ouqmDxj42QHi83v2IJY/qKS1TMa6ms9owvCgDVIs9N7la9n0Hg2sMQFK99
-	 POL0BD6RhDyR1b3uTy9GwxbeytJ0gYgLJ6gTKi0nYa8JXtycCqES1u94rBbZPeIKbIQ==
+	t=1797274550;
+	b=e3XonUrEe87E/P0dbK3YtOKICY+Zi0W7MXpf3i9HGrag+aHrz9PBAdPmNha0FB+ujLZy
+	 TSUYABJ1N72Md0hopR8yKVGYXMpA6EfmyVLwxvooWsC/q4zsDA4hzoJ2oTpCjQ4yGExub
+	 p+4PF2Y2GJHW/xji9suz6JjC7B2YizgqWrJyMB8s4UG1mfFmdHIcnUawlk1Ib5em9A79d
+	 xRWGIepOD4MkTCIx/77h9b77rb1LnY0kVmVTMARzyJcTwy00MM6QWlbgnMUBkzh8cGz+6
+	 YJwHUtMTQSx3ucl250K1dHtMGB0Tm0BTifB9QcqW40oZYlls3xwJuFpTEa4PavXB/zQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269884;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797274550;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:Content-Type:Content-Disposition:
 	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
@@ -24,74 +24,72 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=dWm0j2/WQLx08EJHEBMHeb7zoOpk1NT9t2YSZII72Io=;
-	b=iaeDSg5zonOXZLAvYLjILRQrFF8jVNaX3nrOUK3WwA5YlywPw4XYGph7bbBJn9g/beI+
-	 FRe2+b/c8bNoNmMunSfqZvFXq22iz+4mNMUx/kBWcq5dxpnYitg2FaYERhXHub017sD6d
-	 9lJndqUN16e25aBOcnTKDj+pKKcyofCukn6neNhv7ads40hcyXjNIKd/7q5DiOcpzHhjA
-	 MGrocJ49zZwy36eXAEvCAvu2kk5msAIGk6+mGKlM+Y3UcbpVp65rNAZV4nGBXn8FXRXSG
-	 wCJIChaurw0Sy0yeERwjiWucuXBtr9MrofrzIXTOKBhp92ea6i0UkWuF9l6Oau7Tn6Q==
+	bh=+FxoQY8qSjtXUhvvEnppAjYG29ints4G1ddqArW2cEA=;
+	b=sZa2AgV8+yrQfj9UHnZ2dDCOR7LxBdftXNg37uODgZgznBSWb/NL2tPBcLr3DXX4TOQ9
+	 JcQQUEE0TCTx+m59IRpL8FyhyEbM4DpQIljBLDN0b5s6xOW3g5TiX57cDQ/O83IlKcudV
+	 DgHhNSFphOW5UF4Fbya/706Ktg459+g8+1umvCtr0Q//kxD67RP3dhmG91GTFZFhuGOaI
+	 VKRmK5K3Ddf+M+AWrkFyiOmUQfILI0f60nHAC9hAzQH13AsGwELsSKgTPa+LDdkvpQuN1
+	 l4jiF9Y9RbL0wddHOP/ZNnC65JaCZ5A/9Qy/13e2ZPoSIw81M1dCoU22x4GHSJ4iB3g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.nxp.com;
 	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=C3ClgDK+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.66
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013066.outbound.protection.outlook.com [52.101.72.66])
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=gHXkxFam;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.47
+Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011047.outbound.protection.outlook.com [40.107.130.47])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98C8B606A327
-	for <imx@lists.linux.dev>; Mon, 14 Dec 2026 17:38:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98C8B606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3517F606A31F
+	for <imx@lists.linux.dev>; Mon, 14 Dec 2026 18:55:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3517F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=C3ClgDK+
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=gHXkxFam
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=phWRa4QyLG/Xwx/dzteXWmDEQpe7KR4JwHeEOpL7kY3vTRbXlG5NLi+3gaQJv5SkCQ/9/ryil8yPFd5JqiLcxdvFsvESPXmg75Wb2Fxxiw97JCMCTBt4qICGXEX13w0tHofcgHWL2yv+ntvoZbDsj87yGql02gwfEx1LPekvVveq2FmE5Rcl56JiAQTzo5D4TVuAKZo8arBcpI30JVQqUhUfjav2xIaSt7Jx71ZDmSPAPxbH2mp/mMZ8II3d3WsHbSdfJMGHS3DQlMMNtxXSfKl8Lhz6IIWWh1yS2K2fLHnBmBZPDw4ztFASlOhnLETsecjOalqJTMEK0+RaYZzUeA==
+ b=L7bXw33q+zJMf65JtOTftggwJkv4k++u+ogZj6T9DY2ccezkIxQlAFDyyiPhzfK9u+SnBZYdbjPylBBBodi9qBi6YG4h9VSheNBvX1o6pALKB4WVUnoScp9I6DVZ0N8XD7cZot+WcAUbP2jYZFzdeu9PwhoWFMiJnLw2+yveY65uTKHHgXHyF/rKYESzV/X20hczwOBbpwyoXeuW8Tfb8OJEi5Z4gedr0sgfwxmZdKfKdcpIYYQS/hBdB41Mm+4JuEIqfuicO3aPL0jYobml4vuT46GjXnPvNy2x5EHb04YSOvNLo8oLya/h2sk5Q6enWFUHM35UnGeJWk3UytSR1Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=dWm0j2/WQLx08EJHEBMHeb7zoOpk1NT9t2YSZII72Io=;
- b=vMCFa0Hm9CtHzVFXdmvsojQYkE+turkw96y6UY8+sTkCyNkqQDCSfuj27ad5d1AP8Pyq0Ox17zlzF71/IpzvkOPPRgGNcLjksd7ulvxaB1NjVVQkpPis9kz2qfhPHmdV//tM4ZXOEqZO/aXva7uSueQecSR0Danaa2G/ihhc4n7IN0r22vq8vDAWlVBbDO45m4gcVtPbHK3fQFXI0gxkpXEXka1ZIYc2jtyImm7+WrChrDdu80bm8wHy9fnbc9sA6jvKSOZtMQFCgsiR8fDt8iorwPPUDHt23quq9NCkXFarQNLJzXoVNP3M4ukk0+0UFfp4twMXTDxkMSJMrncK9g==
+ bh=+FxoQY8qSjtXUhvvEnppAjYG29ints4G1ddqArW2cEA=;
+ b=hbk2R+LoT1r/cMyb6GxWaV+KaKQRRp0yFphnEVVZgfQfUaZguCRqV2uZXqigZNJoBjFlL6nILbfamf3nA2r2MxmpwajWabbAwtfIV/Vqi58l0l5X1aHkJBRr8ZgzhH+Ixzj2lbFa+h90wg1L49Yua5M7RM67Td/86VpgIfNiqtEh3j1Z2ydEJiFgGGgXhJmkLcHwdZHId/qYU7Xw9woDd3AwQnZs5AHqmBUVOuwpD50hHb3qSw/m3HCyV+/QyiOmpJchqm3TlUf0pBIa0ympfYuZVx0mBDoYRwWENM99Mf9CdYFITGSKiMxJ9q0K5kvAul7CUpgcAFPdIbdK5fKL/g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=dWm0j2/WQLx08EJHEBMHeb7zoOpk1NT9t2YSZII72Io=;
- b=C3ClgDK+W0OGxG7MguJTzarkApvhPB6/n+wmVuzGH9VfJCmQX37r8rut2eqJuF1X5mWJ/qxmcKW6O0FD5vpPpMe9/PP8NqreKxZCFt0Fq1kxhPCPGESMtALwaLrz1TqoCaQGQSgSCj4rEm+Zn6M/MuWhCnSzOZNlR1bNw6biflqAn/q38R9ICn7a3OWXfFHkZ4HNjyV3okaifF3aIZKz9045CDKnmfTk9B882m8V4oFIgMmRByMtv9ahfKE5rqkebiDd3G2zHiAb9/KSNxuL41il/YLh5rw6t9o7c/KLCUHs4kuaBh9J4bfBKXcm7SeXUlraMb0jibSgF7A0zIxLqg==
+ bh=+FxoQY8qSjtXUhvvEnppAjYG29ints4G1ddqArW2cEA=;
+ b=gHXkxFamV2jqIG6+/Od4rth1i7tzyBcfr5tbEomsUXVQU4umrD5PWSmoVm9IkDEFlL3NW8ldWuO9MVW27jZaL/yX7z+6x8o3X1FsfXfwEbMYWZ9EQHZ5sfomd1bi0fue8ozimir/uQleOSDPDJuiQJnoO6X8V9A+qVHJyCvPnMxvWwrSIHhgXG+qIlIbpEwTw16ThvC9I9atyawbScKr+Kv7B7YW52pkL2/D5hkWYN0La9NrfRp09kqDiIRsTs378au2zpkw3rebUZSj5Z6+nW6tpwiCHFLKNw/t4YMajF55wdMxIM4K9tx59aMbzr6aH2hmFKkpLyFjCmHVvbeBgg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by OSKPR04MB11317.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
- 2026 17:37:27 +0000
+ by VI0PR04MB12153.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
+ 2026 18:55:47 +0000
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 17:37:27 +0000
-Date: Mon, 14 Dec 2026 11:37:17 -0600
+ 18:55:46 +0000
+Date: Mon, 14 Dec 2026 12:55:39 -0600
 From: Frank Li <Frank.li@oss.nxp.com>
-To: Tomas Paukrt <tomaspaukrt@email.cz>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
+To: Yi Lu <cod2643377464@163.com>
+Cc: Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
+	Yi Lu <amatri@whu.edu.cn>, Jing Chen <chenjing@whu.edu.cn>,
+	Cong Wu <cnacwu@whu.edu.cn>,
+	Ruichao Liang <ruichao.liang@ntu.edu.sg>,
 	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
 	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, Radu Solea <radu.solea@nxp.com>,
-	Franck LENORMAND <franck.lenormand@nxp.com>,
-	Leonard Crestez <cdleonard@gmail.com>, linux-crypto@vger.kernel.org,
+	Fabio Estevam <festevam@gmail.com>, linux-pwm@vger.kernel.org,
 	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 4/6] crypto: mxs-dcp - Process AES requests without a
- kernel thread
-Message-ID: <ayApTbzJoreVfEJD@SMW015318>
-References: <20261213231310.397182-1-tomaspaukrt@email.cz>
- <20261213231310.397182-5-tomaspaukrt@email.cz>
+Subject: Re: [PATCH] pwm: mxs: Disable clock on invalid period divider
+Message-ID: <ayA7q2U2QdtEeEBR@SMW015318>
+References: <20261213074652.408-1-cod2643377464@163.com>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261213231310.397182-5-tomaspaukrt@email.cz>
-X-ClientProxiedBy: PH8P221CA0031.NAMP221.PROD.OUTLOOK.COM
- (2603:10b6:510:346::7) To MI3PR04MB12438.eurprd04.prod.outlook.com
+In-Reply-To: <20261213074652.408-1-cod2643377464@163.com>
+X-ClientProxiedBy: CPH1EPF00000547.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:388::645) To MI3PR04MB12438.eurprd04.prod.outlook.com
  (2603:10a6:290:76::14)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
@@ -102,125 +100,138 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|OSKPR04MB11317:EE_
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI0PR04MB12153:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 4d63f1d7-0bd9-4c3f-98e6-537bcb281ff4
-request-id: 2e2fc5f7-0246-42a5-7dde-08df5a08eb84
-X-MS-Office365-Filtering-Correlation-Id: 2e2fc5f7-0246-42a5-7dde-08df5a08eb84
+client-request-id: 7798885d-0107-4d00-b3f3-5624911f4f0d
+request-id: 63a86aa7-36c9-490a-56fd-08df5a13dcdb
+X-MS-Office365-Filtering-Correlation-Id: 63a86aa7-36c9-490a-56fd-08df5a13dcdb
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|7416014|376014|19092799006|23010399003|366016|56012099006|11063799006|4143699003|18002099003|22082099003|261021123027099003|261026121527099003|261021121427099003|261028144727099003|261022105027099003|261022075727099003|261026140227099003|261009223027099003|261102123227099003|10067099003;
+	BCL:0;ARA:13230040|19092799006|7416014|376014|1800799024|23010399003|366016|11063799006|56012099006|22082099003|18002099003|260925021911599003|260925022911599003|260925021311599003|261022075727099003|261021123027099003|261028144727099003|261102123227099003|261026140227099003|261009223027099003|261022105027099003|261021121427099003|261026121527099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	X5i2yRdShnhnMQ2OAYfaybdhNhAwS0ymAllUh80K+wjug+F2WSxw/Uh71UffteyOcLpZebKmeCqw5ROaEylKE7uzHyDz+Nrm8GZOWheyileCHYpEI5++WosjbOI66r+nvPs22E3LdKen4vX2ZaBY7ef3l6mkr9MiO1saqJPCXSD2lMqGHKEV/UoKcoIvSdluSZ1BIeyMf3w8GBebYubRqQD6XnlJjw6ZiwKC/Ku0h4Gby7wYjc/0mvwLzrcGU170Pb3w2vmKh8v8nQ5CLiB71Et4J43thd+w0v+G7CQuWLpxUq8jMd18/Z4i2DdZzrxF+JdDnp0/GswWdOf/VieKoaG9EITB0hsucCtoU5+wZeMFedaOkdwFgjdbrnQbBjy7t/A2xIbwpo+LlPY/q9odDOO1u3m1lY5PoSCEOxu42eRmqfjhuTw1Ae4xinFg1Iu0rYG8fMSkzDk6eVYjvaT5rILnmBJVmzEoMLEwaiL9hL5g6z/L0d+1LbiMQHCRFGcpejEH3OOEgo9yyC7dGqp7iHW6v7ZxeS8B57C+chSOzqjlQA9Q5fA69o5WWEhFqJReJ5ADrKY3WsKU6udIX9CYs2X4R0mLT1GhD1VmCvp1RRx+LNNSHQxdIcABHQd+5lBdr+izC+Wr3B4iVx+gAe7V+cbOrPuSzmvQHWMLar3ehCM=
+	HYzbjjh4ryB1zd3IuxpOGIbd8TDH6HOoOorkRrbJgVmJZ1ZV9MhUj+7lVi3bZbPCvy0/YHf9HRl/iexU4Fg6pkw+4iN9RymZDOuKN/8rpMiLkPMQIFly1CwN9YqHTebDy9JoeLlTXmug56c5LBbJmKci7MI2qDpBC6BMTonXZm864o9o/GfnjwVK0OYUjOhIWImwquOnT87q+p+j9yorB7P1HtlcvtFoVK4X0tPTlaDkblogxWVMmqUfu+kziNn/QAwka5PwvtYHcp0eShaaL2F5lp7RDeuqqFgUS3/l/nl5ERv8td5MeE6JW6R2H03ZdZw3kNTp1/rGr4pz9iEw9PHhZ7+JX8aAmpKLbFF0gwd1HEGEGzalkGMZSW2dB6zBfaWw5UUVSoIIAImhviDF4UWMowgi/Gm8VCp54ee9z8glWFBlCaBxUkZNAKnf2deYZvPDPIrjg22gHVF31JEKPYAldBXMuPxTxwcMK5ySvUeBsutOt0rtXXy2znWPm8T1NfYAkLSoBD9LMTMFTJqII43OlkklPPL+HGt4UAQcSx2UKwJXdShqd4E5/ie1QT/S4Nvr0HK/FRUl/JzYR81ZflaBSNpTouGlIMjT7K12gZScttrVMNLCPmf9ShUXk1TaofxzMD6am5aOij7G4N/vAOtXq1EkQModXYA2fVBYIH4=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(19092799006)(23010399003)(366016)(56012099006)(11063799006)(4143699003)(18002099003)(22082099003)(261021123027099003)(261026121527099003)(261021121427099003)(261028144727099003)(261022105027099003)(261022075727099003)(261026140227099003)(261009223027099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(7416014)(376014)(1800799024)(23010399003)(366016)(11063799006)(56012099006)(22082099003)(18002099003)(260925021911599003)(260925022911599003)(260925021311599003)(261022075727099003)(261021123027099003)(261028144727099003)(261102123227099003)(261026140227099003)(261009223027099003)(261022105027099003)(261021121427099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?TpQu9vfo+QFfC+qgnGBTWpzhtBtqdSR6Sc4AXn48tLnpmi5QqAvPv6XkHLDs?=
- =?us-ascii?Q?OZyyjoLWgf5jqIK7jqYdDWnWMSgaUwU/YcsfSu6xsqkYcMsv2Bt4+c9yvrmQ?=
- =?us-ascii?Q?UPhPOOGE+Im7wGbyLiYWDC44Tjf+bGBTD37lyeM8Zm7pHkzjWgCX870xruzy?=
- =?us-ascii?Q?T2V1CbkgrwMKTNYjGg32vXTyT5M8pvgBgqx6BrdnATcdgHHB8gbdF9QJp9qK?=
- =?us-ascii?Q?MuIx9rvPNQj9oiO++3LT39Zsbgf+a4t40ZmAfD2Nemgw3Wh447rAgF3Lsz6L?=
- =?us-ascii?Q?J+6iy7o2uXiKXN6YZrLL6ls3SvDamgv6hHhS+dJcfZnskQ4TvDUOGZdZd8uF?=
- =?us-ascii?Q?24V6pXWxd0juGkaOIHkWqlBGq251P16fFCbe3X2PBhkNtwnP7GYbhjy+rmQU?=
- =?us-ascii?Q?XTVAsB91GQnfp/RYRfZNbI4vPgodZXOXIp1tc127PmcgojkHpBZ/MTM2E/Qp?=
- =?us-ascii?Q?OR88nm3wgvsaZVOZBnRC6s4wzPywjoVv7DGpP9saUzfUqNOd4Po79Q7qNPol?=
- =?us-ascii?Q?08FhuZlggokOLGjUWs1phQowCCouAS4+3ypWAGN+eYePCAGAIjYXDApOur19?=
- =?us-ascii?Q?oMbwv9skY6CPTzYPImlrny1SZAVJgB8tEdIOFJctwUC4jFkFSlf60j4fXkOU?=
- =?us-ascii?Q?ZsJCXpv1PCtOiLJI/nwN2ii8BcBtCT60kfn9MwGEkacWT7Z7f6yClvc9z6Cw?=
- =?us-ascii?Q?AGbhPTrXP3y16AsKUPhAkIkM41yGxmBBwkNFwjelyvCH//R44eLPtSJs6IHT?=
- =?us-ascii?Q?LSR0yD3Ao+EeLA+qmDJfB8FAce48bkZTbacp5w3tJDUQ1IlsPhAw0fgpcU30?=
- =?us-ascii?Q?wlH59mcNQEKwYUdnx67rTKWwYqMEPIup4dkLKzIHQARG2LdzzFqE1x8Jy+1B?=
- =?us-ascii?Q?bccU+7q7dFHzs6jiGr5VJlUOmGSWfnkyVX+1ifE9y3QTFpivWmvQ1zpZaWdV?=
- =?us-ascii?Q?qDGtUnfOeM5GdJ9DoEwiTsSiWHpY52zHBpO8SXHZK8Dcpl8BS/cVEKr2b1Xh?=
- =?us-ascii?Q?LbSRJ7SgbBZz+mja/sjkAD6F+iNikqB1LOTY0oxEV6R0klRc3RX5a5jaSfUa?=
- =?us-ascii?Q?H8grfaTltT0y1csuIdUnnMsmsMBs5tzPi7+RDjtewWpSTLoC0wOa4HHj0YC0?=
- =?us-ascii?Q?cB+9zkr5387uvSBL8wfAiuSEj6mp3UtZQMm8wDDbbwVzFhonF2PlnAxEPLrm?=
- =?us-ascii?Q?ZHeeKLoSPGNeAkhdNddiqbNueeWAMCG3fqDRp4GLLeP1w6tgSypZOROFsaHO?=
- =?us-ascii?Q?vioel8JmsNGKS3qXQpGzLQl1qzEfUx1Xns+4WjCJpFuI7W04iXNDGhJXX0BV?=
- =?us-ascii?Q?d+Q3Hbi9Gg0YMdw765OJWJ8iTJwNpOsluggL0xHEvgRXGpwZGPKzlFrRHGBm?=
- =?us-ascii?Q?CdT0c4ONjEH7DKeStWDRWsQ2Atl6gVT5Xd8eI1NOZCiRS5gFVP3b0NHLiZyi?=
- =?us-ascii?Q?yvClnTBlujO9q6+ZUlHghR4ccgCylBHeb4NWqeEqxqfqK3mn0xT71vuxJDRy?=
- =?us-ascii?Q?/VYX2C8CFnvrjn/Wh/NNn+VzfxpQN6JsdH1wQ+qmpe2xhF3ldzU6RqLYEMB6?=
- =?us-ascii?Q?s/24TpRf+K3i+pOhu0GUAn17fdezWgsCPPDZSLG8eo//fJJNSGVyD+fHjSe6?=
- =?us-ascii?Q?MyxyHFjfyDhjYf8AsOEdTDn8sQV4+iWRzCijowJIj8TEh1nwz3S2uCTZKk8i?=
- =?us-ascii?Q?3EEaBDwbrDjKCZamiUBU9FptbSYg2LOYvLooFZ8TjRXW8voxXBsmTYnESnBp?=
- =?us-ascii?Q?kNoIMcchl7M4j7JccWep3NriWt6dbyAnMo5yHJeCtkLidK/hf8hb?=
+	=?us-ascii?Q?+wIv78T/Fi7TDKauDXVGcbVMY3I/Hs3rMKf9yc40P/pxygPYYCBdUyWS8hAi?=
+ =?us-ascii?Q?weTsbaogclvBW7cex655hvSWB3G7imOC46r9ROx8rphxvroCYt1nB4JnCUJB?=
+ =?us-ascii?Q?kvKu0gO4WXiWp7u7/zpvqv3VNmayR0swwXzERNJtyR3wJinwJsd5BJq/vDMs?=
+ =?us-ascii?Q?qjPvB6fCB9GrRX9Wx693qcsypC4HiaJKjiAn1xgAgLRVywaA28Sf+Jgwtg/6?=
+ =?us-ascii?Q?Bym1bMK3Z2iW0fiiFqbErC9HRroQLi9OkaremDquvLwugrNPmx1OP2Or8JnA?=
+ =?us-ascii?Q?iPmgbx2aRc2okP4CmqatFjjRqf6ga6N3WqJxMMHRC7yK+eTI4mukUy4YyKuO?=
+ =?us-ascii?Q?ZFlwurBxzloMBdtCXyCVkteCMXzKzAWvCIrLftlNviKyCSI9b9P2w2b1Lpvq?=
+ =?us-ascii?Q?XaGB5qt5826lwE+2Dph4Asp/AVfcHsp8gtHZBV3b0cxdp2Wxo+3Nxqq3ybGT?=
+ =?us-ascii?Q?aSI/7aNj5Rs7knZRUqeIfqJSzjRBgwxwAhzWuuNtg5Diad+nYZ4lRSUHf9CY?=
+ =?us-ascii?Q?r5C26F95TBabrwhVp0G7/2ymz2jTFyU9V1N8aOzV1FycnyCZV6vrbePawxrG?=
+ =?us-ascii?Q?FxyPWmxO7P8LcSQMUbvY2ouK8WO+ZQR8AbbTLfqaLYxG6+B7JYjj0z4ylgen?=
+ =?us-ascii?Q?BxxzW7phAOuY0ZM+5okqmttDRECmhgZKnkOthlr7yVi+BVIdlUlY+SPuHP8+?=
+ =?us-ascii?Q?1R124x6b7praHXWU43M4PJlU7MLzrKlXkFMmww2DVOy7euUZ9JlGuTSPnZhr?=
+ =?us-ascii?Q?FJB4rmuOTxWyRR9BHJnZ9NV4yMu9qcQPq27J+GwtEnp4bFoJVqfK8HMfliBk?=
+ =?us-ascii?Q?8d3UXVhYcKzKzCwLni0NRzBupg40HzKYlmYoQW8jD0syD34SPxJCb2jcM/1Z?=
+ =?us-ascii?Q?QdNRfZwkRuRNL+JF98NcOTMCzVqdg7dJfyGjlMB402GOhLLMsx8JMEugwGJl?=
+ =?us-ascii?Q?FfXeInA6pcVxxxxIdWJBQ/FEkyMnV7v8jLwokxXUFBDLKyzPQF8sOK+r9rvN?=
+ =?us-ascii?Q?VbdY6XGoh2Aw2CcJHRlvKuH0gE2r4EwJpiTZ01FNKyX0g68bi5wzS9qDg0yL?=
+ =?us-ascii?Q?PVdyE1j15vxh5PAPFyy5PEB4JlaZwxRfRp8FNyGHA5H4ATm8t3P/oY5GOEIv?=
+ =?us-ascii?Q?F4SOHN8KQb4eDu0E9OmeZp5M9tsXTew0w6pHbycAkPD9NE0myoFHedeHradK?=
+ =?us-ascii?Q?gbFu7LQUBf1VbOYsAGO8++hX0S/q4rsWefhLn7jMaemfNQvgexcUcdDpAxH5?=
+ =?us-ascii?Q?pxCgrzqqEgOtiIeuyO3bHkD884txgDnS4n74wzSmtYHcieAcvdY8tN2rlgUz?=
+ =?us-ascii?Q?NS4lDOCp/+DyPG/g1mV4QrjA927gW1bo5gExCY6jyMa1Ptdv4tS8Ar5MWZDp?=
+ =?us-ascii?Q?7lSCSLz61B07fLll+smTBfRo5yfkKu6WpDPFDfPfm4waWXScU58tyMacdJ1c?=
+ =?us-ascii?Q?nv1NcyOvQSFe7HnZ/jhkQPbk1e1CeoceYhvdfamNlPOBDrG08Zs2zJeecVSg?=
+ =?us-ascii?Q?mArpYGuJwdRn7XghEj+J7zEaJrJcGV4e0TKa8HBhDeyH7xJOjzlAf7MI+b5D?=
+ =?us-ascii?Q?0Kfu/7j0CtmyyIggkNgzVxPmT7wpUy0xXThjFD5jUmh83NIPYpONGOVWSuLF?=
+ =?us-ascii?Q?Lv1n4TfU7lxqAa6JeYn7mfa8TYrhSFTf0ADZwfMGM/x8haBgcJbANQd/8epM?=
+ =?us-ascii?Q?uW5vJO0gRMXzgNWjOfo2Jl5SUjeeipeNUz7eMUIuEa1lvaU2+zxv61JK4blk?=
+ =?us-ascii?Q?i+jMoitsVtH9LApNIcieiNGnpaC2LBMAtvzDy+Z0Vw8OAQOq4NRE?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2e2fc5f7-0246-42a5-7dde-08df5a08eb84
+X-MS-Exchange-CrossTenant-Network-Message-Id: 63a86aa7-36c9-490a-56fd-08df5a13dcdb
 X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 17:37:26.9887
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 18:55:46.8496
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 64UG+K8wJAw/IocY6ZLKf0dHxAsuad4xqWCWJ+Bp+zywbLJm8Nok+PZfd1iIgaGQgUE0ACVB5TwINvm6wPGKFz19e7zTXSZ5l1f3qSzjQJ887fQ+bbgtMwl8hIVChAhN
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSKPR04MB11317
+X-MS-Exchange-CrossTenant-UserPrincipalName: qBuircJYQ7B+XxE0I13PVfn0S75sbO4zfLuiAO7yPFZrvPHUmZB00+i0ss4YQV9osRk3OIjZGfBExc3GUL798u/kvOk3DscAA6LJQtJnlqx7wtxdwN1E9wU+5dXIznf4
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB12153
 
-On Mon, Dec 14, 2026 at 12:11:30AM +0100, Tomas Paukrt wrote:
-> [You don't often get email from tomaspaukrt@email.cz. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+On Sun, Dec 13, 2026 at 03:46:52PM +0800, Yi Lu wrote:
+> [You don't often get email from cod2643377464@163.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
 >
-> Each AES request is handed over to the kernel thread of the AES channel,
-> which copies the data to the bounce buffer, starts the transfer, sleeps
-> until the interrupt arrives and completes the request. This costs at
-> least two context switches per transfer, and the hardware is idle while
-> the thread wakes up and prepares the next transfer.
+> From: Yi Lu <amatri@whu.edu.cn>
 >
-> Start a request directly from the context of the caller if the channel
-> is idle, otherwise queue it. The interrupt handler only schedules a BH
-> work item, which processes the result of the transfer, starts the next
-> transfer of the channel and completes the request after the lock has
-> been released. A timer detects a lost interrupt after one second, as
-> before. The status of the channel is not cleared before each transfer
-> any more, as a channel does not recover from an error without a reset
-> of the block anyway.
+> When a PWM channel is currently disabled, mxs_pwm_apply() calls
+> clk_prepare_enable(mxs->clk) so that it can query the clock rate and
+> program the hardware registers.
 >
-> Prepare up to two transfers per channel in slots, which contain the
-> descriptor and the payload, so that the next transfer is started as
-> soon as the previous one has finished, before its result is processed.
-> The data is copied between the scatterlists and the bounce buffers with
-> scatter walks. Requests whose length is not a multiple of the block
-> size are rejected before they are queued.
+> If the requested state->period is too large for the maximum divider
+> (PERIOD_CDIV_MAX), reachable for example via the PWM sysfs interface,
+> the divider search loop returns -EINVAL without disabling mxs->clk,
+> leaking a clock enable reference on every failed call.
 >
-> One lock protects all channels now. The hash channel still uses its
-> kernel thread. The block is reset when the driver is removed or the
-> probe fails, so that the hardware is stopped before the timer and the
-> work item are cancelled, and a failed probe clears the global pointer
-> to the device.
+> Track whether mxs_pwm_apply() enabled the clock and call
+> clk_disable_unprepare(mxs->clk) before returning -EINVAL, while leaving
+> the clock running if the PWM channel was already enabled prior to the
+> call.
 >
-> Signed-off-by: Tomas Paukrt <tomaspaukrt@email.cz>
+> Found by static analysis and compile-tested with CONFIG_COMPILE_TEST=y,
+> CONFIG_OF=y, CONFIG_PWM=y, and CONFIG_PWM_MXS=m.
+>
+> Fixes: bf29c2ff82fd ("pwm: mxs: Implement ->apply()")
+> Cc: stable@vger.kernel.org
+> Reported-by: Jing Chen <chenjing@whu.edu.cn>
+> Reported-by: Cong Wu <cnacwu@whu.edu.cn>
+> Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
+> Signed-off-by: Yi Lu <amatri@whu.edu.cn>
 > ---
->  drivers/crypto/mxs-dcp.c | 586 ++++++++++++++++++++++++++-------------
->  1 file changed, 389 insertions(+), 197 deletions(-)
+>  drivers/pwm/pwm-mxs.c | 7 ++++++-
+>  1 file changed, 6 insertions(+), 1 deletion(-)
 >
-> diff --git a/drivers/crypto/mxs-dcp.c b/drivers/crypto/mxs-dcp.c
-> index 25d3e5c1862d..e029864bf5e6 100644
-> --- a/drivers/crypto/mxs-dcp.c
-> +++ b/drivers/crypto/mxs-dcp.c
-> @@ -15,6 +15,8 @@
->  #include <linux/platform_device.h>
->  #include <linux/stmp_device.h>
->  #include <linux/clk.h>
-> +#include <linux/timer.h>
-> +#include <linux/workqueue.h>
->  #include <soc/fsl/dcp.h>
+> diff --git a/drivers/pwm/pwm-mxs.c b/drivers/pwm/pwm-mxs.c
+> index e1a3df6..a84ce79 100644
+> --- a/drivers/pwm/pwm-mxs.c
+> +++ b/drivers/pwm/pwm-mxs.c
+> @@ -50,6 +50,7 @@ static int mxs_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
+>                          const struct pwm_state *state)
+>  {
+>         struct mxs_pwm_chip *mxs = to_mxs_pwm_chip(chip);
+> +       bool clk_enabled = false;
+>         int ret, div = 0;
+>         unsigned int period_cycles, duty_cycles;
+>         unsigned long rate;
+> @@ -65,6 +66,7 @@ static int mxs_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
+>                 ret = clk_prepare_enable(mxs->clk);
+>                 if (ret)
+>                         return ret;
+> +               clk_enabled = true;
+>         }
 >
->  #include <crypto/aes.h>
-> @@ -28,6 +30,11 @@
->  #define DCP_BUF_SZ     PAGE_SIZE
->  #define DCP_SHA_PAY_SZ  64
->
-> +/* Number of transfers prepared in advance for each channel. */
-> +#define DCP_NR_SLOTS   2
+>         if (!state->enabled && pwm_is_enabled(pwm))
+> @@ -78,8 +80,11 @@ static int mxs_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
+>                 if (c < PERIOD_PERIOD_MAX)
+>                         break;
+>                 div++;
+> -               if (div >= PERIOD_CDIV_MAX)
+> +               if (div >= PERIOD_CDIV_MAX) {
+> +                       if (clk_enabled)
+> +                               clk_disable_unprepare(mxs->clk);
 
-why 2 here, I remember dcp support dymatic append new request.
 
-> +
-> +#define DCP_TIMEOUT    msecs_to_jiffies(1000)
-> +
+suppose check stat->enabled should be enough
 
-Need unit for macro
+if (!state->enabled)
+	clk_disable_unprepare(mxs->clk);
 
 Frank
+
+>                         return -EINVAL;
+> +               }
+>         }
+>
+>         period_cycles = c;
+> --
+> 2.43.0
+>
+>
