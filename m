@@ -1,98 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797249242;
-	b=5FAGgjCNV/pxm6WRjCTGch8kfwtIaPqACIc++E/wpfyCOv58sryeZYZAYjM7IMsu4uut
-	 qPivTb+AbmX2QvkT+xLY7QkJ0DqTwmDtd41BZK2q3AWTFJc6RWes81sejCkez8e7l9HVa
-	 Uv9HPRBoV1DZs8WzzBDos86EfWG9fSxVXmenGln3PATzR50VmJzeAP4jrPSC+g2K5YRYl
-	 3m9ohfpPxy67IJnYt7dBcFQ5RabZ5fvqDSudmx8aSQqBBrFeqwJoiv+M/6wycWcmONt47
-	 Lx1Hdn1vwPfSaE6JbpJ3XBBqTDHF/KPZPqWEV2ckECweGMfqiTvecHRLxBv12pQeERw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797249242;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797253864;
+	b=FtTdcGaV2kgFDZvOfuOtHOnTnrM3L3VRy7N54wRZMppt6GqLXsFguNHIYfVJtfYyVwEu
+	 7U7PGc1fw54M6/z0vjanoHYYfCMcSythQ8yhFEAtrYFdX57AAD7QAoV9LgD+WhzR4bjpT
+	 O1mVqAEDK6GcYeqXoZSx1WVJzkyFxMyS9gWWdu46+0Ip/qP8xJRtJOLNV2x1AYdD4qaOv
+	 XO4oC4yG6AtVM+2qj5b1cZf3Ao2j+SbKxJWKo7WHX8XmZANdNPTlMuCs9NyRW/74KkdAC
+	 P8tHEbLMS9Bm3iwU/ZIHduAxKpzdtf934viPbo0+fSEiHhdDLSa6vLrRP+ImyvWWIxw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253864;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6Wjnxh8BT5o2EaVHQKU2z3uuuVkI4LEQKEHI7BxO3tM=;
-	b=AeCBZPfZK3dlIMJmNs+2JNwYZuLl/uTgcYn1UBCuj8cJCI3WMEmbTnSLmAJ8wYoa5anI
-	 WeaFXu3kTzs9jrxTfuqw9mlAU0c3ldPMa63s8n1ulA5LrZZGO0Hg0IhaELIcNl/Krz/XW
-	 7CcPDhQp/3inbMGuWFe7HAAx8P4mas9F/y6gpB360Jd5JJrzOq5UfrXugppm48+9WBAzG
-	 WggZF6a5qSSsLWgHeymqICQ5dpcYS2rcRQBEvz37vltI5jSRS5QhKg2XqWIdQVfH1CLRk
-	 YHsm5nFBvtjkvwH6GvtvfWqcib6zjZHalmIK8+z4mf2q1IVRbnt8EE60scTHzLUwjxg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=zw2ufzOFwgzJn220hhMPAsr0gYpuERXI3qqyKd9qeDI=;
+	b=nUPFSCe688irkAu4crzu9sNtjFDjSM9IZ4y/mdaEhP/TbcL6e69tdq38MIz+ee7kiPFS
+	 F+9mNA9NFmDVGvMR8bXSJgwHvdH5TScfKudMRoQS021Zv808S07AhkFh7jSJtFs5Oly4+
+	 qh6rHCRPPComMlrcWKEci+aPaNXjFpVHSVrgqksvN35fkEHgk78CO7xFxU+JpGD8+jl+R
+	 YL3zfGZxPUWI7DMxyWF/7ltZ2ZMXcYhFIiBgmO1tVTQL2lJCd5uz6ckO8unXkyBNxF3Ut
+	 cnaDtDzn4ELCnxl/fkGOgByeYwMhTnVHcGJa9Jmu0s7uIfpg3b/e6UtYjLl6NtvuXiw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jzfhE1Jo;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bCgQz8W7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.46
+Received: from mail-lf1-f46.google.com (mail-lf1-f46.google.com [209.85.167.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30CFB606A31D
-	for <imx@lists.linux.dev>; Mon, 14 Dec 2026 11:54:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30CFB606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A09B2606A33F
+	for <imx@lists.linux.dev>; Mon, 14 Dec 2026 13:11:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A09B2606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jzfhE1Jo
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso29264815e9.1
-        for <imx@lists.linux.dev>; Mon, 14 Dec 2026 03:54:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bCgQz8W7
+Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c3a343c47bso2175007e87.1
+        for <imx@lists.linux.dev>; Mon, 14 Dec 2026 05:11:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797253862; cv=none;
+        d=google.com; s=arc-20260327;
+        b=QWu5Oolf8C1Vs/yM14PgDInd5ccVm1WyMbsQQPd1sgC/AYPuoh5sXHATihFCtlVTRo
+         cyrA5m85UWSmifW2fMHpBILE0E3pyxFR5h5llScPXrqEgWXRC3H+qXHcRF7H7/3/QEt8
+         N2wvI3RTg0g5dFD569/QJBSjbMnb4upDEwWqhLuik+E4oTL16muF59rndgo8nOb8PMrJ
+         iOMfwPp1HvqKfJpY6Nd0HPWbO3NBH0IynIfMck8mPOs5lMPGbl9mRC2OgWX2YT3UyO8R
+         r3kcBh4WudFtYk3tuHOlbsoEgX5KTW0gsPcsFdy6z+agpD61sqm97CPqGXlr3IZPT0em
+         jpZw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=zw2ufzOFwgzJn220hhMPAsr0gYpuERXI3qqyKd9qeDI=;
+        fh=4Dr5AChwcH5SMI+JQvg3OJVzjwFY+SNs18aYwRCpxcg=;
+        b=L92ghIyYVSb8zOEykQzb/hqhpy5YGOcZCK1k3OHFpXXFvZ/kZyRCgyj5TAWiNVg3Pg
+         Z1lgXK9pvYarjT+6RpEeGGOHC5lZXbuqXssftR/wz7KYhFnjjzcWL7skecLCinU9ngEZ
+         Ql+KwyW8jaIXDdQvieAA1ty67d6pvH0zAwT3gC1jmOgAMbPwNBeTOL14vkfqApJtzQa2
+         EG2qR1AyDvXZgQrY6yyVtlnq6hjVsAEKSe4a++rpq8OyZowldVCwp/5gY1KoLwwNt6Kd
+         rb2AefPl+USAofoe2bUzrFcaskT6yfIWlMIXfVvAtt9rrd2ghUeE6OqLTCZkR0J1pP5Q
+         SB2w==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797249240; x=1797854040; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6Wjnxh8BT5o2EaVHQKU2z3uuuVkI4LEQKEHI7BxO3tM=;
-        b=jzfhE1Joyo6K43MBtd9tbS/3PxVCNmkmCS0MQzZcLAV9IMnjx0rmwNwEVNpzpdTHyb
-         78q3GqKLfzD/GAcrsuaQNs61fRYnJ8AyyzPFN2nTqW9MgdEt0Sqjky9HhoKgtACKe7ZP
-         J3AsNSPtM8eworl++UXQssUYdDZ2UU/3cn7NmHSH03lqEOpaH93RaLKrPjyxGs+oTKBb
-         i9l7Zm8sCzqT85hKY/jQhQ4M0wdO2anX9acUW+cY1JA5lJnO5uSaz2i+FDkL2fCgKdfN
-         y1rGtuuRtT+Tjh4/P29ZBZnnSM9KtfGOSKJCZ++vcTh8Dqv8QdzV8nu1+pfMmr3uVCPs
-         tZng==
+        d=gmail.com; s=20260707; t=1797253862; x=1797858662; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zw2ufzOFwgzJn220hhMPAsr0gYpuERXI3qqyKd9qeDI=;
+        b=bCgQz8W7Z9cHk+at1bQNjhHah30IyHTab313dak45Jt0jAFj35vNTDWUBkgN3zZkTA
+         dFkqWcC5aOQob3hMUmHvJH39oXAU/qJYO2CBXewMZOnVBptCB/PchNU1bDIzbv2Nb34g
+         obym6E+MuDLq04OoCNu7O9c3XVgMiX0WtLFKH6sbtsYiQhOlhhxgY4XrGhK40wtcwEnr
+         vzKTgURosG4qGdL58sNe7tQhnJRXcCjiKIg/gNEoGMqYStT/v9q9AmEvrmgEUxcmRHG+
+         zszR8Hity04I30c9I2am49JuR4vuBIfgmTNFwNYJp7BIL5vD2/vk0aCRajsd4XH6Lj4E
+         z1rQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797249240; x=1797854040;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6Wjnxh8BT5o2EaVHQKU2z3uuuVkI4LEQKEHI7BxO3tM=;
-        b=qSYSXvz+K04b96Nq90/UesuRZTRkljeFaunWhhaUamb3OyKlygECAeoN0AbKtvWv10
-         m+hkpcZmGKOJcKoWt5XotOcst2s3CuxjvRsweU7qAhmLkXdnOI5hpnShQRtKsfGrjTs5
-         zVzA9Vg5h7whnIcCHELwz5QkSgdbY0W51JZR0YIHQhcvffaTZpIypt4c8CCeLZG9UdcV
-         ZwDglRd0J11lfZJ08rZVm6ShHYzKWbzZHaRUlbTCisGHyjhqBUv7JS/bM8+ejoGsc7so
-         C3nCesffUembIHepUw4jFaDKwD+BuZ5jYSfpq1NtZqDyqmOIL7XyiOEKlUMoIRglRM6W
-         ow3w==
-X-Forwarded-Encrypted: i=1; AL+hErH3yknTnjvmtxsbGm0ZwPwvs8pHM1uJAgfJsCjRAxf6J5uDcqq+kn1JePfzy0AlYYu5qwM=@lists.linux.dev
-X-Gm-Message-State: APuU4Z/reajv5Z1DhqVOA8b4bW1B3rlmEEceuwu+9xZ1DQxwrOjhVlEy
-	eTsYIu5Z6CorKapQA/nRbY1M48Fsq8SIz8YWtLI0TqcK+LeJnd+0paV/
-X-Gm-Gg: AZFdTZfq7PohutmklkB1IsQTfViqQwiogTzoWBxIEN79cCfVjycAxFAFK0QksFqLTsG
-	S1PMX6UzIct6B+ewaqys4IF2y5m3Z34u0rTjiISoXfZCzga2b+MNWgECid7h/DVoADIKNyRxYzq
-	j5+/gOmjkY8aALtZPH2W2sPlHvH+BnhwSlYG1SaDxUUNRJkm6NBrLzIiXF7rd+ioDgZMyGc+x3w
-	TOFx0mOzdCIkFxGplvsV+DwRfhFko55jtlOf3ApM4gpeeQFAP6RUrhqYLTiK58ONmcChohoDIL3
-	xKtSDNgFjLGVB9ZZXooA0X6lWjgSRdJdIErmzQ1dQYsEMqa0Ty4TrNMQIy8LTyDSwZ/KDWhtsBh
-	xLW0FLiKD7VtfUxb9Zc5KpMdJXF23oBo0ajhMWf9kpBC9oh9F4pa7X3oTmvfFX+s1JZaf8I88lb
-	e7z49HSsiDPP3vtXFEuCYTPzJ/g8sMFtD8jUrwv+kJLiWzg7Ex8gshFPm9ddSjC3KZq1gbb0MLM
-	DLVy5knHcjsxBT2AUyJnIisuP7RQ3N6Qt+ejSDRnwkK/F4hs6L2Jpz4YabQKahRyznQAMpRPHJc
-	TkqWj570wpsYFayA9KzpntDA8bcVpQaepw0ij+dlFBpLSdq5WcXUo8cA
-X-Received: by 2002:a05:600c:8589:b0:4bd:812a:57c with SMTP id 5b1f17b1804b1-4bd812a07c4mr50639075e9.12.1797249240440;
-        Mon, 14 Dec 2026 03:54:00 -0800 (PST)
-Received: from SMW032656.wbi.nxp.com ([165.85.255.136])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a70e0a7sm273124025e9.1.2026.12.14.03.53.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 03:54:00 -0800 (PST)
-From: Laurentiu Mihalcea <laurentiumihalcea111@gmail.com>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Elena Popa <elena.popa@nxp.com>,
-	Fabio Estevam <festevam@gmail.com>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH] arm64: dts: imx95-navq: use "dma-channel-mask" to reserve channels
-Date: Mon, 14 Dec 2026 13:52:31 +0200
-Message-ID: <20261214115231.1039-1-laurentiumihalcea111@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1797253862; x=1797858662;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zw2ufzOFwgzJn220hhMPAsr0gYpuERXI3qqyKd9qeDI=;
+        b=ejLO9gpGIZ25mwZJtYyCBjaVOl0uLtZ9Obml09RdECg7WWz+tP9PfVVTvHh4H+k8Nj
+         8PjEbci/apuTvlVJIOmLBUa4rIt5tYhKfKYrvXlL6fuGQgjrZUkGgu5imbTEUVV+LM4L
+         y/7EQX80VUWbA2QfHiP6WY50u6CZA3Zikeud8BZsiP0bLFc6SW+h4BYwsB3FurHSYDt8
+         DN+C+QS0Ca6KGya+HPOKAIs5/MawxQUMreIgFi117G4KSrHLvYv+JEKZT2rSFf0bevBx
+         mDvSwqk9v3CqGyJz0ZL7nl73IZMu4xvEzASyChjzv8jkmks1h2wt//g/6q+w8eWBVIaJ
+         OddA==
+X-Forwarded-Encrypted: i=1; AL+hErG/Gto4WUptlblttzYeBuQL7qiXnjYLO8Xca8aUGFWBYGNAXc6WjMvkwvG0DtJq50o3vNM=@lists.linux.dev
+X-Gm-Message-State: AB4q+uH+3br+1BUX1eVLjJby/ldsMG2pMVOAGIWl0D7HqZFiwqcYGMMZ
+	X7panWiv+QjgIop+fhWgPwdWs5IG8xC+iT2Foazl7bBjbhgPg0CdjxPizdTei+ZMWXtpZGPDWhp
+	ZgSYeC6WYFgk8jJyp9RtU824ueRnMXnh2oA==
+X-Gm-Gg: AZFdTZeXbxXqil0BAYmmnuBFbN9svfuCXFTc0CG+Od8sMO1t2vsLCCGJqiMX0S+2xwN
+	De1ntYHGlCjY/0lekvhIugV7pJzg042hU8sRQycceoCdFnXvkCMawh8RV9cl9vFGffMFB3jqdCu
+	LHWt0Zziqc2ivADbJ7Q3EqdB4QVp6Yu7Nemp90pF+QnrK2a+pgElxaLiHwUsWvlqQxwPzJc2skI
+	PC4arqWasSbQZTlCtpIa+DvFwyvzecvMGQ0HlaY9nUZEhWeJrUylK4FEuCAWNvsiyMPy88YKcoO
+	tW9Cu1qv/bz/bWj7DGAMZhcL8RuZ4I6ktjHIqNQINmGdVeFRwjkn4IvhlSBfd/Q8s0t3OY6rIN0
+	Hv8n6/WYUy+NnhJ7Gwdil0ifBviUSqENYd7iVDYPs0Z2x9PPQv19ARoU0ywZ5vd8wIslqxvij5h
+	17uvp0q3T9bS3alv9rgy2ddBYxFA==
+X-Received: by 2002:a05:6512:124a:b0:5c3:94a3:883c with SMTP id
+ 2adb3069b0e04-5c51836048bmr1650657e87.4.1797253861539; Mon, 14 Dec 2026
+ 05:11:01 -0800 (PST)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -102,41 +105,41 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261211151831.898287-1-festevam@gmail.com> <20261212084842.1569261-1-peng.fan@oss.nxp.com>
+In-Reply-To: <20261212084842.1569261-1-peng.fan@oss.nxp.com>
+From: Fabio Estevam <festevam@gmail.com>
+Date: Mon, 14 Dec 2026 10:10:50 -0300
+X-Gm-Features: Aa3M54qA2x0a4PkUjFjLr9u9cVgd_jRVSZkYSpoKZhxi4tSOKCmpGO6Buqq8Yyg
+Message-ID: <CAOMZO5Ae==w4TtAEfy97VfuH_p3=VXKO_sgrQCnzMzn1nO-0XQ@mail.gmail.com>
+Subject: Re: [PATCH] ARM: dts: imx6ul-var-som: Encode Micrel RMII clock select
+ as <1>
+To: "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
+Cc: Frank.Li@nxp.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	devicetree@vger.kernel.org, imx@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, stefano.r@variscite.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Laurentiu Mihalcea <laurentiu.mihalcea@nxp.com>
+Hi Peng,
 
-Use "dma-channel-mask" instead of "dma-channels" to reserve channels.
-The index of the error interrupt is equal to the value of "dma-channels".
+On Sat, Dec 12, 2026 at 5:52=E2=80=AFAM Peng Fan (OSS) <peng.fan@oss.nxp.co=
+m> wrote:
 
-In particular, for MR-NAVQ95, what would happen is SPI 143 (index 30)
-would be used as the error interrupt even though no error interrupt is
-specified!
+> Per the schematic [1] [2], this board is not using 25Mhz for phy XI/XO.
+> unless I checked wrong schematic, otherwise this property and the
+> rmii_ref_clk should be dropped. The XI is driven by SOC TX_CLK 125MHz.
+>
+> Stefano may help confirm.
+>
+> [1] https://variscite.com/wp-content/uploads/2019/07/Concerto-Board-Schem=
+atics-VAR-SOM-6UL.pdf
+> [2] https://variscite.com/wp-content/uploads/2017/12/VAR-6ULCustomboard-S=
+chematics.pdf
+>
+> Same to enet2.
 
-Fixes: 3893cb7b4674 ("arm64: dts: freescale: add MR-NAVQ95 basic board support")
-Signed-off-by: Laurentiu Mihalcea <laurentiu.mihalcea@nxp.com>
----
- arch/arm64/boot/dts/freescale/imx95-navq.dts | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+That's a valid point. RMII is driven by 50MHz, not 125 MHz, though.
 
-diff --git a/arch/arm64/boot/dts/freescale/imx95-navq.dts b/arch/arm64/boot/dts/freescale/imx95-navq.dts
-index b668c752905b..bab62e5dfcfd 100644
---- a/arch/arm64/boot/dts/freescale/imx95-navq.dts
-+++ b/arch/arm64/boot/dts/freescale/imx95-navq.dts
-@@ -50,8 +50,11 @@ &edma1 {
- };
- 
- &edma2 {
--	/* channels 30-63 owned by M7 */
--	dma-channels = <30>;
-+	/*
-+	 * channels 0-1 reserved for V2X fast hash
-+	 * channels 30-63 reserved for M7
-+	 */
-+	dma-channel-mask = <0xc0000003>, <0xffffffff>;
- };
- 
- &enetc_port0 {
--- 
-2.43.0
+Stefano, please confirm.
 
+Thanks
