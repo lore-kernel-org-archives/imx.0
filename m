@@ -1,72 +1,152 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797264663;
-	b=pw5zniIQw8xOXVd/VD/S4xachSEL2w2ME/d7m1uHINoMhT4ZortSXGrstBnhiIFXHfHV
-	 Y4wXKDTls3zJZand8si5jMUo8mMvQWwsjkv2aRdiQNSKNKahPcGBXk8Vtqo2A28MGGHDH
-	 mGHw0G24ARVZ2qiPWtBBXJJ8+z9lP92IjaXPbbPSilKDr/ww9nlhES2bOilEqqmdhoR/J
-	 QsJTnb19w2/nXcviAlNq+VTxH7yuUoOUCTr2F9VVcYBFnB0yj43hhkeO8QdJEhPEGQnSj
-	 ZOL77u+jM5R84y04box4/+7qBkWt/OrQbBTdh2ikS/Y+MTGjT+1FW9ZZW66raIMDPww==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797264663;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=1pE0kixJRwE44hPnIKwN8aox1dUsnsOzzlAYcxPLYN8=;
-	b=ogeQXGiB6GXf4YeuEnTQQeE+d7qWghJ9cJVvwvBmuOfi+4YhidLT7yJOQOW7jVRa36+h
-	 X+aauY9jG+0kQ9Nn4RpSN80kJAMjkGEnjyeNO7SI/LB2ovFEhRzYm8g2sCXfa86iOIsqM
-	 kuX+I9U/tb9Zlt6Dt0egWjrmE2D2xChzg6Ltxff8E8ICGSDavEuzdPA4YWa9P2QW0bEZK
-	 VfYOs/eRhCfy/0giK8T5wpViZIhxj1FrYEWkOttQ6MetQAV/gWdpJqinLnDm7YtxpHcud
-	 ARoIHjohqQSW3+9UwXwduocYsQf/7gA8cVTVjYW5NzO1h7cXK/iA3CpCKHEU1bO0fqw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=aghQQNZD;
-	arc=none smtp.remote-ip=35.89.44.35
-Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.137
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797266453;
+	b=0GSfv8ZSt6xAnlsdZP2QYd9cXBNmFOtBE1vt2+hUYdBhcN1tlIcpv0uRdJF7rknl+RDL
+	 Od37PgCLNwwRqqmbOMQNjmiAmJXHCDSGRdKE6ppfpkFl4WhvctZgrs3RNSfoBf7udWUe3
+	 GK0cYRuAGpOuxm1LVI8xU+VNb6l/FXTegh4zkbneRmR68l8NMaoDYTNG4egbjQDbJpWLF
+	 F5qqCmDm0g43ZxfvuzLeiWNO+yJMabt5yp/QnxQShq6jGX3T1Q23rttG3EZK+gBjWBgB1
+	 QBbR1XaUgEZG14fayWCk8QzCYFuS1Yw6Lo+Xd4olpvPnNKSq4geuDWcGwp3aSc3qmdw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266453;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
+	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=h50x0VWAvHLHIv9iT6+EwdhgO/AhExNiWTyQqP0WdlY=;
+	b=l2r8cKM+fbDDLUgdY1BwYFUszSTxAJh4+PT4VFHYouDsuI5H4LGLu6ijTts9lDEQgXQC
+	 mvDusag2U3kPRnQe8kLiBEtTZfYptPZdNC3JePnZ2RI04jql0kk/7s9A5CRmkxjlfQzR8
+	 YJIclq+SPjkrg/WNyAsgzppHr7VybH7hvsIcWyheOzHw/q0C6P/TN5pcaue0Bq6Aqcari
+	 vMMhmS5FCM9qKsJwhIZkw7OVokL/r2DPUUFoD7b16EpJWK83BlzsJ1wpouKjrwgeDHGum
+	 bkFftBNhJRwEaQPyY5ctehBINp7xQcKqU4wirwSv8OL2Cczs78f8Sp/RGJin9UOAOTA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=variscite.com;
+	spf=pass smtp.mailfrom=variscite.com;
+	dkim=pass header.d=variscite.com header.i=@variscite.com header.a=rsa-sha256 header.s=selector2 header.b=ES15+2md;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.137
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11023137.outbound.protection.outlook.com [52.101.83.137])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7DA9606A32C
-	for <imx@lists.linux.dev>; Mon, 14 Dec 2026 16:11:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7DA9606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8EF3606A327
+	for <imx@lists.linux.dev>; Mon, 14 Dec 2026 16:40:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8EF3606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=variscite.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=variscite.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=aghQQNZD
-Received: from eig-obgw-5005b.ext.cloudfilter.net ([10.0.29.189])
-	by cmsmtp with ESMTPS
-	id cuQ7xxEReX1kwd8dixb4HW; Mon, 14 Dec 2026 16:11:02 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id d8dhxqZwel0cZd8dix5v6E; Mon, 14 Dec 2026 16:11:02 +0000
-X-Authority-Analysis: v=2.4 cv=JNI7s9Kb c=1 sm=1 tr=0 ts=6b201516
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=8AirrxEcAAAA:8 a=u0zq3j8nFBVBfGzLtFIA:9 a=QEXdDO2ut3YA:10
- a=ST-jHhOKWsTCqRlWije3:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=1pE0kixJRwE44hPnIKwN8aox1dUsnsOzzlAYcxPLYN8=; b=aghQQNZDFYrx
-	76mloFmrlW40EOZwIS52X8wLspWvOSLg7NBNVd0asyU3riHco/Hn+vBdaZMHNYfzeDovSbqfos66c
-	9O9i6bvcPwXdvlLHr5cHybvOzpm2qvEWhGDvNgURemCfD6e5lAtpd1r1f0z833s0StUlmi2IpVmi8
-	XyY4BwSj7NWDlJvr6ll+hLBKUxs8z7pe8zhKd9XWHBfq+1OFgpnrkD46ItZZgT50eFGNj+w9cjJhi
-	MWzG14pzNQ6HIa5qILVAetjPEzeulczQHabai0M8uPI13vXO2eSPeUamquaEAFPCTrc0xiuvnBhoa
-	rtPumIDoi4cMOQkdri64GA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:34652)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xd8dh-00000002BzT-2tJG;
-	Mon, 14 Dec 2026 21:41:01 +0530
-Message-ID: <44d353df-6378-41ff-a504-3534dea570a4@roeck-us.net>
-Date: Mon, 14 Dec 2026 08:11:00 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=variscite.com header.i=@variscite.com header.a=rsa-sha256 header.s=selector2 header.b=ES15+2md
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=TmJYkyBt+5w0xV7K++C6/8qUrgUrorxqlCQFvV4veUyf8DEdzeOIcaB2LbNRKjKwtwsKAk0AmdEn4dLdyzoyIvcvFN1myplKWwulQJmclRLLojhHbFmwETJaIxTDnLJBQSp77SFjCLCcIVXNzLN1SJvJCoJRaD/Nx3Ym4nb2FKDNXXHZuuImwrIKvCELIdLhSHUm83X1YbbsrCcuNLY+ceb6R16En71+S+++4NO6JfvPYNsTqxoYvY+bTqpkrcmAcDJGRtIDcbvj6/qU8DrtK8IuSQtLIDmqNgncVnzSf+8hQ9WpUYi/+fxVPw6g8F78yXz33r2chmUZdF1XTtJvrQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=h50x0VWAvHLHIv9iT6+EwdhgO/AhExNiWTyQqP0WdlY=;
+ b=Gxy2GVkMgMruQzxNnSrmNdF0GB6l2dxOtzwvdF2+ftoBrcrdUfJdFpO62J+/FC/sOaLPk8M5O9nxectF7FhfkaZkTwlb/CKlDKqQ/GZKRANkkKCpmMH6VfOGS7gJxM01ngJv/Ziy0bOYwht8AbI/J6dcafL097MCyJr2uN+SZDMkAac0HxL+X8NiRS1YyvfFSPmZ1K4Uh5MQNOttF1h8g3+mq3za4949K/VTrRYoEbZpQywLNcgjIqsrw2C8JlVCb/6sTnfLEzl8b4ahCvgwqZT3HmULt+FihGczEtjQ8abPA1SiqTwHqWyfiadLp0uz4gUdbjcp5vz2zomTEQV8pg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=variscite.com; dmarc=pass action=none
+ header.from=variscite.com; dkim=pass header.d=variscite.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=variscite.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=h50x0VWAvHLHIv9iT6+EwdhgO/AhExNiWTyQqP0WdlY=;
+ b=ES15+2mdfFpQtLBOyUksx0yQKYuXpBF5gIQo4gXKu9BvISSXT2KVzDpHug3HFPkbK6tzEBSoNIEXGnfPj+yjObQBYWP1tkdteLe+tnpIPoew9BGUegBiJ/rw6qY4Jj2lPTAWOmHdeSY5/DdRzb8RKmG/w684dpVcltdfWqplzdO8hi/ReGco5ldpSWgsiNSm3fOTEAZoOe0zbxU5PiuQETgFFjz9BW8JcqLcCl1VccJfxuX1OtP2/XOdEYFLKxeQ//REvo7J3YV6K21g5Ag/UGc3M+DXcRpfiCL8y8xU2inLnLn2wXw11uMziCZ8/V2mLm+9JgXgXhc6tJ+U2R9zWQ==
+Received: from AM6PR08MB5256.eurprd08.prod.outlook.com (2603:10a6:20b:e7::32)
+ by PA4PR08MB6287.eurprd08.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
+ 2026 16:40:48 +0000
+Received: from AM6PR08MB5256.eurprd08.prod.outlook.com
+ ([fe80::5caf:2af8:a051:9b55]) by AM6PR08MB5256.eurprd08.prod.outlook.com
+ ([fe80::5caf:2af8:a051:9b55%5]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
+ 16:40:48 +0000
+From: Stefano Radaelli <stefano.r@variscite.com>
+To: Fabio Estevam <festevam@gmail.com>, "Peng Fan (OSS)"
+	<peng.fan@oss.nxp.com>
+CC: "Frank.Li@nxp.com" <Frank.Li@nxp.com>, "robh@kernel.org"
+	<robh@kernel.org>, "krzk+dt@kernel.org" <krzk+dt@kernel.org>,
+	"conor+dt@kernel.org" <conor+dt@kernel.org>, "devicetree@vger.kernel.org"
+	<devicetree@vger.kernel.org>, "imx@lists.linux.dev" <imx@lists.linux.dev>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>
+Subject: Re: [PATCH] ARM: dts: imx6ul-var-som: Encode Micrel RMII clock select
+ as <1>
+Thread-Topic: [PATCH] ARM: dts: imx6ul-var-som: Encode Micrel RMII clock
+ select as <1>
+Thread-Index: AQHdiYLt/COPcK+fukazTceuv5bRPrdZGCaAgANt6ACAADo4mw==
+Date: Mon, 14 Dec 2026 16:40:48 +0000
+Message-ID:
+ <AM6PR08MB52561FD638B0F554BBAE9260E9502@AM6PR08MB5256.eurprd08.prod.outlook.com>
+References: <20261211151831.898287-1-festevam@gmail.com>
+ <20261212084842.1569261-1-peng.fan@oss.nxp.com>
+ <CAOMZO5Ae==w4TtAEfy97VfuH_p3=VXKO_sgrQCnzMzn1nO-0XQ@mail.gmail.com>
+In-Reply-To:
+ <CAOMZO5Ae==w4TtAEfy97VfuH_p3=VXKO_sgrQCnzMzn1nO-0XQ@mail.gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=variscite.com;
+x-ms-traffictypediagnostic: AM6PR08MB5256:EE_|PA4PR08MB6287:EE_
+x-ms-publictraffictype: Email
+client-request-id: 5b9ec479-24f7-4bad-aa55-00cbf3e337f9
+request-id: 60ba4fb4-1c5b-489d-8c72-08df5a0101e5
+x-ms-office365-filtering-correlation-id: 60ba4fb4-1c5b-489d-8c72-08df5a0101e5
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|376014|23010399003|366016|1800799024|4143699003|38070700021|18002099003|22082099003|56012099006|261021123027099003|10067099003;
+x-microsoft-antispam-message-info:
+ JXH88mrfyAOMcYsU0yffP+OAQ91raQeY5mGgq84lNxLR3gwwDEHZajSb+3LRkG0lOn5O/mV2SZhl7ADq4af2lUbYTpVtzw/odJQrg08lgz02tt4YA1gLPDuXz1KLcVpuZ45k517QR5B6xgDDOXGcoZ8vOHJX1/bE9uHgYQUwY3SoesTJRwF69jmHLo+9MkaTrIjXVXQXkfAE3eX/5h3sxBFoSb5N2PEzB3e4L9yhF43NJGryjMJ510Gu+Gx7cLdJwHo6Y6EpQTTqf1xthyD1KvwzVcVswAGAt4ezDHT3pflF3mkNry5ApHUNLuBCSwj+61IL7ocVuucAd4iA1yeShKrTm7lt+FA3PG0ABfmyVq3svIaHrolTBChnyEp3nys6OHhY+617l7jgiy4Vw4IMioSH2pMWxXJYqYsRpDOXF9Dc9iZoCZ1zLYgijxzHRfSmwkCCLzxb4+VEtte4kDPpjKEc/mtVrUw7B+/vF5FymtaX8TgEPv9DYBQQXq0dlJKts0o6LTcdZgRV7N/sVG5sK/N5S8GkvLBFL81GYEr8Gte7JuARjUNZl7BkC4rcuv9+d++yHs6pYw6r0ePMjRGiBiV6gC2woyeKeU2tBNiUSeYv9Ng+TC/0wbmvljMP9jdPguT77tSsS0ODA1aRKT9xV9FUX2w4Bka4Ht548zO9/00Z326PF3gLOGhlr63ynYBcYtA82fvuhPcwfzp15iGVqEIaHfVqnpySTzRKDH/l33Y=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(4143699003)(38070700021)(18002099003)(22082099003)(56012099006)(261021123027099003)(10067099003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?Windows-1252?Q?xO4d4C78fKNKlO0tVlNRzjSbFrVUrUQ6c2+OmPYn4oopakogV0W4gsKT?=
+ =?Windows-1252?Q?KIEEJk62oG0ZcXPItIdYoKVo+KpiISsR05VX9LK09d+OBym+lwXAianU?=
+ =?Windows-1252?Q?c6yXrQtI4niz9wjK9kT51j6TAq8K502Dw/msuMSURQyWJHLudgYRMrlV?=
+ =?Windows-1252?Q?mkkXsZdireIRwVZlwWhaXs7b1QBlMY7NrzYaxXJnMvmZp0ffhY070WiB?=
+ =?Windows-1252?Q?M0p/AeoFJDr/9RZCAm71XizIXZlbSDlnS4/TOal5OX/wq+ppFxaNFqpN?=
+ =?Windows-1252?Q?t9ODaTLz9Os60yntPk5HhfOonAX61WLQyYl6PQ6uDWvAM4a+1W14xCk8?=
+ =?Windows-1252?Q?MhL5opJ5lB931A6JUc9Nj6v/BSMqKdhg9AFyftGF0RB+aipTzX6aixwq?=
+ =?Windows-1252?Q?fIR2loFw9ZfIehf5ItmArPlGWzjMefOhrBIS0j0n8JQimo1Ojat2dv+C?=
+ =?Windows-1252?Q?l9WCk3fhZUkouNDtFdzin3VFcrAyvrpom22JgDVg5/1VzOp6QdrZAL+F?=
+ =?Windows-1252?Q?QnM6BezemYK/4OyBkU+rE/r07iB49Pgfqx2DI1JMw9O/oEfl3isMBtjG?=
+ =?Windows-1252?Q?aftQl7n4WBdYnmJREQcxyXG0BbHPluC9mcaDfOLWd0O+t8bnEIb0d+h7?=
+ =?Windows-1252?Q?K9ijb4y5HnBPjDRXDWzUTrn1aeWXTTyZRaHkuOwlIG4VkOAUR99UTp7Z?=
+ =?Windows-1252?Q?l875pB2zrOwm/6sFFuscANKBPbPzFoVwyM+JIZFXSd5j38vxp1jJY19V?=
+ =?Windows-1252?Q?jGy+jibikWM7FlESE454qO/VnOzEI8mihYC7DtyQ0KSXToJ7oG1QdFdL?=
+ =?Windows-1252?Q?9PvAFSlDtuuDB2ZHBF73TMMGMavM5tREzqAEBGJBnOyz4qvBNXCsfG7t?=
+ =?Windows-1252?Q?VLspC/NkDaaKnYCqF80O5cJn3quirnxzNeXpySwu8A9tHDEOusM0nhgl?=
+ =?Windows-1252?Q?vdrfzVZDNGNGWw0QcRBcTQI5BjZZoj52YyC9sLX1TZQ2BAGYH17d/3y5?=
+ =?Windows-1252?Q?Am1qy+tllug/uKLYJjJa8VjViwXr6nzhEMDEtLN1Vugar3qPEpOBg0ia?=
+ =?Windows-1252?Q?dWaa52WbiIxjC54FbA796PpsQplC7Vl1dC5lYzI4kC7Iv5v9CiMDeb3Y?=
+ =?Windows-1252?Q?4BRKtGJ3nY9xfOT7rPYLY4BB9DoV6JOQs1FS0BdaKeVkHUW9F6hMhP+L?=
+ =?Windows-1252?Q?5ekNgjfLiSjBG3t8ASSVnZohr2UbY4y4cfW7a3w9xjlWoUaDoHvuJYIY?=
+ =?Windows-1252?Q?uFuIMdju93jFAuaBtUkUlEjY/BYZI790s9VIZK1OsZGWBvNnY3C0W3+l?=
+ =?Windows-1252?Q?w2Hg19dHuhg+OD0G1yrtJzx9w3qUMKUBkt3t0dbELBbACgVfYTHbXNgA?=
+ =?Windows-1252?Q?kcRNC6VFgLGn8QC/Zp0nqozdB0hccpEpkNnfT/xd/9cpWPk0dV1rZajO?=
+ =?Windows-1252?Q?YZJ+iRpjcAKmJc83/s3+8CQn/AGfYjE3w0c7HopU/LwabtvdM0gvHJcB?=
+ =?Windows-1252?Q?s4IM4AxxCUbhvHOebQJbqEZep3Nq7rij6DKg/cCFAxvHgwYKUePHFEtf?=
+ =?Windows-1252?Q?rLai9142jqm2of6NTlXjW7c3wCY4btu4zlJPp+oXEAm1ouJ8AXdqXn5P?=
+ =?Windows-1252?Q?6+PcpJdtnq0S7PPS7NI7P4pzRejrcBBexL/fiFpx3+qn+sWSO58Kov+p?=
+ =?Windows-1252?Q?tl7kXWn0Xpfg93zkhqmaggwYfZvci1JAmmbqvhKgrv5krezawgxLWHNC?=
+ =?Windows-1252?Q?zD2MJAncMsLGnSP34KrYyQsZxTAjMnEQ8X8DWFAkhX03gB/XvnYW/kG1?=
+ =?Windows-1252?Q?s0OJ/9S+HcPI6CtjyquwRuxLjzhFk87sMF4kEYURnIwJgfWS29gOcBKp?=
+ =?Windows-1252?Q?MJC8RVyJLSPFcQ=3D=3D?=
+Content-Type: text/plain; charset="Windows-1252"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -76,163 +156,28 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] watchdog: imx2_wdt: Allow deferred probe
-To: sashiko-reviews@lists.linux.dev, Stefan Ghetu <stefan.ghetu@nxp.com>
-Cc: linux-watchdog@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
-References: <20261214092625.1991339-1-stefan.ghetu@nxp.com>
- <sashiko-outbox-268193@kernel.org>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <sashiko-outbox-268193@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - lists.linux.dev
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xd8dh-00000002BzT-2tJG
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:34652
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 18
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfM+1YMw1XX691sGgf36YQgyP/gB+NYeO1A2om1qGFBOYYy39/wZrGow4DHfYnut0IAZJpV5yZfdrW6L9f4TevJwzC6qedXWJRpJkota68hX2XY7BVLfX
- OX/1hUXC3OVIapXJ8ZGF98Yk6++4dOsu4kRj3CXOQ3/gPQJdJfZFOeIogTic8VV+MiNifuwIbTu06Z5hyXKFTjvWUv3tvJuj46c=
+X-OriginatorOrg: variscite.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AM6PR08MB5256.eurprd08.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 60ba4fb4-1c5b-489d-8c72-08df5a0101e5
+X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Dec 2026 16:40:48.2325
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 399ae6ac-38f4-4ef0-94a8-440b0ad581de
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: Jx34WJeF9+ywa7I06woWQYCcJuIMWoAgwmy/GCZRS0tHslXVI/54upoWbN7Ux2wVXSK6jTDS34dr/h1jNZmF2A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA4PR08MB6287
 
-On 12/14/26 01:37, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Low] watchdog: imx2_wdt Fixes tag cites wrapper commit 1cb9204cc6e2
-> - [Low] watchdog: imx2_wdt_probe() logs spurious dev_err() on
->    -EPROBE_DEFER
-> --
-> 
-> commit b87b92e9e8f4d6fad1c0490c285ef40029374c9e
-> Author: Alice Guo <alice.guo@nxp.com>
-> 
->> watchdog: imx2_wdt: Allow deferred probe
->>
->> The driver is registered with module_platform_driver_probe(), which
->> tries to probe the device only once at registration time and discards
->> the probe function afterwards. If a resource such as the watchdog
->> clock is not yet available, devm_clk_get() returns -EPROBE_DEFER and
->> the device is never probed again.
->>
->> This is seen on i.MX8MQ when the CCM clock driver is probed after the
->> watchdog driver, leaving the system without a watchdog.
->>
->> Switch to module_platform_driver() and drop the __init annotation from
->> the probe function so that deferred probing works.
->>
->> Fixes: 1cb9204cc6e2 ("watchdog: convert drivers/watchdog/* to use module_platform_driver_probe")
->> Signed-off-by: Alice Guo <alice.guo@nxp.com>
->> Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
-> 
-> [Severity: Low]
-> Should the Fixes tag point to bb2fd8a844d3 ("watchdog: Driver for the
-> watchdog timer on Freescale IMX2 (and later) processors.") instead?
-> 
-> Commit 1cb9204cc6e2 ("watchdog: convert drivers/watchdog/* to use
-> module_platform_driver_probe") only replaced manual module_init() and
-> module_exit() wrappers around platform_driver_probe().  The __init
-> annotation and platform_driver_probe() registration that prevent deferred
-> probing were already present from the original driver commit.
-> 
->> diff --git a/drivers/watchdog/imx2_wdt.c b/drivers/watchdog/imx2_wdt.c
->> index f3655f2a391cc..17444a632df9e 100644
->> --- a/drivers/watchdog/imx2_wdt.c
->> +++ b/drivers/watchdog/imx2_wdt.c
-> 
-> [ ... ]
-> 
->> @@ -475,6 +475,7 @@ static const struct of_device_id imx2_wdt_dt_ids[] = {
->>   MODULE_DEVICE_TABLE(of, imx2_wdt_dt_ids);
->>   
->>   static struct platform_driver imx2_wdt_driver = {
->> +	.probe		= imx2_wdt_probe,
->>   	.shutdown	= imx2_wdt_shutdown,
->>   	.driver		= {
->>   		.name	= DRIVER_NAME,
->> @@ -483,7 +484,7 @@ static struct platform_driver imx2_wdt_driver = {
->>   	},
->>   };
->>   
->> -module_platform_driver_probe(imx2_wdt_driver, imx2_wdt_probe);
->> +module_platform_driver(imx2_wdt_driver);
-> 
-> [Severity: Low]
-> With deferred probing enabled, will imx2_wdt_probe() now log a spurious
-> error whenever devm_clk_get() returns -EPROBE_DEFER?
-> 
-> drivers/watchdog/imx2_wdt.c:imx2_wdt_probe() {
-> 	...
-> 	wdev->clk = devm_clk_get(dev, NULL);
-> 	if (IS_ERR(wdev->clk)) {
-> 		dev_err(dev, "can't get Watchdog clock\n");
-> 		return PTR_ERR(wdev->clk);
-> 	}
-> 	...
-> }
-> 
-> Each deferred probe attempt during a normal boot will print a misleading
-> error message and leave the deferral reason out of
-> /sys/kernel/debug/devices_deferred.  Using dev_err_probe() here would
-> suppress the log on -EPROBE_DEFER and record the deferral reason.
-> 
-I agree with Sashiko. Please fix.
-
-Thanks,
-Guenter
-
+Hi Peng, Fabio,=0A=
+=0A=
+> That's a valid point. RMII is driven by 50MHz, not 125 MHz, though.=0A=
+> =0A=
+> Stefano, please confirm.=0A=
+> =0A=
+=0A=
+Sorry for the delayed reply. I=92m checking with our hardware team to=0A=
+confirm how the PHY reference clock is wired on both ENET1 and ENET2.=0A=
+I=92ll follow up here as soon as I have an update.=0A=
+=0A=
+Best regards,=0A=
+Stefano=
