@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797260526;
-	b=lvX0PdkTPNv1/whfLFTfhrQ1YHQeI1mpJ8Qj4B1Q4afU0LxkPvY4b/A/ZT8BGACBCTm0
-	 2q8qvx7F4PLftorvvWH4/g4nv2tTdRTFLZztkPxrXxUjlyijykXPFN3QKUqNLfBS3VbMI
-	 ZeSn2XHi26/0gK5xUnK7+1LycWnkz4XM8OInMqkg9BKn4CK6+jLB45aMw8zQ9HCCx6OGU
-	 HTtTiCV0uD8D9BygXJmscNM/y+CCWt1ryT88wAyb90YvFRUZ4STjKIUTkMZ0pWjWuqym6
-	 N4mEhRBNAOBkZQlcB8ZNfDsGk3uPgDx6DFHk/4L6ywMH7SpcgkEFbUVullCF4Nc+7jw==
+	t=1797260660;
+	b=mV3yxNKwGU1C7oqASIXAgExuEIxPPIZU0YG3PqLIjbs/cxSIe7FzSk+2QimwY9mO7jDa
+	 AChb+3hgM7z/8ewf1s4C3YaM7XEBbMK2z6tjq6XMpB9hhO9LUG+lcidrWSLIMVjwu08i2
+	 8m5n//2C3OtEHvx3TPc4QTbIrqiTLx3vIOmH6zYN3nRvMBHhN4rJmf3vTMFT7A1ZYg5R0
+	 +B7Uv4idzhSSliuRtoyB5FuMvGA4oZJVN3h1tP3PEqSMiaDzPvGD7O2GcEqf0pIj55eH1
+	 DtNPOZbepTjy0whajpN5VhPpwsyoTtfk8Fb4CU7k6gi4wTD/QLm8OIO+KIprimfbTFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797260526;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260660;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=N/Sm3wp+9tux6myEIhBHZreMC8b43/8MPySLqa18f1I=;
-	b=hgw63HFtoyZTlgrvRZwhS5HHCzLaPsz2zk6gqW7yY0GNWiNN2nkwoO/P0p7o3DRc6gdQ
-	 VPeLz3X1YCzH1kijm0oOhTkVzbSXkt7eyCBwCCHF3ro+sSuOOFAG8s6QZo1KtsQ7fY9ld
-	 Hl/mLBPM9F7y6KAHt1NL4F9DvV4bqV3k4GftLhDAwqeCGLI9fpHmmbIEWAqpp8xRUkOw4
-	 PWSAJ3v+M+XcVRSlKHP2KSw1/QB4tvE0bDL+nryZOwhZcS+sD5HpaCvtaSEiHINvcBIdD
-	 J/w9T2rj1+RQZz6ipzHqCQZnNrS7BtpKf7wbSyV96+g+iCT96+TJQIx8GVRhVwe9D4A==
+	bh=zjSpzP9mEECaN2QeiL5Sbvu/75m/PGkYWGb5s879dl4=;
+	b=N8Oa9VJT6VIUdhiv2kaVKQBt3cCI4GMADOTQLaDrr2BITERaE0g8LAhoqjxXyFKQxZ+6
+	 sAJSzFa7iXD0mHSkfuk+zsa4wZNw21gvykKcBkGFx0EbkGoXcYoE2RuYyD+kYaLG/1pSi
+	 gIGi374dcD3rM37Z/UfLTGeA1AIREMaTfFBacq0KOM9zTCYTRfo6LFZP2XyAODPfFf/mG
+	 joP+SPsTfiRWnVyQ2xtIWumPpQ5w/2m90S+9pTPwzmrsa9xEdz04sEUlsjWZ28aVYd8p6
+	 PWEjMFzmacKBR02mUQSs5yJrc47r/Aa9k7IcygT/BQiO3HbCvdX65oClUPBOG+j4C5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IlPap9ni;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QmkdQO0I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CE2E606A68A;
-	Mon, 14 Dec 2026 15:02:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3897606A6B0;
+	Mon, 14 Dec 2026 15:04:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IlPap9ni
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5C9A1F00936;
-	Mon, 14 Dec 2026 15:02:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QmkdQO0I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 314571F01565;
+	Mon, 14 Dec 2026 15:04:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797260526;
-	bh=N/Sm3wp+9tux6myEIhBHZreMC8b43/8MPySLqa18f1I=;
+	s=k20260515; t=1797260660;
+	bh=zjSpzP9mEECaN2QeiL5Sbvu/75m/PGkYWGb5s879dl4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IlPap9niQ5bvksw4WPLx3fC6nkIXYgt5oBz2nsCa2gilT9fs3819aBRr3Py5DNK9L
-	 kw/fXD+2GHOFpLamWJ9jvxFbJXct9G/7Xsd3tYu34jWpGkTlUmy3Iwwf4XG1OGsNoi
-	 YBFukG4CghD1uHh0Bs1VQ9T05r2Fe9xeZ4NRw+RFFRhWs73Gv/JR1zZ8X7THXO8zS8
-	 y9sEbDOKa4LkhczOVzqmxBokise2yh3PZkHXIucE6LadzHiEAVvN9/P+oLNgYM0hVk
-	 tU2vQG99lFM1lLceSGzscF8c5N6HRnzOrpQVlWm1T47mV6deMW2RwRidnrYAQqppLM
-	 BGdLmhC8sp0XQ==
-Message-ID: <sashiko-outbox-268800@kernel.org>
+	b=QmkdQO0Ih8ZGkL4Rj6NqYTAaahqZZVLNTZUwSjSmgSVKfJHBfg51b2Q1/6vL5ZQmg
+	 5YHJGTUaodiwz+NQj4Tgg7uaf5HxGjxGr3Ol0rV2Nu0zzYPE42l5CXHByNVS9DwuCS
+	 J+DB83lT4xIKri4fGuVQTxJTnYhax/lPRJGQpNLKGeJErvWjtrilIs9FSx96gJzVAQ
+	 p2jCl5uhkh8avTEWKta2Td1zUID3IsZr5RFIKSKooNkCE2oE5C29dORPgzDPXr1d5C
+	 mkY+E9jSv/NayDpANK643s8zSQa9skWIMRO98X7UkIvYvS4n+noIpKya1VlizlO+2i
+	 MJaaWgfZCzMIA==
+Message-ID: <sashiko-outbox-268804@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] clk: imx95-blk-ctl: Fix runtime PM and APB clock
- handling on probe errors
+Subject: Re: [PATCH 2/2] clk: imx95-blk-ctl: Don't take prepare_lock in
+ runtime PM callbacks
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Laurentiu Palcu" <laurentiu.palcu@oss.nxp.com>
 Cc: linux-clk@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261214-imx95-blk-ctl-fixes-v1-1-7470d3fd7879@oss.nxp.com>
+In-Reply-To: <20261214-imx95-blk-ctl-fixes-v1-2-7470d3fd7879@oss.nxp.com>
 References: <20261214-imx95-blk-ctl-fixes-v1-0-7470d3fd7879@oss.nxp.com>
- <20261214-imx95-blk-ctl-fixes-v1-1-7470d3fd7879@oss.nxp.com>
+ <20261214-imx95-blk-ctl-fixes-v1-2-7470d3fd7879@oss.nxp.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
@@ -61,64 +61,92 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 15:02:05 +0000
+Date: Mon, 14 Dec 2026 15:04:19 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] clk: imx95-blk-ctl: imx95_bc_probe() leaks clk_apb when
-  suspend is blocked
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] clk: imx95-blk-ctl: unpreparing enabled clk_apb in
+  imx95_bc_probe() error path
+- [Low] clk: imx95-blk-ctl: missing pm_ptr() and pm_sleep_ptr() for new
+  PM sleep ops
 --
 
-commit 7d13ff079835c17de27334b7046ca6fbbf10486e
+commit b5865fbd9da7d75f3f85df839d4e62f71ab58aee
 Author: Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>
 
-clk: imx95-blk-ctl: Fix runtime PM and APB clock handling on probe errors
+clk: imx95-blk-ctl: Don't take prepare_lock in runtime PM callbacks
 
-This commit checks the return values of devm_pm_runtime_enable() and
-pm_runtime_resume_and_get() in imx95_bc_probe(), drops the runtime PM
-reference on the cleanup path, and disables and unprepares bc->clk_apb on
-all probe error paths.
+This commit prepares the APB clock once during probe and switches the
+runtime PM callbacks to clk_enable()/clk_disable() to avoid taking
+prepare_lock during runtime PM transitions.  For runtime-PM-enabled
+instances, it moves clk_unprepare()/clk_prepare() to new .suspend_late and
+.resume_early callbacks.
 
 > diff --git a/drivers/clk/imx/clk-imx95-blk-ctl.c b/drivers/clk/imx/clk-im=
 x95-blk-ctl.c
-> index 84b6609343b15..d377273f2b6d2 100644
+> index d377273f2b6d2..8b859930c0849 100644
 > --- a/drivers/clk/imx/clk-imx95-blk-ctl.c
 > +++ b/drivers/clk/imx/clk-imx95-blk-ctl.c
 
 [ ... ]
 
-> @@ -462,6 +473,11 @@ static int imx95_bc_probe(struct platform_device *pd=
-ev)
->  		clk_hw_unregister(hws[i]);
->  	}
+> @@ -497,7 +504,10 @@ static int imx95_bc_runtime_resume(struct device *de=
+v)
+>  	struct imx95_blk_ctl *bc =3D dev_get_drvdata(dev);
+>  	int ret;
 > =20
-> +	if (pm_runtime_enabled(bc->dev))
-> +		pm_runtime_put_sync(&pdev->dev);
-> +disable_apb:
-> +	clk_disable_unprepare(bc->clk_apb);
+> -	ret =3D clk_prepare_enable(bc->clk_apb);
+> +	if (!bc->apb_prepared)
+> +		return -EAGAIN;
 > +
->  	return ret;
->  }
+> +	ret =3D clk_enable(bc->clk_apb);
+>  	if (ret)
+>  		return ret;
 
 [Severity: Medium]
-Can this error path leak a reference to bc->clk_apb when runtime suspend
-is prevented?
+Can this leave bc->clk_apb unprepared while still enabled on the
+imx95_bc_probe() error path?
 
-pm_runtime_resume_and_get() invokes imx95_bc_runtime_resume(), taking a
-second reference on bc->clk_apb.  The cleanup path relies on
-pm_runtime_put_sync() to run imx95_bc_runtime_suspend() and drop that
-reference before disable_apb: releases the first one.
+During probe of an rpm_enabled device, clk_prepare_enable() followed by
+pm_runtime_resume_and_get() -> imx95_bc_runtime_resume() leaves
+bc->clk_apb with prepare_count 1 and enable_count 2.
 
-If runtime suspend is blocked (for example, power/control set to "on"
-before probe), pm_runtime_put_sync() returns without suspending.  When
-probe fails, device_unbind_cleanup() calls pm_runtime_reinit() without
-invoking imx95_bc_runtime_suspend(), permanently leaking bc->clk_apb.
+If a later step in imx95_bc_probe() fails and jumps to cleanup:,
+pm_runtime_put_sync() may not runtime-suspend the device (for example if
+power/control is set to "on" before bind), so the extra clk_enable() is
+not dropped before disable_apb:
 
-With commit "clk: imx95-blk-ctl: Don't take prepare_lock in runtime PM
-callbacks" later in this series switching the callbacks to clk_enable()
-and clk_disable(), disable_apb: will also unprepare bc->clk_apb with a
-non-zero enable count, triggering the warning in clk_core_unprepare().
+drivers/clk/imx/clk-imx95-blk-ctl.c:imx95_bc_probe() {
+    ...
+	if (pm_runtime_enabled(bc->dev))
+		pm_runtime_put_sync(&pdev->dev);
+disable_apb:
+	clk_disable_unprepare(bc->clk_apb);
+}
+
+clk_disable_unprepare() then drops prepare_count to 0 while enable_count
+is still 1, triggering the WARN in clk_core_unprepare() and leaking an
+enable reference on bc->clk_apb once devres disables runtime PM.
+
+[ ... ]
+
+>  static const struct dev_pm_ops imx95_bc_pm_ops =3D {
+>  	SET_RUNTIME_PM_OPS(imx95_bc_runtime_suspend, imx95_bc_runtime_resume, N=
+ULL)
+>  	SET_SYSTEM_SLEEP_PM_OPS(imx95_bc_suspend, imx95_bc_resume)
+> +	SET_LATE_SYSTEM_SLEEP_PM_OPS(imx95_bc_suspend_late, imx95_bc_resume_ear=
+ly)
+>  };
+
+[Severity: Low]
+Should imx95_bc_pm_ops use RUNTIME_PM_OPS(), SYSTEM_SLEEP_PM_OPS(), and
+LATE_SYSTEM_SLEEP_PM_OPS() (which use pm_sleep_ptr()) without the #ifdef
+guards, along with .pm =3D pm_ptr(&imx95_bc_pm_ops) in imx95_bc_driver?
+
+That keeps the callbacks compile-tested in all configs while letting the
+compiler drop imx95_bc_pm_ops and the callbacks when CONFIG_PM is
+disabled.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-imx95-blk-=
-ctl-fixes-v1-0-7470d3fd7879@oss.nxp.com?part=3D1
+ctl-fixes-v1-0-7470d3fd7879@oss.nxp.com?part=3D2
