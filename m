@@ -1,102 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=40.107.162.25
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797280097;
-	b=neQruAgzqmfRICircmlhGbmvxHCMO4096aYWu0WL2Lj7yynIvbU9Lv7G/dwUOoznrBwm
-	 VVvTjXXEuhTsBhMcaS1GqBtYe9p12xvAA9RodqkGinUiUTndgQdIqI4ufWOsAQroL4eg8
-	 QdrbjMq0LioCOidANvZx4sq/Pi8KyExkL1iKQUGwxNG0wclSHDG2I6/601RA2PkVYa9TM
-	 MJaRxCkY5u4qgSGX5EgTjl3h/myD2XdHNr1Evm6aM8h68E7kLYEDWKSqPf8Us+VUPJe6d
-	 CwL7x05qq4hEUCmpS0pqce9sKVKhT6m3XzvwFBvQ6tSk6VG9DnU6Pipdn1IMVRT71FQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797280097;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=O7JtCLXtkhz/F8jaQk0haoHADp4WtGTwQfHtV5S6F7Y=;
-	b=r1wPLhtR0X0WrBBvP8YWmgnlqERbC3iGc54QbgUNbvM/9Zxga/Fq+L0btT8CJ+pSonq6
-	 jpfDNw6GhjrrLpQoP+vUsPVfGMM5dsmuw19OovNFKS7oHaDsqXQxIW6of0sg32R9QkGMY
-	 Odvhk5KYAdTgV/Vih1AL4cZroFD1/C35L4IWg3cOdkHxcuC81Phes7GStg0cN6zkdnfWE
-	 zeUpQ572JPC3tMsTkWMyVOgcwPk1D/oleZ8h8vGYNlEnERWgbDboU5hkEkaf1kd+ojqkQ
-	 v9PGu5xLLTUoH2ONJZ+ivYmBHwEh9UUp6FUWzsTQ/B0cIp+GvyTuy7BhIz92BaDSx7A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=fail reason="signature verification failed" header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=fH0ymtb0;
-	arc=fail smtp.remote-ip=40.107.162.25
-Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013025.outbound.protection.outlook.com [40.107.162.25])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797280690;
+	b=2+ALMFxwxAzDX15YyVstJzOrmDLFL/ggfu6qU/5p09Unj5+sa5hjtq4H29Nem1iF/Y0t
+	 iLR0jyu10CmRcCt5Pcz7L/Cl/+VIv3NX0jri1ph9onGQCJsMKuedz2AQaFCQHAxlN+hvB
+	 O2NFXqhTo193RYjjkdGKapkxDiSekmj+eDHtWQprriJVcBrsSJ4ArXpWIbkpqZTONgA/X
+	 fX7A1uY8zTUAugMri2EvvGcw0d9ICSi7Ult37Ho2ZgBbtjTvX5hRKzG+tIfziLsDIx4RF
+	 SGo0qJOFXfYxVI6f21PJtcU2usoOecMtZ7AkN5Uxvp5rMU9zD4kMjbKl3xM5KfDrXIw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797280690;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=4esgMy5ojyzHF/IkphHRDMI4+QblTxn47K7ocXx3Ts8=;
+	b=UvVlvD54zM/D3de9hvRUVbbmiS0yV75WnQsaRLtZAIx3U3e0aIgKjJyXfKydxet/cLoE
+	 tjNLeuybzNyzu1Y150uABUXi1oZtxT41BzJ2hqgvbX6FGUQ0upTcJZZAczCZmSrPh7rBH
+	 sKb2d2QxO8tHs952Ow0fcsuFy4DuznN2rD4hyRTxy50fLSixcS4oD6jNbPKAd3oMb16wu
+	 HXWHwkd7lOx9A5YhUl3XfNiyaQMKzT8Nyh7lYSGg+g2Hwmzoev3KQhT5I3XIBADa7Z6mp
+	 azlC784fsyce78Z1vqlcpR/SR4oAJzp/7cAIAYTPMeI1cnCQkchA0Uj49Hi2bK/oJ5Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=VcfqQBuV;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CB00606A31F
-	for <imx@lists.linux.dev>; Mon, 14 Dec 2026 20:28:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CB00606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93641606A32E
+	for <imx@lists.linux.dev>; Mon, 14 Dec 2026 20:38:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93641606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=fH0ymtb0
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=p7WW10FK/lMRPwWSua+FTICdyds61UZmhA2QArP6TX/BWEmOJF7o6AmrffcdT0VSYW7f1Md8AIAYL3oBg9ty93FoBfbcJCiGIUFOLGvEXtkkGZROBC5452GewovgcQcD9iqX0cEwvSAjzSWb3v4m6s2djss51nn6h/10UYR0Ynv6q1YzhGXbWaQm9RWsytuPrSJ4tAfJ5ELGXk45cmlWJJ35dcjB1n0wKzWbSH9s8QzZnCqjIwPbj6JiO72rizKPbW+YWaYyxgy6p9+T4McD7rHT3Le6DEvN1wqwpn6Ra9Ri/TFU30QLmrx3W6hhWjRlVevgiaTl7t9CrW2q16CjRA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=O1YMumv/2uKIhOFvSQwvYpyKc+awNGPVHo+g2NebyOc=;
- b=R0nGL2pxwo+OzfY1gWD96ZyyVlGjhJ518N4Qxaf3NLVF+JMbod9UF8GH9jMhS2Mwjj/UW2ZkJ+kpEye+G4or3g6pwON0MS1qYU6fmPnNjtrtTeihdaXnz2aELJfOxKeBKfEf+3VO2XR4PNU+pXV3H0IV9gcJGDckKvCDES8cgXoFaXD6gnXxpc2cJdIiPh8vznF+c9zRKXCTI6qF/3CMES51Kgl1ajCcABf9I9rJO/qswXmqCxeGGVezOOGufc0GX1pwbvq+9wAkPTFy3z/EROzo26M0hcrqOW4k9yVEDBm8VDXXqgI+SiD0iyOFmZwejgtiDX96D/MIXHvFWFhhaA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=O1YMumv/2uKIhOFvSQwvYpyKc+awNGPVHo+g2NebyOc=;
- b=fH0ymtb05eJwEE43Wjy0tUvEtIEI60d1A0PZfrbH01wCmhnXmPKM0svoDwQ6mRBygqEEf9mWRJIijQb5jshDzJIfuEjWoSY53EDbk4PK5rXKnNVqIWYZZPsZooY2HK54FeagF+TRc9mNENYJuQQvn3Ot690x4WGmDuk6Rz4CqPVThn5OkDaX1vrPwD+H2xoGZ5qXUk8QF3Fh14RJTZcVe0E8CyJZ5CwkGHe++O7DdGlu0GnQpvOOVqQRqWF3XL6vR7wocc6kDLukxIo/tZVGirr7omGl38oAGSDsSJ1XTyZ0jtlavTi49VOB9FeohZ6bjxND6RuXjQKgFqv0cUQN0g==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by DB9PR04MB8123.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
- 2026 20:28:13 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 20:28:13 +0000
-Date: Mon, 14 Dec 2026 15:28:04 -0500
-From: Frank Li <Frank.li@oss.nxp.com>
-To: =?iso-8859-1?Q?Ma=EDra?= Canal <mcanal@igalia.com>
-Cc: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
-	"open list:DRM DRIVERS FOR TI OMAP" <dri-devel@lists.freedesktop.org>,
-	open list <linux-kernel@vger.kernel.org>, vkoul@kernel.org,
-	imx@lists.linux.dev, Frank Li <Frank.Li@nxp.com>
-Subject: Re: [PATCH 1/1] drm: use dmaengine API instead of raw function
- pointers
-Message-ID: <ayBRVGLEKmTInP2p@lizhi-Precision-Tower-5810>
-References: <20261002200620.230735-1-Frank.Li@oss.nxp.com>
- <axbafntxBDNxOrM6@lizhi-Precision-Tower-5810>
- <794fb425-48de-477b-9914-e1b6f8761f33@igalia.com>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <794fb425-48de-477b-9914-e1b6f8761f33@igalia.com>
-X-ClientProxiedBy: PH7P220CA0133.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:510:327::20) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=VcfqQBuV
+Received: from [192.168.88.20] (91-158-153-178.elisa-laajakaista.fi [91.158.153.178])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id E413DC64;
+	Mon, 14 Dec 2026 21:35:17 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1797280518;
+	bh=O2pkVBuo9Sgj6ArxvNnExAJwOaDzqJaqtIJ1vME/yAI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=VcfqQBuVcbTZT5zznmp1xMX557JVQjMEo7E9cjG3/nv3xQiRG8DB6dJiylEVpJAZE
+	 QhDanfb5ZKY0RZWe23xyjOiYyS3xwMYjkUixz1dA518ORh9GpybikhNgzYigV+J/Dq
+	 TwkTSOZoHhSKTFY6RSbLVR6U9WKv0KvhSZwUeDbA=
+Message-ID: <ddd474ae-8634-428d-92b3-fb8396a875fa@ideasonboard.com>
+Date: Mon, 14 Dec 2026 22:38:02 +0200
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -106,140 +54,100 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DB9PR04MB8123:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 07aa84eb-bd26-4906-86cf-2e905f4759d3
-request-id: 6380f15c-de0e-40b4-6608-08df5a20c6b6
-X-MS-Office365-Filtering-Correlation-Id: 6380f15c-de0e-40b4-6608-08df5a20c6b6
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|23010399003|7416014|376014|366016|1800799024|56012099006|4143699003|11063799006|261009221727099003|261009221227099003|261009220027099003|261009223327099003|261009223027099003|261026135527099003|18002099003|22082099003|261026121527099003|261026140227099003|261026130827099003|261102123227099003|261028144727099003|261022115727099003|261021135927099003|261021133027099003|261021121427099003|261022105027099003|261021130227099003|261022113327099003|261021123027099003|261022075727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	F1kN3BTitPDW1hXef0sPAN3bemDTqAQ3UnPHhmgIMxj4ONHOEmdidWWdtAb4XZ3hjuKFLOrPRCh5HUNKzjf03zIN/bNPTrUA0KHQgYD2ukvDPFhshsHOe/4wTEOf6FbY7Xpt1RA2ObxGyGvFcdnVmPh6eowK0TMxIUdLUXRLRmOWQQnv9A17o4Y3LYrmRk/xJplk0I4KcCj6+qQYlezjvMwo7D4WLtjdxeqxUE9YxYJbsc3/ImSuWfgp/+pHK9rCyiM1vQtDjpSIwCrwZksByf32FvO+N94SJBB3r5PP6L519fdJaK25YiJ0kMeI+/okzB8r7rZFmjHMowa2ZglOxJCYS+gHdkzk/k2jNYAtMm4PLNGM8tcEYQmNxNmLPEXqucMn+mV4vgh+CrAwDL91KKDm77nTuM5IkixXr6/nLc7PCfrPiRQ1lL7SwHTVrGA2W5kwl3ZBa2Fd2UVwl2aZjh2WFNDF6d3aHA9FK/u7JH/3g9jELOiqUK47dBbaKAzbTHt6FPvfdSSpfPqPxFYFYFPHTsoF1G0/YmI58+/0ykwG+x89jRHtX5oIN/vk/7kFQdg0jchmYo/Vx+M/lODtx8nZIt0xkhiBFGVJ3hSoq8xunKovNTxmRU/65/tFmhY4/MkzUu0O08T6nGVHD6KEhOQp+LGbZX55LsgtCb9tHek=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(7416014)(376014)(366016)(1800799024)(56012099006)(4143699003)(11063799006)(261009221727099003)(261009221227099003)(261009220027099003)(261009223327099003)(261009223027099003)(261026135527099003)(18002099003)(22082099003)(261026121527099003)(261026140227099003)(261026130827099003)(261102123227099003)(261028144727099003)(261022115727099003)(261021135927099003)(261021133027099003)(261021121427099003)(261022105027099003)(261021130227099003)(261022113327099003)(261021123027099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?iso-8859-1?Q?HJc0GIFD39jEkmPpY5l1HxkSWUH1UyYLdQrNprUJp3IH3O7R0uHUZcXJp4?=
- =?iso-8859-1?Q?ZU3WqUaQuEjMs8HmnZ8dSw13vRdgpZ+KmMd1ioel1UwyiF4xivzqXqSUmv?=
- =?iso-8859-1?Q?TQI4igvtXCjQaItAzM5pdJiu7wOr6SWeNYpZ1tx25sfGmkLvk1yUPOFQCo?=
- =?iso-8859-1?Q?nMK9SGCxNv/Nzc18hWLTBpR2zPU2DN+BIHn2RF9RFti7ueB2pOCRjE0OEv?=
- =?iso-8859-1?Q?NmC6g0qR6OsU8T9Sjd24AC++yEwn+tpOv+dzMOLtv+1KP3MlcuI1Jgqe6V?=
- =?iso-8859-1?Q?rGRi7BiZtIOnS3l5enSCaY01e87nted8N1WB4ELaYjSlHvMjwLr+cYZqDF?=
- =?iso-8859-1?Q?x3vMNiyV2AsRhdQzxKxWt/y46kkxflD5iP4meMvDTvrsNp4llELV/cvDoc?=
- =?iso-8859-1?Q?rY85gnGgxF6fg86VOqXBkAzVASQWt7wVG82hz92dUcqa+2fiKHg5gehN6t?=
- =?iso-8859-1?Q?pZs6Cm0UzgcPtl10ZvSBeOgcPM+xjcjCwRf43jZeVcI/IQKLnFgQBnFXqT?=
- =?iso-8859-1?Q?mpkp6AANp+ouaOn5VBTXxEu+r5chOHrRbzbmhgUdmM53NY6KtdVtTpETEh?=
- =?iso-8859-1?Q?0rZQSsYQi7t69rg7OtOM41TH/6lGXN4qSo8KQ0MvVsizhVaZfOk1OcIVgf?=
- =?iso-8859-1?Q?3hNvcYiyWnZkegiiBEsu1tiO5lpArdGIhIAk4lLtEv7o6m6cLJzCejvxVE?=
- =?iso-8859-1?Q?hErDU/GpzsQJ+Ef3sSfTI/90CbRTcW6pHUS+zue+wgNX8DKO409gOZuSsw?=
- =?iso-8859-1?Q?2eTIXOP/Hu+z2r+r+JYNfis//yDHm3QuS0xjLcyZJWKNgdwAv378On6K5S?=
- =?iso-8859-1?Q?FwmmIEEsyjqL2/+XJIhxHLpq4s6POOYTbFkWT36ky2HhpjsExFyiQ8DoJD?=
- =?iso-8859-1?Q?ovl7gnQEnhqUoLQ/0aO6tgyDJWYKXXviF2EN5hATgv2+CQvxQocb/JAumJ?=
- =?iso-8859-1?Q?5IDwdcmVOG0yR1g7zE1uCmtv7aBI06EJlqeRqiJnAGmXXBMXlvi6atC9mB?=
- =?iso-8859-1?Q?S+EWKYBuIwQ4oqcLFQCAK/VaxaeelRpNP/5au3nESb4RvJOKXT3sWn7rQQ?=
- =?iso-8859-1?Q?KbN5E+KeFHlpvbd9mnVl0G67YubhdNeI///6HOafY+JH1rfx8+vPyNBay5?=
- =?iso-8859-1?Q?Mb2QdQNkPbyqYfCxbKY0OasT/3+mw7Q09RV4MAbHTeVO97BC/63uYAxR44?=
- =?iso-8859-1?Q?KSzAARJ+zSfLl+Fn02S53+NVwT6IeWDDlHinrTDSAIGtJ8XJSkvGo2z20S?=
- =?iso-8859-1?Q?Tixa2lO/8NdZghVNK+woPgg/hYdOIqd4h7l4TN59ifjdixnRixl1vA67AA?=
- =?iso-8859-1?Q?6nCYXza0CvmBfGuYtskPzOt7Qh4Q8K3dPMmjTVFzWoxQ+Cb5ZduNg0Zvxn?=
- =?iso-8859-1?Q?zq6T/WhFOUlQQnwIauCMFlqcDpyiBKRxvQciXp9vcFt8nPHXGuX0C/Ru9W?=
- =?iso-8859-1?Q?7shuppUn3jG8T8DRG6WXNCYfSiv9tBynSWJsQfcN4MNlopAoEvQeCN0Fo1?=
- =?iso-8859-1?Q?X/JFs+zRg2g2qD3YhQpHIWSKMveZOIGFVicQ6AcJjKJV8JMXGID88ccL+f?=
- =?iso-8859-1?Q?BivUwX2p2EBsZZ/gUVQiHXjbw1yB7Cz3oCAP+dlrOwSrw2WpXoZo22l4Wd?=
- =?iso-8859-1?Q?C3YIMQQ+QOc8L3btU4HltgEK7hNBrqNge6vNl9lsAqC6RsAx5jG82B5/Fb?=
- =?iso-8859-1?Q?zzl+vAw/m0hMyyqPGhSJXZPbEteGGeVo0enpmpa4NBMIHMYlvZvGi8DZlY?=
- =?iso-8859-1?Q?PMQ1XSpRRN5Xjc7vnd5c/f5zys3nDMYM4w3tFSD8lHoycTrdNnoDyfr2y0?=
- =?iso-8859-1?Q?MZ+iy/Px5p8EtaOCxRR7alhICwO0i8FKUwWu8dlwF1/OtddV0A1y?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6380f15c-de0e-40b4-6608-08df5a20c6b6
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 20:28:13.0539
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: kxMhDpVwzwewqstHpMSCRdK9ttPglNW3LMiXqY5kbw1iRANRTgiaaEUkyfVafPfBjUCfJUKgU5BNfPtQsaTq+ieSGDr1PznynXD/AQokA8mU3WdG9ns638rEu59FasQU
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR04MB8123
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/1] drm: use dmaengine API instead of raw function
+ pointers
+To: Frank Li <Frank.li@oss.nxp.com>, =?UTF-8?Q?Ma=C3=ADra_Canal?=
+ <mcanal@igalia.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Dave Stevenson <dave.stevenson@raspberrypi.com>,
+ Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
+ "open list:DRM DRIVERS FOR TI OMAP" <dri-devel@lists.freedesktop.org>,
+ open list <linux-kernel@vger.kernel.org>, vkoul@kernel.org,
+ imx@lists.linux.dev, Frank Li <Frank.Li@nxp.com>
+References: <20261002200620.230735-1-Frank.Li@oss.nxp.com>
+ <axbafntxBDNxOrM6@lizhi-Precision-Tower-5810>
+ <794fb425-48de-477b-9914-e1b6f8761f33@igalia.com>
+ <ayBRVGLEKmTInP2p@lizhi-Precision-Tower-5810>
+Content-Language: en-US
+From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Autocrypt: addr=tomi.valkeinen@ideasonboard.com; keydata=
+ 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
+In-Reply-To: <ayBRVGLEKmTInP2p@lizhi-Precision-Tower-5810>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 10:25:43AM -0300, Maíra Canal wrote:
->
-> On 07/12/26 13:10, Frank Li wrote:
-> > On Fri, Oct 02, 2026 at 04:06:19PM -0400, Frank.Li@oss.nxp.com wrote:
-> > > From: Frank Li <Frank.Li@nxp.com>
-> > >
-> > > Replace direct calls through dma_async_tx_descriptor and
-> > > dma_device function pointers with the proper dmaengine API
-> > > wrappers in vc4_dsi and omap_dmm_tiler.
-> > >
-> > > Assisted-by: LLM
-> > > Signed-off-by: Frank Li <Frank.Li@nxp.com>
-> > > ---
-> >
-> > Anyone take care this patch, which impact the whole dmaengine cleanup
-> > work.
->
-> If someone from the OMAP folks acks the patch, I can push it to drm-
-> misc-next.
+Hi,
 
-This is straightforward cleanup patch. Not necessary for OMAP ack (which
-already pending enough long time in mail list).
+On 14/12/2026 22:28, Frank Li wrote:
+> On Mon, Dec 14, 2026 at 10:25:43AM -0300, MaÃ­ra Canal wrote:
+>>
+>> On 07/12/26 13:10, Frank Li wrote:
+>>> On Fri, Oct 02, 2026 at 04:06:19PM -0400, Frank.Li@oss.nxp.com wrote:
+>>>> From: Frank Li <Frank.Li@nxp.com>
+>>>>
+>>>> Replace direct calls through dma_async_tx_descriptor and
+>>>> dma_device function pointers with the proper dmaengine API
+>>>> wrappers in vc4_dsi and omap_dmm_tiler.
+>>>>
+>>>> Assisted-by: LLM
+>>>> Signed-off-by: Frank Li <Frank.Li@nxp.com>
+>>>> ---
+>>>
+>>> Anyone take care this patch, which impact the whole dmaengine cleanup
+>>> work.
+>>
+>> If someone from the OMAP folks acks the patch, I can push it to drm-
+>> misc-next.
+> 
+> This is straightforward cleanup patch. Not necessary for OMAP ack (which
+> already pending enough long time in mail list).
+> 
+> maintainers show maintained by Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Reviewed-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
 
-maintainers show maintained by Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+  Tomi
 
-Frank
-
->
-> Best regards,
-> - Maíra
->
-> >
-> > Frank
-> >
-> > >   drivers/gpu/drm/omapdrm/omap_dmm_tiler.c | 2 +-
-> > >   drivers/gpu/drm/vc4/vc4_dsi.c            | 8 +++-----
-> > >   2 files changed, 4 insertions(+), 6 deletions(-)
-> > >
-> > > diff --git a/drivers/gpu/drm/omapdrm/omap_dmm_tiler.c b/drivers/gpu/drm/omapdrm/omap_dmm_tiler.c
-> > > index a2c702b831a7c..c5dd350f937f4 100644
-> > > --- a/drivers/gpu/drm/omapdrm/omap_dmm_tiler.c
-> > > +++ b/drivers/gpu/drm/omapdrm/omap_dmm_tiler.c
-> > > @@ -87,7 +87,7 @@ static int dmm_dma_copy(struct dmm *dmm, dma_addr_t src, dma_addr_t dst)
-> > >   		return -EIO;
-> > >   	}
-> > >
-> > > -	cookie = tx->tx_submit(tx);
-> > > +	cookie = dmaengine_submit(tx);
-> > >   	if (dma_submit_error(cookie)) {
-> > >   		dev_err(dmm->dev, "Failed to do DMA tx_submit\n");
-> > >   		return -EIO;
-> > > diff --git a/drivers/gpu/drm/vc4/vc4_dsi.c b/drivers/gpu/drm/vc4/vc4_dsi.c
-> > > index 0148f2befed14..b1626c2d3a582 100644
-> > > --- a/drivers/gpu/drm/vc4/vc4_dsi.c
-> > > +++ b/drivers/gpu/drm/vc4/vc4_dsi.c
-> > > @@ -628,16 +628,14 @@ dsi_dma_workaround_write(struct vc4_dsi *dsi, u32 offset, u32 val)
-> > >
-> > >   	*dsi->reg_dma_mem = val;
-> > >
-> > > -	tx = chan->device->device_prep_dma_memcpy(chan,
-> > > -						  dsi->reg_paddr + offset,
-> > > -						  dsi->reg_dma_paddr,
-> > > -						  4, 0);
-> > > +	tx = dmaengine_prep_dma_memcpy(chan, dsi->reg_paddr + offset,
-> > > +				       dsi->reg_dma_paddr, 4, 0);
-> > >   	if (!tx) {
-> > >   		drm_err(drm, "Failed to set up DMA register write\n");
-> > >   		return;
-> > >   	}
-> > >
-> > > -	cookie = tx->tx_submit(tx);
-> > > +	cookie = dmaengine_submit(tx);
-> > >   	ret = dma_submit_error(cookie);
-> > >   	if (ret) {
-> > >   		drm_err(drm, "Failed to submit DMA: %d\n", ret);
-> > > --
-> > > 2.43.0
-> > >
->
