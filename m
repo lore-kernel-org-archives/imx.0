@@ -1,54 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.250
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239271;
-	b=WPCmMSsOBwrjM3n0FS7do5+zzafIrKKnj9X19RmHxrosaezaUjOAefwFbnumuZX0/IXR
-	 hL7nQb34G7t6hGl/QIn0sGKmpSIf+jaXjRi9Q4LcYgXc80L+xUzLf/Q1G0Gz+eEgNgJWr
-	 58UIx10Lh4nlp8cGwg4ZhgPBMqCs57ouvoSeQroqt6pHTaAoQ0UPAlTqa75ONC0F5nord
-	 9qe+c+5DyJ89HuVqZ4u9uDk0Ddf08cE+Yw0PjYXSu5dR/mYlA3jpzYFjgrCvARXBfraCc
-	 B+X7+uewLIeBdNWLFk6jrB5jiyMTNuv4LQ5i7sNBjhoQOfa+VpXJNjFwL7B8EYLY8QA==
+	t=1797239282;
+	b=UVgNqWQCz8SZVeRiiIOLSLOMC1oA1wxn5WtR5QO0Wl9GkJc6n0EdJ3l6YcCEa2sLnqTk
+	 TgKl6FgtoVHoexg8k09r2q+ogSKWaRc0GI+/nJyAEAvBfvb2Rnq78Ev67eg/rds9nGUaB
+	 IZtkI8IE5h3WmVKlhF8nvQNwpUFYXXfEe6e+n+Ii+3l+etxNZlX2Ssv6UUg548WsGbjHN
+	 jN1qJrzsFXiW7M8c2XGG2NaBF6Oxx7EpoYk0Z34+MHEn911FdDTFhMtK6RfhspVeVwkV5
+	 v2ExQ3kHBq7G2Nz6zjo7S2pHbQw/xVptoBxZfvup2R8IltQC/9Kl1Tb5VWTP1UWxdDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239271;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239282;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=RXVFsMRzvMLcWsxFKlxUzFhCf36cj3MzBCpdJAaDWLc=;
-	b=w8JZJc94iv5aCcdTzU7MCseXlL0/hCUZHTe5+KKbOMydr6AZy/HOashMFJxu8P394tEE
-	 AQMuDIZk11T+CRtZ3k5cw7QDH7hqYwKB0Jwz27wRah7+AJwOyRciMcHhltrBzJXuYxNG8
-	 PAiwhq0aWAfpjImMQ/0F68f6H4vDkSEb21w/LmTuueEEdOe2kysvZ2o7RQDoA0jiHdtcC
-	 c71zRE0RzjYAMrq5pZbuljXXpj2C/9n4sUHOiac3PxWWFuRkd3US5Mz+isMVf+nWWc+rr
-	 YICY33eFpBXCiKZrJoBzYpkJFaDmAa8oWFFP6/v+yOJhf38D+2qcDYx5EDG0jzVibpg==
+	bh=kTFl0rY9vLnprEFnn8l9zZy5uPniMsk/yf+BxQqhfYo=;
+	b=nqru/eomtC/7pVKl09pwK8jnpWUYqg/YzOslL5UT7ri3/glwfDoPk3kq0rRWqbT6LZdP
+	 v65flWmxyE/3a7/ZoWt3+42M39NR78tAVVvQ+YMYv6Kcb0Gybn8Y0rGkAwCuG5j5KNPgv
+	 NgUGAWQUaMN8VhFHfvS7KXFmFZF0ULEAVzSxdUEwoNqOCefZrl15GZrebfErposmZcXAU
+	 jGFfMQq757AvRkSo7C1nYJe+Lk9UE71Ks0WkGONjKeoED/lOxjQUn+Ne0spIwP2dJAzxh
+	 SpfyLHT7t/BupYfbpFPIX3rYcosG4M8ax5tyI34kRPEZXssgAeie2NEVJcOu+f5kmpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WrfN/8Cg";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=O8fDHFW6;
+	arc=none smtp.remote-ip=91.218.175.250
+Received: from mta0.migadu.com (out-250.mta0.migadu.com [91.218.175.250])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E6FE606A32D;
-	Mon, 14 Dec 2026 09:07:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FBCE6070420
+	for <imx@lists.linux.dev>; Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FBCE6070420
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WrfN/8Cg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E9BF1F01563;
-	Mon, 14 Dec 2026 09:07:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239270;
-	bh=RXVFsMRzvMLcWsxFKlxUzFhCf36cj3MzBCpdJAaDWLc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WrfN/8CgYppMnEo+RfUatVFU2ZzGBTgY/n9FbjzLnqpx7Xm8xurKdcOrt6NqLrBSA
-	 9LNd6I9b8/+wtHEeL3DqQHOVVZ6VohO1qSi9xQlyfFqqXZh1u7IZc0pWdjMBlEGKgZ
-	 nhD8LzP1C2GUVZS0Fo0qZy95vdtC5etPwGfYFvZfZm6sqXrP04a9+E6CHV0NvXR0u6
-	 KAvUrB4lZ+IG0l14E4i04dyOygawmvjQ4tAGXPyjK4/QhqoIaLILCLUQIx/dKcnee4
-	 2C+xKo7f/fNi7W1NQcFLuvXlLZ+9M6d3+mCksBGQUU6qBI3XMTa7o0o2JruXtzz8Hk
-	 grzcR7hCO342Q==
-Date: Mon, 14 Dec 2026 10:07:48 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: imx@lists.linux.dev, Frank Li <Frank.Li@nxp.com>, 
-	Miquel Raynal <miquel.raynal@bootlin.com>, linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	Alexandre Belloni <alexandre.belloni@bootlin.com>, linux-i3c@lists.infradead.org
-Subject: Re: [PATCH] i3c: master: svc: initialize locks before requesting the
- IRQ
-Message-ID: <20261214-psychedelic-serious-vicugna-586738@quoll>
-References: <20261214082936.2497467-1-yuanfuxie@stu.pku.edu.cn>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=O8fDHFW6
+X-Envelope-To: imx@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=TI7gmIyxhWICaE/3y1sDg3tKURJPX1qBB8kJpJAWB0A=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797239279; v=1; x=1797844079;
+ b=O8fDHFW67g4fLIhTm5hfZvFJaEUCP7HmmBS4emj1U8fJ6nDBROEprpOU3zbs2G9xsjhQfmmW
+ 9CAcmJNOKtfl9kyV4lAk9TngpCU2zLAOOe08ky+ODEYFPXXh2G7v+ter7t++fZdHcUioe4URU+j
+ OVhQFt31KbET5q1sldeJ6cek=
+X-Envelope-To: imx@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 1001adcd8b9e88b0;
+	Mon, 14 Dec 2026 09:07:59 +0000
+X-Mizu-Trace-ID: 1001adcd8b9e88b0
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 14 Dec 2026 10:07:56 +0100
+From: Richard Leitner <richard.leitner@linux.dev>
+To: Mathieu Poirier <mathieu.poirier@linaro.org>
+Cc: Peng Fan <peng.fan@oss.nxp.com>, 
+	Bjorn Andersson <andersson@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>, Peng Fan <peng.fan@nxp.com>, linux-remoteproc@vger.kernel.org, 
+	Lee Jones <lee@kernel.org>, imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, weinshec@holodeck2.de, stable@vger.kernel.org, 
+	richard.leitner@linux.dev
+Subject: Re: [PATCH] remoteproc: imx_rproc: revert channel freeing order in
+ imx_rproc_free_mbox
+Message-ID: <ax-xZk8uih_LITbm@bombadil>
+References: <20261110-imx-rproc-free-mbox-v1-1-3e33ff98570d@linux.dev>
+ <avMgJNyGez2Eyr3a@nxa18884-linux-1.ap.freescale.net>
+ <awPmc_4VFkcpW0C_@bombadil>
+ <CANLsYkx=M_TXN10qAcQC0be065TYnzfOae6E8ss-9DTj9MzogA@mail.gmail.com>
+ <awaAMLAk8HJz9T7W@bombadil>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -60,60 +75,106 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261214082936.2497467-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <awaAMLAk8HJz9T7W@bombadil>
 
+Hi
 
-On Mon, 14 Dec 2026 16:29:36 +0800, Yuanfu Xie wrote:
-> svc_i3c_master_probe() requests the controller interrupt before it
-> initializes master->xferqueue.lock and the IBI slot bookkeeping.  A
-> leftover SLVSTART interrupt from the bootloader, or an IBI from a slave,
-> delivered in that window reaches svc_i3c_master_ibi_isr(), which locks
-> the zeroed xferqueue spinlock (the IBI bookkeeping is initialized later
-> as well).
+Just a friendly reminder for this fix. Maybe we could still fit it in the 7.4
+release?
+
+Or is there something still blocking this to get merged?
+
+Thanks & regards;rl
+
+On Wed, Nov 25, 2026 at 07:32:58AM +0100, Richard Leitner wrote:
+> On Mon, Nov 23, 2026 at 08:11:04AM -0600, Mathieu Poirier wrote:
+> > On Mon, 23 Nov 2026 at 01:09, Richard Leitner <richard.leitner@linux.dev> wrote:
+> > >
+> > > On Tue, Nov 10, 2026 at 09:46:12PM +0800, Peng Fan wrote:
+> > > > On Tue, Nov 10, 2026 at 01:29:08PM +0100, Richard Leitner wrote:
+> > > > >The imx_rproc driver is affected by a race condition in the shutdown
+> > > > >ordering in imx_rproc_free_mbox(). A received message might cause a
+> > > > >virtqueue_kick resulting in tx_ch access. When imx_rproc_free_mbox() is
+> > > > >triggered between the if (!priv->tx_ch) check and the mbox_send_message()
+> > > > >call in the imx_rproc_kick() function the mbox_send_message() then tries
+> > > > >to dereference a NULL pointer on the tx_ch (as seen in the call trace
+> > > > >below).
+> > > > >
+> > > > >Therefore fix this behaviour by first freeing the rx channel, so no new
+> > > > >messages are received and therefore no kicking on tx_ch can happen.
+> > > > >Afterwards release the tx channel.
+> > > > >
+> > > > >This problem was encountered on a fleet of i.MX8MP devices on about 1 in
+> > > > >500 system shutdowns, resulting in Oops below. This Oops was recorded
+> > > > >from a v7.3.0 kernel before the work-queue removal.
+> > > > >
+> > > > >    remoteproc remoteproc0: stopped remote processor imx8mp-cm7
+> > > > >    Unable to handle kernel NULL pointer dereference at virtual address 0000000000000008
+> > > > >    Internal error: Oops: 0000000096000004 [#1]  SMP
+> > > > >    CPU: 0 UID: 0 PID: 32710 Comm: kworker/0:1 Not tainted 7.3.0-XXX #1 PREEMPT
+> > > > >    Hardware name: XXX (DT)
+> > > > >    Workqueue: imx8mp-cm7 imx_rproc_vq_work [imx_rproc]
+> > > > >    pstate: 40000005 (nZcv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+> > > > >    pc : mbox_send_message+0x8c/0x178
+> > > > >    lr : mbox_send_message+0x88/0x178
+> > > > >    sp : ffff8000897f3b70
+> > > > >    x29: ffff8000897f3b70 x28: ffff80007a07b248 x27: ffff0000d90e1a20
+> > > > >    x26: ffff80007a07b328 x25: ffff0000c1d31300 x24: ffff0000d90e1a40
+> > > > >    x23: 0000000000000001 x22: 0000000000000005 x21: ffff8000897f3ba4
+> > > > >    x20: 000000000000000b x19: ffff0000c1b24240 x18: 0000000000000000
+> > > > >    x17: ffff80006a453000 x16: ffff800081ac8000 x15: 0000000000000000
+> > > > >    x14: 0000000000000040 x13: 0000000000000228 x12: ffff0000c115a3e8
+> > > > >    x11: 0000000000000000 x10: 0000000000000001 x9 : ffff800080cd6570
+> > > > >    x8 : ffff8000897f3ba0 x7 : 0000000000000002 x6 : 0000000000000000
+> > > > >    x5 : 000000000000000c x4 : 0000000004400000 x3 : 0000000000000000
+> > > > >    x2 : 0000000000000000 x1 : ffff0000cb268000 x0 : 0000000000000000
+> > > > >    Call trace:
+> > > > >     mbox_send_message+0x8c/0x178 (P)
+> > > > >     imx_rproc_kick+0x50/0xc0 [imx_rproc]
+> > > > >     rproc_virtio_notify+0x3c/0xa0
+> > > > >     virtqueue_kick+0x4c/0x68
+> > > > >     rpmsg_recv_done+0x224/0x658 [virtio_rpmsg_bus]
+> > > > >     vring_interrupt+0xbc/0x158
+> > > > >     rproc_vq_interrupt+0x40/0xb0
+> > > > >     imx_rproc_notified_idr_cb+0x20/0x40 [imx_rproc]
+> > > > >     idr_for_each+0x74/0x100
+> > > > >     imx_rproc_vq_work+0x2c/0x40 [imx_rproc]
+> > > > >     process_one_work+0x194/0x520
+> > > > >     worker_thread+0x19c/0x320
+> > > > >     kthread+0x134/0x148
+> > > > >     ret_from_fork+0x10/0x20
+> > > > >    Code: 37f80574 aa1303e0 97ffff39 f9400a60 (39402001)
+> > > > >
+> > > > >Fixes: 99b142cf7191 ("remoteproc: imx_rproc: Request mbox channel later")
+> > > > >Cc: stable@vger.kernel.org
+> > > > >Signed-off-by: Richard Leitner <richard.leitner@linux.dev>
+> > > >
+> > > > LGTM:
+> > > >
+> > > > Reviewed-by: Peng Fan <peng.fan@nxp.com>
+> > > >
+> > > > BTW: would you plan to fix the other issue that sashiko reported
+> > > > regarding imx_rproc_xtr_mbox_init()?
+> > >
+> > > Thanks for the review and sorry for the late reply.
+> > >
+> > > Sure. Should this be a separate patch or added to a v2 of this series?
+> > >
+> > 
+> > Please send another revision with the fix.
 > 
-> Initialize the queue, locks and IBI slots before devm_request_irq().
+> As Peng pointed out, the sashiko finding is handled by a series from Lee.
 > 
-> Fixes: dd3c52846d59 ("i3c: master: svc: Add Silvaco I3C master driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
-> Compile-tested on v7.3 (c03c1a14507d) with the default and W=1
-> configurations: no new warnings.  The patch applies cleanly to
-> v7.4-rc6 (292ac9b693fa).  Not runtime-tested: reaching the interrupt
-> window needs a Silvaco I3C controller described in a device tree, which
-> this x86 test environment does not have.
+> See: https://lore.kernel.org/lkml/20261123172140.3547896-6-lee@kernel.org/
 > 
->  drivers/i3c/master/svc-i3c-master.c | 10 +++++-----
->  1 file changed, 5 insertions(+), 5 deletions(-)
+> Therefore I will not send a v2 of this one. Please pick this patch (v1),
+> ideally as a fix for the next 7.4-rc. Thanks! :-)
 > 
-
-You sent multiple independent patches, to multiple independent
-subsystems. The amount of these patches clearly suggest this was
-AI generated and most likely not tested.
-
-More importantly, you sent all this work without properly organizing
-relevant patches into patchsets. This makes reviewing difficult
-and might cause multiple reviewers to address the same issue.
-Replying to the entire set is impossible and requires handling each
-patch independently, instead of applying or discarding the set.
-Maintainers also won't see the bigger picture of your work. Quite
-worrying.
-
-Please read kernel documentation BEFORE posting more work. It will
-explain you how to identify subsystems, how to organize your work per
-subsystem (so a patchset grouping multiple patches with a short cover
-letter), how to document the issue discovery method and what was
-or was not tested.
-
-It looks like you are doing the same approach as infamous last try from vulab.
-To remind: some maintainers marked everything from vulab as spam. Lesson to
-learn for you (my expectation was that you should NOT repeat known and obvious
-mistakes, but clearly doing any homework before posting thousands of emails is
-too much to ask).
-
-Best regards,
-Krzysztof
-
-
-
-
+> regards;rl
+> 
+> > 
+> > > regards;rl
+> > >
+> > > >
+> > > > Regards
+> > > > Peng
