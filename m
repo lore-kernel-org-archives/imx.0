@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797245493;
-	b=d0Sn8S0d4fmEQINsp8R521h0PR2UeRVOOf2911KFdLWI2pn3rR4bGWnu2vJGXvOhBbsF
-	 g/MUO0/eRXjy8wDO0HFw9SvlxSKkILmwU/LAaes7rugirZM/z4PwsNlLc8ZqlgoiEXAPw
-	 bZ8YxftuT9UCYqIbXMpqH7lD8dh+eXnVWA/AsmJM1FH8oUxKxP9aP18VX+muT6qiyl602
-	 w3FTyzdS9lc938qRcLJBnDiRduCuL7urzCKuhRkd4JubQZSZ+ai575Kch0E3w/twwNfdA
-	 L8z5QJ5YJ5O0ZBNJt2usKq9A/1Xr/QkDSYNI48T2B24JwYtoF2WLbtuKNM59fLJat+g==
+	t=1797245747;
+	b=dBfmJwht7p6eHPo2JHetS6k4yeEV/7CXFc4G7fRj6JdLAeJscomgHxEQmy3RHnel7sC1
+	 cDacAR4rL7cJvpPYv7nzHXgUJ19SB2H/Dl/9xzwYA1GBmh/Ui4ip2siuN4PxqgzHYRJpg
+	 Q36M5HlbaghPxoOlqgyP5zE4WsSgJh5vf3GfDKSwddNjfk1O8c/Jf1QMoG9CAx+qT42bB
+	 S6xuF8iz55edS7A6im6h5UnnwEqUA1ains/ngWZacxSROoLQ79WAdcWerN+KlDONX6kaz
+	 yu8Ya/nAAzICoz9Y0saZaNhlisNMU4F0XuzpjMOcfER+APLSC+pb+u55DizolOS8vgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797245493;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797245747;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=IeDxtMBaK/6GvwjPZeMkGlS+NT2VL0MhBj/ZS4RMqKU=;
-	b=KFQXEY3fJtrvvNbI4Qbh5a8kwVOBpQ3vJCHQ2zmK7myKx9MP3Vf0Ry1cwN1c0BtqR3vm
-	 WA1/HHaOoGFA0nWeQ1uuHYRCn4tT5wpRGP3p9UOh3CcBNC/pB554bQSdKpUW1aqR8fAyF
-	 Ww4900H+bqj80Sxca7Jm/NdzyHV7pdwcCKar/N1KRL3SLYc34tk6Q62k+U0hdoFUTpWgm
-	 +G+gMBn6wivR68lvPxFETOe8v/QioqC+DXpIg2r3VsTwIejipfakIG3XCzInGot00sawH
-	 BTFaRXtzIj4n3WcYO/yQmEFxDUKqEUnkhD92DCAtA1cgSSDpNs08SyqNN+qWnPVOxQw==
+	bh=+V6CuO2Ru8euU39gWUW/C8B+nRTC/6Wh/mE4yK/e0iQ=;
+	b=dHYqeupjpEnUIr19B2XRo3W13fuN48aIIfFvum2D1pOW7/XV0bhFq0Rd/ymhPpSURoP8
+	 tu5mODaLCbSFmzXR0haytd99lO/hWWRCrsN85aI5DeiNINWkxfN/BAg4icg7dYWEeB3IQ
+	 zKFnQn1DWmeUfOFQI41IGKMLqSi13KIJzSOvNP95Uw2San87Ee5uTtkxdK4jmTdgjKRdl
+	 Di6si33F8oUMmkpFwB9p7Rr0FpcTO0w4KV6A6JzG6P4KLs+Y5JzfWQfTnbb6Jea6oXFX2
+	 7ZYb5UutQ+fX1UvM8BUIJWrO0OCvZtnDzuXUw00EcYXDfYBE7ETzU/L+hEbw3EV07IA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bS78dM5n;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a94YILXO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B8CF606A32C
-	for <imx@lists.linux.dev>; Mon, 14 Dec 2026 10:51:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE36606A31D
+	for <imx@lists.linux.dev>; Mon, 14 Dec 2026 10:55:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bS78dM5n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EA7F1F01563;
-	Mon, 14 Dec 2026 10:51:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a94YILXO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EEFC1F01564;
+	Mon, 14 Dec 2026 10:55:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797245493;
-	bh=IeDxtMBaK/6GvwjPZeMkGlS+NT2VL0MhBj/ZS4RMqKU=;
+	s=k20260515; t=1797245746;
+	bh=+V6CuO2Ru8euU39gWUW/C8B+nRTC/6Wh/mE4yK/e0iQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bS78dM5n5K5OVThBhIsvr/muKm3lYG3WjELR14tutj6DqdlWCV+OUoiXitqlOWo8G
-	 dVpVDE5VaHg6vH/eL2u4PDhY3rX6WagpVX2ytenIA+3vBpGpHnERYQFNNS8aTgGVzb
-	 3FDlGLyvIm0l7fptlXqzA+GKC7trBoTcNHkmGrMvTV+F2UVFQSg8WyH+8vO0eZXqVv
-	 RZ+RqpvaroEu19DmbErf3wuY2ijBlp6fje4EXPxfVXzJtzYFSy769XUKPvVCiHNHMK
-	 rd8kheXXaZWV0Efd+5ukl32Zyb2RG9qhIHNcZ8VwhIWnEzvpJGV7yrlKmObw6VZH34
-	 jogwr5Nufrh/A==
-Date: Mon, 14 Dec 2026 11:51:29 +0100
+	b=a94YILXOyODZ6BRtvNhcY+jTdjuMHnazjmNZch8KF5EYQRSpyklO2UAla/7KxxbrJ
+	 nYWsYOCahFy7lVqo3t3jUd9ffzmIaGfLyd595+tHD+fyiXxCnfsd/LBOQaAdbVxTHB
+	 uBAC3IMRGlCrjPMFGysbVvvPP5WYha31ZXVfIj0+Y5BWbB+K2uVv9R478A7DVTLhKu
+	 tJrpYYzb8tBGnoQMNBTFzHKn984dGVTLVtbAZjFWxIaGE9fYh4bupdFt/9nmDKLR+I
+	 ILf5JgkEDI79FYJwPM6AktdKlVpN9GEytS6xbRZGeq/QCIp3kaVBbJJfEftldSUXtw
+	 kSqf+oCWWCIyQ==
+Date: Mon, 14 Dec 2026 11:55:43 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Frank.Li@oss.nxp.com
 Cc: soc@kernel.org, Frank.Li@nxp.com, kernel@pengutronix.de, 
-	imx@lists.linux.dev, alice.guo@nxp.com, B.Hahn@phytec.de, 
-	dario.binacchi@amarulasolutions.com, ddrake@baylibre.com, eberhard.stoll@kontron.de, 
-	ernest.vanhoecke@toradex.com, francesco.dolcini@toradex.com, frieder.schrempf@kontron.de, 
-	jjc@jclark.com, kaiwen.zhang@cn.bosch.com, krzysztof.kozlowski@oss.qualcomm.com, 
-	laurentiu.mihalcea@nxp.com, leonardo.costa@toradex.com, marex@nabladev.com, 
-	Markus.Niebel@ew.tq-group.com, maz@kernel.org, peng.fan@nxp.com, qijian.guo@nxp.com, 
-	rhi@pengutronix.de, shengjiu.wang@nxp.com, sherry.sun@nxp.com, 
-	stefano.r@variscite.com, vjardin@free.fr, wahrenst@gmx.net, wei.fang@nxp.com, 
-	y.moog@phytec.de
-Subject: Re: [GIT PULL] arm64: dts: freescale: updates for v7.5 part1
-Message-ID: <20261214-glossy-metal-macaw-046ac0@quoll>
-References: <20261127153423.3367187-1-Frank.Li@oss.nxp.com>
+	imx@lists.linux.dev, akhil.narayanan@in.bosch.com, antoine.gouby@toradex.com, 
+	cniedermaier@dh-electronics.com, dario.binacchi@amarulasolutions.com, 
+	emanuele.ghidoli@toradex.com, festevam@gmail.com, florian.ager@bshg.com, 
+	francesco.dolcini@toradex.com, guochang.qiu@cn.bosch.com, Haoning.CHENG@cn.bosch.com, 
+	leonardo.costa@toradex.com, leonhard.hesse@bshg.com, leoyang.li@nxp.com, 
+	Markus.Niebel@ew.tq-group.com, michael@amarulasolutions.com, petko.manolov@konsulko.com, 
+	primoz.fiser@norik.com, robh@kernel.org, roman@amarulasolutions.com, 
+	sebastien.szymanski@armadeus.com, sherry.sun@nxp.com, sympthicode@gmail.com, wahrenst@gmx.net
+Subject: Re: [GIT PULL] ARM: dts: imx: updates for v7.5
+Message-ID: <20261214-radiant-fiery-marmoset-a0b30f@quoll>
+References: <20261130165902.1973937-1-Frank.Li@oss.nxp.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -66,9 +65,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261127153423.3367187-1-Frank.Li@oss.nxp.com>
+In-Reply-To: <20261130165902.1973937-1-Frank.Li@oss.nxp.com>
 
-On Fri, Nov 27, 2026 at 10:34:15AM -0500, Frank.Li@oss.nxp.com wrote:
+On Mon, Nov 30, 2026 at 11:59:00AM -0500, Frank.Li@oss.nxp.com wrote:
 > From: Frank.Li@nxp.com
 > 
 > The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
@@ -77,13 +76,14 @@ On Fri, Nov 27, 2026 at 10:34:15AM -0500, Frank.Li@oss.nxp.com wrote:
 > 
 > are available in the Git repository at:
 > 
->   https://git.kernel.org/pub/scm/linux/kernel/git/frank.li/linux.git tags/imx-dt64-7.5-part1
+>   https://git.kernel.org/pub/scm/linux/kernel/git/frank.li/linux.git tags/imx-dt-7.5
 > 
-> for you to fetch changes up to 703836f46e57f515e81fd6da4dfa1f1cb0563d76:
+> for you to fetch changes up to 46b52e09e7e51f545d31732a554832dbc634ab9c:
 > 
->   arm64: dts: imx8mp-icore: add Engicam C.TOUCH 2.0 LVDS display overlay (2026-11-25 10:23:01 -0500)
+>   MAINTAINERS: Add entry for Toradex boards (2026-11-30 11:31:25 -0500)
 > 
 > ----------------------------------------------------------------
+> ARM: dts: imx: updates for v7.5
 
 Thanks, applied
 
