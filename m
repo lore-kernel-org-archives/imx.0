@@ -1,56 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797244320;
-	b=2eH9CkncIkIc1Qg59Ywx7Iee29xSQ+Gi/YS4VpGEz11xsk+6uKAHSb39JvfOwGqseX4a
-	 IAwWMphMzF3sf0Oi/7EzNvpSZDeQ7nanv+v2RImQxB8aVin97XCvBzHOxM59xT6vi99Cm
-	 fNUEO4cm3JiF/3xWgR6ZxWUjfmuHQ6Gs+kWup8NPNnXAwY6LfKt8eyoTExaxDI8HXAc5Y
-	 vxZdADQEs9N8ncjkBqehXJE8q7ZBIzIZ2wY6YlgFW3cYuD7z89ZZxNsIqUS5+w5Q6DfKe
-	 pYIQhPysKJft56K9Qnx6fOU4P/lsAIZF8WvIwCBvG0RP72UjhhjXgQr6iaY40yzEI1A==
+	t=1797245493;
+	b=d0Sn8S0d4fmEQINsp8R521h0PR2UeRVOOf2911KFdLWI2pn3rR4bGWnu2vJGXvOhBbsF
+	 g/MUO0/eRXjy8wDO0HFw9SvlxSKkILmwU/LAaes7rugirZM/z4PwsNlLc8ZqlgoiEXAPw
+	 bZ8YxftuT9UCYqIbXMpqH7lD8dh+eXnVWA/AsmJM1FH8oUxKxP9aP18VX+muT6qiyl602
+	 w3FTyzdS9lc938qRcLJBnDiRduCuL7urzCKuhRkd4JubQZSZ+ai575Kch0E3w/twwNfdA
+	 L8z5QJ5YJ5O0ZBNJt2usKq9A/1Xr/QkDSYNI48T2B24JwYtoF2WLbtuKNM59fLJat+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797244320;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=uaQpmQN5Cyhelk3v1hR8X1SSjOujQMbQoT+xXl4TOpw=;
-	b=FpxtJW1aUpE6l1HTJ/xr4xvrD7BlTC4uILnqYnOKj9K3Njq6VDXtWJnGPS+Xsx94gCbE
-	 X4XcTPKV2EZw5ADR1t2caagoN3eGysXKl4Bzh3J4zu963k6SWH6zNsdLgsjAKCRD2K9F0
-	 8LoAutUmDHMnGafHufBinkpafjgUl1e6SnNfFrEQa/K8UG2tf4zGXdzQm5ikJ2hqgC5t6
-	 E5Os78hHwwem6W1DZZeAHWWIR9931c/dhrLumIkm2haOTOl/j2L0L2ADI4UzrHutYa/mP
-	 6+nBR47+/sEIgaHz/kNq9YA/tgUY+8E4FnzN6VGg1ZsAbaKgK7mlXOhOFlMnzmRFIYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797245493;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=IeDxtMBaK/6GvwjPZeMkGlS+NT2VL0MhBj/ZS4RMqKU=;
+	b=KFQXEY3fJtrvvNbI4Qbh5a8kwVOBpQ3vJCHQ2zmK7myKx9MP3Vf0Ry1cwN1c0BtqR3vm
+	 WA1/HHaOoGFA0nWeQ1uuHYRCn4tT5wpRGP3p9UOh3CcBNC/pB554bQSdKpUW1aqR8fAyF
+	 Ww4900H+bqj80Sxca7Jm/NdzyHV7pdwcCKar/N1KRL3SLYc34tk6Q62k+U0hdoFUTpWgm
+	 +G+gMBn6wivR68lvPxFETOe8v/QioqC+DXpIg2r3VsTwIejipfakIG3XCzInGot00sawH
+	 BTFaRXtzIj4n3WcYO/yQmEFxDUKqEUnkhD92DCAtA1cgSSDpNs08SyqNN+qWnPVOxQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkhCiKZB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bS78dM5n;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FC14606A31D;
-	Mon, 14 Dec 2026 10:32:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B8CF606A32C
+	for <imx@lists.linux.dev>; Mon, 14 Dec 2026 10:51:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkhCiKZB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A454A1F00936;
-	Mon, 14 Dec 2026 10:31:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bS78dM5n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EA7F1F01563;
+	Mon, 14 Dec 2026 10:51:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797244319;
-	bh=uaQpmQN5Cyhelk3v1hR8X1SSjOujQMbQoT+xXl4TOpw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jkhCiKZB5c1JpdiqTDK8sEqZlHUOf7b1E7CelmcSfDfSyedqQtmQFPj1qVg0hlnyY
-	 ocntRkc7dsjyyFtxafsVQOXhHIOc/PvDSoRzQWxfNO7x91nt1OqieKJWUH8ggsunbT
-	 IJurPXP8Cj3ceNplfwkPbps+qMrsqb9HdTVIWA03o9W5Gzuojtkcn/0oKd8hyBCqUk
-	 bKaB02HjI27f693gNx8C+CePbv3JEqJ1FNnZv4nFjqoQxqX64rqgTT6zFbBhRJU5dU
-	 7Pk0GO2GmXXl6AaI2KhAMJu71lZoXqbZCJV61b8dnoODQqh3e33IX0WoN+nGHQj/Vt
-	 /Zc6KhgX7isSA==
-Message-ID: <sashiko-outbox-268307@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] dmaengine: imx-sdma: Reclaim descriptors on idle
- channel termination
-Reply-To: sashiko-reviews@lists.linux.dev
-To: shengjiu.wang@oss.nxp.com, dmaengine@vger.kernel.org, imx@lists.linux.dev
-Cc: vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261214101810.2913059-1-shengjiu.wang@oss.nxp.com>
-References: <20261214101810.2913059-1-shengjiu.wang@oss.nxp.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797245493;
+	bh=IeDxtMBaK/6GvwjPZeMkGlS+NT2VL0MhBj/ZS4RMqKU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bS78dM5n5K5OVThBhIsvr/muKm3lYG3WjELR14tutj6DqdlWCV+OUoiXitqlOWo8G
+	 dVpVDE5VaHg6vH/eL2u4PDhY3rX6WagpVX2ytenIA+3vBpGpHnERYQFNNS8aTgGVzb
+	 3FDlGLyvIm0l7fptlXqzA+GKC7trBoTcNHkmGrMvTV+F2UVFQSg8WyH+8vO0eZXqVv
+	 RZ+RqpvaroEu19DmbErf3wuY2ijBlp6fje4EXPxfVXzJtzYFSy769XUKPvVCiHNHMK
+	 rd8kheXXaZWV0Efd+5ukl32Zyb2RG9qhIHNcZ8VwhIWnEzvpJGV7yrlKmObw6VZH34
+	 jogwr5Nufrh/A==
+Date: Mon, 14 Dec 2026 11:51:29 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Frank.Li@oss.nxp.com
+Cc: soc@kernel.org, Frank.Li@nxp.com, kernel@pengutronix.de, 
+	imx@lists.linux.dev, alice.guo@nxp.com, B.Hahn@phytec.de, 
+	dario.binacchi@amarulasolutions.com, ddrake@baylibre.com, eberhard.stoll@kontron.de, 
+	ernest.vanhoecke@toradex.com, francesco.dolcini@toradex.com, frieder.schrempf@kontron.de, 
+	jjc@jclark.com, kaiwen.zhang@cn.bosch.com, krzysztof.kozlowski@oss.qualcomm.com, 
+	laurentiu.mihalcea@nxp.com, leonardo.costa@toradex.com, marex@nabladev.com, 
+	Markus.Niebel@ew.tq-group.com, maz@kernel.org, peng.fan@nxp.com, qijian.guo@nxp.com, 
+	rhi@pengutronix.de, shengjiu.wang@nxp.com, sherry.sun@nxp.com, 
+	stefano.r@variscite.com, vjardin@free.fr, wahrenst@gmx.net, wei.fang@nxp.com, 
+	y.moog@phytec.de
+Subject: Re: [GIT PULL] arm64: dts: freescale: updates for v7.5 part1
+Message-ID: <20261214-glossy-metal-macaw-046ac0@quoll>
+References: <20261127153423.3367187-1-Frank.Li@oss.nxp.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -60,82 +64,29 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 10:31:58 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261127153423.3367187-1-Frank.Li@oss.nxp.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] dmaengine: imx-sdma: sdma_start_desc() leaves channel status
-  at DMA_ERROR
---
+On Fri, Nov 27, 2026 at 10:34:15AM -0500, Frank.Li@oss.nxp.com wrote:
+> From: Frank.Li@nxp.com
+> 
+> The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+> 
+>   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+> 
+> are available in the Git repository at:
+> 
+>   https://git.kernel.org/pub/scm/linux/kernel/git/frank.li/linux.git tags/imx-dt64-7.5-part1
+> 
+> for you to fetch changes up to 703836f46e57f515e81fd6da4dfa1f1cb0563d76:
+> 
+>   arm64: dts: imx8mp-icore: add Engicam C.TOUCH 2.0 LVDS display overlay (2026-11-25 10:23:01 -0500)
+> 
+> ----------------------------------------------------------------
 
-commit 25c04c7bfd150058b16ac4aac193854bbf6a0998
-Author: Shengjiu Wang <shengjiu.wang@nxp.com>
+Thanks, applied
 
-dmaengine: imx-sdma: Reclaim descriptors on idle channel termination
+Best regards,
+Krzysztof
 
-This patch changes sdma_terminate_all() to reclaim submitted descriptors ev=
-en
-when no transfer is active, while leaving prepared descriptors on
-desc_allocated until submission or channel release.  It also detaches each
-worker batch under vc.lock and only waits for hardware when an active trans=
-fer
-was stopped.
-
-> diff --git a/drivers/dma/imx-sdma.c b/drivers/dma/imx-sdma.c
-> index 049d08ee9dcef..c785e5b7af0ce 100644
-> --- a/drivers/dma/imx-sdma.c
-> +++ b/drivers/dma/imx-sdma.c
-
-[ ... ]
-
-> @@ -1200,15 +1214,24 @@ static int sdma_terminate_all(struct dma_chan *ch=
-an)
-> =20
->  	if (sdmac->desc) {
->  		vchan_terminate_vdesc(&sdmac->desc->vd);
-> -		/*
-> -		 * move out current descriptor into terminated list so that
-> -		 * it could be free in sdma_channel_terminate_work alone
-> -		 * later without potential involving next descriptor raised
-> -		 * up before the last descriptor terminated.
-> -		 */
-> -		vchan_get_all_descriptors(&sdmac->vc, &sdmac->terminated);
->  		sdmac->desc =3D NULL;
-> -		schedule_work(&sdmac->terminate_worker);
-> +		sdmac->terminate_wait =3D true;
-> +	}
-> +
-> +	/*
-> +	 * Collect submitted work even if none is active. Leave prepared
-> +	 * descriptors on desc_allocated until submission or channel release.
-> +	 */
-> +	list_splice_tail_init(&sdmac->vc.desc_submitted, &head);
-> +	list_splice_tail_init(&sdmac->vc.desc_issued, &head);
-> +	list_splice_tail_init(&sdmac->vc.desc_completed, &head);
-> +	list_splice_tail_init(&sdmac->vc.desc_terminated, &head);
-
-[Severity: Medium]
-Can a preserved prepared descriptor run with sdmac->status stuck at
-DMA_ERROR?
-
-sdma_terminate_all() unconditionally calls sdma_disable_channel(), which se=
-ts
-sdmac->status =3D DMA_ERROR.  sdmac->status is only set to DMA_IN_PROGRESS
-during descriptor preparation in sdma_transfer_init(), not when
-sdma_start_desc() starts a transfer.
-
-If a client prepares a descriptor, calls dmaengine_terminate_async() or
-dmaengine_terminate_sync(), and then submits and issues that descriptor,
-sdma_tx_status() returns DMA_ERROR while the transfer is running.  For cycl=
-ic
-transfers, DMA_ERROR persists for the entire transfer and breaks clients su=
-ch
-as snd_dmaengine_pcm_pointer().
-
-Setting sdmac->status =3D DMA_IN_PROGRESS in sdma_start_desc() when startin=
-g a
-descriptor would avoid this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214101810.2913=
-059-1-shengjiu.wang@oss.nxp.com?part=3D1
