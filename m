@@ -1,55 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797241031;
-	b=s6IU+2QeqY3XiWalyZjJ71ExvqwnpIRqfkKqY8TSzhbwj1bCSN0nlhjXAllF4yu2fkZ4
-	 et8zdtXKGh8/FBQjUkKqdoCR4mVrsCu2XX3wWDtCEm0TFaq1/RApWexAVPkLyNIOZ5Hxs
-	 cpbTlGZLcQG+GUCFoF9uF8S8jatbbITAEVmeLvdhm9RkKMGeVLWVeIqEzFELoFEAnfbdV
-	 SLj351hdShalUpxsStRj+X279KjQ//Y9E0o3eVUrD+utlfHy/6qbsk5WbEQarTf2w3FZg
-	 66wm60/J3CqKAHS+GjzcqMn01W+FlqGVf/U6gyZcu+WYdiz3DtCbtTqVI43t3IszUrg==
+	t=1797241575;
+	b=Vwor7PH4p7VeDwnWdInIN3CPggafGbXUaYkJlrc9G8FkbOdr9ietarwbQdW6L8grBXzH
+	 /fEfgSD2y1vmRDhZFxmOWSGx+24bysZ0/KUKCkfCcMwx7/sF8M64T5xVDq3lcQMiDGCn/
+	 hQmle90AXfTMKQU8DbJ+/P8EbMJT6ym/wb5t/GdQm+zY/WUPuPmpRNy7hgsZVGaJ1Lw/2
+	 aF4vv308cLZpIJZMWQvWZWsxmSc2BLszcO4t5T/YyQy30w8f0AvJ6aZC4T1tXj5kf/cUi
+	 2yOIE7b1/4F0K4n2h4cOZaEKYU/qqeDACcsPUdL3d91tzYhzwFJcgOrNSxnTrFzfVhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797241031;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=1p0erSbwrQSzv9p91EhttS7Pb714ujde5LtbbHwziFI=;
-	b=pWRUrYKc/QhisluzFcW1zvaEzCDy3JuXqnpcEEU3meJlgxzpzLud3RO4hcMlNb0dAKq9
-	 AlXzepynWq+6GTLMgHwdipJvVh1TGZ57b4mDPJD93jMrFKmPfq6+Wt0tSx2dkdyw4fQY4
-	 qIDJTwQZGMpdugCbQgLZDDTxgraOnNuyeYKX/VjK4emrAV8xxYL8wFZzP/TDnXKELbEcS
-	 U3CD4xs6uWOHt2KB7oEx+Ek3yX30avoIvlQb+JkudSOE2HS6ZI+3xvR5EdSxUhLCWcJHN
-	 yObxPqziUtxwHaHLmVD0s+oOi01XKOLvnzSNroJBXkRmH6qXiNusU8ogOSYvHLpbNHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241575;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=v/sfGyKwVN6s9PQuwp3Ec6GNLzmNFQkLENbU89h37PU=;
+	b=J5E0mZBabAkni4wEbbfXSrBXkla9iDQXwF5yRo9KkHUyM2nYyUBviJkEkFp3OtIX/nln
+	 yQ4rBLy4dhnyZz3vGrNwbobW5i6AbCIItbTSr0D+fsqAFmo1FsZFmqFMocRM3Q6PtgJKE
+	 ap2wkOoCt5mFZClty1kFMbuRETSORt48YxfKwdFJi7OYuHpn8gbx7LAeKw9eF3PYhCmIi
+	 YJfmSqzsHp7ZMi6xZXMdBvUueYhjDND1qkDwmISh2aOghOFMNjDYaxrHF8U223uMTxpHU
+	 TAv2feU7dT3AgCOnLVmaUzPx5/djjFKMIORKNILT4bgKOQLzzEY034LE1NwkuNH3Hsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jiEd31oY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u9eLcLlf;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E187606A31D;
-	Mon, 14 Dec 2026 09:37:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 042C2606A31D
+	for <imx@lists.linux.dev>; Mon, 14 Dec 2026 09:46:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 042C2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jiEd31oY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FD471F01563;
-	Mon, 14 Dec 2026 09:37:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797241031;
-	bh=1p0erSbwrQSzv9p91EhttS7Pb714ujde5LtbbHwziFI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jiEd31oYWB9MzIIWwSfoMgvKJiIOoaLwZyxE9H1sHpWzwjJOmPkMgpcyKY0eaPX3x
-	 w0e0rUpcaVD+SH7EylDixU5xgM6jMhvVUMfQAlMYJPflkNEn4QbNQTJUiODyGLkYGl
-	 SJw6XVg+HBA3ZOEfjZkD5+H2gBjfYTICF0Q7JwoJTC/R3EiUkPmVcIlvx/Iw5GGll1
-	 ZNA5xa/H3A7sfUZl+A/QcxPrIJnKgkyyZDFjVHBHq8ZBIQqqe38RPWJBnkm4rBcOiv
-	 L+UFtGQwilPMQL6qj052J1HRftaSX2rWoGS0SsIbZ8sVuPcxi5A0kYVC+Sto/oJTs5
-	 lu7vXaoLONZ2g==
-Message-ID: <sashiko-outbox-268193@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] watchdog: imx2_wdt: Allow deferred probe
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Stefan Ghetu" <stefan.ghetu@nxp.com>
-Cc: linux-watchdog@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261214092625.1991339-1-stefan.ghetu@nxp.com>
-References: <20261214092625.1991339-1-stefan.ghetu@nxp.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u9eLcLlf
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4a357b1c649so1727840f8f.3
+        for <imx@lists.linux.dev>; Mon, 14 Dec 2026 01:46:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797241573; x=1797846373; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=v/sfGyKwVN6s9PQuwp3Ec6GNLzmNFQkLENbU89h37PU=;
+        b=u9eLcLlfTp5CvGR1bW2b2N0ZS5mHq/uP+GCjmjvw7LnWhN/2heB08US8NQVZQBOxPV
+         CWMqyx+irJIObUeJ6R2Ql6/giBS87jj33w3ESqR804Waf/0om2GWq/wCXe9oFXwxkbZk
+         Aibi+p2lKIdgpAU2LfDDCcQoW14IiPOSJLs3eepaqk1OhEZ++y2FYODqpcJT66DJS2I9
+         Ad0mAqlyXgJWf2ytZLLZror8+1gSR591eNfmsK39bMWj/nLrn4VWqln4Dq/Osp8Uu6N6
+         FWlvwxpwx3wPXDDuKm5XPaWDpEbFqfgaVFrh/AqX3u2V0GhcuVoT9/3YYN0zTsgIHvp8
+         csgA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797241573; x=1797846373;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=v/sfGyKwVN6s9PQuwp3Ec6GNLzmNFQkLENbU89h37PU=;
+        b=bOD0eyliXuIkUkd538mLgEU1gu5CYU2I1yDMSNKeTuqRb2uTAbKHxV8Ctqv7+3K8Lx
+         wBeTlKbFs+uISwDLr0t+Stm0QAUI+UGC2I9CIwWpplQUpicXNADBEOpnkiqNFSiMw2GJ
+         U4x7dUOTfTMYVecb683MNtS1gCZEI0PZwPkmSl6XeMB9tMB/Rgz6b/3KwtX6JiibUfRF
+         iD7s+l9klUAS12YOsbiiZBaK3o3P3CApoOLsvC6AkMaUe5RnNT1wHSuvWZxTRjQJo4id
+         7550gZISBKG6KgxKWigkfVIVZAc0EbH3wL/MvJPS9ls6kYw3Spl5AVTdZ+mrmy6XBv1z
+         uQGw==
+X-Forwarded-Encrypted: i=1; AL+hErEZeJnP4SfGJZzF8a1aWYOa8XSiOXyjtAsMUaPkmQp8J5Gk+4CIypAy8ih9byjLptlwHDg=@lists.linux.dev
+X-Gm-Message-State: APuU4Z8p/21BVaZ1DPjNbGEl1cJgsgrAtGh96ckgYM6vC4S4I3fUOyb1
+	A+PRiAz80sm3sGLjPlx25y0CqGRJeDNO2jBhbQ96gJP7O6V+jC1uj9AMUIgJbg==
+X-Gm-Gg: AZFdTZfJToHF9zxCoqQ9tdzReH+lLYIwOA6TFaGJm9kvhZTyExRIC9adrlX96Znhcew
+	Ai2O9uoYtI+tEEG6lW/Mv/0LPddAlhzDHnbydYwJOPi1DMkm8j9XCyglw8jBzWJUPlEGQ92UuVj
+	XnTisJHAQLhK+YFRpIMTOP9o53NqacGSX+2zZZc0bWyzaLYdSo11dRoPla7t9lcf29gie25v2m6
+	GJfzBKxJM3BBHZetcyMsHOeRygOU1NeXsxGmOV+Tv1MDTqgnmypJJH52slRzyBxy5IRh/v7LoRI
+	dGm3ppYjzV7yh/ihR+aCj2BW6j5im7RQPAo60dyqqULkO5iPiMtstG2eJjAyIU1cNqTJjhLDeQI
+	ZqT1f2y7f8BqJGdTltYJei7NVAGZeo7uxZdmiZEqK/dBFbqVjyVLinVZoZLsZFGExXV1EQzPTBN
+	i3slD0uJcNXdtwGnUyr3vS8qEOeNsBJQNpeZALNTLh+RqbqbctPGvjnfdJleYHMh6vPKNcq8Qhj
+	PcpsmF1YqkEYHX7dtgRXhjquuL5cmO5oL94DpuYSX3phgpclQn0aBKpQVqMaBRA2fLPqiLeW6OJ
+	EbkPHCde3+r1Rmi+sRDAv3BKLqsA+5nlY1CaBzs5xQZ8fCjcEKILwGWapjzh11QvzRidZlke5tg
+	jxH5Z1HISE9IsJ2OSd9ejfKcrhTRh
+X-Received: by 2002:a05:600c:3542:b0:4bb:7987:fbc4 with SMTP id 5b1f17b1804b1-4bc34d4c004mr127845695e9.19.1797241573123;
+        Mon, 14 Dec 2026 01:46:13 -0800 (PST)
+Received: from ernest.hoecke-nb (248.201.173.83.static.wline.lns.sme.cust.swisscom.ch. [83.173.201.248])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27a0e290sm170031415e9.0.2026.12.14.01.46.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 01:46:12 -0800 (PST)
+Date: Mon, 14 Dec 2026 10:46:10 +0100
+From: Ernest Van Hoecke <ernestvanhoecke@gmail.com>
+To: Rob Herring <robh@kernel.org>
+Cc: sashiko-reviews@lists.linux.dev, devicetree@vger.kernel.org, 
+	imx@lists.linux.dev, conor+dt@kernel.org, Frank.Li@kernel.org
+Subject: Re: [PATCH v4 1/4] dt-bindings: connector: Add Toradex camera
+ connector
+Message-ID: <ukuow62iczxja64s25r22skg2gw73dll2nui3hxrr56wwcx2ok@7krklucjnw44>
+References: <20261210-verdin-imx8mp-hmp-camera-ready-v4-0-cdd99c8793e2@toradex.com>
+ <20261210-verdin-imx8mp-hmp-camera-ready-v4-1-cdd99c8793e2@toradex.com>
+ <sashiko-outbox-261587@kernel.org>
+ <3sdt7uhemzo2oiva3piagqfvkzz5axbc4h57gsreoqpvjdonsi@ihkograacajs>
+ <20261211234102.GA2438715-robh@kernel.org>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -59,89 +102,72 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 09:37:10 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211234102.GA2438715-robh@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] watchdog: imx2_wdt Fixes tag cites wrapper commit 1cb9204cc6e2
-- [Low] watchdog: imx2_wdt_probe() logs spurious dev_err() on
-  -EPROBE_DEFER
---
+On Fri, Dec 11, 2026 at 05:41:02PM -0600, Rob Herring wrote:
+> On Thu, Dec 10, 2026 at 05:56:25PM +0100, Ernest Van Hoecke wrote:
+> > On Thu, Dec 10, 2026 at 04:20:31PM +0000, sashiko-bot@kernel.org wrote:
+> > > Thank you for your contribution! Sashiko AI review found 2 potential
+> > > issues to consider:
+> > > - [Medium] of: property: fw_devlink does not traverse gpio-map nexus
+> > >   nodes
+> > > - [Low] dt-bindings: connector: toradex,camera-connector uses base.yaml
+> > >   meta-schema
+> > > --
+> > > 
+> > > commit f71219e77617983b4e772f46312d56eb51c457d2
+> > > Author: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
+> > > 
+> > > dt-bindings: connector: Add Toradex camera connector
+> > > 
+> > > This commit adds a Devicetree binding schema for the Toradex 24-pin camera
+> > > connector, modeling its sideband reset, power-down, identification, and
+> > > power-control signals as a GPIO nexus.
+> > > 
+> > > Link: https://developer.toradex.com/hardware/hardware-resources/peripherals/toradex-camera-connector/
+> > > 
+> > > > diff --git a/Documentation/devicetree/bindings/connector/toradex,camera-connector.yaml b/Documentation/devicetree/bindings/connector/toradex,camera-connector.yaml
+> > > > new file mode 100644
+> > > > index 0000000000000..27fee3defde7e
+> > > > --- /dev/null
+> > > > +++ b/Documentation/devicetree/bindings/connector/toradex,camera-connector.yaml
+> > > > @@ -0,0 +1,81 @@
+> > > > +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> > > > +%YAML 1.2
+> > > > +---
+> > > > +$id: http://devicetree.org/schemas/connector/toradex,camera-connector.yaml#
+> > > > +$schema: http://devicetree.org/meta-schemas/base.yaml#
+> > > 
+> > > [Severity: Low]
+> > > Should $schema reference meta-schemas/core.yaml# instead of base.yaml#?
+> > > 
+> > > Using base.yaml# causes dt-doc-validate during make dt_binding_check to skip
+> > > the core DT binding meta-schema checks (such as cell, GPIO, phandle, and
+> > > keyword validation).  base.yaml# is reserved for generic common
+> > > consumer/provider schemas, whereas concrete bindings use core.yaml#.
+> > > 
+> > 
+> > with core.yaml, dt-doc-validate fails with "'gpio-controller' is a
+> > dependency of '#gpio-cells'". A pure GPIO nexus has #gpio-cells but no
+> > gpio-controller, so it can only use base.yaml.
+> > 
+> > Since the binding has been discussed before and was Acked by Conor, I
+> > think we're ok here.
+> 
+> Congrats on figuring out how to bypass most of the meta-schema. You must 
+> use core.yaml and that will need to be fixed if it doesn't work. I'm 
+> adding handling of gpio-map now.
+> 
+> Rob
 
-commit b87b92e9e8f4d6fad1c0490c285ef40029374c9e
-Author: Alice Guo <alice.guo@nxp.com>
+Hi Rob,
 
-> watchdog: imx2_wdt: Allow deferred probe
->
-> The driver is registered with module_platform_driver_probe(), which
-> tries to probe the device only once at registration time and discards
-> the probe function afterwards. If a resource such as the watchdog
-> clock is not yet available, devm_clk_get() returns -EPROBE_DEFER and
-> the device is never probed again.
->
-> This is seen on i.MX8MQ when the CCM clock driver is probed after the
-> watchdog driver, leaving the system without a watchdog.
->
-> Switch to module_platform_driver() and drop the __init annotation from
-> the probe function so that deferred probing works.
->
-> Fixes: 1cb9204cc6e2 ("watchdog: convert drivers/watchdog/* to use module_=
-platform_driver_probe")
-> Signed-off-by: Alice Guo <alice.guo@nxp.com>
-> Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+My apologies for that, I clearly had a strange misconception here..
 
-[Severity: Low]
-Should the Fixes tag point to bb2fd8a844d3 ("watchdog: Driver for the
-watchdog timer on Freescale IMX2 (and later) processors.") instead?
+I see that you already updated the meta-schema for gpio-map, thank you.
+I'll make sure to fix this in v5.
 
-Commit 1cb9204cc6e2 ("watchdog: convert drivers/watchdog/* to use
-module_platform_driver_probe") only replaced manual module_init() and
-module_exit() wrappers around platform_driver_probe().  The __init
-annotation and platform_driver_probe() registration that prevent deferred
-probing were already present from the original driver commit.
-
-> diff --git a/drivers/watchdog/imx2_wdt.c b/drivers/watchdog/imx2_wdt.c
-> index f3655f2a391cc..17444a632df9e 100644
-> --- a/drivers/watchdog/imx2_wdt.c
-> +++ b/drivers/watchdog/imx2_wdt.c
-
-[ ... ]
-
-> @@ -475,6 +475,7 @@ static const struct of_device_id imx2_wdt_dt_ids[] =
-=3D {
->  MODULE_DEVICE_TABLE(of, imx2_wdt_dt_ids);
-> =20
->  static struct platform_driver imx2_wdt_driver =3D {
-> +	.probe		=3D imx2_wdt_probe,
->  	.shutdown	=3D imx2_wdt_shutdown,
->  	.driver		=3D {
->  		.name	=3D DRIVER_NAME,
-> @@ -483,7 +484,7 @@ static struct platform_driver imx2_wdt_driver =3D {
->  	},
->  };
-> =20
-> -module_platform_driver_probe(imx2_wdt_driver, imx2_wdt_probe);
-> +module_platform_driver(imx2_wdt_driver);
-
-[Severity: Low]
-With deferred probing enabled, will imx2_wdt_probe() now log a spurious
-error whenever devm_clk_get() returns -EPROBE_DEFER?
-
-drivers/watchdog/imx2_wdt.c:imx2_wdt_probe() {
-	...
-	wdev->clk =3D devm_clk_get(dev, NULL);
-	if (IS_ERR(wdev->clk)) {
-		dev_err(dev, "can't get Watchdog clock\n");
-		return PTR_ERR(wdev->clk);
-	}
-	...
-}
-
-Each deferred probe attempt during a normal boot will print a misleading
-error message and leave the deferral reason out of
-/sys/kernel/debug/devices_deferred.  Using dev_err_probe() here would
-suppress the log on -EPROBE_DEFER and record the deferral reason.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214092625.1991=
-339-1-stefan.ghetu@nxp.com?part=3D1
+Kind regards,
+Ernest
