@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.23
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.3
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797263140;
-	b=QRYY7lNXTjDo+FcaC6SFt0kth3sPrd1Fmqb8aBrtQ9fVPFTLSIboXrYDLB6AcWauuxo1
-	 lwEV/mrJSHETNawVGxHm8aMXWcUnIdTAh2h1SJd78Oy+DJluQV6+ign5fQy7e8lRo9Roc
-	 Qvp0MDJI/ifXV7AKQQN6kpUBfm8AIWVXCQqNxx3AP/SJNYH2C/tHhRrbaOXZRch8KlgcD
-	 QapEZ22c/v4m3OptFk0WBhI1Ns8O2AqspZgKB3zKvfufqI0/fTvlZqyGGhA6p5KHU5+Pm
-	 bOBp5qBf2sRkLoVMmnIfyW+tZA9E4GwmuhiY+TPru/QVJTaV3JU6rvHC6pSxQAnJs+A==
+	t=1797263204;
+	b=uvSHGsnIkripNXKADMhMdF29QAbPA4b74zYgSs1yc8mHO0uq4wHrtJOfVr3/DgYRCELV
+	 bPcmZN2SVJojTDDfrwzQcN95JVQ7uqi/EVBsXdbLsbr3FIhlMUtSnfHz6TV50pBCYA1K1
+	 jmLc3ezvzs0TIEhyT+BbrNAlogOzSKxD22LSogeN8Ha5pv841/7/9dhVU+9crhNvBSB5i
+	 Dghqjk+b4r2hXb8MSZ7j2l9+6wDXn7vzZ9F6yhfcG4OycDcj7VrCfQWrilGDS8ZKpk4fE
+	 1U7nFAPvNG15QaLUvHGVo3TQZXHcvB/c4003sclYFP7Om+fJFE+4dX3gczS1jr8HBaw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797263140;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797263204;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:Content-Type:Content-Disposition:
 	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
@@ -24,53 +24,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=i2vAWjsvnIsNNJ0+7XPYGoauOdUheMccv3jLOgoPMJM=;
-	b=qbLOp7d1GLgrU47wGz+eoUddhmgds5GZBpTEJ8WA7MndLJNuR6/KSCJZDVAdPUWzU7Z3
-	 V0oh/KnJROJSS1Nw/tfBCHqjPQjsOT5515ToyZuR3Pas87JVh4YcgjgTvHyaBm2qpJ+zL
-	 a2/Nt64hvdZq5xwmrstiDj8jP2WVANvNI10qCFecXfJ4yCxLq8ASE5+n9VePZmuAbn7Yq
-	 IN+T/87T4Pqftp2HUwTZTjJII6VmHGn9CsVsRz+N0UNbDHQeYs+YkR8CGoFasEsL05HxB
-	 DokS6YzJrvyBaDYbIJBxxKqlym+U8ass9qZrqNhDvT2W8YZ2Gul3nmqFzNJIvfmLQAA==
+	bh=uDAt7uLSZJSs98HwoN2dGu8TXHWWoW/4UF1BSYIebRc=;
+	b=L+P23wFl+IJ19MhTO3tGPMGqUpXmy8AkVsXYBhDXFxbtE6b6ueer3bzoJouGTUvGvj7r
+	 osNoyDmbJR+BNUy+b3f4UaKuxk38+T8Z//aLqRtJ4mpB4e3Dj8uD47Ut6/AEgY4GICQb+
+	 eCFd8AHphEjqgxC3ihdtfRN8sN2XMVO4Ryhlae0ikM1pLZqjNP0VCjIRop8s6eodY4u9B
+	 GbUzs1MBbNhRpFuCGU75YsQZ+Vc5eOr9jI39BwGYFIyi2CNGNDF+9r+AKGWm9yd5APyog
+	 kSqrWuj0P3q6W4aCZq3aimJC758rbs1h9zKSbiourCLj3WSVonBLrvlBLns+ojy4QkA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.nxp.com;
 	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=F3Y1yBJL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.23
-Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013023.outbound.protection.outlook.com [40.107.159.23])
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=x04Fjzpa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.3
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011003.outbound.protection.outlook.com [52.101.70.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72004606A31D
-	for <imx@lists.linux.dev>; Mon, 14 Dec 2026 15:45:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72004606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07983606A31D
+	for <imx@lists.linux.dev>; Mon, 14 Dec 2026 15:46:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07983606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=F3Y1yBJL
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=x04Fjzpa
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=UmFnbpfg1ofYSF/J7NPdBcMi6eb+LbeyZtXTYlgny/fzuIzJiA+bSM70JCigkQAW3rpZi8/Up5Vzi07gznPjnD+D3H+eX3PPTO5AM45UmEQEUcGvTe40sq5a+KgAfFiN/AzKMUaLqRHGu14c79Blhszh5gF8BJHZsH7CSvK14aZ+wZoh8taX9Og2QAXJwyKdynaAZX76BBjTLoaI35zWdPyImJLbF+M45rOhHDgTLWJUl3MDiMbUhGIA27VOSdlwv5tB7iln/k0KeJiWNWR7OcXWBglHgMLQj+kHXs1IQvsZHXbv9AIyIgVwCTajSIw57904NoHZ6HSGroy6br52RA==
+ b=RAQ2s4B6BQNNvOXCsKJmn3RnNLcevLITAGNZkViftbQA8gWi0uFsjMTHLL+KGtKVZCApJB5dU17uQegGBRUjWjW8aapkDXWCNe9YzNpXJ22fiMvHW2sbVvLBDUJbrnoKRtegTw6L4HCJ23GTlof4VNKlOpIh7jOMFhZ4nmqYVCTQ0c0bmm7MXvl8OmYGilkauMuGXAvopCZltaz2ErqZZsngZDx5omLLlTXMv+z3aGVma4yrtoMYND6qIyc5ZM9kKl1MPE6Ze3ThCGpRnuJ0XKcIlPibWuHe2anfWUj1rOBEyymt2tH0IzDrJEg5v/+NRRwHl6ZykQUN7uSWJb+ONw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=i2vAWjsvnIsNNJ0+7XPYGoauOdUheMccv3jLOgoPMJM=;
- b=MBB1HR273BvvIgf8qMWKHGISBF81hWsUb6DR9ahk7RnCUsr6TOyyBAwRk1gec9JPdIZ1gbA/v8t6LSx5ZvS06Ge3JzI2VB0q9LEtQcKabUuFMPUGvTHnMggLw09hmpCmXepNhxBOdzTKyitJgLbvtac+XsgfbzoL6NC68PmASaJdQae2MIBAhAbJYeprrH8WLTsIErvxcL9I5/rqhPBtlDX5BFnwKOfL/Y2CVNyG0rF20EmQbXsJ1nfOgFLYLZbv3PEc5+em3CR2zpUJGhy9vDtztL1VPEObpUHT2AsEceVSEZtd64qtrswlw5hIb+GAAcgTPkh/3HmCzP3OhsoK5w==
+ bh=uDAt7uLSZJSs98HwoN2dGu8TXHWWoW/4UF1BSYIebRc=;
+ b=pQ+uxaYwl1iT4XW1ggrYLYlakQuOeDRUtWZGuWb87H/qziPYW/RzoSxe74okBtJB8bdaFTqfwF3Yvdfz8U55tp0HY5OS/7RCsY4Br077wFe219n0PeUz9pbSkoVL/116miTx3RWTfA9CV2x74xIByYKBDTMslwkw05kZo0+WvgzI0WC8Bntsw4f70iioPJ2v19hr/bbyRQvs40slWNMy2Kx4f0ooy9IvrZy/xFnaUw2Hvb1ealAk7LqSJzJ6KJAqOrzP2ktrAYIrayjpjyPVKpNzJQ6ye0m+AcU29vwdZrwDtE5O0lTPBdTXEQEbaFarZ3b29h8D012xKlufpjfU0Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=i2vAWjsvnIsNNJ0+7XPYGoauOdUheMccv3jLOgoPMJM=;
- b=F3Y1yBJL/bqjqIiQMQFyybVvl05UWf77T1m8D/Nb4ozdHJbmE+RELnIU7OHdzqoNie3dB/LUrIj8hMOEkBmakmvvvHAEtbEuhYaA43nFjLBnfS2fnq68RoN+33KdQOBhZSWmwDxUPkmjDszRcp1fEyjbsp1qagmPOYdexp9//um+tj3libxcOpkUWBoJteloAH1EWAxrb4gyOzeGTS/rPfhkp3Tlv3rKpGJ1mQtnqi07PtXaVtSL7Cx4i4fLpIlMWJ0n7By49AUvtR9p85faqraVZv4wDErmD1vZ9ww/3qwa6xTXGtfiAkePtP7zNfQMTu05ibCjzVUzUdErj1p8pQ==
+ bh=uDAt7uLSZJSs98HwoN2dGu8TXHWWoW/4UF1BSYIebRc=;
+ b=x04Fjzpah+fUmIzaPKNjefXAkiqYX7MIatU3GU8jqwdV3ceb6wYfQwtsIm0ZtK8QRBoB5P7ZdG5rPJ+APD8ZgvYLe7uj+ts6+/RXbOLjE5BpjW6XJ/CCKMA7TNoKx47xSi5DoYD43vLqbtBZUm0yQ4bd5IQVTtc85UtHNRECO7lGqO5j8nEvsAuUGG6/5n+XQPyupT2k1qBH07F/twtt7DM3WWsY7RUNi4gRYsKuIRr4TFBLi5/dqPp2IoU7q3s3Oeh2Y1p2U3qa9r3mF2okOSll+gnsII9HTxr9fh5yZaObr/IfQwHR/yM59jLDuchxwBTvC32gOloEcnwex2vE7w==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by AM9PR04MB8226.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
- 2026 15:45:36 +0000
+ by DB9PR04MB9283.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
+ 2026 15:46:20 +0000
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 15:45:36 +0000
-Date: Mon, 14 Dec 2026 09:45:28 -0600
+ 15:46:20 +0000
+Date: Mon, 14 Dec 2026 09:46:13 -0600
 From: Frank Li <Frank.li@oss.nxp.com>
 To: Peng Fan <peng.fan@linux.dev>
 Cc: Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
@@ -81,16 +81,17 @@ Cc: Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
 	Fabio Estevam <festevam@gmail.com>, linux-clk@vger.kernel.org,
 	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
 	Peng Fan <peng.fan@nxp.com>
-Subject: Re: [PATCH 08/10] clk: imx: imx6ul: Share identical clock parent
+Subject: Re: [PATCH 09/10] clk: imx: imx7d: Share identical clock parent
  tables
-Message-ID: <ayAPGOIN2j9_sNOe@SMW015318>
+Message-ID: <ayAPRV2TBcwsFNp3@SMW015318>
 References: <20261214-imx-clk-improve-v1-0-847cca65b083@nxp.com>
- <20261214-imx-clk-improve-v1-8-847cca65b083@nxp.com>
+ <20261214-imx-clk-improve-v1-9-847cca65b083@nxp.com>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214-imx-clk-improve-v1-8-847cca65b083@nxp.com>
-X-ClientProxiedBy: CPBP307CA0019.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380:2::7)
- To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+In-Reply-To: <20261214-imx-clk-improve-v1-9-847cca65b083@nxp.com>
+X-ClientProxiedBy: CPH2EPF00000139.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:388::615) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -100,153 +101,405 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AM9PR04MB8226:EE_
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DB9PR04MB9283:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: ccec5014-9386-4c74-81ef-4ee68b151616
-request-id: 11d240f0-459b-4604-af78-08df59f94b6c
-X-MS-Office365-Filtering-Correlation-Id: 11d240f0-459b-4604-af78-08df59f94b6c
+client-request-id: e7f84034-f0f5-4494-870e-4230b9e7752e
+request-id: a971b484-fd21-478d-a09b-08df59f96607
+X-MS-Office365-Filtering-Correlation-Id: a971b484-fd21-478d-a09b-08df59f96607
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|23010399003|19092799006|1800799024|366016|11063799006|4143699003|261009223027099003|22082099003|18002099003|56012099006|261028144727099003|261102123227099003|261021121427099003|261026140227099003|261021123027099003|261022105027099003|261022075727099003|10067099003;
+	BCL:0;ARA:13230040|19092799006|376014|7416014|366016|23010399003|1800799024|4143699003|11063799006|261009223027099003|18002099003|22082099003|56012099006|261022075727099003|261028144727099003|261102123227099003|261021121427099003|261021123027099003|261022105027099003|261026140227099003|261026121527099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	A24GqNzcdvyXV151bA4eLwTAIkRgSMGmcoC07UKUswpCPb+sc4CT6ASy19DfynnkyN/pzycr71r07dwc3xLMKZX0qRDlOakgrqWNAzAEvc0bfaFjo84M5b85D3cQlkYyk+8076a9c7sS7u3tIH5fWawk0qPCIhkagoZfZ/o04wXc7qjozUkH//yGLtTcB9d5O36eyJIbjw6abvdQBvCCLK1W2lqHhyHCtiCnsYY3Mva3QOlcfFGYO3wzxKBeVjoUQwzOuOovnSgNKoQj/9d5+sLpzDVTAcQxIkwdFyMh/znIR9qT2O5iLCoSRgYKI5YuHv91wbtzFyaQ6mU51PfdEZNSkAzMM8frfI5uPVYZCuw3n8ma9+H08ntOoPHHFH1AZvVDwWDlR5SzNiIS1mfBmVGJDLgjiil+99QsmL/YpgveyP9nuwgoDCfsdA2TtVhREmoHaA+FP4jC1EpRiyOcfH6eku/bnZrK0eosJy5t9qUocbq4HG+fN74lknCm4OOVxOsaqrUD3SgesgSzSXPY+rCOPceS596eONUv/1loN6yDFPCo3YQKov3ScNKKB2x1AJqFfQolX1+gn9MhMgvdlKy0kMH/XG6iE2n2OjxGhoUTseyJ1YeqduGhQliXRGIk/bpCMZekbHkTdeYSvBZAFAF1Fre376Qw2FamB1s2Xy8=
+	+IZU1CLyqymhgvlknoz90hc3ZbLBcyyABrziXW+P+oOdt3EVkVUaSpRtazYDaQt71K3eIOkKF3yAfOyxNwObnuQf//SEUo5Mf2rxdeq7UQUY6gwlF751W6skWDfEAiU8+e5+1SMBFMRoNQnmH3qY1Q2UrX5FtQOfojvqA/my46jNBU3/oulB2FMlrKpNFdkuDXFWv1H51hIEKXprqhOeqC6ukiUta+fsouTGFn5TQ3PSaigTxKJNnWSb9Yb7I2uGgY0cri1FZQhEYypCVYbHQmAAqQ57UK4411GRfausP077Z33W+gnTZxDhZybE9gepcq3I21FPk/VN99Vl9bDQ8kEd+brj4kIeO9MOKAvkr85GSAWTIT1mcWaudIq9h4OfRvWZEuo0R+htSweZ2ljV/E6pWSR6SUN7f/MBXuXSEJY7r/3jjFvKudhX3SIaU6V60axjPsg+Z3EeLVz4omJ9o4Uqg7dgkQT+bpoL1Rcd6IuaNdUwKvu2Py5nQgYGcz0tctYEbPHMXe8XTGQXO/WMurDFkIEsn4oC0rEy1GlncnVXJz5vaJp1KvtwwG98xEdY1urrs3Q06B8zN/+Bs3GOeE7W5h+M0C8YxMen+w6gdBxzwtyPIqbvKkzqRxgq6GU9eisNUnU0hI3zrdWCiFvSv1IgAVeQiKt3F7+uE1JooAQ=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(23010399003)(19092799006)(1800799024)(366016)(11063799006)(4143699003)(261009223027099003)(22082099003)(18002099003)(56012099006)(261028144727099003)(261102123227099003)(261021121427099003)(261026140227099003)(261021123027099003)(261022105027099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(7416014)(366016)(23010399003)(1800799024)(4143699003)(11063799006)(261009223027099003)(18002099003)(22082099003)(56012099006)(261022075727099003)(261028144727099003)(261102123227099003)(261021121427099003)(261021123027099003)(261022105027099003)(261026140227099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?scrEWu4fk6qg27Y8e7RP/GOSlBztTy3e9a74jAD6Kcag0zuFCiVs4QST1Mdl?=
- =?us-ascii?Q?0Up4rYea9EAX5WKYGRn+dy9RetH6/tGYtR3HUHD+IlvkDF3PYJZ68MIVis6a?=
- =?us-ascii?Q?YJuPzDLKydx3cj+my7VXFZp0AXp6gANXIb8fcCZsbfvx+wrGk/wzG++MXBTt?=
- =?us-ascii?Q?rkkTvGlbrJSb8331gAyEFVxJ4Owy4MKkMdU/vF52WCqQFaBbCzjeB9YNTu3k?=
- =?us-ascii?Q?2MtAJhaNBSsz5vQytlCMn2X2krO9rGV45liLPJG9yWtYJpZ0UOEhC6eHlZKt?=
- =?us-ascii?Q?Chl22J8JqjArngW2x+HxoDzHLC9VHSlmzU+hjptSbVPSEQwI4TUg2lqLgdWQ?=
- =?us-ascii?Q?QwGwie+ZMNKCm9SC9KlEuRwqewNmiXtPLPoNHXYSRy6mDhAr4pjmneSbapyh?=
- =?us-ascii?Q?/vqtEHFOwaqXjR+blCvshdFHSzu0/3Rb6DjnM9v3Q6x+Kls02Ult/qbj0Tdc?=
- =?us-ascii?Q?ayYqU4+oFpIwjeftwM22rxGVRB4rCZM4VLoZcDj1a3WvCOQTa76mwyJsSSSO?=
- =?us-ascii?Q?bXx5wcNk9D+Pw8mr631oCldyuRsz55WpB/uVzNsWJ2rVt7SqYYcf1beiJ55U?=
- =?us-ascii?Q?vSS0lFzke79g+5IOMW+a+eYasW++6ba9D5AZXuY/gICAI0DqMvXfyheWGvUC?=
- =?us-ascii?Q?Gy0B1axlqNhJoHeV+4WFO6B//EXI5EvN0MIhCq49PL+xSuqdb/AsJ2omM4Tb?=
- =?us-ascii?Q?Zt13cEr+lZkq5QivjiNgZbgHIUPUPvDNFEOF1lO0YG/l2mNDCVf+eCu6aOUR?=
- =?us-ascii?Q?uNgIl+pbSV9J/gvIJy18Rvbpd4k4e22lSSWANpY0op+u4SuiaKp5BI9Kot5Z?=
- =?us-ascii?Q?7OoggIutkOd316KAm7YU1odHOAjuYriAdNQ94FskKVQuoXaicPE5zIovlLvU?=
- =?us-ascii?Q?8d7tmcr6001plj7c3fHOzPMFn6G9yIWMqZmrQ452NVOSMhINdr4DR11gTWp5?=
- =?us-ascii?Q?2oGyoSeWhjDwXlzshjBkitp1n9LgWiiEmR/LpbMP8RMyMMmw6dXBl28Q69Rz?=
- =?us-ascii?Q?W8jgrF6XhuWFLsDb9hfgl3xPYa9FFPJkrAmoaGwSp77cRpJhzYbhD/YHDK6z?=
- =?us-ascii?Q?MF74z93nhVziWV8TlwT0KEyqotk71zYX68MAv4GppUvNIl40JLq9rHKC2159?=
- =?us-ascii?Q?y1Ug5uoDE9SMBofEWjsJ5G4GP9wV4XKrUhuj54eZ3AMEd7uNIjnNrqIulsBE?=
- =?us-ascii?Q?1osM0Vepy+iXvTjfgmLRb+Lx7yXw6hqdzjeelhqFFKNt5amW/U/lxnA6KNov?=
- =?us-ascii?Q?u6T9qt8poHcwUfP1OLgZH5fdLTZC2VaMid5w/9ikDiVsXZv4zBxzEYHeH0qS?=
- =?us-ascii?Q?UrS0Byu0EfCSTN/45KlxWbIp2bO6n2Wdh/EoobeTFWok61mu92zHqGPxT3PA?=
- =?us-ascii?Q?yzWlc9kk9XX6GW8Ewf0vPF4v80qszQSp081aZ/N1pCPnu4PhMfKwySDIoTPQ?=
- =?us-ascii?Q?9T1gApk4yD8Gep33olr7sJzUrulQG7p+/75uYxXoZGMcjRAeWqBrF5rpXV+E?=
- =?us-ascii?Q?G+Ic7QodbK0aqyWK/nkDsDfzYCZuG/WSDvoJ4P1eHNjf33Nh3ZmurI6p1o8e?=
- =?us-ascii?Q?mvRLArII7tXmeXVM9SUePa/Ztx+Hxmsz/oBH39njGeL0V0l39+265/LIi9Dz?=
- =?us-ascii?Q?XNr9vGGQ8GGZxKCy86E9yz3YmkxRB9dA1cmFhwnzBecTI6KodnWy1/XKRYmi?=
- =?us-ascii?Q?gHQCnbsRqzs8TPSUbDaQnml1cImLIUjn8IOMcUafUJycTfg4+ouXIsmr2ctw?=
- =?us-ascii?Q?QC99p8N3dzDoTRe2SzoZFDJxJlR0oIdMHIf8VZxyodDzXht2MY1t?=
+	=?us-ascii?Q?6Rs6x9tl2HmmJghwx2bbwDR3UcN/O3Ay/3ere8V92w/L0LaVZj9CB7yBYN2n?=
+ =?us-ascii?Q?lpkek/HWR8As5OrIQQXRWZACuSbT4pXla1sCVs3nKA8/lXSJRb05xZrpi2Mb?=
+ =?us-ascii?Q?ZA9IycDyPM1i4x76YLi60Pb9M6vLKZNiT8ugpQyLk7L892/iFdBcwdARM9v0?=
+ =?us-ascii?Q?HvSY2KSXG5wzhpCeCOLJS7i/IB/0s9EBw3xIQfnnMqriv4CBEQvmae/jxjIY?=
+ =?us-ascii?Q?qYOZNvEYmvEUW6SxE9LHPgE54VXES6mg9agssFMNaxY3JqPixsCFTIfqkE7M?=
+ =?us-ascii?Q?4cJZAtm4e00BrP+QIioUfmqK2s0kp28eooRwTSqz2CC5KFWxm6OfOOzXmkYQ?=
+ =?us-ascii?Q?w0WXcBC6nZNK5mmMrFamoo/OajJ0wI/IQTqMog3Opg9nMGUCp0dmLwQXZS6E?=
+ =?us-ascii?Q?jjl6ryoCxXgmU1/HN5tWlhjOjM/AAVfv181JyPsYs+jAeXUbuE0upe4oU3/C?=
+ =?us-ascii?Q?VkTIIIk5jr3ocGENV9awDyQ5F6x3bv/DPJpcIFkoveHjCoNk0ua97mlMv667?=
+ =?us-ascii?Q?AsFgxSyB7cFvQKkz6t2sqXj77RMdDeIrYoXufnwCz4SzyNApnZ5wAqMoF8//?=
+ =?us-ascii?Q?63BqcLjF/sNwjSlbd1gNHmRZa4qg1Ba0PXPjGRbVCVp8pZTnhv3b3hl/4PlL?=
+ =?us-ascii?Q?1/aDZc3/9THaLNOTXKqA1HfpUBa8PkbZDjS6Npr7JIGkaLg7w0lDv3RbG/mv?=
+ =?us-ascii?Q?1ucwyfIsvFghIqdBZXkn8kHukkFyOEWTkVzG7R5qrRHiXWlii7Uqc0AEjvTk?=
+ =?us-ascii?Q?jsXNAb3pF6CSWUD0e4Zl828HALqwvZLKSipg0YWSCCmVLwTpdwZUTifel2Vc?=
+ =?us-ascii?Q?/jm+zGAO/1InO8G2jR9hw+g3PZzFrNm21LWDKbC6vnsj+9vwkw2gGNpRoYJU?=
+ =?us-ascii?Q?oml4Q2PgIvdTGYDMLS+AvDGPPx8EIP+SveqvKhswadBokcSOQXxFzg8huubK?=
+ =?us-ascii?Q?gCEPKXnGtXtzxjxoWTzFdfS25QwCgr61hhR0LRz7hkPPBlKm6TLHIZhX0CEg?=
+ =?us-ascii?Q?OBXg5flJyCh2YFc+s8r3LADfVgUxECMnQeANpNcsqg//gw/t1vRRXD+DEiw3?=
+ =?us-ascii?Q?UdJtmaAIwt2SAl2L7ph0tjA8FZkY9ucnyBDRnd9ifbAiXmasHRqIunKrXQZb?=
+ =?us-ascii?Q?xYqaXDe4K04551SyzO4txngWP6mUdCNHfz+RCqkSSZI4kUjAvnpaEa8A4AD+?=
+ =?us-ascii?Q?vyFoq9JpRVZ+v9UdQi0KfoZa49qMZhoGjd1m/V7uy5ee4nPRvkR7JX5Y1x4Y?=
+ =?us-ascii?Q?Fxur1Vf6ZTg4790NI9Wg5eSCG6OANZ8BIJ1A5F/XHbGERbOY57iyzmCfbgNG?=
+ =?us-ascii?Q?w1lpWGGrCvppG1laZKjWG4bfitesJFgRXD4LYDEBipSXsRV0sgJSDw1JbN14?=
+ =?us-ascii?Q?mGDWq01stOxfiPdAMcSsREy9fMZ4hQOMA9aysg/X0o/T7IZA2qFNqv1zyMB0?=
+ =?us-ascii?Q?gE221O8FlULGqQ0cZ996UEchZLfGlNI4OH+RVUCLooX7CZuGt4KtSa42Elir?=
+ =?us-ascii?Q?IC4k1aFytcNFjmw0O5NcgV23yTay4TmJFd5Nzs7l4lBnupaqciV1rrh4NKrN?=
+ =?us-ascii?Q?iu7xXnarZdedsbQBF8gg0hRtb+QIJLzZQr+0k+JdN5TUJjcoV5RiTn0OOWDt?=
+ =?us-ascii?Q?zgshfZKJJpVoe6WdhuXIQ8mc+qv1sKURk8UHJWea2Xgyohoj5slZOqdwIF9/?=
+ =?us-ascii?Q?sa8uu7rn+x+gtV0dsW2FaS9lA6Ss4nnkXWUaLTvIohO37aKXsZv2B4e03mLT?=
+ =?us-ascii?Q?Q4uykTYckb7sCSIT4N4s5ZvWpyiRxcWjIHZenetcz+PXkwIbWqvh?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 11d240f0-459b-4604-af78-08df59f94b6c
+X-MS-Exchange-CrossTenant-Network-Message-Id: a971b484-fd21-478d-a09b-08df59f96607
 X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 15:45:35.9277
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 15:46:20.5972
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: qVE3RkQXrKkX4OW8ea+fV0LeKoFrLWM6iN/+sQKKTEXQucEas9y+04VtyHTHuBWZ6U87dncLsrytYln41tcTD2P6Q38xH6UJn6Zs9jg0vgZmwLumpI8ZxX5EkSPKrKyr
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9PR04MB8226
+X-MS-Exchange-CrossTenant-UserPrincipalName: 8AGe2XePSGIWsWPrnr3bE1qebgWUb63CKCu8t2ecmJDxZA4Z7/WJ5S+R/1kpOCGIUusWbkKhy1s9PlyCh8bLuhdqz7aZuEmvjC0l9ZfjneXIrkDeP7ZQD2E5uKcHpvYo
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR04MB9283
 
-On Mon, Dec 14, 2026 at 09:41:26PM +0800, Peng Fan wrote:
+On Mon, Dec 14, 2026 at 09:41:27PM +0800, Peng Fan wrote:
 > From: Peng Fan <peng.fan@nxp.com>
 >
 > Reuse a single const table for each identical ordered list of clock
 > parents. Preserve mux indices and clock registration arguments while
-> removing 4 redundant tables (56 bytes on 32-bit ARM).
+> removing 20 redundant tables (640 bytes on 32-bit ARM).
 >
 > Signed-off-by: Peng Fan <peng.fan@nxp.com>
 > ---
 
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
->  drivers/clk/imx/clk-imx6ul.c | 34 ++++++++++++++++++----------------
->  1 file changed, 18 insertions(+), 16 deletions(-)
+>  drivers/clk/imx/clk-imx7d.c | 259 ++++++++++++++++----------------------------
+>  1 file changed, 92 insertions(+), 167 deletions(-)
 >
-> diff --git a/drivers/clk/imx/clk-imx6ul.c b/drivers/clk/imx/clk-imx6ul.c
-> index c14856e3040f..7d625700ccff 100644
-> --- a/drivers/clk/imx/clk-imx6ul.c
-> +++ b/drivers/clk/imx/clk-imx6ul.c
-> @@ -37,14 +37,18 @@ static const char *periph_clk2_sels[] = { "pll3_usb_otg", "osc", "pll2_bypass_sr
->  static const char *periph2_clk2_sels[] = { "pll3_usb_otg", "osc", };
->  static const char *periph_sels[] = { "periph_pre", "periph_clk2", };
->  static const char *periph2_sels[] = { "periph2_pre", "periph2_clk2", };
-> -static const char *usdhc_sels[] = { "pll2_pfd2_396m", "pll2_pfd0_352m", };
-> -static const char *bch_sels[] = { "pll2_pfd2_396m", "pll2_pfd0_352m", };
-> -static const char *gpmi_sels[] = { "pll2_pfd2_396m", "pll2_pfd0_352m", };
-> +static const char * const usdhc_nand_sels[] = { "pll2_pfd2_396m", "pll2_pfd0_352m", };
->  static const char *eim_slow_sels[] =  { "axi", "pll3_usb_otg", "pll2_pfd2_396m", "pll3_pfd0_720m", };
-> -static const char *spdif_sels[] = { "pll4_audio_div", "pll3_pfd2_508m", "pll5_video_div", "pll3_usb_otg", };
-> +static const char * const spdif_esai_sels[] = {
-> +	"pll4_audio_div", "pll3_pfd2_508m", "pll5_video_div",
-> +	"pll3_usb_otg",
+> diff --git a/drivers/clk/imx/clk-imx7d.c b/drivers/clk/imx/clk-imx7d.c
+> index ebf482bfca7a..7bccf13d76a1 100644
+> --- a/drivers/clk/imx/clk-imx7d.c
+> +++ b/drivers/clk/imx/clk-imx7d.c
+> @@ -124,13 +124,11 @@ static const char *mipi_dphy_sel[] = { "osc", "pll_sys_main_120m_clk",
+>  	"pll_dram_533m_clk", "pll_sys_pfd5_clk", "ref_1m_clk", "ext_clk_2",
+>  	"pll_video_post_div", "ext_clk_3", };
+>
+> -static const char *sai1_sel[] = { "osc", "pll_sys_pfd2_135m_clk",
+> -	"pll_audio_post_div", "pll_dram_533m_clk", "pll_video_post_div",
+> -	"pll_sys_pfd4_clk", "pll_enet_125m_clk", "ext_clk_2", };
+> -
+> -static const char *sai2_sel[] = { "osc", "pll_sys_pfd2_135m_clk",
+> -	"pll_audio_post_div", "pll_dram_533m_clk", "pll_video_post_div",
+> -	"pll_sys_pfd4_clk", "pll_enet_125m_clk", "ext_clk_2", };
+> +static const char * const sai1_2_sel[] = {
+> +	"osc", "pll_sys_pfd2_135m_clk", "pll_audio_post_div",
+> +	"pll_dram_533m_clk", "pll_video_post_div", "pll_sys_pfd4_clk",
+> +	"pll_enet_125m_clk", "ext_clk_2",
 > +};
->  static const char *sai_sels[] = { "pll3_pfd2_508m", "pll5_video_div", "pll4_audio_div", };
->  static const char *lcdif_pre_sels[] = { "pll2_bus", "pll3_pfd3_454m", "pll5_video_div", "pll2_pfd0_352m", "pll2_pfd1_594m", "pll3_pfd1_540m", };
-> -static const char *sim_pre_sels[] = { "pll2_bus", "pll3_usb_otg", "pll5_video_div", "pll2_pfd0_352m", "pll2_pfd2_396m", "pll3_pfd2_508m", };
-> +static const char * const sim_epdc_pre_sels[] = {
-> +	"pll2_bus", "pll3_usb_otg", "pll5_video_div",
-> +	"pll2_pfd0_352m", "pll2_pfd2_396m", "pll3_pfd2_508m",
+>
+>  static const char *sai3_sel[] = { "osc", "pll_sys_pfd2_135m_clk",
+>  	"pll_audio_post_div", "pll_dram_533m_clk", "pll_video_post_div",
+> @@ -140,23 +138,17 @@ static const char *spdif_sel[] = { "osc", "pll_sys_pfd2_135m_clk",
+>  	"pll_audio_post_div", "pll_dram_533m_clk", "pll_video_post_div",
+>  	"pll_sys_pfd4_clk", "pll_enet_125m_clk", "ext_3_clk", };
+>
+> -static const char *enet1_ref_sel[] = { "osc", "pll_enet_125m_clk",
+> -	"pll_enet_50m_clk", "pll_enet_25m_clk",
+> -	"pll_sys_main_120m_clk", "pll_audio_post_div", "pll_video_post_div",
+> -	"ext_clk_4", };
+> -
+> -static const char *enet1_time_sel[] = { "osc", "pll_enet_100m_clk",
+> -	"pll_audio_post_div", "ext_clk_1", "ext_clk_2", "ext_clk_3",
+> -	"ext_clk_4", "pll_video_post_div", };
+> -
+> -static const char *enet2_ref_sel[] = { "osc", "pll_enet_125m_clk",
+> -	"pll_enet_50m_clk", "pll_enet_25m_clk",
+> -	"pll_sys_main_120m_clk", "pll_audio_post_div", "pll_video_post_div",
+> -	"ext_clk_4", };
+> +static const char * const enet_ref_sel[] = {
+> +	"osc", "pll_enet_125m_clk", "pll_enet_50m_clk",
+> +	"pll_enet_25m_clk", "pll_sys_main_120m_clk", "pll_audio_post_div",
+> +	"pll_video_post_div", "ext_clk_4",
 > +};
->  static const char *ldb_di0_sels[] = { "pll5_video_div", "pll2_pfd0_352m", "pll2_pfd2_396m", "pll2_pfd3_594m", "pll2_pfd1_594m", "pll3_pfd3_454m", };
->  static const char *ldb_di0_div_sels[] = { "ldb_di0_div_3_5", "ldb_di0_div_7", };
->  static const char *ldb_di1_div_sels[] = { "ldb_di1_div_3_5", "ldb_di1_div_7", };
-> @@ -57,9 +61,7 @@ static const char *perclk_sels[] = { "ipg", "osc", };
->  static const char *lcdif_sels[] = { "lcdif_podf", "ipp_di0", "ipp_di1", "ldb_di0", "ldb_di1", };
->  static const char *csi_sels[] = { "osc", "pll2_pfd2_396m", "pll3_120m", "pll3_pfd1_540m", };
->  static const char *sim_sels[] = { "sim_podf", "ipp_di0", "ipp_di1", "ldb_di0", "ldb_di1", };
-> -/* epdc_pre_sels, epdc_sels, esai_sels only exists on i.MX6ULL */
-> -static const char *epdc_pre_sels[] = { "pll2_bus", "pll3_usb_otg", "pll5_video_div", "pll2_pfd0_352m", "pll2_pfd2_396m", "pll3_pfd2_508m", };
-> -static const char *esai_sels[] = { "pll4_audio_div", "pll3_pfd2_508m", "pll5_video_div", "pll3_usb_otg", };
-> +/* epdc_sels is only used on i.MX6ULL. */
->  static const char *epdc_sels[] = { "epdc_podf", "ipp_di0", "ipp_di1", "ldb_di0", "ldb_di1", };
->  static const char *cko1_sels[] = { "dummy", "dummy", "dummy", "dummy", "dummy", "axi", "enfc", "dummy", "dummy",
->  				   "dummy", "lcdif_pix", "ahb", "ipg", "ipg_per", "ckil", "pll4_audio_div", };
-> @@ -257,10 +259,10 @@ static void __init imx6ul_clocks_init(struct device_node *ccm_node)
->  	hws[IMX6UL_CLK_PERIPH_CLK2_SEL]  = imx_clk_hw_mux("periph_clk2_sel",  base + 0x18, 12, 2, periph_clk2_sels, ARRAY_SIZE(periph_clk2_sels));
->  	hws[IMX6UL_CLK_PERIPH2_CLK2_SEL] = imx_clk_hw_mux("periph2_clk2_sel", base + 0x18, 20, 1, periph2_clk2_sels, ARRAY_SIZE(periph2_clk2_sels));
->  	hws[IMX6UL_CLK_EIM_SLOW_SEL]	  = imx_clk_hw_mux("eim_slow_sel", base + 0x1c, 29, 2, eim_slow_sels, ARRAY_SIZE(eim_slow_sels));
-> -	hws[IMX6UL_CLK_GPMI_SEL]	  = imx_clk_hw_mux("gpmi_sel",     base + 0x1c, 19, 1, gpmi_sels, ARRAY_SIZE(gpmi_sels));
-> -	hws[IMX6UL_CLK_BCH_SEL]	  = imx_clk_hw_mux("bch_sel",	base + 0x1c, 18, 1, bch_sels, ARRAY_SIZE(bch_sels));
-> -	hws[IMX6UL_CLK_USDHC2_SEL]	  = imx_clk_hw_mux("usdhc2_sel",   base + 0x1c, 17, 1, usdhc_sels, ARRAY_SIZE(usdhc_sels));
-> -	hws[IMX6UL_CLK_USDHC1_SEL]	  = imx_clk_hw_mux("usdhc1_sel",   base + 0x1c, 16, 1, usdhc_sels, ARRAY_SIZE(usdhc_sels));
-> +	hws[IMX6UL_CLK_GPMI_SEL]	  = imx_clk_hw_mux("gpmi_sel",     base + 0x1c, 19, 1, usdhc_nand_sels, ARRAY_SIZE(usdhc_nand_sels));
-> +	hws[IMX6UL_CLK_BCH_SEL]	  = imx_clk_hw_mux("bch_sel",	base + 0x1c, 18, 1, usdhc_nand_sels, ARRAY_SIZE(usdhc_nand_sels));
-> +	hws[IMX6UL_CLK_USDHC2_SEL]	  = imx_clk_hw_mux("usdhc2_sel",   base + 0x1c, 17, 1, usdhc_nand_sels, ARRAY_SIZE(usdhc_nand_sels));
-> +	hws[IMX6UL_CLK_USDHC1_SEL]	  = imx_clk_hw_mux("usdhc1_sel",   base + 0x1c, 16, 1, usdhc_nand_sels, ARRAY_SIZE(usdhc_nand_sels));
->  	hws[IMX6UL_CLK_SAI3_SEL]	  = imx_clk_hw_mux("sai3_sel",     base + 0x1c, 14, 2, sai_sels, ARRAY_SIZE(sai_sels));
->  	hws[IMX6UL_CLK_SAI2_SEL]         = imx_clk_hw_mux("sai2_sel",     base + 0x1c, 12, 2, sai_sels, ARRAY_SIZE(sai_sels));
->  	hws[IMX6UL_CLK_SAI1_SEL]	  = imx_clk_hw_mux("sai1_sel",     base + 0x1c, 10, 2, sai_sels, ARRAY_SIZE(sai_sels));
-> @@ -268,16 +270,16 @@ static void __init imx6ul_clocks_init(struct device_node *ccm_node)
->  	hws[IMX6UL_CLK_PERCLK_SEL]	  = imx_clk_hw_mux("perclk_sel",	base + 0x1c, 6,  1, perclk_sels, ARRAY_SIZE(perclk_sels));
->  	hws[IMX6UL_CLK_CAN_SEL]	  = imx_clk_hw_mux("can_sel",	base + 0x20, 8,  2, can_sels, ARRAY_SIZE(can_sels));
->  	if (clk_on_imx6ull())
-> -		hws[IMX6ULL_CLK_ESAI_SEL]	  = imx_clk_hw_mux("esai_sel",	base + 0x20, 19, 2, esai_sels, ARRAY_SIZE(esai_sels));
-> +		hws[IMX6ULL_CLK_ESAI_SEL]	  = imx_clk_hw_mux("esai_sel",	base + 0x20, 19, 2, spdif_esai_sels, ARRAY_SIZE(spdif_esai_sels));
->  	hws[IMX6UL_CLK_UART_SEL]	  = imx_clk_hw_mux("uart_sel",	base + 0x24, 6,  1, uart_sels, ARRAY_SIZE(uart_sels));
->  	hws[IMX6UL_CLK_ENFC_SEL]	  = imx_clk_hw_mux("enfc_sel",	base + 0x2c, 15, 3, enfc_sels, ARRAY_SIZE(enfc_sels));
->  	hws[IMX6UL_CLK_LDB_DI0_SEL]	  = imx_clk_hw_mux("ldb_di0_sel",	base + 0x2c, 9,  3, ldb_di0_sels, ARRAY_SIZE(ldb_di0_sels));
-> -	hws[IMX6UL_CLK_SPDIF_SEL]	  = imx_clk_hw_mux("spdif_sel",	base + 0x30, 20, 2, spdif_sels, ARRAY_SIZE(spdif_sels));
-> +	hws[IMX6UL_CLK_SPDIF_SEL]	  = imx_clk_hw_mux("spdif_sel",	base + 0x30, 20, 2, spdif_esai_sels, ARRAY_SIZE(spdif_esai_sels));
->  	if (clk_on_imx6ul()) {
-> -		hws[IMX6UL_CLK_SIM_PRE_SEL]	= imx_clk_hw_mux("sim_pre_sel",	base + 0x34, 15, 3, sim_pre_sels, ARRAY_SIZE(sim_pre_sels));
-> +		hws[IMX6UL_CLK_SIM_PRE_SEL]	= imx_clk_hw_mux("sim_pre_sel",	base + 0x34, 15, 3, sim_epdc_pre_sels, ARRAY_SIZE(sim_epdc_pre_sels));
->  		hws[IMX6UL_CLK_SIM_SEL]		= imx_clk_hw_mux("sim_sel",	base + 0x34, 9, 3, sim_sels, ARRAY_SIZE(sim_sels));
->  	} else if (clk_on_imx6ull()) {
-> -		hws[IMX6ULL_CLK_EPDC_PRE_SEL]	= imx_clk_hw_mux("epdc_pre_sel",	base + 0x34, 15, 3, epdc_pre_sels, ARRAY_SIZE(epdc_pre_sels));
-> +		hws[IMX6ULL_CLK_EPDC_PRE_SEL]	= imx_clk_hw_mux("epdc_pre_sel",	base + 0x34, 15, 3, sim_epdc_pre_sels, ARRAY_SIZE(sim_epdc_pre_sels));
->  		hws[IMX6ULL_CLK_EPDC_SEL]	= imx_clk_hw_mux("epdc_sel",	base + 0x34, 9, 3, epdc_sels, ARRAY_SIZE(epdc_sels));
->  	}
->  	hws[IMX6UL_CLK_ECSPI_SEL]	  = imx_clk_hw_mux("ecspi_sel",	base + 0x38, 18, 1, ecspi_sels, ARRAY_SIZE(ecspi_sels));
+>
+> -static const char *enet2_time_sel[] = { "osc", "pll_enet_100m_clk",
+> -	"pll_audio_post_div", "ext_clk_1", "ext_clk_2", "ext_clk_3",
+> -	"ext_clk_4", "pll_video_post_div", };
+> +static const char * const enet_time_sel[] = {
+> +	"osc", "pll_enet_100m_clk", "pll_audio_post_div",
+> +	"ext_clk_1", "ext_clk_2", "ext_clk_3",
+> +	"ext_clk_4", "pll_video_post_div",
+> +};
+>
+>  static const char *enet_phy_ref_sel[] = { "osc", "pll_enet_25m_clk",
+>  	"pll_enet_50m_clk", "pll_enet_125m_clk",
+> @@ -177,17 +169,11 @@ static const char *qspi_sel[] = { "osc", "pll_sys_pfd4_clk",
+>  	"pll_dram_533m_clk", "pll_enet_500m_clk", "pll_sys_pfd3_clk",
+>  	"pll_sys_pfd2_270m_clk", "pll_sys_pfd6_clk", "pll_sys_pfd7_clk", };
+>
+> -static const char *usdhc1_sel[] = { "osc", "pll_sys_pfd0_392m_clk",
+> -	"pll_dram_533m_clk", "pll_enet_500m_clk", "pll_sys_pfd4_clk",
+> -	"pll_sys_pfd2_270m_clk", "pll_sys_pfd6_clk", "pll_sys_pfd7_clk", };
+> -
+> -static const char *usdhc2_sel[] = { "osc", "pll_sys_pfd0_392m_clk",
+> -	"pll_dram_533m_clk", "pll_enet_500m_clk", "pll_sys_pfd4_clk",
+> -	"pll_sys_pfd2_270m_clk", "pll_sys_pfd6_clk", "pll_sys_pfd7_clk", };
+> -
+> -static const char *usdhc3_sel[] = { "osc", "pll_sys_pfd0_392m_clk",
+> -	"pll_dram_533m_clk", "pll_enet_500m_clk", "pll_sys_pfd4_clk",
+> -	"pll_sys_pfd2_270m_clk", "pll_sys_pfd6_clk", "pll_sys_pfd7_clk", };
+> +static const char * const usdhc_sel[] = {
+> +	"osc", "pll_sys_pfd0_392m_clk", "pll_dram_533m_clk",
+> +	"pll_enet_500m_clk", "pll_sys_pfd4_clk", "pll_sys_pfd2_270m_clk",
+> +	"pll_sys_pfd6_clk", "pll_sys_pfd7_clk",
+> +};
+>
+>  static const char *can1_sel[] = { "osc", "pll_sys_main_120m_clk",
+>  	"pll_dram_533m_clk", "pll_sys_main_clk",
+> @@ -199,104 +185,47 @@ static const char *can2_sel[] = { "osc", "pll_sys_main_120m_clk",
+>  	"pll_enet_40m_clk", "pll_usb_main_clk", "ext_clk_1",
+>  	"ext_clk_3", };
+>
+> -static const char *i2c1_sel[] = { "osc", "pll_sys_main_120m_clk",
+> -	"pll_enet_50m_clk", "pll_dram_533m_clk",
+> -	"pll_audio_post_div", "pll_video_post_div", "pll_usb_main_clk",
+> -	"pll_sys_pfd2_135m_clk", };
+> -
+> -static const char *i2c2_sel[] = { "osc", "pll_sys_main_120m_clk",
+> -	"pll_enet_50m_clk", "pll_dram_533m_clk",
+> -	"pll_audio_post_div", "pll_video_post_div", "pll_usb_main_clk",
+> -	"pll_sys_pfd2_135m_clk", };
+> -
+> -static const char *i2c3_sel[] = { "osc", "pll_sys_main_120m_clk",
+> -	"pll_enet_50m_clk", "pll_dram_533m_clk",
+> -	"pll_audio_post_div", "pll_video_post_div", "pll_usb_main_clk",
+> -	"pll_sys_pfd2_135m_clk", };
+> -
+> -static const char *i2c4_sel[] = { "osc", "pll_sys_main_120m_clk",
+> -	"pll_enet_50m_clk", "pll_dram_533m_clk",
+> -	"pll_audio_post_div", "pll_video_post_div", "pll_usb_main_clk",
+> -	"pll_sys_pfd2_135m_clk", };
+> -
+> -static const char *uart1_sel[] = { "osc", "pll_sys_main_240m_clk",
+> -	"pll_enet_40m_clk", "pll_enet_100m_clk",
+> -	"pll_sys_main_clk", "ext_clk_2", "ext_clk_4",
+> -	"pll_usb_main_clk", };
+> -
+> -static const char *uart2_sel[] = { "osc", "pll_sys_main_240m_clk",
+> -	"pll_enet_40m_clk", "pll_enet_100m_clk",
+> -	"pll_sys_main_clk", "ext_clk_2", "ext_clk_3",
+> -	"pll_usb_main_clk", };
+> -
+> -static const char *uart3_sel[] = { "osc", "pll_sys_main_240m_clk",
+> -	"pll_enet_40m_clk", "pll_enet_100m_clk",
+> -	"pll_sys_main_clk", "ext_clk_2", "ext_clk_4",
+> -	"pll_usb_main_clk", };
+> -
+> -static const char *uart4_sel[] = { "osc", "pll_sys_main_240m_clk",
+> -	"pll_enet_40m_clk", "pll_enet_100m_clk",
+> -	"pll_sys_main_clk", "ext_clk_2", "ext_clk_3",
+> -	"pll_usb_main_clk", };
+> -
+> -static const char *uart5_sel[] = { "osc", "pll_sys_main_240m_clk",
+> -	"pll_enet_40m_clk", "pll_enet_100m_clk",
+> -	"pll_sys_main_clk", "ext_clk_2", "ext_clk_4",
+> -	"pll_usb_main_clk", };
+> -
+> -static const char *uart6_sel[] = { "osc", "pll_sys_main_240m_clk",
+> -	"pll_enet_40m_clk", "pll_enet_100m_clk",
+> -	"pll_sys_main_clk", "ext_clk_2", "ext_clk_3",
+> -	"pll_usb_main_clk", };
+> -
+> -static const char *uart7_sel[] = { "osc", "pll_sys_main_240m_clk",
+> -	"pll_enet_40m_clk", "pll_enet_100m_clk",
+> -	"pll_sys_main_clk", "ext_clk_2", "ext_clk_4",
+> -	"pll_usb_main_clk", };
+> -
+> -static const char *ecspi1_sel[] = { "osc", "pll_sys_main_240m_clk",
+> -	"pll_enet_40m_clk", "pll_sys_main_120m_clk",
+> -	"pll_sys_main_clk", "pll_sys_pfd4_clk", "pll_enet_250m_clk",
+> -	"pll_usb_main_clk", };
+> -
+> -static const char *ecspi2_sel[] = { "osc", "pll_sys_main_240m_clk",
+> -	"pll_enet_40m_clk", "pll_sys_main_120m_clk",
+> -	"pll_sys_main_clk", "pll_sys_pfd4_clk", "pll_enet_250m_clk",
+> -	"pll_usb_main_clk", };
+> -
+> -static const char *ecspi3_sel[] = { "osc", "pll_sys_main_240m_clk",
+> -	"pll_enet_40m_clk", "pll_sys_main_120m_clk",
+> -	"pll_sys_main_clk", "pll_sys_pfd4_clk", "pll_enet_250m_clk",
+> -	"pll_usb_main_clk", };
+> -
+> -static const char *ecspi4_sel[] = { "osc", "pll_sys_main_240m_clk",
+> -	"pll_enet_40m_clk", "pll_sys_main_120m_clk",
+> -	"pll_sys_main_clk", "pll_sys_pfd4_clk", "pll_enet_250m_clk",
+> -	"pll_usb_main_clk", };
+> +static const char * const i2c_sel[] = {
+> +	"osc", "pll_sys_main_120m_clk", "pll_enet_50m_clk",
+> +	"pll_dram_533m_clk", "pll_audio_post_div", "pll_video_post_div",
+> +	"pll_usb_main_clk", "pll_sys_pfd2_135m_clk",
+> +};
+>
+> -static const char *pwm1_sel[] = { "osc", "pll_enet_100m_clk",
+> -	"pll_sys_main_120m_clk", "pll_enet_40m_clk", "pll_audio_post_div",
+> -	"ext_clk_1", "ref_1m_clk", "pll_video_post_div", };
+> +static const char * const uart_odd_sel[] = {
+> +	"osc", "pll_sys_main_240m_clk", "pll_enet_40m_clk",
+> +	"pll_enet_100m_clk", "pll_sys_main_clk", "ext_clk_2",
+> +	"ext_clk_4", "pll_usb_main_clk",
+> +};
+>
+> -static const char *pwm2_sel[] = { "osc", "pll_enet_100m_clk",
+> -	"pll_sys_main_120m_clk", "pll_enet_40m_clk", "pll_audio_post_div",
+> -	"ext_clk_1", "ref_1m_clk", "pll_video_post_div", };
+> +static const char * const uart_even_sel[] = {
+> +	"osc", "pll_sys_main_240m_clk", "pll_enet_40m_clk",
+> +	"pll_enet_100m_clk", "pll_sys_main_clk", "ext_clk_2",
+> +	"ext_clk_3", "pll_usb_main_clk",
+> +};
+>
+> -static const char *pwm3_sel[] = { "osc", "pll_enet_100m_clk",
+> -	"pll_sys_main_120m_clk", "pll_enet_40m_clk", "pll_audio_post_div",
+> -	"ext_clk_2", "ref_1m_clk", "pll_video_post_div", };
+> +static const char * const ecspi_sel[] = {
+> +	"osc", "pll_sys_main_240m_clk", "pll_enet_40m_clk",
+> +	"pll_sys_main_120m_clk", "pll_sys_main_clk", "pll_sys_pfd4_clk",
+> +	"pll_enet_250m_clk", "pll_usb_main_clk",
+> +};
+>
+> -static const char *pwm4_sel[] = { "osc", "pll_enet_100m_clk",
+> -	"pll_sys_main_120m_clk", "pll_enet_40m_clk", "pll_audio_post_div",
+> -	"ext_clk_2", "ref_1m_clk", "pll_video_post_div", };
+> +static const char * const pwm1_2_sel[] = {
+> +	"osc", "pll_enet_100m_clk", "pll_sys_main_120m_clk",
+> +	"pll_enet_40m_clk", "pll_audio_post_div", "ext_clk_1",
+> +	"ref_1m_clk", "pll_video_post_div",
+> +};
+>
+> -static const char *flextimer1_sel[] = { "osc", "pll_enet_100m_clk",
+> -	"pll_sys_main_120m_clk", "pll_enet_40m_clk", "pll_audio_post_div",
+> -	"ext_clk_3", "ref_1m_clk", "pll_video_post_div", };
+> +static const char * const pwm3_4_sel[] = {
+> +	"osc", "pll_enet_100m_clk", "pll_sys_main_120m_clk",
+> +	"pll_enet_40m_clk", "pll_audio_post_div", "ext_clk_2",
+> +	"ref_1m_clk", "pll_video_post_div",
+> +};
+>
+> -static const char *flextimer2_sel[] = { "osc", "pll_enet_100m_clk",
+> -	"pll_sys_main_120m_clk", "pll_enet_40m_clk", "pll_audio_post_div",
+> -	"ext_clk_3", "ref_1m_clk", "pll_video_post_div", };
+> +static const char * const flextimer_sel[] = {
+> +	"osc", "pll_enet_100m_clk", "pll_sys_main_120m_clk",
+> +	"pll_enet_40m_clk", "pll_audio_post_div", "ext_clk_3",
+> +	"ref_1m_clk", "pll_video_post_div",
+> +};
+>
+>  static const char *sim1_sel[] = { "osc", "pll_sys_pfd2_135m_clk",
+>  	"pll_sys_main_120m_clk", "pll_dram_533m_clk",
+> @@ -334,15 +263,11 @@ static const char *wdog_sel[] = { "osc", "pll_sys_pfd2_135m_clk",
+>  	"pll_enet_125m_clk", "pll_usb_main_clk", "ref_1m_clk",
+>  	"pll_sys_pfd1_166m_clk", };
+>
+> -static const char *csi_mclk_sel[] = { "osc", "pll_sys_pfd2_135m_clk",
+> -	"pll_sys_main_120m_clk", "pll_dram_533m_clk",
+> -	"pll_enet_125m_clk", "pll_audio_post_div", "pll_video_post_div",
+> -	"pll_usb_main_clk", };
+> -
+> -static const char *audio_mclk_sel[] = { "osc", "pll_sys_pfd2_135m_clk",
+> -	"pll_sys_main_120m_clk", "pll_dram_533m_clk",
+> -	"pll_enet_125m_clk", "pll_audio_post_div", "pll_video_post_div",
+> -	"pll_usb_main_clk", };
+> +static const char * const csi_audio_mclk_sel[] = {
+> +	"osc", "pll_sys_pfd2_135m_clk", "pll_sys_main_120m_clk",
+> +	"pll_dram_533m_clk", "pll_enet_125m_clk", "pll_audio_post_div",
+> +	"pll_video_post_div", "pll_usb_main_clk",
+> +};
+>
+>  static const char *wrclk_sel[] = { "osc", "pll_enet_40m_clk",
+>  	"pll_dram_533m_clk", "pll_usb_main_clk",
+> @@ -508,44 +433,44 @@ static void __init imx7d_clocks_init(struct device_node *ccm_node)
+>  	hws[IMX7D_MIPI_DSI_ROOT_SRC] = imx_clk_hw_mux2_flags("mipi_dsi_src", base + 0xa380, 24, 3,  mipi_dsi_sel, ARRAY_SIZE(mipi_dsi_sel), CLK_SET_PARENT_GATE);
+>  	hws[IMX7D_MIPI_CSI_ROOT_SRC] = imx_clk_hw_mux2_flags("mipi_csi_src", base + 0xa400, 24, 3, mipi_csi_sel, ARRAY_SIZE(mipi_csi_sel), CLK_SET_PARENT_GATE);
+>  	hws[IMX7D_MIPI_DPHY_ROOT_SRC] = imx_clk_hw_mux2_flags("mipi_dphy_src", base + 0xa480, 24, 3, mipi_dphy_sel, ARRAY_SIZE(mipi_dphy_sel), CLK_SET_PARENT_GATE);
+> -	hws[IMX7D_SAI1_ROOT_SRC] = imx_clk_hw_mux2_flags("sai1_src", base + 0xa500, 24, 3, sai1_sel, ARRAY_SIZE(sai1_sel), CLK_SET_PARENT_GATE);
+> -	hws[IMX7D_SAI2_ROOT_SRC] = imx_clk_hw_mux2_flags("sai2_src", base + 0xa580, 24, 3, sai2_sel, ARRAY_SIZE(sai2_sel), CLK_SET_PARENT_GATE);
+> +	hws[IMX7D_SAI1_ROOT_SRC] = imx_clk_hw_mux2_flags("sai1_src", base + 0xa500, 24, 3, sai1_2_sel, ARRAY_SIZE(sai1_2_sel), CLK_SET_PARENT_GATE);
+> +	hws[IMX7D_SAI2_ROOT_SRC] = imx_clk_hw_mux2_flags("sai2_src", base + 0xa580, 24, 3, sai1_2_sel, ARRAY_SIZE(sai1_2_sel), CLK_SET_PARENT_GATE);
+>  	hws[IMX7D_SAI3_ROOT_SRC] = imx_clk_hw_mux2_flags("sai3_src", base + 0xa600, 24, 3, sai3_sel, ARRAY_SIZE(sai3_sel), CLK_SET_PARENT_GATE);
+>  	hws[IMX7D_SPDIF_ROOT_SRC] = imx_clk_hw_mux2_flags("spdif_src", base + 0xa680, 24, 3, spdif_sel, ARRAY_SIZE(spdif_sel), CLK_SET_PARENT_GATE);
+> -	hws[IMX7D_ENET1_REF_ROOT_SRC] = imx_clk_hw_mux2_flags("enet1_ref_src", base + 0xa700, 24, 3, enet1_ref_sel, ARRAY_SIZE(enet1_ref_sel), CLK_SET_PARENT_GATE);
+> -	hws[IMX7D_ENET1_TIME_ROOT_SRC] = imx_clk_hw_mux2_flags("enet1_time_src", base + 0xa780, 24, 3, enet1_time_sel, ARRAY_SIZE(enet1_time_sel), CLK_SET_PARENT_GATE);
+> -	hws[IMX7D_ENET2_REF_ROOT_SRC] = imx_clk_hw_mux2_flags("enet2_ref_src", base + 0xa800, 24, 3, enet2_ref_sel, ARRAY_SIZE(enet2_ref_sel), CLK_SET_PARENT_GATE);
+> -	hws[IMX7D_ENET2_TIME_ROOT_SRC] = imx_clk_hw_mux2_flags("enet2_time_src", base + 0xa880, 24, 3, enet2_time_sel, ARRAY_SIZE(enet2_time_sel), CLK_SET_PARENT_GATE);
+> +	hws[IMX7D_ENET1_REF_ROOT_SRC] = imx_clk_hw_mux2_flags("enet1_ref_src", base + 0xa700, 24, 3, enet_ref_sel, ARRAY_SIZE(enet_ref_sel), CLK_SET_PARENT_GATE);
+> +	hws[IMX7D_ENET1_TIME_ROOT_SRC] = imx_clk_hw_mux2_flags("enet1_time_src", base + 0xa780, 24, 3, enet_time_sel, ARRAY_SIZE(enet_time_sel), CLK_SET_PARENT_GATE);
+> +	hws[IMX7D_ENET2_REF_ROOT_SRC] = imx_clk_hw_mux2_flags("enet2_ref_src", base + 0xa800, 24, 3, enet_ref_sel, ARRAY_SIZE(enet_ref_sel), CLK_SET_PARENT_GATE);
+> +	hws[IMX7D_ENET2_TIME_ROOT_SRC] = imx_clk_hw_mux2_flags("enet2_time_src", base + 0xa880, 24, 3, enet_time_sel, ARRAY_SIZE(enet_time_sel), CLK_SET_PARENT_GATE);
+>  	hws[IMX7D_ENET_PHY_REF_ROOT_SRC] = imx_clk_hw_mux2_flags("enet_phy_ref_src", base + 0xa900, 24, 3, enet_phy_ref_sel, ARRAY_SIZE(enet_phy_ref_sel), CLK_SET_PARENT_GATE);
+>  	hws[IMX7D_EIM_ROOT_SRC] = imx_clk_hw_mux2_flags("eim_src", base + 0xa980, 24, 3, eim_sel, ARRAY_SIZE(eim_sel), CLK_SET_PARENT_GATE);
+>  	hws[IMX7D_NAND_ROOT_SRC] = imx_clk_hw_mux2_flags("nand_src", base + 0xaa00, 24, 3, nand_sel, ARRAY_SIZE(nand_sel), CLK_SET_PARENT_GATE);
+>  	hws[IMX7D_QSPI_ROOT_SRC] = imx_clk_hw_mux2_flags("qspi_src", base + 0xaa80, 24, 3, qspi_sel, ARRAY_SIZE(qspi_sel), CLK_SET_PARENT_GATE);
+> -	hws[IMX7D_USDHC1_ROOT_SRC] = imx_clk_hw_mux2_flags("usdhc1_src", base + 0xab00, 24, 3, usdhc1_sel, ARRAY_SIZE(usdhc1_sel), CLK_SET_PARENT_GATE);
+> -	hws[IMX7D_USDHC2_ROOT_SRC] = imx_clk_hw_mux2_flags("usdhc2_src", base + 0xab80, 24, 3, usdhc2_sel, ARRAY_SIZE(usdhc2_sel), CLK_SET_PARENT_GATE);
+> -	hws[IMX7D_USDHC3_ROOT_SRC] = imx_clk_hw_mux2_flags("usdhc3_src", base + 0xac00, 24, 3, usdhc3_sel, ARRAY_SIZE(usdhc3_sel), CLK_SET_PARENT_GATE);
+> +	hws[IMX7D_USDHC1_ROOT_SRC] = imx_clk_hw_mux2_flags("usdhc1_src", base + 0xab00, 24, 3, usdhc_sel, ARRAY_SIZE(usdhc_sel), CLK_SET_PARENT_GATE);
+> +	hws[IMX7D_USDHC2_ROOT_SRC] = imx_clk_hw_mux2_flags("usdhc2_src", base + 0xab80, 24, 3, usdhc_sel, ARRAY_SIZE(usdhc_sel), CLK_SET_PARENT_GATE);
+> +	hws[IMX7D_USDHC3_ROOT_SRC] = imx_clk_hw_mux2_flags("usdhc3_src", base + 0xac00, 24, 3, usdhc_sel, ARRAY_SIZE(usdhc_sel), CLK_SET_PARENT_GATE);
+>  	hws[IMX7D_CAN1_ROOT_SRC] = imx_clk_hw_mux2_flags("can1_src", base + 0xac80, 24, 3, can1_sel, ARRAY_SIZE(can1_sel), CLK_SET_PARENT_GATE);
+>  	hws[IMX7D_CAN2_ROOT_SRC] = imx_clk_hw_mux2_flags("can2_src", base + 0xad00, 24, 3, can2_sel, ARRAY_SIZE(can2_sel), CLK_SET_PARENT_GATE);
+> -	hws[IMX7D_I2C1_ROOT_SRC] = imx_clk_hw_mux2_flags("i2c1_src", base + 0xad80, 24, 3, i2c1_sel, ARRAY_SIZE(i2c1_sel), CLK_SET_PARENT_GATE);
+> -	hws[IMX7D_I2C2_ROOT_SRC] = imx_clk_hw_mux2_flags("i2c2_src", base + 0xae00, 24, 3, i2c2_sel, ARRAY_SIZE(i2c2_sel), CLK_SET_PARENT_GATE);
+> -	hws[IMX7D_I2C3_ROOT_SRC] = imx_clk_hw_mux2_flags("i2c3_src", base + 0xae80, 24, 3, i2c3_sel, ARRAY_SIZE(i2c3_sel), CLK_SET_PARENT_GATE);
+> -	hws[IMX7D_I2C4_ROOT_SRC] = imx_clk_hw_mux2_flags("i2c4_src", base + 0xaf00, 24, 3, i2c4_sel, ARRAY_SIZE(i2c4_sel), CLK_SET_PARENT_GATE);
+> -	hws[IMX7D_UART1_ROOT_SRC] = imx_clk_hw_mux2_flags("uart1_src", base + 0xaf80, 24, 3, uart1_sel, ARRAY_SIZE(uart1_sel), CLK_SET_PARENT_GATE);
+> -	hws[IMX7D_UART2_ROOT_SRC] = imx_clk_hw_mux2_flags("uart2_src", base + 0xb000, 24, 3, uart2_sel, ARRAY_SIZE(uart2_sel), CLK_SET_PARENT_GATE);
+> -	hws[IMX7D_UART3_ROOT_SRC] = imx_clk_hw_mux2_flags("uart3_src", base + 0xb080, 24, 3, uart3_sel, ARRAY_SIZE(uart3_sel), CLK_SET_PARENT_GATE);
+> -	hws[IMX7D_UART4_ROOT_SRC] = imx_clk_hw_mux2_flags("uart4_src", base + 0xb100, 24, 3, uart4_sel, ARRAY_SIZE(uart4_sel), CLK_SET_PARENT_GATE);
+> -	hws[IMX7D_UART5_ROOT_SRC] = imx_clk_hw_mux2_flags("uart5_src", base + 0xb180, 24, 3, uart5_sel, ARRAY_SIZE(uart5_sel), CLK_SET_PARENT_GATE);
+> -	hws[IMX7D_UART6_ROOT_SRC] = imx_clk_hw_mux2_flags("uart6_src", base + 0xb200, 24, 3, uart6_sel, ARRAY_SIZE(uart6_sel), CLK_SET_PARENT_GATE);
+> -	hws[IMX7D_UART7_ROOT_SRC] = imx_clk_hw_mux2_flags("uart7_src", base + 0xb280, 24, 3, uart7_sel, ARRAY_SIZE(uart7_sel), CLK_SET_PARENT_GATE);
+> -	hws[IMX7D_ECSPI1_ROOT_SRC] = imx_clk_hw_mux2_flags("ecspi1_src", base + 0xb300, 24, 3, ecspi1_sel, ARRAY_SIZE(ecspi1_sel), CLK_SET_PARENT_GATE);
+> -	hws[IMX7D_ECSPI2_ROOT_SRC] = imx_clk_hw_mux2_flags("ecspi2_src", base + 0xb380, 24, 3, ecspi2_sel, ARRAY_SIZE(ecspi2_sel), CLK_SET_PARENT_GATE);
+> -	hws[IMX7D_ECSPI3_ROOT_SRC] = imx_clk_hw_mux2_flags("ecspi3_src", base + 0xb400, 24, 3, ecspi3_sel, ARRAY_SIZE(ecspi3_sel), CLK_SET_PARENT_GATE);
+> -	hws[IMX7D_ECSPI4_ROOT_SRC] = imx_clk_hw_mux2_flags("ecspi4_src", base + 0xb480, 24, 3, ecspi4_sel, ARRAY_SIZE(ecspi4_sel), CLK_SET_PARENT_GATE);
+> -	hws[IMX7D_PWM1_ROOT_SRC] = imx_clk_hw_mux2_flags("pwm1_src", base + 0xb500, 24, 3, pwm1_sel, ARRAY_SIZE(pwm1_sel), CLK_SET_PARENT_GATE);
+> -	hws[IMX7D_PWM2_ROOT_SRC] = imx_clk_hw_mux2_flags("pwm2_src", base + 0xb580, 24, 3, pwm2_sel, ARRAY_SIZE(pwm2_sel), CLK_SET_PARENT_GATE);
+> -	hws[IMX7D_PWM3_ROOT_SRC] = imx_clk_hw_mux2_flags("pwm3_src", base + 0xb600, 24, 3, pwm3_sel, ARRAY_SIZE(pwm3_sel), CLK_SET_PARENT_GATE);
+> -	hws[IMX7D_PWM4_ROOT_SRC] = imx_clk_hw_mux2_flags("pwm4_src", base + 0xb680, 24, 3, pwm4_sel, ARRAY_SIZE(pwm4_sel), CLK_SET_PARENT_GATE);
+> -	hws[IMX7D_FLEXTIMER1_ROOT_SRC] = imx_clk_hw_mux2_flags("flextimer1_src", base + 0xb700, 24, 3, flextimer1_sel, ARRAY_SIZE(flextimer1_sel), CLK_SET_PARENT_GATE);
+> -	hws[IMX7D_FLEXTIMER2_ROOT_SRC] = imx_clk_hw_mux2_flags("flextimer2_src", base + 0xb780, 24, 3, flextimer2_sel, ARRAY_SIZE(flextimer2_sel), CLK_SET_PARENT_GATE);
+> +	hws[IMX7D_I2C1_ROOT_SRC] = imx_clk_hw_mux2_flags("i2c1_src", base + 0xad80, 24, 3, i2c_sel, ARRAY_SIZE(i2c_sel), CLK_SET_PARENT_GATE);
+> +	hws[IMX7D_I2C2_ROOT_SRC] = imx_clk_hw_mux2_flags("i2c2_src", base + 0xae00, 24, 3, i2c_sel, ARRAY_SIZE(i2c_sel), CLK_SET_PARENT_GATE);
+> +	hws[IMX7D_I2C3_ROOT_SRC] = imx_clk_hw_mux2_flags("i2c3_src", base + 0xae80, 24, 3, i2c_sel, ARRAY_SIZE(i2c_sel), CLK_SET_PARENT_GATE);
+> +	hws[IMX7D_I2C4_ROOT_SRC] = imx_clk_hw_mux2_flags("i2c4_src", base + 0xaf00, 24, 3, i2c_sel, ARRAY_SIZE(i2c_sel), CLK_SET_PARENT_GATE);
+> +	hws[IMX7D_UART1_ROOT_SRC] = imx_clk_hw_mux2_flags("uart1_src", base + 0xaf80, 24, 3, uart_odd_sel, ARRAY_SIZE(uart_odd_sel), CLK_SET_PARENT_GATE);
+> +	hws[IMX7D_UART2_ROOT_SRC] = imx_clk_hw_mux2_flags("uart2_src", base + 0xb000, 24, 3, uart_even_sel, ARRAY_SIZE(uart_even_sel), CLK_SET_PARENT_GATE);
+> +	hws[IMX7D_UART3_ROOT_SRC] = imx_clk_hw_mux2_flags("uart3_src", base + 0xb080, 24, 3, uart_odd_sel, ARRAY_SIZE(uart_odd_sel), CLK_SET_PARENT_GATE);
+> +	hws[IMX7D_UART4_ROOT_SRC] = imx_clk_hw_mux2_flags("uart4_src", base + 0xb100, 24, 3, uart_even_sel, ARRAY_SIZE(uart_even_sel), CLK_SET_PARENT_GATE);
+> +	hws[IMX7D_UART5_ROOT_SRC] = imx_clk_hw_mux2_flags("uart5_src", base + 0xb180, 24, 3, uart_odd_sel, ARRAY_SIZE(uart_odd_sel), CLK_SET_PARENT_GATE);
+> +	hws[IMX7D_UART6_ROOT_SRC] = imx_clk_hw_mux2_flags("uart6_src", base + 0xb200, 24, 3, uart_even_sel, ARRAY_SIZE(uart_even_sel), CLK_SET_PARENT_GATE);
+> +	hws[IMX7D_UART7_ROOT_SRC] = imx_clk_hw_mux2_flags("uart7_src", base + 0xb280, 24, 3, uart_odd_sel, ARRAY_SIZE(uart_odd_sel), CLK_SET_PARENT_GATE);
+> +	hws[IMX7D_ECSPI1_ROOT_SRC] = imx_clk_hw_mux2_flags("ecspi1_src", base + 0xb300, 24, 3, ecspi_sel, ARRAY_SIZE(ecspi_sel), CLK_SET_PARENT_GATE);
+> +	hws[IMX7D_ECSPI2_ROOT_SRC] = imx_clk_hw_mux2_flags("ecspi2_src", base + 0xb380, 24, 3, ecspi_sel, ARRAY_SIZE(ecspi_sel), CLK_SET_PARENT_GATE);
+> +	hws[IMX7D_ECSPI3_ROOT_SRC] = imx_clk_hw_mux2_flags("ecspi3_src", base + 0xb400, 24, 3, ecspi_sel, ARRAY_SIZE(ecspi_sel), CLK_SET_PARENT_GATE);
+> +	hws[IMX7D_ECSPI4_ROOT_SRC] = imx_clk_hw_mux2_flags("ecspi4_src", base + 0xb480, 24, 3, ecspi_sel, ARRAY_SIZE(ecspi_sel), CLK_SET_PARENT_GATE);
+> +	hws[IMX7D_PWM1_ROOT_SRC] = imx_clk_hw_mux2_flags("pwm1_src", base + 0xb500, 24, 3, pwm1_2_sel, ARRAY_SIZE(pwm1_2_sel), CLK_SET_PARENT_GATE);
+> +	hws[IMX7D_PWM2_ROOT_SRC] = imx_clk_hw_mux2_flags("pwm2_src", base + 0xb580, 24, 3, pwm1_2_sel, ARRAY_SIZE(pwm1_2_sel), CLK_SET_PARENT_GATE);
+> +	hws[IMX7D_PWM3_ROOT_SRC] = imx_clk_hw_mux2_flags("pwm3_src", base + 0xb600, 24, 3, pwm3_4_sel, ARRAY_SIZE(pwm3_4_sel), CLK_SET_PARENT_GATE);
+> +	hws[IMX7D_PWM4_ROOT_SRC] = imx_clk_hw_mux2_flags("pwm4_src", base + 0xb680, 24, 3, pwm3_4_sel, ARRAY_SIZE(pwm3_4_sel), CLK_SET_PARENT_GATE);
+> +	hws[IMX7D_FLEXTIMER1_ROOT_SRC] = imx_clk_hw_mux2_flags("flextimer1_src", base + 0xb700, 24, 3, flextimer_sel, ARRAY_SIZE(flextimer_sel), CLK_SET_PARENT_GATE);
+> +	hws[IMX7D_FLEXTIMER2_ROOT_SRC] = imx_clk_hw_mux2_flags("flextimer2_src", base + 0xb780, 24, 3, flextimer_sel, ARRAY_SIZE(flextimer_sel), CLK_SET_PARENT_GATE);
+>  	hws[IMX7D_SIM1_ROOT_SRC] = imx_clk_hw_mux2_flags("sim1_src", base + 0xb800, 24, 3, sim1_sel, ARRAY_SIZE(sim1_sel), CLK_SET_PARENT_GATE);
+>  	hws[IMX7D_SIM2_ROOT_SRC] = imx_clk_hw_mux2_flags("sim2_src", base + 0xb880, 24, 3, sim2_sel, ARRAY_SIZE(sim2_sel), CLK_SET_PARENT_GATE);
+>  	hws[IMX7D_GPT1_ROOT_SRC] = imx_clk_hw_mux2_flags("gpt1_src", base + 0xb900, 24, 3, gpt1_sel, ARRAY_SIZE(gpt1_sel), CLK_SET_PARENT_GATE);
+> @@ -554,8 +479,8 @@ static void __init imx7d_clocks_init(struct device_node *ccm_node)
+>  	hws[IMX7D_GPT4_ROOT_SRC] = imx_clk_hw_mux2_flags("gpt4_src", base + 0xba80, 24, 3, gpt4_sel, ARRAY_SIZE(gpt4_sel), CLK_SET_PARENT_GATE);
+>  	hws[IMX7D_TRACE_ROOT_SRC] = imx_clk_hw_mux2_flags("trace_src", base + 0xbb00, 24, 3, trace_sel, ARRAY_SIZE(trace_sel), CLK_SET_PARENT_GATE);
+>  	hws[IMX7D_WDOG_ROOT_SRC] = imx_clk_hw_mux2_flags("wdog_src", base + 0xbb80, 24, 3, wdog_sel, ARRAY_SIZE(wdog_sel), CLK_SET_PARENT_GATE);
+> -	hws[IMX7D_CSI_MCLK_ROOT_SRC] = imx_clk_hw_mux2_flags("csi_mclk_src", base + 0xbc00, 24, 3, csi_mclk_sel, ARRAY_SIZE(csi_mclk_sel), CLK_SET_PARENT_GATE);
+> -	hws[IMX7D_AUDIO_MCLK_ROOT_SRC] = imx_clk_hw_mux2_flags("audio_mclk_src", base + 0xbc80, 24, 3, audio_mclk_sel, ARRAY_SIZE(audio_mclk_sel), CLK_SET_PARENT_GATE);
+> +	hws[IMX7D_CSI_MCLK_ROOT_SRC] = imx_clk_hw_mux2_flags("csi_mclk_src", base + 0xbc00, 24, 3, csi_audio_mclk_sel, ARRAY_SIZE(csi_audio_mclk_sel), CLK_SET_PARENT_GATE);
+> +	hws[IMX7D_AUDIO_MCLK_ROOT_SRC] = imx_clk_hw_mux2_flags("audio_mclk_src", base + 0xbc80, 24, 3, csi_audio_mclk_sel, ARRAY_SIZE(csi_audio_mclk_sel), CLK_SET_PARENT_GATE);
+>  	hws[IMX7D_WRCLK_ROOT_SRC] = imx_clk_hw_mux2_flags("wrclk_src", base + 0xbd00, 24, 3, wrclk_sel, ARRAY_SIZE(wrclk_sel), CLK_SET_PARENT_GATE);
+>  	hws[IMX7D_CLKO1_ROOT_SRC] = imx_clk_hw_mux2_flags("clko1_src", base + 0xbd80, 24, 3, clko1_sel, ARRAY_SIZE(clko1_sel), CLK_SET_PARENT_GATE);
+>  	hws[IMX7D_CLKO2_ROOT_SRC] = imx_clk_hw_mux2_flags("clko2_src", base + 0xbe00, 24, 3, clko2_sel, ARRAY_SIZE(clko2_sel), CLK_SET_PARENT_GATE);
 >
 > --
 > 2.56.0
