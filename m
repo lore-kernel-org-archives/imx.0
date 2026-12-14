@@ -1,53 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236980;
-	b=lIzkqnjMgWIVjhoWY1ausgs+bFEzg/t9wqDu0Wu8GiUNh0XGCAMrQQcu8NbK6ZiztACh
-	 mahD0XL3yAMQV5gKVshzj9W2gEY199kUS5j828IoO+WAjybk6WsF8z35q0/S7IfUBX/1W
-	 RZ7T02KAdvo/fXAfZK60KqPhyMJ8yFK3LGA6NKatsRd544aWRhAucOELJzglx5xUGH0Dq
-	 0SsJAAynBQpqM1T9bhtfWoaF06C7OPm8r3T6w2hAv3ShIMeyYf0JeID5MB0oPsNM1Dj6Z
-	 0qvKyXPXUki7I38Luqg3PlZZ3Isv3S6q7NVydPYYpdRb0NmQfHzQ0iRRFu9cmPcGvPA==
+	t=1797237763;
+	b=2q6LocntS2+8MYGWfcu7Aa23fks0PipYZDQ/zJTR1wwnImI7/WJKh5egRwRyq5yYU4Vj
+	 Ib2lNsqtO+Q9k2NWzRG8MJ9CDpBqi5bI9P46yZ0lWbhYn/UlYkpsBF494p1KDNNRiygiv
+	 64I8XWKoG1UeX+QVBxfze/uNnvVv/ZIkMJp8EIALTYCd34QMEbp4esg+73K9OWgSOnRve
+	 AI+HRmJcJ9dTlYGLG86YjBCFzf7149W9VM1+Q9ZNwCFmoXYigFtkD6g8ssFK0IPz9JI7k
+	 GXxPi+Q1KRXhooSfncnUCvFrVfpuRG6XIDF1y3ImgPjwhkXyiJfNoSvt/b7J8X7aKCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236980;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=Y8BtHnxrv5D/Ah4LIcb+heaurlx2zIwTnaWrWJYq+2U=;
-	b=PCmlEYbfS8NpCpSavrEPnnLI8qbMvWW2Fx+qp+sAmDD+bzH0F0CKDxblf4X62oZYWbHe
-	 0eoYJ0G+pbOUQ7CUwBKjATYPGrfZDkhugnQ5oiDu6dy33sF75VDwGFRoW6Zi6rCbGcDhA
-	 jl94UWO/eRx0m6eNduTj9+8Z7Hhdrn5RvIIXRYpWyG7zD/r2YHjGmjGlv1AOyBBN9p3fA
-	 0bmqX2h6HrAc4MDHCOYxdzmihWvYu+KlnLLJhKNGVhB7Vcdf9698NuUPlRgGTqDoYTuYF
-	 2J8yp/4GIgbqHG6xMaIAOJmYS8AKOZyZxiWKVR0Z8oGsvCIiLdbKY7s+d3Eb3Y4wEBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237763;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=u+eISYQ7oFfYf7EqTIAH8UwLE/ok0j5LU4vAhwvZMWw=;
+	b=Vd3jK37B+9niob+9JV8oAN4SjFr++aZtniaEjMEif+maG72PbLsU/rx80mBGjORjvyFv
+	 YhTKa0puVOrLLb05qA4CbYJK3qmfe82w6NETLjbcf6Wsfgwi31YTej/6JNbwLoFIs8DNe
+	 R6sR1LxS22TnHUl3KHcCRalGZkPnNFD2BMkS+CUSe75awYAU/X6GT7oLAmx5pf8+YIL/V
+	 6qWu6EBLTnPqWJzOk4TmJRhnPP2Dg6elIe9QPsb/geuTGDq+TOzaswetKN/Fjbdt9KxJQ
+	 mpf/wN0lpJafAWVOCCpb5041ZZhV1wprJQgCxkKPfWcCoS6hLs38MJtd2GJt4FyGD4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=NvIQj72R;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBQx23ab;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42AE0606A696
-	for <imx@lists.linux.dev>; Mon, 14 Dec 2026 08:29:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42AE0606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D38E2606A690
+	for <imx@lists.linux.dev>; Mon, 14 Dec 2026 08:42:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=NvIQj72R
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70d389d97;
-	Mon, 14 Dec 2026 16:29:36 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Miquel Raynal <miquel.raynal@bootlin.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	linux-i3c@lists.infradead.org
-Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	imx@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] i3c: master: svc: initialize locks before requesting the IRQ
-Date: Mon, 14 Dec 2026 16:29:36 +0800
-Message-ID: <20261214082936.2497467-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBQx23ab
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 216C31F0157D;
+	Mon, 14 Dec 2026 08:42:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797237763;
+	bh=u+eISYQ7oFfYf7EqTIAH8UwLE/ok0j5LU4vAhwvZMWw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HBQx23ab2vjZmAVGSKFYjS/mwra93ygE4ystIJfIYYfcb/zX9ghw6MK612iy7Q9I9
+	 uDk/LPU+KwxTzcoS/KPNLySF7EW/JwRNWgT/3QmeczFhtIjL/wXJMuAGllBZbYcg6g
+	 XzPvaId5rqNFKB9gXyI0x+k9ihOC+ghWZEsYZjhO2DEqH45NLTRvMjYxxgjsOMci/M
+	 4Wp09C7UtsfkHCzqOTZvuWDyaNCSdX3diemJF1Y8+W8SLrzi/AsQOKAUP4NOpMIEUm
+	 D061+Vyv4M4NIDwq4SRkgYr/grl+hUJ56SEuCgvMOWy3rh2xfUoHuLH4h5dRkO45ST
+	 SbuBZC/10ydKA==
+Message-ID: <sashiko-outbox-268139@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] i3c: master: svc: initialize locks before requesting
+ the IRQ
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>, linux-i3c@lists.infradead.org
+Cc: imx@lists.linux.dev, Frank.Li@kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
+In-Reply-To: <20261214082936.2497467-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261214082936.2497467-1-yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -57,68 +60,61 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa273abeb6703a1kunm4f4ec4db1902cf
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSk0eVkIdTUpISk5KSBlPT1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=NvIQj72R8dEAEQVFhNSF2kACdzKzxXRseb/ojMP9HzVHEe/Mwt/MaX8t8m7lShaC0WlRBFXqrtIfcDbTP2OOCUncT7B5w6rwmuWvl4LQ7f/k8K4SlaWzsINmWOAYoZS+RYaW8NarqH6KWXziJSmoQSbPFqXG3UXq7xR/H2V+iIY=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=Y8BtHnxrv5D/Ah4LIcb+heaurlx2zIwTnaWrWJYq+2U=;
-	h=date:mime-version:subject:message-id:from;
+Date: Mon, 14 Dec 2026 08:42:42 +0000
 
-svc_i3c_master_probe() requests the controller interrupt before it
-initializes master->xferqueue.lock and the IBI slot bookkeeping.  A
-leftover SLVSTART interrupt from the bootloader, or an IBI from a slave,
-delivered in that window reaches svc_i3c_master_ibi_isr(), which locks
-the zeroed xferqueue spinlock (the IBI bookkeeping is initialized later
-as well).
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] i3c: svc: devm_request_irq() precedes svc_i3c_master_reset()
+  in probe
+--
 
-Initialize the queue, locks and IBI slots before devm_request_irq().
+commit 8563ce9c64abd62f5ed3f3e337c26c1ec7e83bb0
+Author: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-Fixes: dd3c52846d59 ("i3c: master: svc: Add Silvaco I3C master driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
-Compile-tested on v7.3 (c03c1a14507d) with the default and W=1
-configurations: no new warnings.  The patch applies cleanly to
-v7.4-rc6 (292ac9b693fa).  Not runtime-tested: reaching the interrupt
-window needs a Silvaco I3C controller described in a device tree, which
-this x86 test environment does not have.
+i3c: master: svc: initialize locks before requesting the IRQ
 
- drivers/i3c/master/svc-i3c-master.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+This commit moves devm_request_irq() in svc_i3c_master_probe() after
+initializing master->xferqueue.lock, master->ibi.lock, and the IBI slot
+table.
 
-diff --git a/drivers/i3c/master/svc-i3c-master.c b/drivers/i3c/master/svc-i3c-master.c
-index e700392f0801..659332bf7d39 100644
---- a/drivers/i3c/master/svc-i3c-master.c
-+++ b/drivers/i3c/master/svc-i3c-master.c
-@@ -2043,11 +2043,6 @@ static int svc_i3c_master_probe(struct platform_device *pdev)
- 
- 	mutex_init(&master->lock);
- 
--	ret = devm_request_irq(dev, master->irq, svc_i3c_master_irq_handler,
--			       IRQF_NO_SUSPEND, "svc-i3c-irq", master);
--	if (ret)
--		goto err_disable_clks;
--
- 	master->free_slots = GENMASK(SVC_I3C_MAX_DEVS - 1, 0);
- 
- 	spin_lock_init(&master->xferqueue.lock);
-@@ -2063,6 +2058,11 @@ static int svc_i3c_master_probe(struct platform_device *pdev)
- 		goto err_disable_clks;
- 	}
- 
-+	ret = devm_request_irq(dev, master->irq, svc_i3c_master_irq_handler,
-+			       IRQF_NO_SUSPEND, "svc-i3c-irq", master);
-+	if (ret)
-+		goto err_disable_clks;
-+
- 	platform_set_drvdata(pdev, master);
- 
- 	pm_runtime_set_autosuspend_delay(&pdev->dev, SVC_I3C_PM_TIMEOUT_MS);
--- 
-2.43.0
+> diff --git a/drivers/i3c/master/svc-i3c-master.c b/drivers/i3c/master/svc=
+-i3c-master.c
+> index 365969fbbd926..99440781e5243 100644
+> --- a/drivers/i3c/master/svc-i3c-master.c
+> +++ b/drivers/i3c/master/svc-i3c-master.c
 
+[ ... ]
+
+> @@ -2129,6 +2124,11 @@ static int svc_i3c_master_probe(struct platform_de=
+vice *pdev)
+>  		goto err_disable_clks;
+>  	}
+> =20
+> +	ret =3D devm_request_irq(dev, master->irq, svc_i3c_master_irq_handler,
+> +			       IRQF_NO_SUSPEND, "svc-i3c-irq", master);
+> +	if (ret)
+> +		goto err_disable_clks;
+
+[Severity: Medium]
+Should svc_i3c_master_reset() run before devm_request_irq()?
+
+svc_i3c_master_probe() still calls svc_i3c_master_reset() later, so
+controller interrupts remain unmasked when the IRQ is requested.  A
+leftover SLVSTART interrupt from the bootloader can fire in that window
+and enter svc_i3c_master_ibi_isr() on an unreset controller.
+
+svc_i3c_master_ibi_isr() then writes SVC_I3C_MCTRL while probe continues
+through svc_i3c_master_reset() and svc_i3c_master_bus_init() without
+holding master->xferqueue.lock or calling synchronize_irq().
+
+If the bootloader instead left a non-SLVSTART interrupt enabled and
+pending, svc_i3c_master_irq_handler() returns IRQ_NONE without masking
+it, risking an interrupt storm before svc_i3c_master_reset() runs.
+
+Since clocks are already enabled and svc_i3c_master_reset() only touches
+master->regs, calling it before devm_request_irq() would quiesce
+hardware interrupts before arming the handler.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214082936.2497=
+467-1-yuanfuxie@stu.pku.edu.cn?part=3D1
