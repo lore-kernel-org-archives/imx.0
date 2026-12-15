@@ -1,55 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797357835;
-	b=a5glHZeymGTq8y8TiYPCscqwU6viohXy2U99csb7rI/QZLCEBhlfAhn6r08m4RepEJhf
-	 +p4jzxCg9uLrsXhYLF5kfouvrIfnQPuGELLFVrFX3Hq1J3/hTvFePwC4VYFNbHJ3RRFez
-	 NHj54Ws5+0pOpn55HVIZF6EJjqvxHsCvBY8fAGQ2uupBvSaTEQLAcm3KcuVORWSrgvgJ4
-	 LaH5lqUs0YecCnN3M/eR4jtW2lqPPvRxilwUoWLDxOKdonj1EzEPPV51K7B53/Ts/dXge
-	 wlA0DdFxEftVuJlOr6IJeu0aNIJfOhh+/9ViHYK9vZTPUWQqXHuHOeBEqSizkzk6xwg==
+	t=1797359396;
+	b=ZHa4s+58i/uSvQKWBqw5E17tQ10LLz2utnpCQmuBH+CfzyQNJ6dtx+mBDQvv1KTkjeIM
+	 rNWozhX4pTZif+uucnfg0Ulx19Cq+fixLAf1SJE9uKjFwhxCq5i31/bMC8mKJ+crOq7KI
+	 1IyRLQXfSSBD0a7EAxQrYdLpqViUsnOg1F6tE03xM+2SPpddsrqsJFeGb4bO06LlNJcdO
+	 HKUbIe4oU+BL56SzHgNV6CRbhiLe8mufyAJKzlXWjWM9k92HR/KW4Z7gjV+VlnnRx+O9o
+	 PAKT+XYC1OKoocen0qURENX1tqrX6svXNcsIyaxgYtU54b3Pfr58kACdwGlYmutfWYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797357835;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:To:
-	 From:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=bien3ze7dkCqIupimOpTximwyxkJ3aLPwMd83e7RSiA=;
-	b=IRwDg+V69/o/r9ds2k81Tp2QiWJ1el2WiLF8aoX3MS+PQstjPTsu+fA6kQFwTmk0AY+6
-	 u/S703eWvi1bV35ATbX74BhaTAW8o09wEZcJayENV+0+xSdfYo9hCVfE/BBN06bRW7mwH
-	 q8mq60vpL7Z8U2peSXpxx6aF8s3pEnl52NFOj7UqVtMmf3feOtzcPmrB93vPYktVORnj2
-	 2ZfBfgmfHGgQact4IIn1ymxXZo0cTU/eRNuajI0N5caP6sBfMgw/bPO0SGgun+VY0KOt6
-	 fcD0tB9l3J9pLv1ntgXjfHP985z7YRG+r4XUgFB7MSlxTTJVJ1slRig+gRzLpCH7n7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797359396;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=KW+SMFEJd4+19L3LPIuSmosGf9A6D0+F+0aoC2/oWPs=;
+	b=tmCbE+dksg6h7lsSn5JEwDO4H5V6vslPEl5n21raF2WtJWl6KkBAv+U1RZqHDQwNSSXF
+	 7uzBTsW+7RB7mmQZT4YbJ7n4tpyEbGCHB5LBlzJFhQgHomXowS//jjbRs0pUYW0bZIcGK
+	 3Bm3Bh4cVv5UXyjuLr1r6jwpyFW/0Ht0jWoxThQMajNlDzWMp5mIp43Edu8i/Hr00wtQU
+	 YtgST0aSiEL7yMWzFakwMryHBEXT784X+i9w0ggrdon3i+pkQWbKxuWtTy8R6pyahSfs3
+	 SuT/8jddRkjE87r7ua9wX+l68vqKWJPqjhCdlNljOgrgkQSjt4iYkJt4h7JjLaAyJbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=g6WkI0Ws;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sntzIaQq;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E4E3606A31D
-	for <imx@lists.linux.dev>; Tue, 15 Dec 2026 18:03:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E4E3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BFB2606A321
+	for <imx@lists.linux.dev>; Tue, 15 Dec 2026 18:29:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BFB2606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=g6WkI0Ws
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 4C47B4E41954;
-	Tue, 15 Dec 2026 18:03:53 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 1C19D60498;
-	Tue, 15 Dec 2026 18:03:53 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C3771103C1589;
-	Tue, 15 Dec 2026 19:03:39 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797357831; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=bien3ze7dkCqIupimOpTximwyxkJ3aLPwMd83e7RSiA=;
-	b=g6WkI0WslRyC2c3ws5xCqyTk63OBtNKqePi+zK3RNDL6HOCo1mC6Rsi4c/9A+K4nbWgKly
-	XRxFOaBe8097/LHpe9UpM3qAMIQuuzlBXCkgepj1w4Z0FjtVfdtVPc05T6VDv4EK7uCcxz
-	LeV12UnrMqy1vl0/+NWLpPU6sG3En1GwPPiS1Rn+cuTLBDkfzJU/ovfHJn8nXV3aODySK4
-	1hyxUhlYtRlWvzIaiRSfiU3azNZ9eZkhBPLkv490Foaz95hNGS1VAW+AdhYO0a1UFtEZrD
-	nj5z9wKZMgtBkHeYXQQgdfhS2g028DwvGbDWQfItL5lz4O9zsU56hssfViyJUA==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sntzIaQq
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so10118615e9.0
+        for <imx@lists.linux.dev>; Tue, 15 Dec 2026 10:29:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797359394; x=1797964194; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KW+SMFEJd4+19L3LPIuSmosGf9A6D0+F+0aoC2/oWPs=;
+        b=sntzIaQqJ+CJsTX1YvWlbh8hlh0Yx0vER72w8Cf0IOWfiSfW2WerFnC3pATFDh0kL8
+         Atr9LRJNFQcLjtG++mTC1otPBa/EMUbuT6Vm7K3zd61NlpMBc72AEBSDf3b6JpTJJzZ4
+         M+V70vlEUXnYfgP5gYgGW8Sq62QofJfKjIH7k9vHh27DiQqWIuNNRxGgOP7it8KQ+won
+         BD20BxgKBl48P+9WGPnA00NFRGy6zfa8VFjb7Z6+h0opyIW+qKddKSGFx5QEmUBzykt/
+         2PFiiFwdL2/Gc3ZXJSn20DBAPfCb3F5jlSUqvwAhY2JclwuUu9v88r0BFjeZW/0H5OHo
+         QB9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797359394; x=1797964194;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KW+SMFEJd4+19L3LPIuSmosGf9A6D0+F+0aoC2/oWPs=;
+        b=1zkgLlcueOLX5diz7Skjz2T7iuuEObmWOIK8d0rbt31BvoxePSL6DOolp0cdcR5Np9
+         i/7y3UEjeR0l0ezRflWC7W3Bx6TVwXHy3AKqwr7fH7ldQErt/g/24JhC79lTt7LmzH2L
+         wEOT86cE9qw0PuNgYKQkRdgHhYisPIGBSuCYXwh3IrTk9+p0kk7jUVgXQkjGRosT7Yvp
+         bPtxF5LjhQP3ZxJNJaXsfjPQPWcnOuF6+8vvg/jrlEheUEbnY/PrJIH9ARawApCNPlOg
+         h64D/Kq9ZksVMbAynI6Ly65AKWHjQ7guYA21Vh2SNOiW+O4QXNtjFQkH++Q/qhOP1jh+
+         3XSQ==
+X-Forwarded-Encrypted: i=1; AL+hErFBtgqC0v69RpNgF7ymhzMsr6AcwLacXGYA6jQMCg2iqyGFcviEHbRVms34p/OA/CgIXHY=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHUYe9pkEjW0mcz/amcgqL31B82q0ThYL3Tzkk6MxLfdhzuDgxd
+	BofgnfBtacTXP4GOjsOL1BH4rR4xG+aB9SohDHt9xrJZlnyXTNuukmgw
+X-Gm-Gg: AZFdTZcHFEk3crlOmFcNAIJhzfkiECDfzHGIMz7GbxK3CBPTaefsMO1vvKDpVju77QC
+	L2YkS37ht19M3J/vWWItPI3Ne/lEq9RifnWKs3r4HNJ455UpICaIApSf6W7IjMXjpQY26VJeMii
+	UuBuYBkQdxTPT14m9N/HxWR03SplTjpUlR+2VEIQ5gWIGrtl1ws0AmI8mO78uZiNpr6ybKU+xWP
+	DAuzSDqZVd1uo5ux8yUs9fVdJDsBp0pxFQnJIYmEdiIhuCxtlOVfFKQSvt3yckZUHNwWKRV2Zn+
+	YxHKAcR6LQX53sKomswYdShlfCIZ6n9VXA3LdGggLoF4TnfLZQe330J6PwIGhT0rfReaXQbXkdQ
+	NfSlasT3RptoQmBSdgdwLrqfQQQt1uDfkDp13cno5vukW7XKhZL76FKqoeOelH65lz2au+ddX6l
+	dQEPNwr+Q0GeS+/YSD7IgqYIhWvzxFGjwa2ppkIIF3pAKDv4v5fkpVvmTHlVpkbG8XtoBXMm/d5
+	gV/rVON5LC1bI4Nyy/N+zIn8IS1qmei4LtRCxPWEvrBwAHNh8EJWc5BbMEziMqCWPqU/jXgsrT4
+	olmmxm5IvpvVpjIQyKvDYtkVWgFcQ4xIZ0Q=
+X-Received: by 2002:a05:600c:8b28:b0:4bd:8751:8a59 with SMTP id 5b1f17b1804b1-4bd92d0b145mr1878135e9.18.1797359394500;
+        Tue, 15 Dec 2026 10:29:54 -0800 (PST)
+Received: from deb05.proceq.com ([213.160.61.66])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5bf52882sm119337f8f.32.2026.12.15.10.29.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 10:29:53 -0800 (PST)
+From: Mehmet Fide <mehmet.fide@gmail.com>
+To: Andi Shyti <andi.shyti@kernel.org>,
+	Oleksij Rempel <o.rempel@pengutronix.de>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Stefan Eichenberger <eichest@gmail.com>,
+	Wolfram Sang <wsa@kernel.org>,
+	linux-i2c@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	mehmet.fide@screeningeagle.com
+Subject: [PATCH v5 0/2] i2c: imx: fixes for a DMA write that is not acknowledged
+Date: Tue, 15 Dec 2026 19:29:50 +0100
+Message-ID: <20261215182952.2883404-1-mehmet.fide@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -58,52 +104,49 @@ List-Subscribe: <mailto:imx+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 15 Dec 2026 19:03:38 +0100
-Message-Id: <DNLI674LV440.1H70PVO8UOBAO@bootlin.com>
-Subject: Re: [PATCH v4 20/32] drm/bridge: add drm_bridge_get_next() and
- supporting func
-Cc: "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Thomas
- Zimmermann" <tzimmermann@suse.de>, "David Airlie" <airlied@gmail.com>,
- "Simona Vetter" <simona@ffwll.ch>, "Andrzej Hajda"
- <andrzej.hajda@intel.com>, "Neil Armstrong" <neil.armstrong@linaro.org>,
- "Robert Foss" <rfoss@kernel.org>, "Laurent Pinchart"
- <Laurent.pinchart@ideasonboard.com>, "Jonas Karlman" <jonas@kwiboo.se>,
- "Jernej Skrabec" <jernej.skrabec@gmail.com>, "Inki Dae"
- <inki.dae@samsung.com>, "Jagan Teki" <jagan@amarulasolutions.com>, "Marek
- Szyprowski" <m.szyprowski@samsung.com>, "Jessica Zhang"
- <jesszhan0024@gmail.com>, "Douglas Anderson" <dianders@chromium.org>,
- "Marek Vasut" <marex@denx.de>, "Stefan Agner" <stefan@agner.ch>, "Frank Li"
- <Frank.Li@nxp.com>, "Sascha Hauer" <s.hauer@pengutronix.de>, "Pengutronix
- Kernel Team" <kernel@pengutronix.de>, "Fabio Estevam" <festevam@gmail.com>,
- "Javier Martinez Canillas" <javierm@redhat.com>, "Dmitry Baryshkov"
- <dmitry.baryshkov@oss.qualcomm.com>, "Hui Pu" <Hui.Pu@gehealthcare.com>,
- "Ian Ray" <ian.ray@gehealthcare.com>, "Thomas Petazzoni"
- <thomas.petazzoni@bootlin.com>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>, <imx@lists.linux.dev>,
- <linux-arm-kernel@lists.infradead.org>
-To: "Maxime Ripard" <mripard@kernel.org>, "Luca Ceresoli"
- <luca.ceresoli@bootlin.com>
-From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-X-Mailer: aerc 0.22.0
-References: <20261125-drm-bridge-hotplug-v4-0-822722850492@bootlin.com>
- <20261125-drm-bridge-hotplug-v4-20-822722850492@bootlin.com>
- <aw6jSCngU3hWVUsD@houat>
-In-Reply-To: <aw6jSCngU3hWVUsD@houat>
-X-Last-TLS-Session-Version: TLSv1.3
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Tue Dec 1, 2026 at 11:40 AM CET, Maxime Ripard wrote:
+From: Mehmet Fide <mehmet.fide@screeningeagle.com>
 
->> +	DRM_BRIDGE_OP_GET_NEXT_BRIDGE =3D BIT(11),
->
-> Acked-by: Maxime Ripard <mripard@kernel.org>
->
-> Note that it's going to conflict with https://lore.kernel.org/all/2026112=
-7-drm-state-readout-v10-23-0259582d45a8@kernel.org/
+Patch 2 makes a NACKed DMA write fail with -ENXIO at once instead of
+-ETIMEDOUT after DMA_TIMEOUT. Patch 1 makes i2c_imx_stop() wait for a
+late interrupt handler, which could otherwise end the DMA wait of the
+next transfer.
 
-Ah, I see, your patch is adding a different new op using BIT(11). I'll use
-BIT(12) in v2, OK?
+Tested on a Colibri VF50 with PREEMPT_RT: 500 NACKed DMA writes failed
+with -ENXIO within 31 ms. A handler delayed by fault injection after a
+NACK failed the next write 300 of 300 times with v4 and never with v5.
 
-Luca
+Changes in v5:
+- 1/2: new, synchronize_irq() in i2c_imx_stop() (Sashiko)
+- 2/2: was 4/4; 1/4 to 3/4 are in i2c/i2c-fixes
+
+Changes in v4:
+- 4/4: end the wait only while I2CR_DMAEN is set (Sashiko)
+- 2/4: no Cc stable (Frank)
+
+Changes in v3:
+- 2/3 split into 2/4 and 3/4 (Frank)
+
+Changes in v2:
+- 2/3: new, unmap the buffer of a terminated transfer (Sashiko)
+- 3/3: check the acknowledge of the last DMA byte (Sashiko)
+
+v4: https://lore.kernel.org/linux-i2c/20261208181036.1795541-1-mehmet.fide@gmail.com/
+v3: https://lore.kernel.org/linux-i2c/20261207172344.3616028-1-mehmet.fide@gmail.com/
+v2: https://lore.kernel.org/linux-i2c/20261119134225.265242-1-mehmet.fide@gmail.com/
+v1: https://lore.kernel.org/linux-i2c/20261113073250.1037215-1-mehmet.fide@gmail.com/
+
+Mehmet Fide (2):
+  i2c: imx: wait for the interrupt handler when a transfer stops
+  i2c: imx: return -ENXIO at once when a DMA write is not acknowledged
+
+ drivers/i2c/busses/i2c-imx.c | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
+
+
+base-commit: b707db9a2cb2c808f7012ad068941184eb4383e0
+-- 
+2.56.0
+
