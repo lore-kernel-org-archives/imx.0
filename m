@@ -1,57 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797336597;
-	b=r55w2296xovt8CFk7CSew+vLuZseuitc/Q4QtT3gXakWacMeusSwc589c4y8PXT2sIyE
-	 sWoKzeM4YHgSq8MxZ1rST+dAqoNaNi9VhrPYHzp6WdUKvfNMyHP4k02pWMusZLPsYqxj6
-	 GCQz24HY9oi3B47wu4F9qfyXxAYxh6NAa/e9QdMaF0BdjV4YS7Ft+qaTFPMfVOwvHXBLI
-	 euzUPi0KssHWfMhs7ROQzC+hIIvvTrUQqeBIAYNdRrp/sAgp2zah8uUTdT5OO1Xu1RyKN
-	 A3os/ygtYglWuTQqorY6LcqDVlhxM1RCRIwEBj4Kv0mxDbR6FhqoNYGrKsUheV9oEnw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797336597;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=4EXYrIpmCUHlqAocRTPDDTHwpX96XJc+B+fKM9nVLqw=;
-	b=BB856PAbiuBYnemlTmrc2KlYyuLDQRLzM4P2vyVAqkF/hCIcCVku4IVOsgpVRgZW51f3
-	 ofk1Ssfrw+dt4esRCq9TXdPELp9pBDr18oPauO2/f7Rj9MwhbPjrD/hnctQzzVD+b0EUV
-	 IabvmblDNinP8xL99k1AT5/H7HKL+2OVdlpBxrKMRxtwv0mlF3icolWqGOu38aGtI61dv
-	 3rEoyLPrxEjMBrfoj6dsW6dRruQACYTsWYZvi5fhmp8dNZuD05RdtHdZNerBTAUuRzKrj
-	 zZiU+jf8bbT2ETYgdvtpKLbqfmYoTOI9DF16jQTm1K/8yuxdYV5wN25uNNQRutQ3l8g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CR6LsGb7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.3
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797337043;
+	b=eA5jsYpcB3iwwhBPwb0EA3hYmuRUSsjxnqFcjjB6umqpeFPnS3ViFvcO9ZNZrE6T5f9C
+	 Y6g5sVbezywpTimwwJdD5MIjdtuDCk8TFTKgXq5YpEN99r8vLduSWoKa71dxW4E7paPay
+	 oMPRg0ufwFKlLZfGbMgyQQxgafYmarUq3bMtMjqJa8kEQ4pYmsnD96zfMFhKCXSwO27Dy
+	 8sWNXik8pILVWf59qy1scwyMMBAje5HJyA0fwLy6smTMD/nlS2ELWGWCwlZc8k1GpgWRm
+	 ErAjvUUXBWglPf6RyasqsWQ7QYwDGliYrEYUs1aHzR0K1Iv5CaJAnPKDJ3qispHKKIg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797337043;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=+o/Y3lIlqzJqfKloNufZl5hOnQgiHaCveFOYNYk/c90=;
+	b=ANS9RuBIHrgb3ftkOl+SntAC+QumzLwBX4UdbBmu1BM/DYc/x+whbzZwXB0i9249xKbL
+	 FTALcgbunGSMvb7l20tSmwtiYa2fUj+vStBmi2BXlLAw2aIQfD5emW3KGyUYvnU0YBEHH
+	 50JodZn43Wi2yqUkAoqi+4t8Ib69+myyG4MQHsN9IxKgl6EvW27Gan2uRVLtjOR+RWg9m
+	 MxrhAJweRNDjt44pFgr7PMLbqBbNooutQ7BSnCDUNMJiKAf09GY9f3lHhpTThmT+uZaJf
+	 HRDJX4CggqpmgJEeTzlvlIXTJI8AWFAWrBVMn+A6WmOg/RrlJTjXESybCMkfBRDZnjQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b="J409R/+B";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.3
+Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012003.outbound.protection.outlook.com [52.101.66.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF8F4606A334;
-	Tue, 15 Dec 2026 12:09:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7272D606A31F
+	for <imx@lists.linux.dev>; Tue, 15 Dec 2026 12:17:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7272D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CR6LsGb7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5036D1F01566;
-	Tue, 15 Dec 2026 12:09:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797336596;
-	bh=4EXYrIpmCUHlqAocRTPDDTHwpX96XJc+B+fKM9nVLqw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CR6LsGb71ti5vKrK6M3JYgNVAJZYU9/qni8PhtJUM9aOeX2uwP7/991Uu97BWZTkb
-	 sLAbspFH09ocrPQEbKOHTyx6Nubrse5CkJoGLkyoTTR/TCRF8S9hrNH4gHrkXp5Znx
-	 YJJaOWJ+vHfDcWGl/DozwP4lN1C8ubB6Mrnz/j8+DbNerFX+q3v+wc9ePbBl8ZkFGg
-	 P9L6EkNHizzS0STTUQqBSWTL5MGJCuuzYFOqr7QvQsvHfXSjJ6zzDNEv5gF++CMW/4
-	 x1j6CohHHZPyLXtpK9inNFqd7VVbkOR6mDG4fFvmfnSrXjAKuesTirWa9xL8UxnP1r
-	 DdG787oDAIpmg==
-Message-ID: <sashiko-outbox-270544@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/7] irqchip: Add NXP S32N79 MRU MSI controller
- driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ghennadi Procopciuc" <ghennadi.procopciuc@oss.nxp.com>
-Cc: imx@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261215-b4-s32n79-mru-msi-v3-3-6a6aa759cdff@oss.nxp.com>
-References: <20261215-b4-s32n79-mru-msi-v3-0-6a6aa759cdff@oss.nxp.com>
- <20261215-b4-s32n79-mru-msi-v3-3-6a6aa759cdff@oss.nxp.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=J409R/+B
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=PWDp8IIx1yOYvISzr4utd/ul0jgygeROituE5xDb0yeWnfI2Ci2DcTkt0n+yEyrdDn4vWF3kbMmB/epWmayGyyD8eu4UvoBGhGCn2z21TITE/hAd4BLWNjQQ7KG5a+uk/Ji6i+6mSlf6uNZtjwOwj/XRYQP10Hf8S8w1euWk6eqgC0e3JtuMp2PEBCehlT7M4qhP7sCY2ugp37hFWnDmJ1MB0s0cLYhoofjE64ottWWFckA9rMzRGu6cQxI4dLUU9r3L2NPlkW9sFykVqjG1lYsKybVRUN63gQM20mis4W73vMN6CYu1ePc1cFpJc4Y3zdahKLTJlCg6CRW2ZRyMBw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=+o/Y3lIlqzJqfKloNufZl5hOnQgiHaCveFOYNYk/c90=;
+ b=srKf7hNvp7YJSrzw4CloskySXIUDnBjkFU25BXsrHVStXgGLdmpbpSiyF6e0xFrTmioszoH0Nwe1wFVIjyfES92o7aLFhcQ/4emf7U4HuZ0aUkXwRC5+L+HIl8w4ZTlcibxiN3S9qv8uzkbeQX1zSpgI2dhwnOa4JZGIARqQdkUgRYqdP38ljoZ4XM6ry0Yfj6AzIcdw7zVcUXSPCbtHl5q9GVihQZRYGcYVZaVfjQgOhOPVIDpjSTJon/RPkJGG3pftNlQBUMqUDdMTC8ZQriZTTgmaHArlwolTkEVPGHAI0jd9S4XvlUMPQ0oRoi+SUsfU+4o0baPqz/QFnRhQvg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=+o/Y3lIlqzJqfKloNufZl5hOnQgiHaCveFOYNYk/c90=;
+ b=J409R/+Bsj/CHrPeTM2Sf1KQPuxgSw46bAAqNOwXOsxYxwfGQngTSdLkkrYjWTT7/F8DU9okOgJKblwDUmqCfs39zloSxQ/VsDm/2whTEyvadRi3UV7yuR+104XBCoEUKJJdNh3AE5Uxlq4jhxb5tyBtauw8QsxAaM+/yG9K3Km0sSlhLqBxaqxe7yninURQx9qPEUkOXWH0epb7/1raYHKA4HhXozE7IW2DQZIC1faGPqZcGjbDRYtCT6zqNFiFbt2NUGGiInyXNEGVAC0d4XZlTflmejtOaGOAUethUaE0gLTNERGZbERVHC7pXDDmZtFGEbPmxu53ArJI/0Ai2w==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+Received: from AM6PR04MB4472.eurprd04.prod.outlook.com (2603:10a6:20b:23::20)
+ by AMBPR04MB057846.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
+ 2026 12:17:19 +0000
+Received: from AM6PR04MB4472.eurprd04.prod.outlook.com
+ ([fe80::aed9:e8b9:c352:9ba0]) by AM6PR04MB4472.eurprd04.prod.outlook.com
+ ([fe80::aed9:e8b9:c352:9ba0%6]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
+ 12:17:19 +0000
+From: Stefan Ghetu <stefan.ghetu@nxp.com>
+To: Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>
+Cc: Frank Li <Frank.Li@nxp.com>,
+	Frank.Li@kernel.org,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Alice Guo <alice.guo@nxp.com>,
+	LnxRevLi@nxp.com,
+	linux-watchdog@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Stefan Ghetu <stefan.ghetu@nxp.com>
+Subject: [PATCH v2 0/2] watchdog: imx2_wdt: Allow deferred probe
+Date: Tue, 15 Dec 2026 14:17:06 +0200
+Message-ID: <20261215121708.2242505-1-stefan.ghetu@nxp.com>
+X-Mailer: git-send-email 2.53.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: AS8PR05CA0018.eurprd05.prod.outlook.com
+ (2603:10a6:20b:311::23) To AM6PR04MB4472.eurprd04.prod.outlook.com
+ (2603:10a6:20b:23::20)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -61,217 +103,91 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 12:09:55 +0000
+X-MS-TrafficTypeDiagnostic: AM6PR04MB4472:EE_|AMBPR04MB057846:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 1a03585b-aa44-4fef-8f18-8ac37866ac75
+request-id: 0f0fef60-0f81-49d1-9a9f-08df5aa55d44
+X-MS-Office365-Filtering-Correlation-Id: 0f0fef60-0f81-49d1-9a9f-08df5aa55d44
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|7416014|376014|23010399003|1800799024|366016|56012099006|11063799006|18002099003|261021123027099003|261009221727099003|261021121427099003|261102123227099003|261022105027099003|261009221227099003|261026140227099003|261009220027099003|261026121527099003|261009223327099003|261009223027099003|261022075727099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	qJKpPXgu8vQnJKsfXvQSk9P0f3bxV+ddTo/xjGeHaLHPtGYnBFR8ubqcWsWD/ttFX9kYPhW4DaOLonNsUFbWZNuHII4JjHxNOUc4n7hDxfIDK2BR8IUhAGblIoBmRSUYhsbC0K8N8ogf7NM4Cln5ffBCenY9FbZuC3VZgQrFxrvU5rE/MdUASJ3dvLsXIZuxhoNnxu/IOGnNDdDpcuPu/s0BaAMu8fnD5VIOzaialMCPE1LuefRvX2r/LZtuv31E0nr0DOwPDG9CHzBZBtOK85a79EKdlyc4V33z4/6sVs4iU0o5Vp24emBhaimjmirNy1Xds9yiEStqD4LUbsfF4sXOjet0CEDpHaM5oRX6/sZlP8J9xqesJxT1AFnc4L/Jx4K63lArubIi4fcx0mDYYH20c+mhJJeyZ+ZbsjGep8WxjfhyvLoCmgHiT4RgFkXKewivifAub6tIstHPDLHRJnhc8hmTQsm6F/ROUA+JdYI78CDjVuCyFFdsbWMkxJQXeGa3fB9hqWYrGpLrLreu2Ytf348gvb2Hqk3P73d3Qf14BQ16M5sUJpS6hK6T5+4OJYCga0szM4wENf3BVpC3KqfvtK/Aox310t362z5nUWKge9AQupy4H3YCO1u/fluT
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(7416014)(376014)(23010399003)(1800799024)(366016)(56012099006)(11063799006)(18002099003)(261021123027099003)(261009221727099003)(261021121427099003)(261102123227099003)(261022105027099003)(261009221227099003)(261026140227099003)(261009220027099003)(261026121527099003)(261009223327099003)(261009223027099003)(261022075727099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?Km9aX3FlYMaV9NVQ+vvze2vN9DoVo45/Ey3zrLd8I5PWFc9Dt7pc/3pW3q4E?=
+ =?us-ascii?Q?X6sgBcr3gukwy/7jPjDGBAO9Io1MOoS/rq1G3PMw+/f2cwqlH1F54j+ObQiP?=
+ =?us-ascii?Q?gO/dayzfYfwTc8TQVKRCY3hibTarxu/Wsit2EXcRu28XS6emAXkJtuAhYltu?=
+ =?us-ascii?Q?bv9P5JPD4kh7tUNvLAbZ26obdZCtmIe80JAUGtLxOloryfRju12PJKfd1d7X?=
+ =?us-ascii?Q?zUC72TJcUJJXd5fz8A7nGP5Pz3ed2YK7BKJIK3krKrgHYGrM1z+m/mFByxAO?=
+ =?us-ascii?Q?BThqfzfrYHoOcsU2/vtqJSR1AdFy+Bb7bXFHEgkJuPfgXLpWeopCb0dmir/b?=
+ =?us-ascii?Q?ipTcRrRfKljpC9HUgwLxr4SQL25yWIYhhrzRTVREh7iOCNa1kQXAwc2FslR6?=
+ =?us-ascii?Q?nkVV9zRxUIOzGaVN4SaJNQYxqVobbPT8bivcXYcMEhl+Rr01i5sATOMS8eNt?=
+ =?us-ascii?Q?R5C7cA9953ZIP2Vf9j33yNyFhfvOxTwbgs2TuJPi6asHJFew0YuY5j4wQPCB?=
+ =?us-ascii?Q?BSDGjBciIig5iKjHvFpSaWdKzkpYtMhrxF6rB8zhZkj7hhgaTYXs+tZnt6bg?=
+ =?us-ascii?Q?A6Hku//aT86rcmmi/6KVsJlzyJIDvYaNspG2/RjEPSiV31rqW87f7DFqE13c?=
+ =?us-ascii?Q?ORZVYYjZWltfk+oMyXFqQcnQHI33BdRs+JK6d8nVaw0OIRorPfziqhLUcS+5?=
+ =?us-ascii?Q?eCy6VC++eqr+mCz1J9qob8JvPjkd3aG9iDhTnkQ1PNISIWl3vz1GJja9Herl?=
+ =?us-ascii?Q?bCCvfZETopDqWcbL1SAputWCp0diL6cRXJKXwvLhku3qqONuXUZVhRG657Q/?=
+ =?us-ascii?Q?sGXvZNon4a5NbgkWb70l9cBUMgbMtdqr6uP5S3NO1WxavvMgcTC5q+VYF3SU?=
+ =?us-ascii?Q?jZ3QU//JLBcgHy+6I7OWFAxG34yh4AsotzSHhuC3935UBcUV5GZx5UkwMC1I?=
+ =?us-ascii?Q?gfKWTxerDmq6tNYrrCoH3IcmQ0RyJ/eYcTSp8XWrc3Yd29lwMEcGl+BGcZcg?=
+ =?us-ascii?Q?vxM9tOynYuIFT+SSvURobCDuil8rUiZ+U+J2ZPHnvAC9nUQA1cS3YZdHgeXW?=
+ =?us-ascii?Q?23FW3hOvHKA+3r9EMacWqaf7RDdSM0qXswPtPwun1kitZiX8/xtNvNrouXf5?=
+ =?us-ascii?Q?t1maq5acExjmIFfqRYcIJS/Uzxh7/Gx/+hId9Mq40+YXuL9OGL5jpOahYTgh?=
+ =?us-ascii?Q?Siz8AG1G5EE2dRPomMA3DBKvdTOK9V8RUeJKK3WXRQePhVcVPZTSUMnCh9ck?=
+ =?us-ascii?Q?WDwMy+dsYcxMVgDLfpKsI/Lkmlxhgp65QAPflZdHAPi88Jugt0C2dhTj4e1c?=
+ =?us-ascii?Q?UGSzHDB5VYSpJ9Qf6yUBa5DzAvesWQYTfwBzErdRm4wA+YHJFVnvAeGDJHJk?=
+ =?us-ascii?Q?Iv1OZFrvt4MYqsIR7A+3nxguoHFy3jRCxGmrMg1NPYDR7yaS168arB2W4now?=
+ =?us-ascii?Q?L8s1Nq0dDc9e2z4ztXHPxzN70fo8BPizz122UsasP+fRCSS6iJKDQ2G6DvUD?=
+ =?us-ascii?Q?xNAkZVlnh3dQOML/zKCepiplwc7G3oeZNlaOZdgMnty2fw+fN2DHJaDAsC2k?=
+ =?us-ascii?Q?nQgJEX0IcZhbLyt3yHqeAKl1m5wouGdjqyo+eZfZ2mDwHRHGoeRWMNhW6tsn?=
+ =?us-ascii?Q?1I4D4i9h4tagItGaMxfkVd0E0YopP7kDnR4UDs3CiW2W4V3X1e9LAZ53NYZI?=
+ =?us-ascii?Q?963f4g/5VRKD/1lO9iYxOT0xRToGXk6XuZ9jFvfUN/JVbD7D?=
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0f0fef60-0f81-49d1-9a9f-08df5aa55d44
+X-MS-Exchange-CrossTenant-AuthSource: AM6PR04MB4472.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 12:17:19.2663
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: kHtGul4Vb/XFEfJq6RfXVC+7FTukvLaYFrgipAtpmMTIW8znDfwsx3+JeijIv90qkQHX5srfc0uxlZu/Ro2C/Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMBPR04MB057846
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] irqchip: missing synchronize_irq() in mru_msi_domain_free()
-- [Medium] irqchip: missing MMIO readback in mru_msi_update_cfg0()
-- [Low] irqchip: redundant racy store to msi->domain in
-  mru_msi_create_domain()
-- [Low] irqchip: unconditional MMIO readl() for disabled channels in
-  mru_msi_handler()
-- [Low] irqchip: cross-CPU cacheline false sharing in struct mru_frame
-  array
---
+The imx2_wdt driver is registered with module_platform_driver_probe(),
+so it is never re-probed if the watchdog clock is not yet available
+(-EPROBE_DEFER). This is seen on i.MX8MQ when the CCM clock driver
+probes after the watchdog driver.
 
-commit bc8ae2638511302053a9ecdee115fbe70efa1617
-Author: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+Patch 1 switches the clock lookup to dev_err_probe() so that a deferral
+is not reported as an error. Patch 2 switches the driver to
+module_platform_driver() so that deferred probing works.
 
-irqchip: Add NXP S32N79 MRU MSI controller driver
+Changes in v2:
+- Fix the Fixes tag to point to the commit that introduced the driver
+  (bb2fd8a844d3), as __init and platform_driver_probe() were used from
+  the start (Sashiko, Guenter).
+- New patch 1: use dev_err_probe() for the clock lookup to avoid a
+  spurious error message on -EPROBE_DEFER (Sashiko).
 
-This commit adds an MSI parent irqchip driver for the NXP S32N79 Message
-Receive Unit (MRU) blocks, mapping the first mailbox of each channel to an
-MSI vector and demultiplexing the per-MRU SPIs.
+v1: https://lore.kernel.org/all/20261214092625.1991339-1-stefan.ghetu@nxp.com/
 
-> diff --git a/drivers/irqchip/irq-mru-msi.c b/drivers/irqchip/irq-mru-msi.c
-> new file mode 100644
-> index 0000000000000..0c3c2cfb25255
-> --- /dev/null
-> +++ b/drivers/irqchip/irq-mru-msi.c
-> @@ -0,0 +1,525 @@
+Alice Guo (1):
+  watchdog: imx2_wdt: Allow deferred probe
 
-[ ... ]
+Stefan Ghetu (1):
+  watchdog: imx2_wdt: Use dev_err_probe() for the clock lookup
 
-> +struct mru_frame {
-> +	struct mru_msi		*msi;
-> +	void __iomem		*base;
-> +	phys_addr_t		phys;
-> +	const char		*name;
-> +	unsigned int		index;
-> +	int			irq;
-> +	/* Protects @cfg0 and the CFG0 registers */
-> +	raw_spinlock_t		lock;
-> +	u32			cfg0[MRU_NUM_CHANS];
-> +};
-> +
-> +struct mru_msi {
-> +	struct irq_domain	*domain;
-> +	struct device		*dev;
-> +	unsigned long		*used;
-> +	unsigned int		nvectors;
-> +	unsigned int		nframes;
-> +	struct mru_frame	frames[] __counted_by(nframes);
-> +};
+ drivers/watchdog/imx2_wdt.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-[Severity: Low]
-Can adjacent entries in frames[] suffer from cross-CPU cacheline false
-sharing?
 
-On 64-bit arm64, struct mru_frame is 56 bytes and frames[] starts at offset
-32 in struct mru_msi, so frames[i].lock and frames[i].cfg0 share a 64-byte
-cacheline with the hot hardirq read fields of frames[i + 1].  Because
-mru_msi_spread_irqs() pins adjacent frames' SPIs to different CPUs,
-mru_msi_update_cfg0() on one frame bounces the cacheline read by the
-neighboring frame's SPI handler.
+base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
+-- 
+2.53.0
 
-Annotating struct mru_frame with ____cacheline_aligned_in_smp avoids this.
-
-[ ... ]
-
-> +static void mru_msi_update_cfg0(struct mru_msi *msi, irq_hw_number_t hwi=
-rq, u32 clear, u32 set)
-> +{
-> +	struct mru_frame *frame =3D mru_hwirq_frame(msi, hwirq);
-> +	unsigned int chan =3D mru_hwirq_chan(msi, hwirq);
-> +	u32 cfg0;
-> +
-> +	guard(raw_spinlock_irqsave)(&frame->lock);
-> +
-> +	cfg0 =3D (frame->cfg0[chan] & ~clear) | set;
-> +	WRITE_ONCE(frame->cfg0[chan], cfg0);
-> +	writel(cfg0, frame->base + MRU_CH_CFG0(chan));
-> +}
-
-[Severity: Medium]
-Should mru_msi_update_cfg0() read back MRU_CH_CFG0(chan) after writel()?
-
-As mru_msi_clear() notes, writes to the MRU are posted.  When mru_msi_mask()
-clears MRU_CFG0_IE from another CPU, frame->cfg0[chan] immediately shows IE
-clear in RAM while the posted write may still be in flight, so
-mru_msi_handler() on the SPI's CPU skips the still-asserted level-high SPI
-and returns IRQ_NONE, and mru_msi_mask() returns before hardware masking has
-taken effect.
-
-Similarly, when mru_msi_domain_alloc() sets MRU_CFG0_MBE0, the posted write
-is not flushed before the PCI endpoint is configured on a separate bus path.
-Reading back MRU_CH_CFG0(chan) here ensures the update has reached the MRU.
-
-[ ... ]
-
-> +static void mru_msi_domain_free(struct irq_domain *domain, unsigned int =
-virq, unsigned int nr_irqs)
-> +{
-> +	struct irq_data *d =3D irq_domain_get_irq_data(domain, virq);
-> +	struct mru_msi *msi =3D domain->host_data;
-> +
-> +	lockdep_assert_held(&domain->root->mutex);
-> +
-> +	/*
-> +	 * Stop storing messages, and drop one that came in before the shutdown=
-, so that the next
-> +	 * user of the channel does not see it.
-> +	 */
-> +	mru_msi_update_cfg0(msi, d->hwirq, MRU_CFG0_MBE0 | MRU_CFG0_IE, 0);
-> +	mru_msi_clear(mru_hwirq_frame(msi, d->hwirq), mru_hwirq_chan(msi, d->hw=
-irq));
-> +	__clear_bit(d->hwirq, msi->used);
-> +}
-
-[Severity: Medium]
-Is a synchronize_irq(frame->irq) missing in mru_msi_domain_free()?
-
-During PCI MSI teardown, free_irq() and irq_domain_remove_irq() only
-synchronize on the child virq, not on the parent MRU SPI.  Because
-irq_domain_free_irqs() calls irq_domain_free_irq_data() right after
-mru_msi_domain_free() returns, the heap-allocated parent struct irq_data is
-freed without waiting for an RCU grace period or for in-flight
-mru_msi_handler() calls:
-
-CPU0 (frame->irq hardirq)         CPU1 (MSI teardown)
-mru_msi_handler()
-  __irq_resolve_mapping()
-    data =3D rcu_dereference(...)
-                                  irq_domain_free_irqs()
-                                    irq_domain_remove_irq()
-                                    mru_msi_domain_free()
-                                    irq_domain_free_irq_data()
-                                      kfree(data)
-    irq_data_to_desc(data)
-      <-- use-after-free
-
-In addition, an in-flight mru_msi_handler() that gets false from
-generic_handle_demux_domain_irq() can run mru_msi_clear() after the channel
-has already been reallocated to another device, silently dropping its MSI.
-
-Calling synchronize_irq(frame->irq) after clearing MRU_CFG0_MBE0 and
-MRU_CFG0_IE (with a CFG0 readback) drains in-flight handlers before
-mru_msi_clear(), __clear_bit(), and irq_domain_free_irq_data().
-
-[ ... ]
-
-> +static irqreturn_t mru_msi_handler(int irq, void *data)
-> +{
-> +	struct mru_frame *frame =3D data;
-> +	irqreturn_t ret =3D IRQ_NONE;
-> +	unsigned int chan;
-> +
-> +	for (chan =3D 0; chan < MRU_NUM_CHANS; chan++) {
-> +		u32 stat =3D readl(frame->base + MRU_CH_MBSTAT(chan));
-> +
-> +		/*
-> +		 * IE is set only while a vector is unmasked. A masked vector keeps it=
-s message
-> +		 * until it is unmasked, and a channel without a vector has IE and MBE=
-0 clear.
-> +		 */
-> +		if (!(stat & MRU_MBSTAT_MBS0) || !(READ_ONCE(frame->cfg0[chan]) & MRU_=
-CFG0_IE))
-> +			continue;
-
-[Severity: Low]
-Can mru_msi_handler() check READ_ONCE(frame->cfg0[chan]) & MRU_CFG0_IE
-before reading MRU_CH_MBSTAT(chan)?
-
-Because vectors are allocated channel-index first across all MRUs, frames
-commonly have fewer than all three channels unmasked.  Checking the cached
-cfg0 shadow first avoids one or two unnecessary uncached MMIO reads and
-arm64 read barriers on every hardirq.
-
-[ ... ]
-
-> +static int mru_msi_create_domain(struct mru_msi *msi)
-> +{
-> +	struct irq_domain_info info =3D {
-> +		.fwnode		=3D dev_fwnode(msi->dev),
-> +		.size		=3D msi->nvectors,
-> +		.ops		=3D &mru_msi_domain_ops,
-> +		.host_data	=3D msi,
-> +		.init		=3D mru_msi_domain_init,
-> +	};
-> +
-> +	msi->domain =3D msi_create_parent_irq_domain(&info, &mru_msi_parent_ops=
-);
-> +	if (!msi->domain)
-> +		return dev_err_probe(msi->dev, -ENOMEM, "failed to create the MSI pare=
-nt domain\n");
-> +
-> +	return 0;
-> +}
-
-[Severity: Low]
-Does assigning msi->domain here introduce a data race with
-mru_msi_handler()?
-
-mru_msi_domain_init() already sets msi->domain and requests the SPIs before
-msi_create_parent_irq_domain() publishes the domain.  A concurrently probing
-PCI device can allocate and trigger an MSI as soon as the domain is
-published, causing mru_msi_handler() to read frame->msi->domain while
-mru_msi_create_domain() redundantly writes it.
-
-Checking the return value of msi_create_parent_irq_domain() in a local
-variable avoids the duplicate store.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-b4-s32n79-=
-mru-msi-v3-0-6a6aa759cdff@oss.nxp.com?part=3D3
