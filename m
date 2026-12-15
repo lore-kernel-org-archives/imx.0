@@ -1,55 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338258;
-	b=vY7s52ptf1XWYJj+clUQoXUAXabQI9ov4j6GYkG/F4NNX3r+XmquNqjlNgkRhHViWwrI
-	 dtPFk1Amxau0iVV69+MTdnFzDoaKIdFsikni61NsbVY0HssbiDmcg9PW2o7pB0zrY0i4E
-	 3ce+dGVOjpjZmbTNKhpb/fg7bQItiMK7rZwUyj65e41zxetJGfeDAkZ031zgC5t72BmYq
-	 6qOVIPjMFFUoFum50qD/ZgsMZqSwAFY8gC7b9e4VCgdqeR6NDle1jlwNDEzUrIKZ942AK
-	 acHtp3hLoFYL8Ns1Ahqr062h5OsfxaGSoqEY9/6/5LLX3wPNoWO7S+/O39+0QY9D7yQ==
+	t=1797338264;
+	b=4orzq7li/Tvz6w2QaGYecxoQtcil3sjHo4K+1SMsII9cc3dqBfHlyt+EggU3dxRrhK0E
+	 2BdzkG0iR8bSopioQYlwLSy3sBP/kZcJaNOx2ILp7ybkbzyAaQ8+cJRLOQzgB7kC1jiuc
+	 h99AfdwxRV73XPHGDc0E+qi+8wnMeAe6NhUD2xOkSXvLMA6kB+pao13OGTxlaTnhSKdLx
+	 QzF6TGYBDmsEn7x6idq/HPfBtT3ES0O6Cu17fnJdm2kxqlgLukao81FX13Lmv/9i2JCvF
+	 tZiaguNGF/kyyV6NGaxLRapP8K5PjVhh9bOJT5aGANMZin0aBxbmdSXk4AiYVUiHqig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338258;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338264;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=CZEyUBNidgcJFKADf9S+R5hk9qhHn0bM0eYwbFynIMs=;
-	b=j7omSz52AAEOjM1ir5bDCzEl95HYreAN6eq+vUt534hbf8b8axmOzr+o4hc/y/7yGhC7
-	 JUIqz5gzgN6fSVji1eXfGfz4Sc9dbcYzgeanBzdUIFv9TFMQAw6TZ7anXLhQ9I/E/h86x
-	 v9JzM3+wtwldSEbZ+Zp97FwvVY57lunQstV+HKmvXFDRoGmzQIyUnRAm8AqDTkeiQ8MMh
-	 6BAg6JuRqqtclpHSBPN93/3H4ojz3Y9ag1CNkqvnI+QeY4Wo2dlef3+kWo9dfdoDjG/wR
-	 OippQiABBwNrucWMz9N4DOLWOO1lFV89KZt5HdLwNBVXjVCzRvhr58HU5QeSMSq7L5g==
+	bh=/fO+2v0K7drMXdmbG5QjPs9wA512S4S3C8IUXcxpcsQ=;
+	b=o1AYZENomxIsf06HF8ir2kAW7JrjjL38e91CSXgEWdGlXQqoxMZNjv5biJELUE2EtgYK
+	 Sa4uv6HWong1tv3oYNUuQ05Go/GLjhAb2LUnZ1a70hO4qPleav/8s64Msv6rken670utU
+	 GxgFX4lpQsNw8qL6tsggnt+//Mo7/BaVbYH1P/Yp8a3phqnRe+VJ/KPt21B+lZ9OlWf9l
+	 xsoHte4fRHy3utDX7rVLsYOn0bEaEBrDBLKIzedJoXg5OcmfCeG2ducdzKb1dpiaADPgj
+	 sBTZGQ8hqvkHySjMqKob6Q/JgRXeEXwl0Doqo2Eli3lBibHs+jnQD+Pfp4EHw2bQPQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZjKADqb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSzuTTiC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC3E5606A31F;
-	Tue, 15 Dec 2026 12:37:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5138606A31F;
+	Tue, 15 Dec 2026 12:37:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZjKADqb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7037F1F00936;
-	Tue, 15 Dec 2026 12:37:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSzuTTiC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 230051F00936;
+	Tue, 15 Dec 2026 12:37:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797338258;
-	bh=CZEyUBNidgcJFKADf9S+R5hk9qhHn0bM0eYwbFynIMs=;
+	s=k20260515; t=1797338264;
+	bh=/fO+2v0K7drMXdmbG5QjPs9wA512S4S3C8IUXcxpcsQ=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=KZjKADqbaij+GunEXzfu5WvaBPEf1WZ9RRoWwy7tzFSF0azXgFmJmAZt84ServBhR
-	 4CKO2jtLKovWvw/uRJdhYSgJjFFGikypWvelbDde2/wjZX8qUPzn/EWzXM8XMUwzup
-	 cdHWnYgM3IaOhyYGtx6i9Yn36fgTvyGGCmr3q3jRo7oYQUFjKYBssW06Bpw5fsviiX
-	 8LCqGh2o6h1dRcIqhMjf4x+HhVZxy7PbC5Di3lcXOvMoopeiYkyXvyP10PJ+y0+oun
-	 tDrY4GdSkSq4EtHL6j4rEm3IvX9sY6r1anXQTExKgHdR5ddJrIjJZk3d1HtiXUgog+
-	 QanOOtmNzUwbg==
+	b=bSzuTTiCq0Q1Du5912Ea58oGYLfcyr3s7Xl4deHyi3efIQH/oFXXjSg2YrcwU0WDS
+	 4Xb3Xw1pVBMsBp7AGjYSyHtCKOROWZts2O8c8vtoYxN/RihwNo0q8wqvpYbN3FrTgf
+	 MNLPX+w2+9XxmuTuDfZOK9K3gCy7yqbhhbHrR4bpUS2WwanYpHX3qd5Cp+uzhbxlzO
+	 X6S6KFyZcTwjX3s7WwXIZ3CQPiyMti2S69f+WxjmUpO4lpZbkV6NobPVRKGYZrRshP
+	 8gHSM1Uwyhm6DWunnZzGZBBLBLjO2TN3RWgUqQbkIMOAIH05NNZ5KG1uRtl3ld279B
+	 cCy36o2QoFPOg==
 From: Vinod Koul <vkoul@kernel.org>
-To: Frank Li <Frank.Li@kernel.org>, dmaengine@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Frank.Li@oss.nxp.com
+To: Dan Williams <djbw@kernel.org>, 
+ Herbert Xu <herbert@gondor.apana.org.au>, 
+ "David S. Miller" <davem@davemloft.net>, Frank Li <Frank.Li@kernel.org>, 
+ Jon Mason <jdmason@kudzu.us>, Dave Jiang <dave.jiang@intel.com>, 
+ Allen Hubbe <allenbh@gmail.com>, Ard Biesheuvel <ardb@kernel.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Eric Biggers <ebiggers@kernel.org>, linux-crypto@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, dmaengine@vger.kernel.org, 
+ ntb@lists.linux.dev, Frank.Li@oss.nxp.com
 Cc: imx@lists.linux.dev, Frank Li <Frank.Li@nxp.com>
-In-Reply-To: <20261014145334.1449465-1-Frank.Li@oss.nxp.com>
-References: <20261014145334.1449465-1-Frank.Li@oss.nxp.com>
-Subject: Re: [PATCH 1/1] dmaengine: dmatest: use dmaengine_submit() and
- dmaengine_desc_set_callback()
-Message-Id: <179733825601.276377.15763350699389987028.b4-ty@kernel.org>
-Date: Tue, 15 Dec 2026 18:07:36 +0530
+In-Reply-To: <20261015155118.3063149-1-Frank.Li@oss.nxp.com>
+References: <20261015155118.3063149-1-Frank.Li@oss.nxp.com>
+Subject: Re: [PATCH v4 1/2] dmaengine: change dmaengine_get_unmap_data()
+ first arg to dma_chan
+Message-Id: <179733825870.276377.10178335211665557567.b4-ty@kernel.org>
+Date: Tue, 15 Dec 2026 18:07:38 +0530
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -64,20 +71,23 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.14.3
 
 
-On Wed, 14 Oct 2026 10:53:33 -0400, Frank.Li@oss.nxp.com wrote:
-> Direct assignment to tx->callback and tx->callback_param bypasses the
-> dmaengine descriptor API. Replace them with dmaengine_desc_set_callback()
-> and replace the tx->tx_submit() call with dmaengine_submit(), which are
-> the proper interfaces for dmaengine clients.
+On Thu, 15 Oct 2026 11:51:05 -0400, Frank.Li@oss.nxp.com wrote:
+> Replace the struct device *dev argument with struct dma_chan *chan so
+> callers do not need to reach into the dma_device internals to obtain
+> the device pointer.  The implementation now derives the device via
+> dmaengine_get_dma_device(chan), which correctly handles the per-channel
+> IOMMU mapping case.
 > 
-> Prepare to make struct dma_async_tx_descriptor private.
+> Prepare to make dma_device private and make dmaengine API consistent.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] dmaengine: dmatest: use dmaengine_submit() and dmaengine_desc_set_callback()
-      commit: 8896baba84abffa384132b9ed9c1c000c35ea776
+[1/2] dmaengine: change dmaengine_get_unmap_data() first arg to dma_chan
+      commit: 33be173da1099681778a95a04afe69ce68bac246
+[2/2] dmaengine: replace dma_maxqp() with dmaengine_maxpq() taking struct dma_chan *
+      commit: 58cb653c05ddd38fdfcda30e20936ebe6a4b4eb6
 
 Best regards,
 -- 
