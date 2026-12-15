@@ -1,84 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797356420;
-	b=nWqOqDE3YaTIVmog3qe5ZeDEjc6LNx7rFmQwg4h8VM2B2hYZEddmK9hukXCWqGmVc8AP
-	 gayGopPquIGNLY9ks3pkzU8qGY+JWsStAPjEuqV9akdk+WRZ6z295jvux+q5VSCFNTU/u
-	 WyB4qx42UUITGHZkw2eTF+amuISNi6ugzLRuGgXgW8pXD1BgxcRK7G4xwAiC3efrtwFiR
-	 8K2iAgJ2rnp62viCUzrpPoNEtm2YYZcNuLwVWRnhSTC1LSXYlu0pO1WCrVWYMO74w0mI9
-	 roqIdWJTJ+xIYQyBw2kqzbM+HIKKmYYJjFInQ9RoGuWP0qf+1X4KxpHiomCruJFi0CA==
+	t=1797356560;
+	b=evVM6wUm2AjXkh9O8LwqUCjU9763qlzb6u+Amu9zGic0vv2aCb8V4GTB6jK36Be3F2Kn
+	 XCASB139pJSk8RHOg2FkhGeKWebxNcYEXaxd6/A/Zh/sLj1dMTyUIqhHbDQ74mtYKaGpX
+	 kR5MncT0Zr9lLLNYtobySxkkBIpUYtf5DFjBxgGyCMDg6nQ/4hmNYGsu9x2ogL1y1piU/
+	 qrrn/CFg/y/rrge81XQZsBTzW42KpyKGu2XkZn5cONzYrU/sTfuWwofRijYEso0rbNO9w
+	 Yu7Tz1XRLLno9YU7ZW+MkpMBKy/cv/gmiBOacoe8E0Jkvfyrz0mf3YaebAGqOByvpKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797356420;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=+FVNzx4ng9DD9dcJE9zXAhDr2qa1/R3+DNS6/5h0+Do=;
-	b=v5TwV51ZMIVayT/MjkAk/kwXn0jIIL8OBfuPXJNq7Xy+vf3sNXDzYbB9DG1LFNqBV4Pq
-	 GmXpQkB8+A3L/J+lf9CV9WM/tTL3nPYLTUBVAFFAILYIbQLOVaTZUodqkxR8QcZyAE1Ro
-	 zSjoez4IxRmCL/Z3IBCOX1nehB7UYGgqDWpwdm+nTZQgmw7hOjuZXXVDcogZKtrc+QA1Y
-	 NY2FHTcExdnJEzLFkWkbkEnTkXDg9FEhenCE0QOH4D25G1xsjR7X4Fqqo5mcdx2HxRbrS
-	 b4u2yd0yl/bEPM9o3iHWJFEpY5dZRcHKU8DeOU7HhB1t+TCKgVURMWyNJ49CeWPGQYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797356560;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:Subject:
+	 Cc:To:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=wsxvpPPgxg0F78lTnVNeXfr1XFo/VWeSPIyGftmlEzA=;
+	b=xps3wkMgOWAUsHZDbLYrs6qQVmOVIe+db/Jubkl7s7LvJvfY4Sl8UoBJ3jyFbqu+NYK6
+	 rP4cbste+xHoDuviQ2Wvt0Y9F53WQfO9GrtndQw9ljdpAEK330JkPdNq8cVK866Cv6rqG
+	 iA9b+VaSxpagbVoXaifOzu7+R2z/XlRDFfwwbbisKXPerdA1HGMVble6eW37iGQO4EgGB
+	 EIJZN9FPJD4EKqhKgOWTeUPgeT5i9jQrBTzGX64rasqRyfFfZrr5X9/A4Z96opnDP64Em
+	 j5SghrljyxnR88Q/Lg62PKnLqXl/pnLO8+T7b6kob0ln+742bdSVJID7DZQLSFRVeYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Ufyp30mM;
-	arc=none smtp.remote-ip=35.89.44.39
-Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=MTRmRORi;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9493B606A324
-	for <imx@lists.linux.dev>; Tue, 15 Dec 2026 17:40:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9493B606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D416A606A332
+	for <imx@lists.linux.dev>; Tue, 15 Dec 2026 17:42:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D416A606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Ufyp30mM
-Received: from eig-obgw-6004b.ext.cloudfilter.net ([10.0.30.210])
-	by cmsmtp with ESMTPS
-	id dTJfxzt2Gyb4YdWVgxr2D7; Tue, 15 Dec 2026 17:40:20 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id dWVex4OL2YsqSdWVfxVZ7x; Tue, 15 Dec 2026 17:40:19 +0000
-X-Authority-Analysis: v=2.4 cv=PIAP+eqC c=1 sm=1 tr=0 ts=6b217b83
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=8AirrxEcAAAA:8
- a=5V6MXl7H_7uQKfA0nggA:9 a=CjuIK1q_8ugA:10 a=YyHzwicl4MmIyFKzdPST:22
- a=ST-jHhOKWsTCqRlWije3:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=+FVNzx4ng9DD9dcJE9zXAhDr2qa1/R3+DNS6/5h0+Do=; b=Ufyp30mMTDifFso/eEaR1n5Qqa
-	0BQ/XiI/DGBdzsfNc3FgPur0kYL56L+YMrG1IEihOC8WMjNWyPWLtAD2WmwdEa6I3b4Exg7KV8osF
-	rM+TfxquusBp6ib1k74YzW/sqPYJfndlKgu5sBY+qgjWC43FB64kO+zPKtqPE0P6/Vegte0YW7Vhr
-	djaSbtt3PGrpcxV3CgYPQNCS3s9mzMf4komXJSlbfmT8XfeWh7LKkA2Ry2z4SJj3IyMlszWZaPUQO
-	RvB7L71YY4TXlkHtR0j/129cX+O0KoJV9bYSWb/NUWV0J+8N0wIOB02cMW5zmifB7GqBmzJ0cdwlH
-	Y1YikWqQ==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:42340 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xdWVa-00000001QDV-2yRb;
-	Tue, 15 Dec 2026 23:10:14 +0530
-Date: Tue, 15 Dec 2026 09:40:11 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Stefan Ghetu <stefan.ghetu@nxp.com>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, Frank Li <Frank.Li@nxp.com>,
-	Frank.Li@kernel.org, Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, Alice Guo <alice.guo@nxp.com>,
-	LnxRevLi@nxp.com, linux-watchdog@vger.kernel.org,
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 3/3] watchdog: imx2_wdt: Allow deferred probe
-Message-ID: <e3b6be7e-4697-4a4c-8a22-7b5a73a77020@roeck-us.net>
-References: <20261215125024.2253228-1-stefan.ghetu@nxp.com>
- <20261215125024.2253228-4-stefan.ghetu@nxp.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=MTRmRORi
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 31C114E4191D;
+	Tue, 15 Dec 2026 17:42:37 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id E23BD60498;
+	Tue, 15 Dec 2026 17:42:36 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4A5E3103C14C7;
+	Tue, 15 Dec 2026 18:42:21 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797356551; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=wsxvpPPgxg0F78lTnVNeXfr1XFo/VWeSPIyGftmlEzA=;
+	b=MTRmRORizcikacphz3yhSzShcHCEOP8Av4S0lMXe9ABrwvfGOpjqQHJ+S3l16ma6ho5E+4
+	PlQo5Vw/C94Ysoe3sMhVN0mhiYbR5p8jJVnvvHOJKL7CJ+pMn5CoMhUXiHn/KvWIMjVJnu
+	drOmiZFV+t9wNHPWqGBINBOU3iw8fOxSSpMo/18lltmPvNyIHZM3TMzlEdZ1xSQCYdAf6/
+	0YwREdE7f2fvs3bgJ0sQAUAGfngj4x2iFKJt9q3YA/WFXtelU3JnRvmdXNdFx2/zV9bEeV
+	aUWPqvxy5CuRzKs78l+LPpMYffgz2HrfoMF6xx5gtF09+nmwW65bHefyrs57iw==
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -87,58 +58,66 @@ List-Subscribe: <mailto:imx+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215125024.2253228-4-stefan.ghetu@nxp.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - lists.linux.dev
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xdWVa-00000001QDV-2yRb
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:42340
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 54
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfOkhCH7r2uzE8IFXMP5VFFy7whHSI86U5ojupZ9QAHCZtV8xTpqPqOLOJOdIr8yzoqButYqq7IpKuwRezra5+upO2urcDRSiYUR5A6y5XVxVEc4WXZBP
- SCVtZJeMyT3YjZ4mVigUlgV9Dtad0wT3RVtjo7kfKGcyW67J00w0XNsFtVtO5t8mOp3Fs28nbxEdEaxcfQXhxHzkVkR5lc5azgE=
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 15 Dec 2026 18:42:19 +0100
+Message-Id: <DNLHPVJY2A5F.1E5YNZ8Q504KF@bootlin.com>
+From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
+Subject: Re: [PATCH v4 16/32] drm/probe-helper: add per-connector polling
+ enable/disable
+Cc: <dri-devel@lists.freedesktop.org>, <imx@lists.linux.dev>,
+ <linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+ "Andrzej Hajda" <andrzej.hajda@intel.com>, "David Airlie"
+ <airlied@gmail.com>, "Dmitry Baryshkov"
+ <dmitry.baryshkov@oss.qualcomm.com>, "Douglas Anderson"
+ <dianders@chromium.org>, "Fabio Estevam" <festevam@gmail.com>, "Frank Li"
+ <Frank.Li@nxp.com>, "Hui Pu" <Hui.Pu@gehealthcare.com>, "Ian Ray"
+ <ian.ray@gehealthcare.com>, "Inki Dae" <inki.dae@samsung.com>, "Jagan Teki"
+ <jagan@amarulasolutions.com>, "Javier Martinez Canillas"
+ <javierm@redhat.com>, "Jernej Skrabec" <jernej.skrabec@gmail.com>, "Jessica
+ Zhang" <jesszhan0024@gmail.com>, "Jonas Karlman" <jonas@kwiboo.se>,
+ "Laurent Pinchart" <Laurent.pinchart@ideasonboard.com>, "Maarten Lankhorst"
+ <maarten.lankhorst@linux.intel.com>, "Marek Szyprowski"
+ <m.szyprowski@samsung.com>, "Marek Vasut" <marex@denx.de>, "Neil Armstrong"
+ <neil.armstrong@linaro.org>, "Pengutronix Kernel Team"
+ <kernel@pengutronix.de>, "Robert Foss" <rfoss@kernel.org>, "Sascha Hauer"
+ <s.hauer@pengutronix.de>, "Simona Vetter" <simona@ffwll.ch>, "Stefan Agner"
+ <stefan@agner.ch>, "Thomas Petazzoni" <thomas.petazzoni@bootlin.com>,
+ "Thomas Zimmermann" <tzimmermann@suse.de>
+To: "Maxime Ripard" <mripard@kernel.org>, "Luca Ceresoli"
+ <luca.ceresoli@bootlin.com>
+X-Mailer: aerc 0.22.0
+References: <20261125-drm-bridge-hotplug-v4-16-822722850492@bootlin.com>
+ <7aba37598d4850a088d008768f78ae46@kernel.org>
+In-Reply-To: <7aba37598d4850a088d008768f78ae46@kernel.org>
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Tue, Dec 15, 2026 at 02:50:24PM +0200, Stefan Ghetu wrote:
-> From: Alice Guo <alice.guo@nxp.com>
-> 
-> The driver is registered with module_platform_driver_probe(), which
-> tries to probe the device only once at registration time and discards
-> the probe function afterwards. If a resource such as the watchdog
-> clock is not yet available, devm_clk_get() returns -EPROBE_DEFER and
-> the device is never probed again.
-> 
-> This is seen on i.MX8MQ when the CCM clock driver is probed after the
-> watchdog driver, leaving the system without a watchdog.
-> 
-> Switch to module_platform_driver() and drop the __init annotation from
-> the probe function so that deferred probing works.
-> 
-> module_platform_driver_probe() also set suppress_bind_attrs, which
-> prevented unbinding the device through sysfs. The hardware watchdog
-> cannot be stopped once started, and unbinding it while running would
-> leave it unserviced and leak the watchdog core references. Keep
-> suppress_bind_attrs set to preserve the current behaviour.
-> 
-> Fixes: bb2fd8a844d3 ("watchdog: Driver for the watchdog timer on Freescale IMX2 (and later) processors.")
-> Signed-off-by: Alice Guo <alice.guo@nxp.com>
-> Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
-> Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Hi Maxime,
 
-Applied.
+On Tue Dec 1, 2026 at 11:32 AM CET, Maxime Ripard wrote:
+> On Wed, 25 Nov 2026 18:50:29 +0100, Luca Ceresoli wrote:
+>> With the upcoming DRM bridge hotplug support, drm_connectors will be add=
+ed
+>> and removed at any time after initial card probing.
+>>
+>> This means the existing calls to drm_kms_helper_poll_init() at probe tim=
+e
+>> will not enable HPD on connectors added later on (and potentially not st=
+art
+>>
+>> [ ... ]
+>
+> Acked-by: Maxime Ripard <mripard@kernel.org>
 
-Thanks,
-Guenter
+Thanks! Sadly I'll have to drop your A-by in v5: fixing the nasty issues
+reported by sashiko required a relevant rework of this patch, adding flags
+and reworking existing functions to avoid enable/disable_hpd imbalance and
+potential spurious polls on disabled connectors.
+
+Luca
+
+--
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
