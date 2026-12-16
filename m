@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797428776;
-	b=xXuAHiGAnDt9+BwEXZ1eIgDwxcCLjz4xGTC/hrDp3D9VCHIi4UXqZ+OhA5emOUzQDg73
-	 ihRqdmYJ7aH7fiXrtfRSEPhLyl+FbC6v6IRjOEsim6RYljt0QrTBe7d16w9hPGOVNOHD8
-	 5VVBfVpAuXsSpVOcWkRC5UcPwuWFLWoD3TLDcnJCtp8w6d8Ftcp+bUoi+OL9zsnibIKGj
-	 Bk+EHSOyfaAQcH6Oe3FndmAZfMzNMPNO3UjPeT5k9nNFTmLQQyRAfm/pMphDn96JQoycg
-	 JZwGEsQa3buvUrEffnmYYKFAz41oIjwRpdnbx1lyK0F6QdB0VQfFlolk7YGc8V5anhA==
+	t=1797429134;
+	b=1kejUlS4RdvM9w+7pu5pRICyQkw62eReEzWK+Pkwu4F6nIHgB7TMEu01pb/7TFWGTF5S
+	 P6FKkEpt4E/Enw+WuwRgkNiu1JN+ua7bK90tXf4LywZgluEh0kU10gqlUlgOiYOGwtl1V
+	 q9sv33b3JBZtlfjP4aHZpNa3aJabngKsBHbOzQ9GN0oubCM9me/783yL1voIz9V1qAIpi
+	 6eFgyqiKvXDT0L8IK6jUqkBa3KUnCcx6yVZjFRT//8lj0DabLdaX6PXtSwMvvi6kKkZpE
+	 34aL/MlqlBYdAvHC3wQjKZfLgYpi046Rh+Fqxt4t+CGos9nv/MvC0LqZ4VMyxhtVQTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797428776;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429134;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=IbZ9OY8G7riHOqjGabBUSDW/EDSedemkMAuYBuVAlno=;
-	b=vKCMGx4nXOu3+t2+JtL9RrPXjwW9p9hZR/GllYi2GDuWJV8m37h/kt/5bM1xYLFzXtxi
-	 03EOegs4wkadRoYVidxLRgNLMHAQT/JySgOBf19iGcxMSEyvSXaoEbLpD4S2/taaRYJfb
-	 cYz8xBjTwIsu1wSksBGQpvYh7s79MpQT998o7dkInrTSRFDXdY2sBC5oeyj45V8Rqhpt0
-	 Ioy7rcpOanm+dpE4tfd4xhVkSlGob70BLm5Pa0jtcNdoYmhXGRrNpjfsmkHHrVSj5t/TN
-	 voBd+nNhRZJMbEo1RPyAv3lPJirNam+zbJRtu/52IuahWyJMBAZe11tR+V+JJZ7GC9w==
+	bh=7miNUv1SjkdgwyWHjvccs0MhsiktyU3T1oLyYzCqeVo=;
+	b=h9hg7RAqlt6xrNmPO9bcNt1hoCRoo00AZm7dTJaWKVQ/55gySV2nG4pNb+4vM3/cAeVD
+	 kSPL9BZH0bzTbxTvvnXk1ZDW6tV7LJyqOMPNwjDuSdv7i0HPqwm98q6lnlfNsQyi+G/At
+	 8Qm+a7tx82zxdpaN7I1Orq+p0yg8+0zoghwIoiBcBv3+E9OijEdZDPH23WLdpfJn1Bugi
+	 YV9qbhYCMDc5P0gd1TYI6hJZxM7vMISMMUlbI9jUkkalVc3QnJgOEgmcCNpRifXXlXYnp
+	 HW1vTUqKo0ZZcgp5xvU74wCJjUtv9vTnBf1MCSbAHLpLDTV60VfepYpu2RBV3FGiwMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=proton.me;
 	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=vzAf7Iky;
-	arc=none smtp.remote-ip=185.70.43.166
-Received: from mail-43166.protonmail.ch (mail-43166.protonmail.ch [185.70.43.166])
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Qqf4TbwJ;
+	arc=none smtp.remote-ip=79.135.106.102
+Received: from mail-106102.protonmail.ch (mail-106102.protonmail.ch [79.135.106.102])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C82F0606A320
-	for <imx@lists.linux.dev>; Wed, 16 Dec 2026 13:46:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C82F0606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0D0B606A32C
+	for <imx@lists.linux.dev>; Wed, 16 Dec 2026 13:52:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0D0B606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=vzAf7Iky
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Qqf4TbwJ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797428772; x=1797687972;
-	bh=IbZ9OY8G7riHOqjGabBUSDW/EDSedemkMAuYBuVAlno=;
+	s=protonmail2; t=1797429125; x=1797688325;
+	bh=7miNUv1SjkdgwyWHjvccs0MhsiktyU3T1oLyYzCqeVo=;
 	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
 	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=vzAf7IkyNTTqe4+piQJBjmQUH2AI5DhwaXSCEhDEvHH2o/S+Vyb+OzSjUtUru4xz7
-	 m0osPb4FCnkKOCJyHeqVjinoAvU4pO4swyEKyIu6rJqpjoY3ELhCv6MXugPRd/oVz9
-	 4zlgejL1PySF71MZ6PKDMks7JIVClRQrqSZCRwV68lkSZ1DQfVtB8jWb4TsqQ0pIO0
-	 MOjzlirkRLAcdiEz1MQvmrHfXvA+jI0xWQ+9qiWeO3Sh5+QPYtJg+HlcRXrm6j+M2G
-	 dmOlA9+dYtyfbFoQc3Ipbh5XEX723NUhPccNK8hBwRW2zt+lc9OucVAZko1GxLZYbh
-	 027WZuXa/6cvg==
-Date: Wed, 16 Dec 2026 13:46:07 +0000
-To: Abel Vesa <abelvesa@kernel.org>
+	b=Qqf4TbwJAmPsK6E4vq/V4AHkLEzhEZJVuhjg1bWOJ9iCwzYYxjKcs7AGj/pPmn0RB
+	 7NgeKRlVtlNYcAZ5hUDalROe3tmcCP/xYfvhQPlDpxOGwpooV8nG66oFW9eo0jgE33
+	 +rWtVzg1y6AMmZ1/26Gcvv7ZEcTkPDiBWhAa5P95AwLg8SaRk1UPiEn7UH9i2+uqKV
+	 ffN83WF6pJOV2i5Eb5w4fu5RDzU6kdnfpbnKp7uEnxRieRWQAYLFBlGfrZG2lm5Xjk
+	 weJyRA5e7XZ0HyqqnLgamJkgb0ho9+kSHuqKtN505sp4vL/Rcwb0rMOiFTFQVUiuFN
+	 MqvpZ0DFp4/AQ==
+Date: Wed, 16 Dec 2026 13:51:58 +0000
+To: =?utf-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
 From: Minwoo Choi <binast.c@proton.me>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, Peng Fan <peng.fan@nxp.com>, Pengutronix Kernel Team <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, "linux-clk@vger.kernel.org" <linux-clk@vger.kernel.org>, "imx@lists.linux.dev" <imx@lists.linux.dev>, "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>
-Subject: [PATCH] clk: imx: imx6sx: put LCDIF1 device node after checking assigned clock
-Message-ID: <TKchf5eIjBfTPsQd0bRV6uzM8KtEJSxHZ6yYQ8KKGvBxFCfhB6F51modzqsQGFGHHcU6Sfp_24NrhAWrJFoxwF7LylrqvuDX8ZYYH-D2uSs=@proton.me>
+Cc: Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, "linux-pwm@vger.kernel.org" <linux-pwm@vger.kernel.org>, "imx@lists.linux.dev" <imx@lists.linux.dev>, "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, Thierry Reding <thierry.reding@gmail.com>
+Subject: [PATCH] pwm: imx27: Disable clocks if PWM registration fails
+Message-ID: <N7vSC00efTO42cuCOxhJ8Org8kP55zLJW0d3uupwBeBp_mVIJ5Ag_geHxvUwcqnfEcyah_35h0j4REwR_0JbN_3bkAdInKmNwVN5g2zY98k=@proton.me>
 Feedback-ID: 240701770:user:proton
-X-Pm-Message-ID: 91afdf22c173442dc3433e952d87b837ee9f7b8a
+X-Pm-Message-ID: 05e3843191f663515845bb65585c4b9354308ea7
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -64,45 +64,50 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-of_find_node_by_path() takes a reference to the LCDIF1 node. The clock
-init code only reads assigned-clock-parents and never releases that
-reference. This leaves one extra node reference after initialization.
+When firmware left a PWM running, pwm_imx27_probe() keeps its clocks
+prepared and enabled. If devm_pwmchip_add() then fails, the probe
+returns without balancing those clock references. For a disabled PWM,
+the clocks were already released before registration.
 
-Put the node immediately after the property check. A KUnit reproducer
-running the LCDIF1 lookup in imx6sx_clocks_init() observes the node
-reference count rise from 3 to 4 before this change and remain at 3
-afterward.
+Disable and unprepare the clocks on registration failure only when the
+PWM enable bit caused the probe to keep them on.
+
+An x86_64 QEMU KUnit test forced registration failure with the enable
+bit set. The test clock prepare count remained one before this change
+and returned to zero after it.
 
 OpenAI Codex assisted with source analysis, code and commit-message
 drafting, and KUnit test preparation. KUnit was run in QEMU.
 
-Fixes: 0a22b3a6f446 ("clk: imx: imx6sx: Allow a different LCDIF1 clock pare=
-nt")
+Fixes: 2cb5cd90f4cd ("pwm: imx27: Ensure clocks being on iff the PWM is on"=
+)
 
 Signed-off-by: Minwoo Choi <binast.c@proton.me>
 ---
- drivers/clk/imx/clk-imx6sx.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/pwm/pwm-imx27.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/clk/imx/clk-imx6sx.c b/drivers/clk/imx/clk-imx6sx.c
-index a7266e20258de1405d6d532e002b4b2776cb3904..db95223bb6be94fe4148d300368=
-1f3455246b8ca 100644
---- a/drivers/clk/imx/clk-imx6sx.c
-+++ b/drivers/clk/imx/clk-imx6sx.c
-@@ -500,6 +500,7 @@ static void __init imx6sx_clocks_init(struct device_nod=
-e *ccm_node)
+diff --git a/drivers/pwm/pwm-imx27.c b/drivers/pwm/pwm-imx27.c
+index 7c1ad15008d283d1e7c6d8d58489910833603301..9364f03188ee4f9d5221a3f516f=
+7b01f819b1f36 100644
+--- a/drivers/pwm/pwm-imx27.c
++++ b/drivers/pwm/pwm-imx27.c
+@@ -421,7 +421,11 @@ static int pwm_imx27_probe(struct platform_device *pde=
+v)
+ =09if (!(pwmcr & MX3_PWMCR_EN))
+ =09=09clk_bulk_disable_unprepare(imx->clks_cnt, imx->clks);
 =20
- =09np =3D of_find_node_by_path("/soc/bus@2200000/spba-bus@2240000/lcdif@22=
-20000");
- =09lcdif1_assigned_clk =3D of_find_property(np, "assigned-clock-parents", =
-NULL);
-+=09of_node_put(np);
+-=09return devm_pwmchip_add(&pdev->dev, chip);
++=09ret =3D devm_pwmchip_add(&pdev->dev, chip);
++=09if (ret && (pwmcr & MX3_PWMCR_EN))
++=09=09clk_bulk_disable_unprepare(imx->clks_cnt, imx->clks);
++
++=09return ret;
+ }
 =20
- =09/* Set parent clock for LCDIF1 pixel clock if not done via devicetree *=
-/
- =09if (!lcdif1_assigned_clk) {
+ static struct platform_driver imx_pwm_driver =3D {
 
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
 --=20
 2.54.0 (Apple Git-157)
 
