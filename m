@@ -1,74 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=161.97.139.27
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797431659;
-	b=SJipcvYD1TPZyKwc0wpmZPOSyFisjwXU/tUCdViPMDel3RzTay2KqCsp7RU6rQu4wktP
-	 76Cl2E2HmL1NivnVypUUMcFwMVGdk2jNsl5ZEsNWdLkkTCaqvpJ6omhyge7xuE7Dll7kc
-	 31igTi5q5f+vO3oHev+JjOXumsXnxVcsVZ7JOxcxukZrt+CpeTB2n8jfqXLMW19Etjg88
-	 sjFjsfajHTGr3upA5UKZSN97aiUW2DmonR95t0gb5ngD8H88+NfqheK2seO1s4QC9JGMO
-	 KVqCivKriaG9rDk0Yo7YStPP/jVJnvE3aInr7gAXgzMcrvpPzyEK4jMERcCe/HMxs8g==
+	t=1797434124;
+	b=yWsUkFC0rAsO2ePy5VuWu3azIK9li7hfyp3ijs0VGev020t9RPtAT8gp29rfxVUXOhDY
+	 ZDyBKfsaXIfKZoDUyfV3o71fOf5ED296T4td7CgKdWgW8PkVUYtyBVh/6u6dspk/JcWOt
+	 Q8POH2pJdR1CUKb6ccg+b3jhugH9C3yirXojJGv//3L+PvobKOV79Mt/Aht/ed8CXiO//
+	 fFHnYW+6ZNkPb+VZhgTcCvu9MfRRM1D0IQrbNtB7AHz8figEoUI1xD1diMYKw+Watg+OI
+	 /R1BniJUd0aKUIF4F+Psz6LnhSFYZeJBOOwo+FcOs05dkMyaW8XCZ8/dMjWX6wz/Qww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797431659;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=zaoQv16XB+Twgq/JAMEs6dHy9L4GWcZ7rC3L+YfI/6Q=;
-	b=Ql3+1XqfGSJWfCpUZUyY5XVciFqIflFf4HxXaynsZwmArWT3NT+5ElJ4gaLccKS6c/fO
-	 KmLUR3h20lWTD4u/lTMz84U3xR13yyWAmO8rwpfU4xVrROM6K247E8GSlhTZ9/Z+1Wd91
-	 3L0NR706Kz1XEBOzw043pbZuMSZ40EsAzBiRIUG8ebmMbfBvTHa+0k9sMtYiKCMOKHjJw
-	 d8HdybRhCOxQBERccV8ZtcBTbWzxxmHItseCx3bCsbuf3cvcP5Y7k2/t/09n7PYIrr4Tq
-	 K9/IqZCuEZSk0HA/KaI0F79Emd2KBL+Ur26aSDsPvnMsDQ9F2CXxzfh31YorEN/XgYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434124;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=QRTzZ4q/nBKdeKs5/wd4t1WVelWK3W0K2Py785V4/pA=;
+	b=5A8s9+5iu9eUrvLE6YWQbxv4D4rK55gtOWKzVs1h3uzlour2NL38rI2W2OlLaw9DImJf
+	 UNdsqBHllNEz2hOIITIxhV7Ku84dqQ3kpW8/zelhDZeMHVC0wQWvXeqFcBm7pG2VHrR6Z
+	 apfQ+MIl0Coo/SXXJ1Ld6NQR2GKPqhI0HfD37uWeZ1TfhQw2NirSB38gzoZo3UmRPnh/c
+	 2UPbRgb8p6WGUJJV8VCW5G0cDdkNGfjcFSaQKLL6lUxa2tcViyuJf4rmUAcwgUw627kS/
+	 h85eSCHPkO4raxZqOoyXilpkmJBU80xxd1nljFDa0U79nkzEcrs/Iu67eCzQi+s3E9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=DUJvBsy2;
-	arc=none smtp.remote-ip=161.97.139.27
-Received: from mail2.andi.de1.cc (vmd64148.contaboserver.net [161.97.139.27])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AFg9JO5u;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D85B4606A31D
-	for <imx@lists.linux.dev>; Wed, 16 Dec 2026 14:34:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D85B4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 147AF606A322;
+	Wed, 16 Dec 2026 15:15:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=DUJvBsy2
-Received: from mail.andi.de1.cc ([2a02:c205:3004:2154::1])
-	by mail2.andi.de1.cc with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <andreas@kemnade.info>)
-	id 1xdq54-00000004szl-3Vkb
-	for imx@lists.linux.dev;
-	Wed, 16 Dec 2026 15:34:10 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=zaoQv16XB+Twgq/JAMEs6dHy9L4GWcZ7rC3L+YfI/6Q=; t=1797431650; x=1798641250; 
-	b=DUJvBsy285Je/kcp6k9iGs3JHf23et9taO4Dz5B7L5hHZZDj0YFBItW7am7yljI13WxpmU9uAXu
-	9Vc6enodnxl8nv8BICg2U5p1Ut1uTimyt2HfrRQzSZpcAL2wKrHwh8v0SsoJUmBPGawGF8WgCUYDe
-	d8odyCxKTxvFE/n7pAMbV4aKvpuqMw42UEVWgCXu9lsZsuctQL6IJTKJjsJJSr5VoiB+ploqNcqFZ
-	AcXsEb+kNRkyHd7ySHDjOQrkR+o0NBoYmm5/Ao9a1uome8HwBGrjAwvFvncOu1SVTiEfqSo3BWBSW
-	a3CeUesca5SzZuAlOqR7PHgMySQz6mtIlONQ==;
-Date: Wed, 16 Dec 2026 15:32:39 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Lee Jones <lee@kernel.org>
-Cc: Daniel Thompson <danielt@kernel.org>, Jingoo Han <jingoohan1@gmail.com>,
- Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Helge Deller <deller@gmx.de>, Frank Li
- <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix
- Kernel Team <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>,
- Russell King <linux@armlinux.org.uk>, dri-devel@lists.freedesktop.org,
- linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-fbdev@vger.kernel.org,
- imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2 2/4] video: backlight: Add Awinic AW99703
-Message-ID: <20261216153239.4107a2ef@kemnade.info>
-In-Reply-To: <179681574315.43862.5332645907446183833@kernel.org>
-References: <20261202-bl-aw99703-upstr-v2-0-cc41570c0404@kemnade.info>
-	<20261202-bl-aw99703-upstr-v2-2-cc41570c0404@kemnade.info>
-	<179681574315.43862.5332645907446183833@kernel.org>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AFg9JO5u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08D5C1F00936;
+	Wed, 16 Dec 2026 15:15:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797434123;
+	bh=QRTzZ4q/nBKdeKs5/wd4t1WVelWK3W0K2Py785V4/pA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AFg9JO5ud0mfx2698ObQBcaX/7qt/NwtflJxQM6KqGmM5/L8vHUvOkq21ocIKk/Sw
+	 91tQSSxxHQnY7/xff59OWSZdX7UqEsXloRGsCTwI6jzTRi3nR6Lv/LRcNWyAtYs/HV
+	 Dg5qY7pGe6WwhPCrjyMMdGwr6oz2y7482ZkW/EqnQ9mEFVHFesy/gUmCljNvvZSdq6
+	 pJRpKzoK4wBaZ4amXjGFRzj6isvhaWbf1YdQhae5oi8AWeT+WVmbOkKntki++tWszK
+	 2pgfr0gTUu1PFCxGI3F3Z5jQIeIQVcT7iUqvp3aBKjD9bMXu0XWt/+gMcidO3dHDRj
+	 jvXKLBgqVBQPg==
+Date: Wed, 16 Dec 2026 15:15:16 +0000
+From: Lee Jones <lee@kernel.org>
+To: Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	"shenwei.wang@nxp.com" <shenwei.wang@nxp.com>,
+	Andrew Bresticker <abrestic@chromium.org>,
+	Andrew Davis <afd@ti.com>,
+	Ezequiel Garcia <ezequiel.garcia@imgtec.com>,
+	Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>,
+	Grant Erickson <marathon96@gmail.com>, imx@lists.linux.dev,
+	Joachim Eastwood <manabian@gmail.com>,
+	linux-arm-kernel@lists.infradead.org, linux-pwm@vger.kernel.org,
+	Lokesh Vutla <lokeshvutla@ti.com>,
+	Naidu Tellapati <naidu.tellapati@gmail.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	NeilBrown <neil@brown.name>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+	Sai Masarapu <Sai.Masarapu@imgtec.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Shawn Guo <shawn.guo@linaro.org>,
+	Thierry Reding <thierry.reding@gmail.com>,
+	Vladimir Zapolskiy <vladimir_zapolskiy@mentor.com>,
+	Xiubo Li <Li.Xiubo@freescale.com>
+Subject: Re: [RESEND v2 0/5] pwm: Fix various bugs reported by Sashiko
+Message-ID: <20261216151516.GS87716@kernel.org>
+References: <20261210201114.3564859-1-lee@kernel.org>
+ <ayJ_Nt2-GykWCyDI@monoceros>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -78,25 +77,28 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <ayJ_Nt2-GykWCyDI@monoceros>
 
-On Tue, 15 Dec 2026 13:20:50 +0000
-Lee Jones <lee@kernel.org> wrote:
+On Wed, 16 Dec 2026, Uwe Kleine-König wrote:
 
-> --- checkpatch.pl (1 issue) ---
-> Line 497: WARNING: DT compatible string "awinic,aw99703" appears un-documented -- check ./Documentation/devicetree/bindings/
-> ----------------------------------
+> Hello,
 > 
-hmm, it is defined in patch 1. I cannot reproduce it. Did something on your
-end mess up with the parallel submission of two drivers for the same chip?
+> On Thu, Dec 10, 2026 at 08:10:42PM +0000, Lee Jones wrote:
+> > Lee Jones (5):
+> >   pwm: mxs: Return early when disabling and fix error-path clock leak
+> >   pwm: fsl-ftm: Enable ipg_clk around regcache_sync() during resume
+> >   pwm: omap-dmtimer: Propagate get_pwm_status() errors in apply()
+> >   pwm: tiehrpwm: Enable runtime PM before registering PWM chip
+> >   pwm: img: Unregister PWM chip before disabling runtime PM and clocks
+> 
+> Applied patches #1-#4. #5 has feedback by Sashiko which (I think)
+> contains a valid concern. As noted separately I dropped the stable tag
+> on two of the patches, please disagree in reply to there if applicable.
 
-In general before doing anything else, do your review comments indicate that
-you are fine with having two separate drivers for AW99703/6? Looking at the
-diffstat for adding AW99703 support to the AW99706 deos not look like much
-similarity.
-No strong preference on my side. But I do not want to continue into a dead
-road.
+No problem from me.  Thanks.
 
-Regards,
-Andreas
+-- 
+Lee Jones
