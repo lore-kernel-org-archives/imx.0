@@ -1,98 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.56
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797407670;
-	b=PFhuS5ZW7OjYuQAEXFgpoILl+kM1V82CRvytVgkcGlK1yGNdmlOaZ/4mN1EHnbtUjDwE
-	 cVhz7tCvWdvaS7KXZyDZjqVRAhH2DowryXfvmlYKDrKSas2X2kdtf8OwLxIaA8s4zw3hR
-	 2kfdiHsc4LXWLPK2qkJXQzEQlfOJ/yXRTkEmrIvgGTPwTzd1IDGe5lqLUBA4yb0tL916h
-	 L4mEAtjtrMoM2ASaAhoOy7iuZlHJza4jeNRVvfrzBoWGpb6agZFkkPvaXJzyhlzV1Hzdt
-	 /H6d1RX+QGiToBeyq9sTUsH/9EVCle8vik1vfv+MfYll6cmhrbsduTnh8P3V13X3Gqg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407670;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ssrPTg+644g48ZCV2UPy+IRW897P9HcswMUO4Y0vA7M=;
-	b=vpGwKi/C2qmv1FF9Ui9ddUhWYQbnMzyHIzwOnYPHSbRpvS+jfK5BUoBrGwQ5YVIq+Qzg
-	 K8EIdjo9tIVs4S2NFcYD2aIkfvAdsmB08n1UDit0y0cnL4v55LH1LsCrivN/+Gf4Ejok4
-	 ogj47AHNla/hfAUL+lpsTEmhDHrtgVAmIQo5aJvTrtfDqsk+Ic/do9TsfDKjjW0CYwc8y
-	 p3Y9Bpo06pYR6mjTOwvPt/0whUqvSP+CRnl8tLHByCRVDMf/at7GztRTSsqoR748RY10W
-	 IYe0Y4Kh+9VYue3Kcel+mWuj5psf1IFjRCRaJuCezOoDk2D5fR2BeWpm2lIAxDbRNeQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=saEkDkcw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.56
-Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013056.outbound.protection.outlook.com [40.107.162.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797408107;
+	b=X2VvMqDvspZ7PlM2pIaAi607lBlSL6NDZMN3wbN3fXJHFGs08XJ3coE2+ax7b5CgtO10
+	 OD8p77l2Ne53RCbBibqIyvb8xsqAjj7IFo1/OOgQ5pU7w3bMAS4/ODyoU5TLoPsA3zIB9
+	 JFOajC8GFW4dTc3RW2c4ZLwKNbdanlZE9IrRDw48ndSMGq6v45CkmCgwTdwI5ZKahF9iU
+	 PyTJ3M/QTxsELiEdGqC2L817wtrx17dlpaW/68YEZ0GmbWWM9PAN7nUiDRzF4irvPQv13
+	 8KUAhZz5elaTyhCjoOf9KtjX7RPmadSNCMc55atSRRHyuvS+pbkli2JD1YZzE2bwz+A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797408107;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=yAsTNtR8cNEYvsGmMkLb+4t6q8DVTVYmXSEi18wS2I8=;
+	b=dUj/9PiFWuozS0loLx5/0q4503WEt2xDnlTNb0lL9OzSHIDUHpdEpMX08vMGjpGCcHZi
+	 1k+0Q37+ea2ig+QGIxOHCVz6KqTTNiq1r3RXI9zzf+sN7Ih4qWDT2SA4JKJUFaBkmqRe6
+	 vbUIZCad+SlFCE30lxKOPbkS8Ze6prGK14p93x/wk98UWLfLN8gyLJOyMr+/0HCl79sqs
+	 z6Mce322F5DQAEWlCzB4b5EAkpxlEsCIiJwucTFBJqqwoqCtpoY0w9D9+ecHC+UvG7v0t
+	 7B0rVQynWzIVQaue20zYqmcOEyAbOHqnwNMP2HdxMX7ngJRYGqqWVM1JCV/Tl8GG+CQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dfnebros;
+	arc=none smtp.remote-ip=209.85.167.171
+Received: from mail-oi1-f171.google.com (mail-oi1-f171.google.com [209.85.167.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD3F8606A31F
-	for <imx@lists.linux.dev>; Wed, 16 Dec 2026 07:54:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD3F8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9FE4606A320
+	for <imx@lists.linux.dev>; Wed, 16 Dec 2026 08:01:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9FE4606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=saEkDkcw
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vXCVO8grW9dCbhoO6/WjEYmGMkspXLCRGbbPhhPXuJdRb1hgiooCo3Vs0d7bAdlHk3RGJusnAXqfkb8R72vdrojGo54uDPVjzAVvnierDKo82awq37ZG/bPKmVIF6ix+p7ygHTyU7KEXV/cSeCoJ9WTqx3T0EvFCMSYlonEGzfib3pYHYgV/nIhbtYiSsliXjgfaJAX3vBs97gdCHf/MKx8Kd4y1oWDkd0dfprgCjQ4hDDBU58W3a+UD001N5SzgZN3p5fTW3p5zbEZmqCHRZqocdL9gAy/PNZQo/7/nVsI1h8Amw4+zstrQ3jkpK8rW6N6lXKF4/ISQmCnRSY+H3w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ssrPTg+644g48ZCV2UPy+IRW897P9HcswMUO4Y0vA7M=;
- b=OeewBSZ739a34Vju3jZiMRA1x3iuIttAxdCZI80wGlHfC1BmVWozjMUVCiCS61swOnGr5hvsT1Ml2LtOmyTKdg5MtkZYtl60P8Qu53zgsWKwKxZiFt7H/QAE2EcIWFyKNz8rzL5XTovMosRMGbQqkWyYj3vmH+T2OPgwbIUprkq9+9pxmcTrsAAr4EGVTD8npANYUY3yaooVnXmHXZZnWflVMvff1pzW0q7ARPutS7ICcXbdfbWpJWKkwIk0CRrxGHxGkVA7WfWoHWrDHAJUfc+9Q07oDX1fCjfErcuSD427noPtnOud9iwtcfWaiaU1nlnZZkiJiOHf1nMzpGjHhQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ssrPTg+644g48ZCV2UPy+IRW897P9HcswMUO4Y0vA7M=;
- b=saEkDkcwKjm/P3nyJOhdpaurRGpwjnnkwo0gLKnDghWK0aISgOA0PyOuVB2do2MoxwThlUyHbb9ReCojsFg9duXWKiF060nRcbw1rgFqHuHq7nYxT+zuE6mkyLv/xs/5sXkRczjy5QYmuDKemuTG1x/gj31vv7YNcCuT+Mv/40Kj6Uub4KsAagGcJK7jY0GjaSdnZLX7E+n5XjyzO682M2DLaFDqZCaAx43YCu57UJanSf7852q8Q2/hVtFCu6Cng511v0e+JPNUwQV0wkzINm+dAgpMe5+kv0PbJDsgVt3tlgOUpYXFweNotnR+CTUEyYtEl0kPvGlBmkV9gUz06Q==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from PA6PR04MB11909.eurprd04.prod.outlook.com
- (2603:10a6:102:51c::22) by PA1PR04MB12175.eurprd04.prod.outlook.com with HTTP
- via P2P; Wed, 16 Dec 2026 07:54:25 +0000
-Received: from PA6PR04MB11909.eurprd04.prod.outlook.com
- ([fe80::a4b:fa4e:7fe7:e6a2]) by PA6PR04MB11909.eurprd04.prod.outlook.com
- ([fe80::a4b:fa4e:7fe7:e6a2%4]) with mapi id 15.21.0688.013; Wed, 16 Dec 2026
- 07:54:25 +0000
-Date: Wed, 16 Dec 2026 15:59:43 +0800
-From: Bough Chen <haibo.chen@oss.nxp.com>
-To: Francesco Dolcini <francesco@dolcini.it>
-Cc: Ulf Hansson <ulfh@kernel.org>,
-	Francesco Dolcini <francesco.dolcini@toradex.com>,
-	linux-mmc@vger.kernel.org, Adrian Hunter <adrian.hunter@intel.com>,
-	Haibo Chen <haibo.chen@nxp.com>, Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	Luke Wang <ziniu.wang_1@nxp.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v2] mmc: core: Lower the HS400 bus width message to info
- level
-Message-ID: <20261216075943.3fdmmsaxtega7zok@shlinux89>
-References: <20261216063909.19132-1-francesco@dolcini.it>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216063909.19132-1-francesco@dolcini.it>
-X-ClientProxiedBy: SI3PR03CA0007.apcprd03.prod.outlook.com
- (2603:1096:4:297::18) To PA6PR04MB11909.eurprd04.prod.outlook.com
- (2603:10a6:102:51c::22)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dfnebros
+Received: by mail-oi1-f171.google.com with SMTP id 5614622812f47-53dbe9b8d6eso1318211b6e.1
+        for <imx@lists.linux.dev>; Wed, 16 Dec 2026 00:01:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797408105; x=1798012905; darn=lists.linux.dev;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yAsTNtR8cNEYvsGmMkLb+4t6q8DVTVYmXSEi18wS2I8=;
+        b=dfnebrostdqwyGsWwE02tVk4MCJX3b0U4PHv4JxAuWAD8Y/CgOi9n+8g9NM5BHxhj4
+         KhR7mhyFRxoaMQg3eb6knpnpDw5rjbM5mCDEflea+KoLQ5jHrcQHd9DSbFOeNwHw0upg
+         19qoCIyv7uim7wHd22h+BLhr8blie2rYciEimV9DJvc6ton6Y3coE63Mogz6QDO++EzT
+         ZKBUhdtccYBnVp8nM+4Si7hgmid+92+2dIu/xJONYVOXk1XL9IkbwXg5QflC9H05LhdB
+         m2btRe495CPPsUXjMK98xvViovrYTPuxqpKbekXzj/LuFPO4gjFzbd6hqMkEx8y7U+2e
+         AL7Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797408105; x=1798012905;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yAsTNtR8cNEYvsGmMkLb+4t6q8DVTVYmXSEi18wS2I8=;
+        b=RDklWvzW06NLdvc6bR7s3/4RaToLm/1kwWXxpoW3P+wr7F/D3wLH5Pg4ldJ+qmhCwW
+         xu9Q+DIWW9+TxqyqxbaeejCfE4pkzJoyCABjmQXcYtBGO9jDm8PrwwzDRMLFcOovl0PU
+         4yJEtVDPOImtiIFJ0Td4bwkPmn1bS4P1C6a6QR2oy7miv0mckKDZ/lvzuMiqrPbrH9D+
+         ZbwkmolfEWQJHhD7IgIG3ItnVA7C32sAjqJnwLUTsrw5selQw7txq1HAKtcsK8S/9DjN
+         B+dscQ26SfRtdo2Z+JZD97dPy0E6B8mwnvEkmcCvBMO22niPKCj0RU5NkkjpDWzmdgci
+         ZtvA==
+X-Forwarded-Encrypted: i=1; AL+hErG4Q9Xq8eZb6q7WJ8H5V5NF30BFMn95SyYLfsMLsMYuRJxp4F40xHwkUOwN7995/HwM134=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHhFJ6Y9Rqa96FrAnBmxNbC2bC4p4pAZMr7bF7SZvxSFBt9GERh
+	73pTcP4x8OLawTqTrvV9/rGpNNcecCGqyzR/BZ5r0pWCIG4CLCiA7sux
+X-Gm-Gg: AZFdTZeHKooz7zGN6ZHzGLHrhiN7wLvhVX+70fLv5Aw7GZ3FB4Xs4Tmln5MNVLCsfYH
+	RCzbjbRRhczz0kALRjDS+yNx7E+YRPOHxzkK4pcvqLVdAvARpb9cK9bFBk4vAunxt62qMEaHfE0
+	I02NKvWA9+RaApxzZjLRRzA8w18LsMyCZyqLOyTyxR3q2eF0moAYbTP+DlhubONUX9tljinI73q
+	EgBzvXaUj5ru7i//I2/QQskpPbc3mRnWjqrXUtHKkzrIk1m/P12vAjHedL2Ey7XprCJmNSqoOEe
+	zfl4jZW5eTSXndX9om+glhbqPIVHdR4j9qA4wahs8HoY49il4Z1jj0NHS4eDIxI9PYXKq/zIKjb
+	5t6t4NH8Qd3LlfkpdA8zJD2K7+7Lw5WksTfCLBZM6GGt4ZGzX6xjrCo7zc2Zay/YEY/BuyhuTYk
+	NXsbotGyyRUDaNg0RjXIDE0LK5AkiNOUwYDgGJ9HKAX75EQ3jySgoq6zjxG508PzEZ3Q8Lc6hXM
+	7SJHWmMxyyI2XSOfU06zxZwUrkM514jXU46c/b+8ovY5U63GMFk6QXg/qacgvM85249iAC8wcgu
+	u4udDHfRcEiGz4sNyNLhq0zFS3v1Z0mfRQuUEb0oqLUR2NJIbhdnnbQq6UIsVxxmhdxguVqDWrl
+	eVgSIbtb13Wdw9jM4GK8NXCPm+DPRopkN3XUlQjDGmZytXx3DqNTvPjTH9DXkfa40E8nHkuO94Q
+	YbADdSzs4yDpCpUSP4MEgI6AxX+bKD+qOZFs6qHSH0ULRkP/CFTNLka1iZdpbAtsfybm7NEeXPU
+	INk
+X-Received: by 2002:a05:6808:6707:b0:55b:f88d:6e8e with SMTP id 5614622812f47-58242aef9ddmr780888b6e.11.1797408104417;
+        Wed, 16 Dec 2026 00:01:44 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-58043ecd41dsm3481271b6e.17.2026.12.16.00.01.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 00:01:43 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Tue, 15 Dec 2026 22:50:18 -0700
+Subject: [PATCH v17 9/9] serial: 8250: defer DMA cleanup if a channel fails
+ to stop
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -102,106 +95,577 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: PA6PR04MB11909:EE_|PA1PR04MB12175:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: d79a855e-bb19-46de-8878-c5483c9f520c
-request-id: 63e0b72b-8ddc-4415-682a-08df5b49cd7a
-X-MS-Office365-Filtering-Correlation-Id: 63e0b72b-8ddc-4415-682a-08df5b49cd7a
-X-LD-Processed: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|19092799006|366016|376014|7416014|1800799024|11063799006|5023799004|56012099006|261009223027099003|6133799003|18002099003|22082099003|261028144727099003|261022075727099003|261021121427099003|261102123227099003|261026121527099003|261022105027099003|261026140227099003|261021123027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	hKQkHNj83mlvNVbp6ERP1RMaiJtvsYuQdokdlkaQwmdOMDUJqnQpOBbuM91IP+G6HYXwgmHx0n3fuMqt9/IJAzSXYyMBiRW9FjgbMZFskNW5NNjO1K81KPNY1DOjuKeuDyf9OdtEsfVcJgawVDIDnucc08Oi+G3YvjygSyGwuacMz6W6OcEBnxFj36TKtWq7wbao2QHX4L0ii5lp5hlTFJ9OtalfsekV/2q+/BlCI2XterdO1i2MXaCaHplzLnYUE3TVE6z50J7OGezx0LzWTgDtc+pJQocY6GCJYuJyCXd6q1LM6KIlWQx5wlJEUs9v/PUi/XReKMNnKMpJHePM6yE5bkICOEWWkRvJ+1HHLYFzuFFfSUbADC5rDgF6nP7n5b6UCmWBOaybHNm24wOU16EUOk947yre265TZDPs8LkvUWQ7+MPp/bIpCTNHpktQ8D0OqmZ76EMGJ2tIkApi1ifXh9ABJDOaLWwzX4YmJ+o5j8pTD/DCV3rvq7NvLZEAxKFgUs701zuXXtBu/uUPabVLQ+XlR/lkf/vhrSm8cpK6ey5y/DkBZw4Pt39w5LMQPrnmsEG39AmUGhQNtjKONF9m6AiyGYIvzsh4KKBCzf1zQR6av0r4OF/jFbYmFJ8K
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(19092799006)(366016)(376014)(7416014)(1800799024)(11063799006)(5023799004)(56012099006)(261009223027099003)(6133799003)(18002099003)(22082099003)(261028144727099003)(261022075727099003)(261021121427099003)(261102123227099003)(261026121527099003)(261022105027099003)(261026140227099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?h26T4p91yOd1Y341X6JZsxS4mB8SEJOYy4Sasirxt+J1+Jbeui8DBCEZwkq5?=
- =?us-ascii?Q?mcumah8ldUcTXES+GY9phClpbNn+ju5vpyArevSE38JM/pCFK+IRNhhAcYZo?=
- =?us-ascii?Q?P2lgXhUaJUo9rprcr8rprkHxsg/B/0eFzjQYBF41B+wmwE3rkiYpIvoj/eDJ?=
- =?us-ascii?Q?oocOmW5XKise41R2cL9MiAEd9C/l8mfUK1F0oRxv2TIyWE6zf1t6uT8z/yE+?=
- =?us-ascii?Q?MkoH0HSqPmnDbdn797l4+t16I67a2s7zgdPx4TIhOSxLe4q5HPTvtZxp6QuJ?=
- =?us-ascii?Q?A29+mw4ffqq/uLGXJQcJNL3PDS56qcutovDbLddVdjv36FBXInjJ/qqlnDEN?=
- =?us-ascii?Q?ozifDbd+3tL3FOdwj1s/51j0rPnSEdLJ60/mW9obHrN6kW5rNFZAmPu6yIrx?=
- =?us-ascii?Q?03qm/uv3B3WZb/EdNn0V30lYtL7Pnks2pYqSvB8RBDasicUHrpavn74kqrcs?=
- =?us-ascii?Q?gwN3fFf6lHM0zoWUET00zW3wTcEb3EC+lsWsP1Vk8wk5+Azu26nXwVGKhODh?=
- =?us-ascii?Q?ExYorYPGbnySyr3D7QWzkVCh2P8T58owoyToJjUKYdr3g1v7Wg3OO5hiPTgS?=
- =?us-ascii?Q?/sI3IJI4H6wDBNHlHD5xlI7WKdHNhw6BnptBi6il8pPp46BXp7JLpaHqdHKg?=
- =?us-ascii?Q?QgTkdcfesZR0weL6ADGbzVdz8pZM4c8FbaZa4JKb7uR6JQS8XOaSGmYM5TkV?=
- =?us-ascii?Q?LYD2NmmMTbc/zO1/LClPveIevdIwhtGHPqM6Cv1z3mzNWFy1A99MnIxBZz95?=
- =?us-ascii?Q?TOW+EUC8vjS3crubl98ksrDgHaEJMp2mT1bPw0Gmf+w+j2Hq5jFl57Bh/jv1?=
- =?us-ascii?Q?wFTzvFeTbeF+5VkTUsI451GNc/A3piwv0yoqpLp6FYMfOmIHIDiCY+2B+nRs?=
- =?us-ascii?Q?Y0rDhwPnZCXE4eJSSmbLog1OvXLgriUd1hgbiivh2alJ7VfHRgAcsEhqr/CV?=
- =?us-ascii?Q?0Yd/04lJZQeNK6lobx/CKr+kn49vmi1geE7V59sSNwN7QlCPTPXZkBL4Nicu?=
- =?us-ascii?Q?pOGxsRG+XivCJoTxLBob6gd67MhDM6LZ0wAdqG/lW8Zc9E7sja3AMXB/u464?=
- =?us-ascii?Q?lvALAhA7O+1gHH/zk7EN7SJGWkg2NoSgjab8MsfB8LvLI1P6WMF4MmjUAm7R?=
- =?us-ascii?Q?ZVi3yh5nBgEMl34yaoqiylVbn6QL2yI+3h4R3ur0ijBp0aBPRArKTeA3Glq5?=
- =?us-ascii?Q?GAB3kwgyEe5AUDGfxqLmQJkWDbOtowXeX9UUBvgXwBfFwSRswrPdIDy8PhgB?=
- =?us-ascii?Q?A4NdvhPH1TwSNJGmbJDEDyNdxygU5C11HAjr0V/12CLFSuLt0XggDAXI3GCs?=
- =?us-ascii?Q?9juvMM9xAQCjkH20Z5Da9OP8QATwPgiGvVDnFn3bsE4uYaWqlQNa0iCpx399?=
- =?us-ascii?Q?GZbbu1qQXHGinEJ0ths7Dco/84zH+qwjb2SAB8yfjKdzy/5mF/c9vhEgs2Yg?=
- =?us-ascii?Q?2WGYVWeskVmGGGW86ssHVnHtySn8F6PMKqk2qYfX0DedgCfAx8C7chG9Bw7A?=
- =?us-ascii?Q?nm9XnCNVk33LkYiX4gAC13uywLVsEqvTiOdUauf7sfrtmSxnSGFezborqpSz?=
- =?us-ascii?Q?eirHe8skLHaE11+2tRk0FoNcJKEJhv2N05KQmxpVY6IFR1IPHPqNJCCtlJUI?=
- =?us-ascii?Q?5mxaYPf3Z6aoruaNFrctxl1MNdPtDS9LqB37JIJsQC5CA83YrxkGfb+rFiIq?=
- =?us-ascii?Q?oZDoudJUgfd3G9jaGdN36Ius1eGc0VfVNf/Atcvzm0GsmqHkjVwY1kmKtx6n?=
- =?us-ascii?Q?pS/1QfYqgOaYwnqnKOrxVGkANkV3vql7biozjv6GNowDgVdCysAd?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 63e0b72b-8ddc-4415-682a-08df5b49cd7a
-X-MS-Exchange-CrossTenant-AuthSource: PA6PR04MB11909.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 07:54:25.2037
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: K0XvRcY1tmscqDv0GMVbwdvf/qP0JMC0svFiAHUFqoNIaU2RwC8Q93sW45jNkgfUeePz+LfM01HtGjpF2AFN1Mh3xx6xF0Psq3AVl11uoVoMYCJUBOP+nbynqStf3Kdx
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR04MB12175
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261215-submit-serial-8250-dma-cancel-v1-v17-9-24b663105f8d@gmail.com>
+References: <20261215-submit-serial-8250-dma-cancel-v1-v17-0-24b663105f8d@gmail.com>
+In-Reply-To: <20261215-submit-serial-8250-dma-cancel-v1-v17-0-24b663105f8d@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, Raul E Rangel <rrangel@chromium.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+ Tony Lindgren <tony@atomide.com>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Richard Genoud <richard.genoud@bootlin.com>, 
+ Nicolas Ferre <nicolas.ferre@microchip.com>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
+ Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
+ =?utf-8?q?Pali_Roh=C3=A1r?= <pali@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
+ Timur Tabi <timur@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Peter Ujfalusi <peter.ujfalusi@ti.com>, 
+ Vignesh Raghavendra <vigneshr@ti.com>, 
+ Patrice Chotard <patrice.chotard@foss.st.com>
+Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev, 
+ linuxppc-dev@lists.ozlabs.org, linux-mediatek@lists.infradead.org, 
+ James Hilliard <james.hilliard1@gmail.com>
+X-Mailer: b4 0.17-dev
 
-On Wed, Dec 16, 2026 at 07:39:07AM +0100, Francesco Dolcini wrote:
-> From: Francesco Dolcini <francesco.dolcini@toradex.com>
-> 
-> Since commit 5cfc804ba9d3 ("mmc: sdhci-esdhc-imx: remove duplicate HS400
-> bus width validation"), every 4-bit sdhci-esdhc-imx host on an
-> HS400-capable SoC that does not set no-mmc, SD card slots included, logs
-> at probe:
-> 
->   sdhci-esdhc-imx 428b0000.mmc: drop HS400 support since no 8-bit bus
-> 
-> The setup and the configuration are correct, and there is nothing a
-> user should or can do about it. Report it at info level.
-> 
-> Link: https://lore.kernel.org/all/CAPx+jO_c4m68kYAJASZq8mYiYLzpcLoxSgTHKPk8DcPSREukvg@mail.gmail.com/
-> Fixes: 5cfc804ba9d3 ("mmc: sdhci-esdhc-imx: remove duplicate HS400 bus width validation")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
+If a DMA provider returns an error from device_terminate_all(),
+dmaengine_terminate_sync() returns without draining callbacks. Releasing
+the mapping, buffer or callback state at that point lets a transfer or
+callback access storage that no longer belongs to it. Retrying until the
+provider succeeds can instead block close or suspend indefinitely and
+stall unrelated UART registrations during removal.
 
-Reviewed-by: Haibo Chen <haibo.chen@nxp.com>
+Allocate a callback context per open. Disconnect it before stopping the
+channels. A successful stop drains callbacks. On error, wait for an RCU
+grace period so even a callback that already looked up the port finishes
+before shutdown returns. Later callbacks find no port and return without
+calling into the low-level driver.
 
-Regards
-Haibo Chen
-> ---
-> v2: lower the core message level instead of reverting 5cfc804ba9d3
-> v1: https://lore.kernel.org/all/20261208142201.19467-1-francesco@dolcini.it/
-> ---
->  drivers/mmc/core/host.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/mmc/core/host.c b/drivers/mmc/core/host.c
-> index 177eed813af3..ef005f4a3557 100644
-> --- a/drivers/mmc/core/host.c
-> +++ b/drivers/mmc/core/host.c
-> @@ -631,7 +631,7 @@ static int mmc_validate_host_caps(struct mmc_host *host)
->  	/* HS400 and HS400ES modes require 8-bit bus */
->  	if (caps2 & (MMC_CAP2_HS400_ES | MMC_CAP2_HS400) &&
->  	    !(caps & MMC_CAP_8_BIT_DATA) && !(caps2 & MMC_CAP2_NO_MMC)) {
-> -		dev_warn(dev, "drop HS400 support since no 8-bit bus\n");
-> +		dev_info(dev, "drop HS400 support since no 8-bit bus\n");
->  		caps2 &= ~(MMC_CAP2_HS400_ES | MMC_CAP2_HS400);
->  	}
->  
-> -- 
-> 2.47.3
-> 
+Release each successfully stopped channel and its mapping. If TX cannot
+stop, detach its FIFO storage under the port lock so serial core cannot
+free or reuse it. This discards queued output on that error path. Allocate
+a replacement buffer on resume if necessary.
+
+Keep the failed channels, mappings, buffers and callback context alive,
+along with references to the slave device and the callback module. Retry
+once per second from freezable work, outside the serial locks. Refuse
+startup on that UART until cleanup completes: falling back to PIO could
+race DMA still accessing the same FIFO. A permanent failure therefore
+keeps those resources and leaves that UART unavailable.
+
+Fixes: 9ee4b83e51f7 ("serial: 8250: Add support for dmaengine")
+Suggested-by: Raul E Rangel <rrangel@chromium.org>
+Link: https://lore.kernel.org/r/20261029222734.3086943-2-rrangel@chromium.org/
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+---
+ drivers/tty/serial/8250/8250.h      |   3 +
+ drivers/tty/serial/8250/8250_dma.c  | 215 +++++++++++++++++++++++++++++++-----
+ drivers/tty/serial/8250/8250_mtk.c  |   2 +-
+ drivers/tty/serial/8250/8250_omap.c |   4 +-
+ drivers/tty/serial/8250/8250_port.c |  10 +-
+ drivers/tty/serial/serial_core.c    |  39 ++++++-
+ include/linux/serial_core.h         |   7 +-
+ 7 files changed, 234 insertions(+), 46 deletions(-)
+
+diff --git a/drivers/tty/serial/8250/8250.h b/drivers/tty/serial/8250/8250.h
+index d3700b8cfd2f..abe6df93f954 100644
+--- a/drivers/tty/serial/8250/8250.h
++++ b/drivers/tty/serial/8250/8250.h
+@@ -25,6 +25,7 @@ struct uart_8250_dma {
+ 	void (*prepare_rx_dma)(struct uart_8250_port *p);
+ 	/* Completion processing with the port lock held. */
+ 	void (*rx_complete)(struct uart_8250_port *p);
++	struct serial8250_dma_ctx *ctx;
+ 
+ 	/* Filter function */
+ 	dma_filter_fn		fn;
+@@ -426,6 +427,7 @@ void serial8250_tx_dma_sync_buffer(struct uart_8250_port *p,
+ extern int serial8250_rx_dma(struct uart_8250_port *);
+ int serial8250_rx_dma_flush(struct uart_8250_port *p);
+ extern int serial8250_request_dma(struct uart_8250_port *);
++bool serial8250_dma_busy(struct uart_port *port);
+ extern void serial8250_release_dma(struct uart_8250_port *);
+ 
+ static inline void serial8250_do_prepare_tx_dma(struct uart_8250_port *p)
+@@ -506,6 +508,7 @@ static inline int serial8250_request_dma(struct uart_8250_port *p)
+ 	return -1;
+ }
+ static inline void serial8250_release_dma(struct uart_8250_port *p) { }
++static inline bool serial8250_dma_busy(struct uart_port *port) { return false; }
+ 
+ static inline bool serial8250_tx_dma_running(struct uart_8250_port *p)
+ {
+diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250/8250_dma.c
+index c9b2bbeae2d7..566107cc14f7 100644
+--- a/drivers/tty/serial/8250/8250_dma.c
++++ b/drivers/tty/serial/8250/8250_dma.c
+@@ -7,6 +7,9 @@
+ #include <linux/delay.h>
+ #include <linux/ktime.h>
+ #include <linux/minmax.h>
++#include <linux/module.h>
++#include <linux/rcupdate.h>
++#include <linux/slab.h>
+ #include <linux/tty.h>
+ #include <linux/tty_flip.h>
+ #include <linux/serial_reg.h>
+@@ -14,10 +17,35 @@
+ 
+ #include "8250.h"
+ 
++/* Descriptors can outlive both the port and its low-level driver. */
++struct serial8250_dma_ctx {
++	struct uart_8250_port __rcu *port;
++
++	/* State needed to release each mapping even after port removal. */
++	struct list_head node;
++	struct device *dev;
++	resource_size_t mapbase;
++	unsigned long iobase;
++	struct dma_chan *rxchan;
++	struct dma_chan *txchan;
++	void *rx_buf;
++	size_t rx_size;
++	dma_addr_t rx_addr;
++	u8 *tx_buf;
++	dma_addr_t tx_addr;
++};
++
+ void serial8250_tx_dma_callback(void *param)
+ {
+-	struct uart_8250_port *p = param;
+-	struct uart_8250_dma *dma = p->dma;
++	struct serial8250_dma_ctx *ctx = param;
++	struct uart_8250_port *p;
++	struct uart_8250_dma *dma;
++
++	guard(rcu)();
++	p = rcu_dereference(ctx->port);
++	if (!p)
++		return;
++	dma = p->dma;
+ 
+ 	guard(uart_port_lock_irqsave)(&p->port);
+ 
+@@ -129,23 +157,35 @@ static int serial8250_rx_dma_try_flush(struct uart_8250_port *p)
+ 
+ void serial8250_rx_dma_callback(void *param)
+ {
+-	struct uart_8250_port *p = param;
+-	struct uart_8250_dma *dma = p->dma;
++	struct serial8250_dma_ctx *ctx = param;
++	struct uart_8250_port *p;
++
++	guard(rcu)();
++	p = rcu_dereference(ctx->port);
++	if (!p)
++		return;
+ 
+ 	guard(uart_port_lock_irqsave)(&p->port);
+ 
+-	if (!dma->shutting_down)
+-		dma->rx_complete(p);
++	if (!p->dma->shutting_down)
++		p->dma->rx_complete(p);
+ }
+ EXPORT_SYMBOL_GPL(serial8250_rx_dma_callback);
+ 
+ static void dma_rx_complete(void *param)
+ {
+-	struct uart_8250_port *p = param;
+-	struct uart_8250_dma *dma = p->dma;
++	struct serial8250_dma_ctx *ctx = param;
++	struct uart_8250_port *p;
++	struct uart_8250_dma *dma;
+ 	struct dma_tx_state state;
+ 	enum dma_status status;
+ 
++	guard(rcu)();
++	p = rcu_dereference(ctx->port);
++	if (!p)
++		return;
++	dma = p->dma;
++
+ 	guard(uart_port_lock_irqsave)(&p->port);
+ 
+ 	if (dma->shutting_down)
+@@ -346,7 +386,7 @@ int serial8250_tx_dma(struct uart_8250_port *p)
+ 
+ 	dma->tx_running = 1;
+ 	dma->tx_flushed = false;
+-	dmaengine_desc_set_callback(desc, serial8250_tx_dma_callback, NULL, p);
++	dmaengine_desc_set_callback(desc, serial8250_tx_dma_callback, NULL, dma->ctx);
+ 
+ 	dma->tx_cookie = dmaengine_submit(desc);
+ 	dma_async_issue_pending(dma->txchan);
+@@ -428,7 +468,7 @@ int serial8250_rx_dma(struct uart_8250_port *p)
+ 		return -EBUSY;
+ 
+ 	dma->rx_running = 1;
+-	dmaengine_desc_set_callback(desc, dma_rx_complete, NULL, p);
++	dmaengine_desc_set_callback(desc, dma_rx_complete, NULL, dma->ctx);
+ 
+ 	dma->rx_cookie = dmaengine_submit(desc);
+ 
+@@ -533,6 +573,13 @@ int serial8250_request_dma(struct uart_8250_port *p)
+ 	rx_dev = dmaengine_get_dma_device(dma->rxchan);
+ 	tx_dev = dmaengine_get_dma_device(dma->txchan);
+ 
++	dma->ctx = kzalloc_obj(*dma->ctx);
++	if (!dma->ctx) {
++		ret = -ENOMEM;
++		goto err;
++	}
++	RCU_INIT_POINTER(dma->ctx->port, p);
++
+ 	/* RX buffer */
+ 	if (!dma->rx_size)
+ 		dma->rx_size = PAGE_SIZE;
+@@ -541,7 +588,7 @@ int serial8250_request_dma(struct uart_8250_port *p)
+ 					 GFP_KERNEL);
+ 	if (!dma->rx_buf) {
+ 		ret = -ENOMEM;
+-		goto err;
++		goto free_ctx;
+ 	}
+ 
+ 	/* Normal TX uses serial core's FIFO; flush reserves it until retirement. */
+@@ -573,6 +620,9 @@ int serial8250_request_dma(struct uart_8250_port *p)
+ 	return 0;
+ free_rx:
+ 	dma_free_coherent(rx_dev, dma->rx_size, dma->rx_buf, dma->rx_addr);
++free_ctx:
++	kfree(dma->ctx);
++	dma->ctx = NULL;
+ err:
+ 	dma_release_channel(dma->txchan);
+ release_rx:
+@@ -581,41 +631,148 @@ int serial8250_request_dma(struct uart_8250_port *p)
+ }
+ EXPORT_SYMBOL_GPL(serial8250_request_dma);
+ 
++static LIST_HEAD(serial8250_dma_pending);
++static DEFINE_MUTEX(serial8250_dma_lock);
++
++bool serial8250_dma_busy(struct uart_port *port)
++{
++	struct serial8250_dma_ctx *ctx;
++
++	guard(mutex)(&serial8250_dma_lock);
++	list_for_each_entry(ctx, &serial8250_dma_pending, node) {
++		if (port->mapbase && port->mapbase == ctx->mapbase)
++			return true;
++		if (port->iobase && port->iobase == ctx->iobase)
++			return true;
++		if (!port->mapbase && !port->iobase && port->dev == ctx->dev)
++			return true;
++	}
++	return false;
++}
++
++/* Release each direction as soon as the provider has drained it. */
++static bool serial8250_dma_stop(struct serial8250_dma_ctx *ctx, struct device *dev)
++{
++	int rx = ctx->rxchan ? dmaengine_terminate_sync(ctx->rxchan) : 0;
++	int tx = ctx->txchan ? dmaengine_terminate_sync(ctx->txchan) : 0;
++
++	if (ctx->rxchan && !rx) {
++		dma_free_coherent(dmaengine_get_dma_device(ctx->rxchan), ctx->rx_size,
++				  ctx->rx_buf, ctx->rx_addr);
++		dma_release_channel(ctx->rxchan);
++		ctx->rxchan = NULL;
++	}
++
++	if (ctx->txchan && !tx) {
++		dma_unmap_single(dmaengine_get_dma_device(ctx->txchan), ctx->tx_addr,
++				 UART_XMIT_SIZE, DMA_TO_DEVICE);
++		dma_release_channel(ctx->txchan);
++		ctx->txchan = NULL;
++		kfree(ctx->tx_buf);
++	}
++
++	if ((rx || tx) && dev)
++		dev_err(dev, "DMA stop failed (RX %d, TX %d), deferring cleanup\n", rx, tx);
++	return !rx && !tx;
++}
++
++static void serial8250_dma_retry(struct work_struct *work);
++static DECLARE_DELAYED_WORK(serial8250_dma_work, serial8250_dma_retry);
++
++static void serial8250_dma_retry(struct work_struct *work)
++{
++	struct serial8250_dma_ctx *ctx, *next;
++
++	/*
++	 * Only this worker removes entries. Shutdown adds at the head so
++	 * each invocation attempts every previously queued channel once.
++	 * Never hold the list lock across a provider operation.
++	 */
++	mutex_lock(&serial8250_dma_lock);
++	list_for_each_entry_safe(ctx, next, &serial8250_dma_pending, node) {
++		bool done;
++
++		mutex_unlock(&serial8250_dma_lock);
++		done = serial8250_dma_stop(ctx, NULL);
++		mutex_lock(&serial8250_dma_lock);
++		if (!done)
++			continue;
++		list_del(&ctx->node);
++		mutex_unlock(&serial8250_dma_lock);
++		dev_info(ctx->dev, "DMA channels released after retry\n");
++		put_device(ctx->dev);
++		kfree(ctx);
++		module_put(THIS_MODULE);
++		mutex_lock(&serial8250_dma_lock);
++	}
++
++	if (!list_empty(&serial8250_dma_pending))
++		queue_delayed_work(system_freezable_wq, &serial8250_dma_work, HZ);
++	mutex_unlock(&serial8250_dma_lock);
++}
++
++/* Wait for the worker which dropped the last 8250_base reference. */
++static void __exit serial8250_dma_exit(void)
++{
++	cancel_delayed_work_sync(&serial8250_dma_work);
++}
++module_exit(serial8250_dma_exit);
++
+ void serial8250_release_dma(struct uart_8250_port *p)
+ {
+ 	struct uart_8250_dma *dma = p->dma;
++	struct serial8250_dma_ctx *ctx;
++	bool done;
+ 
+-	if (!dma)
++	if (!dma || !dma->ctx)
+ 		return;
+ 
+ 	cancel_work_sync(&dma->tx_flush_work);
+ 	cancel_work_sync(&dma->rx_flush_work);
+ 
+-	/* Release RX resources */
+-	dmaengine_terminate_sync(dma->rxchan);
++	ctx = dma->ctx;
++	ctx->rxchan = dma->rxchan;
++	ctx->rx_addr = dma->rx_addr;
++	ctx->rx_buf = dma->rx_buf;
++	ctx->rx_size = dma->rx_size;
++	ctx->txchan = dma->txchan;
++	ctx->tx_addr = dma->tx_addr;
++
++	/* A failed terminate_sync() does not synchronize callbacks. */
++	RCU_INIT_POINTER(ctx->port, NULL);
++	done = serial8250_dma_stop(ctx, p->port.dev);
++	if (!done)
++		synchronize_rcu();
++
+ 	scoped_guard(uart_port_lock_irqsave, &p->port) {
++		dma->ctx = NULL;
++		dma->rxchan = NULL;
++		dma->rx_buf = NULL;
+ 		dma->rx_running = 0;
+ 		dma->rx_terminating = false;
+ 		dma->rx_pause_pending = false;
+-	}
+-	dma_free_coherent(dmaengine_get_dma_device(dma->rxchan), dma->rx_size,
+-			  dma->rx_buf, dma->rx_addr);
+-	dma_release_channel(dma->rxchan);
+-	dma->rxchan = NULL;
+-
+-	/* Release TX resources */
+-	dmaengine_terminate_sync(dma->txchan);
+-	dma_unmap_single(dmaengine_get_dma_device(dma->txchan), dma->tx_addr,
+-			 UART_XMIT_SIZE, DMA_TO_DEVICE);
+-	dma_release_channel(dma->txchan);
+-	dma->txchan = NULL;
+-	scoped_guard(uart_port_lock_irqsave, &p->port) {
++		dma->txchan = NULL;
+ 		dma->tx_running = 0;
+ 		dma->tx_terminating = false;
+ 		dma->tx_paused_for_flush = false;
+-		uart_xmit_unblock(&p->port);
++		if (ctx->txchan)
++			ctx->tx_buf = uart_xmit_detach(&p->port);
++		else
++			uart_xmit_unblock(&p->port);
++	}
++
++	if (done) {
++		kfree(ctx);
++		return;
+ 	}
+ 
+-	dev_dbg_ratelimited(p->port.dev, "dma channels released\n");
++	/* Keep the DMA slave and callback code alive beyond port removal. */
++	ctx->dev = get_device(p->port.dev);
++	ctx->mapbase = p->port.mapbase;
++	ctx->iobase = p->port.iobase;
++	__module_get(THIS_MODULE);
++	guard(mutex)(&serial8250_dma_lock);
++	list_add(&ctx->node, &serial8250_dma_pending);
++	queue_delayed_work(system_freezable_wq, &serial8250_dma_work, HZ);
+ }
+ EXPORT_SYMBOL_GPL(serial8250_release_dma);
+diff --git a/drivers/tty/serial/8250/8250_mtk.c b/drivers/tty/serial/8250/8250_mtk.c
+index 1fe0644aff14..fdbd6e9a8696 100644
+--- a/drivers/tty/serial/8250/8250_mtk.c
++++ b/drivers/tty/serial/8250/8250_mtk.c
+@@ -143,7 +143,7 @@ static void mtk8250_rx_dma(struct uart_8250_port *up)
+ 		return;
+ 	}
+ 
+-	dmaengine_desc_set_callback(desc, serial8250_rx_dma_callback, NULL, up);
++	dmaengine_desc_set_callback(desc, serial8250_rx_dma_callback, NULL, dma->ctx);
+ 
+ 	dma->rx_cookie = dmaengine_submit(desc);
+ 
+diff --git a/drivers/tty/serial/8250/8250_omap.c b/drivers/tty/serial/8250/8250_omap.c
+index 208284ba01fd..a02620dd8ebd 100644
+--- a/drivers/tty/serial/8250/8250_omap.c
++++ b/drivers/tty/serial/8250/8250_omap.c
+@@ -1077,7 +1077,7 @@ static int omap_8250_rx_dma(struct uart_8250_port *p)
+ 		return -EBUSY;
+ 
+ 	dma->rx_running = 1;
+-	dmaengine_desc_set_callback(desc, serial8250_rx_dma_callback, NULL, p);
++	dmaengine_desc_set_callback(desc, serial8250_rx_dma_callback, NULL, dma->ctx);
+ 
+ 	dma->rx_cookie = dmaengine_submit(desc);
+ 
+@@ -1190,7 +1190,7 @@ static int omap_8250_tx_dma(struct uart_8250_port *p)
+ 	dma->tx_running = 1;
+ 	dma->tx_flushed = false;
+ 
+-	dmaengine_desc_set_callback(desc, serial8250_tx_dma_callback, NULL, p);
++	dmaengine_desc_set_callback(desc, serial8250_tx_dma_callback, NULL, dma->ctx);
+ 
+ 	dma->tx_cookie = dmaengine_submit(desc);
+ 	dma_async_issue_pending(dma->txchan);
+diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
+index b26a722520af..5be415a1c084 100644
+--- a/drivers/tty/serial/8250/8250_port.c
++++ b/drivers/tty/serial/8250/8250_port.c
+@@ -2370,12 +2370,6 @@ int serial8250_do_startup(struct uart_port *port)
+ 
+ 	guard(serial8250_rpm)(up);
+ 
+-	/* The previous shutdown has drained DMA and its callbacks. */
+-	scoped_guard(uart_port_lock_irqsave, port) {
+-		if (up->dma)
+-			up->dma->shutting_down = false;
+-	}
+-
+ 	serial8250_startup_special(port);
+ 
+ 	/*
+@@ -2464,6 +2458,10 @@ static int serial8250_startup(struct uart_port *port)
+ 	struct uart_8250_port *up = up_to_u8250p(port);
+ 	int ret;
+ 
++	/* Even PIO must not race an old transfer on this UART. */
++	if (serial8250_dma_busy(port))
++		return -EBUSY;
++
+ 	if (port->startup)
+ 		ret = port->startup(port);
+ 	else
+diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial_core.c
+index b626b65a3cee..86844b037a6e 100644
+--- a/drivers/tty/serial/serial_core.c
++++ b/drivers/tty/serial/serial_core.c
+@@ -155,7 +155,8 @@ static void uart_xmit_enable(struct uart_port *port)
+  * write_room() reports zero and write()/put_char() accept no data meanwhile.
+  * Line-discipline write wakeups are deferred until the reservation is released.
+  *
+- * The driver must unblock after retiring the transfer, including on shutdown.
++ * The driver must unblock after retiring the transfer, or detach the
++ * buffer during shutdown if termination failed.
+  * Serial core separately gates writes and wakeups until startup or resume
+  * has made the port ready.
+  * Repeated calls are idempotent, not nested reservations.
+@@ -362,6 +363,33 @@ static int uart_alloc_xmit_buf(struct tty_port *port)
+ 	return 0;
+ }
+ 
++static u8 *uart_take_xmit_buf(struct tty_port *port)
++{
++	u8 *buf = port->xmit_buf;
++
++	port->xmit_buf = NULL;
++	INIT_KFIFO(port->xmit_fifo);
++	return buf;
++}
++
++/**
++ * uart_xmit_detach - take ownership of TX storage still in use by DMA
++ * @port: UART being shut down
++ *
++ * If shutdown cannot stop DMA, discard queued output and keep the old
++ * storage out of both the close and resume paths. The caller must kfree()
++ * the returned buffer after DMA has stopped and the mapping is released.
++ *
++ * Context: driver's shutdown callback with @port->lock held.
++ */
++u8 *uart_xmit_detach(struct uart_port *port)
++{
++	lockdep_assert_held_once(&port->lock);
++	port->state->xmit_blocked = false;
++	return uart_take_xmit_buf(&port->state->port);
++}
++EXPORT_SYMBOL_GPL(uart_xmit_detach);
++
+ static void uart_free_xmit_buf(struct tty_port *port)
+ {
+ 	struct uart_state *state = container_of(port, struct uart_state, port);
+@@ -376,9 +404,7 @@ static void uart_free_xmit_buf(struct tty_port *port)
+ 	 * can end up in printk() recursion.
+ 	 */
+ 	uport = uart_port_ref_lock(state, &flags);
+-	xmit_buf = port->xmit_buf;
+-	port->xmit_buf = NULL;
+-	INIT_KFIFO(port->xmit_fifo);
++	xmit_buf = uart_take_xmit_buf(port);
+ 	uart_port_unlock_deref(uport, flags);
+ 
+ 	kfree(xmit_buf);
+@@ -2657,7 +2683,10 @@ int uart_resume_port(struct uart_driver *drv, struct uart_port *uport)
+ 			/* Protected by port mutex for now */
+ 			struct tty_struct *tty = port->tty;
+ 
+-			ret = ops->startup(uport);
++			/* Shutdown may have detached a still-mapped TX buffer. */
++			ret = port->xmit_buf ? 0 : uart_alloc_xmit_buf(port);
++			if (!ret)
++				ret = ops->startup(uport);
+ 			if (ret == 0) {
+ 				if (tty)
+ 					uart_change_line_settings(tty, state, NULL);
+diff --git a/include/linux/serial_core.h b/include/linux/serial_core.h
+index dcd908dd0ffc..f6d49c5bcaa5 100644
+--- a/include/linux/serial_core.h
++++ b/include/linux/serial_core.h
+@@ -215,9 +215,9 @@ struct gpio_desc;
+  *	storage until the driver calls uart_xmit_unblock().
+  *
+  *	Release the reservation only after the transfer and its callbacks have
+- *	retired and any required DMA synchronization has completed. Shutdown must
+- *	also retire the transfer and release the reservation before returning,
+- *	since serial core then frees the transmit buffer. Serial core separately
++ *	retired and any required DMA synchronization has completed. Shutdown
++ *	must also release the reservation or take ownership of the buffer
++ *	with uart_xmit_detach() if termination failed. Serial core separately
+  *	gates writes and wakeups until startup or resume has made the port ready.
+  *
+  *	Locking: @port->lock taken.
+@@ -942,6 +942,7 @@ static inline void uart_write_wakeup_if_needed(struct uart_port *port)
+ 
+ void uart_xmit_block(struct uart_port *port);
+ void uart_xmit_unblock(struct uart_port *port);
++u8 *uart_xmit_detach(struct uart_port *port);
+ 
+ /**
+  * enum UART_TX_FLAGS -- flags for uart_port_tx_flags()
+
+-- 
+2.53.0
+
