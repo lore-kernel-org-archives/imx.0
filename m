@@ -1,100 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797410272;
-	b=iQP6VO4yeyxT7186o499RSIXmlPAp4cmZXuDghUcDU6EYFQDtvdlk7nMz5fpT9kh3q6u
-	 8BaQ/Hv1UJMPzGyAwx8LpUMx3vthVym0DBFt1AnFmVfm4iJnmetE6mWOg4PaixlYgIydv
-	 J8OgqCF4ZtGvFwWPr+fVJh+GKSArFmMtxfK/oc2l1pnB/ADBjmVfCVir3gK0+OTkWY5mG
-	 lYV/wob4V7Hpm+/OHMjjDbmtD7vCXkvQSrsw/2vtR4SpUfJxxblaZ0tQlRHItcCi85c2T
-	 /oMvBCoRJIzt16xi0/AFG+EtdoXnt8GQ4jCLlGsJMqBSn/YMJXp06E7mXBeUpP1E1Hg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410272;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.3.216
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797410535;
+	b=voQR9I1GPeb8vgxOUKHrwpfhxVJt8Sv4J/rDwwu21LWnzhJnIWoZFgUTLMADUnzvsGEz
+	 Nb0MrfArtE0i3dXO+sj8TZvO0NDiRTOTGtt6B7yIYQ2w/VsDvTFRYqONKvPYU04/FUduk
+	 acbT3bmy0bS1aYyvCgWfe8Iypnq9+k/sO2II0pESHVApe86LcVye4cnW/sUN45biS5rmL
+	 kk0o53vR0VWLg8e2EluxISsIfHEHmRuqVzIXf/X4m0vgmsGzR4Irl13sD+Vy1Lzofkusp
+	 1Hy4ns8WAUxXMixCdphpsKyZaDC2K90ReLOFMbOGHmjl6/2ZeHQyhiUhmLFxluwGC5Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410535;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:Content-Type:Content-Transfer-Encoding:
-	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=sd2usZduWvFBdBx5HSFt44qnzNynR/uoiDK6YcSsDjM=;
-	b=nj/Z1bOXZl0tIaMKHdDHzY6cDSN5YJQ8upflfRjwO96EgzkceFdVs0lJzoMB2DUIutDu
-	 g1zYDAVfeoRJn46EO1WlkhAs4LuYGXnftEB+IQWY8fRa0T2nIw1a7cVrpekpFEps/ddt2
-	 mOKmlEgPHfi4NralDjkBnpEBEQOtW8snMW2y+XB4QBCVBnHqCFLRiKwViAz/MBPPVA3AI
-	 HXC3jl3x8J+gNFqgDvtglJ1L2J2t5tqBBh3zvEWP21wd3bM+pJoz36rY3S4xR4GN8R5LW
-	 UPlgaJHkJcaCdxgaHNaFnuyeYE3cc2sNWusCSB0E8ZPBNN9r2n9B50gzmLKay2GLpIw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ID7GCujD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.45
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013045.outbound.protection.outlook.com [52.101.83.45])
+	 Date:Message-ID:Organization:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Virus-Scanned;
+	bh=BQk8PLLVf9xnA+aaW6Ys6f16zY/1b8MHxgfJSsX6UE0=;
+	b=n19999n6bwlAkFrHie/kVkF6UClkk4CggTJCjjx5g5XhZ/SptaxWFiwREol7vpNaJZOE
+	 BER7aCLO3lnJ8Bc9zYCOJ0rPqIKGzh7k+FmGbFzpfeyjzYVM4J5KFCpnsveSbOSRdBpYK
+	 V4Bz0BoBrF4LJ+/W+zNTo3iCJlaeAaKDmj3t03rz1gDnXKzq4oo+DarmoaDVRvvh+rldu
+	 w5MAfoj72idzWX6fz62liXMas96O8pP+ChZog4fcawBJT6hKWbVce6qpnwHVOMI1Uhkqb
+	 Xn1idFblxObsv7hgFjt4ENSpADMaKOM+l7R962OKzUPmnajnmPq5oqbJ2T3azBY8oxg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ew.tq-group.com;
+	spf=pass smtp.mailfrom=ew.tq-group.com;
+	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=KYyTRR3p;
+	arc=none smtp.remote-ip=188.40.3.216
+Received: from www537.your-server.de (www537.your-server.de [188.40.3.216])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0760606A326
-	for <imx@lists.linux.dev>; Wed, 16 Dec 2026 08:37:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0760606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D52D0606A31F;
+	Wed, 16 Dec 2026 08:42:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D52D0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ew.tq-group.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ew.tq-group.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ID7GCujD
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=T4oj5uSH+mpi4c04ZR5XivpWbWCgh4NIO8OfmertStZe/CfHbjc16KA1ES043PXYrmqeR6Ov8yBeppTzw6pGKwe3i56y9ezygt8BIVbSZ6rFH2LeI+DizsdE9QCTb4RUuFyjBTkTy3/STDjeJ99MytPSg5HCnE3bMpPAZ86zDZF5AxWhMpjH+xCgouhSXFwEEZEOZ44/CJ+giM0E1kwM54JyhWnjaI/nby8w4w2M7+R3vDKamPUyqLQtHsL4UxhACEwK8BkPHuDon9pcKb/8sLyodq6K9frqOBDlBA74xgCuUkzaY2jVoaa/dXcpOh2RSISmncFuOWRy8cQ9Uq0Q+Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=sd2usZduWvFBdBx5HSFt44qnzNynR/uoiDK6YcSsDjM=;
- b=sganho/e14UemWCc6IIASa5M1AFyaopNZJgtdayvXGCVSkpjwTE0wnV8Ao7hFTdVuK4de+9nkKzvPDe0eYZekhmjanIita18I1fRIIYWpkjeKvczsyTQS1x6PmXrxSCqreNLz3fsInh7Ds3CAnN5gX8cBBfTeyh8N7i8efJPiMOX/4I38EZuMQL3eiL0Xbp4sQExBcp3MGA3KRSNkfrbvFL0+qQ/ZyFh6YLfPO+QHV4Alpk9id6X+zRtDKXysuGaVsYHtiA2lm5/a4u/tvAvRctrCkiN0YqO+swTHW7JqX+i+EqqI5uh8TdHvKbch/Hli6gcW8owodaevECekY4PiA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=sd2usZduWvFBdBx5HSFt44qnzNynR/uoiDK6YcSsDjM=;
- b=ID7GCujDJu6lxvZKnZjthB3U7pNLdRRQs2Gc/AWRk89kP+3D7kbpZq0V0PFFXs4I01jOAY5mUtAoTxSm+kLwQNeIdypM55FjvyqGmfrivoIAYxi73O2sWplj5GG1mAEp9EsEtjPPLGrYhYqnoTzWpfk9cnlL+u9l4nMajozf7Km18S7t+8AhmqYHOLDsy3cMdo/AMd6RE+ON2uvGOWnPF9IQfURKdfp2wk9MLWAKP3nr5rwfgBSjBgxL0QTGZuG67bSDYLG5hKAkIhbnb3ZHBVUSfCjp1RElmjvX84jpJt8UX6txiXm9HFuDYaCj9uwWURF/odPAhAKMYmurM6jXmw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from PAXPR04MB8096.eurprd04.prod.outlook.com (2603:10a6:102:1c7::19)
- by VI2PR04MB11074.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 16 Dec
- 2026 08:37:46 +0000
-Received: from PAXPR04MB8096.eurprd04.prod.outlook.com
- ([fe80::68be:f721:5000:3f2d]) by PAXPR04MB8096.eurprd04.prod.outlook.com
- ([fe80::68be:f721:5000:3f2d%6]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
- 08:37:44 +0000
-From: hongxing.zhu@oss.nxp.com
-To: frank.li@nxp.com,
-	l.stach@pengutronix.de,
-	lpieralisi@kernel.org,
-	kwilczynski@kernel.org,
-	mani@kernel.org,
-	robh@kernel.org,
-	bhelgaas@google.com,
-	s.hauer@pengutronix.de,
-	kernel@pengutronix.de,
-	festevam@gmail.com
-Cc: linux-pci@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	imx@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Richard Zhu <hongxing.zhu@nxp.com>
-Subject: [PATCH v1] PCI: imx6: Enable clocks before COLD reset on i.MX95
-Date: Wed, 16 Dec 2026 16:42:52 +0800
-Message-Id: <20261216084252.888661-1-hongxing.zhu@oss.nxp.com>
-X-Mailer: git-send-email 2.34.1
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SIAPR04CA0021.apcprd04.prod.outlook.com
- (2603:1096:4:28a::13) To PAXPR04MB8096.eurprd04.prod.outlook.com
- (2603:10a6:102:1c7::19)
+	dkim=pass (2048-bit key, unprotected) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=KYyTRR3p
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=ew.tq-group.com; s=default2602; h=Content-Type:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
+	:Reply-To:Content-ID:Content-Description;
+	bh=BQk8PLLVf9xnA+aaW6Ys6f16zY/1b8MHxgfJSsX6UE0=; b=KYyTRR3ptmDAEDYmcQ94hHKaLx
+	arkXA5um4bpiwb2Ep0td0O0Aq9q3dlhmlixbBUKrbdCdsZcuW+FqhhVE0UlbARcyZE40lTsE/sp/b
+	4sC2WatHn+LKQGFNT9n+6lWVYep+/9MaOpjrdo0G8CAdFu9D5A9zrt0Bb76sfP3MNZSKwijeJsXHh
+	7pjCVfjUS2f6P7B3BCMYOgVQo2JKCYhQcMVMgYIUpTstfiZnO91j6TlMs45D9EhQw6dLOVLxmrhIv
+	5YBqW39aDHE6YyLmKZtnQCFR8H9DPm0CaXPxtEr3UODeQ4edmOPlBPaMteO6H9F7ODYV0v9FMFQ6X
+	Eb48oBgw==;
+Received: from sslproxy04.your-server.de ([78.46.152.42])
+	by www537.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96.2)
+	(envelope-from <alexander.stein@ew.tq-group.com>)
+	id 1xdkaN-000KhX-08;
+	Wed, 16 Dec 2026 09:42:07 +0100
+Received: from localhost ([127.0.0.1])
+	by sslproxy04.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <alexander.stein@ew.tq-group.com>)
+	id 1xdkaM-000LKA-1t;
+	Wed, 16 Dec 2026 09:42:06 +0100
+From: Alexander Stein <alexander.stein@ew.tq-group.com>
+To: Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+ linux-arm-kernel@lists.infradead.org
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Fabio Estevam <festevam@gmail.com>, Dong Aisheng <aisheng.dong@nxp.com>,
+ Jacky Bai <ping.bai@nxp.com>, LnxRevLi@nxp.com, imx@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Stefan Ghetu <stefan.ghetu@nxp.com>, Stefan Ghetu <stefan.ghetu@nxp.com>
+Subject: Re: [PATCH] soc: imx: Report i.MX6QP in the SoC device attributes
+Date: Wed, 16 Dec 2026 09:42:04 +0100
+Message-ID: <4491484.mvXUDI8C0e@steina-w>
+Organization: TQ-Systems GmbH
+In-Reply-To: <20261215125033.2253286-1-stefan.ghetu@nxp.com>
+References: <20261215125033.2253286-1-stefan.ghetu@nxp.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -104,149 +78,94 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: PAXPR04MB8096:EE_|VI2PR04MB11074:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 4bd43776-9cff-46fd-99d0-6537a2d1f18c
-request-id: 7a949f61-177e-4f92-a7f5-08df5b4fdadd
-X-MS-Office365-Filtering-Correlation-Id: 7a949f61-177e-4f92-a7f5-08df5b4fdadd
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|1800799024|23010399003|366016|19092799006|921020|18002099003|10067099003|261021123027099003|261022075727099003|261021121427099003|261102123227099003|261009223027099003|6133799003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	rMt/Qs+jQZw7vTxZOmno6uR98DcKjCdmgb/bsPGeAG2wJzgLhO4QGe/HZWVwVDygnfAeEx93/L6O3UCcuvIa7woNtX2O3Zphgp6asKtwqPTxDugKOyB8Le3o9hE9O7BvnyNkdMkr+KduZeuwiJ1VgcCunqyqHDRwAVsb4LRK3CFpWPVYU1RWRX0F2DtXOEa+5v1G2FEDFF9R6UuJAqaXSfpejEUg0g3aGwYA/brxN68fwcosozNeN5QMIRtShbYC9d3eU5yIKoXOImQIGUOjlUFYka0X92euS4oBYQ4bQ4aAxC/bcCRxopVu0r9tfkNWtE896KsLTiAP4xhlHEvegLeDefj4YEAiDmsdI08HsX/G1hnjYUqiIK7Alu3VuBmIob1d+6g4nWyeMgwFNyoPRRC40aTfRCUGPVTyFMoXt9xA6ui/N3ltscwh45mAb3gdKJLz4IaxkisF6xIdLVKpaYYUzsnzEFm5WLxtjidbqy6iD5aSQu7QVqlXA9Z1rV63aVaITMMxZarrgTlwOWVAY2W9PKpe4JNyws5e8ElUOuQrHFq8H464h42A7mKreWTfNcPDCN2F/tROSpE0r98ZXd5/gA1gxsY/1pU48W73YBjJES8/glCQpTZjzqifkpkrEahlCKnMDoWqB+kCSKiceeWrAvhCWFFkx3NoWuHl6Aoao2/Mkb8Ji0zkta8SGlRQoOl8VpAi8aOwUK621PKwZg==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(23010399003)(366016)(19092799006)(921020)(18002099003)(10067099003)(261021123027099003)(261022075727099003)(261021121427099003)(261102123227099003)(261009223027099003)(6133799003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?eURyS1VqODVsLzE5MWhBejAxM2pGaXkvS1Y0dUgvNFg5NEdvNE5tSHVmR3Ny?=
- =?utf-8?B?NUtOU0tldzdpZE5NNzVFcHhXeFBGYjRYZGlxODVYLysxekJaT1RUQ1FWS2Mw?=
- =?utf-8?B?d3hJeFZWdmgxb001aE0zK2RsaFB0UkpObjJWZUY0UWExTnVnaUdMZ0xmV3pr?=
- =?utf-8?B?VlRSYk9DNHp2aHJ3STBtdUR1Rkt6aWtHcllOL3lRakplYk5yNnkrbUQ5c1Z5?=
- =?utf-8?B?cEF0NVZaK1VhenZhZDVLNVVWZi9Ed1lOcGtQMllDNk9UR1ora3dVQmlJV08r?=
- =?utf-8?B?akt1ZytvV0RocXA4cks0c2NNTUxKTnBNSi9jdkR0WWdxZFpyZTlaN3lEYnRw?=
- =?utf-8?B?MXZuT3l0Y0tTa3JITDVmMVZMdlVVSTVxWTFjUzNCSHIzbXRBS0xFVWhmSDlJ?=
- =?utf-8?B?enJDOHh1dkY5TEltT04yWjJyNjhZdFNmN3JvZ2dvQU1lZVFqYkZWY2dMRjhK?=
- =?utf-8?B?clBPM2NpcXJheCtGUVZzUEY2RDlkQlVubTBISkJSUFJUNjRabXpURlZYUngy?=
- =?utf-8?B?WHV4M1cyT2lZV3FGbXE4QSt3SFZtV3YwSUFNampYUXZzRlZXSHRDMStlNjFr?=
- =?utf-8?B?cXlKb3VXSkJnc2F1MlJPQm1vT1NxWWIxeXNrSGxuR251dE95Wk5aV1RINHRY?=
- =?utf-8?B?b2pZVVVnaXl6Vnp3SnZIeEI3bXlKQ3dOVEtjeFJQMUw4Nlh4MDhwSHJaVnRm?=
- =?utf-8?B?aURwN1V1QUFLZ1FMdklpNnM3Z1lsZnFWdWVEb2I5YUxGUTM2NWFPa3paQkdw?=
- =?utf-8?B?WUdKR0hBVk5wWGpYbTNseFBia3pwQkNkb2ZJU1pka255NjJTQjgyQWhhL3Vn?=
- =?utf-8?B?dHdYbHM2T0NaWkhPc040S2QxQWRmalRnME00eXhZa01VWXVicnZUWjA1Ui9r?=
- =?utf-8?B?OWVCS3VacjBrNlNFV3RRc0RMZnN1YUZBVm84cWdVVXhlNWk2LzVhblBNamN5?=
- =?utf-8?B?YVJQUCtGWGcvaGJ6ZjJJZDMzUXpZZ0pKR1dQVkRaWEFTbjVQWi9CZ1JpN3ps?=
- =?utf-8?B?MUtyYkQ5SzBJek5FYm5IQ3o5T1ZQOTh2emVwZVROUG5qT1ZCNVEwVjBMWlJK?=
- =?utf-8?B?OXhoZWhvdnd3S1NBNHNCMEV1NThLdUliQnJJU2Y1RFFQNXc2WUk0VDhBdWJW?=
- =?utf-8?B?eXlQUW5hUWdDSDF2ODhmemVzZ2xaVUdsdnhSdUZBdC9IUDRweU1FZ2ZzQk1k?=
- =?utf-8?B?RkN3UFlVMFUxbCtZcEV3VXZFNHFBNnJUMmtIL28vZ2tWaHZOU0JYa2JsNCt3?=
- =?utf-8?B?RXRKekdZbEt2NEZqM1pCYmFEczVNOG1CdG96K3FaaUxHMk1rODNaeUJHTDc4?=
- =?utf-8?B?djZ0dk1nOWJnV0RmZVl5THZvMkhzVTIvZ0VjbUVOUXpaNm5HZWJtT2NSL1kr?=
- =?utf-8?B?L2ExaFJVNjN2bWtWWFNFYmczaitNQjJPaHlrWE0veEdTVXBPL2FOcUtTVzJQ?=
- =?utf-8?B?T0ZhRjJtNmhMVVZNYm9VQS9mRzljekpSMFY4ZnltT3ZRRFM1WmZ1b01za0Z4?=
- =?utf-8?B?ZWlrZDNVM0ZmTWZON1owZjBuTFRiSWEzZnExVVRNZEdMRjhmeFRkeE53SHpl?=
- =?utf-8?B?QlREZXp0eVFheW00QXV2dVVNMm44QkdPZXR1NGxtOXFCbjlOcmdMMEZobVRO?=
- =?utf-8?B?aWt6M3o3cjM1allGdFY0S2xzbGJoYlNqMDJrQU4zSTNacSt0aU1jVE9ML3BW?=
- =?utf-8?B?OXU1YkxXZVI0bXc5OXljV0lWUTQ1ZnJBdWZyVVY1U2d0ZmtTdWY4L2lHMDF4?=
- =?utf-8?B?cmQybDVrS1RPc3R4VlZOVExtYUpKZTk2UHFKZGE5eXpINlA1Q0J5QkpLUUNE?=
- =?utf-8?B?NUkzalNOY045Tlg2YzVyMmJubW5uVS8xRDRwWmI2d2t6WFFneitHZld0SEtm?=
- =?utf-8?B?dnowU3JPbFl3QUVKUFNLK25vOVArS2FzZkR1Zk5taEpzMDVDZE8vb2FMalk3?=
- =?utf-8?B?RjAyZTRObnRYQ2hPYnNJWUpqSTZpQWtocEhkYjdCdEtJU2JFdkRGNmxIeDZI?=
- =?utf-8?B?VTJ0eUhaOXJBSkliQWFpNm95dEtJQWtBOEpzU1hnYmgvNFR6WWVXQWZkNzBB?=
- =?utf-8?B?UmQ2S1paNXVTUVNKaUZ6SHl2Zkx1amM3MlMxRHkrSHlzckNzRDZuMW5scml4?=
- =?utf-8?B?RjBOSHRtTXRQRTAxN1gvdUhabU1peWNTU1RwWENvQ3VQQmt2Q3pJVnNWMlBa?=
- =?utf-8?B?ZnVOR1lxYjNCSVZLeGI3R09iUVZod2NpQ1FuTzRZeEl5WUdseitEWG5sc25Y?=
- =?utf-8?B?NGxmaFM1cXZYODU0d2JlVUR6S3ZLV2xtc1dodHdvNE9DTUhaTElDY2dEK0tR?=
- =?utf-8?B?TWsramtuYTRjRHU0SGFuRy9uKy9wemxDbTBpcm9zdFBtajczTmM4Y3VEQ0M5?=
- =?utf-8?Q?EWCb6kV0aAd7MtiOOuySxYiLYVX/n/+A7jcTP?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7a949f61-177e-4f92-a7f5-08df5b4fdadd
-X-MS-Exchange-CrossTenant-AuthSource: PAXPR04MB8096.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 08:37:44.4455
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: PewKz/eqVOyX/HQKiGn1AC9zvcjVaaT+VqRh9WGQj1BrzU2S+7YepfLuVBFd4A/ObN+zniAKr0b+Lq8BcvYWtEFDrtDfSnryod6onrAVRvbjzxeMaeqZEazV1tdQMVLA
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI2PR04MB11074
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Virus-Scanned: Clear (ClamAV 1.4.7/28213/Wed Dec 16 07:28:45 2026)
 
-From: Richard Zhu <hongxing.zhu@nxp.com>
+Hi,
 
-The i.MX95 PCIe controller must have its reference clocks running
-before the COLD reset is asserted and before the REF_USE_PAD bit is
-configured (see the “PCIe initialization sequence” chapter of the
-i.MX95 Reference Manual).
+Am Dienstag, 15. Dezember 2026, 13:50:33 Mitteleurop=C3=A4ische Normalzeit =
+schrieb Stefan Ghetu:
+> From: Jacky Bai <ping.bai@nxp.com>
+>=20
+> i.MX6QP identifies itself as i.MX6Q with a silicon revision of 2.0 or
+> later. imx6q_init_machine() already handles this when printing the
+> silicon revision at boot, but the SoC device registered by
+> imx_soc_device_init() still reports "i.MX6Q" in
+> /sys/devices/soc0/soc_id together with the raw i.MX6Q revision.
+>=20
+> Report "i.MX6QP" as soc_id on these parts and apply the same revision
+> adjustment, so that the sysfs attributes match the boot message.
+>=20
+> This changes the soc_id and revision reported to userspace on i.MX6QP.
+> No in-kernel soc_device_match() user matches on "i.MX6Q", so drivers
+> are not affected.
 
-Move clock enablement earlier in the initialization flow for i.MX95
-to comply with this hardware requirement. Other i.MX variants continue
-to enable clocks after reset configuration as before.
+That about the i.MX6DP?
 
-Signed-off-by: Richard Zhu <hongxing.zhu@nxp.com>
----
- drivers/pci/controller/dwc/pci-imx6.c | 21 +++++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+Best regards
+Alexander
 
-diff --git a/drivers/pci/controller/dwc/pci-imx6.c b/drivers/pci/controller/dwc/pci-imx6.c
-index 3917e11dc632f..f24f2da12b55a 100644
---- a/drivers/pci/controller/dwc/pci-imx6.c
-+++ b/drivers/pci/controller/dwc/pci-imx6.c
-@@ -134,6 +134,7 @@ enum imx_pcie_variants {
- /* Preserve MSI capability for platforms that require it */
- #define IMX_PCIE_FLAG_KEEP_MSI_CAP		BIT(13)
- #define IMX_PCIE_FLAG_PM_RUNTIME		BIT(14)
-+#define IMX_PCIE_FLAG_EN_CLK_EARLY		BIT(15)
- 
- #define imx_check_flag(pci, val)	(pci->drvdata->flags & val)
- 
-@@ -1449,6 +1450,14 @@ static int imx_pcie_host_init(struct dw_pcie_rp *pp)
- 		pp->bridge->disable_device = imx_pcie_disable_device;
- 	}
- 
-+	if (imx_check_flag(imx_pcie, IMX_PCIE_FLAG_EN_CLK_EARLY)) {
-+		ret = imx_pcie_clk_enable(imx_pcie);
-+		if (ret) {
-+			dev_err(dev, "unable to enable pcie clocks: %d\n", ret);
-+			goto err_pwrctrl_power_off;
-+		}
-+	}
-+
- 	if (imx_pcie->drvdata->select_ref_clk_src)
- 		imx_pcie->drvdata->select_ref_clk_src(imx_pcie);
- 
-@@ -1459,10 +1468,12 @@ static int imx_pcie_host_init(struct dw_pcie_rp *pp)
- 
- 	imx_pcie_configure_type(imx_pcie);
- 
--	ret = imx_pcie_clk_enable(imx_pcie);
--	if (ret) {
--		dev_err(dev, "unable to enable pcie clocks: %d\n", ret);
--		goto err_pwrctrl_power_off;
-+	if (!imx_check_flag(imx_pcie, IMX_PCIE_FLAG_EN_CLK_EARLY)) {
-+		ret = imx_pcie_clk_enable(imx_pcie);
-+		if (ret) {
-+			dev_err(dev, "unable to enable pcie clocks: %d\n", ret);
-+			goto err_pwrctrl_power_off;
-+		}
- 	}
- 
- 	if (imx_pcie->phy) {
-@@ -2186,6 +2197,7 @@ static const struct imx_pcie_drvdata drvdata[] = {
- 		.flags = IMX_PCIE_FLAG_HAS_SERDES |
- 			 IMX_PCIE_FLAG_HAS_LUT |
- 			 IMX_PCIE_FLAG_8GT_ECN_ERR051586 |
-+			 IMX_PCIE_FLAG_EN_CLK_EARLY |
- 			 IMX_PCIE_FLAG_PM_RUNTIME |
- 			 IMX_PCIE_FLAG_SUPPORTS_SUSPEND,
- 		.ltssm_off = IMX95_PE0_GEN_CTRL_3,
-@@ -2245,6 +2257,7 @@ static const struct imx_pcie_drvdata drvdata[] = {
- 		.variant = IMX95_EP,
- 		.flags = IMX_PCIE_FLAG_HAS_SERDES |
- 			 IMX_PCIE_FLAG_8GT_ECN_ERR051586 |
-+			 IMX_PCIE_FLAG_EN_CLK_EARLY |
- 			 IMX_PCIE_FLAG_SUPPORT_64BIT,
- 		.ltssm_off = IMX95_PE0_GEN_CTRL_3,
- 		.ltssm_mask = IMX95_PCIE_LTSSM_EN,
--- 
-2.34.1
+>=20
+> Signed-off-by: Jacky Bai <ping.bai@nxp.com>
+> Signed-off-by: Dong Aisheng <aisheng.dong@nxp.com>
+> Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+> ---
+>  drivers/soc/imx/soc-imx.c | 16 +++++++++++++---
+>  1 file changed, 13 insertions(+), 3 deletions(-)
+>=20
+> diff --git a/drivers/soc/imx/soc-imx.c b/drivers/soc/imx/soc-imx.c
+> index 504ebce18793a..08763b11777ec 100644
+> --- a/drivers/soc/imx/soc-imx.c
+> +++ b/drivers/soc/imx/soc-imx.c
+> @@ -31,6 +31,7 @@ static int __init imx_soc_device_init(void)
+>  	struct device_node *root;
+>  	struct regmap *ocotp =3D NULL;
+>  	const char *soc_id;
+> +	u32 soc_rev =3D imx_get_soc_revision();
+>  	u64 soc_uid =3D 0;
+>  	u32 val;
+>  	int ret;
+> @@ -96,7 +97,16 @@ static int __init imx_soc_device_init(void)
+>  		break;
+>  	case MXC_CPU_IMX6Q:
+>  		ocotp_compat =3D "fsl,imx6q-ocotp";
+> -		soc_id =3D "i.MX6Q";
+> +		/*
+> +		 * SoCs that identify as i.MX6Q >=3D rev 2.0 are really i.MX6QP,
+> +		 * with i.MX6QP revision =3D i.MX6Q revision - (1, 0).
+> +		 */
+> +		if (soc_rev >=3D IMX_CHIP_REVISION_2_0) {
+> +			soc_id =3D "i.MX6QP";
+> +			soc_rev -=3D 0x10;
+> +		} else {
+> +			soc_id =3D "i.MX6Q";
+> +		}
+>  		break;
+>  	case MXC_CPU_IMX6UL:
+>  		ocotp_compat =3D "fsl,imx6ul-ocotp";
+> @@ -179,8 +189,8 @@ static int __init imx_soc_device_init(void)
+>  	}
+> =20
+>  	soc_dev_attr->revision =3D kasprintf(GFP_KERNEL, "%d.%d",
+> -					   (imx_get_soc_revision() >> 4) & 0xf,
+> -					   imx_get_soc_revision() & 0xf);
+> +					   (soc_rev >> 4) & 0xf,
+> +					   soc_rev & 0xf);
+>  	if (!soc_dev_attr->revision) {
+>  		ret =3D -ENOMEM;
+>  		goto free_soc;
+>=20
+> base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
+>=20
+
+
+=2D-=20
+TQ-Systems GmbH | M=C3=BChlstra=C3=9Fe 2, Gut Delling | 82229 Seefeld, Germ=
+any
+Amtsgericht M=C3=BCnchen, HRB 105018
+Gesch=C3=A4ftsf=C3=BChrer: Detlef Schneider, R=C3=BCdiger Stahl, Stefan Sch=
+neider
+http://www.tq-group.com/
+
 
