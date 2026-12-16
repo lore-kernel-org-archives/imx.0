@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429505;
-	b=4o4CDUyEWnDawWm/hwPDXZxwj7zQoUjiTO1XkbSFAhq60Ur40f7VW6XUhTLvBvVFNlDb
-	 JP/lLk9lx25BUo2BBQXbWwr4MFSsz3/dcc5q+ktE0RAVj22AgSgi6XSiKx7+XFg1kQXGc
-	 pVq+oSEkZPpIsOACzE00qc4eaqppuDXLvSsyZLzbaF+IuEa7b7PwAVC/SoSrsknchMNiR
-	 Vq7AqaIhNTFPdW5fRjmUwM4ZDz5FLun2dgAIZYdeL2MAYAdyZlKxytnlRaAzWT84bjBPX
-	 QryeZ5P/KGeyHr2+CivpKNxzegeipUQGmlWOmnuoiCgpGEmu0NF2SsTT50rMGh6sADw==
+	t=1797429610;
+	b=pr1zMq72ImqbRitYVx6414OjFqOw0ebySe1FJBewSwNQFQe6D1y0CFFQ0CuBF11zGfLt
+	 uQwbKj6ii6/3rO3c8HBkK7UU30ptAbgwuhS0iHe/oq+v9oMwm4zwq+S2jW+g6otkBWQeY
+	 MT4xX+etXEUEwgmoZudno9ph8qWJwoCjW43Xcif7DbSCocTWSs+++xHEIhNOpnphVc+la
+	 m862XP/R6MlRf2guOq+dqn9f1chAVXgdCNmWMXQdfrPO2cfoHVTNjWhVtQ9yltXXNI9Zx
+	 zOTyLMbDczEZxHDAwl0ICbmky/C8jByCb8Px/9kMczcPzvcVeufLKRofBHVBzo2i0Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429505;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=73y+bAw5hHk3XhMHuWJ234qljucNZ7eWjhJ85AbMpss=;
-	b=Pd/WTArN3EkYR1oO+YU6pwoXBew/bCZMtadDebIAYEfbqdBj/7EhRl3Rmev8rqtbOjft
-	 DpewGGmL7orXHNrkjCNLRseIdvzmY4ELo/t6aOi83euYfrczTVcB0BU/LmFZPXIWroOTm
-	 /G9nIiy89g+usDfhHP9ZK284MhQXQwV6U7xMXH5xK9Krp8YXidwltsk3nzG3nv7pfIF/y
-	 9VPhb/PcZITs9QrjbjUvuASd7RI8PAiGUBzA6WGdHVe3fiG9JZIBrtzqkB+V50Hrnv+me
-	 k0Ol86SwmkTmXwOaZInhDsUURUlWc6p68B99qfu4XOieW09wkSvet5a87vxXMjvawgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429610;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=waqhONb1BJX/RXQy2xhrgxNnqpXis0dowYV6TJDVClc=;
+	b=XyG3wfo8M8UZqhPRvKKWoPfqjFv3LAoQ3YXlLhci0BY8ZyfKJso9OFddhczq4UfF4h1i
+	 qipb2VzVM8dBotlFOEKcUlyJOxuRh9R5VSIU/COyaIvtcbWbsJ+kIMlYCxa3E6QcRCNmj
+	 xtCX1TNqYSrclNrd8MikdK93wgs0wi4Tz/DjMyq0dUhcH++VeT0CvW94yL+ocDy1SjRMt
+	 Q4j2m4zykWWse2hVVh/KLBu01EB9N6TI2hGbOI4abxm01PQQxCsjUXX33uo8KxbWAU0Fs
+	 SIPOO8js98rNueFjhFsBN69MWY3hlEh+GLuFmyp0PUEqeC+7n9IWyavvj55yLYIvElQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Ig4L0Ync;
-	arc=none smtp.remote-ip=185.70.43.25
-Received: from mail-4325.protonmail.ch (mail-4325.protonmail.ch [185.70.43.25])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5RqyjXM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D6E9606A320
-	for <imx@lists.linux.dev>; Wed, 16 Dec 2026 13:58:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D6E9606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C235606A31D;
+	Wed, 16 Dec 2026 14:00:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Ig4L0Ync
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797429502; x=1797688702;
-	bh=73y+bAw5hHk3XhMHuWJ234qljucNZ7eWjhJ85AbMpss=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=Ig4L0YncpDjybDRxX4WcneiYWdYnA4I4vtj2ZXgvwW8lrguBg6DQlRQ4sJJSR0NXK
-	 xjyYKlmQhcIE1BgFxHhz3uEZe3Q/S9H+F0BHJK278ZyNN7l+vDAhCCb+kwfXSlZGwh
-	 kwaR+nWO83ULnT4Mz+KRlDD/5aBcXfGr/9B3VVlMefID0Tcx3HLbWEbzgT0uHmwW7J
-	 JM5xBMSf+y2eOCSLoL5UHRn3wegaPWGisXBpRMu/AAXYdo90dlifDeIi++CM/LcFHv
-	 L7owb7m1a9PHXnT2/83dgN9esrdvqWWbqQjj3q+M6y4QcBy0YlJASIlPD1EU0R4KuS
-	 NzGGVZuqBvd4w==
-Date: Wed, 16 Dec 2026 13:58:19 +0000
-To: Shengjiu Wang <shengjiu.wang@gmail.com>
-From: Minwoo Choi <binast.c@proton.me>
-Cc: Xiubo Li <Xiubo.Lee@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, Nicolin Chen <nicoleotsuka@gmail.com>, Pengutronix Kernel Team <kernel@pengutronix.de>, "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>, "linuxppc-dev@lists.ozlabs.org" <linuxppc-dev@lists.ozlabs.org>, "imx@lists.linux.dev" <imx@lists.linux.dev>, "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>
-Subject: [PATCH] ASoC: fsl: imx-rpmsg: Release codec OF node after card teardown
-Message-ID: <BBvyHAMYgveeNEeXY7pj48ExWZevWszFG9UeTmTUGTdlrjEb7yrBaHBAWVerxhh0bzgY_8vkLRp2Csic5M8i37od6DOYy-1rVImzzMdcLoA=@proton.me>
-Feedback-ID: 240701770:user:proton
-X-Pm-Message-ID: b02f945fc3343ab3564fa3a794f7acaca3a5c68a
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5RqyjXM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B4C31F00936;
+	Wed, 16 Dec 2026 14:00:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797429609;
+	bh=waqhONb1BJX/RXQy2xhrgxNnqpXis0dowYV6TJDVClc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=P5RqyjXMSEMkoKuI/Ni/8IGLID9rnlocTmfeKdijzeKv1HULgHljxb33lKX9oeJDo
+	 z46JVqGg0s3WffExm6DHts0l/VUTVUCchOswwomrp2I8CNo5KenZOmgtIoqQAHgh/8
+	 dfHtqSGc+QH/8NJRDh2qo7UyPXavtZ5VXAM1iAD22MbQ57LjrE8pN81MGl3BlIWS3L
+	 raqZ1RSzOezNeSDOORXak/RQ8Y+U9mXCJ0zXqGZ5XODw5EYoVK08poe3puHQBKYs91
+	 8K2TRj8FRXTPeaDJ4EmxyedEnAUOlw4j3B/uZ2epPyAcbqaNRd/w9GywIn/fiTevsi
+	 iezAyjegemB9A==
+Message-ID: <sashiko-outbox-273136@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] pwm: imx27: Disable clocks if PWM registration fails
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Minwoo Choi" <binast.c@proton.me>
+Cc: =?utf-8?b?bGludXgtcHdtQHZnZXIua2VybmVsLm9yZw==?= <linux-pwm@vger.kernel.org>,
+ =?utf-8?b?aW14QGxpc3RzLmxpbnV4LmRldg==?= <imx@lists.linux.dev>, Frank.Li@kernel.org
+In-Reply-To: <N7vSC00efTO42cuCOxhJ8Org8kP55zLJW0d3uupwBeBp_mVIJ5Ag_geHxvUwcqnfEcyah_35h0j4REwR_0JbN_3bkAdInKmNwVN5g2zY98k=@proton.me>
+References: <N7vSC00efTO42cuCOxhJ8Org8kP55zLJW0d3uupwBeBp_mVIJ5Ag_geHxvUwcqnfEcyah_35h0j4REwR_0JbN_3bkAdInKmNwVN5g2zY98k=@proton.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -61,62 +60,72 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Wed, 16 Dec 2026 14:00:09 +0000
 
-The RPMsg machine driver retains a referenced codec node after phandle
-parsing. A deferred codec lookup and normal card removal both leave that
-reference behind.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] pwm: imx27: stale pwmcr check on probe failure causes clock
+  imbalance
+--
 
-Register a managed node put before card registration. The node remains
-available to the DAI link until the card is torn down. A QEMU KUnit test
-checks the deferred lookup path.
+commit 579f21c34824c0504c797cdb31a6f36b8db3d901
+Author: Minwoo Choi <binast.c@proton.me>
 
-OpenAI Codex assisted with source analysis, code and commit-message
-drafting, and KUnit test preparation. KUnit was run in QEMU.
+pwm: imx27: Disable clocks if PWM registration fails
 
-Fixes: 39f8405c3e50 ("ASoC: imx-rpmsg: Add machine driver for audio base on=
- rpmsg")
+This commit checks the return value of devm_pwmchip_add() in
+pwm_imx27_probe() and disables and unprepares the clocks on failure when
+the PWM enable bit was set at probe time.
 
-Signed-off-by: Minwoo Choi <binast.c@proton.me>
----
- sound/soc/fsl/imx-rpmsg.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+> diff --git a/drivers/pwm/pwm-imx27.c b/drivers/pwm/pwm-imx27.c
+> index 7c1ad15008d28..9364f03188ee4 100644
+> --- a/drivers/pwm/pwm-imx27.c
+> +++ b/drivers/pwm/pwm-imx27.c
+> @@ -421,7 +421,11 @@ static int pwm_imx27_probe(struct platform_device *p=
+dev)
+>  	if (!(pwmcr & MX3_PWMCR_EN))
+>  		clk_bulk_disable_unprepare(imx->clks_cnt, imx->clks);
+> =20
+> -	return devm_pwmchip_add(&pdev->dev, chip);
+> +	ret =3D devm_pwmchip_add(&pdev->dev, chip);
+> +	if (ret && (pwmcr & MX3_PWMCR_EN))
+> +		clk_bulk_disable_unprepare(imx->clks_cnt, imx->clks);
 
-diff --git a/sound/soc/fsl/imx-rpmsg.c b/sound/soc/fsl/imx-rpmsg.c
-index f6a2633bb812d26b705db4a4a233350044fd4f5d..bab0417ed447aaeff06e28d1786=
-86b144ae8b7ce 100644
---- a/sound/soc/fsl/imx-rpmsg.c
-+++ b/sound/soc/fsl/imx-rpmsg.c
-@@ -23,6 +23,11 @@ struct imx_rpmsg {
- =09struct simple_util_jack hp_jack;
- };
-=20
-+static void imx_rpmsg_put_codec_node(void *data)
-+{
-+=09of_node_put(data);
-+}
-+
- static struct dev_pm_ops lpa_pm;
-=20
- static const struct snd_soc_dapm_widget imx_rpmsg_dapm_widgets[] =3D {
-@@ -210,6 +215,12 @@ static int imx_rpmsg_probe(struct platform_device *pde=
-v)
- =09} else {
- =09=09struct clk *clk;
-=20
-+=09=09/* Keep the node until the card using the codec is unregistered. */
-+=09=09ret =3D devm_add_action_or_reset(&pdev->dev,
-+=09=09=09=09=09       imx_rpmsg_put_codec_node, args.np);
-+=09=09if (ret)
-+=09=09=09goto fail;
-+
- =09=09ret =3D snd_soc_get_dlc(&args, data->dai.codecs);
- =09=09if (ret) {
- =09=09=09dev_err(&pdev->dev, "Unable to get codec_dai_name\n");
+[Severity: Medium]
+Can testing the stale pwmcr value here underflow the clock reference counts
+when devm_pwmchip_add() fails?
 
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+__devm_pwmchip_add() publishes the chip via __pwmchip_add() before calling
+devm_add_action_or_reset(), which allocates a devres entry with GFP_KERNEL.
+During that window, a concurrent consumer (such as sysfs or a deferred DT
+consumer) can request the PWM and disable it in pwm_imx27_apply():
+
+CPU0                                    CPU1
+pwm_imx27_probe()
+  pwmcr =3D readl(...)  /* EN set */
+  devm_pwmchip_add()
+    __pwmchip_add()  /* chip live */
+                                        pwm_apply_might_sleep()
+                                          pwm_imx27_apply()
+                                            clk_bulk_disable_unprepare()
+    devm_add_action_or_reset()
+      __devm_add_action()  /* -ENOMEM */
+      pwmchip_remove()
+  if (ret && (pwmcr & MX3_PWMCR_EN))
+    clk_bulk_disable_unprepare()  <-- underflows clock counts
+
+The second clk_bulk_disable_unprepare() underflows the prepare and enable
+counts, triggering clk core warnings and potentially gating shared clocks.
+
+Conversely, if MX3_PWMCR_EN was initially clear and a consumer enables the
+PWM during that window, the stale check skips disabling the clocks and
+leaks the clock references.
+
+Tracking the live clock-held state in struct pwm_imx27_chip (updated in
+probe and pwm_imx27_apply()) and checking it on error would avoid relying
+on the pre-registration pwmcr snapshot.
+
 --=20
-2.54.0 (Apple Git-157)
-
-
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/N7vSC00efTO42cuCOxh=
+J8Org8kP55zLJW0d3uupwBeBp_mVIJ5Ag_geHxvUwcqnfEcyah_35h0j4REwR_0JbN_3bkAdInK=
+mNwVN5g2zY98k=3D@proton.me?part=3D1
