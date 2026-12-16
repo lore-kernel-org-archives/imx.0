@@ -1,57 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409944;
-	b=t4ABfFyHV8+wUTLCpb1kKyP0KNDkm5qptV/YP1rRIF8sveHzAfB7Aj4++F2mCZAYGH8W
-	 nxNt4XaEf0eKOO601ytvekLZL2AxzGu0zKf9DLQCiXsdF3n6DM5tsS9/w9vFQgNA9Jnv+
-	 QTKYU9ZmJ9kOo01gmlG1mMhEVKP/bN2DG4TvQwi8dKEI8U6RzDzdLaDBjirArxqs75+3O
-	 T/dZyjt4GpAp5SuzI1VkIcrFPNvFUoAllQc9lGuXcrLjVvpXVyDqpfJoCw8AR6jJ/rSyd
-	 L5Oe6Z+AdvDWOx79r4f9ydZ643TjooI7jkB+TEXNutreZU+Grgr65kff/g0ReA8wWXw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409944;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=pB6B9x1AbX1a3UGykO0AGQrb42nFGRJUbreHwDWTYJs=;
-	b=JcKzcW8a4giER6Zf1dg4RDU7UfuDXUzvRV4mFh708DKk06cUjl2Lo0iU6Us6n6vaHen9
-	 RLByz8ooCfmASPCy+xVDEd29JS4fqxSmYVTBcymMT9HGFR8/qw0LO8+gw3dim345TZGsa
-	 hgJGC5Vhq8TBsciFgUgzZaqiMyJ07ctf1nMNe7zo2l5vD0RlreT2iFNCAJcBauOAEm9lx
-	 EwuWYVVNzEKUL2os2IMEK2DlUUVBxYXyPCN0qGYV3LhGBakxCdnvhbFTWL6JB7TY3bE7X
-	 tH1kiuPa/xQsN2lpIuq3v/jLRZgVU6yG2hv/Pq0QR6dgsWF0+z3azkALR4AvHO2PfKA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LE8wiQwu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797409976;
+	b=ct3LWTE7UmyJ78QalIvPduBvWz8vc8N65FmKXWYMBWbolKjrDHcg3W6AMo7VRqGMLlRY
+	 VKqpn2aKPKOpu+cJinxY8Yv8SiL5F5WjlgqH3xC+9C5pXLNU+UR6EPIu3kBhw6AXBiKrE
+	 uCInqd8WmtNzpdtKQLIVCO6YHsBLWc0J8QLizFIOO4eZyeqx0vv70DyhsHS3EZRUuxXyX
+	 6sJ9Zf+hGRVXxHAVsWUM6dacS6KDbJoFhkv9dLHvEYNgczQ65nL3ZmDDXa42iJLAVzdI3
+	 QEqsEQj/tuVAI73pbkh36a3u5UE2KTgpzBZhyWdfXIuJpRHJRINL7CS7C1tBwdA0wBQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409976;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=Y4YFscqmvdjOYspIbT45eatAVBXEbOavO37rHsKDKf0=;
+	b=OVKUqylRJsj+qLCWLqpzRrLgoG2kuKkVQRcPUVGkFwLblqqw0z4DYRw6wYm9Ezot9MQ/
+	 fKWPgLsW7buBkNObtKfua5O3oHWhskurt9N5RiRb8HUhE9BAJGRn2yD1jj54zKSFVgVBa
+	 zHzAP0+fvtYwCkix4aTZF3k0Wv66lKVXxNXPiQV2iC2F3cUoXtuiO2nZGk3ecJHAexg6g
+	 AVBRlX1cyAVx3m90T+Gqwx/x+wrA2R+2oX3KwSpWoAfoy2PB4QORKuOmYGei2qzfRkZz1
+	 qNID/ROVv7/wscsz2QwnX4tdBvgGNjWIoRYcuyKpH3/FKSemkpSglopaKPh7dYbYjlQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mechasystems.com;
+	spf=pass smtp.mailfrom=mechasystems.com;
+	dkim=pass header.d=mechasystems.com header.i=@mechasystems.com header.a=rsa-sha256 header.s=google header.b=Ba7qxlIm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0915606A31F;
-	Wed, 16 Dec 2026 08:32:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89FD2606A31F
+	for <imx@lists.linux.dev>; Wed, 16 Dec 2026 08:32:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89FD2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mechasystems.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mechasystems.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LE8wiQwu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CF801F00936;
-	Wed, 16 Dec 2026 08:32:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797409943;
-	bh=pB6B9x1AbX1a3UGykO0AGQrb42nFGRJUbreHwDWTYJs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LE8wiQwu6VCC2c2185PoPLs5isBv1XNdu9A4dq33KZnsIfDL5qIwMIjDz5b3NoirM
-	 xjhmVzMGjyv+qoeGnFUzQ2ivH3T/vt9Gwz8txPc8PWDA/x1FyRPYtJZ+IDsx77CMH0
-	 iJs6QscQFkjqlc7jDAi7rXTXeeL94zDCQx/WAmNz0JIjMVm+7VyRfX1zb8ShVSpgs0
-	 pjpuO+s1lUv2TYYqwG+jrOFCCKq7dzqdFBOCaka9BYz69mjbClU1UqAB0wBbETTx5H
-	 tfPM8hxdV4/RWrO53LR69YMwfbf4ch6wEyj8fg8d1vNcr/96dZ6/Rk+gcbZ9CF8/+h
-	 8F6mfS+pGI5Mw==
-Message-ID: <sashiko-outbox-272517@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v17 7/9] serial: 8250: retire canceled RX DMA before
- reusing the receive buffer
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Hilliard" <james.hilliard1@gmail.com>
-Cc: linux-serial@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261215-submit-serial-8250-dma-cancel-v1-v17-7-24b663105f8d@gmail.com>
-References: <20261215-submit-serial-8250-dma-cancel-v1-v17-0-24b663105f8d@gmail.com>
- <20261215-submit-serial-8250-dma-cancel-v1-v17-7-24b663105f8d@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=mechasystems.com header.i=@mechasystems.com header.a=rsa-sha256 header.s=google header.b=Ba7qxlIm
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so2384412c88.1
+        for <imx@lists.linux.dev>; Wed, 16 Dec 2026 00:32:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797409975; cv=none;
+        d=google.com; s=arc-20260327;
+        b=FgVjtwgsrqOvsyyGujzVwgWulCFZXY90ZJZyWnElYmLp1KLPwPqHXMDPVOu9luzWck
+         ZQOpHu0VPEahoRKRi/WYIV9rzmZbR1jwG3HWgzpA4coddL0W4ifyBl8hRrQ9fnvfWzhJ
+         Kb9QXPtwD8v5Z92KFwl3/U8lm1FeASiz44o/oWysj7MbpILJwRJCoS3Y42iXewkPhvxg
+         rCDzrR8dsgfibCQB+D4Q3eKwHvRKs9r4oOmDT7pp5oYdz4SXEC9lyQUyq1vndvono7mB
+         3zxLRnSXjXgSciYqZVF3sAp63FXMEyrzR6mbpoUmdXta88AAHHLb0jdMG/ktvkZmbSE/
+         b7OA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Y4YFscqmvdjOYspIbT45eatAVBXEbOavO37rHsKDKf0=;
+        fh=JdKItWyu7cM5kS3zJwYnEgtru+54K3gAhxa3KTSl9jI=;
+        b=Btt9wWW5e7PxlsWMQqT9c+bePtOFLF+mFluJTUvlNzAd5VzvxfHrV68GomFtOAAcC9
+         Bnb2+Ih1CzDE4FV+wd6mzTZMujm7Z7K425yP1/gKZb3TnFs+3tnV9x6HBU8wHXfQqt8L
+         0WXw/HtfNvHaXDE/t/4gR8fyyLsp3n7+nTpIHu6PgKM6dWKas68w6mnsehwp29KwGEvF
+         6DVhdH9HXk4k0wm8tcLBM7DcJ/+X/DZwa8LxmfHHdvJ+IhixfAEy6aJN2pEJOXqOQQ4a
+         nes9Wy+e8n+cg5g76iWl4W2sxuUFOH2hyJNm0iHISEXJynHk0nTDUidvdgaH5FjqBw97
+         Cg0A==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=mechasystems.com; s=google; t=1797409975; x=1798014775; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Y4YFscqmvdjOYspIbT45eatAVBXEbOavO37rHsKDKf0=;
+        b=Ba7qxlImxXl1eO1EhCpbvoUhquqaWeYQtMqBMzp6dJaf3A8sLSkToE7Fvm97JMQm3/
+         eXhRABzkNtSVCUl3Rmp3YyiTAkqjlCWMe9CiNW5AsF9jg6zNccNtmiDn1jbMDGe5Rajy
+         6fARg/NeC0EkoL9egZUz5F1XUV/JS/SDWPcDcP8nv/fBYrD2yi+zAqg/u/OChBGxkNcD
+         JCoUYI0keNYOkABPGaDhnMY45dT4Zu9qcRkh0N48O4TBKHbIGdSNxBR8mNxtuNaw2EQ4
+         GUdn1IoPS9XG3IVUXWRgan62q8vdhTBXXfCX5eq0FIA651G+MVA01mtHE9QjuvliRkNJ
+         FZdg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797409975; x=1798014775;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Y4YFscqmvdjOYspIbT45eatAVBXEbOavO37rHsKDKf0=;
+        b=FdVuj4yIdp1d2r7GUTVEMFtA4o/3qg3WCg+4c4q8Z9UzLbLBprBADzJbWdwXRCOUMn
+         fBIqe7Eku294VBs0axRkIiY1rktxZyAp9yOhu60Rf4t2oq8aY8x2qQ4KPcCiqeVnaXbq
+         5IJ5K4jNdfcCFVgY6oqwGmnd0a7od50WTYfMvOQW9jKJD5nbtD6HUAN5v3m6ulnWmCbk
+         Og/hbvtice22DFDNu/DkvITPczpvOr0dVSlDc5mUJSRYYCmVoEMYBlHKjJ8IIqSl4OJe
+         xBXQ52mWJUa3o9YwO5+oUrW0brONOEA8is/XdKIzLj+c4nO2RL0LTugllzXafCmxAKd9
+         44HA==
+X-Forwarded-Encrypted: i=1; AL+hErFFyslDVmfa6OuESbuGgeqQxfhdf5RYVKv+A9/JErpystkIyLQt6l5jy/pGmh/cI57cdTw=@lists.linux.dev
+X-Gm-Message-State: AB4q+uErERUU36yioFM8oS0en2hpfvPdka857YuZyeL4BAQ9gx6Nv+r1
+	0MBGA9klsA6oLED03pMT5ueoCyjbM6qKwyOsxZG4bRB6ZKqbnPMcJSshGDGB54aQq92RQE2XShg
+	529U4SXIMy2OYwPpsAl1bpxCNf/+FXZlDuEHZBrGjNQ==
+X-Gm-Gg: AZFdTZc0a2M3mwJI3dIny/YiVcBslm/K6pwYbhQADKlkrPgWPrs3VHKIpvb8s7g8Ohk
+	OiLMqcLGcGnrmmY9DVOQBZjeq/DNKaGn/1KXUD903fxbQC5qN05oa1j+0pc8jPzJYejDuTiWA2p
+	ZCZ6BpMVBumoF1y8fDH2qg3GAVX6WWOW2gJI61bPkEnrpn3JxZXZgZwZ6MtTAEaqkwPy7zOHT45
+	fKd+2OcQ/rHBmA9htn5dXUY/hH+9dqzS6npGtq0hfr24Yuki0KXJwtdIG5daqMZowIJlGIXfpkU
+	JMZmp0wwUeHP6aupKX3v8Z73Ul1xuMPbXjoVXLJqQTNrKR2elD7k4hUCfcnsUU1Qi6Ev6fueLSR
+	HoR9qlZSUI2TSlK1jJi93sDA/0XYawHAufSt94oKZDA37nWHtoWXo06AwGw==
+X-Received: by 2002:a05:701a:cc19:10b0:1b5:e38d:302b with SMTP id
+ a92af1059eb24-1b8edfeb2e8mr1414923c88.27.1797409974557; Wed, 16 Dec 2026
+ 00:32:54 -0800 (PST)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -61,361 +103,88 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 08:32:22 +0000
+References: <CAAPs2HRD0tdyT8sz2phFUQhkSPQ_nx7+GSA=OimAqV4kxcyoeg@mail.gmail.com>
+ <clr2geghoxwnvf3gwzmrhipfoyeaeivkxlzjbmp54v3i3mugpu@cxxack5ijdin>
+In-Reply-To: <clr2geghoxwnvf3gwzmrhipfoyeaeivkxlzjbmp54v3i3mugpu@cxxack5ijdin>
+From: Advait Dhamorikar <advaitd@mechasystems.com>
+Date: Wed, 16 Dec 2026 14:02:43 +0530
+X-Gm-Features: Aa3M54oQ2iR1a0ka0_3ZSmX3XWOGYJmlJHH0LWkL271-3njKnsS8nJzTLo3BLqc
+Message-ID: <CAAPs2HT39TyaLJZ=iYCc8V8Zz0dabao0VejdhdyPBmj22hBJ9w@mail.gmail.com>
+Subject: Re: usb: dwc3: imx8mp: avoiding xHCI reinit on resume without USB wakeup
+To: Xu Yang <xu.yang_2@oss.nxp.com>
+Cc: linux-usb@vger.kernel.org, linux-pm@vger.kernel.org, imx@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Thinh Nguyen <Thinh.Nguyen@synopsys.com>, 
+	Ulf Hansson <ulfh@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Xu Yang <xu.yang_2@nxp.com>, jun.li@nxp.com
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [High] serial: 8250: RLSI FIFOE soft lockup in
-  serial8250_handle_irq_locked()
-- [Medium] serial: 8250: serial8250_out_IER() leaves
-  AMBARELLA_UART_IER_ETOI unmasked
-- [Medium] serial: 8250: normal RX DMA flush queues system_long_wq and
-  demotes to PIO
-- [Medium] serial: 8250_dw: silent baud-rate and LCR drop during RX DMA
-  recovery
-- [Medium] serial: 8250_dw: RZN1_UART_RDMACR left enabled on PIO
-  fallback and flush
-- [Medium] serial: 8250: broken FIFO reset guard in
-  serial8250_em485_stop_tx()
-- [Medium] serial: 8250: rx_flush_work on non-freezable wq runs across
-  system suspend
-- [Low] serial: 8250: redundant port lock cycle in
-  serial8250_rx_dma_flush_work()
---
+Hi Xu,
 
-commit a01ef5ef2c244274e5a28112fe3edfef41f45395
-Author: James Hilliard <james.hilliard1@gmail.com>
+> Could you explain why the resume time matters for you? Just want to understand
+> more usecases.
 
-serial: 8250: retire canceled RX DMA before reusing the receive buffer
+The device Mecha Comet is a consumer device, so ideally we want near
+instant wake from
+deep sleep (think mobile phones), the USB reinit holds back the wakeup
+sequence and causes
+significant delay.
 
-This commit defers reuse of the 8250 RX DMA receive buffer until a
-worker on system_long_wq has drained canceled callbacks or completed
-synchronous channel termination after pause or DMA errors.  It also
-masks RX interrupts during recovery via serial8250_out_IER() and
-updates shutdown, DesignWare, and RS-485 paths to coordinate with the
-new RX DMA state flags.
+I timed some runs and you can observe the delay (in milli-seconds)
+run  thaw_ms  xhci_ms  usb1_ms  usb2_ms  hub1-1_ms  hub2-1_ms  ss_fail
+1       3226           0.7      136.6         204.9         450.0
+   2864.2            1
+2       3224           0.8      137.0         205.0         451.0
+   2867.0            1
+3       3225           0.8      137.1         204.6         452.2
+   2865.0            1
 
-Link: https://lore.kernel.org/r/20261109162135.906262-1-rrangel@chromium.or=
-g/
+```
+[   80.208663] xhci-hcd xhci-hcd.1.auto: xHC error in resume, USBSTS
+0x401, Reinit
+[   80.208680] usb usb1: root hub lost power or was reset
+[   80.208684] usb usb2: root hub lost power or was reset
+[   80.483189] usb 1-1: reset high-speed USB device number 2 using xhci-hcd
+[   83.015586] usb 2-1: reset SuperSpeed USB device number 2 using xhci-hcd
+[   83.134731] usb 2-1: reset SuperSpeed USB device number 2 using xhci-hcd
+[   83.406141] OOM killer enabled.
+[   83.406148] Restarting tasks: Starting
+[   83.407259] Restarting tasks: Done
+[   83.407336] random: crng reseeded on system resumption
+[   83.407520] usb 2-1: USB disconnect, device number 2
+[   83.407774] nxpwifi_sdio mmc0:0001:1: bgscan already stopped!
+[   83.435375] PM: suspend exit
+```
 
-> diff --git a/drivers/tty/serial/8250/8250.h b/drivers/tty/serial/8250/825=
-0.h
-> index 56b139bd43c55..47c5fd704af44 100644
-> --- a/drivers/tty/serial/8250/8250.h
-> +++ b/drivers/tty/serial/8250/8250.h
+> I'm afraid it's not acceptable, especially for power-sensitive user.
 
-[ ... ]
+I understand your concern, that's why I propose setting it as an
+optional `keep-power-in-suspend`
+flag, similar to how mmc subsystem handles it. If the flag is set in
+the dt, the user can bypass
+suspend for dwc3 core and PHY, otherwise things work normally as they
+are currently.
 
-> @@ -148,6 +158,30 @@ static inline void serial_out(struct uart_8250_port =
-*up, int offset, int value)
->  	up->port.serial_out(&up->port, offset, value);
->  }
-> =20
-> +static inline bool serial8250_rx_dma_running(struct uart_8250_port *up)
-> +{
-> +	return up->dma && up->dma->rx_running;
-> +}
-> +
-> +static inline bool serial8250_rx_dma_recovering(struct uart_8250_port *u=
-p)
-> +{
-> +	return up->dma &&
-> +	       (up->dma->rx_pause_pending ||
-> +		((up->dma->rx_err || up->dma->rx_running) && up->dma->rx_terminating));
-> +}
-> +
-> +/* Keep the desired enables in up->ier while RX DMA recovery masks hardw=
-are. */
-> +static inline void serial8250_out_IER(struct uart_8250_port *up, u8 ier)
-> +{
-> +	lockdep_assert_held_once(&up->port.lock);
-> +
-> +	if (up->dma && up->dma->shutting_down)
-> +		ier =3D 0;
-> +	else if (serial8250_rx_dma_recovering(up))
-> +		ier &=3D ~(UART_IER_RDI | UART_IER_RLSI | UART_IER_RTOIE);
-> +	serial_out(up, UART_IER, ier);
-> +}
+You can have a look at my commit based on 7.3 here:
+https://github.com/mecha-org/linux/commit/a59c1f748b1c4d0fc23931129eaffdbc45671b49
 
-[Severity: Medium]
-Does serial8250_out_IER() leave AMBARELLA_UART_IER_ETOI (BIT(5)) unmasked
-during RX DMA recovery?
+> I just post a patchset for SS port resume time issue:
+> https://lore.kernel.org/linux-usb/20261215111009.3748103-1-xu.yang_2@oss.nxp.com/T/#m4f60a6e2c8c002bd2ccb5440c5678b61f011e698
+>
+> Can you try if it works for you?
 
-On Ambarella CV75 UARTs, dw8250_ier_mask_startup() sets
-AMBARELLA_UART_IER_ETOI in up->ier for RX timeout interrupts.  While
-rx_flush_work sleeps retrying pause or termination,
-serial8250_handle_irq_locked() sets skip_rx =3D true without draining the
-FIFO, so leaving ETOI enabled can cause a continuous RX timeout interrupt
-storm for up to a second (or indefinitely if termination fails) and starve
-rx_flush_work.
+Yes, it fixes the SuperSpeed problem here. With your v2 series on top
+of usb-testing, the SuperSpeed port is reset once right after the USB2
+one and it never disconnects:
 
-[ ... ]
+```
+[  252.719582] usb usb1: root hub lost power or was reset
+[  252.719595] usb usb2: root hub lost power or was reset
+[  252.998286] usb 1-1: reset high-speed USB device number 3 using xhci-hcd
+[  253.258639] usb 2-1: reset SuperSpeed USB device number 3 using xhci-hcd
+```
+So kernel resume goes from ~3.2 s to ~0.8 s on my board. I'll reply
+with a Tested-by on the series thread.
 
-> diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250=
-/8250_dma.c
-> index 18c7f53eba655..d53ee4d525d45 100644
-> --- a/drivers/tty/serial/8250/8250_dma.c
-> +++ b/drivers/tty/serial/8250/8250_dma.c
-
-[ ... ]
-
-> +static bool serial8250_rx_dma_retry_flush(struct uart_8250_port *p, ktim=
-e_t start,
-> +					int *timeout_error)
-> +{
-> +	struct uart_8250_dma *dma =3D p->dma;
-> +	int ret;
-> +
-> +	guard(uart_port_lock_irqsave)(&p->port);
-> +
-> +	*timeout_error =3D 0;
-> +	/* Shutdown cancels this work and drains both DMA channels. */
-> +	if (dma->shutting_down)
-> +		return false;
-> +	/* Serialize reset with completion and shutdown notifications. */
-> +	WRITE_ONCE(dma->rx_pause_wakeup, false);
-> +	if (!dma->rx_pause_pending || dma->rx_terminating)
-> +		return false;
-> +
-> +	ret =3D serial8250_rx_dma_try_flush(p);
-> +	if (!dma->rx_pause_pending || dma->rx_terminating)
-> +		return false;
-> +	if (ktime_ms_delta(ktime_get(), start) < 1 * MSEC_PER_SEC)
-> +		return true;
-> +
-> +	dma->rx_terminating =3D true;
-> +	*timeout_error =3D ret;
-> +	return false;
-> +}
-> +
-> +static void serial8250_rx_dma_flush_work(struct work_struct *work)
-> +{
-> +	struct uart_8250_dma *dma =3D container_of(work, struct uart_8250_dma, =
-rx_flush_work);
-> +	struct uart_8250_port *p =3D dma->port;
-> +	unsigned int delay_us =3D 1 * USEC_PER_MSEC;
-> +	ktime_t start =3D ktime_get();
-> +	bool recover, restore_rx, fallback;
-> +	int timeout_error;
-> +
-> +	guard(serial8250_rpm)(p);
-> +
-> +	while (serial8250_rx_dma_retry_flush(p, start, &timeout_error)) {
-> +		/* Notifications also cover completion or shutdown before sleeping. */
-> +		wait_event_hrtimeout(dma->rx_pause_wait, READ_ONCE(dma->rx_pause_wakeu=
-p),
-> +				     ns_to_ktime(delay_us * NSEC_PER_USEC));
-> +		delay_us =3D min(delay_us * 2, 1 * USEC_PER_SEC);
-> +	}
-> +
-> +	scoped_guard(uart_port_lock_irqsave, &p->port) {
-> +		if (dma->shutting_down)
-> +			return;
-> +		recover =3D dma->rx_err || (dma->rx_running && dma->rx_terminating);
-> +		fallback =3D dma->rx_err;
-> +	}
-
-[Severity: Low]
-Can serial8250_rx_dma_flush_work() avoid the redundant back-to-back port
-lock cycle on normal flushes?
-
-On every clean RX timeout flush, serial8250_rx_dma_retry_flush() acquires
-and releases p->port.lock only to see rx_terminating is true and return
-false, and serial8250_rx_dma_flush_work() immediately re-acquires
-p->port.lock to snapshot recover and fallback.  Folding the initial check
-and snapshot into one critical section avoids that extra lock cycle against
-concurrent PIO interrupts.
-
-Holding guard(serial8250_rpm)(p) across the entire worker also keeps
-runtime PM active across dmaengine_synchronize() and the retry sleeps,
-unlike serial8250_tx_dma_flush_work() which acquires it only when register
-access is needed.
-
-[ ... ]
-
-> @@ -246,16 +425,26 @@ int serial8250_rx_dma(struct uart_8250_port *p)
->  	return 0;
->  }
-> =20
-> -void serial8250_rx_dma_flush(struct uart_8250_port *p)
-> +int serial8250_rx_dma_flush(struct uart_8250_port *p)
->  {
->  	struct uart_8250_dma *dma =3D p->dma;
-> +	int ret;
-> =20
-> -	if (!dma || !dma->rxchan || !dma->rx_running)
-> -		return;
-> +	lockdep_assert_held_once(&p->port.lock);
-> =20
-> -	dmaengine_pause(dma->rxchan);
-> -	__dma_rx_complete(p, true);
-> -	dmaengine_terminate_async(dma->rxchan);
-> +	if (!serial8250_rx_dma_running(p))
-> +		return 0;
-> +	/* A late interrupt must not hand a still-active receiver to PIO. */
-> +	if (dma->shutting_down)
-> +		return -ESHUTDOWN;
-> +	if (dma->rx_terminating)
-> +		return -EIO;
-> +	if (dma->rx_pause_pending)
-> +		return -EAGAIN;
-> +
-> +	ret =3D serial8250_rx_dma_try_flush(p);
-> +	queue_work(system_long_wq, &dma->rx_flush_work);
-> +	return ret;
->  }
-
-[Severity: Medium]
-Will queueing every clean RX timeout flush onto system_long_wq demote
-high-baud packetized serial workloads to hardirq PIO?
-
-Because serial8250_rx_dma_try_flush() unconditionally sets
-dma->rx_terminating =3D true, any burst arriving while rx_flush_work waits =
-on
-normal-priority system_long_wq fails serial8250_rx_dma() with -EIO and
-falls back to PIO, increasing IRQ rate and FIFO overrun risk when packets
-are smaller than dma->rx_size.  On DMA providers without a
-device_synchronize callback (such as dw_dma, sun6i-dma, and pl330),
-dmaengine_synchronize() is a no-op, so clean flushes pay this workqueue
-round-trip and PIO demotion with no synchronization benefit.
-
-[Severity: Medium]
-Can rx_flush_work execute against suspended DMA hardware across system
-suspend because system_long_wq is not freezable?
-
-On wakeup-enabled serial ports, uart_suspend_port() returns early without
-calling ops->shutdown() or cancel_work_sync(&dma->rx_flush_work) (and glue
-drivers such as 8250_lpss, 8250_mid, and 8250_lpc18xx do not call
-serial8250_suspend_port() at all).  If rx_flush_work is queued or sleeping
-in wait_event_hrtimeout() when the DMA controller suspends and gates its
-clocks (for example in dw_suspend_late()), it can still invoke
-dmaengine_*() and UART IER writes on suspended hardware.
-
-[ ... ]
-
-> diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/=
-8250_dw.c
-> index 76fdb1d9272f8..8fd8c65f98f9c 100644
-> --- a/drivers/tty/serial/8250/8250_dw.c
-> +++ b/drivers/tty/serial/8250/8250_dw.c
-> @@ -117,6 +117,10 @@ static int dw8250_pause_dma(struct uart_8250_dma *dm=
-a)
->  	if (!dma)
->  		return 0;
-> =20
-> +	/* The RX worker owns pause and termination until the FIFO is safe. */
-> +	if (dma->rx_running && (dma->rx_terminating || dma->rx_pause_pending))
-> +		return -EBUSY;
-> +
->  	/* A cancelled transfer may still write to THR until synchronized. */
->  	if (dma->tx_terminating && !dma->tx_paused_for_flush)
->  		return -EBUSY;
-
-[Severity: Medium]
-Can returning -EBUSY here cause dw8250_set_termios() to silently drop
-baud-rate and LCR updates during RX DMA recovery?
-
-When dw8250_pause_dma() returns -EBUSY during the rx_pause_pending or
-rx_terminating recovery window, dw8250_idle_enter() fails and
-dw8250_set_divisor() returns silently without writing DLL, DLH, or DLF
-(and dw8250_check_lcr() similarly abandons LCR writes).  Because
-dw8250_set_termios() has already updated d->clk and p->uartclk and
-serial8250_do_set_termios() still encodes the requested baud rate,
-userspace sees success while hardware stays at a mismatched clock/divisor
-rate with no deferred re-application after recovery finishes.
-
-[ ... ]
-
-> @@ -498,7 +506,9 @@ static int dw8250_handle_irq(struct uart_port *p)
->  	}
-> =20
->  	/* Manually stop the Rx DMA transfer when acting as flow controller */
-> -	if (quirks & DW_UART_QUIRK_IS_DMA_FC && up->dma && up->dma->rx_running =
-&& rx_timeout) {
-> +	if ((quirks & DW_UART_QUIRK_IS_DMA_FC) && rx_timeout &&
-> +	    serial8250_rx_dma_running(up) &&
-> +	    !up->dma->rx_terminating && !up->dma->rx_pause_pending) {
->  		status =3D serial_lsr_in(up);
-> =20
->  		if (status & (UART_LSR_DR | UART_LSR_BI)) {
-
-[Severity: Medium]
-On Renesas RZ/N1 (DW_UART_QUIRK_IS_DMA_FC), is RZN1_UART_RDMACR left
-enabled when RX DMA stops outside an RX timeout interrupt?
-
-dw8250_prepare_rx_dma() sets RZN1_UART_xDMACR_DMA_EN in RZN1_UART_RDMACR,
-and this block in dw8250_handle_irq() is the only place that clears it.
-When DMA_ERROR in dma_rx_complete() latches PIO fallback, or when
-serial8250_rx_dma_flush() runs on an RLSI/RDI interrupt or during
-serial8250_do_shutdown(), RZN1_UART_RDMACR is never cleared and remains
-enabled in hardware for the rest of the session.
-
-[ ... ]
-
-> diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/825=
-0/8250_port.c
-> index 8a6ebde2ca023..b26a722520af3 100644
-> --- a/drivers/tty/serial/8250/8250_port.c
-> +++ b/drivers/tty/serial/8250/8250_port.c
-
-[ ... ]
-
-> @@ -1318,7 +1318,9 @@ void serial8250_em485_stop_tx(struct uart_8250_port=
- *p, bool toggle_ier)
->  	 * Enable previously disabled RX interrupts.
->  	 */
->  	if (!(p->port.rs485.flags & SER_RS485_RX_DURING_TX)) {
-> -		serial8250_clear_and_reinit_fifos(p);
-> +		/* The console clears its own IER and never uses DMA. */
-> +		if (!toggle_ier || !serial8250_rx_dma_recovering(p))
-> +			serial8250_clear_and_reinit_fifos(p);
-
-[Severity: Medium]
-Should this FIFO reset check serial8250_rx_dma_running(p) instead of
-serial8250_rx_dma_recovering(p), and defer the clear when skipped?
-
-serial8250_em485_start_tx() calls serial8250_stop_rx(), which only masks
-RX interrupts and leaves an active RX DMA transfer running, so
-serial8250_rx_dma_recovering(p) is false and the FIFO can still be reset
-underneath active DMA.  Conversely, when recovery skips the reset here,
-serial8250_rx_dma_flush_work() unmasks RX interrupts without a deferred
-FIFO clear, leaving half-duplex RS-485 TX echo bytes to be delivered as
-spurious received data.
-
-[ ... ]
-
-> @@ -1857,15 +1858,22 @@ void serial8250_handle_irq_locked(struct uart_por=
-t *port, unsigned int iir)
-> =20
->  	lockdep_assert_held_once(&port->lock);
-> =20
-> +	if (up->dma && up->dma->shutting_down)
-> +		return;
-> +
->  	status =3D serial_lsr_in(up);
-> =20
->  	/*
->  	 * Recover from no-data-ready and FIFO error condition to avoid getting
->  	 * stuck in the ISR.
->  	 */
-> -	if (!(status & UART_LSR_DR) && (status & UART_LSR_FIFOE))
-> +	if (!(status & UART_LSR_DR) && (status & UART_LSR_FIFOE) &&
-> +	    !serial8250_rx_dma_running(up))
->  		serial8250_clear_and_reinit_fifos(up);
-
-[Severity: High]
-Does gating the FIFOE reset on !serial8250_rx_dma_running(up) reintroduce
-the RLSI soft lockup fixed by commit 0c6bf45e5a34 ("serial: 8250: fix
-possible ISR soft lockup")?
-
-During normal active RX DMA (rx_running =3D=3D 1), UART_IER_RLSI remains
-unmasked.  When !(status & UART_LSR_DR) && (status & UART_LSR_FIFOE)
-occurs, this skips serial8250_clear_and_reinit_fifos(up), and because
-neither UART_LSR_DR nor UART_LSR_BI is set, handle_rx_dma() is skipped as
-well.  Nothing clears UART_LSR_FIFOE, flushes RX DMA, or masks
-UART_IER_RLSI, so the level-triggered interrupt immediately re-fires in an
-infinite hardirq loop.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-submit-ser=
-ial-8250-dma-cancel-v1-v17-0-24b663105f8d@gmail.com?part=3D7
+Best regards,
+Advait
