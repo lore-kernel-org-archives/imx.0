@@ -1,118 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445490;
-	b=Oqtm9+jE/DDVtFRIY1CLls6Z4ubxwm1iSQuw2dS7JlBN0xwh035JRmbRL6Oxf1JIuWUR
-	 SWPuAlfY3kbrn+LiILH4CIcitz88MNxn5M1oZFMSlwyKkUj0OB7yhPjlTPn8NMVYyRXmd
-	 1djARkHqGRpevqgjNSOc4cVmSgsZ7h1I4dCaOVSInCnmMznc/T64wdsAqBm2R7bJt5IaJ
-	 ix0mauJ+OXaun36es22a8Pu0pxkKuOly9rmaS2QQUS8tQz2ev99BSOsz+5vn9SsYXOrhP
-	 qYXbM/SXhCRcWk6adOFgB0kdhotBJo5Md2Z1eUCiboxO9ZpCTQoI/CwA/KMEp1aIHEQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445490;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:In-Reply-To:User-Agent:X-Mimecast-Spam-Score:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding;
-	bh=j8soU0r5mVMVZ50hJ32rzyPpEJd6bzOJiKyO5sh9H+U=;
-	b=lGFvbApXm3YKn7KAmZ0q94H1V9nt1J6tQdaJnZdpi/5Ak3lrUAMvFM0iK7xMLeqYBjXM
-	 VujSyY5A9+/Huc8xHCI49eavwgNVf27iGcMiM1S5N+G/uk5uRFnPBIhuHqD/1THEWUdK2
-	 3qemdEfr7MunE3iYqeaBKBwdZGR2zGhu6+eTHzRS5vMOWtPNdo3K1VRUbX6Q93PQJq98E
-	 4zETTA3CtBq6Olg+QQuEd0JMctQrStUgTxGO+ckWFGlv7o0RGAkF0nUMsUTx6bAAtdC7W
-	 e6SYgQXswmHXUlFQ1hRLSL1ZunTPJrR8uh7MwP7MXtklLEdLLPhnczpJGHXqougwFFA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Lt3gyn0E;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.26
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797447280;
+	b=Aof3/mrR2mtmAsTc/ZozSez4nnFu5Q0J4UtcMMCC82dKZRGgMBNV6Ap7tdc5fo1n7FxR
+	 WaZw8FQWjuuHAxaOW+0wZQy1B8/qm6DY7U30/zuCwFcdXNifQo9D5P9aWo7trbBzx8u7y
+	 UAW5LJdaX0kqqEQlwA3goLoct2dcPBFdssRCvlNVe6VWYpRatyAA8jPfn6e9KmSsg0ccd
+	 FfqR3dLOqXvyVwAhCED8czqvZeovy7+w19+feEdq1e1oay4puD5b3QmSTkcCzAitVF4VC
+	 LVEjy4OcivcyRm8HJUmYBtodFbH4Vl2DM2KUcEqi5I0lKhHdWuICBPTUrj8Na9jdrkg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447280;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=1z/w9vUZTs4mRRCAMfwK5t8Vlk1Tkxl1qSlsgXiv+Cg=;
+	b=nyq4PTFoe8ZfokToB9rPDVkuM0I3GIBRi6YCh0md19eAPmpMraI5zbN+frB/INq3Ly+D
+	 I5BgS9A7s/OLwCWEu4373OHE1rAy41yNLWmbJ5jZZszk2r8/bzaZENbUhe9ArzUfqRQLC
+	 DK6qPLlwOcZ6aQ5ZNzwWoUUeHOMZTO2kAecWAgKnvJtwef05GBgbOBokweL7uKayL6isH
+	 9L9z2JzkfmXUTzGPsts+3BDzoYbAUpCIhX557JC3mtBNW5r/6ZnpdS5Wcizu/J+WyAxbJ
+	 VXXHoDRD/xppN1BWH2eR4RYKXeAzH2ry0mgUIw1oIlXjmeh+MIQQmePZJLijtwax+nA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=MGGSIN2O;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.26
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013026.outbound.protection.outlook.com [52.101.72.26])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0536F606A327
-	for <imx@lists.linux.dev>; Wed, 16 Dec 2026 18:24:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0536F606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2659606A320
+	for <imx@lists.linux.dev>; Wed, 16 Dec 2026 18:54:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2659606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Lt3gyn0E
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797445489;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=j8soU0r5mVMVZ50hJ32rzyPpEJd6bzOJiKyO5sh9H+U=;
-	b=Lt3gyn0ET8UlSCPPUnpgI1jjPvVhX4tFhsxQJ6j3oDNI9YhOAy87RBP3c9SpvyBHgtUlJX
-	o3EDWQVrMpsOY87WbgPdkhnMP85B9xaiG4QgFHWxY9MB+CHHf+IbLDIi/TABmWO/URLAmf
-	8/IRf25IrNZtqfWoTATEV3zUQelNblE=
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
- [209.85.222.199]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-622-EOF4N678O_a0-5r1XFGprw-1; Wed, 16 Dec 2026 18:24:47 +0000
-X-MC-Unique: EOF4N678O_a0-5r1XFGprw-1
-X-Mimecast-MFC-AGG-ID: EOF4N678O_a0-5r1XFGprw_1797445486
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-93f26dd2165so144755685a.3
-        for <imx@lists.linux.dev>; Wed, 16 Dec 2026 10:24:46 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797445486; x=1798050286;
-        h=user-agent:in-reply-to:content-transfer-encoding
-         :content-disposition:content-type:mime-version:references:message-id
-         :subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=j8soU0r5mVMVZ50hJ32rzyPpEJd6bzOJiKyO5sh9H+U=;
-        b=Aug76mJqlW9jqC0AWSHq1BO9/sueVWBtaZkk1xVaKB/52r8zn3xiJ6zN0RCKKBQH5F
-         7MW0S3DJWhmftIDkyz7xCmC2fsBmW+3jUW0pdbdoah0C05kHbw42DlGdaOHKocz/X59o
-         lp0UZJQ6D1Z4E0h4R97nEPwMbwu3JcGO8TpKeWGZhLc0V+xHlS5s1Y+AycfIftCO/Vvm
-         rrctsbqdBuBTp59Kkr3PdiAM89EYnJJoOdh6byw0eUdUkyC32GAjHrkKnp6d9RIBCkCT
-         MSpzHaogXkP8/Bc4wzwhK7WFW2OvJbAtifujtRILHMjynStX72a3RZzMtrGuoMmjUKUz
-         HG9w==
-X-Forwarded-Encrypted: i=1; AL+hErE4INTJ/tbI7ZIBqEMdt10CcMoQ5T8oYezNe4WkIvKWKR0D1cly39VDmr2iKuA05a6T4CY=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGnSgUAB1DfiMcxX8XrXl/dS+4lvOyJH9PITzdfx2bWTrTb7FMN
-	zS7K8Y+QG4tQ8nv1ngaUdCxKAHJcMVTn59e1Uz2/Ysz6xtKG+EjQyfEL7VYe798SKnhy9hiufEq
-	rEwHwmHfOjdtGrToyHty9HuWcuzps+MfbMT5bio5HBqUNTyxta8m4Jw==
-X-Gm-Gg: AZFdTZeLEtreofvkz1aGVQ22i7sZ59KxPu/tQy+baus5cShnyx5rjx8fVDh+NxtyJMw
-	y3NSpNvXl/tooSwGfh4pmoHSX66RwgJ706Y5mLetTMdfgZwXv7DDSYWRCeSmBxtZd4FX1uIS4Ue
-	pZxKL1YwvCzzV5Hg3lWNi+l/IX8BWt1rvQ9S4k81szO5i5UHMy5LFcR8y2pQXqkJPRk5vhI1AkQ
-	GgSfAEgNuo1cDR1SLf1edUwkWzltZJOwP9PrU5PGD4AJCgmyNuumQf/r6Cb8EvLdSwniroWUlG/
-	h3Q9/4IlXU5rL23BKFwNztkcFte3paAnPg8r/EOH1AkFNZqFuvBko08OPfUKWS4KQLa8L2dy7qp
-	d8NhdnJPaiT5R5OjEARVIUEMfkZi7qPzIWPOGETSwVE5YqJCuzfNJi4GCIwij/0PvsSMQjDBbxc
-	Z+SOa373FDeA==
-X-Received: by 2002:a05:620a:1a0c:b0:94c:8549:9a23 with SMTP id af79cd13be357-94d80327593mr573130185a.43.1797445486152;
-        Wed, 16 Dec 2026 10:24:46 -0800 (PST)
-X-Received: by 2002:a05:620a:1a0c:b0:94c:8549:9a23 with SMTP id af79cd13be357-94d80327593mr573120785a.43.1797445485428;
-        Wed, 16 Dec 2026 10:24:45 -0800 (PST)
-Received: from redhat.com ([23.25.77.22])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3df63bbasm234916185a.14.2026.12.16.10.24.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 10:24:44 -0800 (PST)
-Date: Wed, 16 Dec 2026 13:24:43 -0500
-From: Brian Masney <bmasney@redhat.com>
-To: Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>,
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=MGGSIN2O
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=dMwEgNyo6qNekKTQzjmOFiJIBJuW7mhzY/gr/Gx+H/+gf6YQ5J30bXiOQkMKPBqkQIMy8w+4+R6y3oxEVu9wSkevmUf1a9bUavPS+frzOu3T4bA9ScF8HgnLCccafh+8/8msdwsT/D4j5eBJnsbXY/tvfqfMm3mWAVdqoqCuv1UGcdRtc/HwGJSP2nDqgXTKqixipddzs2vlCQ4T92p5LA7FEE24YZXitTyXticylNY8t2g1dzfXzD9fd/mqGc+WU+I1aNYJc7RM9POnpeuxIh18Co+de/QyVUNyf7gUgQgNI+rL9AG/1A5+DEVfnG7SYABIk4fujlDAwTqP72E0Uw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=1z/w9vUZTs4mRRCAMfwK5t8Vlk1Tkxl1qSlsgXiv+Cg=;
+ b=gMpoDdIBZdX1en3dP4/pi2iyjeNbO+i9qIU3irsMOoNGBL02p8vEWit5dAjZdRI3+UF0XJ+4S+ELHNRDIouwTSVORCfxq35CVOHss6yGBc4N/Wrgjdtd3XTCHGJf+GNTBUqQ79278QL2wFMyea6J+q719HI5ZIsPLmH0Sr4KgLaYsOWySKpJ/ZK6KEdIGkAKYMvdtX+djfnlniup0beYMCJsxAMPWerQ2Ccri0q9tC+/CRu11vGVB1YXk0tBv6Y9dULtqt2GtNM10QfEn4hzb9xIuyrbTL8HT84t9uOZZqICDVESe4cmbN9AwRXHtv4fFoM3hfmbHlQ/YoLs5/C9qw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=1z/w9vUZTs4mRRCAMfwK5t8Vlk1Tkxl1qSlsgXiv+Cg=;
+ b=MGGSIN2OY8/w0BDks0hoXODCRNUJPcrNZSZsLzQD5clE+SHs3fwCgLhBvTsbsmnJcrnl3WV+hSYOjJZ4asGEIOAWyxO3Mhg7p2sTjdlBN+2cox0GU6RsVirsgycnJmcKTXRfO5E4W4jMky9GAtnBg4bh9+3k7CWSMhcYZpGbCsk7ymzksGA44eTVjI4gAzZf1agksfN1uFqvgfDDKbKsPHxSy9mk11DRLLgY7f3yESlmTKtE0DOvTOkOVKvE/eKCjmigJDvwTYH2u8CY/1FoZHSqi0cD0MD6BEq8uqopTFvEw/U6N4wMnzbA/aSOsH8NT2Cj8P33zLgs+udTM+K6Kg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by DUZPR04MB10039.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 16 Dec
+ 2026 18:54:35 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
+ 18:54:35 +0000
+Date: Wed, 16 Dec 2026 12:54:26 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>
+Cc: Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
 	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
 	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Ian Ray <ian.ray@gehealthcare.com>,
-	=?iso-8859-1?Q?Herv=E9?= Codina <herve.codina@bootlin.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH 0/5] clk: Use v2 rate calculation on i.MX8MP
-Message-ID: <ayLXaz2iejHT8wZy@redhat.com>
-References: <20261021-ge-clk-lcm-v1-0-246cc35b5ffb@bootlin.com>
- <atjIIHkoNwBVDO5b@redhat.com>
- <1jtsmch5id.fsf@starbuckisacylon.baylibre.com>
- <87h5icnzs9.fsf@bootlin.com>
- <1j8q3kkd8t.fsf@starbuckisacylon.baylibre.com>
- <87cxsvh6po.fsf@bootlin.com>
- <87sdzxbaeu.fsf@bootlin.com>
+	Fabio Estevam <festevam@gmail.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>, stable@vger.kernel.org,
+	linux-clk@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2 1/3] clk: imx95-blk-ctl: Fix runtime PM and APB clock
+ handling on probe errors
+Message-ID: <ayLeYpNjaq0Qu3Zy@SMW015318>
+References: <20261216-imx95-blk-ctl-fixes-v2-0-18223aefa39f@oss.nxp.com>
+ <20261216-imx95-blk-ctl-fixes-v2-1-18223aefa39f@oss.nxp.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216-imx95-blk-ctl-fixes-v2-1-18223aefa39f@oss.nxp.com>
+X-ClientProxiedBy: PH8PR20CA0014.namprd20.prod.outlook.com
+ (2603:10b6:510:23c::24) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -122,161 +103,180 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <87sdzxbaeu.fsf@bootlin.com>
-User-Agent: Mutt/2.4.3 (2026-10-09)
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: mnOLFVnai3nLe3wmysIBriaisk6sniQXHOl_nno36vE_1797445486
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DUZPR04MB10039:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 530103eb-1494-45a3-af87-e4e96733f1fd
+request-id: e2f45912-4451-4a0a-82c1-08df5ba606e1
+X-MS-Office365-Filtering-Correlation-Id: e2f45912-4451-4a0a-82c1-08df5ba606e1
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|19092799006|366016|7416014|1800799024|376014|22082099003|18002099003|10067099003|261102123227099003|261022105027099003|261021121427099003|261026121527099003|261026140227099003|261021123027099003|261028144727099003|261009220027099003|261009221227099003|261009223027099003|261009223327099003|261009221727099003|6133799003|11063799006|56012099006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	os57vGJpmiATZj8RYaNmJgxoVDpYU9yEzOHopyBuo+QfRU/MMS5J2GIWILD0tTBIlNRva5v1HEGUAFOa6mfgeIsTi9E4vCwQnXgbyK+RxXTHRqsrPRWWS8uTJUGZmnAY+rc1b8+xhAsBH4EYv1wyjDu5vpwwYS9JI82QL5mn6/vxyoeQra+jAchU1qD+gnJIbiikJf+3XI4LOfgk+7VFky78I0dak/ToTT7zs7kXWlq+HgIjnKR7JtlP/8f1DPDtAhXlV4uFH+p6DDm4QcPIRTKRktU1dT2vB5bRw8i4UBA8ixRiTPZTH+UZtFRLiF5HkjxIJ/dNyAdCCDhGQfFx5rAvU1EuuOueAVahgR6e/tuOfyCCVPSC3UvzkejU7OLftj3R3SVABX2PJo+iJen537kVEKOYosj/IU4gutyN4G6r2athRkvz9BUqYy/1GaAHdIjWPxpUWaRiso+1fE8CFOvQd4qpp7YGPzoBOMG1/Y9CfzA4ixnmNhTzNucotgu4ZLmF7A5qD7BGNKqKiN1yC3DJx8MbK8VxpfZf1W/MOLQjfP2BZU9NB003NmTSy8B6bDt7bbDNbD/kMxzdUikLdOFUdXMBjDhEmzKwzAbp1D1Tk/qun6xasEtT/rWiigEW2cOCWyOBAusv/YFx7LJe5IVZHpFwU1DkF+OMKkMuThA=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(19092799006)(366016)(7416014)(1800799024)(376014)(22082099003)(18002099003)(10067099003)(261102123227099003)(261022105027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261021123027099003)(261028144727099003)(261009220027099003)(261009221227099003)(261009223027099003)(261009223327099003)(261009221727099003)(6133799003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?A5U7VxLpGDGcAegTIu9bG4X0xs6PI15iHNeMk8fjYrogphcWxzHB36Ecyrf4?=
+ =?us-ascii?Q?SyNeepAeoA8ubi54D8zzZl2HWo6daFG6oWMkVeVUDC/9P+18NCYlWLkuFlu+?=
+ =?us-ascii?Q?sP3R/6e4vK5miq1MvLHH02vXVAJrqaFajCIdpazYO9Iwv08/Gud0NjHCoH7C?=
+ =?us-ascii?Q?8awpcrBpfi7Vr2Cm118e0fyMNP7Y9SLCDs7fCkQfRdJsvjkyWQ6JGC107daO?=
+ =?us-ascii?Q?avR4+GpDWOvYQGLUBYkDN1YP0RXDRv8OzrKoI1WxkxizX2ObeIJhy2q09qOU?=
+ =?us-ascii?Q?ni6WyQDJuPVLm9uHdD19dG9nuDSoYRmNdEYIIdFdy3LdmH8YKIhgmsmJfvxj?=
+ =?us-ascii?Q?P0Ki3q1KUh2u15xrQi9D9mZJLujvsyFp3GQUsYNNegNvomqzta8/sIjW5Esl?=
+ =?us-ascii?Q?u6t6z3xyw+RJpG+bF72eIxTku8chNbyVlTQVt3UmOM/0S6+QqZ6BGF4v5lvj?=
+ =?us-ascii?Q?ZaRpUUEo4xBnXjFjnxp6Gx1HMRXDKZPJWF6CbwJCzPQ3ngRF70iBsWNOAJs5?=
+ =?us-ascii?Q?wsHX+LA9DKDPQXzlFz4ziTzaVnU2qokiAb8kfgWFELHgXuX60EyVyZEdAbAr?=
+ =?us-ascii?Q?FjIqDsK/Gaz28rRRpNM2BAQjH0zUI8C0LT+wHra9Qx3g/FHbZ8aqK2YJ7+V6?=
+ =?us-ascii?Q?IwvLM1aYy7g5IKBz8eksx8SZ9fhvzye4V2VrT1xY3fWMF0iPrjOnkDxcucRG?=
+ =?us-ascii?Q?skO4+7rV0Rmm1sXbGQ+b7CO8CN3D6X4PE9WarzVgbW+2XWyvBcPgGG4tUMoA?=
+ =?us-ascii?Q?hs1XBUywu9OadkS9UPQS7bpniW7FH9gZ0YVvaEe38z3PXgCVYMMlTIIwhusb?=
+ =?us-ascii?Q?w5D1239VakIFDGILibmQTvbyIz6shkj4QCfkZlTw3aEy/9AMd+cWsgWGKEpx?=
+ =?us-ascii?Q?yfHxxmk1kSgooGh4gLuQ5NbmcDPXXwMcbE7/XPDYqPJJcyqAt2G7snGo1Jgf?=
+ =?us-ascii?Q?/IuiRiMyH+Xyq09gof/SuM/0gNl2+sGVku+cAUw+pWFXHuaePTi8+/EL4wOs?=
+ =?us-ascii?Q?3lxyZebNdvEQEZWHrorZb+nFFhAn+wJYo8YyltV5YPlr4z4m47Ha5i44jEpr?=
+ =?us-ascii?Q?tWioCaUcNXsLW5Kzu0k0w7DRTWtCewVPF/25anFiqW6Cq1HGNxRpjkGA6CmO?=
+ =?us-ascii?Q?4r4B1rJ82Higo9uxfqXaDSbj7Z5Xx9YbOegUBgryX9O11yZOb4/Iupz/TnXb?=
+ =?us-ascii?Q?DAJDgkVB28V7OkyPLWKbK7yDI4izrsD/mcz5fW9/d4HjkdwoNcis7LhtXxk0?=
+ =?us-ascii?Q?8NNMRztuQRIZKJyIJNjhpJ/VDKz+Qza6QQdwktIqwVd7aWjJK5rP+0aK5hqG?=
+ =?us-ascii?Q?MbELNwOiTdJ6Mdep/7KumuIY1yB8cb3/oO113uYKKLn4rWRJPstzMfKFI088?=
+ =?us-ascii?Q?O449jpIXbexbgMNttwsRL3v8T+3uxyqL113aZpH56P/j8aZpri2A1RuFZc3W?=
+ =?us-ascii?Q?QbPZjKcuxCKVwqQAh5YmB6Ety6kbWBMFQhunvhIFeMXRtTv1COaSwiM7VArV?=
+ =?us-ascii?Q?y1pozDhNhMkxP70KJ/nbWdgM3h8CZq1Z3CUi/wMaDYr2wYWGqDin5FLeo59U?=
+ =?us-ascii?Q?ULNZCds4i/I8BdkkzEuNBnWDAvYn2vn/KZwO883HvSyDRQKHnABZobqTg3Vv?=
+ =?us-ascii?Q?+mesDvyNhMkLanjkVxM6fj0Mey3AeWHJnP4Mg/sA6j8eiA5PX5Po/v7bTWOT?=
+ =?us-ascii?Q?MEWCrEIrwc66WverJRpkJzvFHP0Ozb94Ocmo6DL12LAaElakcSwX8jYEScr2?=
+ =?us-ascii?Q?hMZqgsXUrMZccKFHIfESbOvNm0jE5orJNe80QLeO0+BoIZt6YpPN?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e2f45912-4451-4a0a-82c1-08df5ba606e1
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 18:54:35.0449
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 27V+2k63lBAGjNJ6u+rF35uKEDpc4eN2egf4xcwZlgtCUeNnI9K3j99dn0TgZhaW8kt2rlh4ysWU7qTK+awvqmKchtrATK/OxQa5fat7UV2KTbeLMM9AkdHltJE5SiVP
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DUZPR04MB10039
 
-Hi Miquel,
+On Wed, Dec 16, 2026 at 09:23:27AM +0000, Laurentiu Palcu wrote:
+> imx95_bc_probe() prepares and enables the APB clock first, but none of
+> its error paths release it: a failed devm_kzalloc_flex(), a failed
+> devm_of_platform_populate() for instances without match data, and every
+> path to the cleanup label return with the clock still prepared and
+> enabled. The cleanup path also leaks the runtime PM usage count taken by
+> pm_runtime_resume_and_get().
+>
+> The return value of pm_runtime_resume_and_get() is ignored as well. If
+> it fails, it has already dropped the usage count, so the
+> pm_runtime_put_sync() at the end of probe triggers a "Runtime PM usage
+> count underflow!" warning.
+>
+> Dropping the usage count in the cleanup path is not enough: the runtime
+> resume in probe takes a second APB clock enable, which is only released
+> if the device runtime suspends again. It doesn't if runtime PM was
+> forbidden through power/control before the driver bound, or if a child
+> is still active, and after the failed probe the device is marked
+> suspended without the runtime suspend callback running.
+>
+> Mark the device active with pm_runtime_set_active() before enabling
+> runtime PM instead, so that the APB clock enable taken by probe is the
+> one of the active state and the runtime resume callback doesn't run in
+> probe. The PM domain is powered on when it is attached, and genpd sees
+> the device as active, so it stays on while the clocks are registered, as
+> required by commit b08217a25721 ("clk: imx95-blk-ctl: Fix synchronous
+> abort"). On errors, disable runtime PM before marking the device
+> suspended and releasing the clock, so that no runtime PM callback can
+> run in between. As runtime PM is disabled explicitly, enable it with
+> pm_runtime_enable() instead of devm_pm_runtime_enable(), which would
+> disable it a second time. The driver has no .remove callback and can't be
+> unbound cleanly anyway, as it never unregisters its clocks. Release the
+> APB clock on all other error paths as well.
+>
+> Fixes: 5224b189462f ("clk: imx: add i.MX95 BLK CTL clk driver")
+> Fixes: b08217a25721 ("clk: imx95-blk-ctl: Fix synchronous abort")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>
+> ---
+>  drivers/clk/imx/clk-imx95-blk-ctl.c | 39 +++++++++++++++++++++++++++----------
+>  1 file changed, 29 insertions(+), 10 deletions(-)
+>
+> diff --git a/drivers/clk/imx/clk-imx95-blk-ctl.c b/drivers/clk/imx/clk-imx95-blk-ctl.c
+> index 84b6609343b15..c81a3cc0bde3b 100644
+> --- a/drivers/clk/imx/clk-imx95-blk-ctl.c
+> +++ b/drivers/clk/imx/clk-imx95-blk-ctl.c
+> @@ -394,17 +394,29 @@ static int imx95_bc_probe(struct platform_device *pdev)
+>  	}
+>
+>  	bc->pdata = of_device_get_match_data(dev);
+> -	if (!bc->pdata)
+> -		return devm_of_platform_populate(dev);
+> +	if (!bc->pdata) {
+> +		ret = devm_of_platform_populate(dev);
+> +		if (ret)
+> +			goto disable_apb;
+> +
+> +		return 0;
+> +	}
+>
+>  	clk_hw_data = devm_kzalloc_flex(dev, *clk_hw_data, hws,
+>  					bc->pdata->num_clks);
+> -	if (!clk_hw_data)
+> -		return -ENOMEM;
+> +	if (!clk_hw_data) {
+> +		ret = -ENOMEM;
+> +		goto disable_apb;
+> +	}
+>
+>  	if (bc->pdata->rpm_enabled) {
+> -		devm_pm_runtime_enable(&pdev->dev);
+> -		pm_runtime_resume_and_get(&pdev->dev);
+> +		/* The APB clock enabled above belongs to the active state */
+> +		ret = pm_runtime_set_active(dev);
+> +		if (ret)
+> +			goto disable_apb;
+> +
+> +		pm_runtime_get_noresume(dev);
+> +		pm_runtime_enable(dev);
 
-On Wed, Dec 16, 2026 at 02:52:09PM +0100, Miquel Raynal wrote:
-> On 27/10/2026 at 09:45:55 +01, Miquel Raynal <miquel.raynal@bootlin.com> wrote:
-> >>>> For rate negotiation, my suggestion would be to reuse what the
-> >>>> framework already has: clock ranges, and re-running .determine_rate()
-> >>>> on the children being dragged along, with the common ancestor's rate
-> >>>> pinned. When that rate does not suit a sibling's range, other ancestor
-> >>>> rates can be tried within the constraints, rather than giving up.
-> >>>>
-> >>>> clk_set_rate() is a best effort function. It tries to get as close to
-> >>>> the request as possible, honoring the ranges of every clock along the
-> >>>> path, and it is up to the consumer to decide whether the result is
-> >>>> good enough. That decision is lost if the framework recomputes the
-> >>>> rates of a sibling branch on its own. Ranges could help it decide:
-> >>>> either "I'm fine with the new rate", or -EBUSY.
-> >>>
-> >>> I see an upside with this approach: we could keep one single rate
-> >>> negotiation logic. But it still requires modifications to be done on a
-> >>> per user basis to be enabled (but that is needed from your perspective).
-> >>>
-> >>> While I fully understand all the concerns expressed above, there has
-> >>> been one minor point that arose while working on your series: it's
-> >>> very hard to determine the tolerance beyond which the clock rate shall
-> >>> be refused. Expect bikeshedding on a per driver basis.
-> >>
-> >> This is my point exactly. Each consumer is going to need to do its own
-> >> thing and it is why I would prefer if the decision was not a core or
-> >> a provider thing.
-> >>
-> >> A decision must be made somewhere. I don't really see where else it
-> >> could be made than with the consumer. It is the only one which has
-> >> any idea what it is trying acheive.
-> >
-> > I agree, the consumer must make that choice. But I just wanted to warn
-> > against the risk of endless discussions about what this tolerance should
-> > be in each and every user. Myself, I didn't know what tolerance would be
-> > fine for my own case. 1% seems ok, it leaves enough room for the CCF to
-> > find a working set of dividers without risking a breaking choice, but
-> > maybe some day someone will come with a panel that cannot be supported
-> > with this limit, and maybe 1.5 or 2% would have been okay for
-> > them. Since that's a very empirical limit, expect some back and forth on
-> > those. "Back and forth" also means "more load on clk maintainers".
-> >
-> >> If the range is about HW capability (from the clock side I mean),
-> >> a range can be set from the provider. Some already do that and I
-> >> think it is fine for that purpose. In the experiment I've provided,
-> >> I did not enable the propagation logic in that case, on purpose.
-> >> It could constrain the clock tree for clock that are actually
-> >> unused. It still participate in the decision logic if a consumer
-> >> enable it however.
-> >>
-> >>>
-> >>>> What I'm suggesting is to treat any clock with a range as one that
-> >>>> needs updating. Its consumer cared enough to tell us what it can and
-> >>>> cannot cope with. That removes the need for a specific flag, and puts
-> >>>> the rate policy in the consumer, which is where I'd prefer use case
-> >>>> choices to live, rather than in the provider or the core. It would
-> >>>> also fix clocks being dragged out of their range during an update.
-> >>>> Presumably, a clock without a range does not care enough to give us a
-> >>>> decider, so the framework has no basis to act on its behalf and keeps
-> >>>> today's behavior. I think this behavior will keep on being good enough
-> >>>> for the vast majority clocks out there and it is a lot lighter
-> >>>> on the math side (which is already quite severe as it is)
-> >>>
-> >>> Well, yeah, I see we share conclusions :-)
-> >>>
-> >>>> I've been checking whether the idea is remotely feasible. It involves
-> >>>> multiple planning stages and multiple tops. It is still very rough,
-> >>>> but there is the beginning of something:
-> >>>>
-> >>>> https://github.com/jbrun3t/linux/commits/clk/clk-rate-range-update/
-> >>>>
-> >>>> Miquel, if you fancy trying it, please let me know whether it works
-> >>>> for you. All you should need is to set a range on the clocks you care
-> >>>> about.
-> >>>
-> >>> I managed to pull most of the clock patches in your branch and apply
-> >>> them to my 7.2 branch (with a couple of tweaks). I then made the changes
-> >>> to request a tolerance as you hinted (available below) in the two
-> >>> relevant drivers: it worked as expected!
-> >>>
-> >>> While doing so, I realized the whole operation (set rate, set rate
-> >>> range, get rate and verify) needs to be repeated almost identically in
-> >>> every user of the "tolerance composition" logic, which probably
-> >>> indicates that a core helper would be relevant instead. I had in mind
-> >>> something like ~clk_set_rate_and_tolerance() which would do the
-> >>> equivalent of my fsl_ldb_link_rate_set() and lcdif_pixel_rate_set()
-> >>> helpers.
-> >>
-> >> Indeed, I suppose an helper could be introduced for that if we don't
-> >> already have one. It does not even depend on the experiment presented
-> >> here. As long as there is a user for it, it would be fine IMO.
-> >>
-> >> Maybe something that takes a rate and a ratio, like the duty cycle API
-> >> ?
-> >
-> > Definitely.
-> >
-> >>>> Sorry for this rather long explanation.
-> >>>>
-> >>>> Brian, your series is what got this discussion going, I know a lot of
-> >>>> efforts have gone into it already. I'd be glad to work on this together.
-> >>>
-> >>> In case that is relevant, here is below the code snippet which I used to
-> >>> get my panels working after removing the assigned rates from the DTS on
-> >>> i.MX8MP.
-> >
-> > I'll let you two discuss about the direction you prefer taking. From my
-> > point of view there are good and bad sides on both, but they also both
-> > work in my case.
-> >
-> > Let me know once settled and I will post an adapted patch series on top
-> > of it to adopt the selected solution in the LDB and LCDIF cases (+ the
-> > core helper discussed above, if relevant).
-> 
-> Any news on this front?
-> 
-> I don't want to intervene too much in this final decision, both
-> solutions work and have downsides, yet it would be very nice to have
-> these changes merged.
-> 
-> Brian's approach requires enabling on a per-clock basis (manual work)
-> the users of the new approach, unless we allow ourselves to go for a
-> brutal transition (I'm fine with this :) ).
-> Link: https://lore.kernel.org/all/atjBBPgt72Pug6IY@redhat.com/
-> 
-> Jérôme's approach applies a bit more "by default" but there is still
-> some kind of opt-in logic because drivers shall input a tolerance, which
-> may lead to some bikeshedding on what is the correct tolerance in each
-> case.
-> 
-> At least this is my current understanding, don't hesitate to correct me
-> if I'm wrong, but I'd definitely like to see this moving so we can then
-> tackle the other "big" problem, the prepare lock.
+why not use devm_pm_runtime_set_active_enabled()?
 
-I'm currently in the process of cleaning up a sync_state series that I
-posted that Sashiko ripped apart (as it does):
+Frank
 
-https://lore.kernel.org/linux-clk/20261206-clk-sync-state-v4-0-5990a685ecc6@redhat.com/
-
-I'm focusing on getting this cleaned up, and to get a new version
-posted. I'm taking some time off at the end of the year, so I know we'll
-probably come back to a large backlog of patches to review.
-
-Once I get caught back up on reviews, I want to spend some time to see
-what can be done to address Jerome's concerns on this series.
-
-Brian
+>  	}
+>
+>  	clk_hw_data->num = bc->pdata->num_clks;
+> @@ -448,10 +460,8 @@ static int imx95_bc_probe(struct platform_device *pdev)
+>  		goto cleanup;
+>  	}
+>
+> -	if (pm_runtime_enabled(bc->dev)) {
+> -		pm_runtime_put_sync(&pdev->dev);
+> -		clk_disable_unprepare(bc->clk_apb);
+> -	}
+> +	if (bc->pdata->rpm_enabled)
+> +		pm_runtime_put_sync(dev);
+>
+>  	return 0;
+>
+> @@ -462,6 +472,15 @@ static int imx95_bc_probe(struct platform_device *pdev)
+>  		clk_hw_unregister(hws[i]);
+>  	}
+>
+> +	if (bc->pdata->rpm_enabled) {
+> +		pm_runtime_disable(dev);
+> +		pm_runtime_set_suspended(dev);
+> +		pm_runtime_put_noidle(dev);
+> +	}
+> +
+> +disable_apb:
+> +	clk_disable_unprepare(bc->clk_apb);
+> +
+>  	return ret;
+>  }
+>
+>
+> --
+> 2.53.0
+>
