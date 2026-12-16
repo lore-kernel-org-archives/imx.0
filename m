@@ -1,62 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797423000;
-	b=fv6sZBI9nIxHUzFrzkei5d9SKVMTQ0tKdNpx6dvgQOs8Aj/XaG53Nz2PMxWa5SvHQQYa
-	 LMrDrBgYHF0CE2QdV516QPxbp33Ma5/jwit0JQ2btDsVi9XDi7LxdkT6lIfCHVD4HB9Ep
-	 S5ji3PuY+Y8LISwl/msxt2lFiZxPlbN9Dm53A+1uCfd2fmRIzJEixvKZZiBNH4f38k06j
-	 4do9BqgvS9ttq5a7fGIzppxa0qfpiLzz34Zria/NAj+LSgwk4TkYXw50B1Vj6DUkb/lya
-	 DCHY9ow1I/C/huRYs0XKpWU7EolXyuhkTwxlZH9bNEMhW3LLwHraR8y/HJJ9nTnXm1A==
+	t=1797424867;
+	b=xc3sL5q6wkCnMQYxj7AHT9iBG/ndNPX8warayLShY2dQbGt6g1LtVBDzJzZTyFlYcSlu
+	 sz1wWDYTfySO/mUM7G2NpqKVa8oIs3dk/cfczfe9UPLTIi2+4EslnjMI4dSEe7p+7H8Fn
+	 QkfDztu8fpj978bbr98XfVpifLbg7YubCdEnAwPmlPiwTGrYobSc3QH5AuWR3EUMwR82t
+	 LG/evABAT+gvMqERNVmWSjIfr8DNgDoSdQZ8qhEVEFMq0Jj4Oh4J73cFr3B1lV3oQ/FMk
+	 tH8UsGySS8nY+EbTg9Kn4e4xONLOq+OPJr0cndNVqVSNNu0weSFbn/TIIY6cgenZhyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797423000;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ue/skeoZDIrhVBLqi//9kM1gd4FgxB4KUMTGPGyCScI=;
-	b=I72yVfF9P0H+lCoubmb2qR+EMOvoK4HWlx8t8AdUx+fg9mwQpRjz02Nh6Jwwb7MgXtF5
-	 NC+1qDfrEdzSQDx6Pg3B/buRwz3TFq/Z6qCV9niP0oa2K81gFJJAeCSkIqj8kOH/3Z7VH
-	 e4nF/a98bkXR9nNVJ6t/xF73q807ga9FuQkpP5P1PQUi7UOQ6wo/2ugDD86iw13fj/3LK
-	 7i0CBKssSbrOeqmphiva1jogQAZK4b3q8DdHGQBKHD5SLIf71FpaVipZQ4ad4RzdyLnAS
-	 46NyzkNXW3E1M+HUCZFk+LDitaDlVwE+YS++CcIB4hvOjkhuDD4/rNb6/YvhZu0beQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797424867;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=LhJWjPPGTl/m05qFRfK+cJe3urFf1zmQ79owzKP/8Nk=;
+	b=Q3DudPInaf1qeMuH3gyDbdibAjo1SyoeYo2pYUoiXEJmVAcLzg5wqE8FOp3KzzkqABpy
+	 YzOveANuIypUkF0MzVoB9ExA0mWaDr/+FT0DGi9/2Uaqgde7XcQftCOz0pLeMqB007y6z
+	 tBAwN3g8sYpBIFSCzMgqEja0ine/8RGisJFVt0peEktgFQEN96i6Bq+nQVAO2wmn7gmMw
+	 9OuihJRf6fp7Pil9T5XdCzMA9nkKkM2rsKxdiPTOTKehoRs5ejfRomNntmCcBpSabZGLY
+	 an4kkEJmpNPa2EhBM/2h2q09IfQq8gHunDSWDTcTxpWFaxVFEP9dB2w+7C9nnLbqVxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IGZmUeM6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hrgMX1Db;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD986606A322;
-	Wed, 16 Dec 2026 12:10:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B5D8606A31D;
+	Wed, 16 Dec 2026 12:41:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IGZmUeM6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D40F81F00936;
-	Wed, 16 Dec 2026 12:09:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hrgMX1Db
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B049B1F00936;
+	Wed, 16 Dec 2026 12:41:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797423000;
-	bh=ue/skeoZDIrhVBLqi//9kM1gd4FgxB4KUMTGPGyCScI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IGZmUeM6UIETr5r4aN2GR+e9WOfBNEN3CdcMMhUeTNbe/yN+TR9I9wR6VY8brkjrf
-	 JzA4Xhb60S7sA4unDWf8tFq3nNXyEt8f7k5KSCZ9zZMZ+uROQiqoDb8EAtJqGhsh0Y
-	 4AVOUumtLLzXyPjZydxhHlg2y0M5ZM0FKo4rF4A42DQwD1cCUrfoSQ6L6iQ9/JD9XJ
-	 PeCUZvTmA4pux9ojCZsNNAdjqRgtQjtdI22w6jzzO18TK+ToZtWprxrHbvTQ/lhXRB
-	 BUx8EXNc+3CDSCH3PV9l1xLyVl5ivwJyMw9oArjQcvw5byO0ip+2dMw010+t5+Ap/R
-	 4BQUg0ciQV70g==
-Date: Wed, 16 Dec 2026 13:09:58 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org, 
-	"shenwei.wang@nxp.com" <shenwei.wang@nxp.com>, Andrew Bresticker <abrestic@chromium.org>, 
-	Andrew Davis <afd@ti.com>, Ezequiel Garcia <ezequiel.garcia@imgtec.com>, 
-	Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
-	Grant Erickson <marathon96@gmail.com>, imx@lists.linux.dev, Joachim Eastwood <manabian@gmail.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-pwm@vger.kernel.org, Lokesh Vutla <lokeshvutla@ti.com>, 
-	Naidu Tellapati <naidu.tellapati@gmail.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	NeilBrown <neil@brown.name>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>, Sai Masarapu <Sai.Masarapu@imgtec.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Shawn Guo <shawn.guo@linaro.org>, 
-	Thierry Reding <thierry.reding@gmail.com>, Vladimir Zapolskiy <vladimir_zapolskiy@mentor.com>, 
-	Xiubo Li <Li.Xiubo@freescale.com>
-Subject: Re: [RESEND v2 0/5] pwm: Fix various bugs reported by Sashiko
-Message-ID: <ayJ_Nt2-GykWCyDI@monoceros>
-References: <20261210201114.3564859-1-lee@kernel.org>
+	s=k20260515; t=1797424866;
+	bh=LhJWjPPGTl/m05qFRfK+cJe3urFf1zmQ79owzKP/8Nk=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=hrgMX1DbqLUgBbPDtfDoYjgeQnchesm64nFEyppxM3BUgS5bGpljavCHUIUCDBZjS
+	 xf8UEA6vVAuxUcVzgZ2Zng94IrvTkHNWO9sAi7A42u++eFnkqKSHWKMl+isdBoaHFB
+	 F2RJH9J5weZ1P6v0IjbOUupUtd3gpiwGUkAoJn/SVg4BhiA6Su5XMUfYIXW3YQbRnI
+	 MukvgjvSQ2RE6zVrefpjX9tq5HIC4/5ZvTKoQpWWh3T33Xk8u5X6GXa3uhKkF0ug8n
+	 o6MXXNV5Anz5PyXd04HX1/McISybDOSnM/UEPMd36XM/2sQv1roSA+G1AHQSBy+4R3
+	 C2HieT3knwR5w==
+From: Lee Jones <lee@kernel.org>
+To: Lee Jones <lee@kernel.org>, mfd@lists.linux.dev, 
+ ShanShanZhang <shanshanzhang711@gmail.com>
+Cc: Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Jonathan Cameron <jic23@kernel.org>, Denis Carikli <denis@eukrea.com>, 
+ Markus Schneider-Pargmann <msp@baylibre.com>, 
+ Juergen Borleis <jbe@pengutronix.de>, imx@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev, 
+ baijiaju1990@gmail.com
+In-Reply-To: <20261209114750.283399-1-shanshanzhang711@gmail.com>
+References: <20261209114750.283399-1-shanshanzhang711@gmail.com>
+Subject: Re: (subset) [PATCH] mfd: fsl-imx25-tsadc: use raw spinlock for
+ regmap
+Message-Id: <179742486197.58988.14369998934164467532.b4-ty@b4>
+Date: Wed, 16 Dec 2026 12:41:01 +0000
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -66,48 +68,27 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="oczp32gs6itxbfzb"
-Content-Disposition: inline
-In-Reply-To: <20261210201114.3564859-1-lee@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.17-dev-80538
 
+On Wed, 09 Dec 2026 19:47:50 +0800, ShanShanZhang wrote:
+> mx25_tsadc_irq_handler() is installed as a chained interrupt handler
+> with irq_set_chained_handler_and_data(). Chained handlers run in
+> hardirq context. The handler reads interrupt status through regmap.
+> 
+> The driver uses MMIO regmap, whose bus is marked fast_io. Regmap
+> implements fast_io with spinlock_t by default. On PREEMPT_RT,
+> spinlock_t is sleeping, so regmap_read() can sleep in this atomic
+> context.
+> 
+> [...]
 
---oczp32gs6itxbfzb
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Subject: Re: [RESEND v2 0/5] pwm: Fix various bugs reported by Sashiko
-MIME-Version: 1.0
+Applied, thanks!
 
-Hello,
+[1/1] mfd: fsl-imx25-tsadc: use raw spinlock for regmap
+      https://git.kernel.org/lee/mfd/c/00eee36b5b2e
 
-On Thu, Dec 10, 2026 at 08:10:42PM +0000, Lee Jones wrote:
-> Lee Jones (5):
->   pwm: mxs: Return early when disabling and fix error-path clock leak
->   pwm: fsl-ftm: Enable ipg_clk around regcache_sync() during resume
->   pwm: omap-dmtimer: Propagate get_pwm_status() errors in apply()
->   pwm: tiehrpwm: Enable runtime PM before registering PWM chip
->   pwm: img: Unregister PWM chip before disabling runtime PM and clocks
+--
+Lee Jones [李琼斯]
 
-Applied patches #1-#4. #5 has feedback by Sashiko which (I think)
-contains a valid concern. As noted separately I dropped the stable tag
-on two of the patches, please disagree in reply to there if applicable.
-
-Thanks
-Uwe
-
---oczp32gs6itxbfzb
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsif5MACgkQj4D7WH0S
-/k6LAQf+N+tOi+iV/bVr5d+Q3pdB83jxQNPCD4hfWt/ydzfCFfp4W6CIXGcmHxfR
-J12j1q90gMiWNZwAG+vdoFpbT0Ls05SBj9GWhPkszx72U8x4kPdibVHbSs9StSIw
-ltAILUJeE9Bf5U1ZWnEQSv83QLktdlwkSxLATRxwqzIlarYU0zxrIDuP/JoyL1EB
-2DOxyq3btWcFHu+nuFwW1HAR9AsgEypmOwcG0eEE9xq8HuiCfPP7jdBxNUjcmzNh
-5XkaL4yPbIE77E1TSz/iwxmxC8PR+1CulvCj8PgFIQNklcE6eYQkIJXZzByDGM0O
-5h/wRphiSGl+sXtQW0YGsTEoumCT4Q==
-=RwPJ
------END PGP SIGNATURE-----
-
---oczp32gs6itxbfzb--
