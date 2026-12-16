@@ -1,86 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436883;
-	b=hAy6RmkzDxPwrUILytB5BnD1k8gUoWS4joruyiAKOGCpjPwOe6LV6PTV7j+lbbZjBw+E
-	 jVKzPIYrF1ynzhzgYE0cu1vXJSLhUrsETmd1wL2gJEv2mWYP2Yg4h/E73BNsMqq/Ix0jP
-	 mlptU9ykYirEcLOUVxkqqnVK4vQDeZHqrVFPubAbP2nv1YzzK08ndjCn3d7om0HhI7m2s
-	 t3o++rjJJ8kWE122jeFW6hi4BAfAEvuQTqqk+37TRITzcPhGAvgkQrYphXFyCfoBZiaeY
-	 E7RUNF4V4Y/4MsSTsTaCmlsPURW8wVilX2z6JYKiJUEVy4Vct1TKu2MHoEE7qcuih8g==
+	t=1797437366;
+	b=a+4HgFStvjdsoQK7f1tCmAfcflS9T7ml2H+Qeee2TtozKT1INn9M/S2zTZb2By+MNxRP
+	 T3PJZL5uZTy93jmYj9f1laibYDH9rGY0HQRZs6AA31zfQWGMewQwXwMG9hOxClrdDaMdc
+	 PpPcidpet7iamGyFyyrQHjdbo+OxcplhYeW8i7oua77CWJV6FqSrweqKoj/+/5gyIsn4d
+	 FHydrGqxBfiS1Zr4o+pKx+9JtwKepO/ylp1evNQ4pA9Qc4lbvGVZS7iMWonPlmnx/yW0s
+	 vfKylElk+sfcCms/Yg+hdb9XIxCdQZpBCNfPW7eIcD7UO2leay4PARANkI8DWcDeW3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436883;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=4osYlIqIJuQMQLApITAweZMcyCf7Iy3acxeMmai6kvc=;
-	b=RRBbjw/31kRBqWXBgvF8UpCFFsUNVm/ExyVZgmUhAKoAx2Lt31N+1zsQyWDMoXL8uOPP
-	 1mGm0967DN5Bm+stA2lwVWdI/bPeBAJsHCnmbJ6+UY+xUEmkG8LVvXA4odcc3oBxCpY08
-	 ydGyxfNsE5HDugsM6W6CnshYLo0sz5EHKx7/Q6Vy3l8FkFkBOvf2KNL4vR4SG7V0uc8ip
-	 yXECcWeLJrPY0A1W4YkwXV1U4jcysyt6Ii5DKtqHuaxJES2JM+zNwQa1MeX7qJu4utC25
-	 E+jI6mImbpZl0k7p4qlTfWX0hMVIY9BarFDWJJ3ygcFpqjpBLo41IGPOfN9eM5vWrOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437366;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=PQUJIDqBFVC9jVPEp0/NMRv/s0ul8FXR+X/qsgi9N4M=;
+	b=TzKeL7Xhfy2f7YmjJR5tDls4j1yBN3jr5owhdq7aH4BtVpvznom7rPANy8HdUBteIL7T
+	 8IG6QPWOM1BYhp3sp0OCvuyeebiQTTnfBsOC7cedr9Rc7gAoyJEY5Gp7rIK2h9f5sa40T
+	 5LseEaJi4sLj4k32hwJFu+7WLOpaex9ZEXl9vFs+4Tr1JWCPv/rkq3vdDIvf2n6qgQF8i
+	 NibVOyf44tXU8cP1iEbE023kfQAfiyj8bgGNbEIsIirnjo1ww2g7dJ0A3Kd85i6clRT+z
+	 NLkZtC9wXhJ0J6CTB+is7rKGCVOCKZZJywh1ak9ZhkDaLfVFcDmNPaer6GA0ZpzsrfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=nRBHxRxS;
-	arc=none smtp.remote-ip=209.85.128.180
-Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V7Js3ePy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3C57606A682
-	for <imx@lists.linux.dev>; Wed, 16 Dec 2026 16:01:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3C57606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27360606A320;
+	Wed, 16 Dec 2026 16:09:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=nRBHxRxS
-Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b7d0db49c8so278657b3.0
-        for <imx@lists.linux.dev>; Wed, 16 Dec 2026 08:01:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797436878; x=1798041678; darn=lists.linux.dev;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=4osYlIqIJuQMQLApITAweZMcyCf7Iy3acxeMmai6kvc=;
-        b=nRBHxRxSC9isKfjjEhqv9c/REPMSyfgz1CSeanFP7xyOVdHU/ddXPdlSXFqD5ceTtI
-         5+m8/bD2TUnCKfBBepV6Wy9VXK0NK2/d2wV32e1Ejs+qJEQJdysWlzaTZL5dsiijvzpK
-         YJJBr825nLg1I1PJoxMJj4dvgEq7sXk//05dykGOetjrzVCT6pztRRqJos/OW/+EZq5v
-         xC5swcCY4/jvboMRqd4/Klt1YSCzDXlHK2u6CyA2Qg5EwhR7yFwTTNsx3IRYty5tItsu
-         o8QJnmyjaySwQocPkW2TC0T5/4PgcAsqEGrPgZh+dWfsJvYJmYQYsE70ke40bu5FKDfK
-         DiUw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797436878; x=1798041678;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=4osYlIqIJuQMQLApITAweZMcyCf7Iy3acxeMmai6kvc=;
-        b=Pdjkx33DHD9I0hW3JksgP1v4JlOje2a/kyL0f2QzDh/07crWu2UlMYsLZej1+jMddg
-         +YIXJZlTfGH8WYo9+lM+HPvoeBKn5iz8TNSh1kak4vqqQ41UzZWYE58M28MoFF+6MfvQ
-         q9qFhnHs6rKsDtRG6Y05RgtKVE4Ktgmy4C6xRyfN5c/oP3/K03YRMdDU+/yQEymw4v6G
-         nMH8tnqjXlzUyZU/Ta+z53gOT8kFwuIJxZ189tSAsMqNIoqGKXDAb9eb7651X5/TRRRv
-         6yXWfRNg8dSxZCJdbxrOoEMDfEYxL0HK5+lbnhYk1uQJeITbv1NCtrL3XOdPWxkMnyL3
-         k3vA==
-X-Forwarded-Encrypted: i=1; AL+hErFu2ye0NUQ/0pfynf4IPqCwnhTPvkNbErxC19eXT6rmITTNlkgRhqDIRgT5Fx+oFTwTc48=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGJOfLrElBZ5NuhkUskubNTaQap2ENh0KrZiPS8trWz2JlpIU3/
-	PegNkQ0Ti5aZJwa6BBTJo4ly2/s98h+YXWD73HKbYiuhLzxqVFjtsU7NtfqBo3NYbwc=
-X-Gm-Gg: AZFdTZf07mhP3LWdzSqld4mhk+z+WKY6Uq2gYtwCzUmI2CQ7HjcEFHFoBF66B+1/H6w
-	shGrH0Vii8PC5wOEnjmhuzjFFgQxDj786mxA2M5/0H1SOj0wn303rLAvr3SodkbVrVuF7w2AP63
-	++wkXIKC1N+w5td1bwvXskX6soIAyRzBkN9gNvsoutAp6wiyDbQ53W9ak3XS4RNVl+nBtToqJ+s
-	QP5bcTVfpxtlhNy8yoKvI+LEcuE0SrNbNEbJKn1wGtDWB77w/qesAwb9XzIiOvwfWfkW3fJEiXm
-	p6EYx+1udc7utJd7EIYqW43WAqFaTSH8fE8K8Q7Cg0HbDbL6AfFsTVsZ0PC/JGwjMpcxP7ROSXs
-	oIso0vVSwkDsGE0Yq5/8okz/TxWaaDkEzJ92NrRalQqyXQdVff+IB4ho8IsmFDVmWlwn+L7N/o+
-	VznGoID/LQ/q3SSk7DC7J6i4/aHWy4l9en1xi9Qhz3K/WO2ak2z6GnoX3vUbXBrzFRmaWbgimdH
-	yyfIAKXN0g/Rm0nrZ/4S5k4yHDGLbLL9hhzvrt2vw==
-X-Received: by 2002:a53:c60b:0:b0:680:dcd:44b5 with SMTP id 956f58d0204a3-680a3df40f9mr995406d50.21.1797436878408;
-        Wed, 16 Dec 2026 08:01:18 -0800 (PST)
-Received: from [10.0.0.41] ([2001:1308:2722:d00:60dc:54f3:7967:2ee2])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6809503af35sm2151621d50.0.2026.12.16.08.01.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 08:01:18 -0800 (PST)
-From: Daniel Drake <ddrake@baylibre.com>
-Date: Wed, 16 Dec 2026 12:01:09 -0400
-Subject: [PATCH] arm64: dts: imx8mp: Restore arm,primecell-periphid for ETM
- nodes
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V7Js3ePy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C69A21F00936;
+	Wed, 16 Dec 2026 16:09:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797437366;
+	bh=PQUJIDqBFVC9jVPEp0/NMRv/s0ul8FXR+X/qsgi9N4M=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=V7Js3ePyf+s1WxLCDt+IPDuL34zX1PGvmR3w60pkMn7EYgk5rPqz8w9j9xGKp01Xc
+	 o08USMEr4MxZJ7kPpiUk7MVxkL1nUCF15zQlGqxQ2IgGYr0IPDstzwlm5r0JbK6Wyh
+	 ySEbHyYwGD+iPM6SfknZvdBORehNSO/LW/6hiIdCxSYklNY0AUpEd/WdDGH0NDLmCV
+	 Qu0ZeGiATA9ONqpmvpcAOlBkGY95ct4osc5g245w6ijGmfGzTubKDqh3H3Us/Lu5xt
+	 jexFlFrTMw4RyiTKMHxrWZ8xYqvaYvpQbczG15gCH3C1zfH6pt4DZ2VqKAGkV37pCV
+	 VxjNi1LtjDu0w==
+Message-ID: <sashiko-outbox-273421@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/1] dmaengine: ppc4xx: fix build error by moving
+ ../dmaengine.h include into adma.h
+Reply-To: sashiko-reviews@lists.linux.dev
+To: Frank.Li@oss.nxp.com, =?utf-8?b?b3BlbiBsaXN0OkRNQSBHRU5FUklDIE9GRkxP?=
+ =?utf-8?b?QUQgRU5HSU5FIFNVQlNZU1RFTQ==?= <dmaengine@vger.kernel.org>
+Cc: imx@lists.linux.dev, vkoul@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261216160022.1947312-1-Frank.Li@oss.nxp.com>
+References: <20261216160022.1947312-1-Frank.Li@oss.nxp.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -90,87 +61,78 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-imx8mp-etm-periphid-v1-1-2be1d0f8b93e@baylibre.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqDMBAF0KsMf+1AkxZbcpXShXW+dRaxISkii
- Hcv+A7wdjRWZ0OSHZWrN/8uSBI6wTgPy4fqhiSIl9iHGHr1vD1yUf6yFlYvs5valdM73u5GG9A
- JSuXk27k+X8fxB0WkHaxlAAAA
-X-Change-ID: 20261216-imx8mp-etm-periphid-d3efb247deda
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Shawn Guo <shawnguo@kernel.org>
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, Daniel Drake <ddrake@baylibre.com>
-X-Mailer: b4 0.14.3
+Date: Wed, 16 Dec 2026 16:09:25 +0000
 
-Commit ba345b77fae7 ("arm64: dts: imx8mp: remove arm,primecell-periphid
-at etm nodes") dropped the peripheral ID property from the device tree,
-causing it to be read from ETM registers during boot.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] dmaengine: ppc4xx: missing prototype for
+  ppc440spe_async_tx_find_best_channel()
+- [Low] dmaengine: ppc4xx: adma.h includes ../dmaengine.h instead of
+  linux/dmaengine.h
+--
 
-This causes early boot hangs on the FRDM-i.MX8MP around 5% of the time.
-The conditions for the hang are:
- - The ETM register read is performed by CPU1, CPU2 or CPU3
- - CPU0 is powered down (cpu-pd-wait)
- - CPU0 is not woken up by ongoing timer events, IPIs or GIC interrupts
-   (which are scarce during early boot)
+commit 269ce4c8e90f4fe8885006f8aa9c1091e90c3a48
+Author: Frank Li <Frank.Li@nxp.com>
 
-In testing, ETM reads only complete when CPU0 is alive, and if nothing
-wakes it up, the system will hang indefinitely.
+dmaengine: ppc4xx: fix build error by moving ../dmaengine.h include into ad=
+ma.h
 
-Readd arm,primecell-periphid to the device tree to avoid the problematic
-register read during early boot.
+This commit moves the ../dmaengine.h include from drivers/dma/ppc4xx/adma.c
+into drivers/dma/ppc4xx/adma.h to fix a build error.
 
-Fixes: ba345b77fae7 ("arm64: dts: imx8mp: remove arm,primecell-periphid at etm nodes")
-Signed-off-by: Daniel Drake <ddrake@baylibre.com>
----
- arch/arm64/boot/dts/freescale/imx8mp.dtsi | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/drivers/dma/ppc4xx/adma.c b/drivers/dma/ppc4xx/adma.c
+> index 3e43d6b0f7d11..f08c41c7c4e6c 100644
+> --- a/drivers/dma/ppc4xx/adma.c
+> +++ b/drivers/dma/ppc4xx/adma.c
+> @@ -31,8 +31,8 @@
+>  #include <linux/platform_device.h>
+>  #include <asm/dcr.h>
+>  #include <asm/dcr-regs.h>
+> +
+>  #include "adma.h"
+> -#include "../dmaengine.h"
+> =20
+>  enum ppc_adma_init_code {
+>  	PPC_ADMA_INIT_OK =3D 0,
 
-diff --git a/arch/arm64/boot/dts/freescale/imx8mp.dtsi b/arch/arm64/boot/dts/freescale/imx8mp.dtsi
-index bec64cbb3634..96d49defdd9b 100644
---- a/arch/arm64/boot/dts/freescale/imx8mp.dtsi
-+++ b/arch/arm64/boot/dts/freescale/imx8mp.dtsi
-@@ -415,6 +415,7 @@ soc: soc@0 {
- 		etm0: etm@28440000 {
- 			compatible = "arm,coresight-etm4x", "arm,primecell";
- 			reg = <0x28440000 0x1000>;
-+			arm,primecell-periphid = <0xbb95d>;
- 			cpu = <&A53_0>;
- 			clocks = <&clk IMX8MP_CLK_MAIN_AXI>;
- 			clock-names = "apb_pclk";
-@@ -431,6 +432,7 @@ etm0_out_port: endpoint {
- 		etm1: etm@28540000 {
- 			compatible = "arm,coresight-etm4x", "arm,primecell";
- 			reg = <0x28540000 0x1000>;
-+			arm,primecell-periphid = <0xbb95d>;
- 			cpu = <&A53_1>;
- 			clocks = <&clk IMX8MP_CLK_MAIN_AXI>;
- 			clock-names = "apb_pclk";
-@@ -447,6 +449,7 @@ etm1_out_port: endpoint {
- 		etm2: etm@28640000 {
- 			compatible = "arm,coresight-etm4x", "arm,primecell";
- 			reg = <0x28640000 0x1000>;
-+			arm,primecell-periphid = <0xbb95d>;
- 			cpu = <&A53_2>;
- 			clocks = <&clk IMX8MP_CLK_MAIN_AXI>;
- 			clock-names = "apb_pclk";
-@@ -463,6 +466,7 @@ etm2_out_port: endpoint {
- 		etm3: etm@28740000 {
- 			compatible = "arm,coresight-etm4x", "arm,primecell";
- 			reg = <0x28740000 0x1000>;
-+			arm,primecell-periphid = <0xbb95d>;
- 			cpu = <&A53_3>;
- 			clocks = <&clk IMX8MP_CLK_MAIN_AXI>;
- 			clock-names = "apb_pclk";
+[Severity: Medium]
+Does this fix the build completely once e41543a4c5c7 ("dmaengine: ppc4xx:
+adma: remove unused async_tx.h include") is applied?
 
----
-base-commit: 0f2b538a0e6998c94dc02dcd241df4fd668255a5
-change-id: 20261216-imx8mp-etm-periphid-d3efb247deda
+adma.c defines and exports ppc440spe_async_tx_find_best_channel(), whose
+only prototype is in arch/powerpc/include/asm/async_tx.h (included only via
+include/linux/async_tx.h).  Without it, CONFIG_AMCC_PPC440SPE_ADMA builds
+still fail under CONFIG_WERROR=3Dy with -Wmissing-prototypes.
 
-Best regards,
--- 
-Daniel Drake <ddrake@baylibre.com>
+Including <asm/async_tx.h> in adma.c (or keeping <linux/async_tx.h>) would
+preserve the prototype.
 
+> diff --git a/drivers/dma/ppc4xx/adma.h b/drivers/dma/ppc4xx/adma.h
+> index 0ec35382d274d..2730f25ce0703 100644
+> --- a/drivers/dma/ppc4xx/adma.h
+> +++ b/drivers/dma/ppc4xx/adma.h
+> @@ -11,6 +11,7 @@
+>  #include <linux/types.h>
+>  #include "dma.h"
+>  #include "xor.h"
+> +#include "../dmaengine.h"
+> =20
+>  #define to_ppc440spe_adma_chan(chan) \
+>  		container_of(chan, struct ppc440spe_adma_chan, common)
+
+[Severity: Low]
+Should adma.h include <linux/dmaengine.h> instead of ../dmaengine.h, while
+adma.c keeps its direct include of ../dmaengine.h?
+
+Contrary to the commit message, adma.h does not use any internal dmaengine
+definitions from ../dmaengine.h; it only references struct dma_device,
+struct dma_chan, and struct dma_async_tx_descriptor from the public
+<linux/dmaengine.h>.
+
+Meanwhile, adma.c directly calls private helpers from ../dmaengine.h such
+as dma_cookie_init() and dmaengine_desc_get_callback_invoke(), so removing
+the include there leaves adma.c relying on an indirect include.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216160022.1947=
+312-1-Frank.Li@oss.nxp.com?part=3D1
