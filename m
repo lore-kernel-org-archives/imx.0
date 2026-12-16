@@ -1,74 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.3.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410535;
-	b=voQR9I1GPeb8vgxOUKHrwpfhxVJt8Sv4J/rDwwu21LWnzhJnIWoZFgUTLMADUnzvsGEz
-	 Nb0MrfArtE0i3dXO+sj8TZvO0NDiRTOTGtt6B7yIYQ2w/VsDvTFRYqONKvPYU04/FUduk
-	 acbT3bmy0bS1aYyvCgWfe8Iypnq9+k/sO2II0pESHVApe86LcVye4cnW/sUN45biS5rmL
-	 kk0o53vR0VWLg8e2EluxISsIfHEHmRuqVzIXf/X4m0vgmsGzR4Irl13sD+Vy1Lzofkusp
-	 1Hy4ns8WAUxXMixCdphpsKyZaDC2K90ReLOFMbOGHmjl6/2ZeHQyhiUhmLFxluwGC5Q==
+	t=1797410571;
+	b=KPfVX8PMdd1nHPezabukfPl0UeDbJ1tTR3Sc/vC/SSORDLO8GmK2M1Kn1/nh/kgHK6Lq
+	 7mJbwRkswHLZnHNgVSEBFT3WS/baelUhkF4ZfHYUgYwHOk1CTd1ZjssXvwureyPqMr/29
+	 WRARjXspCPk798pWCQr57urX6fbLPuPMOQq1Ei3hcwt8hxKAj8IUnXwn5M+rdalLuM2G6
+	 oq4MnalUQvO2g5ZfgeBZ2+p7PHutjTsBGqQ+xU0OsY9fWk55FSyAemaGOjypEQR5GJbcb
+	 z2V0jrYyz2qyne8O2mZREFgtNGD7u0QmxFgTe2ODS36rwcG/X+dAXg6szNaPc4PXk7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410535;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Organization:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Virus-Scanned;
-	bh=BQk8PLLVf9xnA+aaW6Ys6f16zY/1b8MHxgfJSsX6UE0=;
-	b=n19999n6bwlAkFrHie/kVkF6UClkk4CggTJCjjx5g5XhZ/SptaxWFiwREol7vpNaJZOE
-	 BER7aCLO3lnJ8Bc9zYCOJ0rPqIKGzh7k+FmGbFzpfeyjzYVM4J5KFCpnsveSbOSRdBpYK
-	 V4Bz0BoBrF4LJ+/W+zNTo3iCJlaeAaKDmj3t03rz1gDnXKzq4oo+DarmoaDVRvvh+rldu
-	 w5MAfoj72idzWX6fz62liXMas96O8pP+ChZog4fcawBJT6hKWbVce6qpnwHVOMI1Uhkqb
-	 Xn1idFblxObsv7hgFjt4ENSpADMaKOM+l7R962OKzUPmnajnmPq5oqbJ2T3azBY8oxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410571;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=k3f6Z4qSWxTXbpPriPrnNt+EUyZxsvQzg4z67GrUQVk=;
+	b=yAt6otnAo3oRygn6RDaTTsYbfh786FTrUfXm/fT4YV0tkm3OEhEnEpj1mNJYqeXp79o4
+	 IsZh3KlhT5bOKElhaE/AMoXmbCLN/zzGJgl3ZkqVEEQ+h7oL/r09IKvJ47myu4/ElL4EA
+	 kCt+AQFcsyx16hGOlfLXiUnG6qbwNGF2Nla3qWCQz7q2pWVMZMo+cHy8i7F/LhRt60r5l
+	 bWF7hBvaY5NxMdUYPb3z/eBq8OqMPaPyWO7VjBRB7E6KHT8P+qvhy4E6+/I/LBsolwB8H
+	 chVQwM9QtzkblenfyRlTWMHPkH2Z7yEcfnNRwsvECVN80VHPjtIFPgPj15lLIF/mabg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ew.tq-group.com;
-	spf=pass smtp.mailfrom=ew.tq-group.com;
-	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=KYyTRR3p;
-	arc=none smtp.remote-ip=188.40.3.216
-Received: from www537.your-server.de (www537.your-server.de [188.40.3.216])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lIN1Hyoi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D52D0606A31F;
-	Wed, 16 Dec 2026 08:42:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D52D0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ew.tq-group.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ew.tq-group.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD0F6606A31F;
+	Wed, 16 Dec 2026 08:42:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=KYyTRR3p
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=ew.tq-group.com; s=default2602; h=Content-Type:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
-	:Reply-To:Content-ID:Content-Description;
-	bh=BQk8PLLVf9xnA+aaW6Ys6f16zY/1b8MHxgfJSsX6UE0=; b=KYyTRR3ptmDAEDYmcQ94hHKaLx
-	arkXA5um4bpiwb2Ep0td0O0Aq9q3dlhmlixbBUKrbdCdsZcuW+FqhhVE0UlbARcyZE40lTsE/sp/b
-	4sC2WatHn+LKQGFNT9n+6lWVYep+/9MaOpjrdo0G8CAdFu9D5A9zrt0Bb76sfP3MNZSKwijeJsXHh
-	7pjCVfjUS2f6P7B3BCMYOgVQo2JKCYhQcMVMgYIUpTstfiZnO91j6TlMs45D9EhQw6dLOVLxmrhIv
-	5YBqW39aDHE6YyLmKZtnQCFR8H9DPm0CaXPxtEr3UODeQ4edmOPlBPaMteO6H9F7ODYV0v9FMFQ6X
-	Eb48oBgw==;
-Received: from sslproxy04.your-server.de ([78.46.152.42])
-	by www537.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96.2)
-	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xdkaN-000KhX-08;
-	Wed, 16 Dec 2026 09:42:07 +0100
-Received: from localhost ([127.0.0.1])
-	by sslproxy04.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xdkaM-000LKA-1t;
-	Wed, 16 Dec 2026 09:42:06 +0100
-From: Alexander Stein <alexander.stein@ew.tq-group.com>
-To: Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
- linux-arm-kernel@lists.infradead.org
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
- Fabio Estevam <festevam@gmail.com>, Dong Aisheng <aisheng.dong@nxp.com>,
- Jacky Bai <ping.bai@nxp.com>, LnxRevLi@nxp.com, imx@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- Stefan Ghetu <stefan.ghetu@nxp.com>, Stefan Ghetu <stefan.ghetu@nxp.com>
-Subject: Re: [PATCH] soc: imx: Report i.MX6QP in the SoC device attributes
-Date: Wed, 16 Dec 2026 09:42:04 +0100
-Message-ID: <4491484.mvXUDI8C0e@steina-w>
-Organization: TQ-Systems GmbH
-In-Reply-To: <20261215125033.2253286-1-stefan.ghetu@nxp.com>
-References: <20261215125033.2253286-1-stefan.ghetu@nxp.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lIN1Hyoi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 835E71F00936;
+	Wed, 16 Dec 2026 08:42:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797410571;
+	bh=k3f6Z4qSWxTXbpPriPrnNt+EUyZxsvQzg4z67GrUQVk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=lIN1HyoiniQZ0B6phAWnEJHURN6/NtkGVcqYuuQ+wv2mGcdfUGbANmgYKsOFluEGE
+	 M2Thf8U07RaIlACJ9c1kbX9u6+GOHvcQMnt7ia5gppgiz6XoXd1xZFQmCTCIXH2Uk5
+	 1czyH0qmDa/wTIqO+FZ2TLnRbLOIIHDBpV6kL1xTZ87mfX0MC4jaVNSJgKFpK94etX
+	 fUQqzQHYeFqrGU/T6EHRnxLKshL27r6bw1BKDe0uTeX1RHHlN8YkZyHKXwxbIOcEGf
+	 w3EcUPanpBg7JBeYABE3XvQ6R63FeJ5PhD/U0J7mjz/TyqN4CQRlxbDtc8ATY2xbeU
+	 22V1c5xexYEaw==
+Message-ID: <sashiko-outbox-272542@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v17 9/9] serial: 8250: defer DMA cleanup if a channel
+ fails to stop
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "James Hilliard" <james.hilliard1@gmail.com>
+Cc: linux-serial@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
+In-Reply-To: <20261215-submit-serial-8250-dma-cancel-v1-v17-9-24b663105f8d@gmail.com>
+References: <20261215-submit-serial-8250-dma-cancel-v1-v17-0-24b663105f8d@gmail.com>
+ <20261215-submit-serial-8250-dma-cancel-v1-v17-9-24b663105f8d@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -78,94 +61,225 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Virus-Scanned: Clear (ClamAV 1.4.7/28213/Wed Dec 16 07:28:45 2026)
+Date: Wed, 16 Dec 2026 08:42:51 +0000
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] serial: 8250: UAF of serial8250_dma_ctx without RCU grace
+  period on release
+- [Medium] serial: 8250: unbounded 1 Hz non-deferrable retry polling on
+  DMA stop failure
+- [Medium] serial: 8250: power-off and suspend proceed while deferred
+  DMA is still active
+- [Medium] serial: 8250: shutdown tears down LCR, FIFOs, and RX while
+  DMA failed to stop
+- [Medium] serial: 8250: CAP_SYS_ADMIN open bypasses
+  serial8250_dma_busy() quarantine
+--
 
-Am Dienstag, 15. Dezember 2026, 13:50:33 Mitteleurop=C3=A4ische Normalzeit =
-schrieb Stefan Ghetu:
-> From: Jacky Bai <ping.bai@nxp.com>
->=20
-> i.MX6QP identifies itself as i.MX6Q with a silicon revision of 2.0 or
-> later. imx6q_init_machine() already handles this when printing the
-> silicon revision at boot, but the SoC device registered by
-> imx_soc_device_init() still reports "i.MX6Q" in
-> /sys/devices/soc0/soc_id together with the raw i.MX6Q revision.
->=20
-> Report "i.MX6QP" as soc_id on these parts and apply the same revision
-> adjustment, so that the sysfs attributes match the boot message.
->=20
-> This changes the soc_id and revision reported to userspace on i.MX6QP.
-> No in-kernel soc_device_match() user matches on "i.MX6Q", so drivers
-> are not affected.
+commit a8f40614e0b4e03b67139844cc36a957dfe107af
+Author: James Hilliard <james.hilliard1@gmail.com>
 
-That about the i.MX6DP?
+serial: 8250: defer DMA cleanup if a channel fails to stop
 
-Best regards
-Alexander
+This commit allocates a per-open RCU-protected DMA callback context so that
+if dmaengine_terminate_sync() fails during shutdown, serial8250_release_dma=
+()
+detaches the TX buffer, defers channel teardown to a delayed retry worker,
+and rejects subsequent port startups with -EBUSY until cleanup completes.
 
->=20
-> Signed-off-by: Jacky Bai <ping.bai@nxp.com>
-> Signed-off-by: Dong Aisheng <aisheng.dong@nxp.com>
-> Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
-> ---
->  drivers/soc/imx/soc-imx.c | 16 +++++++++++++---
->  1 file changed, 13 insertions(+), 3 deletions(-)
->=20
-> diff --git a/drivers/soc/imx/soc-imx.c b/drivers/soc/imx/soc-imx.c
-> index 504ebce18793a..08763b11777ec 100644
-> --- a/drivers/soc/imx/soc-imx.c
-> +++ b/drivers/soc/imx/soc-imx.c
-> @@ -31,6 +31,7 @@ static int __init imx_soc_device_init(void)
->  	struct device_node *root;
->  	struct regmap *ocotp =3D NULL;
->  	const char *soc_id;
-> +	u32 soc_rev =3D imx_get_soc_revision();
->  	u64 soc_uid =3D 0;
->  	u32 val;
->  	int ret;
-> @@ -96,7 +97,16 @@ static int __init imx_soc_device_init(void)
->  		break;
->  	case MXC_CPU_IMX6Q:
->  		ocotp_compat =3D "fsl,imx6q-ocotp";
-> -		soc_id =3D "i.MX6Q";
-> +		/*
-> +		 * SoCs that identify as i.MX6Q >=3D rev 2.0 are really i.MX6QP,
-> +		 * with i.MX6QP revision =3D i.MX6Q revision - (1, 0).
-> +		 */
-> +		if (soc_rev >=3D IMX_CHIP_REVISION_2_0) {
-> +			soc_id =3D "i.MX6QP";
-> +			soc_rev -=3D 0x10;
-> +		} else {
-> +			soc_id =3D "i.MX6Q";
-> +		}
->  		break;
->  	case MXC_CPU_IMX6UL:
->  		ocotp_compat =3D "fsl,imx6ul-ocotp";
-> @@ -179,8 +189,8 @@ static int __init imx_soc_device_init(void)
+Link: https://lore.kernel.org/r/20261029222734.3086943-2-rrangel@chromium.o=
+rg/
+
+> diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250=
+/8250_dma.c
+> index c9b2bbeae2d7d..566107cc14f74 100644
+> --- a/drivers/tty/serial/8250/8250_dma.c
+> +++ b/drivers/tty/serial/8250/8250_dma.c
+
+[ ... ]
+
+> @@ -581,41 +631,148 @@ int serial8250_request_dma(struct uart_8250_port *=
+p)
+
+[ ... ]
+
+> +static void serial8250_dma_retry(struct work_struct *work);
+> +static DECLARE_DELAYED_WORK(serial8250_dma_work, serial8250_dma_retry);
+> +
+> +static void serial8250_dma_retry(struct work_struct *work)
+> +{
+> +	struct serial8250_dma_ctx *ctx, *next;
+
+[ ... ]
+
+> +	if (!list_empty(&serial8250_dma_pending))
+> +		queue_delayed_work(system_freezable_wq, &serial8250_dma_work, HZ);
+> +	mutex_unlock(&serial8250_dma_lock);
+> +}
+
+[Severity: Medium]
+Does declaring serial8250_dma_work with DECLARE_DELAYED_WORK() and re-arming
+it every second indefinitely cause perpetual idle wakeups on a permanent DMA
+termination failure?
+
+Because the timer is non-deferrable and has no backoff or retry cap, a
+permanently stuck channel wakes idle CPUs at 1 Hz for the rest of system
+uptime, blocking deep C-states and S0ix.  On providers such as
+tegra186-gpc-dma, tegra_dma_terminate_all() also busy-polls
+tegra_dma_stop_client() for 5 ms with interrupts disabled under tdc->vc.lock
+and dumps channel registers on timeout, injecting repeated IRQ-disabled
+stalls and continuous kernel log spam.  Using DECLARE_DEFERRABLE_WORK() with
+exponential backoff or a bounded retry count would avoid this.
+
+[ ... ]
+
+> +	/* A failed terminate_sync() does not synchronize callbacks. */
+> +	RCU_INIT_POINTER(ctx->port, NULL);
+> +	done =3D serial8250_dma_stop(ctx, p->port.dev);
+> +	if (!done)
+> +		synchronize_rcu();
+
+[Severity: High]
+Can skipping synchronize_rcu() when serial8250_dma_stop() returns true cause
+a use-after-free of ctx in a DMA completion callback?
+
+dmaengine_terminate_sync() calls dmaengine_synchronize(), which is a no-op
+when a DMA provider leaves device_synchronize NULL.  DesignWare DMA
+(drivers/dma/dw/core.c, used with 8250_dw and 8250_lpss) leaves
+device_synchronize NULL, does not kill dw->tasklet in dwc_terminate_all() or
+dwc_free_chan_resources(), and invokes callbacks outside dwc->lock in
+dwc_descriptor_complete():
+
+CPU0 (softirq)                    CPU1
+dw_dma_tasklet()
+  dwc_descriptor_complete()
+    unlock(&dwc->lock)
+                                  serial8250_release_dma()
+                                    RCU_INIT_POINTER(ctx->port, NULL)
+                                    serial8250_dma_stop()
+                                      dwc_terminate_all() -> 0
+                                      dmaengine_synchronize() (no-op)
+                                      dma_release_channel()
+                                    kfree(ctx)
+    serial8250_tx_dma_callback(ctx)
+      rcu_dereference(ctx->port)  <-- use-after-free
+
+serial8250_dma_retry() has the same race when it calls kfree(ctx) and
+module_put(THIS_MODULE) right after serial8250_dma_stop() succeeds.  Freeing
+ctx via kfree_rcu() or unconditionally calling synchronize_rcu() before
+kfree(ctx) (and before module_put() in the retry worker) would close the
+race.
+
+>  	scoped_guard(uart_port_lock_irqsave, &p->port) {
+> +		dma->ctx =3D NULL;
+> +		dma->rxchan =3D NULL;
+> +		dma->rx_buf =3D NULL;
+>  		dma->rx_running =3D 0;
+>  		dma->rx_terminating =3D false;
+>  		dma->rx_pause_pending =3D false;
+> -	}
+> -	dma_free_coherent(dmaengine_get_dma_device(dma->rxchan), dma->rx_size,
+> -			  dma->rx_buf, dma->rx_addr);
+> -	dma_release_channel(dma->rxchan);
+> -	dma->rxchan =3D NULL;
+> -
+> -	/* Release TX resources */
+> -	dmaengine_terminate_sync(dma->txchan);
+> -	dma_unmap_single(dmaengine_get_dma_device(dma->txchan), dma->tx_addr,
+> -			 UART_XMIT_SIZE, DMA_TO_DEVICE);
+> -	dma_release_channel(dma->txchan);
+> -	dma->txchan =3D NULL;
+> -	scoped_guard(uart_port_lock_irqsave, &p->port) {
+> +		dma->txchan =3D NULL;
+>  		dma->tx_running =3D 0;
+>  		dma->tx_terminating =3D false;
+>  		dma->tx_paused_for_flush =3D false;
+> -		uart_xmit_unblock(&p->port);
+> +		if (ctx->txchan)
+> +			ctx->tx_buf =3D uart_xmit_detach(&p->port);
+> +		else
+> +			uart_xmit_unblock(&p->port);
+> +	}
+
+[Severity: Medium]
+As reported by Raul E Rangel on v9 [1], does clearing dma->rx_running and
+dma->tx_running and returning void when serial8250_dma_stop() fails allow
+shutdown to reset FIFOs and touch UART_RX while DMA is still active?
+
+Immediately after serial8250_release_dma() returns, serial8250_do_shutdown()
+(and omap_8250_shutdown()) still writes UART_LCR, calls
+serial8250_clear_fifos(), and reads UART_RX.  On 8250_dw, writing UART_LCR
+triggers dw8250_check_lcr() -> dw8250_idle_enter(), where dw8250_pause_dma()
+becomes a no-op because rx_running and tx_running were already zeroed, so
+loopback mode and FIFO resets run concurrently with the un-terminated DMA
+transfer.
+
+> +	if (done) {
+> +		kfree(ctx);
+> +		return;
 >  	}
 > =20
->  	soc_dev_attr->revision =3D kasprintf(GFP_KERNEL, "%d.%d",
-> -					   (imx_get_soc_revision() >> 4) & 0xf,
-> -					   imx_get_soc_revision() & 0xf);
-> +					   (soc_rev >> 4) & 0xf,
-> +					   soc_rev & 0xf);
->  	if (!soc_dev_attr->revision) {
->  		ret =3D -ENOMEM;
->  		goto free_soc;
->=20
-> base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
->=20
+> -	dev_dbg_ratelimited(p->port.dev, "dma channels released\n");
+> +	/* Keep the DMA slave and callback code alive beyond port removal. */
+> +	ctx->dev =3D get_device(p->port.dev);
+> +	ctx->mapbase =3D p->port.mapbase;
+> +	ctx->iobase =3D p->port.iobase;
+> +	__module_get(THIS_MODULE);
+> +	guard(mutex)(&serial8250_dma_lock);
+> +	list_add(&ctx->node, &serial8250_dma_pending);
+> +	queue_delayed_work(system_freezable_wq, &serial8250_dma_work, HZ);
+>  }
 
+[Severity: Medium]
+As reported by Raul E Rangel on v9 [1], does taking only get_device() here
+still allow the UART to be powered off or suspended while deferred DMA is
+active?
 
-=2D-=20
-TQ-Systems GmbH | M=C3=BChlstra=C3=9Fe 2, Gut Delling | 82229 Seefeld, Germ=
-any
-Amtsgericht M=C3=BCnchen, HRB 105018
-Gesch=C3=A4ftsf=C3=BChrer: Detlef Schneider, R=C3=BCdiger Stahl, Stefan Sch=
-neider
-http://www.tq-group.com/
+Once shutdown returns, serial core unconditionally calls
+uart_change_pm(state, UART_PM_STATE_OFF) in uart_tty_port_shutdown() and
+uart_suspend_port().  On 8250_dw, dw8250_runtime_suspend() then disables the
+UART and APB clocks while the DMA channel is still targeting the FIFO; on
+8250_mtk, mtk8250_runtime_suspend() can spin forever waiting on
+MTK_UART_DEBUG0 if stuck TX DMA keeps the UART busy; and uart_suspend_port()
+returns 0, letting system suspend freeze system_freezable_wq while the
+channel remains active.
 
+[ ... ]
 
+> diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/825=
+0/8250_port.c
+> index b26a722520af3..5be415a1c084b 100644
+> --- a/drivers/tty/serial/8250/8250_port.c
+> +++ b/drivers/tty/serial/8250/8250_port.c
+
+[ ... ]
+
+> @@ -2464,6 +2458,10 @@ static int serial8250_startup(struct uart_port *po=
+rt)
+>  	struct uart_8250_port *up =3D up_to_u8250p(port);
+>  	int ret;
+> =20
+> +	/* Even PIO must not race an old transfer on this UART. */
+> +	if (serial8250_dma_busy(port))
+> +		return -EBUSY;
+> +
+
+[Severity: Medium]
+As reported by Raul E Rangel on v9 [1], can a CAP_SYS_ADMIN open bypass this
+serial8250_dma_busy() quarantine?
+
+When ops->startup() returns -EBUSY, uart_port_startup() converts any
+non-zero return value into 1 for CAP_SYS_ADMIN callers, causing
+uart_port_activate() to mark the port active and uart_open() to return 0.
+On that open descriptor, TIOCSERCONFIG is dispatched in uart_ioctl() before
+the tty_io_error() check and runs uart_do_autoconfig() -> release_port() and
+serial8250_config_port() -> autoconfig(), which can unmap resources, enable
+loopback, reset FIFOs, and read UART_RX while the deferred DMA transfer is
+still running.
+
+[1] https://lore.kernel.org/r/20261103161104.2449407-8-rrangel@chromium.org
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-submit-ser=
+ial-8250-dma-cancel-v1-v17-0-24b663105f8d@gmail.com?part=3D9
