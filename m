@@ -1,57 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429134;
-	b=1kejUlS4RdvM9w+7pu5pRICyQkw62eReEzWK+Pkwu4F6nIHgB7TMEu01pb/7TFWGTF5S
-	 P6FKkEpt4E/Enw+WuwRgkNiu1JN+ua7bK90tXf4LywZgluEh0kU10gqlUlgOiYOGwtl1V
-	 q9sv33b3JBZtlfjP4aHZpNa3aJabngKsBHbOzQ9GN0oubCM9me/783yL1voIz9V1qAIpi
-	 6eFgyqiKvXDT0L8IK6jUqkBa3KUnCcx6yVZjFRT//8lj0DabLdaX6PXtSwMvvi6kKkZpE
-	 34aL/MlqlBYdAvHC3wQjKZfLgYpi046Rh+Fqxt4t+CGos9nv/MvC0LqZ4VMyxhtVQTA==
+	t=1797429144;
+	b=qW0DMLuQDV2h9oC4RnqS0PvHyBRZCBRSzm4HdrrVZ7NGCwA7PL97QMNT2fYNm+GcziCJ
+	 weyxoX9UKEzumaQzQ47zkK0d82Uu56L0wrJ4XS8Ux7F4VKoh6I3ezAW39hURFFF3OyybS
+	 lEcnvCOK44799kU6RY6FdD/yEd3r+gyOntZd61JXSs+5z4JnljlipPf67UnVtQUX2+lJz
+	 P1Y54Fjvj56ICSJ6De9joPHcjb3iStEFJrka0P1/+Zla+NJjrXz6TchyeSUxxrJcMHHW4
+	 h7Chk7wXRpgDctFLA+BaCKLzeD3ObKvzvrJJNT3YuVzi1xmjq8ee4muwJXIOArqgo/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429134;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=7miNUv1SjkdgwyWHjvccs0MhsiktyU3T1oLyYzCqeVo=;
-	b=h9hg7RAqlt6xrNmPO9bcNt1hoCRoo00AZm7dTJaWKVQ/55gySV2nG4pNb+4vM3/cAeVD
-	 kSPL9BZH0bzTbxTvvnXk1ZDW6tV7LJyqOMPNwjDuSdv7i0HPqwm98q6lnlfNsQyi+G/At
-	 8Qm+a7tx82zxdpaN7I1Orq+p0yg8+0zoghwIoiBcBv3+E9OijEdZDPH23WLdpfJn1Bugi
-	 YV9qbhYCMDc5P0gd1TYI6hJZxM7vMISMMUlbI9jUkkalVc3QnJgOEgmcCNpRifXXlXYnp
-	 HW1vTUqKo0ZZcgp5xvU74wCJjUtv9vTnBf1MCSbAHLpLDTV60VfepYpu2RBV3FGiwMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429144;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=4+Gnq9VKiQdK1yM5QXERn+FcyWu+tcLsPAi/Blo01sM=;
+	b=jxvgUrpsBmt2hG+qGAQGlCCCbg1+VX4gXjJmNPZ4Aof1QIxEj6OlECC/f2hM4yG70HRk
+	 8cP7ssIYPg4hAyQLe2infhFnkCOLPtdQHyWIVGV47QlN+Kcxye1z4waNdxKCggVkthvEJ
+	 nx/G53v/yNg+ilU96hiWrwNJBd9PiLWg+tQmHgv6Ae8I1lZkvxv1tnsONO+MoOdPl7BrF
+	 +AP09+Ugnp0+TV7YLGz4P8FDdSMIqyRetWqi/HYQN6Yky/7RVf4KiIgIbQp1MkABJkNm+
+	 hsWrCE/HkFfxlzIMLNaSXxmjwOMCqdL8+l0NIZg4hXTp+JQAhmys+Rwn1mXvYuPV/kQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Qqf4TbwJ;
-	arc=none smtp.remote-ip=79.135.106.102
-Received: from mail-106102.protonmail.ch (mail-106102.protonmail.ch [79.135.106.102])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SlhrYWqt;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0D0B606A32C
-	for <imx@lists.linux.dev>; Wed, 16 Dec 2026 13:52:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0D0B606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F8B1606A320
+	for <imx@lists.linux.dev>; Wed, 16 Dec 2026 13:52:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F8B1606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Qqf4TbwJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797429125; x=1797688325;
-	bh=7miNUv1SjkdgwyWHjvccs0MhsiktyU3T1oLyYzCqeVo=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=Qqf4TbwJAmPsK6E4vq/V4AHkLEzhEZJVuhjg1bWOJ9iCwzYYxjKcs7AGj/pPmn0RB
-	 7NgeKRlVtlNYcAZ5hUDalROe3tmcCP/xYfvhQPlDpxOGwpooV8nG66oFW9eo0jgE33
-	 +rWtVzg1y6AMmZ1/26Gcvv7ZEcTkPDiBWhAa5P95AwLg8SaRk1UPiEn7UH9i2+uqKV
-	 ffN83WF6pJOV2i5Eb5w4fu5RDzU6kdnfpbnKp7uEnxRieRWQAYLFBlGfrZG2lm5Xjk
-	 weJyRA5e7XZ0HyqqnLgamJkgb0ho9+kSHuqKtN505sp4vL/Rcwb0rMOiFTFQVUiuFN
-	 MqvpZ0DFp4/AQ==
-Date: Wed, 16 Dec 2026 13:51:58 +0000
-To: =?utf-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-From: Minwoo Choi <binast.c@proton.me>
-Cc: Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, "linux-pwm@vger.kernel.org" <linux-pwm@vger.kernel.org>, "imx@lists.linux.dev" <imx@lists.linux.dev>, "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, Thierry Reding <thierry.reding@gmail.com>
-Subject: [PATCH] pwm: imx27: Disable clocks if PWM registration fails
-Message-ID: <N7vSC00efTO42cuCOxhJ8Org8kP55zLJW0d3uupwBeBp_mVIJ5Ag_geHxvUwcqnfEcyah_35h0j4REwR_0JbN_3bkAdInKmNwVN5g2zY98k=@proton.me>
-Feedback-ID: 240701770:user:proton
-X-Pm-Message-ID: 05e3843191f663515845bb65585c4b9354308ea7
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SlhrYWqt
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 453D7C0728F;
+	Wed, 16 Dec 2026 13:52:38 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 23DD760887;
+	Wed, 16 Dec 2026 13:52:21 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A95DE103C1D44;
+	Wed, 16 Dec 2026 14:52:10 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797429135; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=4+Gnq9VKiQdK1yM5QXERn+FcyWu+tcLsPAi/Blo01sM=;
+	b=SlhrYWqtiQ6Ar8mJ5YRWHWzQThzCk0kHYPmcn6qO3XUbXSoV/h3Hhd13DjW6wH9kEHYLb1
+	BS8Fg0PD2EattZMjcFW42nidEL7QTugZlFzbOi17Xx79HJa2/KyNRqdQSgr5hkPhrSt8C6
+	DT5YAN8Iss2R9ce9z0Bv2khONu0mkeaZjw/CuqyB8qnfkl6umeDgi6JFIAZsUttbQWrT+A
+	x3Cavx3AvQUYzMWQuFlKn2G8bugVoruwuxZgXP4ZTzeyMVp30+rc4Eo/0osGjNDL9C7T/9
+	xpiiIA4iLqlCkG9t0QhIxU/uYzgzr5l7va2kCiMTqavxKWkahfYWRwmTOw35RA==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Jerome Brunet <jbrunet@baylibre.com>
+Cc: Brian Masney <bmasney@redhat.com>,  Stephen Boyd <sboyd@kernel.org>,
+  Abel Vesa <abelvesa@kernel.org>,  Peng Fan <peng.fan@nxp.com>,  Frank Li
+ <Frank.Li@nxp.com>,  Sascha Hauer <s.hauer@pengutronix.de>,  Pengutronix
+ Kernel Team <kernel@pengutronix.de>,  Fabio Estevam <festevam@gmail.com>,
+  Rob Herring <robh@kernel.org>,  Krzysztof Kozlowski <krzk+dt@kernel.org>,
+  Conor Dooley <conor+dt@kernel.org>,  Thomas Petazzoni
+ <thomas.petazzoni@bootlin.com>,  Ian Ray <ian.ray@gehealthcare.com>,
+  =?utf-8?Q?Herv=C3=A9?= Codina <herve.codina@bootlin.com>,  Luca Ceresoli
+ <luca.ceresoli@bootlin.com>,  linux-clk@vger.kernel.org,
+  linux-kernel@vger.kernel.org,  imx@lists.linux.dev,
+  linux-arm-kernel@lists.infradead.org,  devicetree@vger.kernel.org
+Subject: Re: [PATCH 0/5] clk: Use v2 rate calculation on i.MX8MP
+In-Reply-To: <87cxsvh6po.fsf@bootlin.com> (Miquel Raynal's message of "Tue, 27
+	Oct 2026 09:45:55 +0100")
+References: <20261021-ge-clk-lcm-v1-0-246cc35b5ffb@bootlin.com>
+	<atjIIHkoNwBVDO5b@redhat.com>
+	<1jtsmch5id.fsf@starbuckisacylon.baylibre.com>
+	<87h5icnzs9.fsf@bootlin.com>
+	<1j8q3kkd8t.fsf@starbuckisacylon.baylibre.com>
+	<87cxsvh6po.fsf@bootlin.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Wed, 16 Dec 2026 14:52:09 +0100
+Message-ID: <87sdzxbaeu.fsf@bootlin.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -63,52 +87,148 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-When firmware left a PWM running, pwm_imx27_probe() keeps its clocks
-prepared and enabled. If devm_pwmchip_add() then fails, the probe
-returns without balancing those clock references. For a disabled PWM,
-the clocks were already released before registration.
+Hello Brian, J=C3=A9r=C3=B4me,
 
-Disable and unprepare the clocks on registration failure only when the
-PWM enable bit caused the probe to keep them on.
+On 27/10/2026 at 09:45:55 +01, Miquel Raynal <miquel.raynal@bootlin.com> wr=
+ote:
 
-An x86_64 QEMU KUnit test forced registration failure with the enable
-bit set. The test clock prepare count remained one before this change
-and returned to zero after it.
+> Hi Jerome,
+>
+>>>> For rate negotiation, my suggestion would be to reuse what the
+>>>> framework already has: clock ranges, and re-running .determine_rate()
+>>>> on the children being dragged along, with the common ancestor's rate
+>>>> pinned. When that rate does not suit a sibling's range, other ancestor
+>>>> rates can be tried within the constraints, rather than giving up.
+>>>>
+>>>> clk_set_rate() is a best effort function. It tries to get as close to
+>>>> the request as possible, honoring the ranges of every clock along the
+>>>> path, and it is up to the consumer to decide whether the result is
+>>>> good enough. That decision is lost if the framework recomputes the
+>>>> rates of a sibling branch on its own. Ranges could help it decide:
+>>>> either "I'm fine with the new rate", or -EBUSY.
+>>>
+>>> I see an upside with this approach: we could keep one single rate
+>>> negotiation logic. But it still requires modifications to be done on a
+>>> per user basis to be enabled (but that is needed from your perspective).
+>>>
+>>> While I fully understand all the concerns expressed above, there has
+>>> been one minor point that arose while working on your series: it's
+>>> very hard to determine the tolerance beyond which the clock rate shall
+>>> be refused. Expect bikeshedding on a per driver basis.
+>>
+>> This is my point exactly. Each consumer is going to need to do its own
+>> thing and it is why I would prefer if the decision was not a core or
+>> a provider thing.
+>>
+>> A decision must be made somewhere. I don't really see where else it
+>> could be made than with the consumer. It is the only one which has
+>> any idea what it is trying acheive.
+>
+> I agree, the consumer must make that choice. But I just wanted to warn
+> against the risk of endless discussions about what this tolerance should
+> be in each and every user. Myself, I didn't know what tolerance would be
+> fine for my own case. 1% seems ok, it leaves enough room for the CCF to
+> find a working set of dividers without risking a breaking choice, but
+> maybe some day someone will come with a panel that cannot be supported
+> with this limit, and maybe 1.5 or 2% would have been okay for
+> them. Since that's a very empirical limit, expect some back and forth on
+> those. "Back and forth" also means "more load on clk maintainers".
+>
+>> If the range is about HW capability (from the clock side I mean),
+>> a range can be set from the provider. Some already do that and I
+>> think it is fine for that purpose. In the experiment I've provided,
+>> I did not enable the propagation logic in that case, on purpose.
+>> It could constrain the clock tree for clock that are actually
+>> unused. It still participate in the decision logic if a consumer
+>> enable it however.
+>>
+>>>
+>>>> What I'm suggesting is to treat any clock with a range as one that
+>>>> needs updating. Its consumer cared enough to tell us what it can and
+>>>> cannot cope with. That removes the need for a specific flag, and puts
+>>>> the rate policy in the consumer, which is where I'd prefer use case
+>>>> choices to live, rather than in the provider or the core. It would
+>>>> also fix clocks being dragged out of their range during an update.
+>>>> Presumably, a clock without a range does not care enough to give us a
+>>>> decider, so the framework has no basis to act on its behalf and keeps
+>>>> today's behavior. I think this behavior will keep on being good enough
+>>>> for the vast majority clocks out there and it is a lot lighter
+>>>> on the math side (which is already quite severe as it is)
+>>>
+>>> Well, yeah, I see we share conclusions :-)
+>>>
+>>>> I've been checking whether the idea is remotely feasible. It involves
+>>>> multiple planning stages and multiple tops. It is still very rough,
+>>>> but there is the beginning of something:
+>>>>
+>>>> https://github.com/jbrun3t/linux/commits/clk/clk-rate-range-update/
+>>>>
+>>>> Miquel, if you fancy trying it, please let me know whether it works
+>>>> for you. All you should need is to set a range on the clocks you care
+>>>> about.
+>>>
+>>> I managed to pull most of the clock patches in your branch and apply
+>>> them to my 7.2 branch (with a couple of tweaks). I then made the changes
+>>> to request a tolerance as you hinted (available below) in the two
+>>> relevant drivers: it worked as expected!
+>>>
+>>> While doing so, I realized the whole operation (set rate, set rate
+>>> range, get rate and verify) needs to be repeated almost identically in
+>>> every user of the "tolerance composition" logic, which probably
+>>> indicates that a core helper would be relevant instead. I had in mind
+>>> something like ~clk_set_rate_and_tolerance() which would do the
+>>> equivalent of my fsl_ldb_link_rate_set() and lcdif_pixel_rate_set()
+>>> helpers.
+>>
+>> Indeed, I suppose an helper could be introduced for that if we don't
+>> already have one. It does not even depend on the experiment presented
+>> here. As long as there is a user for it, it would be fine IMO.
+>>
+>> Maybe something that takes a rate and a ratio, like the duty cycle API
+>> ?
+>
+> Definitely.
+>
+>>>> Sorry for this rather long explanation.
+>>>>
+>>>> Brian, your series is what got this discussion going, I know a lot of
+>>>> efforts have gone into it already. I'd be glad to work on this togethe=
+r.
+>>>
+>>> In case that is relevant, here is below the code snippet which I used to
+>>> get my panels working after removing the assigned rates from the DTS on
+>>> i.MX8MP.
+>
+> I'll let you two discuss about the direction you prefer taking. From my
+> point of view there are good and bad sides on both, but they also both
+> work in my case.
+>
+> Let me know once settled and I will post an adapted patch series on top
+> of it to adopt the selected solution in the LDB and LCDIF cases (+ the
+> core helper discussed above, if relevant).
 
-OpenAI Codex assisted with source analysis, code and commit-message
-drafting, and KUnit test preparation. KUnit was run in QEMU.
+Any news on this front?
 
-Fixes: 2cb5cd90f4cd ("pwm: imx27: Ensure clocks being on iff the PWM is on"=
-)
+I don't want to intervene too much in this final decision, both
+solutions work and have downsides, yet it would be very nice to have
+these changes merged.
 
-Signed-off-by: Minwoo Choi <binast.c@proton.me>
----
- drivers/pwm/pwm-imx27.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Brian's approach requires enabling on a per-clock basis (manual work)
+the users of the new approach, unless we allow ourselves to go for a
+brutal transition (I'm fine with this :) ).
+Link: https://lore.kernel.org/all/atjBBPgt72Pug6IY@redhat.com/
 
-diff --git a/drivers/pwm/pwm-imx27.c b/drivers/pwm/pwm-imx27.c
-index 7c1ad15008d283d1e7c6d8d58489910833603301..9364f03188ee4f9d5221a3f516f=
-7b01f819b1f36 100644
---- a/drivers/pwm/pwm-imx27.c
-+++ b/drivers/pwm/pwm-imx27.c
-@@ -421,7 +421,11 @@ static int pwm_imx27_probe(struct platform_device *pde=
-v)
- =09if (!(pwmcr & MX3_PWMCR_EN))
- =09=09clk_bulk_disable_unprepare(imx->clks_cnt, imx->clks);
-=20
--=09return devm_pwmchip_add(&pdev->dev, chip);
-+=09ret =3D devm_pwmchip_add(&pdev->dev, chip);
-+=09if (ret && (pwmcr & MX3_PWMCR_EN))
-+=09=09clk_bulk_disable_unprepare(imx->clks_cnt, imx->clks);
-+
-+=09return ret;
- }
-=20
- static struct platform_driver imx_pwm_driver =3D {
+J=C3=A9r=C3=B4me's approach applies a bit more "by default" but there is st=
+ill
+some kind of opt-in logic because drivers shall input a tolerance, which
+may lead to some bikeshedding on what is the correct tolerance in each
+case.
 
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
---=20
-2.54.0 (Apple Git-157)
+At least this is my current understanding, don't hesitate to correct me
+if I'm wrong, but I'd definitely like to see this moving so we can then
+tackle the other "big" problem, the prepare lock.
 
-
+Cheers,
+Miqu=C3=A8l
