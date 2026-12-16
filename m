@@ -1,81 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429144;
-	b=qW0DMLuQDV2h9oC4RnqS0PvHyBRZCBRSzm4HdrrVZ7NGCwA7PL97QMNT2fYNm+GcziCJ
-	 weyxoX9UKEzumaQzQ47zkK0d82Uu56L0wrJ4XS8Ux7F4VKoh6I3ezAW39hURFFF3OyybS
-	 lEcnvCOK44799kU6RY6FdD/yEd3r+gyOntZd61JXSs+5z4JnljlipPf67UnVtQUX2+lJz
-	 P1Y54Fjvj56ICSJ6De9joPHcjb3iStEFJrka0P1/+Zla+NJjrXz6TchyeSUxxrJcMHHW4
-	 h7Chk7wXRpgDctFLA+BaCKLzeD3ObKvzvrJJNT3YuVzi1xmjq8ee4muwJXIOArqgo/w==
+	t=1797429448;
+	b=Pk/D0+7xXEw+EavcPNvPT3WBBFcQDe37HtX/4i0ta3Z0+AtOgzRQ2kRcyVGk0Qf1l9ji
+	 aX3Y2yPTS/2ud5H67US9kXX5vMAGIOp6Pb+Pms+SSCqA8lw7F0I2jMcTh5D08ZWfubcVR
+	 sGcaVPpIh0bPVa1uhuBH+0RDl0G8q98SDtheNaNanNA5x2TBuiZGFJVNvROv7dknb2uov
+	 oBBCK6++5RcDM3gS0zKYFS4bx6aZVCurQ3RWZTt9ugxmF8B0Q5JoB7iALvddNDroJVaE1
+	 qwqRgDvRzS8ff89XFDKYe+cJ843BJTp8nU3XdDbYaJxcaL3jqTkv/guz8GVrFGbIY/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429144;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429448;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
 	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Last-TLS-Session-Version;
-	bh=4+Gnq9VKiQdK1yM5QXERn+FcyWu+tcLsPAi/Blo01sM=;
-	b=jxvgUrpsBmt2hG+qGAQGlCCCbg1+VX4gXjJmNPZ4Aof1QIxEj6OlECC/f2hM4yG70HRk
-	 8cP7ssIYPg4hAyQLe2infhFnkCOLPtdQHyWIVGV47QlN+Kcxye1z4waNdxKCggVkthvEJ
-	 nx/G53v/yNg+ilU96hiWrwNJBd9PiLWg+tQmHgv6Ae8I1lZkvxv1tnsONO+MoOdPl7BrF
-	 +AP09+Ugnp0+TV7YLGz4P8FDdSMIqyRetWqi/HYQN6Yky/7RVf4KiIgIbQp1MkABJkNm+
-	 hsWrCE/HkFfxlzIMLNaSXxmjwOMCqdL8+l0NIZg4hXTp+JQAhmys+Rwn1mXvYuPV/kQ==
+	bh=nTVe53SDeUoSv8XWEZIZJcQQflttUQr6si4ailzrqFQ=;
+	b=GTBIdnJXURjtje9ZKJEv9q+uz95hv1j+96GN6LTE3nzlgslkNX2bRxGkILBJuUJE4vCl
+	 hZT7msMJ31shpQsnlfv17M9/8uf5kXsKb/6P1kkilDE6JTiQl05CI4pvmCJnSiWiMV2pE
+	 ZiGdyFbZO5Op4efzGMoVoZwSjhMGwfpTosMjhuS8m38kcad2PafwVi66GilQuvaRwUY+0
+	 dwc2TonFcP6B+yt/jZl01u+pCM22uUMY/AT0Bw+TDlFelUF1uXYTptchyQkvxWeylFMR0
+	 yU6teKqsPMhDnwBOwrlSj5uZV3++7yH+TDGpxSbNSsq9REXMdEAnsfRPuOnUlCi5n/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SlhrYWqt;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=MBJeHaYp;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F8B1606A320
-	for <imx@lists.linux.dev>; Wed, 16 Dec 2026 13:52:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F8B1606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31276606A32F
+	for <imx@lists.linux.dev>; Wed, 16 Dec 2026 13:57:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31276606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SlhrYWqt
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=MBJeHaYp
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 453D7C0728F;
-	Wed, 16 Dec 2026 13:52:38 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 989944E419E1;
+	Wed, 16 Dec 2026 13:57:26 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 23DD760887;
-	Wed, 16 Dec 2026 13:52:21 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A95DE103C1D44;
-	Wed, 16 Dec 2026 14:52:10 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 56A0860887;
+	Wed, 16 Dec 2026 13:57:26 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B7218103C1D3A;
+	Wed, 16 Dec 2026 14:57:21 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797429135; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797429444; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=4+Gnq9VKiQdK1yM5QXERn+FcyWu+tcLsPAi/Blo01sM=;
-	b=SlhrYWqtiQ6Ar8mJ5YRWHWzQThzCk0kHYPmcn6qO3XUbXSoV/h3Hhd13DjW6wH9kEHYLb1
-	BS8Fg0PD2EattZMjcFW42nidEL7QTugZlFzbOi17Xx79HJa2/KyNRqdQSgr5hkPhrSt8C6
-	DT5YAN8Iss2R9ce9z0Bv2khONu0mkeaZjw/CuqyB8qnfkl6umeDgi6JFIAZsUttbQWrT+A
-	x3Cavx3AvQUYzMWQuFlKn2G8bugVoruwuxZgXP4ZTzeyMVp30+rc4Eo/0osGjNDL9C7T/9
-	xpiiIA4iLqlCkG9t0QhIxU/uYzgzr5l7va2kCiMTqavxKWkahfYWRwmTOw35RA==
+	bh=nTVe53SDeUoSv8XWEZIZJcQQflttUQr6si4ailzrqFQ=;
+	b=MBJeHaYpzc+YUY3vVNqVsqFLaAQm8WUNSABwHNdVaNGOYysIJBbiRyTKNk5nxUUeqrLoiX
+	vCpW9uBzxrQ0QFa/GsfykCuHb2tfcwCIgZF3TF2U6KYxQ5109VrXAZjBkFmdESamU/+9yF
+	b4iNc6K+6geNOD4xhpDltD9ncI3OBPlqA0Rl/uhAP/iMgPXtlVsrnJ74kwkfOdhCZ6IWDr
+	f/nuaE0wBt2GJ3CY3prnoOGUwyX7TOrzvtRaGXMWYWX+BwXfDEw4VYNbalKitiRBIuMOwe
+	W8Glq/eKgqPuPr5UC/4Q3Sf4I4ssyOjwpnX/cBD6KjqaYkoSCnQqFQMgDId3ug==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Jerome Brunet <jbrunet@baylibre.com>
-Cc: Brian Masney <bmasney@redhat.com>,  Stephen Boyd <sboyd@kernel.org>,
-  Abel Vesa <abelvesa@kernel.org>,  Peng Fan <peng.fan@nxp.com>,  Frank Li
- <Frank.Li@nxp.com>,  Sascha Hauer <s.hauer@pengutronix.de>,  Pengutronix
- Kernel Team <kernel@pengutronix.de>,  Fabio Estevam <festevam@gmail.com>,
-  Rob Herring <robh@kernel.org>,  Krzysztof Kozlowski <krzk+dt@kernel.org>,
-  Conor Dooley <conor+dt@kernel.org>,  Thomas Petazzoni
- <thomas.petazzoni@bootlin.com>,  Ian Ray <ian.ray@gehealthcare.com>,
-  =?utf-8?Q?Herv=C3=A9?= Codina <herve.codina@bootlin.com>,  Luca Ceresoli
- <luca.ceresoli@bootlin.com>,  linux-clk@vger.kernel.org,
-  linux-kernel@vger.kernel.org,  imx@lists.linux.dev,
-  linux-arm-kernel@lists.infradead.org,  devicetree@vger.kernel.org
-Subject: Re: [PATCH 0/5] clk: Use v2 rate calculation on i.MX8MP
-In-Reply-To: <87cxsvh6po.fsf@bootlin.com> (Miquel Raynal's message of "Tue, 27
-	Oct 2026 09:45:55 +0100")
-References: <20261021-ge-clk-lcm-v1-0-246cc35b5ffb@bootlin.com>
-	<atjIIHkoNwBVDO5b@redhat.com>
-	<1jtsmch5id.fsf@starbuckisacylon.baylibre.com>
-	<87h5icnzs9.fsf@bootlin.com>
-	<1j8q3kkd8t.fsf@starbuckisacylon.baylibre.com>
-	<87cxsvh6po.fsf@bootlin.com>
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>,  Abel Vesa
+ <abelvesa@kernel.org>,  Peng Fan <peng.fan@nxp.com>,  Stephen Boyd
+ <sboyd@kernel.org>,  Brian Masney <bmasney+clk@redhat.com>,  Jerome Brunet
+ <jbrunet+clk@baylibre.com>,  Frank Li <Frank.Li@nxp.com>,  Sascha Hauer
+ <s.hauer@pengutronix.de>,  Pengutronix Kernel Team
+ <kernel@pengutronix.de>,  Fabio Estevam <festevam@gmail.com>,
+  stable@vger.kernel.org,  linux-clk@vger.kernel.org,  imx@lists.linux.dev,
+  linux-arm-kernel@lists.infradead.org,  linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] clk: imx95-blk-ctl: Don't take prepare_lock in
+ runtime PM callbacks
+In-Reply-To: <ayAGFOTM5NX84IrY@SMW015318> (Frank Li's message of "Mon, 14 Dec
+	2026 09:07:00 -0600")
+References: <20261214-imx95-blk-ctl-fixes-v1-0-7470d3fd7879@oss.nxp.com>
+	<20261214-imx95-blk-ctl-fixes-v1-2-7470d3fd7879@oss.nxp.com>
+	<ayAGFOTM5NX84IrY@SMW015318>
 User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Wed, 16 Dec 2026 14:52:09 +0100
-Message-ID: <87sdzxbaeu.fsf@bootlin.com>
+Date: Wed, 16 Dec 2026 14:57:20 +0100
+Message-ID: <87ik0tba67.fsf@bootlin.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -89,146 +84,102 @@ Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Last-TLS-Session-Version: TLSv1.3
 
-Hello Brian, J=C3=A9r=C3=B4me,
+Hi Frank,
 
-On 27/10/2026 at 09:45:55 +01, Miquel Raynal <miquel.raynal@bootlin.com> wr=
-ote:
+On 14/12/2026 at 09:07:00 -06, Frank Li <Frank.li@oss.nxp.com> wrote:
 
-> Hi Jerome,
+> On Mon, Dec 14, 2026 at 02:49:27PM +0000, Laurentiu Palcu wrote:
+>> The clk core runtime resumes clock provider devices with the global
+>> prepare_lock held (clk_core_prepare(), clk_core_set_rate_nolock(),
+>> clk_change_rate(), ...), and rpm_resume() waits for a transition of the
 >
->>>> For rate negotiation, my suggestion would be to reuse what the
->>>> framework already has: clock ranges, and re-running .determine_rate()
->>>> on the children being dragged along, with the common ancestor's rate
->>>> pinned. When that rate does not suit a sibling's range, other ancestor
->>>> rates can be tried within the constraints, rather than giving up.
->>>>
->>>> clk_set_rate() is a best effort function. It tries to get as close to
->>>> the request as possible, honoring the ranges of every clock along the
->>>> path, and it is up to the consumer to decide whether the result is
->>>> good enough. That decision is lost if the framework recomputes the
->>>> rates of a sibling branch on its own. Ranges could help it decide:
->>>> either "I'm fine with the new rate", or -EBUSY.
->>>
->>> I see an upside with this approach: we could keep one single rate
->>> negotiation logic. But it still requires modifications to be done on a
->>> per user basis to be enabled (but that is needed from your perspective).
->>>
->>> While I fully understand all the concerns expressed above, there has
->>> been one minor point that arose while working on your series: it's
->>> very hard to determine the tolerance beyond which the clock rate shall
->>> be refused. Expect bikeshedding on a per driver basis.
->>
->> This is my point exactly. Each consumer is going to need to do its own
->> thing and it is why I would prefer if the decision was not a core or
->> a provider thing.
->>
->> A decision must be made somewhere. I don't really see where else it
->> could be made than with the consumer. It is the only one which has
->> any idea what it is trying acheive.
->
-> I agree, the consumer must make that choice. But I just wanted to warn
-> against the risk of endless discussions about what this tolerance should
-> be in each and every user. Myself, I didn't know what tolerance would be
-> fine for my own case. 1% seems ok, it leaves enough room for the CCF to
-> find a working set of dividers without risking a breaking choice, but
-> maybe some day someone will come with a panel that cannot be supported
-> with this limit, and maybe 1.5 or 2% would have been okay for
-> them. Since that's a very empirical limit, expect some back and forth on
-> those. "Back and forth" also means "more load on clk maintainers".
->
->> If the range is about HW capability (from the clock side I mean),
->> a range can be set from the provider. Some already do that and I
->> think it is fine for that purpose. In the experiment I've provided,
->> I did not enable the propagation logic in that case, on purpose.
->> It could constrain the clock tree for clock that are actually
->> unused. It still participate in the decision logic if a consumer
->> enable it however.
->>
->>>
->>>> What I'm suggesting is to treat any clock with a range as one that
->>>> needs updating. Its consumer cared enough to tell us what it can and
->>>> cannot cope with. That removes the need for a specific flag, and puts
->>>> the rate policy in the consumer, which is where I'd prefer use case
->>>> choices to live, rather than in the provider or the core. It would
->>>> also fix clocks being dragged out of their range during an update.
->>>> Presumably, a clock without a range does not care enough to give us a
->>>> decider, so the framework has no basis to act on its behalf and keeps
->>>> today's behavior. I think this behavior will keep on being good enough
->>>> for the vast majority clocks out there and it is a lot lighter
->>>> on the math side (which is already quite severe as it is)
->>>
->>> Well, yeah, I see we share conclusions :-)
->>>
->>>> I've been checking whether the idea is remotely feasible. It involves
->>>> multiple planning stages and multiple tops. It is still very rough,
->>>> but there is the beginning of something:
->>>>
->>>> https://github.com/jbrun3t/linux/commits/clk/clk-rate-range-update/
->>>>
->>>> Miquel, if you fancy trying it, please let me know whether it works
->>>> for you. All you should need is to set a range on the clocks you care
->>>> about.
->>>
->>> I managed to pull most of the clock patches in your branch and apply
->>> them to my 7.2 branch (with a couple of tweaks). I then made the changes
->>> to request a tolerance as you hinted (available below) in the two
->>> relevant drivers: it worked as expected!
->>>
->>> While doing so, I realized the whole operation (set rate, set rate
->>> range, get rate and verify) needs to be repeated almost identically in
->>> every user of the "tolerance composition" logic, which probably
->>> indicates that a core helper would be relevant instead. I had in mind
->>> something like ~clk_set_rate_and_tolerance() which would do the
->>> equivalent of my fsl_ldb_link_rate_set() and lcdif_pixel_rate_set()
->>> helpers.
->>
->> Indeed, I suppose an helper could be introduced for that if we don't
->> already have one. It does not even depend on the experiment presented
->> here. As long as there is a user for it, it would be fine IMO.
->>
->> Maybe something that takes a rate and a ratio, like the duty cycle API
->> ?
->
-> Definitely.
->
->>>> Sorry for this rather long explanation.
->>>>
->>>> Brian, your series is what got this discussion going, I know a lot of
->>>> efforts have gone into it already. I'd be glad to work on this togethe=
-r.
->>>
->>> In case that is relevant, here is below the code snippet which I used to
->>> get my panels working after removing the assigned rates from the DTS on
->>> i.MX8MP.
->
-> I'll let you two discuss about the direction you prefer taking. From my
-> point of view there are good and bad sides on both, but they also both
-> work in my case.
->
-> Let me know once settled and I will post an adapted patch series on top
-> of it to adopt the selected solution in the LDB and LCDIF cases (+ the
-> core helper discussed above, if relevant).
+> Add Miquel Raynal (who try to solve clock global lock problem)
 
-Any news on this front?
+Thanks for adding me in the loop :-)
 
-I don't want to intervene too much in this final decision, both
-solutions work and have downsides, yet it would be very nice to have
-these changes merged.
+Since I had two main "issues" with the CCF I was waiting for the "first"
+one to be fixed before continuing further, which should hopefully happen
+soon since there are now two acceptable solutions brought by the
+maintainers themselves.
 
-Brian's approach requires enabling on a per-clock basis (manual work)
-the users of the new approach, unless we allow ourselves to go for a
-brutal transition (I'm fine with this :) ).
 Link: https://lore.kernel.org/all/atjBBPgt72Pug6IY@redhat.com/
+Link: https://lore.kernel.org/all/87h5icnzs9.fsf@bootlin.com/
 
-J=C3=A9r=C3=B4me's approach applies a bit more "by default" but there is st=
-ill
-some kind of opt-in logic because drivers shall input a tolerance, which
-may lead to some bikeshedding on what is the correct tolerance in each
-case.
+>> device that is already in progress. The runtime PM callbacks of this
+>> driver call clk_prepare_enable() and clk_disable_unprepare() on the APB
+>> clock, so they need prepare_lock too. When such a transition runs in
+>> another task than the one holding prepare_lock, the two tasks deadlock.
+>> Any path that changes the runtime PM state of the CSR without holding
+>> prepare_lock can be that other task: clk_disable_unused() and the
+>> clk_summary and clk_dump debugfs files (clk_pm_runtime_get_all() and
+>> clk_pm_runtime_put_all()), or the power/control sysfs file.
+>>
+>> On i.MX94 the LDB is a child of the LVDS CSR, so no device link resumes
+>> the CSR before fsl_ldb_atomic_enable() prepares the LDB clock. Unblanking
+>> fbcon while reading clk_summary hangs on i.MX943 EVK:
+>>
+>>   cat clk_summary                       echo 0 > fb0/blank
+>>   clk_summary_show()                    drm_fb_helper_blank()
+>>     clk_pm_runtime_get_all()              ...
+>>       rpm_resume(LVDS CSR)                fsl_ldb_atomic_enable()
+>>         imx95_bc_runtime_resume()           clk_prepare(ldb)
+>>           clk_prepare(clk_apb)                clk_core_prepare()
+>>             clk_prepare_lock()                  clk_pm_runtime_get()
+>>                                                   rpm_resume(LVDS CSR)
+>>                                                     waits for RPM_RESUMI=
+NG
+>>
+>> clk_disable_unused() takes the same path at boot. Toggling power/control
+>> of the LVDS CSR instead hangs the suspend side, with pm_wq blocked on
+>> prepare_lock in imx95_bc_runtime_suspend().
+>>
+>> The clk core can't avoid calling into runtime PM with prepare_lock held =
+as
+>> long as the lock is global, see [1]. Prepare the APB clock once at probe
+>> and only enable/disable it in the runtime PM callbacks, as done in
+>> commit 048bbbdbf85e ("i2c: stm32f7: Do not prepare/unprepare clock
+>> during runtime suspend/resume").
+>>
+>> With the SCMI mailbox transport, clk-scmi implements gating in
+>> .prepare/.unprepare only. To still release the clock during system sleep,
+>> instances using runtime PM now unprepare it in .suspend_late and prepare=
+ it
+>> again in .resume_early, around pm_runtime_force_suspend() and
+>> pm_runtime_force_resume(). Runtime PM is disabled in these phases, so the
+>> runtime PM callbacks can't run on an unprepared clock. If the clock can't
+>> be prepared in .resume_early, still call pm_runtime_force_resume() to
+>> enable runtime PM again, and fail runtime resume until a later system
+>> resume prepares the clock. Instances without runtime PM keep the existing
+>> .suspend/.resume handling. The sleep callbacks tell the two apart by
+>> pdata->rpm_enabled, which relies on probe failing if runtime PM can't be
+>> enabled, as done by "clk: imx95-blk-ctl: Fix runtime PM and APB clock
+>> handling on probe errors".
+>>
+>> At runtime the APB clock now stays prepared while the CSR is runtime
+>> suspended; its power domain is still turned off. With the current System
+>> Manager firmware this changes nothing on i.MX94 and i.MX95: the agent is
+>> not granted state control of the APB bus clocks (DISPAPB, VPUAPB, ...), =
+so
+>> clk-scmi has no .prepare/.unprepare for them and the firmware keeps them
+>> on. With a firmware that grants control, the clock is still released
+>> during system sleep.
 
-At least this is my current understanding, don't hesitate to correct me
-if I'm wrong, but I'd definitely like to see this moving so we can then
-tackle the other "big" problem, the prepare lock.
+I fully understand the reason why you would like this merged, but this
+is still papering over the problem, locally. The choices made are driven
+by the whish to find a workaround and should at least be flagged as
+such.
 
-Cheers,
+>> [1] https://lore.kernel.org/all/20240325184204.745706-1-sboyd@kernel.org/
+
+Same for Marek's commit pointed above. The switch from the
+disable_unprepare() to just disable() is not motivated by the need to
+avoid sleeping as it is supposed to be, but just to avoid the lock to be
+taken. This is a workaround, not a proper fix.
+
+I have the feeling that all those situations where the choice to call
+into enable/disable instead of the full prepare/unprepare logic should
+be flagged as "to be reverted" the day the rootfs of these problems are
+properly solved.
+
+Thanks,
 Miqu=C3=A8l
