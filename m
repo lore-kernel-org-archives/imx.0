@@ -1,16 +1,16 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.54
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.15
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797414078;
-	b=htysftjU71RkjqpWleu95A6UvUroPCzIB8sgKf1O4uMBi4b+VyMCy3vzMRGIUEa5tSsC
-	 t0FL+fZsl+gFEH1v4x2gp7psSJwfpHWv/erh1uo/YQd7ULYalzohqtRbljoSdkZ03henh
-	 U1YR3yx57bpjV3rsw/xeraya04Y9jTMuKK+NNcU8CUhYHwYAojyL2wfTC5lSCjo9d8kRO
-	 hhKmlRGomNbmDz1E5jd/xDPT5x92Qnoc8dcxVYzodm6+ZH9VJMuQMWtO8q/OvaOd3XjX/
-	 O+hkGlIE+fmvXoWIMumezky8yJdssFNBxqP57cQOOr1Y9cEd7mdzkLRF+4bre1ZCExA==
+	t=1797414712;
+	b=Sx6tA1MXbL1xitYjXp5L+Tm0eOetXWNLOxyzNIm2cj6QeZ9JLRA0H+J/9ffux9Fb4rPZ
+	 TZe314BTnx4h7muzBKoRhqgq3ZoCng5YiW0OAkwAp8yeDwKwNnwzuB6ukQB9fvprD2lau
+	 Az1+flEPN5SLI8NBaTrKgmXPiiFusiox5v39LuIMCV7Hpxd/IBKRS7WaI+z95ESjtqOgZ
+	 DbPdtovWni4V72AbIEb6LQxmuoDbUY3vE0Yr6mqdQukuxkB4i7mCJOC9fTTSeJGJX/I0v
+	 vop3HT4VesSTKxQpWzZkQgyJpBU/dE4XCCan63CfDI/V/9+jpCJg5f+YJRTSCQG+2bQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797414078;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797414712;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
 	 X-MS-PublicTrafficType:client-request-id:request-id:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
 	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
@@ -24,71 +24,73 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=itsbewt4EQlbUjiEm1naAMTDT18BEN7/8vbdb8NVJNA=;
-	b=nc4zh2JUgaGvtxuLeNUxYImfRJpxa3rNIk/QhS/onNJtcLo8zF/opTLUVp1ej4xcN9re
-	 AnVLGAuuFs9+EUQzOcQkF7rWy2nvNjj8H2R7/ChWhaAQveMt2MpG9dLRVrPwuxVwXMGtO
-	 H5gtQgSsyW/7NHxYS0RASVhSFUO19XFNWXSQXz104m1OPmtO2IsQUSTCvNZTm4lZdRFN6
-	 YobIIUvFM4xOBDWpceWcBjaIk0D9+M0IkW8PdT9B27pVMT8WJymYiJBQGWHqWMsA050jC
-	 xB46S4IPtIggQzFSw9SgH9py45HUW0guC+japUjvwDL0VFecrzjsJWscKAtX0z8Etlw==
+	bh=ZHz0mejf6ljq/PDDUjxfWITdS7cn14as8zK1Ug3Yj+k=;
+	b=vSRYteIQ2bNO3bI23PWYVGaBL8L6YsrtgClVOhZlnlVnxR2kNUIFvsJ3BtmijrMCs+le
+	 hT5ve4IKkFKzH/XzDRZedYTPl5sbFdvrWIpuPjFcJWv475WnWFrGEPmQqzYsrbEM/eoxN
+	 UFO+dKuOx0EgVQIjpxAop3h+YdXInBPy2JZ4H/Pq6mRu1O75MALGYbNY2TAmc4Kl0+C0w
+	 7Y4NXGh2Kem1brAslrzMJrDcEDClIc5Yg/Z2F4obQ9wx5pwMZE9pMXYWWzU65SmVjOc0J
+	 pxXC9Vn0Z289voGJ1PEqRSMApvqQ0lAIVPrJgJm0O1rju976uHMtFVMCmukCHZ+1S7A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.nxp.com;
 	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=dxuLkIOA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.54
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011054.outbound.protection.outlook.com [40.107.130.54])
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=cMcaYcxT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.15
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013015.outbound.protection.outlook.com [40.107.162.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CB3B606A321
-	for <imx@lists.linux.dev>; Wed, 16 Dec 2026 09:41:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CB3B606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C55D9606A321
+	for <imx@lists.linux.dev>; Wed, 16 Dec 2026 09:51:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C55D9606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=dxuLkIOA
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=cMcaYcxT
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ixt7m6OYoKeePaN4x5kHUmrrCOZTPK5Ybnovp3qpCWuILwsgJWvCal77qu/NMeyPpiu/E+Qg2aSD6ZhGfYffaZziWUuN36QDSNF6/nDXrYuKLb6Jh6UkByY/smtL1qRdYbS53Bp9JhPHhYIUAhZJ+/Fxu5M/HZGwxAWcehC7ipFzShPpLUS/lZq06Oe6q1sFe+GtMaACsWW2HvVDtxPXm96xStiPa/nmw4tjGgLa3STCzj8oNNcdpizAu/98bdO7IicwyjpMbtCCxiiSPK30wV73Q6sensMVThIEEYuQBZKUhJdLZHYu7e+RxNJmaf1V6e4I6xsmMwUCxNYMU+Oa9Q==
+ b=J2+06tTGkDrKCnaZKoVjxTRyF0hmI98OeSg04Jn7AcrW6QDMtfpmKydShGAMMSOTKwhwIax9IZ0PFkg25nPc2J4fq2uFPQOMcxeXRnWtOoY7w91Xa4bwLAEpNen988OVvigMp0grTq0lb63L5c0OrA1J/5/FXW/YSuBbX2S+RK9OE7QYKuyjbtKoJymjRFn9kQ1MI77sfI1Z9UoEF7dVQDy2KW9oD18Q1wyygphxHf+UthVQNFsy2H0Td6NogZAR5/veLD6pTpvSF3WPNCCZIQlDBugzpZF426MfPjkyWpZBFkL3RTc2szfmBTNpPElJVCK5jfcZiwqcCtrBTYcdTg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=itsbewt4EQlbUjiEm1naAMTDT18BEN7/8vbdb8NVJNA=;
- b=ljxAkpSqJ/VnWOCHeX5bB+7XrkQ1sJY8e7xJmPkyPnSj1tt41fc38TjL7Qe1jcSij/4b4uJhMGQIOYC+C3y8eQWwurZv6eXrjBznoFhKhddFip52reuFRkoIG/iMrZmx3qwbwi67NKXFPPVo9A5uknKwRGNz9P+VXWX5JubiNUMKUhUsQD9AMAGp2uvOh+V+SrTuDC958rEKj7Tg5jU1i5pBVEd47wde0Xckdnw4H9vTAMgKe/IpW111LnaA1nMk4bEZ1TaaWM2MN59A4eBh3oP2Jo6K30hpGOELElaiWlmk1S2tcnuoI0KjCFuB+zwyad+9Ey8YMNO/HDp6eKtVVA==
+ bh=ZHz0mejf6ljq/PDDUjxfWITdS7cn14as8zK1Ug3Yj+k=;
+ b=yiUQDukr//zo2e183dLmoS5BlxXYTE0f56SYdBissIUrwYVxEiuLiKHqRaQBSVOFy5Z6pCV3bxsAN1j2ltUDwMfoxUjeUwNa2X6oJ4yLwJYVTEgWaAl6K6w2R0vh1VYQBFGO/KC8ZrmgthBrIZIif1PIETIg5HfZ8OmhdpDTDT3MafOQnjC8WX3UIqRj2XW4iO+//pklonDCtSU8y2vUajyKZqIwYpZ/FPyDzvDa42hRZ/pUMOKnOX2Ec0HoTApj0dxImHPPTHj3fyBbchsW7E2nU18+9r1FB0p5uLEUTXbZ9Mp2MA0k/grZmKaj1RHMtQDThF6Zxz+xfHTZH0JQHQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=itsbewt4EQlbUjiEm1naAMTDT18BEN7/8vbdb8NVJNA=;
- b=dxuLkIOAgm1XoaXKIEgD2tAscAjnK7YHJqYi5jnwemPLw4xseOPq+aCNPG2VyVlFDsZH/sWc1e6NxPekpu028A855KISyj2sc6Tx7G7GxUithLRqXk9uNvEy3Buyx/JFbQZ2mmOp8sDEqngGThALSOq3ytumEgWGhRNGxeStbolrOogV7+VNEacykmQP3w/RHA+ygYVC7s2L1QmuCtHxJ2aVrz1GeMivQtW6WCLNmGvt2QHsxZfcaUTIK4Zm4t5sQ6sm1Q2G5osgkBzown+QblztS7VaQRagnRevYcP3PibQSuqvDkDXg+LmBAyJRkicarIiVBe+jnnTsr+C4aenMA==
+ bh=ZHz0mejf6ljq/PDDUjxfWITdS7cn14as8zK1Ug3Yj+k=;
+ b=cMcaYcxT3uLOS1wrDjMlLZO9T3MQzNGwt0eJCGP1wyN/eU2Q2cHwgoa32hu1qDasahSbTcyHons9LOgicRAtQmMl3ZmxyWDxcUp7uDB83e361132srWvFHeQUXCdzRg2yVgLTgapFXQ7NpnXwcWyChWOGjlhf1pldT+dvnTBKkOhUuY3aPOjXxomRNtdR2JW7Iga5Wq/vg/nERhPKa/Bbp0GTdJl0VPnsWGvg9CC0ll30fOuc+ge21BS+LdEeDaACZp91Qlvh+Zd2fJwLemr9+siR0ITN+e7b4rpnpHgiXPGeDqASxZdcAtQ5Fq9AD7pGQnHjRV68LrSN2ITLo8aVw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from PAXPR04MB9422.eurprd04.prod.outlook.com (2603:10a6:102:2b4::21)
- by FRWPR04MB11270.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 16 Dec
- 2026 09:41:14 +0000
+ by GV2PR04MB12607.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 16 Dec
+ 2026 09:51:45 +0000
 Received: from PAXPR04MB9422.eurprd04.prod.outlook.com
  ([fe80::54e:28bf:aa85:d25d]) by PAXPR04MB9422.eurprd04.prod.outlook.com
  ([fe80::54e:28bf:aa85:d25d%3]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
- 09:41:14 +0000
-Date: Wed, 16 Dec 2026 17:37:56 +0800
+ 09:51:45 +0000
 From: Xu Yang <xu.yang_2@oss.nxp.com>
-To: Advait Dhamorikar <advaitd@mechasystems.com>
-Cc: linux-usb@vger.kernel.org, linux-pm@vger.kernel.org, 
-	imx@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>, Ulf Hansson <ulfh@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Xu Yang <xu.yang_2@nxp.com>, jun.li@nxp.com
-Subject: Re: usb: dwc3: imx8mp: avoiding xHCI reinit on resume without USB
- wakeup
-Message-ID: <hyupsenwjjrdlhjh3htepipq4pugzga7443jmbt3s67kbtc2dj@b7zng3iq3d2e>
-References: <CAAPs2HRD0tdyT8sz2phFUQhkSPQ_nx7+GSA=OimAqV4kxcyoeg@mail.gmail.com>
- <clr2geghoxwnvf3gwzmrhipfoyeaeivkxlzjbmp54v3i3mugpu@cxxack5ijdin>
- <CAAPs2HT39TyaLJZ=iYCc8V8Zz0dabao0VejdhdyPBmj22hBJ9w@mail.gmail.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAAPs2HT39TyaLJZ=iYCc8V8Zz0dabao0VejdhdyPBmj22hBJ9w@mail.gmail.com>
-X-ClientProxiedBy: AS4P251CA0030.EURP251.PROD.OUTLOOK.COM
- (2603:10a6:20b:5d3::18) To PAXPR04MB9422.eurprd04.prod.outlook.com
+To: Thinh.Nguyen@synopsys.com,
+	gregkh@linuxfoundation.org
+Cc: Frank.Li@nxp.com,
+	s.hauer@pengutronix.de,
+	kernel@pengutronix.de,
+	festevam@gmail.com,
+	linux-usb@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	jun.li@nxp.com,
+	advaitd@mechasystems.com
+Subject: [PATCH v3] usb: dwc3: wait for the port to leave RxDetect before xHCI reset
+Date: Wed, 16 Dec 2026 17:57:03 +0800
+Message-Id: <20261216095703.1215657-1-xu.yang_2@oss.nxp.com>
+X-Mailer: git-send-email 2.34.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SI2PR01CA0015.apcprd01.prod.exchangelabs.com
+ (2603:1096:4:191::15) To PAXPR04MB9422.eurprd04.prod.outlook.com
  (2603:10a6:102:2b4::21)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
@@ -99,143 +101,127 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: PAXPR04MB9422:EE_|FRWPR04MB11270:EE_
+X-MS-TrafficTypeDiagnostic: PAXPR04MB9422:EE_|GV2PR04MB12607:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 28ec4b80-434a-43e5-b180-8daf8bd953d3
-request-id: 0c6db481-67c8-486f-e1b4-08df5b58b9f7
-X-MS-Office365-Filtering-Correlation-Id: 0c6db481-67c8-486f-e1b4-08df5b58b9f7
+client-request-id: 70be0505-c6fb-4e70-a615-1364d157a75d
+request-id: a31225e7-04de-498f-cb6c-08df5b5a31c1
+X-MS-Office365-Filtering-Correlation-Id: a31225e7-04de-498f-cb6c-08df5b5a31c1
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|19092799006|366016|376014|1800799024|11063799006|56012099006|4143699003|22082099003|18002099003|261026140227099003|261021123027099003|261009223027099003|261026121527099003|261022105027099003|10067099003|261028144727099003;
+	BCL:0;ARA:13230040|366016|23010399003|376014|1800799024|7416014|19092799006|18002099003|10067099003|56012099006|261026121527099003|261028144727099003|261026140227099003|261102123227099003|261022105027099003|261021121427099003|261021123027099003|11063799006|261022075727099003;
 X-Microsoft-Antispam-Message-Info:
-	ypuvWM3yObbBc8TjExD45Gnl8m1tFBsOfUiFnZSXC5gplRAYWPCq3QEK7PZsJxSsxY+cbKZVT20nS8qAkcacs6qY2fNWZLj2dldBx2Dlg8+Dn6z44vY2/3Yg2tHYTCmRugU/51JlYakLpiO+4RuuzYyJv5I7WXOvPsjVBw5EauOxIQZyx42kbt98LnvHwilrdQRkIW3yJ+YrVMBJC+b1sN1et0ittWfczLJGMFFbsqWB8R2Olw/ApTi+8/Irz/cT8qNQrSmIHlh7FemDORH6NhoQUk5yxGsgXWet7D7xGFE/XPTjYeCUPWkXpz+XYeO1TTwXewtXy2nQc5/qqVOM1jL10xzkruvZxqvuXiwWH9wBj7P9aHV++xNSD3qMvmmQuX/uLyv/dYl5yYbDwxse4XmvYM5IdxwntDoQ7f3Qq18dFAYex2j82vn3Omz5JIdpi9i3l5Lmi0GMnoMOPgKG581gSpU2hxG4Wob/3WQ7NJevNATPJQLp+/FqD80Kuhspw3jZhrxmc9ODkj5vShEapE045az6YkEYFSm7UCWqT49ipvHl6RfKjvLb8dWZ8Mq/YJM23mCqOYFutLnmFePYwFzvlgEKxcBkAGQncC0cYFA=
+	rKy8w8dV8Yvybd0mayif245YMFuGNCQ+IzQgH4ngjc5HcX9MZ2hrSv88oHl1fnMfqro9wlJ7gy8sQ8CvqoG74BB+5DBGxyA5YKfHe+jNj+OGfadtkFdB7SwYjedbGZ+1wx/IKRHL3akwsWz9x/GOVuweQq4ezAd5+Ke4IOx7aD0D3LABg0194ZdRtEXN/AwgrVvPTRoGnyjSB5gQLcCUsszDFMQME/EZPFkNkLU2cehSZ0W63VNJxAAPTPAqu72BQJdKDMtU/+0y/5XrLxtOTBP+VkkdvGPV7TDLMI8/9WX9LwMW3yZrQTobU+BJ/Pu8svxrbzm+2jIMH9jx/DqMqG5phaCBBoo+E2J5EOTrW3vKoJjEHMNhZPfbFUyTNgvt3fSOWpZiTxXZ6y9GrojmRPBSrHeVNm3Xo59cgS8320ZjUrwTgAINd6pIzOSZIoXE83XL52W74WCqhJGyhftDLPD6h1d+OxKj1qjPU9ID1fN2YeNoXhYzgNi1+5Qt4tBx338BOQUe7D2CyLKHb27bUtKgzIdop0txGegVgKEZxMxHsJQcCmeepdf3nl9xYufnHxtsQt8NNBpEO2lkZTLlaAnqN8Hu1nRBx9qoRq5pHf5TDYGi0ctuGYbDakvit0J3WOH1aPk2h5ubCq0gnJfqpJUZiCF+RJlh//7JAyABHH4=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(19092799006)(366016)(376014)(1800799024)(11063799006)(56012099006)(4143699003)(22082099003)(18002099003)(261026140227099003)(261021123027099003)(261009223027099003)(261026121527099003)(261022105027099003)(10067099003)(261028144727099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(7416014)(19092799006)(18002099003)(10067099003)(56012099006)(261026121527099003)(261028144727099003)(261026140227099003)(261102123227099003)(261022105027099003)(261021121427099003)(261021123027099003)(11063799006)(261022075727099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?NMao1h6GiJHozY1FVIxuhyQmzbyls9cx4jBu54fjFrPxG2DAV1m3W4swJjyR?=
- =?us-ascii?Q?z+MMIBsKexmtMXrm8eZgrgRfhzglA+pBX58AiDz5V2QJKrV6GFXLweJKH686?=
- =?us-ascii?Q?KHbMaY0MQn/8kXlTw9qyOV4aGytlbf7KD0SedT+a3kFvUVxAaYs6SKe1daXM?=
- =?us-ascii?Q?hIp4ZbAxngcWcvNl477S5UwDlV8uoOtFt8qq0ht9d7hX63U9lzfaz8ABtB93?=
- =?us-ascii?Q?zTOWFeEyJqBF81He+KFuAa6zzZAw5cet2+qJnD+oR6nEb6GAkfQoA69FY3qg?=
- =?us-ascii?Q?7cNQtvV2WBCDKENKWOautefkAeNfVH9KZdvDxLdsJ6Ug7VzQJI1OrqISbFrT?=
- =?us-ascii?Q?xvz/cEv8EmdREinuN1OIrgjuhW55AOutKM+VG2r8NSWFNFs4++NJNqecqzJF?=
- =?us-ascii?Q?1oyJz6WWly/gGLOCk45CLgs9knTjAZPE2uyH8homphxfIlxL52uOuKrCJeE0?=
- =?us-ascii?Q?8wVn4PUC0LDjba8tRk4qEX1E0Jcdn0SrJKgsBvPhgNwxjE2Rrads4zfP/1Rh?=
- =?us-ascii?Q?ucNoBh2aQbgg/HjMmg+B77gPrsiiGYViFlxcRyz0IELvTiQNLmDKP8d1vs65?=
- =?us-ascii?Q?at8fVxJLb/usWdA2mFv+QVlQCHIzDyW2E9+xaHUA0pGEtM6yl8klndKmdNQq?=
- =?us-ascii?Q?wrR9ApxXmN75Eu9TgZpLTxVXTbtgHDnCI2US2b7WG6Ue0OzRSDEvCh3z7Pw5?=
- =?us-ascii?Q?oXYPt/yNduH4eHYnL4HtciGs6zsiNfNPztPgWIjFbKYqNWhAFlhrK3Io9lha?=
- =?us-ascii?Q?ifwQBeDwXWXy1e8MOdy3gfPwtDWk8kxyQGqRXmO92oiaH4h+gX6ypq4t05oM?=
- =?us-ascii?Q?Cjnn35oEqVFCMyTeVsvD1WtUwATHkfqgGtwjZfbzd0sKk84JHeTxpKAjHLMI?=
- =?us-ascii?Q?HzH8J5a4lV5yUNpx85m701hH4uhUncWa4bewFVu3s/OoKmBD437iBy3l9J7s?=
- =?us-ascii?Q?RKCkipE/UYJQpB8+hLy2svsY8kM26P3axF0uTG14YaABpDt+1xA64lL0tsZs?=
- =?us-ascii?Q?LJ5RIvKTuPD/Db5Px8D1dfY6ap0cvpKR1e4Z2jveBOFbXdIrlO8fma9WUT0P?=
- =?us-ascii?Q?qfp0lq8Nt7Hn4odY/dTuFPQ2ZiTUJ0LbMnAiCPswlRkIRrnSx0FdK6jDFLM4?=
- =?us-ascii?Q?eiKvve3+b/zUSllEKjfkSSxbFRYYfNTC73A/Rcpn/s0bwriWPMigwZFGfbjm?=
- =?us-ascii?Q?MgWQ0PxFY+NBZr9K3wOAV6fGOaXgA/9HimZCyiZZqPB1rP/ihCnYq7vY7h6j?=
- =?us-ascii?Q?7hAyQWzk2RYtPwM7i73E9ZPcePSzx0dSZ5CX4+Xf3tk2XD3FuYGEKwKsq/B3?=
- =?us-ascii?Q?BwEC4RJmKLXFfiJugFs9KKbWAPKw4G6qgtNFYdOVJ02aNvXJ7l49nC2JLS7a?=
- =?us-ascii?Q?wDyXXzdt0HJc1Ckl1icy/30xNsx3p1Gdh6dWiB7jVru4MCmXoKZ0WgWueBcY?=
- =?us-ascii?Q?RB3wY4wWBlm3Y+xjHmWoGPFkh7bGh5Ih2bUH11oYWNeiqbu4BwoM7ynyLwac?=
- =?us-ascii?Q?RGz68jKKRW0vwMkjyYaNcAT3cNgvfks/TLi/uAW79S3Gc7cNQyUys5u5PbFu?=
- =?us-ascii?Q?kQyT1Dk72bMqn+hbbxtwOCWoizliihISxYN5WFIr+D7WygSd/954S1ZniwAq?=
- =?us-ascii?Q?dQMcvZuXu36IPtWqAf5BgVfkTVomSLzkvkO7bU0lCvDU6M5n3bJkN4bH3FOD?=
- =?us-ascii?Q?5cr1PpobdSelltkL0/x9qGj2J8AYKMJEup/6fBa1llQ/IG9Vy6W92sXKaQSp?=
- =?us-ascii?Q?LfvImDQL5wK8aH8jvSscOm1meNoLdBTSyRYjKxcukVQIF7ZIJgDE?=
+	=?us-ascii?Q?RnFwWDFOTPul+MQZplfUE4yB5F9qp3LtkzXpipp5dhXX2QCr3lWLLHZXMf6o?=
+ =?us-ascii?Q?9nEsZq3AowljG6A79uMsoqxtlszw7L7lfYchKwctJdoerFyNMcXHyV/kWBhN?=
+ =?us-ascii?Q?oSHjAM11O1S1EE939l7j5yrnVesSRTgRCluj8Q5VmQ3C7I7pXogfbekbOkzF?=
+ =?us-ascii?Q?xzPpAm2carPO7SsxfCA3wZAAL5xY1SNhtfYa8rmT/kGninJ+veDVtQvK5iPd?=
+ =?us-ascii?Q?zVrpvKfQaZpk6Bl2FAGZGedxIeGJkOM5puiyJ8y8I5DZaQUk1At+dbMIdp20?=
+ =?us-ascii?Q?1mevgOdgO8CN/EZETmm+osBXl5drp7aS3N+OGSJLzJUyXmXtBn5puUw3za5i?=
+ =?us-ascii?Q?+fCH1xsJcO0Ft/ei3cemuzFuYnJxFBUUUj6vJIdC4RTmgJx28rfWYcDCrHeJ?=
+ =?us-ascii?Q?01wPwCir9yfmbmJ71/XqOtd3sq6AXQ9K9h8v4dVYSmBYlbCvSxFivCa8YMo2?=
+ =?us-ascii?Q?Ir7x6gW9tOfh4kF2+BS0a6bmtgVyhPajybF3bPjwtOBsGz3KivLUyM7gcdtG?=
+ =?us-ascii?Q?d9EJoqt579vwniVDcFE09AUM+fuggDTf1lqcjYaOgU4zRwkpFb4lryiaVe09?=
+ =?us-ascii?Q?FytC1J+pYssCFA7uOJBRPNjMYyhWipOFitpr+ZOPf1Cd1SKUMZo4XliKvyIg?=
+ =?us-ascii?Q?nwRSOFAmrwdvdtfwawaf+4R+N5injlpYqctuu3+KYytEGhJjN/pYq2m7mKzk?=
+ =?us-ascii?Q?J65DSlYKApLMAQO/Z/4GpR5Z5j8jBv0yGYvOa60lBLB86G3fQzjl1qGRhBZo?=
+ =?us-ascii?Q?BRKYJ1jKQS6sTo8W3H+9P3OdVs+oGBL9hR2JfDLm1UFVEespVaE5Qf7tcmRc?=
+ =?us-ascii?Q?2ZCRbh2LxVNKwa3zdoRlcxY3ZcLxjM9F4UyUWM5qA0nj/Hfa/6Wr/6HNiy9y?=
+ =?us-ascii?Q?hxTH8spE/NYmw4Lku4ifrsf1va6HLuTaunPqg2tFh/Q41chH9b4FqDq31qsC?=
+ =?us-ascii?Q?0sZY0Dp569MPRkQshje0DVva9KrljG7ce2fiQvwo6ocxtgeKY7P4KM+SjxIF?=
+ =?us-ascii?Q?dqQd/h8ktDKvrAijitT4i1M6aNt/Ds58+pHtiYp0dDMl5fuCxmDGpexM5wm2?=
+ =?us-ascii?Q?ak4AWQtN014NBpA6L3lRyQ7r7hqreScAgb+FXUCecKoZEc1clif+4t1vep++?=
+ =?us-ascii?Q?y86u1LG3mKpAYlK60q+zNIZ6SW36y6kOlE/OANg8YDk5MC6ZqNmxG0SMvy4M?=
+ =?us-ascii?Q?1lwrVVwKuNEpdYiRteN55M7GY+mPx8841I9elSDb8BReZfcrJm60ytQkGNma?=
+ =?us-ascii?Q?3h3UMPHGspIkuwfNxOILzeIzxVVutwm76MVeeY2++Om6XBb5FsHIFYvMcwQ4?=
+ =?us-ascii?Q?ZSrDtlNcadN0QEYkk2M6Vs6qd8o/WxMVMyVkwdyOmYfG6V27wZHye3MPhCOp?=
+ =?us-ascii?Q?LaImbO05juWH9cnRxTpZZlqQCa+ppJ6LuC9YCCig5a6RGxS9++lrpORxxBqZ?=
+ =?us-ascii?Q?6e18t+fT1l2Oy0jgLUG2XunwY+RgX+ZbKY8FryJ71Ha8B992pIC8iiVOm/0R?=
+ =?us-ascii?Q?zcF9tjLzTCRfDEW6ENjn8FUnD7PJfm/MhrH6bP66JR2/o9miiM+fmxdy6k/N?=
+ =?us-ascii?Q?W4B/gKoT1Js3h8mL+3NsmZQ8VdyeuVxavHleW7ihx7N89V4yrs++gsb1jwpj?=
+ =?us-ascii?Q?ynId31KGMdLlbSL/gqA0CC/be1EhVThrAB6yLyciaxc6LUsfqQIv7OvgNSlF?=
+ =?us-ascii?Q?Sf9RpuHXkEj1vlezGHC2tiL5I0bqurlK9esSdHwXKz8Dzcdh7LS98pwOQz//?=
+ =?us-ascii?Q?IcWWPcWgALrNjAM8QqAaaLZ3h11wx1NU4DgL+4GI8BTTip+mOPYS?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0c6db481-67c8-486f-e1b4-08df5b58b9f7
+X-MS-Exchange-CrossTenant-Network-Message-Id: a31225e7-04de-498f-cb6c-08df5b5a31c1
 X-MS-Exchange-CrossTenant-AuthSource: PAXPR04MB9422.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 09:41:14.6520
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 09:51:45.3909
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: fbhXYrsW9nccKEazvKfvv2RWrYqoDoSHM28HNmTOIerrlZFaK9tjMqpY3ls3W9kk7MGM3eoW6SFxTn1ET5UI+0By7EbNIm/wneZBDW971ML2i5SS37sIJl1HT+Rpf+SC
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: FRWPR04MB11270
+X-MS-Exchange-CrossTenant-UserPrincipalName: aMuDX8lw94a+bDzaXf2TSoVsP0N535bNxqD4w6CwlaEDOxer7/eoUKRxI7mjyWbFhssu+yrEHgW4bLuJEyx+TN4AE/Ez6egtpkgn2QTEjnCLB/T/Kjp4wqxBbXezY8Go
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR04MB12607
 
-On Wed, Dec 16, 2026 at 02:02:43PM +0530, Advait Dhamorikar wrote:
-> Hi Xu,
-> 
-> > Could you explain why the resume time matters for you? Just want to understand
-> > more usecases.
-> 
-> The device Mecha Comet is a consumer device, so ideally we want near
-> instant wake from
-> deep sleep (think mobile phones), the USB reinit holds back the wakeup
-> sequence and causes
-> significant delay.
+From: Xu Yang <xu.yang_2@nxp.com>
 
-OK. I see.
+When the host controller loses power during system suspend, the port
+state is not retained. After power is restored, the port starts in the
+Disconnected (RxDetect) state instead of its previous Enabled (U3)
+state.
 
-> 
-> I timed some runs and you can observe the delay (in milli-seconds)
-> run  thaw_ms  xhci_ms  usb1_ms  usb2_ms  hub1-1_ms  hub2-1_ms  ss_fail
-> 1       3226           0.7      136.6         204.9         450.0
->    2864.2            1
-> 2       3224           0.8      137.0         205.0         451.0
->    2867.0            1
-> 3       3225           0.8      137.1         204.6         452.2
->    2865.0            1
-> 
-> ```
-> [   80.208663] xhci-hcd xhci-hcd.1.auto: xHC error in resume, USBSTS
-> 0x401, Reinit
-> [   80.208680] usb usb1: root hub lost power or was reset
-> [   80.208684] usb usb2: root hub lost power or was reset
-> [   80.483189] usb 1-1: reset high-speed USB device number 2 using xhci-hcd
-> [   83.015586] usb 2-1: reset SuperSpeed USB device number 2 using xhci-hcd
-> [   83.134731] usb 2-1: reset SuperSpeed USB device number 2 using xhci-hcd
-> [   83.406141] OOM killer enabled.
-> [   83.406148] Restarting tasks: Starting
-> [   83.407259] Restarting tasks: Done
-> [   83.407336] random: crng reseeded on system resumption
-> [   83.407520] usb 2-1: USB disconnect, device number 2
-> [   83.407774] nxpwifi_sdio mmc0:0001:1: bgscan already stopped!
-> [   83.435375] PM: suspend exit
-> ```
-> 
-> > I'm afraid it's not acceptable, especially for power-sensitive user.
-> 
-> I understand your concern, that's why I propose setting it as an
-> optional `keep-power-in-suspend`
-> flag, similar to how mmc subsystem handles it. If the flag is set in
-> the dt, the user can bypass
-> suspend for dwc3 core and PHY, otherwise things work normally as they
-> are currently.
-> 
-> You can have a look at my commit based on 7.3 here:
-> https://github.com/mecha-org/linux/commit/a59c1f748b1c4d0fc23931129eaffdbc45671b49
+After the controller is switched back to host mode, testing on an i.MX8/9
+SoC shows that it takes about 2 ms for the port to leave RxDetect and
+enter Polling. If xHCI is reset while the port is still in RxDetect, the
+port does not issue a Warm Reset.
 
-OK. It can be the last option if the issue can't be fixed properly.
+This prevents the link from recovering because the USB3 device may
+still be in U3. Once the port enters Polling, it sends LFPS.Polling, but
+the device does not respond as expected. After three Polling attempts,
+each taking about 360 ms (tPollingLFPSTimeout), the controller reports
+the device as disconnected.
 
-> 
-> > I just post a patchset for SS port resume time issue:
-> > https://lore.kernel.org/linux-usb/20261215111009.3748103-1-xu.yang_2@oss.nxp.com/T/#m4f60a6e2c8c002bd2ccb5440c5678b61f011e698
-> >
-> > Can you try if it works for you?
-> 
-> Yes, it fixes the SuperSpeed problem here. With your v2 series on top
-> of usb-testing, the SuperSpeed port is reset once right after the USB2
-> one and it never disconnects:
-> 
-> ```
-> [  252.719582] usb usb1: root hub lost power or was reset
-> [  252.719595] usb usb2: root hub lost power or was reset
-> [  252.998286] usb 1-1: reset high-speed USB device number 3 using xhci-hcd
-> [  253.258639] usb 2-1: reset SuperSpeed USB device number 3 using xhci-hcd
-> ```
-> So kernel resume goes from ~3.2 s to ~0.8 s on my board. I'll reply
-> with a Tested-by on the series thread.
+If xHCI is reset after the port has entered Polling, the port issues a
+Warm Reset and the link recovers quickly after the device responds.
 
-OK. Thanks for your testing.
-I will send v3 according to review comments. Will add your tag and Cc you. 
+Add a 2 ms delay through the xHCI resume quirk before resetting xHCI.
+This allows the port to leave RxDetect so that a Warm Reset can be
+issued, avoiding an unnecessary device disconnect during system
+resume.
 
-Thanks,
-Xu Yang
+Tested-by: Advait Dhamorikar <advaitd@mechasystems.com>
+Signed-off-by: Xu Yang <xu.yang_2@nxp.com>
 
-> 
-> Best regards,
-> Advait
+---
+Changes in v3:
+ - Check dwc->xhci_power_lost as suggested by Sashiko AI, it's more
+   meaningful than previous check condition.
+ - Drop the addition of the needs_full_reinit flag in dwc3-imx8mp.c
+ - Use fsleep() as suggested by Frank.
+ - Add Advait's tag
+Changes in v2:
+ - Rebase to latest usb-testing branch
+ - Add it to newly added dwc3_xhci_resume_quirk()
+---
+ drivers/usb/dwc3/host.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/drivers/usb/dwc3/host.c b/drivers/usb/dwc3/host.c
+index 8c38b1119198..71438eab3c48 100644
+--- a/drivers/usb/dwc3/host.c
++++ b/drivers/usb/dwc3/host.c
+@@ -80,6 +80,16 @@ static int dwc3_xhci_resume_quirk(struct usb_hcd *hcd)
+ {
+ 	struct dwc3 *dwc = dev_get_drvdata(hcd->self.controller->parent);
+ 
++	if (dwc->xhci_power_lost) {
++		/*
++		 * The port needs some time to leave RxDetect after host mode
++		 * is restored. Delay the xHCI reset until the port can enter
++		 * Polling, allowing a Warm Reset to recover the USB3 link.
++		 * The following value is tested with i.MX8/9 Soc.
++		 */
++		fsleep(2000);
++	}
++
+ 	hcd_to_xhci_priv(hcd)->power_lost = dwc->xhci_power_lost;
+ 	dwc->xhci_power_lost = 0;
+ 
+-- 
+2.34.1
+
