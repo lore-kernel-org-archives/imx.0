@@ -1,76 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.204.71.213
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526882;
-	b=a/5iE7JwIDaNYRhkXXdw+UAZzi1Dk8lFK9Y4oJwUWn0kMr+b+8irnjkmBx0X8hsdibfY
-	 XN5vorhm/Vkths88ND9h+WlW38qL7L74pnT/GIHNApZ9UTsfWZGYC/H3A74FDYKw5g2aA
-	 TcPhr4iZTjcch3oekZMQf0AWUTKJh7Ll1/jMvWcX3MX2pstxRQzfg5w83IOQuOnDi8HRI
-	 BvacWNmJJ67BZ7hquMmVnAPie5Me20dttibDeDidGXzUB4wD/bDORtdkLavUUeD47UyO8
-	 bohkmlYnfcXK7lc1sP0019ERejG/HDkEMEgOYzP5KMZnlkNEXafz3Kg7sx5RDwrYcIQ==
+	t=1797526978;
+	b=WPYebCY7SbEQZokYqgpkHyhfU15IGJGK6vEnnWPMNOrNF/oAno/t0pZ5mGrsUdXXNw7k
+	 o/XyDjgShRhjMY4h907S8XCiuq5XxVi+0KOJP9j9uRqLsblMIhfQxWhqtViLONTiL2kze
+	 SpaybE9T9Xk8L+svR6hcprVhFSOwsacmiymQP3VCF6vG+FY2i8McXx44fVt5wptaEXC/j
+	 17ep4BMBW7PN05RaRFzQ39LFZbPYN4UhM/wFdYx28KJEluCWTHWjg8v8Bj5GDG/4bB2Vo
+	 BX7WWjCkH0eYdyVmvMjZ8S9ZG9Q2rtL79U6VVY1LXoONVfX6OFgpLaFXgE+fXOApMCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526882;
-	h=DMARC-Filter:Received:X-SECURESERVER-ACCT:x-originating-ip:
-	 X-CMAE-Analysis:Received:Received-SPF:Received:DKIM-Signature:From:To:
-	 Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version:X-CMAE-Envelope;
-	bh=Pe0RY39S0amTxFV+xjEPNc/qGJqV7nUeF7s6wr+9yXw=;
-	b=YHNj9OT27lg/KyEb2TLTaRI1AvuOdltPk2wH2FqCPs29DaNsRfprHCxKDpP5nuaWRFdD
-	 WCjoilLtQi3HrtfOZiFM3LT70VBMr/5qNzJmJXdsQ0ePjvMBeLRsUuBx0dmaDqc1aANI5
-	 WOI2XPaYRbg+nvebb5H4h9GJduU0w889e49K3z9VUTVqs0y/m0cFqefOW+oU1csGtYfVZ
-	 GQX3QlNQMmKJ5BsWKGpBFjOLMFCvfv7LOCznJGFH/eOkEf6ZBan3aV4glv0qmDNsO/7yC
-	 cEAJx9s6MTpmdfdr/EOpADaUzj93qxUDZv/2DKG8RWXbJhZIK+prV+lo59grfZ+up7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797526978;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=vsDBeZbgT5RIbuy4+ylOXbyuJHKBh2ZXrjS3uYtbmzc=;
+	b=vvuFcFSolf0QOESP3lYBu+ahYmDd2A0xIXXuZ3oas9CrpkioAUjG34jeHN+rSAmqizto
+	 l12P2rJKMsKbbxP3dedJmQ0z7WRPaOFUkJnS9Qrd+3b5d/0jvcPAZ8FZz4wRtIs/K1mxj
+	 ZhCaNC45+0TdomkwC6CcUk9hiYsS/uGCFCveSJDVTiexBEqWJMkNGZRlZ43t4eYWfBuR0
+	 r2mtsXO+JHdrG59s4H2RqvqmiUlqcYUecXWmljYrhG47aTPO1Yh51eZDHlm+TeFYWcJWi
+	 AybuQ4/YtjIzLKZSaYcDOWYkqZXvIzRw8kurRa2/sxFBus8A/+2FsZolDEZzDUQBetg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ronetix.at;
-	spf=pass smtp.mailfrom=ronetix.at;
-	arc=none smtp.remote-ip=92.204.71.213
-Received: from sxb1nlsmtp02-03.prod.sxb1.secureserver.net (sxb1nlsmtp02-03.prod.sxb1.secureserver.net [92.204.71.213])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gfxrskox;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BB05606A33F
-	for <imx@lists.linux.dev>; Thu, 17 Dec 2026 17:01:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BB05606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ronetix.at
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ronetix.at
-Received: from 231.29.205.92.host.secureserver.net ([92.205.29.231])
-	by : HOSTING RELAY : with ESMTPS
-	id eEpvx8v5OdFL1eEpvxJ3wj; Thu, 17 Dec 2026 17:00:12 +0000
-X-SECURESERVER-ACCT: 92.205.29.231
-X-CMAE-Analysis: v=2.4 cv=FsKQbGrq c=1 sm=1 tr=0 ts=6b24151c
- a=LII3X3R592Ck8OAKyCFUZw==:117 a=LII3X3R592Ck8OAKyCFUZw==:17
- a=pUM-KoujPXoA:10 a=zPMjwnpXkM0A:10 a=oCdh37cABqpMrDqAps8A:9
-Received: from mailcow.ronetix.at (unknown [78.142.71.97])
-	by 231.29.205.92.host.secureserver.net (Postfix) with ESMTPSA id 24475D0536;
-	Thu, 17 Dec 2026 18:00:11 +0100 (CET)
-Authentication-Results: 231.29.205.92.host.secureserver.net;
-	spf=pass (sender IP is 78.142.71.97) smtp.mailfrom=iliev@ronetix.at smtp.helo=mailcow.ronetix.at
-Received-SPF: pass (231.29.205.92.host.secureserver.net: connection is authenticated)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 22D81C2F91;
-	Thu, 17 Dec 2026 18:00:06 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ronetix.at; s=dkim;
-	t=1797526810; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding; bh=Pe0RY39S0amTxFV+xjEPNc/qGJqV7nUeF7s6wr+9yXw=;
-	b=HywVK3FloVIXBFV8JX9l1RjsQVthSTBjTBHSVRGVklssyR3UrjPnB3pndWosNT667A70Cj
-	dDzdsBu5bOJQVg5exeGrr8uKJNRzTgGuX6MPD+VI6TKxNCa6P8dX6inAYYEoue+l4x8tWW
-	MJnYUiwhqvq3LU7ZCN200JPmD/5+Yyjq+uHaCI3OorrUspYv/zIHs+2+thwghJyE7ttnBS
-	A0j/ojZiR3m8GKmPTSVbfsojrJ5u88Ft/7pAUR6RxKkHOjurQsAJvbutbN4kYfj8j3pbQ1
-	sQY1QrxVAMVdGvzBpKVKui808ec07GyYubypGEBKDLdqGnv33UKV703IC2QwSg==
-From: Ilko Iliev <iliev@ronetix.at>
-To: Frank.Li@nxp.com,
-	s.hauer@pengutronix.de,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org
-Cc: kernel@pengutronix.de,
-	festevam@gmail.com,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Ilko Iliev <iliev@ronetix.at>
-Subject: [PATCH 0/2] arm64: dts: freescale: Add Ronetix RNX-iMX93-SMARC
-Date: Thu, 17 Dec 2026 18:00:02 +0100
-Message-ID: <20261217170004.835405-1-iliev@ronetix.at>
-X-Mailer: git-send-email 2.53.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59291606A31D;
+	Thu, 17 Dec 2026 17:02:58 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gfxrskox
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D24A1F000D9;
+	Thu, 17 Dec 2026 17:02:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797526977;
+	bh=vsDBeZbgT5RIbuy4+ylOXbyuJHKBh2ZXrjS3uYtbmzc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=GfxrskoxsgyhEFC8tAOfQGKHy+83St4SzR7kDccD7XA6xAndDD2+7mO/aTCdGWvWE
+	 Ovg8mJvbksklfa03GmeJULhi1CmZOGo4Qz4/w0xIKQnETaWqM0KSkcOJBpEGafYDCK
+	 5dKowbOwDm5L05RnCfgSOkhxmbm94suVht6PXcXzY9YZf+mI9kUiBLGTHV4RhRG6u3
+	 CNqn1/A3Ga/2ASTcVBU7GrAOfm6AM0goeaIuXkMt3P+kqgHFPlY7E/oq41JK369B9V
+	 VmFdppNVO3UAVL2VS6U9Gvk1OwN4a6JkTjIH0YastWkxWODmhaRGKEfE3qBPXgykQ2
+	 L64xcuMflHw1Q==
+Subject:
+ Re: [PATCH net v4 1/3] net: fec: ptp: replace ptp_clk_mutex with tmreg_lock
+From: netdev-bot+sashiko@kernel.org
+To: shunsheng1218@gmail.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, wei.fang@nxp.com, frank.li@nxp.com,
+ shenwei.wang@nxp.com, richardcochran@gmail.com, imx@lists.linux.dev,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Thu, 17 Dec 2026 17:02:56 +0000
+Message-ID: <179752697685.3147.13408338784936807296@kernel.org>
+In-Reply-To: <20261215050030.1809001-2-shunsheng1218@gmail.com>
+References: <20261215050030.1809001-2-shunsheng1218@gmail.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -80,42 +64,61 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
-X-CMAE-Envelope: MS4xfLO8kPv8wQz1fZruOdqP0AlJaiDhffynw/zbuv3G32kqdBZllELHg8DCWMguEODfVav2ehxEovLnRkRBbDy1owvNOjpfoa9hAfrYOyFzfoBzAKkCtMXn
- E2lxMVu7beBoR2lwCtwARQcWimfCs+vTMnGeZtCwNgukQvkg+n5Ddj86OhMuvd/SW9EEv2btC3HeApd1iC3a4ITNI7Slj6YU3KPDC4eE4sQ+UxBaVshBlvGG
- +yAgVi0R7ak13qUzPybzs17roNPUtPSSi+zQDeGDrEs7FK3PeT8U4mP9EqOM5fZwkUP8M2rEIFZLnXsD6z0h29uuWN9KUpPj4Y/uJIlDKqwOpwiIcajpX6KN
- yrOI5J0i48CstXEWAKF9GzSgNvukk5011O98JcdiRcnUqBdsF3RhZ9p513JYvg8IltQqXGty06A+iqVEYOysNmUdaaY3d7UtT4m2l/IGhcaCvsZLpEjxf0fV
- I9uR6VFFWjYpAfo9RLvEsrSjZBlBcfSaEZtVPwvGN7hZQla+AzmGHuTTmC1gEBAbU1d/ewH6/N1xyVSf36r7YHH6w5eWUuwDFSNRRA==
 
-This series adds the Ronetix RNX-iMX93-SMARC, a SMARC system on module
-with the NXP i.MX93 SoC, and the Ronetix RNX-SMARC-CARRIER board.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Patch 1 adds the compatible strings, patch 2 the device trees.
+Low priority / nit picks for your consideration:
 
-Tested on the board with next-20261216:
- - boot from eMMC (HS400 Enhanced Strobe)
- - SD card, including card detection
- - both Ethernet ports at 1 Gbit/s
- - USB host on both controllers
- - RTC, heartbeat LED, PMIC regulators and GPIO expander
+- [Low] This patch tries again a conversion that was merged and then
+  reverted, and the commit message says nothing about that history.
 
-U-Boot support for the board has been submitted separately.
+--
 
-Ilko Iliev (2):
-  dt-bindings: arm: fsl: Add Ronetix RNX-iMX93-SMARC
-  arm64: dts: freescale: Add Ronetix RNX-iMX93-SMARC
+net: fec: ptp: replace ptp_clk_mutex with tmreg_lock
 
- .../devicetree/bindings/arm/fsl.yaml          |   6 +
- arch/arm64/boot/dts/freescale/Makefile        |   2 +
- .../dts/freescale/imx93-rnx-smarc-carrier.dts | 202 +++++++++++
- .../boot/dts/freescale/imx93-rnx-smarc.dtsi   | 322 ++++++++++++++++++
- 4 files changed, 532 insertions(+)
- create mode 100644 arch/arm64/boot/dts/freescale/imx93-rnx-smarc-carrier.dts
- create mode 100644 arch/arm64/boot/dts/freescale/imx93-rnx-smarc.dtsi
+This patch removes fep->ptp_clk_mutex and guards fep->ptp_clk_on with
+fep->tmreg_lock. The lock is now initialized in fec_probe() instead of
+fec_ptp_init(). The clk_ptp prepare/unprepare calls in
+fec_enet_clk_enable() stay outside the spinlock, and the patch is tagged
+for stable as a prerequisite for a later fix.
 
+> Remove fep->ptp_clk_mutex and protect fep->ptp_clk_on with
+> fep->tmreg_lock instead, initializing fep->tmreg_lock in fec_probe()
+> before fec_enet_clk_enable() runs.
 
-base-commit: 7689e5ba871e9f586cf016f475187f3a31f645bd
+[Severity: Low]
+This isn't a bug, but should the commit message mention the earlier
+attempt at this conversion?
+
+Commit b353b241f1eb also replaced ptp_clk_mutex with tmreg_lock to guard
+fep->ptp_clk_on. Commit 01b825f997ac reverted it, saying:
+
+    this is creating multiple issues, just not ready to be merged yet.
+
+The revert links two lore threads:
+
+  https://lore.kernel.org/all/CAHk-=wj1obPoTu1AHj9Bd_BGYjdjDyPP+vT5WMj8eheb3A9WHw@mail.gmail.com/
+  https://lore.kernel.org/all/20220907143915.5w65kainpykfobte@pengutronix.de/
+
+In the first, Linus reported clk_prepare_enable() being called under the
+spinlock. In the second, Marc Kleine-Budde reported tmreg_lock being used
+before fec_ptp_init() had initialized it.
+
+This version appears to fix both:
+
+  - spin_lock_init(&fep->tmreg_lock) now runs in fec_probe() before the
+    first fec_enet_clk_enable(ndev, true).
+  - The clk_prepare_enable() and clk_disable_unprepare() calls on clk_ptp
+    in fec_enet_clk_enable() stay outside the lock.
+
+This patch is tagged Cc: stable. Could the message cite b353b241f1eb and
+01b825f997ac and say how this attempt differs? For example:
+
+    This revisits b353b241f1eb, reverted in 01b825f997ac. Unlike that
+    attempt, the lock is initialized before first use and the clock
+    prepare/unprepare calls stay outside the spinlock.
+
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215050030.1809001-1-shunsheng1218%40gmail.com
