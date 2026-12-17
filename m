@@ -1,82 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797501955;
-	b=VQ2MQtfNkHG8ZeTDP8KhO9fOUb6fz6dVBqsb0NOTTaf51dl3JefnHPPVXJA+OZCHCith
-	 IJTdFphJwtzW3usRFoJZtvGYEvhq+OCgWVyBb2CEpGk7F2UIF1kR99rsBwUTX/H/CrE7Z
-	 GGppfj/hDWDV/4Du1xr01cA1EdpR2lv4Fo1xIOYnAFQspJFMxxPe+RFYs53kmrKCnwpXE
-	 3rRJdWX2e3ccPTke75tna57zx7bcfgzNcZFycQhFMrjADs2InKyS8qobuLWVdWCfsMQPE
-	 Zdf2ySF7gDIz8B0U1fGveFoTV6U997PVLysCIu7rZ/qTEOpTO4gOU+4yGAfrGmajPcw==
+	t=1797505003;
+	b=mlu9V77UCKjBRbWH8biqBD3ZkYqyXZKzjmeWViFdK5MaQ+p7KD2B/kVD4GtK2clnyS+u
+	 hnnX1TDWwytmCkz7IEj3hYAZfZS74Rejcc7eMBAmTQkS9HUCaKDj63I+KzTrOBgkoii4m
+	 QOxXESYOU21pgcDvyBrOcwl768qTGI4diwjaO2GkgymSO/8MXkUiUibWO69rAXsUAcl30
+	 zqDdfXwQE85yy5rLuotMk0k2J/LbSDEKUgJnF31jV5H5pLbQwACEftwvqEtkqhRINbgqo
+	 lp+noijuqcNckOG5bSCPYTIuNw+Y7iAZfAcLbVNTUfpUp78W5zq/ZCEVhprlAb2+msA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797501955;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=yNavdC/TL2bEqpCwwAfgFQucvdAgD78ZFi6P7p2tjnE=;
-	b=th5DnEu8Ov5Sohs2hjwycddlltKQ1PmumBDgTJHWB2xgVT+Tgukj+sXtuVS1swo8CkWC
-	 1gMd8m+QWU4o/7KmMqBJ2L1snRXvU0FWMju7aFpCZyruGET10gxIrVPPZNUDAaUK8MF6Z
-	 Dl079O8OpAqBRrky+Jbhosm5koWSq3cWyOejXmf9eNUyw9dV1zbldrgtQUueEVlyhe9i0
-	 TyKOGVR49RKGyCMztKnc7+cV3VGn8Kow+hxHZd02bqt/Ywo00sCshJKV1vSW0ZxrIwY1n
-	 7Y3y6HHv7c2JND9RJBLO6IA6qISvGZV5ZdNgfcikyZiraquvMFaiAaWfBPzrhqvT5GA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797505003;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=NJDTEK4KTVapN2/2g8KHNYYY9npYtg74bXO3smoSkvM=;
+	b=ekOH+dOzggADfvYxyWDCJ3sWkedewC7njWQUhXV+E25bRNG84GTnIRc3O6iYveHM10GR
+	 z/ZtsaUmP2q0EHqrbgoQ8H+MU2RjYTdsbrxkzLDJ6bSK73KLhASheqYFjv8UL4fgLF34X
+	 JZlgwTZdvfW5fjGPEabvPUTsA4988CIup3FCaHIEa8Yoz1h1+2RwBt/tJ3iR//6KnCFmF
+	 RX1XoaNyplUQx5oZ0IXC2mVsAUPrsQTYqlVs8pugF3WKZOghSh8eJQFo1vaydWZ4/4Xt2
+	 8zuTJnPNa1LmaW6NlnFv8Php+kC2JKP75Xn8j5aVj8TuaNalgSCe+lUwmDYgn8qRfeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vB2bUBVI;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=glP1lBWM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 049C8606A32C
-	for <imx@lists.linux.dev>; Thu, 17 Dec 2026 10:05:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 049C8606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A6E9606A31D;
+	Thu, 17 Dec 2026 10:56:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vB2bUBVI
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 297D3C072A0;
-	Thu, 17 Dec 2026 10:06:10 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 9314F604ED;
-	Thu, 17 Dec 2026 10:05:52 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id DB173103C1B7C;
-	Thu, 17 Dec 2026 11:05:46 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797501951; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=yNavdC/TL2bEqpCwwAfgFQucvdAgD78ZFi6P7p2tjnE=;
-	b=vB2bUBVIC1C7GoHaPMBSSVvLes3TP/4YLgib9JOwDLJAIc/kJk6XySUh1B3X4UukMvnhJw
-	TrM4Dr7CrM6ZDrb6q0lv0OHU17QyBfVLwfQ7gMbBxhTXLUFrsysABosCJRqnx52KptcLN9
-	Y2sctJfL6EPsZiT/u4O6NZnLFCx5M9Cjno+6QNbWD9Wp+pFG59vBk4vXccVuG+Ma42eE5i
-	z4Te0yOClokA8z+86KqlxtlFWHduNMp/l1H0/nLKOvh4Lqw8drgJOPPv92VA0jKOEHSkHx
-	2o2K6lNJtNQBY+w0DwKTgMgypfyIeWw+OiH2lxNyus9QeJ1EwIoJKQiHdfMeHQ==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Brian Masney <bmasney@redhat.com>
-Cc: Jerome Brunet <jbrunet@baylibre.com>,  Stephen Boyd <sboyd@kernel.org>,
-  Abel Vesa <abelvesa@kernel.org>,  Peng Fan <peng.fan@nxp.com>,  Frank Li
- <Frank.Li@nxp.com>,  Sascha Hauer <s.hauer@pengutronix.de>,  Pengutronix
- Kernel Team <kernel@pengutronix.de>,  Fabio Estevam <festevam@gmail.com>,
-  Rob Herring <robh@kernel.org>,  Krzysztof Kozlowski <krzk+dt@kernel.org>,
-  Conor Dooley <conor+dt@kernel.org>,  Thomas Petazzoni
- <thomas.petazzoni@bootlin.com>,  Ian Ray <ian.ray@gehealthcare.com>,
-  =?utf-8?Q?Herv=C3=A9?= Codina <herve.codina@bootlin.com>,  Luca Ceresoli
- <luca.ceresoli@bootlin.com>,  linux-clk@vger.kernel.org,
-  linux-kernel@vger.kernel.org,  imx@lists.linux.dev,
-  linux-arm-kernel@lists.infradead.org,  devicetree@vger.kernel.org
-Subject: Re: [PATCH 0/5] clk: Use v2 rate calculation on i.MX8MP
-In-Reply-To: <ayLXaz2iejHT8wZy@redhat.com> (Brian Masney's message of "Wed, 16
-	Dec 2026 13:24:43 -0500")
-References: <20261021-ge-clk-lcm-v1-0-246cc35b5ffb@bootlin.com>
-	<atjIIHkoNwBVDO5b@redhat.com>
-	<1jtsmch5id.fsf@starbuckisacylon.baylibre.com>
-	<87h5icnzs9.fsf@bootlin.com>
-	<1j8q3kkd8t.fsf@starbuckisacylon.baylibre.com>
-	<87cxsvh6po.fsf@bootlin.com> <87sdzxbaeu.fsf@bootlin.com>
-	<ayLXaz2iejHT8wZy@redhat.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 17 Dec 2026 11:05:45 +0100
-Message-ID: <87v74sfchy.fsf@bootlin.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=glP1lBWM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F8D01F00936;
+	Thu, 17 Dec 2026 10:56:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797505003;
+	bh=NJDTEK4KTVapN2/2g8KHNYYY9npYtg74bXO3smoSkvM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=glP1lBWMMJ57N6gtSzvZzg9iAkle/JfAsQxwMUzMQPGZ8aT7MaAf6F4pmZkeySvWd
+	 8IZBFhpoJWoydzI13K7CixJnwosNYoXT2fcdI6j26hV29QZcJTh/WqNg8kofRF2Obg
+	 DDsPcu9x7o4FbQEi2RTT+9ihBlQpylvBaegIih2Z7UBajaC4jcpAtkKVtNToxWtGFw
+	 Wnr3poZ9oXnSv/fUtggNwtp7U0sCEFRgH69FAkdluR22E/c8udEXBywNBvRMXf6Xxf
+	 0mRRkFDQ2yywsYiwrNQBtW7UlPNvkg/yTMw+4PZ7o6oMsZfUR+iRsKPF2wpB/UxtTh
+	 mrUusAijKmlxg==
+Date: Thu, 17 Dec 2026 10:56:38 +0000
+From: Lee Jones <lee@kernel.org>
+To: Fabio Estevam <festevam@gmail.com>
+Cc: jic23@kernel.org, andy@kernel.org, mfd@lists.linux.dev,
+	imx@lists.linux.dev, Frank.Li@nxp.com, stable@vger.kernel.org,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Subject: Re: [PATCH v7 1/2] mfd: mxs-lradc: Pass parent IRQs to child drivers
+Message-ID: <20261217105638.GV87716@kernel.org>
+References: <20261209172634.330445-1-festevam@gmail.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -86,39 +58,55 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209172634.330445-1-festevam@gmail.com>
 
-Hello Brian,
+On Wed, 09 Dec 2026, Fabio Estevam wrote:
 
->> At least this is my current understanding, don't hesitate to correct me
->> if I'm wrong, but I'd definitely like to see this moving so we can then
->> tackle the other "big" problem, the prepare lock.
->
-> I'm currently in the process of cleaning up a sync_state series that I
-> posted that Sashiko ripped apart (as it does):
+> The MFD driver stores raw DT interrupt indices in IRQ resources but
+> registers its child devices without an IRQ domain or IRQ base. The child
+> drivers consequently receive the indices as if they were mapped Linux
+> IRQ numbers. IRQ index 0 triggers the platform_get_irq_byname() warning:
+> 
+>   0 is an invalid IRQ number
+> 
+> The children then try to recover the indices from their resources and
+> map them against the parent OF node. Besides duplicating IRQ names in
+> the parent and children, this relies on invalid platform IRQ resources
+> and fails when IRQ 0 is rejected.
+> 
+> Resolve the interrupts with platform_get_irq() in the MFD parent and
+> store the mapped IRQs in the shared LRADC data. Drop the child IRQ
+> resources and duplicated name arrays, and have both child drivers
+> request the mapped IRQs directly. Map the MMIO region once in the
+> parent and share the mapping with both child drivers through
+> struct mxs_lradc, removing the child memory resources.
+> 
+> Tested on an i.MX28 EVK. The mxs-lradc-ts driver probes successfully,
+> touch events are reported, and the touch-detect and LRADC channel 7
+> interrupt counters increase as expected.
+> 
+> Cc: stable@vger.kernel.org
+> Suggested-by: Lee Jones <lee@kernel.org>
+> Closes: https://lore.kernel.org/linux-input/CAOMZO5CgTzo6GuXptD4mFTN=UsJJqpkixDW1Q64gqZGrij8+uQ@mail.gmail.com/
+> Fixes: a85a6c86c25b ("driver core: platform: Clarify that IRQ 0 is invalid")
+> Signed-off-by: Fabio Estevam <festevam@gmail.com>
+> Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+> Acked-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+> ---
+> Changes since v6:
+> - Rebased against 7.4-rc2
+> 
+>  drivers/iio/adc/mxs-lradc-adc.c          |  53 +------
+>  drivers/input/touchscreen/mxs-lradc-ts.c |  35 ++---
+>  drivers/mfd/mxs-lradc.c                  | 184 +++++++++++------------
+>  include/linux/mfd/mxs-lradc.h            |  12 ++
+>  4 files changed, 115 insertions(+), 169 deletions(-)
 
-:'-)
+With only a few days left of the cycle, I think the smart thing to do
+would be to merge this after the next merge-window.  Then we can let it
+sit and soak for a bit before it hits Mainline.
 
-> https://lore.kernel.org/linux-clk/20261206-clk-sync-state-v4-0-5990a685ec=
-c6@redhat.com/
->
-> I'm focusing on getting this cleaned up, and to get a new version
-> posted. I'm taking some time off at the end of the year, so I know
-> we'll
-
-Of course. End of year should be peaceful for everyone, Torvalds said ;)
-
-> probably come back to a large backlog of patches to review.
->
-> Once I get caught back up on reviews, I want to spend some time to see
-> what can be done to address Jerome's concerns on this series.
-
-Great. either solution (J=C3=A9r=C3=B4me's or yours) work for me, I'll be g=
-lad to
-see this moving. I might be focusing again on the prepare_lock issue once
-this first step will be sorted out. Keep us posted!
-
-Thanks and happy end of year celebrations,
-Miqu=C3=A8l
+-- 
+Lee Jones
