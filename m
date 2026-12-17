@@ -1,57 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797512571;
-	b=inkxk+37cjwSa17oh1Rq9LEEwPisJLB2PD+WesMYqNit0b1OwdXIyVH71lv4H4vySwvs
-	 0M+POsiaDs3lpT85I0BJh8Oq9SxaJW5OEMNDAKpkAshslPq9lKCMVb7HbEUy37K0wZDum
-	 Z8IXaRNu6dUrEiwKPh7J15YLEvTKkHgv+6IF8vtX+m08BUuDnSZyrAeXSA4DcLOxwD7e6
-	 koqOlzfoJAgS5//sHRMjZwJUy+o1TM1pDxLizH7+qjyc4f5Rp3GMUpPnUwNoWvI4LMALJ
-	 c9C/ck4oC/qBsfd6KISw5WHcZ0e91E7CGWpL556uqUmh+juY92vqe0p6mKvlSlmEZtg==
+	t=1797512674;
+	b=ye4/SlBYxSy5++HPsdGt6QIawQVCRWXgZR4tHiuaLHkHswgooQ7yMY84g+qNIbjMFcWk
+	 67t9+5LownvAWrHrMcmn0T4bZWBMOiKUjhh8MC0KsZCdYmn/EVFnm7TlBpU301uQ5G1HS
+	 6zUHQF5y8SGxf+U0KSl9zEWqC9EVYniaF6ajEy1gxZby1hSZM/+kDemRpAXNDhGtTWSA9
+	 8hhrSkxnHVJOfaxcA7ktfuipyuyLgkh83rdrYeWwhsJ1tFFVWFzCrKzpw2UU2nK38t3so
+	 YRJirRJTo0c+TghDmKF/H26nWVS4PztvMhg15Ww7i6NY/EgwBcYWjv51MRtuOCBYjvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797512571;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=8H6099ivvS4aeYFMkXqQFa4su8ajBCAgef3QcOG7v74=;
-	b=ieszcTgO+56r5asWzZCMyp/wCdAAFaON07Sur+xVrRoMsS5bCbWTEQ2xRivYSF7RUzB4
-	 +kwK6k3NPbmCg+NS0bia27Emogx/ZUQx9W+9xRa05Strp6H8830ZoCEk0cKC7SwBIhpoT
-	 YO4/C1NH6E2u/y73wsEuSvgXR0ICk3QCnPfl0BH2hjpzB+lb9npQhB7kY2jcE/JzOMo3N
-	 xwDbzjyaH3k8VVMDiDDGZo0+HVXnYniSeJKgtmRWXc+TLP7FgH04R5q7PmkAPta3sfP2Y
-	 jybV+x38VBqkVLd7Zul7HBTo1GAEYg/AcbiABaj3NBMFYAeEbr+UiTyNyKDjaSfRwSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512674;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=TpTITuVuRRUWleDk3aLZKGuxo5LRrReR1dnlM1XJi5k=;
+	b=JnyrmNtcV+v+2BTYkKw3acqyIu2dE+w2pNEAhkBX20ydxVhUkEzwmb8hBeFLvgTN/Eih
+	 WuRllccGwzqg0T8rFZAK7qfnTI+NuKhaRYbBvQ3QzktDs6q3xUpG2tl3YSRkCFzzbl0zZ
+	 2xwhnN6eAQuDR+WF2hTQo2MappSBtPZOoRbqADe9phIa6INm5p+N+9twjkqPAehIgwrIl
+	 7snN27y/e8y4KFZsAyGH3SyMaf/PpURy8reaggSse0S2LSqfr37JEk1KBC/bigo1YQ5xB
+	 zMKoG1ogAaYhjdcWrPtFI+mZ5o7vI6pnCpbX6VUOWhAaxZ+grM9+tXObJSpcU/8l3UQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="H/+YOot4";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="S9C8bRE/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4749606A31D;
-	Thu, 17 Dec 2026 13:02:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32FFE606A323;
+	Thu, 17 Dec 2026 13:04:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H/+YOot4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 241611F00936;
-	Thu, 17 Dec 2026 13:02:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S9C8bRE/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EFF21F00936;
+	Thu, 17 Dec 2026 13:04:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797512571;
-	bh=8H6099ivvS4aeYFMkXqQFa4su8ajBCAgef3QcOG7v74=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=H/+YOot4l4zOk8qQOzA7xHtKPUmOLk6zThksEU6DgpDSxOjlYQ3tS37Cev6lLyHac
-	 9jK4Mu3qEgQI3V+xt3H0/jpNUhA18fHW7f/QwDhQG3yiV/bKzmT/LmWVXxE7Ty5gP3
-	 n92A/aac84I4xbHYdPG2iA65osiVVzQt9Vlm8ak9035B5r7K6TORw8BrSLWQ70kpXU
-	 xonW25jMyCUJHem6AYNKlbrf3siAUjtQo/P/txrIDdul1TZF1ydLDy9Jeuedcr7q6B
-	 qc76Ztf3FLfFIr5o+k1krDy+0bsSHtKskLmENkRwiukBJd6sDE5ISO+Me8R5oE078x
-	 ntv8YUGCidgEg==
-Message-ID: <sashiko-outbox-275288@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 09/19] ARM: dts: imx6ull: Add DART-6UL on
- VAR-6ULCustomBoard
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Stefano Radaelli" <stefano.radaelli21@gmail.com>, devicetree@vger.kernel.org, imx@lists.linux.dev
-Cc: robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <54269fe4e4daee1cae1de6471e2b727bd4d92570.1797508448.git.stefano.r@variscite.com>
-References: <cover.1797508448.git.stefano.r@variscite.com>
- <54269fe4e4daee1cae1de6471e2b727bd4d92570.1797508448.git.stefano.r@variscite.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797512673;
+	bh=TpTITuVuRRUWleDk3aLZKGuxo5LRrReR1dnlM1XJi5k=;
+	h=From:To:Cc:Subject:Date;
+	b=S9C8bRE/lF9IKMIoVznklvnrA9RmgxJKWA+LF59O87AA6UbBkLfQj6WgYLOS6/DgF
+	 YGdxO4nbk9ZXPbsyTUmcjnOQFbpKTHtdD/JpYfLm2irrV9hbmPREUEwuUBDP9BvkyU
+	 REIhE3Xs/UZ3M+c42NQu+8TQ95KTn8cDj5DfLQ/0aM6LDNk+7PIlA6spoxKSw2PTM6
+	 tjF64HDLhdYU6OdEtZEcff9EdebeF1Jiq7NoRgSVHmEww4owUzjVOrcMcInABO+aEU
+	 l3+t6t0AkPXqWvxzclh0OCYdTi4pyTS1jU5+2RVj/NwYa/YeWD1QRqe5dEcTIfJZcE
+	 jvfaUd4fdwkow==
+From: Sasha Levin <sashal@kernel.org>
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>
+Cc: Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	linux-rt-devel@lists.linux.dev,
+	Yauhen Kharuzhy <jekhor@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-rtc@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH] rtc: mxc: fix recursive locking of irq_lock in the alarm interrupt
+Date: Thu, 17 Dec 2026 08:04:31 -0500
+Message-ID: <20261217130431.2742015-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -61,63 +67,48 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 13:02:50 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ARM: dts: imx6ull: pinctrl_enet1_gpio attached to fec1
-  instead of fec2
---
+The interrupt handler takes rtc->irq_lock and, when the alarm has fired,
+calls mxc_rtc_irq_enable() to turn the alarm interrupt off.
+mxc_rtc_irq_enable() takes rtc->irq_lock again. This happens on every
+alarm interrupt, which also covers the update interrupts the RTC core
+emulates with the alarm, so setting a wake alarm or running hwclock is
+enough to get there.
 
-commit 3b0a50d41ba3f9f9dea80f078cb9ff7d660c90ac
-Author: Stefano Radaelli <stefano.r@variscite.com>
+On PREEMPT_RT the handler runs in a thread and irq_lock is a sleeping
+lock, so the irq thread blocks forever on a lock it holds itself. The
+RTC interrupt is never handled again and every later user of irq_lock,
+such as a read of /dev/rtc0 or arming an alarm, hangs. On other kernels
+the SoCs that use this driver (i.MX27, i.MX31) are uniprocessor, so it
+does not hang, but lockdep reports recursive locking, or DEBUG_SPINLOCK
+reports spinlock recursion when lockdep is off.
 
-ARM: dts: imx6ull: Add DART-6UL on VAR-6ULCustomBoard
+Clear the alarm interrupt enable bit directly in the handler, under the
+lock it already holds.
 
-This commit adds i.MX6ULL device tree support for the Variscite DART-6UL
-with eMMC and microSD on the VAR-6ULCustomBoard, configuring the Ethernet
-PHY reset and RTC interrupt pins through iomuxc_snvs.
+Found with slockdep.
 
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ull-var-dart.dtsi b/arch/arm/b=
-oot/dts/nxp/imx/imx6ull-var-dart.dtsi
-> new file mode 100644
-> index 0000000000000..369d5d4529135
-> --- /dev/null
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6ull-var-dart.dtsi
-> @@ -0,0 +1,19 @@
+Fixes: c92182ee0b5a ("drivers/rtc/rtc-mxc.c: make alarm work")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/rtc/rtc-mxc.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-[ ... ]
+diff --git a/drivers/rtc/rtc-mxc.c b/drivers/rtc/rtc-mxc.c
+index f91b0994b715f..c4654678774d9 100644
+--- a/drivers/rtc/rtc-mxc.c
++++ b/drivers/rtc/rtc-mxc.c
+@@ -200,7 +200,8 @@ static irqreturn_t mxc_rtc_interrupt(int irq, void *dev_id)
+ 	if (status & RTC_ALM_BIT) {
+ 		events |= (RTC_AF | RTC_IRQF);
+ 		/* RTC alarm should be one-shot */
+-		mxc_rtc_irq_enable(&pdev->dev, RTC_ALM_BIT, 0);
++		writew(readw(ioaddr + RTC_RTCIENR) & ~RTC_ALM_BIT,
++		       ioaddr + RTC_RTCIENR);
+ 	}
+ 
+ 	if (status & PIT_ALL_ON)
+-- 
+2.53.0
 
-> +#include "imx6ul-imx6ull-var-dart.dtsi"
-> +
-> +&iomuxc_snvs {
-> +	pinctrl_enet1_gpio: enet1-gpio-grp {
-> +		fsl,pins =3D <
-> +			MX6ULL_PAD_SNVS_TAMPER0__GPIO5_IO00	0x1b0b0
-> +		>;
-> +	};
-> +};
-
-[Severity: Medium]
-Will pinctrl_enet1_gpio be applied before fec2 resets ethphy0?
-
-In imx6ul-imx6ull-var-dart-6ulcustomboard.dtsi, ethphy0 (with reset-gpios
-on gpio5 0) is on fec2's shared MDIO bus, while pinctrl_enet1_gpio stays
-on fec1.
-
-Because fec2 is under aips1 and fec1 is under aips2 in imx6ul.dtsi, fec2
-probes first and toggles gpio5 0 during of_mdiobus_register() ->
-mdiobus_register_device() -> mdio_device_reset() before fec1 probes.
-
-imx_pmx_ops does not implement gpio_request_enable, so requesting gpio5 0
-does not mux or configure SNVS_TAMPER0.  If the bootloader or reset
-defaults leave SNVS_TAMPER0 in another state, the ethphy0 reset pulse
-will not drive the pin as configured.
-
-Moving pinctrl_enet1_gpio from fec1 to fec2 in
-imx6ul-imx6ull-var-dart-6ulcustomboard.dtsi would ensure iomuxc_snvs
-configures the pin before fec2 registers the MDIO bus.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797508448.gi=
-t.stefano.r@variscite.com?part=3D9
