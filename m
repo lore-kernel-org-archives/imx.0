@@ -1,57 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797512384;
-	b=vvI9RWAidXIAGSf3AKM9SLRSGBnLXK1MpZqdivZESJ7avNVXKDhtQTCQlX5L6ztI5ED3
-	 fTwQdGHLm8lT89Zncp92N7IMvoc8E6lOv8hNQXN/fe+P3Pd9ZP0ef1+omvereFqQ091US
-	 T0g9c7vjYBolR1zhfzQdb6To85uu55i7JW/SOwegajXVHulgBj8fIJllT41gwSvbC4UuI
-	 ZUEokM+BwQn/RwY/mwo5tBuMWfvEvliV2KcxijAEO5kvhD1KOw9nr7tR3TOgkuAkv9aUf
-	 Schf9vic1JrHyT8CgU7zHbpiLnHksCpCUxpkz0LvW088GQwnxZ6G7XnnX+6lza5No7Q==
+	t=1797512406;
+	b=Lto+GaVpRrnV3NTCyb0vXTjaRh7yWmJ+N2GgIpMhnSdcdMcMu/E+pDMEKryuNHSmMkuz
+	 c4pO6UKN0tixhKN0nozIBlHtgjW+GKX7qCuDVe1Q1aaz+oskPhLkRonlc0OWONiTQ+n/t
+	 6NcSQGZgKZCTV2PqmCWWESMTqgg4hV4kNH6lK0RCJ4kMrm6J7sR1qeULZHMr+huOnHI+S
+	 431pt+ouzu/a0NBgS0dvgTXa2RgzivwtaMqRc2rMxoXrdt9NXMNr3b8XmUskrI8cWhzo5
+	 B3D/g0B2TY87jRDf6KH/Cl8xmJJMCPXC0Y4TvsNVra6oVRIU8b2TyI4HsjZdKs8oSwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797512384;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=uiFbpTxdqRkyvSqI+4minMEbs3MuD9QqYQ5OLDyDWMs=;
-	b=lvbjVaZZDPnOpBC9WFJXHq8/OKWLHFymDhYa5caSz0vWi16T31wIMWUoYtqDOoIv2Y9E
-	 1Mc9VswlLkZ3qF3CgwDxYqslkGsWj1LYs5qDXryLjUP9xsKlKyFWHcOQ0fPc9NAki2dEw
-	 wgZhtDPU0LwM1zG3kMZnEJq2dih2vL5Y1NrDpczMZfuSkuCIbACX0Xtd9IR11/XV0T+p/
-	 ZmzYuCivP8eGGmAKZlT5TcEYNqrNIh8pgWwXyORmpXm4LUdzUi72VtqcpDRXWxV1KjiD0
-	 +GD9TzTI4N6uVUhINweyaDlG1mW0mCR7bKKLwxLmAEQSV1NS54VA4PFpfn4kOTBsGTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512406;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=HYW1fS+Wt93tEcpc0elLSeUY5g9WGvycwJU3eYHtOZQ=;
+	b=V+8aESCTM3Kn7tApLmYNnZX5qbbsLfCti56eptu2Sey0P9PDiUPLfDu5zSIiAV0IleIU
+	 mmvmWK0mj7zb1BCV9ml8e1smOyDFRn8BjpTSTNXrqMcAQ31n/ZfhMqvn4P54tNN0Kb5uI
+	 0dX+8PXBIv0O6Ot6LK8SwyZHDjPo0RSXX6XZdz7gDkFb39kCHmW54AkvahakH1DCwIQLq
+	 0v6rd0HqrgPRjt26KaF4Y9/6dQi3Oi+fIxksYJjTIkkosJf3V0oyESy9l18Y/4ZlDPRaM
+	 EGwqYOVcidyKDaCVXlaUqBzr0TB0mTWukIS+T9LaxmFCv0/jENyYzzHJwbjM+okpXCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jv+B8JbM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ogne9hKp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29669606A31D;
-	Thu, 17 Dec 2026 12:59:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E923E606A31D;
+	Thu, 17 Dec 2026 13:00:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jv+B8JbM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 756831F00936;
-	Thu, 17 Dec 2026 12:59:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ogne9hKp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C1651F00936;
+	Thu, 17 Dec 2026 13:00:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797512383;
-	bh=uiFbpTxdqRkyvSqI+4minMEbs3MuD9QqYQ5OLDyDWMs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jv+B8JbMfyd2AIa1v5WoLcXEYMEMtPqRhrsLeoDymHY8xwmGLzsm8938+duYtTl7c
-	 flzPI6+c2kUzB1O5SNZdlXWBRERVB3VwZdE8pT4Aq4a9Rv9SXLlTThz+JGarJe/8p5
-	 hlwiN9KsUk5qMApBoog5hUmeuyTU24qG8lnrp8LTS7xfaRxFII2ed5SfIvWXfdF2bK
-	 zREeBVnys/rz+oPkc+yhCO0SqatQDQ+meNhJuACNEaZCS785vV/iVLv4QmCYdh6JKy
-	 sdhm7WC2/sCuKEGm/Ztugp0b/RMIBtNQe+/US6WC+xVDsgfe+NnlPjoBGwp17v2vcj
-	 LNRiX7BBWedxQ==
-Message-ID: <sashiko-outbox-275281@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 12/19] ARM: dts: imx6ul: Enable ADC1 on VAR-SOM-6UL
- and DART-6UL
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Stefano Radaelli" <stefano.radaelli21@gmail.com>, devicetree@vger.kernel.org, imx@lists.linux.dev
-Cc: robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <a2891e1a47235e25dbe7331580a5c799e8098df7.1797508448.git.stefano.r@variscite.com>
-References: <cover.1797508448.git.stefano.r@variscite.com>
- <a2891e1a47235e25dbe7331580a5c799e8098df7.1797508448.git.stefano.r@variscite.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797512405;
+	bh=HYW1fS+Wt93tEcpc0elLSeUY5g9WGvycwJU3eYHtOZQ=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=Ogne9hKpVS6KxfbZPzCRe0pu4SFP3P8/5rLgvGqQzkRZYVGNCn/3ssLgvmeak2isC
+	 vlSlPGSfsdf4fSkaHPEPv7e8jGCn3HdC3C6SrynT/bjwymbGWwo/itqygp8T3Zf+co
+	 WDmA/w7itPHngmTYJSNbH+o978F9nCbTtocF/guDwuTS13w9tGDNLzofS9pwi6CoZW
+	 +jtyhstxnGOTbxHktjOrcBIQykZtjKp0r/QN3ArMGPDhPKehjyEcCW63U24sa8QII/
+	 vE41RFHG3biPoVL9biD5uiPe4awDx1mbEc3WClbyh0dJ6htwgzbzf8sr2inO7qGiqh
+	 OprmIHz/XA9BA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6F676380AADF;
+	Thu, 17 Dec 2026 13:00:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -61,55 +53,42 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 12:59:43 +0000
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] net: dsa: netc: Hide multicast entries from FDB dump
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179751240434.2384495.5452715211409445495.git-patchwork-notify@kernel.org>
+Date: Thu, 17 Dec 2026 13:00:04 +0000
+References: <179707892888.2591688.1855358136182186576@gmail.com>
+In-Reply-To: <179707892888.2591688.1855358136182186576@gmail.com>
+To: Alex Guo <alexguo1023@gmail.com>
+Cc: wei.fang@nxp.com, xiaoning.wang@nxp.com, andrew@lunn.ch,
+ olteanv@gmail.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, imx@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ARM: dts: imx6ul: duplicate fixed 3.3V regulator
-  touch_3v3_regulator
---
+Hello:
 
-commit f4eb85f347fb87c3f836f18020c38c8d31386f36
-Author: Stefano Radaelli <stefano.r@variscite.com>
+This patch was applied to netdev/net-next.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
-ARM: dts: imx6ul: Enable ADC1 on VAR-SOM-6UL and DART-6UL
+On Sat, 12 Dec 2026 12:35:28 +0000 you wrote:
+> The NETC switch keeps FDB and MDB entries in the same hardware FDB
+> table: netc_port_mdb_add() simply calls netc_port_fdb_add().
+> netc_port_fdb_dump() walks the table for the port and reports every
+> entry it finds to the DSA dump callback, so groups added with "bridge
+> mdb add" (or by snooping) show up in "bridge fdb show" as static FDB
+> entries of the port.
+> 
+> [...]
 
-This patch adds a fixed 3.3 V touch_3v3_regulator node to the shared
-DART-6UL and VAR-SOM-6UL dtsi files and enables adc1 using it as
-vref-supply on the i.MX6UL and i.MX6ULL variants.
+Here is the summary with links:
+  - [net] net: dsa: netc: Hide multicast entries from FDB dump
+    https://git.kernel.org/netdev/net-next/c/06497eda6e95
 
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart.dtsi b/arc=
-h/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart.dtsi
-> index 415154c8e19d1..e4c3ffff81767 100644
-> --- a/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart.dtsi
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart.dtsi
-> @@ -27,6 +27,14 @@ reg_gpio_dvfs: regulator-gpio-dvfs {
->  		states =3D <1300000 0x1
->  			  1400000 0x0>;
->  	};
-> +
-> +	touch_3v3_regulator: regulator-touch-3v3 {
-> +		compatible =3D "regulator-fixed";
-> +		regulator-name =3D "touch_3v3_supply";
-> +		regulator-min-microvolt =3D <3300000>;
-> +		regulator-max-microvolt =3D <3300000>;
-> +		regulator-always-on;
-> +	};
->  };
-> =20
->  &fec1 {
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-[Severity: Low]
-Can adc1 reuse the existing reg_3p3v regulator instead of adding
-touch_3v3_regulator here and in imx6ul-var-som-common.dtsi?
 
-Both shared dtsi files already define reg_3p3v as a fixed 3.3 V always-on
-regulator, so touch_3v3_regulator registers a duplicate device on i.MX6UL
-and i.MX6ULL boards.
-
-Because imx6ulz-var-dart.dtsi includes this file while imx6ulz.dtsi deletes
-&adc1, it also leaves an unused always-on regulator on i.MX6ULZ boards.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797508448.gi=
-t.stefano.r@variscite.com?part=3D12
