@@ -1,63 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797512674;
-	b=ye4/SlBYxSy5++HPsdGt6QIawQVCRWXgZR4tHiuaLHkHswgooQ7yMY84g+qNIbjMFcWk
-	 67t9+5LownvAWrHrMcmn0T4bZWBMOiKUjhh8MC0KsZCdYmn/EVFnm7TlBpU301uQ5G1HS
-	 6zUHQF5y8SGxf+U0KSl9zEWqC9EVYniaF6ajEy1gxZby1hSZM/+kDemRpAXNDhGtTWSA9
-	 8hhrSkxnHVJOfaxcA7ktfuipyuyLgkh83rdrYeWwhsJ1tFFVWFzCrKzpw2UU2nK38t3so
-	 YRJirRJTo0c+TghDmKF/H26nWVS4PztvMhg15Ww7i6NY/EgwBcYWjv51MRtuOCBYjvQ==
+	t=1797512680;
+	b=a7QF5jGq2UJygyUh9h2YeFt4I+sopulkYVtqi58wTTlPPUq8KWcjyZoP8gL75b+HjPRh
+	 wpNP8XyS5BBFAc6UpPYtz036boxKEry4TaDEmhWTnXnT0/7326nj1lnDqWHev755iCFf8
+	 nbdQmPBIzQcpnzIedDNYTjP9+WouuHCybKkETWX1Gvro2zNX46O2IvV1dJb00AiIi8zM9
+	 qGylLGs/Q5QTLSaZuatmICp9h7ki3PScHNeJuI+XEvIptoLV3xufQ8nyVVUS8M28YD5E8
+	 6as3T/LanRc3aXENdN15FOrHKNg5OaJH7MJRvlFZqZFDeWBpLB4pG/lYW9zeVR4I5eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797512674;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=TpTITuVuRRUWleDk3aLZKGuxo5LRrReR1dnlM1XJi5k=;
-	b=JnyrmNtcV+v+2BTYkKw3acqyIu2dE+w2pNEAhkBX20ydxVhUkEzwmb8hBeFLvgTN/Eih
-	 WuRllccGwzqg0T8rFZAK7qfnTI+NuKhaRYbBvQ3QzktDs6q3xUpG2tl3YSRkCFzzbl0zZ
-	 2xwhnN6eAQuDR+WF2hTQo2MappSBtPZOoRbqADe9phIa6INm5p+N+9twjkqPAehIgwrIl
-	 7snN27y/e8y4KFZsAyGH3SyMaf/PpURy8reaggSse0S2LSqfr37JEk1KBC/bigo1YQ5xB
-	 zMKoG1ogAaYhjdcWrPtFI+mZ5o7vI6pnCpbX6VUOWhAaxZ+grM9+tXObJSpcU/8l3UQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512680;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=D+1UY5qxNe2pA5fXEjAkxkCnbJ5cmaCuoSSkly8NIaU=;
+	b=rGm4M1uz2SDGxcAw7LCJh2tSJjShMrZJBRyoIK1dzc9IexmpJ/NYCk6dBYCkESSsoKQa
+	 X7dY3AAIidlAlQ8vdnNepebEQOgjE6NU8gm186Lmp+3JzwdBGT5PKnFLW1coud6skAnZv
+	 SKy/rb74bm/SWw5vmpKs2byPKO/agBre7Ch1mB+2uAyMNMx3nOiFEW+QEHNQm6jR0JHMy
+	 bah+H+7djXQEQHdDTTP/1HPXDVbVuO2ooN44VwkU4lzKNjwXG3LZxG1UhGViY1me6LfPz
+	 H+DTDN6sZGLAGk6AyPcap5BGP7sfTJstFuJz+aMoEk/FcSp7mSY3fjy0+nfmyuHkA+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="S9C8bRE/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XSFgtlo5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32FFE606A323;
-	Thu, 17 Dec 2026 13:04:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E6C5606A32D;
+	Thu, 17 Dec 2026 13:04:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S9C8bRE/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EFF21F00936;
-	Thu, 17 Dec 2026 13:04:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XSFgtlo5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3ED681F00936;
+	Thu, 17 Dec 2026 13:04:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797512673;
-	bh=TpTITuVuRRUWleDk3aLZKGuxo5LRrReR1dnlM1XJi5k=;
-	h=From:To:Cc:Subject:Date;
-	b=S9C8bRE/lF9IKMIoVznklvnrA9RmgxJKWA+LF59O87AA6UbBkLfQj6WgYLOS6/DgF
-	 YGdxO4nbk9ZXPbsyTUmcjnOQFbpKTHtdD/JpYfLm2irrV9hbmPREUEwuUBDP9BvkyU
-	 REIhE3Xs/UZ3M+c42NQu+8TQ95KTn8cDj5DfLQ/0aM6LDNk+7PIlA6spoxKSw2PTM6
-	 tjF64HDLhdYU6OdEtZEcff9EdebeF1Jiq7NoRgSVHmEww4owUzjVOrcMcInABO+aEU
-	 l3+t6t0AkPXqWvxzclh0OCYdTi4pyTS1jU5+2RVj/NwYa/YeWD1QRqe5dEcTIfJZcE
-	 jvfaUd4fdwkow==
-From: Sasha Levin <sashal@kernel.org>
-To: Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	linux-rt-devel@lists.linux.dev,
-	Yauhen Kharuzhy <jekhor@gmail.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	linux-rtc@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH] rtc: mxc: fix recursive locking of irq_lock in the alarm interrupt
-Date: Thu, 17 Dec 2026 08:04:31 -0500
-Message-ID: <20261217130431.2742015-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	s=k20260515; t=1797512680;
+	bh=D+1UY5qxNe2pA5fXEjAkxkCnbJ5cmaCuoSSkly8NIaU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XSFgtlo5ttRTHdtkqu7ZxY5a3OQu65hdh7VkOZL9VLKYpujsxxJmbOQuloFxvwMMs
+	 ZXhX55chPoDY2ljUY1W2uP5BxgvNDCANPweAx2jgHReGoyp+O5r6HUmJs9f4cP134S
+	 AjZ2uBOZiTsc/YGaMTdDBXj1iU7//ajBZJlrDfHwmW8LKskjffd6UObkQxZ/jh6GD7
+	 QPuaXUDuSyqzlcWBERQp/oM3VBiZUSCD3CL2C7MRoHS6VQGsVtNvuRNx1BzEjBZ/GC
+	 Zzy9/rQnZP3466yn+0Ch2QxoCVMoLGKeBUFjEKxUqIHhk++qUjGFLyA0kIPGehZqeY
+	 YU1cEmUuxpu9w==
+Message-ID: <sashiko-outbox-275290@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 08/19] ARM: dts: imx6ul: Add DART-6UL on
+ VAR-6ULCustomBoard
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Stefano Radaelli" <stefano.radaelli21@gmail.com>, devicetree@vger.kernel.org, imx@lists.linux.dev
+Cc: robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <363568c7c52aea1c762ad191bef27f6ae2552c4f.1797508448.git.stefano.r@variscite.com>
+References: <cover.1797508448.git.stefano.r@variscite.com>
+ <363568c7c52aea1c762ad191bef27f6ae2552c4f.1797508448.git.stefano.r@variscite.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -67,48 +61,189 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 17 Dec 2026 13:04:39 +0000
 
-The interrupt handler takes rtc->irq_lock and, when the alarm has fired,
-calls mxc_rtc_irq_enable() to turn the alarm interrupt off.
-mxc_rtc_irq_enable() takes rtc->irq_lock again. This happens on every
-alarm interrupt, which also covers the update interrupts the RTC core
-emulates with the alarm, so setting a wake alarm or running hwclock is
-enough to get there.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] ARM: dts: imx6ul: unused reg_gpio_dvfs claims and drives
+  gpio4 13 high
+- [Medium] ARM: dts: imx6ul: pinctrl_enet1_gpio on fec1 probes after
+  fec2 mdio
+- [Medium] ARM: dts: imx6ul: usbotg1 and usbotg2 omit
+  disable-over-current
+- [Low] ARM: dts: imx6ul: usdhc1 omits vmmc-supply for reg_sd1_vmmc
+--
 
-On PREEMPT_RT the handler runs in a thread and irq_lock is a sleeping
-lock, so the irq thread blocks forever on a lock it holds itself. The
-RTC interrupt is never handled again and every later user of irq_lock,
-such as a read of /dev/rtc0 or arming an alarm, hangs. On other kernels
-the SoCs that use this driver (i.MX27, i.MX31) are uniprocessor, so it
-does not hang, but lockdep reports recursive locking, or DEBUG_SPINLOCK
-reports spinlock recursion when lockdep is off.
+commit a04761a241113305c075c961ff0083cb9c14c24a
+Author: Stefano Radaelli <stefano.r@variscite.com>
 
-Clear the alarm interrupt enable bit directly in the handler, under the
-lock it already holds.
+ARM: dts: imx6ul: Add DART-6UL on VAR-6ULCustomBoard
 
-Found with slockdep.
+This commit adds devicetree support for the Variscite DART-6UL SoM with
+eMMC and microSD on the VAR-6ULCustomBoard carrier, along with the shared
+i.MX6UL/i.MX6ULL DART-6UL and carrier .dtsi files.
 
-Fixes: c92182ee0b5a ("drivers/rtc/rtc-mxc.c: make alarm work")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/rtc/rtc-mxc.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart-6ulcustomb=
+oard-sd-card.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart-6ulcu=
+stomboard-sd-card.dtsi
+> new file mode 100644
+> index 0000000000000..f6cec58f5a4e4
+> --- /dev/null
+> +++ b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart-6ulcustomboard-sd=
+-card.dtsi
+> @@ -0,0 +1,31 @@
+> +// SPDX-License-Identifier: GPL-2.0+
+> +/*
+> + * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
+> + */
+> +
+> +/ {
+> +	reg_sd1_vmmc: regulator-sd1-vmmc {
+> +		compatible =3D "regulator-fixed";
+> +		regulator-name =3D "VSD_3V3";
+> +		regulator-min-microvolt =3D <3300000>;
+> +		regulator-max-microvolt =3D <3300000>;
+> +	};
+> +};
+> +
+> +&usdhc1 {
+> +	pinctrl-names =3D "default";
+> +	pinctrl-0 =3D <&pinctrl_usdhc1>, <&pinctrl_usdhc1_gpio>;
+> +	cd-gpios =3D <&gpio4 19 GPIO_ACTIVE_LOW>;
+> +	no-1-8-v;
+> +	keep-power-in-suspend;
+> +	wakeup-source;
+> +	status =3D "okay";
+> +};
 
-diff --git a/drivers/rtc/rtc-mxc.c b/drivers/rtc/rtc-mxc.c
-index f91b0994b715f..c4654678774d9 100644
---- a/drivers/rtc/rtc-mxc.c
-+++ b/drivers/rtc/rtc-mxc.c
-@@ -200,7 +200,8 @@ static irqreturn_t mxc_rtc_interrupt(int irq, void *dev_id)
- 	if (status & RTC_ALM_BIT) {
- 		events |= (RTC_AF | RTC_IRQF);
- 		/* RTC alarm should be one-shot */
--		mxc_rtc_irq_enable(&pdev->dev, RTC_ALM_BIT, 0);
-+		writew(readw(ioaddr + RTC_RTCIENR) & ~RTC_ALM_BIT,
-+		       ioaddr + RTC_RTCIENR);
- 	}
- 
- 	if (status & PIT_ALL_ON)
--- 
-2.53.0
+[Severity: Low]
+Is vmmc-supply =3D <&reg_sd1_vmmc> missing from &usdhc1?
 
+reg_sd1_vmmc is never referenced anywhere in the devicetree, leaving it
+orphaned while mmc_regulator_get_supply() falls back to controller
+capability bits and a no-op SDHCI_POWER_CONTROL write in
+esdhc_writeb_le().
+
+> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart-6ulcustomb=
+oard.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart-6ulcustomboar=
+d.dtsi
+> new file mode 100644
+> index 0000000000000..db5fe20154331
+> --- /dev/null
+> +++ b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart-6ulcustomboard.dt=
+si
+
+[ ... ]
+
+> +&fec1 {
+> +	pinctrl-0 =3D <&pinctrl_enet1>, <&pinctrl_enet1_gpio>;
+> +	/delete-node/ mdio;
+> +};
+> +
+> +&fec2 {
+> +	pinctrl-names =3D "default";
+> +	pinctrl-0 =3D <&pinctrl_enet2>, <&pinctrl_enet2_gpio>, <&pinctrl_enet2_=
+mdio>;
+> +	phy-mode =3D "rmii";
+> +	phy-handle =3D <&ethphy1>;
+> +	status =3D "okay";
+> +
+> +	mdio {
+> +		#address-cells =3D <1>;
+> +		#size-cells =3D <0>;
+> +
+> +		ethphy0: ethernet-phy@1 {
+> +			compatible =3D "ethernet-phy-ieee802.3-c22";
+> +			reg =3D <1>;
+> +			clocks =3D <&clks IMX6UL_CLK_ENET1_REF_SEL>;
+> +			clock-names =3D "rmii-ref";
+> +			reset-gpios =3D <&gpio5 0 GPIO_ACTIVE_LOW>;
+> +			reset-assert-us =3D <10000>;
+> +			reset-deassert-us =3D <100000>;
+> +			micrel,led-mode =3D <1>;
+> +		};
+
+[Severity: Medium]
+Can ethphy0 fail to reset or probe when pinctrl_enet1_gpio stays on
+&fec1?
+
+In imx6ul.dtsi, fec2 precedes fec1, so fec2 probes first.  During fec2's
+MDIO registration, fec_enet_mii_init() -> fwnode_mdiobus_register_phy()
+probes ethphy0 via get_phy_device() and then mdiobus_register_device()
+requests and toggles gpio5 0 before fec1 has probed to apply
+pinctrl_enet1_gpio (SNVS_TAMPER0 -> GPIO5_IO00) or enable
+IMX6UL_CLK_ENET1_REF_SEL.
+
+Because imx_pmx_ops does not implement .gpio_request_enable, requesting
+gpio5 0 does not mux the pad.  Unless the bootloader already muxed
+SNVS_TAMPER0, released ethphy0 reset, and enabled the reference clock,
+the reset does not take effect or MDIO detection fails with -ENODEV,
+leaving fec1 unable to attach to ethphy0.  Moving pinctrl_enet1_gpio to
+&fec2 (or ethphy0) ensures the reset pin is muxed before ethphy0 is
+registered.
+
+[ ... ]
+
+> +&usbotg1 {
+> +	dr_mode =3D "host";
+> +	status =3D "okay";
+> +};
+> +
+> +&usbotg2 {
+> +	dr_mode =3D "host";
+> +	status =3D "okay";
+> +};
+
+[Severity: Medium]
+Should &usbotg1 and &usbotg2 set disable-over-current?
+
+Without disable-over-current or an over-current polarity property,
+usbmisc_get_init_data() logs "No over current polarity defined" on boot
+and usbmisc_imx6q_init() clears MX6_BM_OVER_CUR_DIS, enabling hardware
+over-current detection on unconfigured inputs with bootloader-dependent
+polarity, which can trigger spurious over-current shutdowns on the host
+ports.
+
+All six i.MX6UL pads capable of USB_OTG1_OC or USB_OTG2_OC (GPIO1_IO01,
+GPIO1_IO03, ENET2_RX_DATA1, ENET2_TX_EN, SD1_CLK, and SD1_DATA2) are
+already muxed to tsc, fec2, and usdhc1 on this board, so neither port
+has a hardware over-current pin connected.
+
+> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart.dtsi b/arc=
+h/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart.dtsi
+> new file mode 100644
+> index 0000000000000..415154c8e19d1
+> --- /dev/null
+> +++ b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart.dtsi
+
+[ ... ]
+
+> +	reg_gpio_dvfs: regulator-gpio-dvfs {
+> +		compatible =3D "regulator-gpio";
+> +		regulator-name =3D "gpio_dvfs";
+> +		regulator-min-microvolt =3D <1300000>;
+> +		regulator-max-microvolt =3D <1400000>;
+> +		regulator-type =3D "voltage";
+> +		gpios =3D <&gpio4 13 GPIO_ACTIVE_HIGH>;
+> +		states =3D <1300000 0x1
+> +			  1400000 0x0>;
+> +	};
+
+[Severity: Medium]
+Should reg_gpio_dvfs be removed or properly muxed and wired up?
+
+No consumer references reg_gpio_dvfs, and it omits both pinctrl and
+gpios-states.  When gpios-states is absent,
+of_get_gpio_regulator_config() defaults to GPIOD_OUT_HIGH, so
+gpio_regulator_probe() unconditionally claims gpio4 13 and drives it
+high (selecting the 1.3 V state with no consumer to switch back to
+1.4 V if firmware muxed the pad for DVFS).
+
+Because imx_pmx_ops does not implement .gpio_request_enable, this also
+leaves pad muxing up to the bootloader, keeps gpio4 runtime-PM active,
+and conflicts with RAWNAND_CE0_B on MX6UL_PAD_NAND_CE0_B for NAND
+DART-6UL variants that share this SoM .dtsi.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797508448.gi=
+t.stefano.r@variscite.com?part=3D8
