@@ -1,123 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797507440;
-	b=HJ7FejYF86FHhOS2AdEvZ7l05d4O4d3/MYR2c9y35o6z8QV4/ef4vNQj4spzrFd+rquH
-	 e00AN/D/LMbnggJY1VgXaMlMcR704Z91A2XrqyhGzCIiC+wIHKrbSR2f35ZUeN2ZEf8D+
-	 /msHXMlVgAwGeC0Q5qehYrWVNUnSCZa2gltrg5X70A3XD5zourM+g9ZUujJPTsreSYnRl
-	 PrkrtFoHQcvh0wrx+UjQD4PmFy99eJAeTtTxwgxpM1Oqb1uBA2082gHbKGFIz3CXnk418
-	 ItFo6WxJ3uWhfFrEeAzdSAxkDWp7OqBi3fsHRtVtbdhWay8soROxr6sdnA/w061K7ag==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507440;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=1k5KYyCkVdTQLwfgCjF2oZmJeXamlD2rZ9zVFJIf+ug=;
-	b=fzt95gupechlAy696uwI82kNV8GW8tSRo14BlyNouErh+OksCNNGx3hSptRdxIi9yJdf
-	 I9n34yGFvGq2lP3YIq12aXYKcNFMNHf/Aa8F796F0hcixBhiRNfltLbZ9C7dWng/fhuQU
-	 qKVLcg2vx78rjyJIE6YiJblkdx5OiavlluWJ14prgqeSP8tCccdBWIGMDIRjA01ttaxv+
-	 qKo1mKK1gal81haOTDFW4YPaAFAYPWTyEYHXNRpV+7pv7i34r3PfAXDJFPv0K/Aghrb3j
-	 sd0e8FAtYDwNr1T6SbXQsdJOT0ea7eM3Hqj25PIcA5K+iQ/Zou7Yttkft6B1F9yC7KA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=I9Uza+km;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ifyzzc3n;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797508510;
+	b=gzfD44R1oSj8odfgXhYCjOWvG5xZJmvwLuMwrtgNHRO0eLKM6RA7tJS24wNaZm/lwYdF
+	 wBNm0m6crZ898hFvwcT+h58VN94hCh6Z6Loy/rhxWmqe27pDtckEqfqRKUVSiYfxAjkL/
+	 tRaQkrCUkupJUV8JdLbNJ8hGJ3hWJzkPu9WG66CCgMsXRbEkiDb7le+52y1rCBvC5Z3OC
+	 BxwazptppEZ7vtz5PRi4eiAP971UuInLVLkNQXf+T0AkVQO6q3Fm+OlsGQY1JLr6r4dPp
+	 QXOzIbqm6xloDWEKWle/uZAPS7CIgUFuem+AX4cdm0Vz2pck1kamPXa8U4JeTCb+MxA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797508510;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
+	 X-Mimecast-Originator:Content-Language:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=tZ8AoxSGhpchYWz/2PYYrJ6NyWQh9W4+dBSqa/fnTDs=;
+	b=US2Y4e2pkV+o2NGviiZfEAV1/CYOq1nFECWF+1Yn5ALrtu/0FrmqSmPGpX3ZtCGxjW9O
+	 pVy0Fy0Pb3/mBJwikTzhbOipzlvZBZUBzNoKg9ZEMITnRc+72MNa3nf1lreU118+oes5D
+	 Utw5i7SbX2eue8WLaH7E3+VI12+4AG1RxFnNzW+AcbUYesDb2syVOLOy6CVrkVM+V6ZAf
+	 naczvD4+FySoNDWFlUNWjt0PsD7I+Nk6y/gK/aFj7MSWiluZ+TiKnFa8wb5I6SVaThjTg
+	 WXUVp7jX163Fj7gMw0EHoX2SU6mpg5xQRvONV+bnBMRak7938ZmvWCQN2eMH/4fuigQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=I3up0WK+;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C331606A329
-	for <imx@lists.linux.dev>; Thu, 17 Dec 2026 11:37:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C331606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5282A606A329
+	for <imx@lists.linux.dev>; Thu, 17 Dec 2026 11:55:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5282A606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=I9Uza+km;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ifyzzc3n
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHBR6Zd1939228
-	for <imx@lists.linux.dev>; Thu, 17 Dec 2026 11:37:18 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	1k5KYyCkVdTQLwfgCjF2oZmJeXamlD2rZ9zVFJIf+ug=; b=I9Uza+kmGHy7bdMT
-	hiarU9pu67NVR+gRMFlOtSyO8ZxaIILtLrQoj1O1b3Od5zCcbxL/zbab0XL+jPF8
-	nwJGxBZOwdRRq8X+srATanwsV/wOrZpjZBKziPmgvhgo/P4rNcXMr/nv7qSuLI0P
-	XfJENk/rXSv+67qhx6zU5diOvwgq2BNI1+qaf15D+BpYRTHGNzlc8P+rKXJfLdkP
-	kBe7blImG6lWPLGn5FllEIQTHs0yTw5p1R3usCS02ekyNJDx3Xoz1REODN4X+60P
-	nTNR2Rv3l4u6pmSO6cvzS7N5ntSMX2J8F/Zv4SHjXDQ4p4dS54oFR6Bg/VZA5yxe
-	fZU54g==
-Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm9nxsd2k-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <imx@lists.linux.dev>; Thu, 17 Dec 2026 11:37:18 +0000 (GMT)
-Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-ce139d76d1eso435454a12.0
-        for <imx@lists.linux.dev>; Thu, 17 Dec 2026 03:37:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797507437; cv=none;
-        d=google.com; s=arc-20260327;
-        b=n+LEnBzSai7H8bpvWSFkERL4TpHJq1XV7IkSBf58jwA1kRDOHHL86XBG96Sb+v3lnh
-         jDjMvYIjjN6sLCs9uSqpqquPCWaNPewBQ7N07rIDE3lKLvMH7LqzA6lwrn3dgj0C6fmf
-         qXbb4K66+NgLydwsZKxKhkMc8oEzZUjxkQVQplj6smLzqDGYpbMbD6XqoH31bQnD/ie6
-         SSDXhXNyXysZLFGp0JhEXb1ERAeqNLGKr5+G+kazxUnxYlx/XDLzSr7Qb2svsXbEP5Le
-         PEkq7NYhK2gyrOhJRC+cwbOih+Wh87uWqE7tmDA2b5mdduExXKX6mi+pxEQDqcllmpwy
-         LmLA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=1k5KYyCkVdTQLwfgCjF2oZmJeXamlD2rZ9zVFJIf+ug=;
-        fh=uvIgvRDxNyoPSxxa78g0g6WnzeHDj6uJj26/Q2ykgNA=;
-        b=m7BNe8SexEp4H4MJfN+/fsZmvCH8SC2zYFzLW12PRmRJF25vx8PpKoOHemJSns3mDU
-         4e/FHBMIQdSy2I4xLGFKBTf2dG5x8HIwyN9FumtYeN+tXkeC89h5kV2mFIDRzpOt/3oK
-         GsvqRAS4izTOHfXzhCLjqjhgKWWj6nr+H+uYY6XNYnJTloDGmzA1nXHAoR1/K+hyyCeR
-         yGikfdKF8k2zXmENahtOuuCSLxrRb1K4Vv8PQ5oAsflSIiDhS9mEkfgeTdqpqnu9cDwd
-         XIp7/0EeOm87IyrUo4gjEBypVm3WayTkbmry+c/i/S+lnX0t1cMPg8y1ksL7R4wpQKAd
-         /S3A==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797507437; x=1798112237; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=1k5KYyCkVdTQLwfgCjF2oZmJeXamlD2rZ9zVFJIf+ug=;
-        b=ifyzzc3nkh3JbbcD8MNkw+/ODRJM0PXpF0FbYOhzDPapTOsBe97Mk5Gto40VirFx4J
-         X9lWmGezZTQYdR7aYDjlkACcp1lL/a/N/tcaKZM136mXL655tQKTc79DE7qWz5w8wfTa
-         Y7/2grMqVzlF++F2pmoY8UPzS3ZMAV0StnNVasa2FwpJ6jQf9iMKoKucp1vUld3V9hp2
-         YrsY/BLnJWQHls+hNkZAfEdPOtRgPDYhu6I/CvA7nYyYq8EU3GSszt02Wkp72RQmiAHd
-         fJDapAzxf1LG2+LZK6f4Y2UCuigeCtJRQ/XY0esGaaebF7ExLkYMWpq6X3gtHi4hWnlJ
-         kkQQ==
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=I3up0WK+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797508509;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=tZ8AoxSGhpchYWz/2PYYrJ6NyWQh9W4+dBSqa/fnTDs=;
+	b=I3up0WK+cX5dn/RQBw1HCWNdFzMfnehC7X8771cIqnAiCR0JnkqySEvD8spoIfzMuhQHap
+	EwG7UcxjDYJiH8/w28Rj2004P19R+0Vt1mMknOFMV+u7RxTTVT+1VOfpMSBr8HHPnrD9FY
+	d1Ay0kb6nppS31dtj4UkHo6zLGHi6BI=
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-494-3ZBSPLfVO8GvSIXNShIRcQ-1; Thu, 17 Dec 2026 11:55:07 +0000
+X-MC-Unique: 3ZBSPLfVO8GvSIXNShIRcQ-1
+X-Mimecast-MFC-AGG-ID: 3ZBSPLfVO8GvSIXNShIRcQ_1797508506
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4a589b28bddso343667f8f.0
+        for <imx@lists.linux.dev>; Thu, 17 Dec 2026 03:55:07 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797507437; x=1798112237;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1k5KYyCkVdTQLwfgCjF2oZmJeXamlD2rZ9zVFJIf+ug=;
-        b=hSIetmybaPjQk0cYt8BhsVaZHYE6seW6gHu8zCUk5OR+XnFI+ctI45+Uf9NTTeKtAz
-         9ZKzpDLDzTVFwsloHw16Y/m1QndGG0aU5gSuFCin9fM5JahF3IXwJmUZB/Nd6uH9hjKC
-         dDVDC6Ys5AWJFsxcctZFtY1LujFf69UkUiKZ12TiIY/49CHdScSeq6tqQEFs4jTcE3qc
-         6TGXV7zAcO1vaT/Zj687NCcwuUkU3isNTaBWHbp6zl9atqvpCl7HTXLBk8FDBCtC62gl
-         /Nm5R4EjNMrRHM0uRQm2PoRpJiqYPYZ7ix5knM+j+o3hUytLLXyHn4TND/C1gSPmxggP
-         x7JQ==
-X-Forwarded-Encrypted: i=1; AL+hErFQHTsRrat9TSwqR+fjUYUFCMVCXq/0TQj2DCvUROcMC1ikiBMuSe0u/KORGj5J5UjeNag=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHqAw6mivMheKKuXIp9kRBHnRL1rcNB16JVEmOC17fgDyNqQHLL
-	XdBpC8UHmgXyePpJHwF4/SNUDWORSGlO5Sjfqbvo7tw7QIrtYI7b3O2PWDfKPjDakzy8fF3Ph5n
-	j+M4eJptGdAnHAoAulAyIrnjVdCIMrnRB11xoACSLhZs1tzPlL74T87g8DbGMGTsC3er+zk5kvs
-	7fUMd2M5dO9VihuhYKRRNZwFYhqG07dQ==
-X-Gm-Gg: AZFdTZek87tPpLD0lV2ikA0PTV1lpRwHv4t67LXudMSfukqZsoXFGpKjs5caoAdpRkF
-	oB7ImwQOdAH3Ren0kXSeKQxRQoL3CCcv3mOmDiNFduaBR7KnylmEszpoQY9ZkXTOacs3AZ5iybg
-	TjjI7vBOSm62/0Poa1dPukSAWHZwSP+shF19pRhIzvEOqseD7o/QMCQxlwVqumO2tcat2K
-X-Received: by 2002:a05:6a21:3285:b0:424:9fc7:c5af with SMTP id adf61e73a8af0-429e7ca97c2mr1765547637.17.1797507437431;
-        Thu, 17 Dec 2026 03:37:17 -0800 (PST)
-X-Received: by 2002:a05:6a21:3285:b0:424:9fc7:c5af with SMTP id
- adf61e73a8af0-429e7ca97c2mr1765524637.17.1797507437020; Thu, 17 Dec 2026
- 03:37:17 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797508506; x=1798113306;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tZ8AoxSGhpchYWz/2PYYrJ6NyWQh9W4+dBSqa/fnTDs=;
+        b=JteSMm+WHMcPXWzfGyLBZTSf2l5JKcKS78ZhvaCR5CA2XJhZX5ZadcN2iePN/wmOBq
+         lWdh1Ig/FvOlNp5X9wyQWU3s90/uSgWtIZvBatqCgNBcoa7c1ch7dAuQPj26NaVV742i
+         /psjBcxh96qkY9uqxKOqj4hYUrGrpa+hca6zmx/31BEB2lW5kUDBGPxK7WJAcqbprKg9
+         RltSwmM+lueApWZBmOdmKjKwR4WedZ7UuvmERhuYGywBfMjHjY1IVVpIEtie2jkwKGca
+         IKAScB6mfFGPy0zCIqV07jTEYQA7wEz5+EpBtxheFzjMCH5G03npO3ddBIWIb0LLlBto
+         vv+w==
+X-Gm-Message-State: AB4q+uHi49F8nfeRam7ipdOjlt5sfRHRKly2Nd9YZFzYnNEWbsH2emQn
+	p2vU+n8EV5hcki3qWQrIuGk81/KNspWTWt2tWd9n2XguL1/pqIiqleLur6HKtqzt4Y7IIKJO6ZI
+	BCAWyyycurG5/dGQMY94LJ3XZerimA40Kr97wkhymxS8qseH1CG9vdA==
+X-Gm-Gg: AZFdTZfNqN/Dwq++XAQ5Km7E2nNy5tHovZ0v4eRjnDF/FtbbPLwPaiacthqhPKx2QQm
+	rz1ahdm5x843ekciqI5fppbok3ZrF4IqiPA5yxiSHx/cexluBmg2ijguvktbglOGeu9EGe6bxX3
+	gcM5vp1qvH7bpve6edTjknI+qBxRJIgW0LNWs9CrDJfnDUitdsRF/eiTDqKbUDVvcsK6Nc52bb/
+	uikUx5+2OIkhk1dp4uZ5JlenuIDFpBRd1JhCECVVEj/Exu2z8Fow/U7sBdZ+MldFF4p5bKFXzba
+	r6RyRnh2iLgDOsiE7yJPmqFCiAA4iuyqOokro6ddKCo1Q2XM4M8gSiBjM+aXbdcoFs+TxlRZBsO
+	VkbL8YbP9D6bRPwh561ib+qxyldUWuepWtJRj9PwfpwL9tIZqYdDIxCUV7LLoP1lnLHuCi19sK8
+	OIP5J14eV0/LhN/ARdM+IM8xk9+dtaJsFUL5Tjn05VyZCnAVS2V2ZUHEw=
+X-Received: by 2002:a5d:5c89:0:b0:4e3:f3d6:8e9b with SMTP id ffacd0b85a97d-4ec1f2a116cmr2744028f8f.37.1797508505949;
+        Thu, 17 Dec 2026 03:55:05 -0800 (PST)
+X-Received: by 2002:a5d:5c89:0:b0:4e3:f3d6:8e9b with SMTP id ffacd0b85a97d-4ec1f2a116cmr2743963f8f.37.1797508505322;
+        Thu, 17 Dec 2026 03:55:05 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c41cf49sm11578021f8f.43.2026.12.17.03.55.04
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 03:55:04 -0800 (PST)
+Message-ID: <a306cde5-ef77-45ae-90d2-cfbf9deb9365@redhat.com>
+Date: Thu, 17 Dec 2026 12:55:03 +0100
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -127,90 +97,40 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207171927.59379-1-s921975628@gmail.com>
-In-Reply-To: <20261207171927.59379-1-s921975628@gmail.com>
-From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 12:37:05 +0100
-X-Gm-Features: Aa3M54oisJqmrlXbPLyczaQfRsAEMtYJw_R0s--qInm3T25sCv17e9JqH-4L_Gs
-Message-ID: <CAPx+jO9kd6MBpVsmrR1DiMc8mG3B9unKQa8uvNw+E07Q0rvxfg@mail.gmail.com>
-Subject: Re: [PATCH] pmdomain: imx: imx8m-blk-ctrl: Fix runtime PM usage
- counter leak
-To: Yiwei Lin <s921975628@gmail.com>
-Cc: Ulf Hansson <ulfh@kernel.org>, Frank Li <Frank.Li@nxp.com>,
-        Sascha Hauer <s.hauer@pengutronix.de>,
-        Pengutronix Kernel Team <kernel@pengutronix.de>,
-        Fabio Estevam <festevam@gmail.com>, linux-pm@vger.kernel.org,
-        imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Authority-Analysis: v=2.4 cv=fO2sTpae c=1 sm=1 tr=0 ts=6b23c96e cx=c_pps
- a=rz3CxIlbcmazkYymdCej/Q==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=yx91gb_oNiZeI1HMLzn7:22 a=pGLkceISAAAA:8 a=LBGV95JceFQuPativXQA:9
- a=QEXdDO2ut3YA:10 a=bFCP_H2QrGi7Okbo017w:22
-X-Proofpoint-ORIG-GUID: uxxzy1OqR4hMLaqlsZUUIZjtZ7mJugc_
-X-Proofpoint-GUID: uxxzy1OqR4hMLaqlsZUUIZjtZ7mJugc_
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA0NiBTYWx0ZWRfXyr1X67342FY9
- gzyQ8quBsMH/D96cjX8nm9JXxkotpIs9ZnnbHxYzabJoqIUUHRQU7ISsO4WgZmlgBdFnba0/VYq
- +MZiMLbjJEtnT5ZYnMUBg6p6ZHRdsfa6bZ/rl3y8hUTLsBRWE9kJt+ziyjiUZ2AD0aFQsvYLssS
- mhp8iTsjW9KJA/CtNxiihrEEp4IQ7Ae6+qtJMK6sOm2qmR8ulIL3GGGrFX0S4q0t843Rv95eFoH
- aZq4LTdHbgoVJLxJ6H4hddxM7OUK57M4cOYcqfUAmkWUMrfns9Pamp6OwJg4iEMdu/PIQKaaNQl
- f+bWiO5PFnwMQcZ+RTcoTwD1MrdlzJC6OQa62uLKg2eYTyDbtCZuWvvDIemv4lcbuREjd69Jc2k
- +OMWc0GQXJ/NzQW9KR3zVd04ZXuLraN27/GCvtzfFMrg48UHMcfoMIMbwOZE3pqvkx2zmYFdjxh
- 2cfjdHBAh6DoQzWMNuQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA0NiBTYWx0ZWRfX5vl+kL9rx0Dy
- 8iA6QExQD9Sm93qxjsNrcoVWML7F7aDFDPP8hfYB8nmjq9X0l33VxyHtyvqKcV0NmNyDb/MlslB
- IYZXlyrvzEhGsVUkkX+R493/BCj22Zc=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_04,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 priorityscore=1501 suspectscore=0 clxscore=1015
- phishscore=0 bulkscore=0 malwarescore=0 spamscore=0 adultscore=0
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612170046
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net: dsa: netc: Hide multicast entries from FDB dump
+To: Alex Guo <alexguo1023@gmail.com>, Wei Fang <wei.fang@nxp.com>,
+ Clark Wang <xiaoning.wang@nxp.com>, Andrew Lunn <andrew@lunn.ch>,
+ Vladimir Oltean <olteanv@gmail.com>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>
+Cc: imx@lists.linux.dev, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <179707892888.2591688.1855358136182186576@gmail.com>
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <179707892888.2591688.1855358136182186576@gmail.com>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: D3boo6iMuUanQijpQTV6cgVjRRoCnyrkrO97YsDQLHA_1797508506
+X-Mimecast-Originator: redhat.com
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 7, 2026 at 6:19=E2=80=AFPM Yiwei Lin <s921975628@gmail.com> wro=
-te:
->
-> pm_runtime_get_sync() increments the usage counter even when it fails,
-> and the error path here does not drop it. Use pm_runtime_resume_and_get()
-> instead, which leaves the counter unchanged on failure.
->
-> Signed-off-by: Yiwei Lin <s921975628@gmail.com>
+On 12/12/26 13:35, Alex Guo wrote:
+> The NETC switch keeps FDB and MDB entries in the same hardware FDB
+> table: netc_port_mdb_add() simply calls netc_port_fdb_add().
+> netc_port_fdb_dump() walks the table for the port and reports every
+> entry it finds to the DSA dump callback, so groups added with "bridge
+> mdb add" (or by snooping) show up in "bridge fdb show" as static FDB
+> entries of the port.
+> 
+> Skip multicast addresses in the dump, as done for sja1105 and in commit
+> d42bce414d1c ("net: dsa: b53: skip multicast entries for fdb_dump()").
+> The skipped entries still count against the loop limit.
+> 
+> Fixes: 46d6407692c8 ("net: dsa: netc: add FDB, STP, MTU, port setup and host flooding support")
+> Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+@nxp: could you please TAL here?
 
-Applied for next, thanks!
+In any case this looks like net-next material as this point of the cycle.
 
-Kind regards
-Uffe
-
-
-
-> ---
-> Found with a Coccinelle script that checks runtime PM get/put balance on
-> error paths. The patch was prepared with the help of an AI coding
-> assistant (Claude).
->
->  drivers/pmdomain/imx/imx8m-blk-ctrl.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/drivers/pmdomain/imx/imx8m-blk-ctrl.c b/drivers/pmdomain/imx=
-/imx8m-blk-ctrl.c
-> index 9df933a7a2380..1d93bd6a62a01 100644
-> --- a/drivers/pmdomain/imx/imx8m-blk-ctrl.c
-> +++ b/drivers/pmdomain/imx/imx8m-blk-ctrl.c
-> @@ -132,7 +132,7 @@ static int imx8m_blk_ctrl_power_on(struct generic_pm_=
-domain *genpd)
->                 regmap_set_bits(bc->regmap, BLK_CLK_EN, data->clk_mask);
->
->         /* power up upstream GPC domain */
-> -       ret =3D pm_runtime_get_sync(domain->power_dev);
-> +       ret =3D pm_runtime_resume_and_get(domain->power_dev);
->         if (ret < 0) {
->                 dev_err(bc->dev, "failed to power up peripheral domain\n"=
-);
->                 goto clk_disable;
-> --
-> 2.34.1
->
+/P
