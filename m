@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.63
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.15
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797536062;
-	b=d6f2SMZSHbR4EUV4+8gOB3SqO94Cguf/0Gecr3bojRFlPsEfPbwjqLlgWZOhdRjst/40
-	 SIriSY0MXE566eec90EF1/X1gH7M2rJ7PGQT7nIw2t7+3z+dr8jUAYIty8w2ttr72hCoY
-	 HAGzV1FftCU9XOuIkzVl55AQ1jJWLa0KpsuMA7vDRqbsVJYd0OZs+3Xm68uvAqKcgEfA0
-	 jdBYpECWct60P3xMjeFopo3EW30FPLEDob9XKFemgH6YuppzSCk8xZJGg5FMiLbuyFCeV
-	 JWFEgc/VCri0VBVJMaSIsgAqF2s79x8SnK44WTMOgrSS7WKjldXohGuqH1dTWbOr6qg==
+	t=1797536388;
+	b=1D52rO276wXZ4fqz1gcSKEQairm9jRLu4m2RekOa4qrUIC3CLqJ/CgrrQlpVuO/uNRPq
+	 gQXLNrNxVE+BB10U10f9dB7+LYP2CptfbZWgKtY+MYB9wbTuQywwP9hlrCi3aTw8qdYiL
+	 4MSSdWJM3UrcLr1qovFqCaC9jJd42d3rvlHmsQ3bnl6x4ZdI5Aiml0VCZiYv7JRUmdtFp
+	 EbBTTtUFUVz4hmrTKUqQf13RqGEUNMDEp5HyflMh7cut8JJuMM22MiR50kU0nzvC2pUeH
+	 vttr5Ee+Wf/A5KNdWQq+GW4Jqk7GM7G14zgZ8k6V9eEDeuN9eX+clWviCBPAb3mNfTQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797536062;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797536388;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:Content-Type:Content-Disposition:
 	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
@@ -24,69 +24,74 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ua9IVp/IR3M8ZpkRoGB4yhMaw5Ad1MMTfH2zMYrAv5o=;
-	b=sf8Qo2shSU29deLExYn+4OCD+Xb0L/dSVxPnd/HpsOzVwe7UMO0cr//769OONAMqf1po
-	 mUJViAMKrRDFFdCeYwIbwLrfljDCrWo4hrAUzKZ26nLgVcTS1H5WPmevg0kIolCXT+ISM
-	 EZXneZRURLc0AdnOBF34/yOAW5QKYsSWo7iFui/6XL8uLPJCssIIXgGr3YoAd5q6WxnUp
-	 ffx7XVbsQ1MySBengw2uMRFE50v5K1+/Gkom69YvlR+nie4XVykQrYWYlob+xo48r82nK
-	 1E//2kjfufITqJmua1PBp4+JPxFQdK64sV7P9nNOqjCZvOUODS80xjI2+ExyVfW3Vhg==
+	bh=02IP3gG9KRt5hPMflmXA6wJuvlQq6fro4Eoyi3HjlTA=;
+	b=xLZfuSRj26VbvcJFclxFrY4MPJBdf5O412e5jvB9p3+4h79muNQuFKsfXIR5LSaN0i40
+	 MPIL2quDF6LbbBnbgg0MHI4BUS72YbvilZHFOXpmuAFbXepf/6ALNa+NBb/bIG6h9NtRQ
+	 hL6DFREeD7LoxVK1qyRepy1lXI6Piy0fnxlykDuMOzRQLuFk1h8Gi/WfRv9aVS04T20Lv
+	 cu47wUGcctJgjKuQ2H59ybNDIW+SnuSx+P1pD4MAKZNmFuD+p/8vF0DZanq8xvdxBQ7eG
+	 s4Zl3tQl4qWOFrKzvQExmwJF5u7zFvvarHNI6Q2fS2pq9QEtwfM5P1yGQyn5rv2u9Hg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.nxp.com;
 	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=xCkxQhQy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.63
-Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013063.outbound.protection.outlook.com [40.107.162.63])
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=GXfhwE3G;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.15
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013015.outbound.protection.outlook.com [40.107.159.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20445606A31D
-	for <imx@lists.linux.dev>; Thu, 17 Dec 2026 19:34:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20445606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E96B606A329
+	for <imx@lists.linux.dev>; Thu, 17 Dec 2026 19:39:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E96B606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=xCkxQhQy
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=GXfhwE3G
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=pFl0Ud/yy7hMX1JhcAJ/rZl2tDQaK07aVDIcMhmnLFTaG3+cOBvZsEAThzV+nv/3Y9KFG+qmbdQuVS1y9V0LZY6ydvz5fWe/D8+H7ae8YDOdoTirymfc4waBNYGa/4h3VlKVAATfUnU03vsKfmbBWhQl9xBXHZKkPMuyRSSqzyGcJyrbjaozv/X7iRpPQ6Y0+Tssc1K5VKHXYmvtBbJTRxGY8/YVg+uN0Qw9TKqwryS3EL2YKVr+wonMfGbgnmvnDE4Z59saXJfUXH92ZLrFtGoOWu7r6ThPa+Zf/cmxzWUQZ4eQaFtYOlxWQ72dKKvHrMD+KY5Ay6H17RykTtN/fA==
+ b=jju2SkFfdhuPwIe6vNORQrruJblRoXsVH+ocOzm9KibkawVt1cxyBrzbgBm1yCkQsp0LTy9bf7+Cu1H88kK1H7RT8yMcZUPn7q6OkpxudvABslLOZBMMw/pbehhCu4LYKl+tZCsooj0J69tCM2+Sf4vBoTOhafckrI6RH9/903hzxwGcY488vOGz2N39gCVSpkVRFuCmI7RPLPh7wigiCTSA9lPj+QOBVozAt2Ja7iwj/6Efbalz+Gf6n0l/uFjbIkgobd2KJA+3KYe7fXb0ROlAcn9NhsgEqFGIEH4TKSapLJxBWr1Tre9o+UErA+MS0Z2pPSOPg7aDv5lNFjcHlg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ua9IVp/IR3M8ZpkRoGB4yhMaw5Ad1MMTfH2zMYrAv5o=;
- b=XGtjQofTMoE4rCM3TEVghLpec4qsvfM58I468sqQNuQt3hGGFXdpTGgg8ADIQ9vDxdqqwVEGQCHeXGcfT7WRDffjuiat93NmnxqF1hslrn40TEgtIUiC6DSSm3DOM1eH2k0lPMo2OZXuNiK0CH6qn5LMxXxCkk0jSWfCz98GcA58eZx8QxgGyZG3xdNCbucUOgo3YtcNlnYsoSLcBnpF1rPAFsvIuYih6l7XJfCoy+yQ3av+M7SbdmrvIMwJtDdiDmIOBJqHt/uIyMcoEVDmlELnGeYm43w6U8eRskQKk0yRNXnq27X5td0zwec6PZ9BxiqI+2ltDI2EbP9/btcQhg==
+ bh=02IP3gG9KRt5hPMflmXA6wJuvlQq6fro4Eoyi3HjlTA=;
+ b=DPDRzgvhnc0cuaKlicKR56+sFk3AiHPBFHI1orpE709NvopixC3Ex6SbRgJ2RWJ09DLWxh2UVX3SLUxoguyKdyV6vySOCqYWyWqdUTQmI8yikGg7JRTCrFYwSA09ul1jx9ADcPceVBLanB8j2msmaNPSzb9NFeiZ+Pn0brqiaLvZcBeVedqUlWpzu90PXtdXcAT+IYqwseADOfdm8+R1hzVW/Wwgv58aF1MePIx3dYFUXJXVxa2ruFwD44cwd4x121FQP5wTys8JsKBGyr08wfLN34H4JG5O7wY9bSt4sFyyHM0WBG3dYKWBk0DUCEl5hFE4MsCBFB/4sKg2FqSNBg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ua9IVp/IR3M8ZpkRoGB4yhMaw5Ad1MMTfH2zMYrAv5o=;
- b=xCkxQhQywD3bDsVtGsrY6/XVeT7tQt5yyMNAj8LVCgzHTTWnv/GTBtNHfzWSo4Y6/W2MBjYr2e22HRaza88bUSG4E17YdavS4Zv69Tzv8HtBEfOsQasLgj+y+3zc0rkBWyachq98xx4au7ZOmHq8G/HZ/4fPEp4StzV7ssU4XCsFSh+P3WEqCg+BZwMxAwxvp5oWWCaYE3q6VR0tMtq9vkgyK6MVPgJutP/QrQKIJG3Hc1Pe9FNUd8qbkawwd2TK7MlZTQNPqZe7CBWAOSJ7qWeYbZ9IqNo7Sm80vAPcrq3XECD0duNlL+c0/uTKeDwyxmhkEYdeXtZPBIGPjuIorA==
+ bh=02IP3gG9KRt5hPMflmXA6wJuvlQq6fro4Eoyi3HjlTA=;
+ b=GXfhwE3GZMEmUj2Q2LbU5semEGz4Dpkm+wZUjJZkqrMXCNMBF+gPSkhiyv9/wczwYWhD+BDoPqHPJjB/+qGba5f2H9zufc/Ojj0MOKpBwYWTBtbkXuMIm7cWiRpm4WU7+WvFUxgT05tdhfxHWTyA+Pp1wETiBzbQl62LUDtgyIcTAUcoJLwghsi4qt8prc5jtjL4cJbsVyRWWdLZu2PcWF4xn5CpE1Cny4s3dpW50ZRtxWYvJvlKB9wCstB6VL8CX7OvA+PMXkJb69im5E/aB/T0dJgQ5lCuELCjAL6/gDZfuZs7ycWWYOIxX5eXOw6nIobxXOhWa8jQ3zDoStN5uw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by GV2PR04MB12162.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 17 Dec
- 2026 19:34:18 +0000
+ by DU2PR04MB8984.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 17 Dec
+ 2026 19:39:44 +0000
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Thu, 17 Dec 2026
- 19:34:18 +0000
-Date: Thu, 17 Dec 2026 13:34:14 -0600
+ 19:39:44 +0000
+Date: Thu, 17 Dec 2026 13:39:37 -0600
 From: Frank Li <Frank.li@oss.nxp.com>
-To: Juntao Hu <hujt25@mail2.sysu.edu.cn>
-Cc: Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
+To: Lee Jones <lee@kernel.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
 	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, Peng Fan <peng.fan@nxp.com>,
+	Pengfei Li <pengfei.li_1@nxp.com>, linux-pm@vger.kernel.org,
 	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] firmware: imx: scu: validate hdr->size in
- imx_scu_rx_callback()
-Message-ID: <ayQ5NlRuOF0IBZcR@SMW015318>
-References: <20261217184931.27026-1-hujt25@mail2.sysu.edu.cn>
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3 5/5] thermal/drivers/imx91: Return -EAGAIN when
+ disabled in imx91_tmu_get_temp()
+Message-ID: <ayQ6eRH1jUDAAahg@SMW015318>
+References: <20261217162622.3203486-1-lee@kernel.org>
+ <20261217162622.3203486-6-lee@kernel.org>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261217184931.27026-1-hujt25@mail2.sysu.edu.cn>
-X-ClientProxiedBy: CPH0EPF000005E0.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:388::627) To MI3PR04MB12438.eurprd04.prod.outlook.com
+In-Reply-To: <20261217162622.3203486-6-lee@kernel.org>
+X-ClientProxiedBy: PH7P220CA0096.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:510:32d::25) To MI3PR04MB12438.eurprd04.prod.outlook.com
  (2603:10a6:290:76::14)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
@@ -97,155 +102,145 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|GV2PR04MB12162:EE_
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DU2PR04MB8984:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 516e705e-5814-4bfe-ae85-e4c63ed3e17d
-request-id: 0944b416-cb01-44bc-fa85-08df5c74bdb6
-X-MS-Office365-Filtering-Correlation-Id: 0944b416-cb01-44bc-fa85-08df5c74bdb6
+client-request-id: 70458d51-ccab-4209-9c3e-e5ce32bac942
+request-id: ed9195c6-1fce-4aa7-8367-08df5c758020
+X-MS-Office365-Filtering-Correlation-Id: ed9195c6-1fce-4aa7-8367-08df5c758020
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|366016|23010399003|1800799024|376014|56012099006|11063799006|6133799003|261009223027099003|22082099003|18002099003|261026140227099003|261028144727099003|261026121527099003|261102123227099003|261022075727099003|261021123027099003|261021121427099003|261022105027099003|10067099003;
+	BCL:0;ARA:13230040|7416014|376014|1800799024|19092799006|366016|23010399003|22082099003|18002099003|56012099006|261022105027099003|261026121527099003|10067099003|261028144727099003|261102123227099003|261022075727099003|261026140227099003|261021121427099003|261009223027099003|11063799006|4143699003;
 X-Microsoft-Antispam-Message-Info:
-	SZdriSxNlc8T53/9fWXqjjhOhQLJoLBK/cu5+nfM9F3PZ1SMkIO1FxrtFVrJNbofiCClhXRzZLdQeg/iGnuCjAdVVhWCXdAWzS6YkVxDlB9C5F0XDDAy6lHQN/jSh9iSxlRjZAnviAb5hbcxn81uejKLWHvvXdPTK2t/m1cYr4AsZLe91bkMR25cWq2BnGJZyg3fjZodjg4+NkiAbIWEV8kgk5jAn5newevpixCIesP5ToZNjSMDDzAetMkNtPfTVEZAOKpE24vIolglxOAYn9rWuYY+MA4H91IGTZELgtn9BiDaa4FYa0tS7yD9pio5BINOJfk+JvHxyP0cFoRpj4xyL+kb4QgxIphekHxaSsxaWLzENCVzbKA58TxmQhoGEQugOqdwYX3xs7WRbQ9yMdWN864AmqsR8TgETbzHuWcFM31WdDtojwE5SgopIBLGI3xntTEwEOccP+z0uNg2qLR5NqUBUa5bcPL8MPgCFEd0MvQeSYuGPpu2O1scAAEBOOqqZwwgWQviDP61YuC8sx40ANDBmrzVsBaNktQitTMJv2YZ0mPCv1aUYQMx0XZUjZxqHLGrmizH7Wf1STk7ChXBNIaqaWDojyHafb00ppKDej8p8t81mcM6lA9xv2k+
+	pj/zit0k1rFcIfPn8/MZfeoFSu81lr5icc4G3U3ZzCB+KxSW+5GjnhQSrBcbXb0NZSAiIhp0g9zZ8mlC/9Bx4JUuSmbOidC1VcYWW8NtR4v8MjCGc1egrnzUVQLGPglSEq8QVPDE80the6TUkiwA29SITJGylBDb76/KdFBV5NdlxpOV/YG5/IZMnlzrltyGXP265yUyNlxrmHKAHbt9d/w/tWKhfs48qfvNN1Kk8CsA/H9RhcObc+ZWyJYDRrvjGNm5YNfscz6eo8A2ny41//UDZw8YW+GkGGJdHsNsDvsaEDdlzYT6pURewfeKBkExtEGpgT5ntTG5dNGpUml2A+Qq549pv11FIMt4hC0kRRNZR+III9F86jBOHmzVENYqjzZ0k35q23M/x23keviLYJc7PBb6HbDztWXWW6XxE9wkp3ejozs8Hkyo6DmE5iyJ7Ia/9cgr2VaCYGsxSAik6MdLO2tmclqOtQpWoafu4MruCHkU5jhasm6qsmyHSBimcx12bCA0AXHvGzUYRgka/702b6CWWXlRQMhb7Mig0AQm9d1AlZvpGaEYFLJlRq/pbNYfQfYS1+b6BlO3YD1g9GJA2mBWq98+L/qMOaGgcSQ=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(23010399003)(1800799024)(376014)(56012099006)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(261026140227099003)(261028144727099003)(261026121527099003)(261102123227099003)(261022075727099003)(261021123027099003)(261021121427099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(19092799006)(366016)(23010399003)(22082099003)(18002099003)(56012099006)(261022105027099003)(261026121527099003)(10067099003)(261028144727099003)(261102123227099003)(261022075727099003)(261026140227099003)(261021121427099003)(261009223027099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?dLHnD9s2jk1vGUMhdNPvI4k/AWizfz//NIPoXjjcvRYBfJkzevBN8836/VO2?=
- =?us-ascii?Q?ol8yB8aegBLdTZWsI7igy1qxXB0BvTr+PgeYxg7f43enyyxYEIx0MPSN/JVh?=
- =?us-ascii?Q?sTd9aNmbNgavraT6iIOrpAA6y6Pq0imXGyS+45MM+au8mTau+b/Zuuzl8IdK?=
- =?us-ascii?Q?Ez/J7QyEI47f+ZUsBEzDCVwhkGmRJaVKfnIKVqewUdtf/+PXLf/nrL3tJoz1?=
- =?us-ascii?Q?M4mph7GNlytpzqr7ux6bcNccsqE3SCgYeuoKq2GmzxV4LuVLu1v3DIjBz1jW?=
- =?us-ascii?Q?sjix4Rcp8nVfNKLCrJyOic57K3WNs3NCpbdbKqM/+sPT/bIciO0914d2sFVB?=
- =?us-ascii?Q?d8+yvpha2D/9EbCqNpwu3jx6WD0aIuB2/fwGVR+tcHJhFxV8kIrDd/0S0pMS?=
- =?us-ascii?Q?IcwqT2OjfE1EVP/TjeADmRYmV9SZqgwqwszRHy+bR7CaZXoIoAVJOGq/HzuB?=
- =?us-ascii?Q?oyiHohfSsZ8qsgk8m74HFOXlGLMOwoQC3Quy7alW8empprtUUC02MWMGvNKn?=
- =?us-ascii?Q?Gf+N/wJJYQYTj0bju5FBR+mm/patjO2g9CuIPWNAq0L3vXpdxFhkIgn/HCv7?=
- =?us-ascii?Q?0h7zuAFJyrF9ZslYHsP77MEGo7V89EE3IqL9UnnC2xLPHh31gs9G8LnCvCXJ?=
- =?us-ascii?Q?gG4BY6cD5xCyxl9Ib4ZUDLB2r7FFRT1P1qPx/YYsT/jEFBOMdCQ7sKLp16NE?=
- =?us-ascii?Q?lesJOoTjsoMfPMNytcPhEIDWUmzqVp5znWARFmASZ2qlUH2gM1oQ28l5ihKi?=
- =?us-ascii?Q?wKjmezez2JjNopu7+nWFPyuXQqeceVebDRr4KhZkatt/N4//KbfRV0G5U35X?=
- =?us-ascii?Q?CY+T5hKHy5qWrHfXiXHv8rVG9Alk9Ju1VtWvMZSkkFNmt+gTfzcX0iwzhy0X?=
- =?us-ascii?Q?zQ10NHmS4C3q95MeXDCFwte5Ujkan15rm7q9bIYim3M0cGjsM8xSw+6WBJ+W?=
- =?us-ascii?Q?JadY5GUJf2G0lVd/7qPRetcKsrZtyqOhU8vqwYX17lK+DxmkguAOTqOEntse?=
- =?us-ascii?Q?klgtsN5fY+d9J8mmrf8FqoB0YFEggI9LnjLdyGQkoqfxumC7mIUXRj0LiEUJ?=
- =?us-ascii?Q?2V24HxfVKUUPOfe8iUlfETkODEc4jzta5fB1X6JWjNdHKnnlyhsIE19yiDT0?=
- =?us-ascii?Q?OGuz85VxtbTPLbwxFiaWJKvrMbiDQpvvUN5joAHqngQ0gy/pjjHTLHnkBvfs?=
- =?us-ascii?Q?LUjfaOSdj/hXhwWJjAZXL/xXL8AELDzJkmIpqrAW4E7gd/qUzm2vTKfAWxRW?=
- =?us-ascii?Q?Z3da5C5SutCSsPqXyfFp3R5YUV3RFca1hW3M4Ryrc4wOaPyOkkNKyAD8C3K3?=
- =?us-ascii?Q?F8MlnM1cTyLMyu/iUJio9GnXOuTyFaKdtIXRow2cdkBlKL7L8aO9/+ejNgDT?=
- =?us-ascii?Q?huQ3iQlw0GkYKkW9HTSwAJWp2XDiNTPgPD2BRXRZeR/dKFPGaububgU7C15T?=
- =?us-ascii?Q?yHOVyPVIzixuyivM57oLSaNkJoROQPzQklUM3mO6QYEGAxF2eNs/ttuE+baH?=
- =?us-ascii?Q?xcZrZPdM6XOWzekJQk9T9TvjRduf/FTBFY6AL2sfYISrisAWubHUf+uv2RX3?=
- =?us-ascii?Q?ug8BrYFqWR2aoeFm2dFqYvvKFPSEGHwRnnh/44sVC3tW8aRNSs6j8Dd59bRh?=
- =?us-ascii?Q?9eCHQIR9wiLx20HSb7OFuroLWoMMR6g7JX6AJ2h8+l6zMvF/VvNmyohldopc?=
- =?us-ascii?Q?seRaD2rsxq0CrYpPjcDnSWrNJlLCCd8LmLR7qNPa2Oi0rzLCz9e33CEtbPq2?=
- =?us-ascii?Q?xBJHITLxE4mfV1DAZgQ/6CjYzR1L3stuu4CEtLyyNcg50TPSYj2i?=
+	=?us-ascii?Q?HlmmHHdmnojyVBCETIPKhF2OPjhzr6wnXHnZ4vsy29uOgzMX8BSeQzhLzVGB?=
+ =?us-ascii?Q?By/TNFm3uPzWfVr0rjWwb6HiESQCk9nBCUE6oJWyI+1u5CmNPLrrYohaV3eb?=
+ =?us-ascii?Q?TAubKckopkf5X0z37TUSIyvTdPojyylKOsv43wGFyoFT1KEtjDTFzREw0J8B?=
+ =?us-ascii?Q?AO5Q5lO+yWu+RRc8Lj9Vbb34lhh7To8sqYPep03piKPKg3XAeB1EypL6fA9i?=
+ =?us-ascii?Q?aNuPi9QLmQenecFtbsFGoAC2uK6nksxLr/8ihg+wffdIzTJ9V3elVJGQ+bfg?=
+ =?us-ascii?Q?VX9ZG+O47rg1Qq4nla4HNzsgks57eShGvX1fcgVaSp7kfEsopO6nWb3zoBlL?=
+ =?us-ascii?Q?paG2FetRuuqOwEgtVUIm2uE7FW46LlX4KgOnu52OKcrK1o2fNYiy8A91nWLT?=
+ =?us-ascii?Q?By5t7jQ7cfU8YYVaAK+wz3oT7VEKlZ7cSjzpD0d+J40FR6syPjEC1knTF+Y0?=
+ =?us-ascii?Q?bRhykCunz4YTo9gBN/o+Vlt4YxluunKiWp7BNA1+TeYj8yz4s2kdtvOHYqO0?=
+ =?us-ascii?Q?2e89FwuVOSJp10llPfhJYvQfrIuoQKf8eC/W3uDYzj17YraquUDTQwGzvrc7?=
+ =?us-ascii?Q?clyrHdSsNqA7SxIqXQU6pKoAF40A0LfVPDrub07d1QfdSJeN706u0brFoXmL?=
+ =?us-ascii?Q?p+svzD/il35TnDrSC2qiiVXW8QHvlzDcNlDzElevnZC8NFl7UHB5wpgryXqe?=
+ =?us-ascii?Q?Sv1d72LE6BZVviM4JUFSf4HXV6/LXdw6fmsHA/EPJxJvMTfbKdjmJAuBG4M+?=
+ =?us-ascii?Q?1TeXO5EnaY731eRqF8RORJ33Jg5CwqdsATYOBk6s7d5gOJT4nyjKVhnPbeSG?=
+ =?us-ascii?Q?V3t5ZzB12hW2vKYG426FdTuAFqpgc8y+znrR1sxjv3TwNi9vWiOO7pNZuE3R?=
+ =?us-ascii?Q?6r793n7nymLAUgPY3UpO2gJN/p5amXbofBRjjunRX1Dk9a+apsiZzXfoI44Y?=
+ =?us-ascii?Q?YzZLcA1ssQ6fzPyRRvAV903ajozzkaPrrO1zwDpFDKW+1AchNCQWmRG2buWi?=
+ =?us-ascii?Q?ZTPV5DiZoxsGix5eXc4dEie3D24+t1Z3fK8DN3mMR7p1MrtBc7JXIcgdWAsG?=
+ =?us-ascii?Q?Xc4Csdvh/M3O9O+vcG6ELAeIGrWfVz2/+6Rq03RZLgOuACwV3u8m9Zw6n03H?=
+ =?us-ascii?Q?x2BH23NL5PQFUvKqlhwvlJPJ+zx39T4+2k7EmZQxVh5q3POP8N98twfAGBQx?=
+ =?us-ascii?Q?gah0+/iahhnoqxe7JKlUGbsh99O/X9IBvfrfXnbIKvRpHWW3DO9ky9l0eYrL?=
+ =?us-ascii?Q?chV9/U0siab0H9u4+cJQ3xiCgjpTLHFkiAKViYC6doottnbawzls966ZLS9s?=
+ =?us-ascii?Q?Z2YQidcz1PfUDyQLKSMeuNiDfsLq1zb3lhCdloFUHh/iaFQSbCuwvKqh3AV4?=
+ =?us-ascii?Q?GgdqUMOWRmuQBmyuk5qqr6ZPiAk306/osJ05XQhoFT231qvqVWY27xKT/Gqr?=
+ =?us-ascii?Q?RvSqnY56UlveuKVXIYwlgOKPrFXcQWQROUhKFjusZn2htrhGDHNEXQpaO/VY?=
+ =?us-ascii?Q?8Sf0Uc1E2ZuuKol3LAKiU9JwOHwZ58eQxy4GSvu6xFlHS+9+ctaKqspdZYF2?=
+ =?us-ascii?Q?F1UaIssJ+7nW6+Pn2QgS/D5L9SSxditE9EDL1xFnhalCb4q4LH8mfq8ZFVTY?=
+ =?us-ascii?Q?+6M7vulqsun/VOx6dVzCuMBxLuL2vDu/5D4LlG5LrMVEMA9ikwmmM6u95T4+?=
+ =?us-ascii?Q?T00df86K+zTrZO3jIGi2UwRw+w8c2WkeqNL6HxPYNjG7J4XZO3pjjrPfZLQg?=
+ =?us-ascii?Q?mw0+mBEpc+LdyE3awUjirf5uHByStOdr57Q/N9AofMnaMlv01GGx?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0944b416-cb01-44bc-fa85-08df5c74bdb6
+X-MS-Exchange-CrossTenant-Network-Message-Id: ed9195c6-1fce-4aa7-8367-08df5c758020
 X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 19:34:18.1054
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 19:39:44.2528
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: RLgS2RUNIa6tvXjh65i7A58FJpezGxtJlK689iMf/mVj5HfDBPo/hdwNOmAQReKS9OZidSRpYVQAwpL0hZRrMcklVAA+LeF8AfEMuEU6HuG3cyYqXDIqtDY2KCXzd2vo
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR04MB12162
+X-MS-Exchange-CrossTenant-UserPrincipalName: DUoW/NRwoSn20d0zl+o+kmh/7RDVNnsQ35uJRXi4uRWc+43IpjTu+JRnQR0dO1ulctY4m6qP7lSf/8x+UGp73qAdKkdOx5UQ+qj4mk17zbi1ld2p3vjNlwIlgEAszn42
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU2PR04MB8984
 
-On Fri, Dec 18, 2026 at 02:49:31AM +0800, Juntao Hu wrote:
-> [You don't often get email from hujt25@mail2.sysu.edu.cn. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+On Thu, Dec 17, 2026 at 04:25:34PM +0000, Lee Jones wrote:
+> When the thermal zone is disabled via imx91_tmu_change_mode(), the TMU
+> is stopped and its runtime PM reference is dropped, allowing
+> imx91_tmu_runtime_suspend() to gate tmu->clk.  Subsequent temperature
+> reads via thermal_zone_get_temp() (which does not check tz->mode) then
+> access IMX91_TMU_DATA0 while clocks are gated, risking an imprecise
+> external abort or stale data.  The same stale read can occur during the
+> brief registration window before thermal_of_zone_register() enables the
+> zone.
 >
-> While imx_scu_ipc_write() validates that outbound hdr.size does not
-> exceed IMX_SC_RPC_MAX_MSG (8 words), imx_scu_rx_callback() trusts the
-> 8-bit hdr->size returned by the SCU firmware in fast_ipc mode and copies
-> hdr->size 32-bit words into sc_ipc->msg[] without bounds checking.
-> Because imx_mu_specific_rx() in drivers/mailbox/imx-mailbox.c permits
-> messages up to sizeof(struct imx_sc_rpc_msg_max) / 4 (31 words), a
-> malformed SCU response with hdr->size > IMX_SC_RPC_MAX_MSG can write up
-> to 31 words (exceeding IMX_SC_RPC_MAX_MSG by up to 23 words) out of
-> bounds past sc_ipc->msg[], and hdr->size == 0 still overwrites
-> sc_ipc->msg[0] and signals completion.
+> Track the current thermal device mode in struct imx91_tmu (initialised
+> to THERMAL_DEVICE_DISABLED in imx91_tmu_probe() and updated in
+> imx91_tmu_change_mode()) and return -EAGAIN from imx91_tmu_get_temp()
+> whenever the zone is not enabled.  Because change_mode() and get_temp()
+> are serialised under the thermal zone lock and imx91_tmu_change_mode()
+> already holds a runtime PM reference while enabled, no additional
+> runtime PM calls are needed in imx91_tmu_get_temp().
 >
-> Similarly, in non-fast_ipc mode, rx_size > 4 only emits a warning and
-> continues writing sc_ipc->msg[], while rx_size == 0 stalls
-> imx_scu_call_rpc() until MAX_RX_TIMEOUT. Furthermore, imx_scu_call_rpc()
-> returns -ETIMEDOUT without clearing sc_ipc->msg and shares sc_ipc->msg
-> and RX state with imx_scu_rx_callback() without locking, allowing a
-> concurrent or late RX callback to dereference a freed caller buffer.
->
-> Validate hdr->size in both fast_ipc (1..IMX_SC_RPC_MAX_MSG) and
-> non-fast_ipc (1..4) modes. On invalid size, record -EPROTO in
-> sc_ipc->rx_err, clear sc_ipc->msg, and complete sc_ipc->done immediately
-> so imx_scu_call_rpc() fails fast without stalling for 3 seconds. Protect
-> sc_ipc->msg, RX state, and completion handoff with a spinlock
-> (sc_ipc->rx_lock) initialized before requesting mailbox channels, and
-> always clear sc_ipc->msg under rx_lock on error and timeout paths.
->
-> Fixes: edbee095fafb ("firmware: imx: add SCU firmware driver support")
-> Fixes: f25a066d1a07 ("firmware: imx-scu: Support one TX and one RX")
+> Fixes: c411d8bf0699 ("thermal/drivers/imx91: Add support for i.MX91 thermal monitoring unit")
+> Closes: https://sashiko.dev/#/bug/linux-366503cb-0dfd-43b0-9c97-f75af5382e66
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
+> Suggested-by: Frank Li <Frank.Li@nxp.com>
+> Signed-off-by: Lee Jones <lee@kernel.org>
 > ---
-> Changes in v2 (addressing Sashiko AI review feedback):
-> - Record -EPROTO in sc_ipc->rx_err, clear sc_ipc->msg, and signal
->   sc_ipc->done on invalid rx_size so imx_scu_call_rpc() fails fast
->   instead of stalling for MAX_RX_TIMEOUT (3s) under sc_ipc->lock.
-> - Protect sc_ipc->msg, RX state, and completion handoff with a spinlock
->   (sc_ipc->rx_lock) initialized prior to mbox_request_channel_byname(),
->   and clear sc_ipc->msg on timeout/error to prevent dangling stack
->   pointer use-after-free from late or concurrent RX callbacks.
-> - Correct the fast_ipc upper bound in the commit message from 255 to
->   31 words (sizeof(struct imx_sc_rpc_msg_max) / 4 in imx_mu_specific_rx()).
-> - Add Fixes tag for f25a066d1a07 ("firmware: imx-scu: Support one TX
->   and one RX").
+
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+
+
 >
-> v1: https://lore.kernel.org/all/20261215155956.95861-1-hujt25@mail2.sysu.edu.cn/
+> v2 => v3:
+>  - Drop redundant runtime PM calls from imx91_tmu_get_temp() per Frank
+>    Li, add Suggested-by, and describe disabled-zone clock gating
+>    accurately in the commit message
+>  - Rebase onto latest linux-next
 >
->  drivers/firmware/imx/imx-scu.c | 80 +++++++++++++++++++++++++++++-----
->  1 file changed, 68 insertions(+), 12 deletions(-)
+> v1 => v2:
+>  - Track tmu->mode and return -EAGAIN from imx91_tmu_get_temp() when the
+>    thermal zone is disabled
 >
-> diff --git a/drivers/firmware/imx/imx-scu.c b/drivers/firmware/imx/imx-scu.c
-> index d879565dc..9a3bc41ba 100644
-> --- a/drivers/firmware/imx/imx-scu.c
-> +++ b/drivers/firmware/imx/imx-scu.c
-> @@ -19,6 +19,7 @@
->  #include <linux/of.h>
->  #include <linux/of_platform.h>
->  #include <linux/platform_device.h>
-> +#include <linux/spinlock.h>
+>  drivers/thermal/imx91_thermal.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
 >
->  #define SCU_MU_CHAN_NUM                8
->  #define MAX_RX_TIMEOUT         (msecs_to_jiffies(3000))
-> @@ -37,6 +38,8 @@ struct imx_sc_ipc {
->         struct imx_sc_chan chans[SCU_MU_CHAN_NUM];
->         struct device *dev;
->         struct mutex lock;
-> +       /* protects msg, rx_size, count, rx_err, and done handoff */
-> +       spinlock_t rx_lock;
->         struct completion done;
->         bool fast_ipc;
->
-> @@ -44,6 +47,7 @@ struct imx_sc_ipc {
->         u32 *msg;
->         u8 rx_size;
->         u8 count;
-> +       int rx_err;
+> diff --git a/drivers/thermal/imx91_thermal.c b/drivers/thermal/imx91_thermal.c
+> index 081e9f812886..b5d3d5850a1d 100644
+> --- a/drivers/thermal/imx91_thermal.c
+> +++ b/drivers/thermal/imx91_thermal.c
+> @@ -78,6 +78,7 @@ struct imx91_tmu {
+>  	struct clk *clk;
+>  	struct device *dev;
+>  	struct thermal_zone_device *tzd;
+> +	enum thermal_device_mode mode;
 >  };
 >
->  /*
-> @@ -129,24 +133,41 @@ static void imx_scu_rx_callback(struct mbox_client *c, void *msg)
->         struct imx_sc_chan *sc_chan = container_of(c, struct imx_sc_chan, cl);
->         struct imx_sc_ipc *sc_ipc = sc_chan->sc_ipc;
->         struct imx_sc_rpc_msg *hdr;
-> +       unsigned long flags;
->         u32 *data = msg;
->         int i;
+>  static void imx91_tmu_start(struct imx91_tmu *tmu, bool start)
+> @@ -111,6 +112,9 @@ static int imx91_tmu_get_temp(struct thermal_zone_device *tz, int *temp)
+>  	struct imx91_tmu *tmu = thermal_zone_device_priv(tz);
+>  	s16 data;
 >
-> +       spin_lock_irqsave(&sc_ipc->rx_lock, flags);
+> +	if (tmu->mode != THERMAL_DEVICE_ENABLED)
+> +		return -EAGAIN;
 > +
-
-use guard()
-
-Frank
+>  	/* DATA0 is 16bit signed number */
+>  	data = readw_relaxed(tmu->base + IMX91_TMU_DATA0);
+>  	*temp = imx91_tmu_to_mcelsius(data);
+> @@ -222,6 +226,8 @@ static int imx91_tmu_change_mode(struct thermal_zone_device *tz, enum thermal_de
+>  		pm_runtime_put(tmu->dev);
+>  	}
+>
+> +	tmu->mode = mode;
+> +
+>  	return 0;
+>  }
+>
+> @@ -244,6 +250,7 @@ static int imx91_tmu_probe(struct platform_device *pdev)
+>  		return -ENOMEM;
+>
+>  	tmu->dev = dev;
+> +	tmu->mode = THERMAL_DEVICE_DISABLED;
+>
+>  	tmu->base = devm_platform_ioremap_resource(pdev, 0);
+>  	if (IS_ERR(tmu->base))
+> --
+> 2.98.0.rc1.278.g4ba0cf19fe-goog
+>
+>
