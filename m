@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797512262;
-	b=uQIDolhhP/Lz1okmO+tZdhAFvf6XRj0ZQOHq19L4s2+8dxmLUX5LVEASPQfFNMFcHYhC
-	 l0rj57AD3dx9uO+79yVAxlUpAi2+FVH2dF66nojFwnhnLann7BwARJzKl8+ur8V48k0vd
-	 TgXCHJ/UNrH/lgu4FpYj/6rHOSgCepdQ+Nn0H2PPwKTo3lh1AYtq7tctinDot2kUpQsJt
-	 +ltHL5tnKcW98X7yog0+kvMBheIxr12BoAQq558xPOhsf8kBY8q4JcyfcEq3sra1XL8np
-	 4KHLwjsvLrNhjP7qJCNDGVlVvWnSm/Sj57KMWYhOOfgOus8tmDjGAypk7TrgJdtGQqA==
+	t=1797512384;
+	b=vvI9RWAidXIAGSf3AKM9SLRSGBnLXK1MpZqdivZESJ7avNVXKDhtQTCQlX5L6ztI5ED3
+	 fTwQdGHLm8lT89Zncp92N7IMvoc8E6lOv8hNQXN/fe+P3Pd9ZP0ef1+omvereFqQ091US
+	 T0g9c7vjYBolR1zhfzQdb6To85uu55i7JW/SOwegajXVHulgBj8fIJllT41gwSvbC4UuI
+	 ZUEokM+BwQn/RwY/mwo5tBuMWfvEvliV2KcxijAEO5kvhD1KOw9nr7tR3TOgkuAkv9aUf
+	 Schf9vic1JrHyT8CgU7zHbpiLnHksCpCUxpkz0LvW088GQwnxZ6G7XnnX+6lza5No7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797512262;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512384;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=unBBv+cgX9ZwKIF/gQBahvVuaGGqCm9uazLpq6djDZU=;
-	b=4x8oqLrvpYv46IlVozthApykRD4htKkbqgDIKCpmWQJQzoj9VSGQIeY8BHZMXPZSA3QJ
-	 0KPB7a3vGh+NegEUQvoa0vO7b5I9Gad3eGVir5atytWvuQVr/ApPKF0uOi4JNAnQBxiVv
-	 thEDN9xBqjV3tpCN3eh+GPETtODXeH5VPnmiQDnW32rtfUompcQQ0rPmO6hCtsicXTG26
-	 v3txupurF+unH2whseI3/I137sN/qWCtGAmQ9McRR8Yxkiu8faqfD09TH5cq1uat/bnaD
-	 yfgpIwhFZzWARpomL6qQZBkp0N6sYwG6BiZLcLgjOYbN2PQhnxncbp/X/5Qwo1QPY6Q==
+	bh=uiFbpTxdqRkyvSqI+4minMEbs3MuD9QqYQ5OLDyDWMs=;
+	b=lvbjVaZZDPnOpBC9WFJXHq8/OKWLHFymDhYa5caSz0vWi16T31wIMWUoYtqDOoIv2Y9E
+	 1Mc9VswlLkZ3qF3CgwDxYqslkGsWj1LYs5qDXryLjUP9xsKlKyFWHcOQ0fPc9NAki2dEw
+	 wgZhtDPU0LwM1zG3kMZnEJq2dih2vL5Y1NrDpczMZfuSkuCIbACX0Xtd9IR11/XV0T+p/
+	 ZmzYuCivP8eGGmAKZlT5TcEYNqrNIh8pgWwXyORmpXm4LUdzUi72VtqcpDRXWxV1KjiD0
+	 +GD9TzTI4N6uVUhINweyaDlG1mW0mCR7bKKLwxLmAEQSV1NS54VA4PFpfn4kOTBsGTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OAFxGVax;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jv+B8JbM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92311606A31D;
-	Thu, 17 Dec 2026 12:57:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29669606A31D;
+	Thu, 17 Dec 2026 12:59:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OAFxGVax
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A03081F01568;
-	Thu, 17 Dec 2026 12:57:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jv+B8JbM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 756831F00936;
+	Thu, 17 Dec 2026 12:59:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797512262;
-	bh=unBBv+cgX9ZwKIF/gQBahvVuaGGqCm9uazLpq6djDZU=;
+	s=k20260515; t=1797512383;
+	bh=uiFbpTxdqRkyvSqI+4minMEbs3MuD9QqYQ5OLDyDWMs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OAFxGVaxc2EXbowZrk5ihkCeyX5XtxM38XpPSHEHAaGu0p2/2G6qv0pde0jKcdaij
-	 Ggc1gTJDQ4emxvPUtwzJ+9QcXSZJPlcjRpU4gpbkn130n5Ztgsn2DJxQyB0zbH8K2i
-	 WsT/GL0VvCZ8H2z1B/zcFKjkS8SLpF1TAp2FimXhBmcBhB1ZtPufmIXVxCJIYQIpTd
-	 w17GnOSQDrrS9txF64hgpL0FrezY3SKJqHBeET7UzCiL90a898F24EcD4U1Tl/6KvW
-	 QdAmg6k3kBWi5faXsxGn87xZA9qtqfz06OgFTfkpJGSFci0cqPaB0uY/bjt3ErpxIL
-	 6Y9G/gqcI+C0w==
-Message-ID: <sashiko-outbox-275279@kernel.org>
+	b=jv+B8JbMfyd2AIa1v5WoLcXEYMEMtPqRhrsLeoDymHY8xwmGLzsm8938+duYtTl7c
+	 flzPI6+c2kUzB1O5SNZdlXWBRERVB3VwZdE8pT4Aq4a9Rv9SXLlTThz+JGarJe/8p5
+	 hlwiN9KsUk5qMApBoog5hUmeuyTU24qG8lnrp8LTS7xfaRxFII2ed5SfIvWXfdF2bK
+	 zREeBVnys/rz+oPkc+yhCO0SqatQDQ+meNhJuACNEaZCS785vV/iVLv4QmCYdh6JKy
+	 sdhm7WC2/sCuKEGm/Ztugp0b/RMIBtNQe+/US6WC+xVDsgfe+NnlPjoBGwp17v2vcj
+	 LNRiX7BBWedxQ==
+Message-ID: <sashiko-outbox-275281@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 07/19] ARM: dts: imx6ul: Make eMMC optional on
- VAR-SOM-6UL
+Subject: Re: [PATCH v7 12/19] ARM: dts: imx6ul: Enable ADC1 on VAR-SOM-6UL
+ and DART-6UL
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Stefano Radaelli" <stefano.radaelli21@gmail.com>, devicetree@vger.kernel.org, imx@lists.linux.dev
 Cc: robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <8916273d1b401b12aeaa7c9fb1753589bd18bf36.1797508448.git.stefano.r@variscite.com>
+In-Reply-To: <a2891e1a47235e25dbe7331580a5c799e8098df7.1797508448.git.stefano.r@variscite.com>
 References: <cover.1797508448.git.stefano.r@variscite.com>
- <8916273d1b401b12aeaa7c9fb1753589bd18bf36.1797508448.git.stefano.r@variscite.com>
+ <a2891e1a47235e25dbe7331580a5c799e8098df7.1797508448.git.stefano.r@variscite.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
@@ -61,58 +61,55 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 12:57:40 +0000
+Date: Thu, 17 Dec 2026 12:59:43 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] ARM: dts: imx6ul: reg_sd1_vmmc not linked to usdhc1 via
-  vmmc-supply
+- [Low] ARM: dts: imx6ul: duplicate fixed 3.3V regulator
+  touch_3v3_regulator
 --
 
-commit d8fa60056867dd053dfa86b80d349d54cf65b148
+commit f4eb85f347fb87c3f836f18020c38c8d31386f36
 Author: Stefano Radaelli <stefano.r@variscite.com>
 
-ARM: dts: imx6ul: Make eMMC optional on VAR-SOM-6UL
+ARM: dts: imx6ul: Enable ADC1 on VAR-SOM-6UL and DART-6UL
 
-This commit moves USDHC2 and its pinctrl groups from
-imx6ul-var-som-common.dtsi into a new imx6ul-imx6ull-var-emmc.dtsi included
-by the four Concerto boards, and adds a fixed 3.3 V regulator node to
-imx6ul-var-som-sd.dtsi.
+This patch adds a fixed 3.3 V touch_3v3_regulator node to the shared
+DART-6UL and VAR-SOM-6UL dtsi files and enables adc1 using it as
+vref-supply on the i.MX6UL and i.MX6ULL variants.
 
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-sd.dtsi b/arch/arm/=
-boot/dts/nxp/imx/imx6ul-var-som-sd.dtsi
-> index 0e6d9b945eb4a..bef0a60abfa94 100644
-> --- a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-sd.dtsi
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-sd.dtsi
-> @@ -4,8 +4,18 @@
->   *
->   * Copyright 2019-2024 Variscite Ltd.
->   * Copyright 2026 Dimonoff
-> + * Copyright (C) 2026 Variscite Ltd.
->   */
-> =20
-> +/ {
-> +	reg_sd1_vmmc: regulator-sd1-vmmc {
+> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart.dtsi b/arc=
+h/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart.dtsi
+> index 415154c8e19d1..e4c3ffff81767 100644
+> --- a/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart.dtsi
+> +++ b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart.dtsi
+> @@ -27,6 +27,14 @@ reg_gpio_dvfs: regulator-gpio-dvfs {
+>  		states =3D <1300000 0x1
+>  			  1400000 0x0>;
+>  	};
+> +
+> +	touch_3v3_regulator: regulator-touch-3v3 {
 > +		compatible =3D "regulator-fixed";
-> +		regulator-name =3D "VSD_3V3";
+> +		regulator-name =3D "touch_3v3_supply";
 > +		regulator-min-microvolt =3D <3300000>;
 > +		regulator-max-microvolt =3D <3300000>;
+> +		regulator-always-on;
 > +	};
-> +};
-> +
->  &iomuxc {
->  	pinctrl_usdhc1_gpio: usdhc1-gpiogrp {
->  		fsl,pins =3D <
+>  };
+> =20
+>  &fec1 {
 
-[Severity: Medium]
-Should &usdhc1 in imx6ul-var-som-sd.dtsi reference reg_sd1_vmmc via
-vmmc-supply?
+[Severity: Low]
+Can adc1 reuse the existing reg_3p3v regulator instead of adding
+touch_3v3_regulator here and in imx6ul-var-som-common.dtsi?
 
-Nothing in the devicetree references reg_sd1_vmmc on the microSD boards, so
-mmc_regulator_get_supply() never acquires it or derives mmc->ocr_avail from
-it, leaving VSD_3V3 as an unused regulator device.  For comparison,
-imx6ul-var-som-wifi.dtsi wires vmmc-supply =3D <&reg_sd1_vmmc>; on &usdhc1.
+Both shared dtsi files already define reg_3p3v as a fixed 3.3 V always-on
+regulator, so touch_3v3_regulator registers a duplicate device on i.MX6UL
+and i.MX6ULL boards.
+
+Because imx6ulz-var-dart.dtsi includes this file while imx6ulz.dtsi deletes
+&adc1, it also leaves an unused always-on regulator on i.MX6ULZ boards.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797508448.gi=
-t.stefano.r@variscite.com?part=3D7
+t.stefano.r@variscite.com?part=3D12
