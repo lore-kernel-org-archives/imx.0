@@ -1,101 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.9
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797522334;
-	b=1x23RYFo7kJ1nKDVpm1dMn64j+nWdha1fC2xB61ODneNPU0b0zcNyeL/FTgGDyNIfE6E
-	 +5lg+20UL6Eg5q/Cb19cpvxAxICmUFF2Op0JPAE63NZ+gHRyCL+mvjBwoEaNUda0M+LNc
-	 AcjitS9Cn8cInazJ3/hsGdZP3adeYHkptg+G+rO4J3WZh96QXXbaZ941bCv64stWdMb/i
-	 BFCkrKzM1eOWBYi5YFR+StzEnEPGLfhe/lAwQ0nDft5OsF5JEPP3GeoHuhfsqoK+kSZ8p
-	 NtIkIb34UpiR5VDyID/x4oMJgD6rFXKBRSzCzblH3s2SNt5dk1AakreKsdgVGpp9dyw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797522334;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SharedMailbox-RoutingAgent-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=LXB/o0+FtoSz2oVuhdKuiO4BVJbUobDGExTVZeLSj98=;
-	b=IHDENeuKfWGb1oF7+am6Oj0YcnrxFHU5xQO/F3S4xRkONhVaoxY2KwvrryhEhPW8hYjg
-	 LhPt5RuTfJiux87tfWiSWh3H2JkMstV66AQ9dq+ypr+cCSR9dPtJ8s1ybmeIb3k1tiOYv
-	 u3lYCopIt8/Nyi2puIuo8jjqjEHqSsx2GWA26a/7aTS4im66AVbpnNVhypau4nBUBuzf8
-	 mMc3G4SeES5pdW5Y+L1mMZ6NHwTgIyxdt5j4cIEmzzX5uz9hvSm8kgE7cbGfBhtGRePzH
-	 E2JFTFHkfkob+xB9wo2NIBZr7RYDewhCzAy6ujLrbwfQVLDKDjWucixoB7rLbFdJaCA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b="k9z/6gh7";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.9
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012009.outbound.protection.outlook.com [52.101.66.9])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797524791;
+	b=XtJNwz+MZ42hdTVym3Smvi47iNjvK6vJEOHQcsXtEyHKW4GBnS4JcaEkVEaQFiYCuP8K
+	 YjgrBgs41xalYjhaXVnRBCm7GTPXE4E1gffYnguCTGwqFm6BrNQmauDFA0Dfi7rgakrHe
+	 rZUC8VY5QXLtRmiWezr4r/XyAs01PkIAXvOUFlEp2Qh2XwC9N5wic2bvlO+j6o2F48uL6
+	 Du/nkX5TCEu0M6RoXQQkADbWrn7X4otqcHUl+NubVbxc/AYbLhgmm17nryXIhx0F8WFns
+	 bd402U2w7DQ+Cbq/GN4NVDwyLucDB6Siiax5+0iYkR6qpNamlye90bohbMwP71mEdbA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524791;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=BpurdK2zvhQhUcK28Fj+zXzcR0OnNpUvkFJlvQxkkZQ=;
+	b=E4/iqpmE5siyPCGiIRWTFWiVD1TbE8IHZjciKqQSvYVl7ZMzY4JlfwdTtuB4H01I0/TM
+	 g8AGER4kLDLaEp3o7fMJU9zY5QqjzNXc+g5OKbb7xl9gZfqogWakJRWNghxNQPPLg6KCc
+	 jR0dKkf4rcPpgl/lRiFWfiVNbtvbLU5oOGFoZ18Fx2xiKWuMasI0CQofKAHS7EbrJIPE6
+	 k8ALs0Pxb4wodssroLb5boBuxoLfxVs1i3ISLJALJ7bxXIGtJvZtAHblcmQFqGRTN0+hs
+	 CaBpGNNSA/QDToOyWSEK2s0smBqwxjmecDLmXdyanK5QQaA4ls81k28K0Sw+/WCCGfw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oPFw8h1L;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 889E1606A329
-	for <imx@lists.linux.dev>; Thu, 17 Dec 2026 15:45:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 889E1606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1634B606A31D;
+	Thu, 17 Dec 2026 16:26:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=k9z/6gh7
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=mLjbO2Nln4kOzAiXhIijYa1Jjbl2CjXsqoGIha6cZySHhEqZosTNKVfw4XNQeWtYpqPFcGMYtXeLUwRbvT+5zjzcWdRfVsxez1Xwe+bJoXUStzJAQqbhRfNYerOz8tcrzs95w79uR55RvoJhD17WOa9bx3rLfYwOK3d2mQkwwGwT3IGOrKCIRaNuvLBhXctvsXkw4OWC7XE3wjVTPFyNgvtXMGFJ5ooJGNOIxcIesjot3lvEaubRN7YbdoQUyOk7ugKUfC4M9cQ/UNbewbwTWk1YLcF1N4D6ojbbsRtoul/e/mWLHpHKfnGSPes3cPZdhe0eMH0TqwQ1NXSRmyH5VA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=LXB/o0+FtoSz2oVuhdKuiO4BVJbUobDGExTVZeLSj98=;
- b=ou8Xhtv0tGoS6RySLRaFNMxTRgsNph56dafo6qW+smQihXh1XAWP0gJQe9ic23f4kGlfCg3dZjGhxbB0xUvDTYHYFRvebz6pfQCp2QndrQc5z7mre7Y7BdWLbXlmh0ledKxqYe3KLHFv1G6W/xQW8bEnEC4FUBzdQD5+Kl9aQSgWiIzqmFxkEjMQLrcSHEThdcN1dQPV+cW2fcMq9th3XMkvEU+TXyG5O/hz0lNUdm8kHJq243las/Psxu//BhJupZnxMTC+UJUgRM+5f2CZLShZwIO+u5f59C4/DNTztWrnXewoJymyjJ+1OPHT4i1rrKCVgWqAENcXBoWrBtsu8w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=LXB/o0+FtoSz2oVuhdKuiO4BVJbUobDGExTVZeLSj98=;
- b=k9z/6gh73BgCoNJiNyWzupFrv03GmYX7yZdxJ7T3/itcWX2B3/k28kYGSoUKhKerGAA+a3j8gNg4KxoUzRJV4Vgypxvisa/8LUi2CS2Vam+MDm6ALWn8TRY31WjYdDTs+QKt2WJ0UFWRRUGZzNcs5xgiI90GqMuFgC+A3dnCM5gftAnAQO8d6VbzDY9j+ARHHRWdEG4a6HeiYteQRdFPHkQRhm7W1CrpJAhdZCTrCvkBf5X5s//UHr8Zhq8ycQ+hYCxMA2YExbJr9QQC2SNrVQri4BuEWg/oYSkPyFHbGhVuSk4oTYz6gyjTEakXeHqKrH3TTyj/pep85yc7pqUTlA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from GV2PR04MB12318.eurprd04.prod.outlook.com
- (2603:10a6:150:32b::19) by GVXPR04MB10519.eurprd04.prod.outlook.com with HTTP
- via P2P; Thu, 17 Dec 2026 15:45:24 +0000
-Received: from GV2PR04MB12318.eurprd04.prod.outlook.com
- ([fe80::a498:2b5a:cbdb:d6fa]) by GV2PR04MB12318.eurprd04.prod.outlook.com
- ([fe80::a498:2b5a:cbdb:d6fa%3]) with mapi id 15.21.0688.013; Thu, 17 Dec 2026
- 15:45:20 +0000
-Date: Thu, 17 Dec 2026 17:45:15 +0200
-From: Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>
-To: Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Frank Li <Frank.li@oss.nxp.com>, Abel Vesa <abelvesa@kernel.org>, 
-	Peng Fan <peng.fan@nxp.com>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
-	Pengutronix Kernel Team <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, stable@vger.kernel.org, 
-	linux-clk@vger.kernel.org, imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2 1/3] clk: imx95-blk-ctl: Fix runtime PM and APB clock
- handling on probe errors
-Message-ID: <ayP9IJjXyl4HzlFo@vm>
-References: <20261216-imx95-blk-ctl-fixes-v2-0-18223aefa39f@oss.nxp.com>
- <20261216-imx95-blk-ctl-fixes-v2-1-18223aefa39f@oss.nxp.com>
- <ayLeYpNjaq0Qu3Zy@SMW015318>
- <ayPvw2ko3P6E4Ud5@vm>
- <87a4m4djnl.fsf@bootlin.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <87a4m4djnl.fsf@bootlin.com>
-X-ClientProxiedBy: AM9P250CA0019.EURP250.PROD.OUTLOOK.COM
- (2603:10a6:20b:21c::24) To GV2PR04MB12318.eurprd04.prod.outlook.com
- (2603:10a6:150:32b::19)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oPFw8h1L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F8E01F000D9;
+	Thu, 17 Dec 2026 16:26:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797524790;
+	bh=BpurdK2zvhQhUcK28Fj+zXzcR0OnNpUvkFJlvQxkkZQ=;
+	h=From:To:Cc:Subject:Date;
+	b=oPFw8h1LuQ9bRlYcGgRjPEuVKrXNCM9DvZzMAFhuX1SxotVledfGsA+O212QKwHEd
+	 MCneiAe0Hp5O86Mh7hQCNQ/f+lUGmY6CcDR+wuwMT9D1ZGeXyQEA5+SDdqp4wgcj4M
+	 5LtR23cFNgWHRoygUrUt5GwHOlcO2iHClS+c6C4Bnwv5bprrN38ip+jcmDI7RVqAeP
+	 NmycZV3gzgoMjFXmKhndhRZrIuvAFEHHszc5E2X45xWkekW29+4uZbS/6EJsCLPud8
+	 7mZPysmHl36J8zPn2opQJO7SuY1L1LLBs/PKadb9AU7pQomXfAgEPbSzYv172Pl/lL
+	 I771qIVyiRrPQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	"Bryan O'Donoghue" <bryan.odonoghue@linaro.org>,
+	=?UTF-8?q?Matti=20Lehtim=C3=A4ki?= <matti.lehtimaki@gmail.com>,
+	=?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Amit Kucheria <amitk@kernel.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Eduardo Valentin <edubezval@gmail.com>,
+	Fabio Estevam <festevam@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	imx@lists.linux.dev,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	Lina Iyer <lina.iyer@linaro.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	Luca Weiss <luca@lucaweiss.eu>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Muzaffer Kadir <muzafferkadir@mainlining.org>,
+	Peng Fan <peng.fan@nxp.com>,
+	Pengfei Li <pengfei.li_1@nxp.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Priyansh Jain <priyansh.jain@oss.qualcomm.com>,
+	Rajendra Nayak <quic_rjendra@quicinc.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Shawn Guo <shawn.guo@linaro.org>,
+	Stephan Gerhold <stephan.gerhold@kernkonzept.com>,
+	Thara Gopinath <thara.gopinath@gmail.com>,
+	Zhang Rui <rui.zhang@intel.com>
+Subject: [PATCH v3 0/5] thermal: Fix 5 remaining critical and high bugs across thermal drivers
+Date: Thu, 17 Dec 2026 16:25:29 +0000
+Message-ID: <20261217162622.3203486-1-lee@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -105,89 +89,91 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-TrafficTypeDiagnostic: GV2PR04MB12318:EE_|GVXPR04MB10519:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 82a0007a-1d02-49fd-ba09-35d15f77e832
-request-id: 2f0695d1-3e90-4f54-0736-08df5c54c1b4
-X-MS-Office365-Filtering-Correlation-Id: 2f0695d1-3e90-4f54-0736-08df5c54c1b4
-X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|7416014|23010399003|376014|1800799024|19092799006|56012099006|11063799006|4143699003|22082099003|18002099003|261028144727099003|261026121527099003|261026140227099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	xYBC4BzrwbXZGNCBHFjJnbf8ozwl+p+T7/8GvKAKEJIzWgr6Xxj61N5f6veO56szkVnGkpiw4XVaElnNpy8pBAjgL3jYI1tezDRoMEtNMGBYRd4pXpgDxwGPLcmv1PeLciI19DZm81rRSW9BUQ6OlYYkw7GCDaiTR7vQl/uaPqGOzz5fSXY3/Cqv9Rb7X4zFqszI6lRIdvNGITtzGEMlOcm2N+28Kw9bEu77gq4Aexz8AByjHGrwNYrixQZrzia3yQHA+TjCdU67pX0mYB0GXBVmujopEzbM+JgbxgiWJ+039GtpdOae3cS7FkYZmIALy500XERMHu+7jHOrX3wl7sujLdHni37Dg9vlCHZc4TNIco0bD0USYYZk7lNWFZwgeG8ar5TJq+vDg62II7jOZCs7KBckY4RVnrBNhgkfzb5XEZl4QyWQAKbOpuXlqIiYBJ/m8S41xyneiJdLLbS3Ya/zNv+60Xz8cOtrD4CsoVptU5NAUSPKcijK7aAJEy8jkUCrPvDgnc44KEfc0qG4BJKh62aAnwzYxjjERifwknzNLDNmIA2Nblz2qigLr5IVqk7+nMbauj7yuSdH4D8X7IGAgRu9aKUoJxUyKqICvvCnT9KQjvnWokcWRXEL8bOVQUZ9yY78RQrtrY4II9B2Y4qH5gmcoWOAp3icHp6NZTk=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(7416014)(23010399003)(376014)(1800799024)(19092799006)(56012099006)(11063799006)(4143699003)(22082099003)(18002099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?4ZWfUJw5bdRetyfzrc45hUp+gkdvG27daZIr7O8xOgRUsPa7O7Wdx4bjgr8p?=
- =?us-ascii?Q?TL8mmwgK4/OpjcqEcKC/MbHCtkFkScRIyFZabz7uVrLQrh/YfIiGsWgrbyuj?=
- =?us-ascii?Q?8M6JRe1cPQnmWZ9vJV1EsATCyUs7eaH0HaleIpz5RnW4kzQ9VSVbYvupzv5d?=
- =?us-ascii?Q?KVT6mNFp5c3XmxL0WC03uYI1iunp9tgQu1Ta9Xl+gpyEZ7S3weGtkFD4+Xx2?=
- =?us-ascii?Q?Yuv/kXPkP3A/HmMJ/N9qB9FqsOVK7JnbAoAldtGNnq3bm42zIqtG351EZkUs?=
- =?us-ascii?Q?XskAF1WEaHqfFcUlcBlZktnLnHU5e9DACX2YUn8jtAQ2RPWLmWc2gP47uedL?=
- =?us-ascii?Q?xbb8/zBo0Q7PHOs0Y0R62ljHB5Rvawh77ENWv5vL/ZHHyz16aQoRCnxPK7Ka?=
- =?us-ascii?Q?WzFXFXJ3tyLoTkve7tKATQ7j0y/7teZLadaWhNTyOyBMvBQw+Y7ujciMeD/Y?=
- =?us-ascii?Q?Z9diqQ78dojePlYiA5JnN0bgn6whLCmz9bjeFGnzotRhcHwUHkOcexTYi853?=
- =?us-ascii?Q?1OUi2P2NDnJBzJqByYTc2rbzBSsjBMhtchGpfKuXkvmW+eTK2tu0Il7GgkKF?=
- =?us-ascii?Q?iDBTEfEU9Mv1WjFp/MN591enNdwjRT1AN1uxWH425A91YCIyn5CALDUctdbn?=
- =?us-ascii?Q?eSE8UaWU+wn+JztWD0+Cf2h+0Tx7IPBazkjgw3ySGy6mlzdRkenDC0BMBxVl?=
- =?us-ascii?Q?ojtfsNwzrj7q4du+7XI79t7w+58SQrDuddkcOPO1aMNLHEJeSRYqwNOMhFVz?=
- =?us-ascii?Q?m0CyPyKusq15rR+z/ZCO+S3jMtzJ2oLIE2wUsHzF75xQ7uIo2qhMqdYW+Kfl?=
- =?us-ascii?Q?eDRy1dF/wwdYnwQrJdv+KcjOgpynEUdRTzlLRpzWjeUlOE6pE5Gfv40uVMvi?=
- =?us-ascii?Q?Z7sOTjaELvv6n8ynDdI1StlyRTzKYkUtwH3g06iBbCBXTEIAhjwsJX8tVgT0?=
- =?us-ascii?Q?QljvXNqLXYJoSMFbGByGn94nQiX++m6hFvi8C0yFFJtWmSupiVxEDR/7RIGd?=
- =?us-ascii?Q?0gTeYMSxjvB2Zt4YKJV2twHGMvU16wlLIScsjuoA4h16x5sDVxtzXYJOah89?=
- =?us-ascii?Q?Ay09WKq8KZlyASjbGdBh2Qf35Xnuxu05vzNX+g9+WAG8mtNuiNvseGGC0Bay?=
- =?us-ascii?Q?MXN5T46O1hYEwZ5+RHzM0CFciWQUGiIIs+67ieg/tdWAgtlTVh9SL0ReXj/W?=
- =?us-ascii?Q?8dRgD4fPS/5XIE4lMFV/A+bqb5glD3TtaqiSzIU+M8odqeafoT7whs5hsjYR?=
- =?us-ascii?Q?XebmbMl5X9IQ/VBerECMzvk9WjzZejumHJb6FBSPeoXX0p2v5FDezpgw80V/?=
- =?us-ascii?Q?WnZHwANJHu5rb61CouE42k+YjS3UBrW7yGOnakbwcCDbTk+ZCTFMJdUuQ+Y0?=
- =?us-ascii?Q?3kelQ3UjfXEwHQIvV8A39eiuckkt3oHAoyJUr8MSer+gQ0tec705cKdRDsYK?=
- =?us-ascii?Q?Jz3Ty+yA6Mq+RuAoBCIfFtwU1iaGDFPG+Fm5Z8+YDbqpUw7ktNQMp/HZCcrS?=
- =?us-ascii?Q?MY0NarOE1jsipbUpqv2ACb4OHiHv8QsfPyq9t1XmtgBM2AZf6WA/V0Be6c2I?=
- =?us-ascii?Q?DWIsDJKW4+EDED0/4q6VI7/L5RLu/IypZ+LfhxLjTXWw4NEHF/uxFCzgnbqT?=
- =?us-ascii?Q?gAgXWfBm2/4MgxVcp/wxcxg1xtgZjSM1asLs8+TBVmbBeBO717dSeoitokyX?=
- =?us-ascii?Q?Ql6/q19AMR9+SeG+PaJdbOII784a55+SfRT49SLL2tDaFXjI02GywBymIeUk?=
- =?us-ascii?Q?2+QJs75VQUAHGcW+vIGXf7NN8IwkGdA=3D?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2f0695d1-3e90-4f54-0736-08df5c54c1b4
-X-MS-Exchange-CrossTenant-AuthSource: GV2PR04MB12318.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 15:45:20.8881
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: jzeqENR2kwF61qq1cdgkhFoGZMj3GZmDdPuaTQbSwXCTR0t0dkVZmxJ/NuF1bWgnsK/9DeXozS/Zg71vvbmMVQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR04MB10519
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Miquel,
+These issues were reported by Sashiko.
 
-On Thu, Dec 17, 2026 at 04:14:06PM +0100, Miquel Raynal wrote:
-> Hello Laurentiu,
-> 
-> > But, provided Miguel's reply on v1 2/2, it appears the deadlock issue
-> > will be fixed in the clock core.
-> 
-> Indeed, but not yet. I don't foresee this being fixed in the next weeks,
-> it's gonna take months. So up to you & the clock maintainers to continue
-> down this path.
+This v3 series covers the five remaining patches after the intel_hfi and
+imx91 pm_runtime_resume_and_get() patches from v2 were applied,
+incorporating review feedback from Niklas Soderlund, Frank Li, and
+Sashiko.
 
-Thanks for clarifying (and sorry for misspelling your name :/).
+v2 => v3:
+ - Rebase onto latest linux-next and drop the two already-applied
+   patches (intel_hfi and imx91 pm_runtime_resume_and_get())
+ - qcom/tsens-v1 (patch 1): only fall back to legacy calibration when
+   tsens_calibrate_common() returns -ENOENT, propagating 0,
+   -EPROBE_DEFER, and other nvmem errors
+ - rcar (patch 4): disable delayed work via disable_delayed_work_sync()
+   first, then disable hardware interrupts and call devm_free_irq() per
+   Niklas Soderlund
+ - imx91 (patch 5): drop redundant pm_runtime calls from
+   imx91_tmu_get_temp() per Frank Li and clarify disabled-zone clock
+   gating in the commit message
 
-Then I'll keep 2/3 in v3, flagged as a workaround for the global
-prepare_lock, in the commit message (and I could mention it in a comment
-next to the runtime PM callbacks), to be reverted to
-clk_prepare_enable() / clk_disable_unprepare() once the clk core locking
-is reworked.
+v1 => v2:
+ - Rebase onto thermal/linux-next
+ - Drop 3 patches already applied (intel_hfi alloc_pages_exact byte size,
+   int3400, tmon)
+ - Rework intel_hfi to keep info->hfi_instance linked for DPTI recovery
+   and publish hdr with release/acquire semantics
+ - Track thermal zone mode in imx91_thermal and return -EAGAIN when
+   disabled
+ - Collect Reviewed-by and Tested-by tags
 
-The core rework wouldn't be backported to stable anyway, while 2/3 fixes a
-deadlock that can be hit on current kernels, so I guess it's still worth
-having in the meantime.
+Cc: "Bryan O'Donoghue" <bryan.odonoghue@linaro.org>
+Cc: "Matti Lehtimäki" <matti.lehtimaki@gmail.com>
+Cc: "Niklas Söderlund" <niklas.soderlund@ragnatech.se>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Amit Kucheria <amitk@kernel.org>
+Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Daniel Lezcano <daniel.lezcano@kernel.org>
+Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: Eduardo Valentin <edubezval@gmail.com>
+Cc: Fabio Estevam <festevam@gmail.com>
+Cc: Frank Li <Frank.Li@nxp.com>
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>
+Cc: imx@lists.linux.dev
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
+Cc: Lina Iyer <lina.iyer@linaro.org>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-pm@vger.kernel.org
+Cc: linux-renesas-soc@vger.kernel.org
+Cc: Luca Weiss <luca@lucaweiss.eu>
+Cc: Lukasz Luba <lukasz.luba@arm.com>
+Cc: Magnus Damm <magnus.damm@gmail.com>
+Cc: Muzaffer Kadir <muzafferkadir@mainlining.org>
+Cc: Peng Fan <peng.fan@nxp.com>
+Cc: Pengfei Li <pengfei.li_1@nxp.com>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>
+Cc: Priyansh Jain <priyansh.jain@oss.qualcomm.com>
+Cc: Rajendra Nayak <quic_rjendra@quicinc.com>
+Cc: Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Shawn Guo <shawn.guo@linaro.org>
+Cc: Stephan Gerhold <stephan.gerhold@kernkonzept.com>
+Cc: Thara Gopinath <thara.gopinath@gmail.com>
+Cc: Zhang Rui <rui.zhang@intel.com>
+
+Lee Jones (5):
+  thermal/drivers/qcom/tsens-v1: Validate sensor count before legacy
+    calibration
+  thermal/drivers/qcom/tsens: Drop __init from ops init callbacks
+  thermal/drivers/qcom/tsens: Bound sensor initialisation by num_sensors
+  thermal/drivers/rcar: Disable delayed work and free IRQs on remove
+  thermal/drivers/imx91: Return -EAGAIN when disabled in
+    imx91_tmu_get_temp()
+
+ drivers/thermal/imx91_thermal.c        |  7 +++
+ drivers/thermal/qcom/tsens-v0_1.c      | 73 ++++++++++----------------
+ drivers/thermal/qcom/tsens-v1.c        | 60 ++++++++-------------
+ drivers/thermal/qcom/tsens-v2.c        |  2 +-
+ drivers/thermal/qcom/tsens.c           |  2 +-
+ drivers/thermal/renesas/rcar_thermal.c | 18 ++++++-
+ 6 files changed, 77 insertions(+), 85 deletions(-)
 
 -- 
-Thanks,
-Laurentiu
+2.98.0.rc1.278.g4ba0cf19fe-goog
+
