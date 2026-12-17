@@ -1,86 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797515905;
-	b=ai5jbxoWysQkKQGijwv0gRalaMQudpUkUQKuGdq5oAFztJA+aDdfWTQGpBZfAaUcsW9G
-	 6qpDaBy0f0Mw1XN1WzOGF1FnE2HVd6ppUihAlVQhWDAns2HXaUCPSKbSfqYgFIYl83veO
-	 lKOvJsyA433HvFMW6Kf5Ni1GcFNeLBZ45mSFhfswrsE832Yi6+4vw16z+FqpQjcLXLh56
-	 DtVs5IKkao+4SgnzR2hwMb9TDuLj8dDv4yGnHZgS6pyTswoQHAV+cdHJerYboG9vIrKa0
-	 tYzW5aoaXjP8fqm/C5Nemu8lW2vmPhdjp/rw6Uxh8VZpL1ydiRtlncg1wrcNzR6GvsA==
+	t=1797517309;
+	b=Iz2VhHSubTnbrlAv1mdBIfeabA9zNQRnvoHEcRFBOXeFBsZfiVhDWyeYmEdzH8zP/tZz
+	 HGHOPRIjGxROGN5eTftgJwJ5mRMfgGWdht4RzkDtokU7Htqwz25o0k50iuEiCgahVOLHR
+	 j+il3MCQppw5/YiDyWGCiFXXREEZvwtRSN9kqcK3oNPBhe1Gj778q80hzQJvRPyFWpmFx
+	 Seewih7g8hAqMRR+BTPG6LXkh6ERikbaoc5QyHc4OA5gqeCsTK5cEz25PFos3MtHZQbLi
+	 d6IGjf9PaNH/yZoFw8g5LFlWo2yVzGWe/X8Z5lX5PIUM9SwwGgXWm4HZxMOr8O9gBuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797515905;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=iqehyZmBtmEzmeN0413dRVBgpFPPCmLUMNWneDq6Z+0=;
-	b=VvZrgA44Cz8TqpxRyYd/27R4v/aDVSLhMoGAa6M4QsD2UKujuk+fuxcPlCr5V+tHblfD
-	 ERU2vB0ATV+DdTUlDic3XCROhrDodWFZ9MVDNNGMO2JhqsQqAHbPXDp1UwWsiRMtSGn4h
-	 XnOFEX3gfJZ6u+9cQGJNptceTQin5rWql36kPAsA8QakXDU1p8PUktEMu16E33tWM+SO8
-	 Ylt/rbWnuAmZgL7Dh9UzZZ8yfbz8SWlB0IlxYM/yI7QadkHA0r6/CSItrEOpgMCW+1KRs
-	 6u8imDRfws9O7XWQMGsFlvIQoawPT3x1OUnvfzyQS25Alk91fKwaHRHUWykOODQo/2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797517309;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
+	bh=tCDuYwbGx4bP7hVe2QPArc1VL2qoQ3ovSNByN3rKLWc=;
+	b=0+LrSRQqR+2eHlrapQOe1UFkQ2wZCx8hNGMDJm/3il0GdbuAKsSKNtF45yfPNFxLlqDB
+	 mjcr0LZD7DORX6O2oVlFAZKiW5ovtPK0pmidscMuxDQ4/g6WKkfCH8hTEw/XQvV9tnyVt
+	 BoMU+6/rPO+6iMHoZrQFiqprMcLCociceeausIaYHoE0BgmGRh/v5Cuh9QYTBPE7PxYIf
+	 YXBrBq7Y/LFsY4fwmsk0aunbGBes9LGrHqtYC3t7CM3EIHXAyt39uQJPzCkFhim0MjlXP
+	 5Lyfl80sQjeOKkEdM7n1gisoFOPiYSmmg6xxp/IUB47jQ4VCvKkd+f185bJrKJqW1aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dxMgYG2s;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1z4Um6b3;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C560A606A31D;
-	Thu, 17 Dec 2026 13:58:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9F21606A31D
+	for <imx@lists.linux.dev>; Thu, 17 Dec 2026 14:21:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9F21606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dxMgYG2s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68E3B1F00936;
-	Thu, 17 Dec 2026 13:58:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797515905;
-	bh=iqehyZmBtmEzmeN0413dRVBgpFPPCmLUMNWneDq6Z+0=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=dxMgYG2s1pJCEf5W/CuLN6Wzcd5afbwyiyyrKb0uJl0D8pemQuuoViaetLiLpzldI
-	 /uPq1QKWYN7K31fuXx4hZwn6AvE0sk3wv+z8sHwZ07PokEShwjRhrq3W4FCwNEtnnB
-	 yEpUyoRYPPMhh4OHW1aXdpzmaHUROl1hOcxRn5tsvepyR4C6WxvV0Ba7UI1LyH5HXI
-	 c+c7R6UZLAHBkYuNgi+CgUmi5TZLbn8Gsak5iW7VNVwh8II60+7AXDN9fnyADmxRbB
-	 Pk/M4DNwwkfr1ZFh81bB0GQUCzVNolsZ5FxBi75oB2DPTQl98t+HDkAlXG8TwOvE62
-	 ZvbLufgHh8cxw==
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Heiko Stuebner <heiko@sntech.de>, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, Lee Jones <lee@kernel.org>
-Cc: =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Ajit Khaparde <ajit.khaparde@broadcom.com>, Allen Hubbe <allenbh@gmail.com>, 
- Alyssa Rosenzweig <alyssa@rosenzweig.io>, 
- Andy Gospodarek <andrew.gospodarek@broadcom.com>, 
- Arnd Bergmann <arnd@arndb.de>, Bjorn Helgaas <bhelgaas@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Dexuan Cui <decui@microsoft.com>, 
- Frank Li <Frank.Li@kernel.org>, 
- Gustavo Pimentel <gustavo.pimentel@synopsys.com>, 
- Haiyang Zhang <haiyangz@microsoft.com>, 
- Honghui Zhang <honghui.zhang@mediatek.com>, imx@lists.linux.dev, 
- Jake Oshins <jakeo@microsoft.com>, 
- Jeff Barnes <jeffbarnes@linux.microsoft.com>, 
- Jingoo Han <jingoohan1@gmail.com>, Jon Derrick <jonathan.derrick@intel.com>, 
- Jon Mason <jdmason@kudzu.us>, Jonathan Derrick <jonathan.derrick@linux.dev>, 
- Keith Busch <kbusch@kernel.org>, Kishon Vijay Abraham I <kishon@kernel.org>, 
- Koichiro Den <den@valinux.co.jp>, Krzysztof Kozlowski <krzk@kernel.org>, 
- linux-hyperv@vger.kernel.org, linux-pci@vger.kernel.org, 
- linuxppc-dev@lists.ozlabs.org, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- Marc Zyngier <maz@kernel.org>, Mark Kettenis <kettenis@openbsd.org>, 
- Michael Kelley <mhklinux@outlook.com>, 
- Minghuan Lian <minghuan.Lian@nxp.com>, Mingkai Hu <mingkai.hu@nxp.com>, 
- Nirmal Patel <nirmal.patel@linux.intel.com>, ntb@lists.linux.dev, 
- Peter Geis <pgwipeout@gmail.com>, Rob Herring <robh@kernel.org>, 
- Roy Zang <roy.zang@nxp.com>, Ryder Lee <ryder.lee@mediatek.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, Simon Xue <xxm@rock-chips.com>, 
- Sunil Muthuswamy <sunilmut@microsoft.com>, 
- Szymon Durawa <szymon.durawa@linux.intel.com>, 
- Van Tassell <Eric.VanTassell@amd.com>, Wei Huang <wei.huang2@amd.com>, 
- Wei Liu <wei.liu@kernel.org>, Ye Bin <yebin10@huawei.com>
-In-Reply-To: <20261211162734.32596-1-lee@kernel.org>
-References: <20261211162734.32596-1-lee@kernel.org>
-Subject: Re: (subset) [PATCH 00/12] PCI: Fix endpoint, IRQ teardown, and
- bounds issues
-Message-Id: <179751588800.107834.4784085495114646201.b4-ty@b4>
-Date: Thu, 17 Dec 2026 19:28:08 +0530
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1z4Um6b3
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 043C04E419FE;
+	Thu, 17 Dec 2026 14:21:46 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id BF1DC604ED;
+	Thu, 17 Dec 2026 14:21:45 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C8284103C1015;
+	Thu, 17 Dec 2026 15:21:30 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797517300; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=tCDuYwbGx4bP7hVe2QPArc1VL2qoQ3ovSNByN3rKLWc=;
+	b=1z4Um6b3TpKfEebsy4la7zCJOW29xCe77rX5ZTI5OMRfuBMnJg5+BHTapQY6A/UE3tnBjf
+	NlvjoKsLFkL2M2g8t+4AqSKlx/Bef4E0ofnuPuSpgg5pnuMyD0DALxRhP9YBS69U/tWKZU
+	bWSM7NJ8EPLRkZvwV2iXvQM5lMGn+1mnqr7cbVHAmEW+OZXc/KdW6WbmjNtbk37scoucgj
+	0OsKnG+VMDEO8G3zUg8Q+KF1DI1A8haEwXpwLmirjSjjhHyu1M4pGMjniIZw9yARztW4ES
+	6945EmsHaGqniFW5r2rdnwU0KyWC9LYVWZdrBgWovs43OPl/XObF2Y0thI+5sQ==
+From: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Subject: [PATCH 00/23] drm: remove devm_drm_of_get_bridge(), part 1
+Date: Thu, 17 Dec 2026 15:21:19 +0100
+Message-Id: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-0-ef065e26b301@bootlin.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -92,92 +64,156 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/zWNQQrCMBAAv1L27IIJVqlfEQlJs6krJimbGoTSv
+ xsVj8PAzAqFhKnAuVtBqHLhnBqoXQfjzaaJkH1j0Ht9VEpp9BJxtokexgn75oViroSeajRNmhz
+ MRMvfKhxsr/WpD84eBmjZWSjw67u8XH9cnu5O4/L5wLa9AZkHM6qUAAAA
+X-Change-ID: 20261112-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-9a52275fba49
+To: Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ =?utf-8?q?N=C3=ADcolas_F=2E_R=2E_A=2E_Prado?= <nfraprado@collabora.com>, 
+ Jagan Teki <jagan@amarulasolutions.com>, Liu Ying <victor.liu@nxp.com>, 
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, 
+ Manikandan Muralidharan <manikandan.m@microchip.com>, 
+ Dharma Balasubiramani <dharma.b@microchip.com>, 
+ Hari Prasath Gujulan Elango <hari.prasathge@microchip.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Douglas Anderson <dianders@chromium.org>
+Cc: Hui Pu <Hui.Pu@gehealthcare.com>, Ian Ray <ian.ray@gehealthcare.com>, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 
+devm_drm_of_get_bridge() is deprecated. By now it is just a complicated
+wrapper to of_drm_get_bridge_by_endpoint(), and it does not implement
+bridge refcounting. Replace all users in drivers/gpu/drm/bridge/.
 
-On Fri, 11 Dec 2026 16:26:09 +0000, Lee Jones wrote:
-> These issues were reported by Sashiko.
-> 
-> This series fixes twelve endpoint NTB/vNTB, chained-IRQ and domain
-> teardown, MSI-X SRCU ordering, and bounds bugs across PCI core and
-> controller drivers.
-> 
-> Cc: "Krzysztof Wilczyński" <kwilczynski@kernel.org>
-> Cc: Ajit Khaparde <ajit.khaparde@broadcom.com>
-> Cc: Allen Hubbe <allenbh@gmail.com>
-> Cc: Alyssa Rosenzweig <alyssa@rosenzweig.io>
-> Cc: Andy Gospodarek <andrew.gospodarek@broadcom.com>
-> Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-> Cc: Arnd Bergmann <arnd@arndb.de>
-> Cc: Bjorn Helgaas <bhelgaas@google.com>
-> Cc: Dave Jiang <dave.jiang@intel.com>
-> Cc: Dexuan Cui <decui@microsoft.com>
-> Cc: Frank Li <Frank.Li@kernel.org>
-> Cc: Gustavo Pimentel <gustavo.pimentel@synopsys.com>
-> Cc: Haiyang Zhang <haiyangz@microsoft.com>
-> Cc: Heiko Stuebner <heiko@sntech.de>
-> Cc: Honghui Zhang <honghui.zhang@mediatek.com>
-> Cc: imx@lists.linux.dev
-> Cc: Jake Oshins <jakeo@microsoft.com>
-> Cc: Jeff Barnes <jeffbarnes@linux.microsoft.com>
-> Cc: Jingoo Han <jingoohan1@gmail.com>
-> Cc: Jon Derrick <jonathan.derrick@intel.com>
-> Cc: Jon Mason <jdmason@kudzu.us>
-> Cc: Jonathan Derrick <jonathan.derrick@linux.dev>
-> Cc: Keith Busch <kbusch@kernel.org>
-> Cc: Kishon Vijay Abraham I <kishon@kernel.org>
-> Cc: Koichiro Den <den@valinux.co.jp>
-> Cc: Krzysztof Kozlowski <krzk@kernel.org>
-> Cc: linux-arm-kernel@lists.infradead.org
-> Cc: linux-hyperv@vger.kernel.org
-> Cc: linux-mediatek@lists.infradead.org
-> Cc: linux-pci@vger.kernel.org
-> Cc: linux-rockchip@lists.infradead.org
-> Cc: linuxppc-dev@lists.ozlabs.org
-> Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>
-> Cc: Manivannan Sadhasivam <mani@kernel.org>
-> Cc: Marc Zyngier <maz@kernel.org>
-> Cc: Mark Kettenis <kettenis@openbsd.org>
-> Cc: Matthias Brugger <matthias.bgg@gmail.com>
-> Cc: Michael Kelley <mhklinux@outlook.com>
-> Cc: Minghuan Lian <minghuan.Lian@nxp.com>
-> Cc: Mingkai Hu <mingkai.hu@nxp.com>
-> Cc: Nirmal Patel <nirmal.patel@linux.intel.com>
-> Cc: ntb@lists.linux.dev
-> Cc: Peter Geis <pgwipeout@gmail.com>
-> Cc: Rob Herring <robh@kernel.org>
-> Cc: Roy Zang <roy.zang@nxp.com>
-> Cc: Ryder Lee <ryder.lee@mediatek.com>
-> Cc: Sascha Hauer <s.hauer@pengutronix.de>
-> Cc: Simon Xue <xxm@rock-chips.com>
-> Cc: Sunil Muthuswamy <sunilmut@microsoft.com>
-> Cc: Szymon Durawa <szymon.durawa@linux.intel.com>
-> Cc: Van Tassell <Eric.VanTassell@amd.com>
-> Cc: Wei Huang <wei.huang2@amd.com>
-> Cc: Wei Liu <wei.liu@kernel.org>
-> Cc: Ye Bin <yebin10@huawei.com>
-> 
-> [...]
+== Two problematic drivers
 
-Applied, thanks!
+Most conversions are trivial, but two drivers (anx7625 and parade-ps8640)
+had a semi-theoretical bug that this series would have worsened. So I added
+a fix commit for each to fix at least the most dangerous effects in a
+relatively simple way.
 
-[02/12] PCI: endpoint: pci-epf-vntb: Prevent integer overflow in scratchpad BAR allocation
-        commit: 5389d5aca3a40d278e101b84ea9f59f86ddfc629
-[04/12] PCI: endpoint: pci-epf-ntb: Guard epf_ntb_unbind() against partial or duplicate unbinds
-        commit: 1f46854a35a93f0722c7f8937a4e92f0030b8539
-[05/12] PCI: hv: Pass hwirq to hv_pci_vec_irq_free() and unwind parent IRQ on error
-        commit: e6d1f3449423ecf9d2e86f909754ff8bd35b1334
-[08/12] PCI: dwc: Synchronise in-flight MSI handlers after clearing chained handlers
-        commit: ea1523b95aef84076fcd674a6254cfa2626ba1fe
-[10/12] PCI: apple: Remove MSI parent IRQ domain on probe failure or removal
-        commit: 0ca5dc515c77d71b17c8e02cca8c4744e96ec444
-[11/12] PCI: mediatek: Tear down port IRQs and domains on probe failure
-        commit: 051f418924f472ff800425829889f63ad4fec694
-[12/12] PCI: vmd: Free MSI-X IRQs before cleaning up SRCU in vmd_remove()
-        commit: 73337f2518143ade25f94c63b4329fe2f1f31d45
+The fixes are in patches 1 and 15.
+
+@Doug: I think you are the most qualified to look at those fixes in
+addition to the respective driver authors, because it involves
+devm_of_dp_aux_populate_bus().
+
+== Grand plan
+
+This is part of the work to support hotplug of DRM bridges.
+
+Here's the work breakdown (➜ marks the current series):
+
+1. ➜ add refcounting to DRM bridges struct drm_bridge,
+      based on devm_drm_bridge_alloc()
+    A. ✔ add new alloc API and refcounting (v6.16)
+    B. ✔ convert all bridge drivers to new API (v6.17)
+    C. ✔ kunit tests (v6.17)
+    D. ✔ add get/put to drm_bridge_add/remove() + attach/detach()
+         and warn on old allocation pattern (v6.17)
+    E. ➜ add get/put on drm_bridge accessors
+       1. ✔ drm_bridge_chain_get_first_bridge(), add cleanup action (v6.18)
+       2. ✔ drm_bridge_get_prev_bridge() (v6.18)
+       3. ✔ drm_bridge_get_next_bridge() (v6.19)
+       4. ✔ drm_for_each_bridge_in_chain() (v6.19)
+       5. ✔ drm_bridge_connector_init (v6.19)
+       6. ✔ protect encoder bridge chain with a mutex (v7.2)
+       7. ✔ of_drm_find_bridge
+          a. ✔ add of_drm_get_bridge() (v7.0),
+               convert basic direct users (v7.0-v7.1)
+          b. ✔ convert direct of_drm_get_bridge() users, part 2 (v7.0)
+          c. ✔ convert direct of_drm_get_bridge() users, part 3 (v7.0)
+          d. ✔ convert direct of_drm_get_bridge() users, part 4 (v7.1-v7.2)
+          e. ✔ bridge-only drm_of_find_panel_or_bridge() users (v7.2)
+       8. ➜ panel_bridge lifetime
+          a. ✔ cleanup DRM_PANEL in bridge drivers (v7.4)
+	  b. ✔ embed a drm_bridge in every drm_panel (v7.4)
+	  c. ✔ remove *_of_get_bridge(): non-OF drivers (v7.5)
+	  d. ✔ remove drmm_of_get_bridge() (v7.5)
+	  e. ➜ remove devm_drm_of_get_bridge(), part 1
+	  f.   remove devm_drm_of_get_bridge(), part 2
+       9. ✔ enforce drm_bridge_add before drm_bridge_attach (v6.19)
+    F. ✔ debugfs improvements
+       1. ✔ add top-level 'bridges' file (v6.16)
+       2. ✔ show refcount and list lingering bridges (v6.19)
+ 2. ✔ handle gracefully atomic updates during bridge removal
+    A. ✔ Add drm_bridge_enter/exit() to protect device resources (v7.0)
+    B. ✔ Add drm_bridge_clear_and_put() (v7.1)
+ 3. ✕ DSI host-device driver interaction
+ 4. ✔ removing the need for the "always-disconnected" connector
+ 5. ✔ Migrate i.MX LCDIF driver to bridge-connector (v7.2)
+ 6. … DRM bridge hotplug
+    A. … Bridge hotplug management in the DRM core
+       1. ✔ bridge-connector: attach encoder to the connector (v7.2)
+       2. … drm bridge hotplug
+    B.   Device tree description
+
+---
+Luca Ceresoli (23):
+      drm/bridge: anx7625: fix bridge relinking
+      drm/bridge: anx7625: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: aux-bridge: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: cdns-dsi: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: chipone-icn6211: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: imx8*-ldb: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: imx8*-ldb: simplify and improve error logging
+      drm/bridge: imx93-pdfc: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: ite-it6263: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: microchip-lvds: fix missing bridge removal
+      drm/bridge: microchip-lvds: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: nwl-dsi: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: nxp-ptn3460: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: parade-ps8622: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: parade-ps8640: fix bridge relinking
+      drm/bridge: parade-ps8640: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: parade-ps8640: replace "panel [bridge]" naming with "next bridge"
+      drm/bridge: tc358762: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: tc358764: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: tc358775: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: ti-dlpc3433: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: ti-sn65dsi83: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: ti-sn65dsi86: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+
+ drivers/gpu/drm/bridge/analogix/anx7625.c      | 60 ++++++++++++++++++--------
+ drivers/gpu/drm/bridge/analogix/anx7625.h      |  2 +-
+ drivers/gpu/drm/bridge/aux-bridge.c            | 11 +++--
+ drivers/gpu/drm/bridge/cadence/cdns-dsi-core.c |  6 ++-
+ drivers/gpu/drm/bridge/chipone-icn6211.c       |  9 ++--
+ drivers/gpu/drm/bridge/imx/imx-ldb-helper.c    | 22 +++++-----
+ drivers/gpu/drm/bridge/imx/imx-ldb-helper.h    |  1 -
+ drivers/gpu/drm/bridge/imx/imx93-pdfc.c        |  5 +--
+ drivers/gpu/drm/bridge/ite-it6263.c            | 12 +++---
+ drivers/gpu/drm/bridge/microchip-lvds.c        | 16 +++----
+ drivers/gpu/drm/bridge/nwl-dsi.c               | 10 ++---
+ drivers/gpu/drm/bridge/nxp-ptn3460.c           | 13 +++---
+ drivers/gpu/drm/bridge/parade-ps8622.c         | 13 +++---
+ drivers/gpu/drm/bridge/parade-ps8640.c         | 59 ++++++++++++++++++-------
+ drivers/gpu/drm/bridge/tc358762.c              | 15 +++----
+ drivers/gpu/drm/bridge/tc358764.c              | 11 ++---
+ drivers/gpu/drm/bridge/tc358775.c              | 13 +++---
+ drivers/gpu/drm/bridge/ti-dlpc3433.c           | 11 ++---
+ drivers/gpu/drm/bridge/ti-sn65dsi83.c          | 16 +++----
+ drivers/gpu/drm/bridge/ti-sn65dsi86.c          | 21 ++++-----
+ 20 files changed, 177 insertions(+), 149 deletions(-)
+---
+base-commit: 6d57ffe5e2ee7faf042f39e2a802e304200f7395
+change-id: 20261112-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-9a52275fba49
 
 Best regards,
--- 
-மணிவண்ணன் சதாசிவம்
-
+--  
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
