@@ -1,56 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527497;
-	b=zas3CnVBT49DGgBhMy/2YD5LYDygpRFSl4sZDQwcvgYzM5xkLpBLolZZxrCoGZ798U+g
-	 4JSMB4bnes9TTqpsSoKlqZfdLXQr9n66YyODn8AjUiPN+9ZtSN4vUZS08wgUVm6htfUvu
-	 KbCyv+BBb9UrxDUF+M+JiKAPUaITdc63PpsS9LwC1XW0TTL2cN6w9rz5+s76DaDhrNW9o
-	 93lyGofWVbI2HAJHnlWnE7q4N/OWfX/nPj2NfQLYGvPGM+/wn33Yh5VDECIKdgxgMrd4A
-	 9m1B4uHG3j/SkaXxChOLvN84/KC2oCENA0ctOeulRQPQ48ANR/YkQdKOb4AamII/04Q==
+	t=1797527896;
+	b=DehaxYPe01BpxIl2u7iLHhRykWAEW5vFgnoMpsznDL/TQJlcCN0GXesCCEoDN14b1tax
+	 g5dEDvYR02mkO9/h7NAW6HXGqEDNaojK3w3eVsMsXw6Jhh/gzxUqriYzEbavmXIjuMSsa
+	 PGNnzuD6IxSYqEpdBUmzOQLjosqSLA9IQQ+f0SRdUYPPwGJwqmySNs/PFliH8s77QV5lc
+	 hpOS+/U04pvbLmjhjQSnLKKWywK64+1fR/KHUfEDqP2hAMwArilRd0jct4MqcPQIyGdjN
+	 byV+JeKxWjsdM8js+q67Y7xg2spTEife+uxxeThrIylJ1sOnzFThuvsYyTg0YOZsP2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527497;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=s8FoYfaS+8S4rOTH0owh7A/FZ8iwAXvfD4Wu6V5nnzw=;
-	b=yrZc3Xlg2SaEyeEeVJQOMYgiStvufQckxwFXpS/rIVDeffjDM8aNqc2s2jUsaDrEKjt2
-	 KDcxknGlWCm9vjDig/A/CbG6ffBGkOB3vOgfBEvREbqvszbN26+wH4Hm1pn3yLD+cIpQ4
-	 biI7oJb6B6LLMUtaeYGj5vy4DvK4MAhyP1xnhcxa9uck1S/pmIzoHHbjnFd2A4C5qOCAB
-	 L2YEa0feVsiqQ4sr1dm2SebYGqqwcp6bXbX+mwq7OtZr8GyupyX1M5q4KvDUlG2r0zlr6
-	 7hrV79iNBdEYc4KAQ3elr4+hpzpzwTuvxHZxf3hdLx2+l06XyOzjjpuL3Rc5fuC3dtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527896;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=neK8ykxN0CLE3iDwU2OPLdqbUPb2ZoIcC4Mee9l4oxc=;
+	b=kMgT/nBSK5yjAcWHBepLy94OD81slzJDMTjxmdDxA9bPbCQ9D8qXpJZzvM4thmzlUa7h
+	 3eooP7k81WitYHIXWrrXkD6YzlfrYppIwz1wuDnHg0dQQSxZwy3x6E7xhpe8VLGSOasG1
+	 eybLuo2ZKLEwkqJMG56ZB2wq1Su4KyZccO5qYlkxoMQGedfGUnhobtfoFyiTUYlQz/wUq
+	 x9ebvhH+EcbxmS4qcp4bvEg/h+a9DNWNX8k8XwSOzSLpjsngb2SwyiII3a0m8CmmEHGx/
+	 qH2NXuPo4nm9TMIDW0j587zohP5IB6W9exlKAUUs+Okzeoovz4YgoTbOZEY6HZNjMxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsEajPd0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tI57Pyrr;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6931360A2628;
-	Thu, 17 Dec 2026 17:11:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C61C606A32C
+	for <imx@lists.linux.dev>; Thu, 17 Dec 2026 17:18:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C61C606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsEajPd0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE5051F00AC4;
-	Thu, 17 Dec 2026 17:11:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797527497;
-	bh=s8FoYfaS+8S4rOTH0owh7A/FZ8iwAXvfD4Wu6V5nnzw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hsEajPd07AFuBI3bhMkfsZVGowFteBq07s2y2bn/Ry2hVLYEEXlQnZ07ywkgD4UOx
-	 QuD7bBtPN7k8zdyU4m1m+Ls01B8+4/0SccI0BL38qchJDSLF3WOrR2S/p4KiVZCd/q
-	 nnfHho+f16MNsKAzcQSz03C9arv8YcQnnX60Zk13agpqiVjCRaf4oMg1mNofPyq9iD
-	 pKnp04r0hA4jXPZn9ULDMjiSPXDDVBrnHHf4qaSKSIgLST6hnZ35i4cZGeOwdJG7PR
-	 I6DoaEQei4zk1C76PMLRlHIqag37W7bi32WSGtcBuaEUsf1il0BMnV5bCVsIRiuSrS
-	 wgkqAlx6Tr3Lw==
-Message-ID: <sashiko-outbox-275739@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] arm64: dts: freescale: Add Ronetix RNX-iMX93-SMARC
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ilko Iliev" <iliev@ronetix.at>
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261217170004.835405-3-iliev@ronetix.at>
-References: <20261217170004.835405-1-iliev@ronetix.at>
- <20261217170004.835405-3-iliev@ronetix.at>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tI57Pyrr
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id E1D5EC072BA;
+	Thu, 17 Dec 2026 17:18:30 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 176E860439;
+	Thu, 17 Dec 2026 17:18:13 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 71883103C11C7;
+	Thu, 17 Dec 2026 18:17:49 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797527886; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=neK8ykxN0CLE3iDwU2OPLdqbUPb2ZoIcC4Mee9l4oxc=;
+	b=tI57PyrrDeYpkhO+JsvD19plbiIJSjSygiSHwv+Yu/JF6iyZpEzCT8KMPa0H3TyFF4hqto
+	fo0ocbHjoBr7TbSsHSEi3JG19vx7IT0EZFYmYGito1eB/wfI/KkvXgLH5osuEJPSTw2tZH
+	yO8ia3JjO02gpPZXODcsXZzYed2NTD9k3sJgl7ZnIJ76tSgVfY8R0FdVmsfWNYfV+w4nb4
+	h2l5RMwMzuh8Rp0EcyKdq13Lchy1YAiJEH5FLp/sDN0G2CMWB7Kgl9dURgPYLO5fn3/TBE
+	wpzyJUJtRBcM7cNajco5q4uM0x4fQDqOV4FvpaLtHgnCpnVsN+ngD0Kbf0f2oQ==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: Liang Yang <liang.yang@amlogic.com>,  Feng Chen <feng.chen@amlogic.com>,
+  Xianwei Zhao <xianwei.zhao@amlogic.com>,  Han Xu <han.xu@nxp.com>,  Conor
+ Dooley <conor.dooley@microchip.com>,  Valentina Fernandez
+ <valentina.fernandezalanis@microchip.com>,  Daire McNamara
+ <daire.mcnamara@microchip.com>,  Haibo Chen <haibo.chen@nxp.com>,  Jyan
+ Chou <jyanchou@realtek.com>,  Yu-Chun Lin <eleanor.lin@realtek.com>,
+  Maxime Coquelin <mcoquelin.stm32@gmail.com>,  Alexandre Torgue
+ <alexandre.torgue@foss.st.com>,  Pratyush Yadav <pratyush@kernel.org>,
+  Michael Walle <mwalle@kernel.org>,  Takahiro Kuwano
+ <takahiro.kuwano@infineon.com>,  Richard Weinberger <richard@nod.at>,
+  Vignesh Raghavendra <vigneshr@ti.com>,  Tudor Ambarus
+ <tudor.ambarus@linaro.org>,  Steven Rostedt <rostedt@goodmis.org>,  Masami
+ Hiramatsu <mhiramat@kernel.org>,  Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>,  Nicolas Ferre
+ <nicolas.ferre@microchip.com>,  Alexandre Belloni
+ <alexandre.belloni@bootlin.com>,  Claudiu Beznea
+ <claudiu.beznea@tuxon.dev>,  Matthias Brugger <matthias.bgg@gmail.com>,
+  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+  Yogesh Gaur <yogeshgaur.83@gmail.com>,  Chris Packham
+ <chris.packham@alliedtelesis.co.nz>,  Jonathan =?utf-8?Q?Neusch=C3=A4fer?=
+ <j.neuschaefer@gmx.net>,  Michal Simek <michal.simek@amd.com>,  Thomas
+ Petazzoni <thomas.petazzoni@bootlin.com>,  Alvin Zhou
+ <alvinzhou@mxic.com.tw>,  Cheng Ming Lin <chengminglin@mxic.com.tw>,
+  linux-spi@vger.kernel.org,  linux-kernel@vger.kernel.org,
+  linux-amlogic@lists.infradead.org,  imx@lists.linux.dev,
+  linux-riscv@lists.infradead.org,
+  linux-stm32@st-md-mailman.stormreply.com,
+  linux-arm-kernel@lists.infradead.org,  linux-mtd@lists.infradead.org,
+  linux-trace-kernel@vger.kernel.org,  linux-mediatek@lists.infradead.org,
+  openbmc@lists.ozlabs.org
+Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
+ using cycles when relevant
+In-Reply-To: <d95e931f-0521-42db-85ac-a4d1fc4018fd@sirena.org.uk> (Mark
+	Brown's message of "Fri, 27 Nov 2026 15:03:39 +0000")
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
+	<d95e931f-0521-42db-85ac-a4d1fc4018fd@sirena.org.uk>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Thu, 17 Dec 2026 18:17:48 +0100
+Message-ID: <878q1nddxf.fsf@bootlin.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -60,122 +101,43 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 17:11:36 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] arm64: dts: imx93-rnx-smarc: shared PHY reset GPIO on eqos
-  breaks fec ethphy2
-- [Medium] arm64: dts: imx93-rnx-smarc: wrong edge IRQ trigger type on
-  pca9451a pmic@25
---
+Hi Mark,
 
-commit c733ed923f24f7c5b0a70989b6c8cbe6ba9f3581
-Author: Ilko Iliev <iliev@ronetix.at>
+> Please do not stack serieses on top of of each other like this,
+> especially not enormous ones like this.  It makes it far too difficult
+> to track what is going on.
 
-arm64: dts: freescale: Add Ronetix RNX-iMX93-SMARC
+These were marked RFC, I didn't thought you would try to apply them, I
+instead wanted to show off what was going on since it is a pretty
+impacting series.
 
-This commit adds the device tree for the Ronetix RNX-iMX93-SMARC SoM and
-RNX-SMARC-CARRIER board, enabling the debug UART, eMMC, SD card, dual
-Ethernet, USB, heartbeat LED, and carrier RTC.
+The series is now independent and has no more dependencies.
 
-> diff --git a/arch/arm64/boot/dts/freescale/imx93-rnx-smarc.dtsi b/arch/ar=
-m64/boot/dts/freescale/imx93-rnx-smarc.dtsi
-> new file mode 100644
-> index 0000000000000..91f561ef55850
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/freescale/imx93-rnx-smarc.dtsi
-> @@ -0,0 +1,322 @@
+Based on the feedback I received, I decided to go a little bit further
+and I would like to completely get rid of the notion of 'dummy byte'
+which is a real pain and is mostly incorrect due to the concepts of
+buswidth and DTR which are imprecise during those dummy cycles. Instead
+of doing a partial transition like in the v2 of the RFC, I am now
+preparing a complete transition. This means, each and every controller
+driver that implements spi-mem operations is impacted.
 
-[ ... ]
+At this stage the series is like this:
+- 6 spi-mem changes to adapt the core to the concept of dummy cycle
+- 66 convertion patches to use dummy cycles in all relevant spi-mem
+  controller drivers
+- 3 patches to convert SPI NOR and SPI NAND to producing dummy cycles
+- 1 last patch entirely dropping support for dummy bytes
 
-> +&eqos {
-> +	pinctrl-names =3D "default";
-> +	pinctrl-0 =3D <&pinctrl_eqos>, <&pinctrl_eth_rst>;
-> +	phy-mode =3D "rgmii-id";
-> +	phy-handle =3D <&ethphy1>;
-> +	status =3D "okay";
-> +
-> +	mdio {
-> +		compatible =3D "snps,dwmac-mdio";
-> +		#address-cells =3D <1>;
-> +		#size-cells =3D <0>;
-> +		clock-frequency =3D <5000000>;
-> +		/* Resets both PHYs, ethphy2 on the FEC MDIO bus included */
-> +		reset-gpios =3D <&gpio2 29 GPIO_ACTIVE_LOW>;
-> +		reset-delay-us =3D <15000>;
-> +		reset-post-delay-us =3D <100000>;
-> +
-> +		ethphy1: ethernet-phy@1 {
-> +			compatible =3D "ethernet-phy-ieee802.3-c22";
-> +			reg =3D <1>;
-> +		};
-> +	};
-> +};
-> +
-> +&fec {
-> +	pinctrl-names =3D "default";
-> +	pinctrl-0 =3D <&pinctrl_fec>;
-> +	phy-mode =3D "rgmii-id";
-> +	phy-handle =3D <&ethphy2>;
-> +	fsl,magic-packet;
-> +	status =3D "okay";
-> +
-> +	mdio {
-> +		#address-cells =3D <1>;
-> +		#size-cells =3D <0>;
-> +		clock-frequency =3D <5000000>;
-> +
-> +		ethphy2: ethernet-phy@2 {
-> +			compatible =3D "ethernet-phy-ieee802.3-c22";
-> +			reg =3D <2>;
-> +		};
-> +	};
-> +};
+The series is big, but except the core changes (about 10 patches) which
+are a bit thicker, the others are not so complex. I kind of dislike
+partial transitions that last indefinitely, so I am more in favor of
+keeping these patches grouped, but I know the feeling when receiving
+'patch bombs' like that. So let me know how you think this should be
+handled.
 
-[Severity: High]
-Can attaching the shared PHY reset line exclusively to the eqos MDIO bus
-break ethphy2 on fec?
-
-fec precedes eqos in imx91_93_common.dtsi and the two MAC drivers probe
-independently with no shared reset coordination.  If fec probes first while
-gpio2 29 is asserted, __of_mdiobus_parse_phys() logs ethphy2 as missing and
-returns 0 instead of -EPROBE_DEFER, leaving ethphy2 permanently unregistere=
-d.
-
-If ethphy2 is initially out of reset when fec probes, eqos later pulses
-gpio2 29 active for 15 ms in __mdiobus_register(), resetting ethphy2 out
-from under fec and wiping its configured RGMII delay and PHY state.  If eqos
-later fails registration or is unbound, mdiobus_unregister() also leaves
-reset-gpios asserted, holding ethphy2 permanently in reset.
-
-Should this shared line be modeled with a shared reset controller (such as
-reset-gpio) referenced by both PHYs instead of an eqos-only mdio reset-gpio=
-s?
-
-[ ... ]
-
-> +	pmic@25 {
-> +		compatible =3D "nxp,pca9451a";
-> +		reg =3D <0x25>;
-> +		interrupt-parent =3D <&pcal6416>;
-> +		interrupts =3D <0 IRQ_TYPE_EDGE_FALLING>;
-
-[Severity: Medium]
-Should this interrupt use IRQ_TYPE_LEVEL_LOW instead of
-IRQ_TYPE_EDGE_FALLING?
-
-The PCA9451A INTB line is active-low level-triggered, and pcal6416 supports
-IRQ_TYPE_LEVEL_LOW in pca953x_irq_set_type().  On initial probe,
-pca9450_i2c_probe() requests IRQF_TRIGGER_LOW | IRQF_ONESHOT, overwriting
-the mapped virq trigger type to IRQ_TYPE_LEVEL_LOW.
-
-If the driver is later unbound and rebound, i2c_device_remove() clears
-client->irq without disposing the irqdomain mapping, so
-irq_create_fwspec_mapping() rejects the DT IRQ_TYPE_EDGE_FALLING with a
-type-mismatch warning and returns 0, disabling PMIC fault and thermal
-interrupts.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217170004.8354=
-05-1-iliev@ronetix.at?part=3D2
+Thanks,
+Miqu=C3=A8l
