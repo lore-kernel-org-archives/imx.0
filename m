@@ -1,94 +1,148 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=52.101.65.33
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797506516;
-	b=uzI8VhBp0zcrTN4eTHKDtaEd2vQmfjHzIp7sb+FRIbrJzvzr+dkZ77RCEGFjoFOkwKTz
-	 i93gFJpK+JFlkH3i2zKq96E/uVqdGcrjqnvBXu9Jn1ITblrxB97q+JpzcxmV7CCRz4QtH
-	 i7ie/p6207KD9js9xez48z10gibOjagHjPvbMD7hbhcN29uEZSeUPON3PiYcaywST6qU8
-	 7+shcv5obb2aRpDOg3NPHumLqmLtTm3LFnj1XL0Z7uz8Td7GR8ksODgItsQWcUrmwfHgC
-	 qyzuUfjHM+2taWXdfoIsXGdt+E93pIInj9FXzpoJ0IuLxO8TTAew0E/R1nucb+5Hmmg==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.65
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797507419;
+	b=wJLnZyllMt+e73bZF2XpimXm8arhnxUgxoUJWPpLdE5Aub11k1gDlq0GvPZYLY/DXL+k
+	 0tbBR5s/Jrbl1OJb/VnddjRgjtObGelznk9mdm9Z2TcrGzpSgzpnOlOy2nsghbTM8EnNS
+	 +qf93/9Ez2VocmRLGHEHvANpLALO1QsgHM/Vc47T61cUpccvlqAt8aU/r2+3xdwD3wxoU
+	 xCzWxTgx8sdXnDaAJMggfAbLWL0Y25IqUI92+Drs93XLF2INS+dnMnw1tAtbonuHP1sKe
+	 5SnDuOZv7APKC2jO4MPfxr5fv4r9fcYHijy3ukMK/hVWufihSnXOPnhktSnFgjyBwWg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797506516;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797507419;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
+	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=7WbhaQ+zztYx9Sqd6hgmERyi8TE5E+7y/W1qC0+oxIw=;
-	b=ACQ4H6pR3ahXz/iczYctdVGJOWuUJA5v6p4rbf2yzeGdqXXtKvXjqoDXvR7w9IyiyJxC
-	 PAyzbKiaoQ8MnLKxRQbGG9EDgN9G1TIc4nygeXF4EDkiuIsv57bMXH+NdOX7anLBicnqW
-	 fNfZUttLSk0kqqOq75H4LPGM4ax2fi9k/BU2XzpFax9pJt/8FDBU0y/emQGrWQWpFa51z
-	 3O/OMCPoXqF1vI8AwhkJ6CeKZLpTmXQfuk1/x6aPi9el5/KW9GSrVJXwOzz6lPmOsUvOr
-	 tevvftOqc59T3DpX1AspBJlIkO9/450y3WVXgy6ZCnK73O0r9hK1zLCTW06xm+pa5rg==
+	bh=GOSdRUJYenANe5K/TUPmjqBBsFUIHDdgbimmIKplgJ8=;
+	b=jVtR0t3T51W1tK0uBVuvnYkrUeq0Rj3CMg4bb8Z48HaZJjGsOgJRsijmrH+qocWSo3kQ
+	 BgrLjT8msLeiLsh/sXg+6gv7aQt0CrqVFB+4VBChvdKg3RaMdxYdpoxLRBiy3oheapvti
+	 cdrm0scL33xtvzlQxvmlUpYoFUd+Qjqt+x7UGN2zJP8OSTMgH4CUpsu3hCQoeuH9qAh9g
+	 w1d+JBw58hdO643oHR1OXk6qAlmO3TYCqkZ1rH4V0iEUhH6n8OJFK+tuJNBl24K3+1sYu
+	 1au3ueL+HtdSHaZ8aVfCrVKKgAW9zzpvmx3WPF0OR8jxub3o5FMt80l8MOgCTcmE/yw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=sVqW443y;
-	arc=fail smtp.remote-ip=52.101.65.33
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011033.outbound.protection.outlook.com [52.101.65.33])
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=TONfo3re;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.65
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010065.outbound.protection.outlook.com [52.101.84.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 186B1606A329
-	for <imx@lists.linux.dev>; Thu, 17 Dec 2026 11:21:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 186B1606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8957C606A31D
+	for <imx@lists.linux.dev>; Thu, 17 Dec 2026 11:36:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8957C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=sVqW443y
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=TONfo3re
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=K7i/jcqzE42bCl931v+9h9CpqpzTbX239q2LZTZqbXd9ZFa74yD2aFhslHfyaQ+w/MKOCe7DMJsp4Dfm/lfJMlpfDHZBWuoOov1W2f+7J6BtM9SYLJKOAJyJaf8Cok8CXlD3JsbuSlqgnb+ve4IZFEmtver81mEfdiIOmuqoeX8WZ41V6/9OlW/HKPSY9bKlWdyXPl+66erQgvXny6JxTm00wg/uJVAZbkHOM2ReKx0fCrXT48Y4YapoOda0UFbhEbvQaYHJ03LB/YBo+o0dFNW5fyj+/8XAjRdH1VN6N0lFkkyKZa1kFRTsSrTKmNEHmp1j9Lsjesko2M9t5HhEmw==
+ b=mkqcmusvkWLN/czSxQ4PwncOpcLu3J90BA70v9h+aElKnp6Mng3fxTxWU0mxkT1+ipUxIf0DPodKoAVax3Cvp56zgQ/NCeaWLtUaP4XYbvmS+3/ZG+kkQjScn3afN9KPFh1VYbT4uweBdJ+RrBIqwcaeP3urfNiT5LT/o30Y6tPGnccXmaXlvh+unTrINcfS6IHyVXfmx7ZiMcfhYgCktfoURw2OkeyqWDZ+XtDXm5L4An139IgGDvE/fmk3LFeBBKQVrzPjmSZW1fEkmjqipDFSsvlpQTZSr9ZfU8aPPD8nUH8r6ccz7eDqVEINJIusMPy2duvs0M6Ygd+c+gccdw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7WbhaQ+zztYx9Sqd6hgmERyi8TE5E+7y/W1qC0+oxIw=;
- b=KLnMopgbGLgvQtCkQ9GV7FsbGfaYPhCnzHWYzkjvhn7/07KNChfEI7YPHb92aEfMeqTz4xKdyvW06xNjf/pT8E1wyRCl6FKjlR4Gq9ETvOsg0QJJ9FS8prvZhYfD4Y1PZ8PMHQ7ZtGQ8C9lS2cbRmZhfGBJsVhxDoesuZL8Ba/+SoRIzJtNAhDWCplgI935YSUlDAcTud5Vhr3o/ONk6V/lMoU9MgtPiYnJ3sRttYK/H4egMZwbCpqsNaIcxzjjl4PvntYiAL2NW9FnAWNENGXNt5c4Q0A0QJKuaXRNPZQ9+IEKPBm98vNf6tPq1okc0Q6XoWp6G/08evHBuPtY7Vw==
+ bh=GOSdRUJYenANe5K/TUPmjqBBsFUIHDdgbimmIKplgJ8=;
+ b=aYWydhg8q7hHIJYSQySsHvEyhApklCYn9C5sohtEvDy4SuR7h6zI+f3qnYIl3y3n+Akd0YswMo69Jh+up5z473Q6DEfwTfL/q1wrdk96+m1Bydu432y6H+QIK5msIYG21z5orlvN34CaQhDoFX5PrvVwIVJsfM5VVMktGgkz07iKkb9fOXiFgqA+fT4AzQG2d+mMdnQKZ/sAx5CbXJ2vM+7WXZVd8ZfZa1eaebcLwXeaPpTQPznOVElhxVShPo8IRqRwMyd5j2dKAkGwYrY+kS1ji22qftaNtBg3MWYBFfcpzCmGvAuwcSrVF0NoDNQkgmJVJcOV6DqjGX+LSshxIw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=7WbhaQ+zztYx9Sqd6hgmERyi8TE5E+7y/W1qC0+oxIw=;
- b=sVqW443y6Vc7fmgkaUFeD4I9l5ppoCgH71lB1Vcszot6x3ZUj1i1NbBlEqenod58kZDS+ZxQLd5pXUG2B9bsuEcLC6aKMiKMbk2tyvUSTOM1l2g1RdXMKqM8eQtvdrfGa0AcAUQxFnjX8uXkdpwDnGscnhjOBFrW7aIPpiKTj5ZUQ65lZyMatCPth5XWhQ//ob0DP/fCglB6bKPV2sBGcYnLU32npitcvSgt8/SmCT+iX4TSvijzVL28R2SsPmOEZk2WIjSZKWvHd4bnQTAoxZDzvk2G6/Z9GWvFazI5K6pf9e2NkpzFNjhWyQdbaXBCX7rVQ/RZ85HavTw79NAGUQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from PAXPR04MB9422.eurprd04.prod.outlook.com (2603:10a6:102:2b4::21)
- by PR3PR04MB7356.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 17 Dec
- 2026 11:21:52 +0000
-Received: from PAXPR04MB9422.eurprd04.prod.outlook.com
- ([fe80::54e:28bf:aa85:d25d]) by PAXPR04MB9422.eurprd04.prod.outlook.com
- ([fe80::54e:28bf:aa85:d25d%3]) with mapi id 15.21.0709.015; Thu, 17 Dec 2026
- 11:21:52 +0000
-Date: Thu, 17 Dec 2026 19:18:33 +0800
-From: Xu Yang <xu.yang_2@oss.nxp.com>
-To: Peter Chen <peter.chen@oss.qualcomm.com>
-Cc: Thinh.Nguyen@synopsys.com, gregkh@linuxfoundation.org, 
-	Frank.Li@nxp.com, s.hauer@pengutronix.de, kernel@pengutronix.de, 
-	festevam@gmail.com, linux-usb@vger.kernel.org, imx@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, jun.li@nxp.com, 
-	advaitd@mechasystems.com
-Subject: Re: [PATCH v3] usb: dwc3: wait for the port to leave RxDetect before
- xHCI reset
-Message-ID: <5ttyqb7m7d4d6k5dlqodyyfyyfc5wf2xxa6obz3656ctjqajgp@kmojzuiojitr>
-References: <20261216095703.1215657-1-xu.yang_2@oss.nxp.com>
- <ayOIvMlXvHi7H371@hu-petche-lv.qualcomm.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayOIvMlXvHi7H371@hu-petche-lv.qualcomm.com>
-X-ClientProxiedBy: AM6P192CA0052.EURP192.PROD.OUTLOOK.COM
- (2603:10a6:209:8d::40) To PAXPR04MB9422.eurprd04.prod.outlook.com
- (2603:10a6:102:2b4::21)
+ bh=GOSdRUJYenANe5K/TUPmjqBBsFUIHDdgbimmIKplgJ8=;
+ b=TONfo3reoSGGZVNhLj5FfugOs8CaVcnxOvOhUcJ6iGS4iYuhybs79VugJ4drvvCg58EttZHu0yZhgN9mUkFrP0GL0Lk6xSKQxy+Q/RiHcFJe+Ls2/FJERt0WTj0wy7//DnFPXvYVem5uuGF1/KvjYwb7E2Mnfoes3/V0+mmR7TFW3M5avvnQsROGr2F1q0nRgNxAZ68wrqDfXbi0XdjLYe9cEnxkpB9mohR6BuQhDXA6M5B9+ahHWQGa2K+mtblpxAjgOF3CU3AppKy1Q1oNlAEfyxywf9zJQ6icfY3ynHabETNx+BocS/BKaLWMhbkbvNh3DYQmQG31ezvghvF0JA==
+Received: from GV2PR04MB11740.eurprd04.prod.outlook.com
+ (2603:10a6:150:2cd::13) by DB5PR04MB12179.eurprd04.prod.outlook.com with HTTP
+ via P2P; Thu, 17 Dec 2026 11:36:55 +0000
+Received: from GV2PR04MB11740.eurprd04.prod.outlook.com
+ ([fe80::ca5f:7e1c:a67a:a490]) by GV2PR04MB11740.eurprd04.prod.outlook.com
+ ([fe80::ca5f:7e1c:a67a:a490%6]) with mapi id 15.21.0688.013; Thu, 17 Dec 2026
+ 11:36:54 +0000
+From: Claudiu Manoil <claudiu.manoil@nxp.com>
+To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
+CC: "netdev@vger.kernel.org" <netdev@vger.kernel.org>, dl-S32 <S32@nxp.com>,
+	Vladimir Oltean <vladimir.oltean@nxp.com>, Wei Fang <wei.fang@nxp.com>, Clark
+ Wang <xiaoning.wang@nxp.com>, "andrew+netdev@lunn.ch"
+	<andrew+netdev@lunn.ch>, "davem@davemloft.net" <davem@davemloft.net>,
+	"edumazet@kernel.org" <edumazet@kernel.org>, "kuba@kernel.org"
+	<kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>,
+	"imx@lists.linux.dev" <imx@lists.linux.dev>
+Subject: RE: [PATCH net-next] net: enetc: Add VF workaround for erratum
+ ERR053454
+Thread-Topic: [PATCH net-next] net: enetc: Add VF workaround for erratum
+ ERR053454
+Thread-Index: AQHdhylCHmPr+JPqeUGQnkJVoWjU9LdZtNkAgAdtebA=
+Date: Thu, 17 Dec 2026 11:36:54 +0000
+Message-ID:
+ <GV2PR04MB117406922724CEB1505958613965D2@GV2PR04MB11740.eurprd04.prod.outlook.com>
+References: <20261208153150.2635334-1-claudiu.manoil@nxp.com>
+ <179709796290.3148.616566864195111354@kernel.org>
+In-Reply-To: <179709796290.3148.616566864195111354@kernel.org>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+x-ms-traffictypediagnostic: GV2PR04MB11740:EE_|DB5PR04MB12179:EE_
+x-ms-publictraffictype: Email
+client-request-id: 8c4aa6f7-cbfe-4973-bfd1-18d02e2afbc1
+request-id: b5d1d553-7d98-4377-4fb4-08df5c320ce0
+x-ms-office365-filtering-correlation-id: b5d1d553-7d98-4377-4fb4-08df5c320ce0
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|1800799024|23010399003|376014|366016|19092799006|22082099003|38070700021|18002099003|10067099003|261026121527099003|261022075727099003|261026140227099003|261028144727099003|261022105027099003|261021121427099003|261102123227099003|261009223027099003|4143699003|56012099006|5023799004|11063799006|3023799007;
+x-microsoft-antispam-message-info:
+ tuiMjVan1xE4BZU7Am/t2iKFSRKrAeB3mWzv2jsIPEk/u3fwRLVNm/oZ/ZSSVChMRRDxjgmDxRKgYO7QRuecTccp2anoUhri8yGSkWE1xqe9iwUvDIGu7VNacBN/4yKiXqm+Kyo/kMDoolfji0h9ye8x3tpNrZWVcgnqKhkvxYzspogfKzRFFqwUvZlpnlz9b9tz5Cwb7XQzBLO8pa4ZCOlumGnN7jAFxM+eR2/iKeRviMGgCqvZlnjChjt1GMSjnHBjt8EsWf8JthAzlGBlqhQXg55FYocnEBxOvu9Lqbjxs9c1wcgNC3sq5u8/SV1iwJRO6oMGh+bFfy/gFdRveixQYZaTMtuF4J2reHoEBac8uL+a8OpUEgcG8bzbWjnAPZJgyuG1DCbOsKpTaFeyOqNmR5TY0/TIvnvuSYdow1/DJQN7fEI3fBEaltqn5zFZa9ljQa1BKvUeNYzl8CoY17W/ZW9C4tnpJ1knPb0L6kqf2Xc4lq8Mkq9IFz+ris8acEvx0ZxuXpUDVyQl4gs3A2Q9kKNNVzQqmHhQyJ0OfUvXPPXUpD42YDvjfhPHtNQoxjVDmDM+Divg2Jw35u6TnkqH9UI2H+2+zCcj7SRQVpY4mxC6ePfKLvzBr4AdZkFvVEjMXqvwvGvjUGlxawEzxEfzLbJDtFJcF2BUcTArvvYuyriCGp63w+ONxz4MYmkzoDRUn5qC2ZBITHZR74e+5yPo2sRheBmVPakgmFW5du0=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(376014)(366016)(19092799006)(22082099003)(38070700021)(18002099003)(10067099003)(261026121527099003)(261022075727099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261102123227099003)(261009223027099003)(4143699003)(56012099006)(5023799004)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?22VdY6Q0iv6pxWa7gf8KH0nhO7otqMnFzsViXC+WhJHWZ95OuzKWa9Lp9WcI?=
+ =?us-ascii?Q?to+4gEWSPJYz3EvsNQdsGvoZdbFL3Px2BPao3sa8mMQJuphRTErBIqxyGORX?=
+ =?us-ascii?Q?SDZkQShUoxqs4yh6IRWSVnj37SyvmEy0QlnjAuk0eY8k6G1kfIUfi3AZUYgl?=
+ =?us-ascii?Q?lt+spy+oliZ8CxpN4nt/rer1aPZ+TkHgmUzKLuJcB5qt/SMU0MffxWAasHj4?=
+ =?us-ascii?Q?uWcuBhOaVs/bj9R8+ixjLSff3lHm0IR3YRZEEDZHOSQsYlLedtEr3td6nRFh?=
+ =?us-ascii?Q?GuluokvOzlIjNVfw80EPXsL3BRc+KpOOS/LeN1VrgixSL62aoqoh1IQmotay?=
+ =?us-ascii?Q?Lzpqs9hU38AZHqVVIoRiEyGzBnIKhadvju5koKa+ZHcNbWSn2fyTqQPoEuya?=
+ =?us-ascii?Q?1SmJA2Pvf/KSW068TdnDqEe4Bqbtu2KS1LxnsM8FdCjZmYw1jx1J4VvlOygt?=
+ =?us-ascii?Q?20h1zBx64oft1+/jojQPvKZgseNuFPOmCZ48fKrnu1o4VTjQus/rY3NC7i25?=
+ =?us-ascii?Q?Cw+XYAXhiKg5T1tjTHAgihupjQUQdD7t0WJrZnWeKEwE5sUy6vCJEDHOTCUs?=
+ =?us-ascii?Q?KjxVyaFjoeJamixu8A7IoNFssmYUig/VJpwYtXjwN9CLrYPMHyJN2Gy67IjW?=
+ =?us-ascii?Q?eR8nKFNgEJGGJFiBk2fVcxA5yJtIpIMm4HXbfYR+oq0G1QHSp6TMcc7IO2Xh?=
+ =?us-ascii?Q?omOJM+BFgH52ZEQJYM0aE62jIoXOv2ng03Hy1ty3n3pSzjzzApQ1qLax0Gqj?=
+ =?us-ascii?Q?o91c96rtEdFRHASKjVwMGkkCXgdA8nxF0F4zn6u/ofDdDsCI6WF3uhDBWzEX?=
+ =?us-ascii?Q?3pvmClfJuZho0J7zkEzS+FBYJKohQm5zHRc1vAj4gjsRXBPIOVg5Lzr8Kwif?=
+ =?us-ascii?Q?lYgSfE7T/adu9V6XIdpmoLELvfmkWaPEzGglLrwyZzsqSoGlmAGPJDNJu/f4?=
+ =?us-ascii?Q?QANmWtjCqqeIoh0TqkPwsjnWPH4zwEyNVAzFRN2MoVc/fSrbeCiEvkFycqbx?=
+ =?us-ascii?Q?smAaiLje0Ds43kih/4EKYGc9vfUF99+VLJV5cAoJtTJjZbIs5JwzNULjE3xt?=
+ =?us-ascii?Q?8rOPr9wP5Fp6IjxNFJ8Y01Rhml8cfiWw145RjNRy2P2GsnbqCNdMep16jOAG?=
+ =?us-ascii?Q?vVZhR2X2g3fo54J+FGXcU/YQNJX5HOkMsv23FeugFoF3mPBTl389sgcRpfOo?=
+ =?us-ascii?Q?RO/r/IKqP3ek2uX/ThA5umLiFS3UAt2eJqxDVtBH2HdP7trBciFL0+JkuWZ4?=
+ =?us-ascii?Q?NRrA4sJr35CCLAs1qOLZ0wqeuXwgcjjo48X1bLNRSuwL+08ZjDUzv62L4mLT?=
+ =?us-ascii?Q?kdxdpJoEup0GAE070qWPseIiedNPV+i+HOIJXHADQQBJk0InA5rj4tKqf9uM?=
+ =?us-ascii?Q?PdgFt6xUZy0G7ttNZJ2d70bVqFEhb0TS+ARbjG20pLwW7e7Ue1SMCrAx7kmK?=
+ =?us-ascii?Q?nlGZCUIvtRLXmPY1caLRHImSckiZ0ZhXATexqIvcIpR7HQuSFRM5gTjlGU1P?=
+ =?us-ascii?Q?q1p3DQQwE6FWed9mgovgNQPpFtmp6hNkabXmclnac4BlJOM4pX+LE/oAFEJo?=
+ =?us-ascii?Q?eTbp/D30XARaGgvDyuH3aMTeFU68qh72fi7FOBAvfBA9/jRgUrEFnbEclPs4?=
+ =?us-ascii?Q?4mfs+qn/cX8/cJS3ZQj6lYfIKCe2w39NM99POeFRueQxzIa1Bbpqg7i+n+2A?=
+ =?us-ascii?Q?gp8D0Pp4SkSFVd21rptvo95FTkZTk+NiMPqGF6kcr+lXcS/0YPaUMIXVoVFi?=
+ =?us-ascii?Q?ua0axdglug=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -98,155 +152,250 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: PAXPR04MB9422:EE_|PR3PR04MB7356:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 82a5dc77-a89a-4d39-b6b4-f07521267c85
-request-id: 295717e0-46d1-4690-5dd7-08df5c2ff315
-X-MS-Office365-Filtering-Correlation-Id: 295717e0-46d1-4690-5dd7-08df5c2ff315
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|19092799006|376014|1800799024|23010399003|366016|11063799006|56012099006|4143699003|6133799003|22082099003|18002099003|261022105027099003|261102123227099003|261021123027099003|261022075727099003|261026121527099003|261026140227099003|261021121427099003|10067099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info:
-	wTLheZehwMsnogp2MmovU52MUWwenxaFIfvKp24NqlI4Rs4IiuFxtUA5uvnURSa3fMWD6rpNxvUB/7s7OAJ3013m8MHwD5rgKrVsVMf3ABQvdOE8yGKweS+jT6yzFMs5RwXnoq7d5vi+5M1bNVXR6AuHE8n6UnqKNi2sf3ytYgHr/ITfzFHfmhGEk33l0DH01UxQL1bUq4RgsiZ70mdw1d1o3U5U73hlTsFQXTKW0QB8naIjk6BHuz1l1ITMKaHUJfRJCSA/tb78cBncd/QwcOnviZYreTC/sJEyaCfc8gbmM/+Kj3UCuo6MV+VAWTtpM7OuYWFnrdgbJZjK23FBHt2qXCh9lQaDw70NzPAUH3z+dtKe2n+ai7qXBrR3YI7b8sqWlKvykvtCVlFsXtY5mckaRI8aXtlX2kUSFdpMdaTo0wfhZzedk/d2NU+fREFT4+rR4txvpJ1GUrBu26KVTMZ3uxIO01Bs/939/7ud5XIm/W21RaIwEFtXgvDQWS+471esHrX9AnMVqqtlKAgcuIKtXXuzikGF9g4Kk8j2CO3JyV/kXFRdcqpTw/8njrca/u1e4lOrhspX/YcLrmLBrM1MDKE8LChttwVKoNpkWntYh5ckGpmjUjdR0agiCSospXq9PsdLVd8wD4EYb8MlunUhDbMsKHEzZAr95XtdUf8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(19092799006)(376014)(1800799024)(23010399003)(366016)(11063799006)(56012099006)(4143699003)(6133799003)(22082099003)(18002099003)(261022105027099003)(261102123227099003)(261021123027099003)(261022075727099003)(261026121527099003)(261026140227099003)(261021121427099003)(10067099003)(261028144727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?SgbLzsJbwpGTMcFRh3frgRyWlLUGjb5c58+nHqTCd685ZirTchqJztKl+uuB?=
- =?us-ascii?Q?e/V6h6FW6vxVaCXPSV3rJmOtK8mFicO55lzqm0A2C65gIrFy3QIwTYFEWfkW?=
- =?us-ascii?Q?ktpRs1uwUYOI4A1CltmOdpBSeMdTfqI99xKsD4wC7MlbKL3kGiFB9kLYpEes?=
- =?us-ascii?Q?JagLGbmOLZYgXbjC60vfgbTj9GH/CS/tGcjD3YvJxkmaAjGQ2qFHTN+r3s1Q?=
- =?us-ascii?Q?9uiPE8F2IWMVPN4iMZazz0EccJfye0DT36zlJoy18MvAW1LH/B+wdCWCmsYd?=
- =?us-ascii?Q?D6dybYobha+eXCGS8uHlxZkvMPoYDXROkT5CdjI+B7qj0S4pJPdxSRo/dbeO?=
- =?us-ascii?Q?vuI5E+GAvdHWRkyD6YYX7l7ovN9VeCDdW+XVbt6TRhCA5WaUHDW4aSk6JFv8?=
- =?us-ascii?Q?Ve/68OQrAy1E369rw68ZPY0vbDR1ANtDKqsOxkTtFCxLbeUhRecQyGUkXre+?=
- =?us-ascii?Q?la/pIHjJGMaW+Jsn4V5dwZOLyTrPY1q8LcC5lSBzUBPYgW9dL80yh+Bax608?=
- =?us-ascii?Q?p6QFaEW0NJSo/4H1zHiz7YUFEjzKh95bnWMPD6XPDoLfgZoMW0eJ6s11kMKu?=
- =?us-ascii?Q?cE5uLgRmpyTQEX5x7zyCp3f29EHS62T+18xMebfbiJwYbmbXstaUO88ZWoST?=
- =?us-ascii?Q?Zm+X1Rnga+M2wa590Z9Mz0CX0bYzttd4saApvwiwOt1CaWNKSltCZSucADfR?=
- =?us-ascii?Q?l4qsMcVh17mVFMU3seBR3UJINvzYEPzWnKWx9/Umhfnz76lwS5DLTV/JIrsB?=
- =?us-ascii?Q?VqOMRy138gDCkJrlRA1hX8xJtW3uDWbmpG56DMJ0Bi03rgC5qIEDi6INoucn?=
- =?us-ascii?Q?6S2b9rf50+iRmW+MPC7JWFKNTSxJnAJFXGXecYwH/pAXvhV/eeOlf7XQsL5T?=
- =?us-ascii?Q?fJyZe6pAkv/0VPH/U4lFPD83J9FgGFxvGpNrWux+IXe/xktA4lPJ+zZKf3PV?=
- =?us-ascii?Q?y+tAFnlHWLjLW3mz0yA/mjloQ3sXMtxVouO5GhZcM/K42JgWjEPvYuhKL8i8?=
- =?us-ascii?Q?XOKHuYG2Kmz/aSl21is5Z2HPfQ2LeqcbvGpkR0pNjeKFFX/ZkH+FacmslP+j?=
- =?us-ascii?Q?PtJBarLcv8JxsRXJk4GPdNnQK4JiMRtjKOcoeZeIKUOz5R7Q1ynyYcQN0YnP?=
- =?us-ascii?Q?yFt05wE5uir9lgUiEcpngLepBUIdqDtGuEzDgzqLOaheqpEW30+HIl9Hx1Ed?=
- =?us-ascii?Q?+TlaCVRFznuFikOymPCLlOEpmbrPyPKGhDBEeWBtq3GsIZac5JL4yiAcTRhS?=
- =?us-ascii?Q?nJXboAPVT3t2idafKUEYKspAhoMVeq50zYChgzdnRo/NUMP85VKQ3TKwGuH4?=
- =?us-ascii?Q?rhaMe44OIhj8mdUWJHrM+ZiL97+7SKqd2T48UHA9Ktf2p/4s+Xj7t6XsC34+?=
- =?us-ascii?Q?2Hp08niLrnobPdgH3maSiGIC/vgPuo6KmZLjmSdbViAWGM4rWcYIfRc8vlxb?=
- =?us-ascii?Q?GIZnIcQEVYbN/CHf3gAU98cyYj2xG++PfNPgP01VS4da3gw7YA6Qmuu0/2FE?=
- =?us-ascii?Q?pdHU1s/Z2aivKhloznVuqew+O9bdgHNX2Nj/fbdCkbipfvzCJaDYCnZL/gsn?=
- =?us-ascii?Q?pMpu9cq9Xh+ucQQJzaBRbVpttKr9gzOyPO4lBydnN0VuceCXC870quweUlau?=
- =?us-ascii?Q?ZL2Ly79fkb7Jts3p3qXDuOvDy+3X6t/itiIS9uQ+8nOPG6SypdPptR0X3tNc?=
- =?us-ascii?Q?1ZcXIIRdo8wku3+NN62qovIysKYenYCWRhH8LrElukKI8GymJDP3BRb54Im4?=
- =?us-ascii?Q?Bo5/YW9h/Tp7hxZYstNxKaYaNsA+MCN7ganjvIfJvbMfqEWtjV7D?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 295717e0-46d1-4690-5dd7-08df5c2ff315
-X-MS-Exchange-CrossTenant-AuthSource: PAXPR04MB9422.eurprd04.prod.outlook.com
+X-OriginatorOrg: nxp.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 11:21:52.4431
+X-MS-Exchange-CrossTenant-AuthSource: GV2PR04MB11740.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b5d1d553-7d98-4377-4fb4-08df5c320ce0
+X-MS-Exchange-CrossTenant-originalarrivaltime: 17 Dec 2026 11:36:54.3878
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: PhNGGIQQOdCzipe8TQdzohRLmSWrAvFZqmQ3NMZHzt/eGxGEyCzoutwr8vGXfqpxn/JLjYVUDgCOLCRqWUF9xqcedJWSPkXQuHM7yotYcT9CzOOHc+Q0IpqaRrJdYzRC
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PR3PR04MB7356
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: +7bxLMQ+TTqjLRGZ/AnRD6Vk2c0Mhe2rS0jMhfGRSPTpS4UUZCY0wuQ2Dvl9IfcwbM4Fupop7NWpZRUPcpqOmA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB5PR04MB12179
 
-Hi Peter,
+From: netdev-bot+sashiko@kernel.org <netdev-bot+sashiko@kernel.org>
+Sent: Saturday, December 12, 2026 7:53 PM
+> To: Claudiu Manoil <claudiu.manoil@nxp.com>
+[...]
+> Subject: Re: [PATCH net-next] net: enetc: Add VF workaround for erratum
+> ERR053454
+>=20
+> Thank you for your contribution! Sashiko AI review found 5 potential
+> issue(s) to consider.
+>=20
+> Critical: 0 * High: 2 * Medium: 2 * Low: 1
+>=20
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>=20
+> - [High] The ERR053454 workaround trusts whatever SIBCAR holds when
+>   enetc_pci_probe() runs.
+> - [High] For every ENETC v4 VF (i.MX95/i.MX94 as well as S32N7), the
+>   patch drops the FLR that used to run first in enetc_pci_probe().
+> - [Medium] The patch reads only SIBCAR (ENETC_SICAR0) before the FLR.
+> - [Medium] The patch does the VSI FLR in enetc_pci_probe() but returns
+>   without writing SIBCAR/SICCAR back.
+> - [Low] Commit 24579bb24660 ("net: enetc: Enable probing of version 4.4
+>   devices") added the ENETC_REV_4_4 / NXP_ENETC_VF_DEV_ID entry...
+>=20
+> --
+>=20
+> net: enetc: Add VF workaround for erratum ERR053454
+>=20
+> This patch works around erratum ERR053454 on ENETC v4 VFs. On these VFs
+> a VSI FLR loads SIBCAR/SICCAR with the register map reset values instead =
+of
+> the IERB values. For v4 VFs, enetc_pci_probe() now skips the initial FLR,
+> saves SIBCAR and then issues the FLR. enetc_configure_si() later writes t=
+he
+> saved value to both SIBCAR and SICCAR.
+>=20
+[...]
+>=20
+> [Severity: Medium]
+> Only SIBCAR is read before the FLR, and that value is written into SICCAR
+> here. Is EaCAR guaranteed to match EaBCAR on v4?
+>=20
+> The commit message describes the workaround as:
+>=20
+>   read SIBCAR/SICCAR before the VSI FLR and write the values back after i=
+t
+>=20
+> and justifies the shortcut with:
+>=20
+>   since the driver uses the same attributes for buffers and for the CBDR
+>=20
+> That holds for v1, where enetc_configure_si() and enetc_setup_cbdr() both
+> write ENETC_SICAR_RD_COHERENT | ENETC_SICAR_WR_COHERENT. On v4
+> the driver never programs these attributes. They appear to come from
+> firmware, and I couldn't find any EaBCAR/EaCAR programming in
+> drivers/net/ethernet/freescale/enetc.
+>=20
+> If firmware sets EaCAR differently from EaBCAR, the CBDR/NTMP commands
+> would run with the wrong SICCAR value. That starts with the RSS table set=
+up
+> later in enetc_configure_si(). Could ENETC_SICAR2 also be read before the
+> FLR and restored on its own?
+>=20
 
-On Wed, Dec 16, 2026 at 11:01:16PM -0800, Peter Chen wrote:
-> On 26-12-16 17:57:03, Xu Yang wrote:
-> > From: Xu Yang <xu.yang_2@nxp.com>
-> > 
-> > When the host controller loses power during system suspend, the port
-> > state is not retained. After power is restored, the port starts in the
-> > Disconnected (RxDetect) state instead of its previous Enabled (U3)
-> > state.
-> > 
-> > After the controller is switched back to host mode, testing on an i.MX8/9
-> > SoC shows that it takes about 2 ms for the port to leave RxDetect and
-> > enter Polling.
-> 
-> It may depends on controller's status. I think the state machine is at
-> Polling after it has run (RUN_STOP = 1) and there is a USB3 device on
-> the port.
+To date, SIBCAR and SICCAR must have the same attribute values, so there is
+no legitimate issue programming them with the same value.
+However, I'm preparing v2 where this concern should no longer arise (see be=
+low).
 
-After restoring PRTCAPDIR to host mode, I observed that the port remained
-in the Disconnected (RxDetect) state instead of transitioning to Polling
-within 2 ms, even though HCRST and RUN_STOP had been set to 1.
-
-I confirmed with Synopsys support that this approximately 2 ms delay is
-caused by negotiation between the USB controller and PHY, potentially
-involving power and clock initialization.
-
-If HCRST and RUN_STOP are set to 1 during this period, the USB3 device
-will not exit the suspended state because it expects either a GoToU0 or
-a Warm Reset. As a result, the host port fails to detect a valid connection,
-and wait_for_connected() times out after approximately 2 seconds. Eventually,
-the controller reports a logical disconnect and attempts to reset the port
-again.
-
-However, I would expect HCRST to initiate a Warm Reset on the device.
-According to Section 5.4.1 of the xHCI specification, a Hot or Warm Reset
-shall be initiated on USB3 root hub downstream ports when HCRST is set.
-However, Section 4.19.1.2.5 (Reset) does not require a reset to be performed
-when the port is in the Disconnected state.
-
-Therefore, waiting for the port to transition to the Polling state before
-issuing HCRST should ensure that a Warm Reset is properly initiated on the device.
-
-> 
-> > If xHCI is reset while the port is still in RxDetect, the
-> > port does not issue a Warm Reset.
-> > 
-> > This prevents the link from recovering because the USB3 device may
-> > still be in U3. Once the port enters Polling, it sends LFPS.Polling, but
-> > the device does not respond as expected. After three Polling attempts,
-> > each taking about 360 ms (tPollingLFPSTimeout), the controller reports
-> > the device as disconnected.
-> > 
-> > If xHCI is reset after the port has entered Polling, the port issues a
-> > Warm Reset and the link recovers quickly after the device responds.
-> > 
-> > Add a 2 ms delay through the xHCI resume quirk before resetting xHCI.
-> > This allows the port to leave RxDetect so that a Warm Reset can be
-> > issued, avoiding an unnecessary device disconnect during system
-> > resume.
-> > 
-> > @@ -80,6 +80,16 @@ static int dwc3_xhci_resume_quirk(struct usb_hcd *hcd)
+> >  	}
+> >
+> >  	/* enable SI */
+> > @@ -3717,12 +3721,18 @@ static void enetc_detect_errata(struct enetc_si=
+ *si)
+> >
+> >  int enetc_pci_probe(struct pci_dev *pdev, const char *name, int sizeof=
+_priv)
 > >  {
-> >  	struct dwc3 *dwc = dev_get_drvdata(hcd->self.controller->parent);
-> >  
-> > +	if (dwc->xhci_power_lost) {
-> > +		/*
-> > +		 * The port needs some time to leave RxDetect after host mode
-> > +		 * is restored. Delay the xHCI reset until the port can enter
-> > +		 * Polling, allowing a Warm Reset to recover the USB3 link.
-> > +		 * The following value is tested with i.MX8/9 Soc.
+> > +	bool is_enetc4_vf =3D false;
+> >  	struct enetc_si *si, *p;
+> >  	struct enetc_hw *hw;
+> >  	size_t alloc_size;
+> >  	int err, len;
+> >
+> > -	pcie_flr(pdev);
+> > +	if (pdev->revision =3D=3D ENETC_REV4 && pdev->device =3D=3D NXP_ENETC=
+_VF_DEV_ID)
+> > +		is_enetc4_vf =3D true;
+> > +
+> > +	if (!is_enetc4_vf)
+> > +		pcie_flr(pdev);
+> > +
+>=20
+> [Severity: High]
+> The early FLR is now skipped for all v4 VFs, including i.MX95/i.MX94 as
+> well as S32N7. These VFs are reset only after bus mastering has been
+> enabled:
+>=20
+> enetc_pci_probe()
+>     pci_enable_device_mem(pdev);
+>     ...
+>     pci_set_master(pdev);
+>     kzalloc() / ioremap()
+>     enetc_rd(hw, ENETC_SICAR0);
+>     pci_save_state(pdev);
+>     pcie_flr(pdev);    <- waits for pending transactions first
+>=20
+> Can a VF with stale ring state DMA into memory during this window?
+>=20
+> None of the enetc drivers has a .shutdown callback. On kexec,
+> pci_device_shutdown() therefore only calls pci_clear_master(), and the SI
+> enable, ring enables and BD ring base addresses stay programmed.
+>=20
+> Take a v4 VF passed through to a guest that then kexecs. The host does no=
+t
+> reset the VF, and the guest has no PF that could reset it. The new kernel=
+'s
+> probe sets bus mastering again.
+>=20
+> Until pcie_flr() completes, the VF could write received frames into the o=
+ld
+> kernel's RX buffer addresses or fetch stale TX BDs. Those addresses are
+> valid in the guest's IOMMU domain, so nothing would block the writes.
+>=20
+> Before this patch the FLR ran before pci_set_master(). Could that order b=
+e
+> kept for v4 VFs, for example by enabling bus mastering only after the FLR=
+?
+>=20
+
+Preparing v2, where the erratum is implemented as a PCIe reset quirk for th=
+e
+VF.
+
+>=20
+> > @@ -3779,8 +3789,26 @@ int enetc_pci_probe(struct pci_dev *pdev, const
+> char *name, int sizeof_priv)
+> >
+> >  	enetc_detect_errata(si);
+> >
+> > +	if (is_enetc4_vf) {
+> > +		si->cache_attr =3D enetc_rd(hw, ENETC_SICAR0);
+>=20
+> [Severity: High]
+> Is SIBCAR guaranteed to still hold the IERB value here? The commit messag=
+e
+> says it:
+>=20
+>   still holds the IERB-programmed value at that point
+>=20
+> That seems to be true only if no VSI FLR has happened since the PF create=
+d
+> the VF. Several paths look like they can leave SIBCAR at its reset value
+> before this read.
+>=20
+> First, the new err_flr path below frees si without writing the saved valu=
+e
+> back.
+>=20
+> Second, enetc_vf_probe() can fail after enetc_pci_probe() returns but
+> before enetc_configure_si() runs. This happens if enetc_get_driver_data()=
+,
+> alloc_etherdev_mqs(), si->ops->setup_cbdr() or enetc_alloc_si_resources()
+> fails:
+>=20
+> enetc_vf_probe()
+>     enetc_pci_probe()          <- FLR, SIBCAR/SICCAR now at reset values
+>     ...                        <- one of the steps above fails
+>     enetc_pci_remove(pdev);    <- si->cache_attr freed, nothing restored
+>=20
+> Third, other code can reset the VF. vfio-pci resets the function on open,
+> via pci_try_reset_function() in vfio_pci_core_enable(), and again on clos=
+e.
+> The sysfs reset attribute and AER/DPC recovery also reset it.
+>=20
+> In each case the next probe would save the register map reset value and s=
+et
+> ENETC_ERR_VF_CACHE_ATTR. enetc_configure_si() would then write that
+> reset
+> value back to SIBCAR and SICCAR with no warning.
+>=20
+> For VF passthrough on S32N7, the host's vfio-pci reset runs before the
+> guest's enetc_vf probe. Does the workaround have any effect in that case?
+>=20
+[...]
+
+Ok, preparing v2, where the erratum is implemented as a PCIe reset quirk fo=
+r
+the VF. This should cover the vfio-pci reset case.
+
+>=20
+> > +		si->errata |=3D ENETC_ERR_VF_CACHE_ATTR;
+> > +
+> > +		/* The FLR clears the PCI config space, so save and restore
+> > +		 * it around the reset, as the PCI core does.
 > > +		 */
-> > +		fsleep(2000);
-> > +	}
-> 
-> It makes all vendor's dwc3 controllers wait 2ms after power loss, and the xhci_resume()
-> will do full reset later, the reason for waiting port status to leave from
-> RxDetect may not convince me. Thinh, what's your opinion?
+> > +		pci_save_state(pdev);
+> > +		err =3D pcie_flr(pdev);
+> > +		pci_restore_state(pdev);
+>=20
+> [Severity: Medium]
+> The FLR happens here, but SIBCAR/SICCAR are not written back until
+> enetc_configure_si(). In between, enetc_vf_probe() already does DMA while
+> the registers hold the post-FLR reset values:
+>=20
+> enetc_vf_probe()
+>     enetc_pci_probe()                   <- FLR, nothing restored
+>     enetc_vf_get_revision()
+>         enetc_vf_get_ip_minor_revision()
+>             dma_alloc_coherent()
+>             enetc_msg_vsi_send()        <- message fetched by DMA
+>     si->ops->setup_cbdr()
+>         ntmp_init_cbdr()                <- sets NETC_CBDR_MR_EN
+>     enetc_configure_si()                <- SICAR0/SICAR2 restored here
+>=20
+> On S32N7, could the mailbox fetch with the wrong attributes make the PSI
+> read stale data and fail the request?
+>=20
 
-Yes, it will apply to all. The issue is timing-dependent and not always reproducible
-due to the relatively short ~2 ms window. It is easily reproducible on i.MX8MP, but
-on i.MX95, I can only reproduce it by deliberately adjusting the timing.
+False, the PSI-VSI mailbox is controlled by the SIMCAR register (offset 0x4=
+4),
+that is SICAR1, which is not affected by this erratum. So, the cache attrib=
+utes
+for the mailbox are configured correctly at this stage and the mailbox is
+functional (not affected by this erratum).
 
-Based on my discussion with Synopsys support, it seems that the same behavior applies
-to other DWC3 controllers. However, I'm fine with limiting the change to i.MX SoCs if
-needed.
+[...]
 
-Thanks,
-Xu Yang
-
-> 
-> -- 
-> 
-> Thanks,
-> Peter Chen
+pw-bot: cr
