@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797513158;
-	b=flVwK8AYaXjZR+0gCbHFO5tQfm5CjQkatQvIOBDYAzfkj7ZsK5HateI14jvWRTGHDgTh
-	 t/kE+sNyZRscwWWyCBoU38aqL8P5KDUfJU442VZdW5neLESz59nlOFEU6bzryC+zqejCT
-	 m889K/a3iYsjP+XigJ/s6tcO7H467LRbsiZl0mI+kJQU5YcPBd8v9t+UPg/TFx9AOKG3t
-	 MccRwGbQNXqoEofxEaGdPDMRY6XTCYT3KhaLDJm8vXx8M04IQvBJihMPPUO2K7/cOGZf6
-	 AeBCPMgZvY0vy9jfVxRptGNIiFp+5agv11sJHm5M5dUm1H2Grr77t4rNNUd7+rq8QPg==
+	t=1797513212;
+	b=Pt8t+q9pDoHHDOdCysV8A7uPV5K8irkR9o6XRlXlg+kGt/CZlWCZ9NYNArsn3rxHuL81
+	 DFylalGaen/aGhpl1u1Z3ghKRTk6dqsMXIYl3phkyOgPWsqxAU9cABjNkEZfz7bvC05Cb
+	 HDseOvFFogh2luoUBQANHKGDEEui/hARWIvjG1O4Gm/DWATQ/6pFrLS4MQH2MsCwLtPN1
+	 TP8g7ncnjUGIAEzMnKmFU7skWhiGvvlQ8nb8LNLoRF+QiZlFRxHtuTuvcLkkpKxSkvcgK
+	 EgwFGKa94N5snztXZblTzLjbVnnN/H0PBmwAGBWnGrtTUB9vAATG4o8N2WXk2Ew7fDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797513158;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797513212;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=FTSgW15EXIRs8C4fwHfYMG+ObrdPdrMTloc8ydMN2Aw=;
-	b=iAN5hFwQ96FQFOwzCuGN18wdp+vrxuncQwnZk4ELuL+kQLD31rCdH+HLDx8AG+1Wp7LM
-	 BGBxB9vea9NLpxV43F6s7ejQoGARKTaYSeOYzmGlJeIsOnrUBbHC5/YPfvpOiY22IBb3V
-	 wH0UGLDiBHwHOr+6lW7o2uRXmYG13iCaR2eRG8bhuqz52C/xx8y5lvD0Y/juonB3ZaLNc
-	 OH7r3Gk0nfr86ATlfAwAEukVLt3+gc4MUvO6DqZ4BBAxC17QW3no10+093WzPV/VqP3Gs
-	 HQhCatzVYeBvd4Xf8PdykOH47lTMZMabAsY0Wb/X9GlLAT4slrreCLzycwm4fv0saog==
+	bh=5CoQdzWN8tGjX/3AmVRtmpYbHU0RWPVSnrr+JwVlsT4=;
+	b=omHPOLVwACUsKcOv+uqbgwV2Nn5B1JPnxdjJhd3fIipXryV9WI5AOxotS/hvNQDcmCLy
+	 YmZJ+fFn0YSQyIKnnmZrdj5J4q0z7Z/Qo8FawiEW2A4FOPay7QC9SFsOmcTNOUu+c86ol
+	 y0M5BgdZdZd6LEaq8pS+eHOrLvLWP2279i0dpGRlnzBdRer4kc23eaK0ZtrPfo5G9Nnov
+	 YcZPerYxRCYBmd/it+v8/V/hdXFRaf5zflDPJZa52tgCKIbVKJyaaZizg3Gtq3mNmEP/f
+	 Ssv0r3ivdx1JBr6ritQ3WUxXiZaokvPRr1Oag8krFeXhRzQlqE4EPXC4l4bpiaPckqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9vB2QoW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hMxB2p8T;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E10CA606A332;
-	Thu, 17 Dec 2026 13:12:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53821606A323;
+	Thu, 17 Dec 2026 13:13:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9vB2QoW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 828AA1F01567;
-	Thu, 17 Dec 2026 13:12:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hMxB2p8T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C85A51F01564;
+	Thu, 17 Dec 2026 13:13:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797513157;
-	bh=FTSgW15EXIRs8C4fwHfYMG+ObrdPdrMTloc8ydMN2Aw=;
+	s=k20260515; t=1797513212;
+	bh=5CoQdzWN8tGjX/3AmVRtmpYbHU0RWPVSnrr+JwVlsT4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=P9vB2QoWCw6N1FyOyJfJTjurSY3TNYBSGNnTkFbH1IR6pUOSwOLYMZtx9/IjEDgcP
-	 Cv1h/BNhJA6bvlXsos2DmVrz3wuMvCcVB6kbyTmSuYWh/fHCkNebh3+myxhZ1B2b8o
-	 LkOTz56CTjq/qAsycst5SRNvUtq0AFGLERazUdBUheUeRHODthvhfj5k4keeFTUTTV
-	 9hEMF2pe0ea7PLj6PHPhFOPObM19w67HB03XAp5VRlGIiAYg3eodKgJpS3gAZrDshX
-	 uDdDo7HB54JPl1i2Y5sDU9UfBO6DCYNn22+uNQulT2wYq68fLxCJ5yUSkOx01nUO2w
-	 y9aHeJtsw3pqA==
-Message-ID: <sashiko-outbox-275307@kernel.org>
+	b=hMxB2p8TfBDT7UmTegmKpuC/5qQm4Tc0GsyZtTfJu2ED52dGAVq6JhiuJORvJTq1d
+	 SFKLI55/Sn9TwGQgKFIjL/LE1CJyv4zfMM+cKxMXfYHpp2qyoFyc4jaZE8b4FrA6Ot
+	 OyZj0SLORx8vjWD/TF7f6qLp6VV8AM2FIapK8AEPt+95L1hFnxoAZEO/k6OF8twHR1
+	 KOfkm0iyiBXiPRzWcn/ZClPLSZ2TNvrNL1g+m/Gvd83mK1FT2innnG9o/rYLsNzRhO
+	 pY0RmfB4hFh25pccNTgGBUyN+8mkw58/kuXq7wvChmj+oeV4QmFtb3Z33ON90LuPYk
+	 sziBA+vGkOofw==
+Message-ID: <sashiko-outbox-275309@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 13/19] ARM: dts: imx6ul: Add WM8904 audio to
- VAR-SOM-6UL and DART-6UL
+Subject: Re: [PATCH v7 19/19] ARM: dts: imx6ulz: Add Variscite i.MX6ULZ
+ board variants
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Stefano Radaelli" <stefano.radaelli21@gmail.com>, devicetree@vger.kernel.org, imx@lists.linux.dev
 Cc: robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <e469015df8b06a181f614a159069c68e845da585.1797508448.git.stefano.r@variscite.com>
+In-Reply-To: <32d03a1bdd8319dea58e4badcd29d9a24ec9ca1e.1797508448.git.stefano.r@variscite.com>
 References: <cover.1797508448.git.stefano.r@variscite.com>
- <e469015df8b06a181f614a159069c68e845da585.1797508448.git.stefano.r@variscite.com>
+ <32d03a1bdd8319dea58e4badcd29d9a24ec9ca1e.1797508448.git.stefano.r@variscite.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
@@ -61,63 +61,87 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 13:12:37 +0000
+Date: Thu, 17 Dec 2026 13:13:31 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ARM: dts: imx6ul: unrouted Microphone Jack widget in shared
-  WM8904 dtsi
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ARM: dts: imx6ulz: Symphony boards have no enabled RTC
+- [Low] ARM: dts: imx6ulz: unused pinctrl_enet2_gpio and redundant
+  disabled overrides
 --
 
-commit 5d55196ca7191343d105d32a1ecdd63cbd8fc3be
+commit 601a2c354bdb021da1a8e9fcd88d9cbd1d67a05c
 Author: Stefano Radaelli <stefano.r@variscite.com>
 
-ARM: dts: imx6ul: Add WM8904 audio to VAR-SOM-6UL and DART-6UL
+ARM: dts: imx6ulz: Add Variscite i.MX6ULZ board variants
 
-This commit adds WM8904 audio codec and sound card support shared between
-VAR-SOM-6UL and DART-6UL, configures I2C2 with GPIO recovery on
-VAR-SOM-6UL, and adds DART-6UL microphone routing and audio PLL rates.
+This commit adds device tree files and Makefile targets for the Variscite
+VAR-SOM-6UL with i.MX6ULZ on Concerto and Symphony boards, along with the
+remaining DART-6UL configurations on VAR-6ULCustomBoard.
 
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-wm8904.dtsi b/a=
-rch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-wm8904.dtsi
+> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-concerto-board.dts=
+i b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-concerto-board.dtsi
 > new file mode 100644
-> index 0000000000000..c95dbf3824af0
+> index 0000000000000..5a11e43027a4e
 > --- /dev/null
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-wm8904.dtsi
-> @@ -0,0 +1,68 @@
+> +++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-concerto-board.dtsi
+> @@ -0,0 +1,38 @@
+
+[ ... ]
+
+> +&fec2 {
+> +	status =3D "disabled";
+> +};
+> +
+> +&lcdif {
+> +	status =3D "disabled";
+> +};
+> +
+> +&iomuxc_snvs {
+> +	pinctrl_enet2_gpio: enet2-gpiogrp {
+> +		fsl,pins =3D <
+> +			MX6ULL_PAD_SNVS_TAMPER5__GPIO5_IO05	0x1b0b0
+> +		>;
+> +	};
+
+[Severity: Low]
+Is pinctrl_enet2_gpio referenced anywhere on i.MX6ULZ Concerto?  Because
+i.MX6ULZ has no Ethernet MACs, imx6ul-var-som-enet2.dtsi is never included,
+leaving this pin group unused in the compiled DTBs.
+
+Also, the status =3D "disabled" overrides for fec2 and lcdif here, fec2 and
+lcdif in imx6ulz-var-som-symphony-board.dtsi, and fec1 in
+imx6ulz-var-som.dtsi are redundant, since imx6ul.dtsi already leaves them
+disabled and none of the included files enable them before those points.
+
+[ ... ]
+
+> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-symphony-board.dts=
+i b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-symphony-board.dtsi
+> new file mode 100644
+> index 0000000000000..b20a67dcea7ae
+> --- /dev/null
+> +++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-symphony-board.dtsi
+> @@ -0,0 +1,30 @@
 > +// SPDX-License-Identifier: GPL-2.0+
 > +/*
 > + * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
 > + */
 > +
-> +#include "imx6ul-var-som-audio.dtsi"
-> +
-> +/ {
-> +	sound_wm8904: sound {
-> +		compatible =3D "simple-audio-card";
-> +		simple-audio-card,bitclock-master =3D <&sound_master>;
-> +		simple-audio-card,format =3D "i2s";
-> +		simple-audio-card,frame-master =3D <&sound_master>;
-> +		simple-audio-card,name =3D "wm8904audio";
-> +		simple-audio-card,routing =3D
-> +			"Headphone Jack", "HPOUTL",
-> +			"Headphone Jack", "HPOUTR",
-> +			"IN1L", "Line In Jack",
-> +			"IN1R", "Line In Jack";
-> +		simple-audio-card,widgets =3D
-> +			"Microphone", "Microphone Jack",
-> +			"Headphone", "Headphone Jack",
-> +			"Line", "Line In Jack";
+> +#include "imx6ul-imx6ull-var-som-symphony-board.dtsi"
 
-[Severity: Low]
-Should the "Microphone", "Microphone Jack" widget be moved to
-imx6ul-imx6ull-var-dart-wm8904.dtsi?
+[Severity: Medium]
+Does this leave the i.MX6ULZ Symphony boards without any enabled RTC?
 
-Only imx6ul-imx6ull-var-dart-wm8904.dtsi routes Microphone Jack, while
-the VAR-SOM-6UL Concerto boards include imx6ul-imx6ull-var-wm8904.dtsi
-directly.  As a result, those boards register an unconnected Microphone
-Jack DAPM widget.
+imx6ul-imx6ull-var-som-symphony-board.dtsi disables snvs_rtc because the
+Symphony carrier provides an external DS1337 RTC on i2c3, but imx6ulz.dtsi
+deletes i2c3.  As a result, all i.MX6ULZ VAR-SOM-6UL Symphony DTBs boot
+with neither the external DS1337 nor the on-SoC snvs_rtc enabled.
+
+Should snvs_rtc be re-enabled here, or should disabling snvs_rtc move to
+the i.MX6UL and i.MX6ULL Symphony files that actually enable rtc@68 on
+i2c3?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797508448.gi=
-t.stefano.r@variscite.com?part=3D13
+t.stefano.r@variscite.com?part=3D19
