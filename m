@@ -1,57 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520767;
-	b=NRWjACDiHWlIMKF5lulXiibNMxCu/5viRC4+PobU73bzbNPv7TPssmsTswpxFbq65C5s
-	 yHJlW2PU91DN7KFHrUrPhkaqbWRizkmFZLBOGUls2fbIlasog1dMlR2gst0Qy13aceJ+3
-	 YIlmEL4Y2YgNKu7/Nz5MWA3Qf6xEEHpejnWcHcMWyxo9eYU8kTPXRnWnqw/ncVoHjjNAH
-	 W8xcWqTyId1dPPoQiXQOdMWO6AObIaY8Tam446oCmUqUoqYD0ZP6fVk4iNERPaPNdoHxS
-	 oH392qzc1yA7J12R+XpUyhWMzDQyCfLtc0b3UXyQ//ABQbGFkktqS7bQo40QUAQn5YA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520767;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=6GclxwbZg7uoAAlRAoKbS8iAuZJMdYIthYUAT4jvX0s=;
-	b=xCjd1+UsL/rPrB6AEs2/xkgN9XxaKnp4IpZjh0VQn0963fdQOfYRegBzpADlbKp+Avgb
-	 NlQZb/jbb7uIRaSjuMDgPNm3ltAWq5AAjioJHNfb77sITQhH98Xe2jwF3NHFpK9EQPRS6
-	 +F1loYaNai+OaUFi68uBtMV8FTsVaOHGWa/Bsw+Z3WGNuZTRBCp5fr2diSZiKSShQmblv
-	 8wTaQkLXkPDpXJGL5dPpVtV/RruYot8N1LTqxb6Kdf467NcGuUr1Rll40OhuKJRrdz4Zg
-	 E8JAVj2DBKNMNPK3FsMp85hlQ3drY0Vc7G4/CjVpCjwW5WmEYXAekW4CSxtSIYNehqw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTO54y8f;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.9
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797522334;
+	b=1x23RYFo7kJ1nKDVpm1dMn64j+nWdha1fC2xB61ODneNPU0b0zcNyeL/FTgGDyNIfE6E
+	 +5lg+20UL6Eg5q/Cb19cpvxAxICmUFF2Op0JPAE63NZ+gHRyCL+mvjBwoEaNUda0M+LNc
+	 AcjitS9Cn8cInazJ3/hsGdZP3adeYHkptg+G+rO4J3WZh96QXXbaZ941bCv64stWdMb/i
+	 BFCkrKzM1eOWBYi5YFR+StzEnEPGLfhe/lAwQ0nDft5OsF5JEPP3GeoHuhfsqoK+kSZ8p
+	 NtIkIb34UpiR5VDyID/x4oMJgD6rFXKBRSzCzblH3s2SNt5dk1AakreKsdgVGpp9dyw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797522334;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SharedMailbox-RoutingAgent-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=LXB/o0+FtoSz2oVuhdKuiO4BVJbUobDGExTVZeLSj98=;
+	b=IHDENeuKfWGb1oF7+am6Oj0YcnrxFHU5xQO/F3S4xRkONhVaoxY2KwvrryhEhPW8hYjg
+	 LhPt5RuTfJiux87tfWiSWh3H2JkMstV66AQ9dq+ypr+cCSR9dPtJ8s1ybmeIb3k1tiOYv
+	 u3lYCopIt8/Nyi2puIuo8jjqjEHqSsx2GWA26a/7aTS4im66AVbpnNVhypau4nBUBuzf8
+	 mMc3G4SeES5pdW5Y+L1mMZ6NHwTgIyxdt5j4cIEmzzX5uz9hvSm8kgE7cbGfBhtGRePzH
+	 E2JFTFHkfkob+xB9wo2NIBZr7RYDewhCzAy6ujLrbwfQVLDKDjWucixoB7rLbFdJaCA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b="k9z/6gh7";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.9
+Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012009.outbound.protection.outlook.com [52.101.66.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58C32606A334
-	for <imx@lists.linux.dev>; Thu, 17 Dec 2026 15:19:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 889E1606A329
+	for <imx@lists.linux.dev>; Thu, 17 Dec 2026 15:45:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 889E1606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTO54y8f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18E511F000DB;
-	Thu, 17 Dec 2026 15:19:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797520767;
-	bh=6GclxwbZg7uoAAlRAoKbS8iAuZJMdYIthYUAT4jvX0s=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iTO54y8fivioiF8OM+S+yi/CF9Mii0rr8XSR/EjIeUWhd596Ug77KtPx87KOLsAtw
-	 uyRp14NsbQ/J78g/G/V0pC4R/Jc0Qqm874E+YwKSVNs0ovG4i/wMAfCEXP49H0JRNQ
-	 pEaP8tlFKmighVQgwj2KjhiICyG+s5/g1/uGkNP0C027ebCVIlQbDGKLWff1JDRb50
-	 DaGqDydaeu8Vc5ArsZMrj1hao1HR3n8a0S3T61WlSa1c8AFn1nAwP8g41f/iFNePYJ
-	 b5dRIggem2nsYUPsYl9sVAVn0sm6RS0NsCkeKlhPvLWmf85HFMCtyQY8gO+aXK04ZK
-	 Fb3nkW36uQV8Q==
-Message-ID: <sashiko-outbox-275548@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] pmdomain: imx8mp-blk-ctrl: Put regmap in
- cache-only mode while powered off
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Stefan Ghetu" <stefan.ghetu@nxp.com>
-Cc: imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261217145754.2601603-2-stefan.ghetu@nxp.com>
-References: <20261217145754.2601603-1-stefan.ghetu@nxp.com>
- <20261217145754.2601603-2-stefan.ghetu@nxp.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=k9z/6gh7
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=mLjbO2Nln4kOzAiXhIijYa1Jjbl2CjXsqoGIha6cZySHhEqZosTNKVfw4XNQeWtYpqPFcGMYtXeLUwRbvT+5zjzcWdRfVsxez1Xwe+bJoXUStzJAQqbhRfNYerOz8tcrzs95w79uR55RvoJhD17WOa9bx3rLfYwOK3d2mQkwwGwT3IGOrKCIRaNuvLBhXctvsXkw4OWC7XE3wjVTPFyNgvtXMGFJ5ooJGNOIxcIesjot3lvEaubRN7YbdoQUyOk7ugKUfC4M9cQ/UNbewbwTWk1YLcF1N4D6ojbbsRtoul/e/mWLHpHKfnGSPes3cPZdhe0eMH0TqwQ1NXSRmyH5VA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=LXB/o0+FtoSz2oVuhdKuiO4BVJbUobDGExTVZeLSj98=;
+ b=ou8Xhtv0tGoS6RySLRaFNMxTRgsNph56dafo6qW+smQihXh1XAWP0gJQe9ic23f4kGlfCg3dZjGhxbB0xUvDTYHYFRvebz6pfQCp2QndrQc5z7mre7Y7BdWLbXlmh0ledKxqYe3KLHFv1G6W/xQW8bEnEC4FUBzdQD5+Kl9aQSgWiIzqmFxkEjMQLrcSHEThdcN1dQPV+cW2fcMq9th3XMkvEU+TXyG5O/hz0lNUdm8kHJq243las/Psxu//BhJupZnxMTC+UJUgRM+5f2CZLShZwIO+u5f59C4/DNTztWrnXewoJymyjJ+1OPHT4i1rrKCVgWqAENcXBoWrBtsu8w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=LXB/o0+FtoSz2oVuhdKuiO4BVJbUobDGExTVZeLSj98=;
+ b=k9z/6gh73BgCoNJiNyWzupFrv03GmYX7yZdxJ7T3/itcWX2B3/k28kYGSoUKhKerGAA+a3j8gNg4KxoUzRJV4Vgypxvisa/8LUi2CS2Vam+MDm6ALWn8TRY31WjYdDTs+QKt2WJ0UFWRRUGZzNcs5xgiI90GqMuFgC+A3dnCM5gftAnAQO8d6VbzDY9j+ARHHRWdEG4a6HeiYteQRdFPHkQRhm7W1CrpJAhdZCTrCvkBf5X5s//UHr8Zhq8ycQ+hYCxMA2YExbJr9QQC2SNrVQri4BuEWg/oYSkPyFHbGhVuSk4oTYz6gyjTEakXeHqKrH3TTyj/pep85yc7pqUTlA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from GV2PR04MB12318.eurprd04.prod.outlook.com
+ (2603:10a6:150:32b::19) by GVXPR04MB10519.eurprd04.prod.outlook.com with HTTP
+ via P2P; Thu, 17 Dec 2026 15:45:24 +0000
+Received: from GV2PR04MB12318.eurprd04.prod.outlook.com
+ ([fe80::a498:2b5a:cbdb:d6fa]) by GV2PR04MB12318.eurprd04.prod.outlook.com
+ ([fe80::a498:2b5a:cbdb:d6fa%3]) with mapi id 15.21.0688.013; Thu, 17 Dec 2026
+ 15:45:20 +0000
+Date: Thu, 17 Dec 2026 17:45:15 +0200
+From: Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Frank Li <Frank.li@oss.nxp.com>, Abel Vesa <abelvesa@kernel.org>, 
+	Peng Fan <peng.fan@nxp.com>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+	Pengutronix Kernel Team <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, stable@vger.kernel.org, 
+	linux-clk@vger.kernel.org, imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2 1/3] clk: imx95-blk-ctl: Fix runtime PM and APB clock
+ handling on probe errors
+Message-ID: <ayP9IJjXyl4HzlFo@vm>
+References: <20261216-imx95-blk-ctl-fixes-v2-0-18223aefa39f@oss.nxp.com>
+ <20261216-imx95-blk-ctl-fixes-v2-1-18223aefa39f@oss.nxp.com>
+ <ayLeYpNjaq0Qu3Zy@SMW015318>
+ <ayPvw2ko3P6E4Ud5@vm>
+ <87a4m4djnl.fsf@bootlin.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <87a4m4djnl.fsf@bootlin.com>
+X-ClientProxiedBy: AM9P250CA0019.EURP250.PROD.OUTLOOK.COM
+ (2603:10a6:20b:21c::24) To GV2PR04MB12318.eurprd04.prod.outlook.com
+ (2603:10a6:150:32b::19)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -61,113 +105,89 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 15:19:26 +0000
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-TrafficTypeDiagnostic: GV2PR04MB12318:EE_|GVXPR04MB10519:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 82a0007a-1d02-49fd-ba09-35d15f77e832
+request-id: 2f0695d1-3e90-4f54-0736-08df5c54c1b4
+X-MS-Office365-Filtering-Correlation-Id: 2f0695d1-3e90-4f54-0736-08df5c54c1b4
+X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|7416014|23010399003|376014|1800799024|19092799006|56012099006|11063799006|4143699003|22082099003|18002099003|261028144727099003|261026121527099003|261026140227099003|261022105027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	xYBC4BzrwbXZGNCBHFjJnbf8ozwl+p+T7/8GvKAKEJIzWgr6Xxj61N5f6veO56szkVnGkpiw4XVaElnNpy8pBAjgL3jYI1tezDRoMEtNMGBYRd4pXpgDxwGPLcmv1PeLciI19DZm81rRSW9BUQ6OlYYkw7GCDaiTR7vQl/uaPqGOzz5fSXY3/Cqv9Rb7X4zFqszI6lRIdvNGITtzGEMlOcm2N+28Kw9bEu77gq4Aexz8AByjHGrwNYrixQZrzia3yQHA+TjCdU67pX0mYB0GXBVmujopEzbM+JgbxgiWJ+039GtpdOae3cS7FkYZmIALy500XERMHu+7jHOrX3wl7sujLdHni37Dg9vlCHZc4TNIco0bD0USYYZk7lNWFZwgeG8ar5TJq+vDg62II7jOZCs7KBckY4RVnrBNhgkfzb5XEZl4QyWQAKbOpuXlqIiYBJ/m8S41xyneiJdLLbS3Ya/zNv+60Xz8cOtrD4CsoVptU5NAUSPKcijK7aAJEy8jkUCrPvDgnc44KEfc0qG4BJKh62aAnwzYxjjERifwknzNLDNmIA2Nblz2qigLr5IVqk7+nMbauj7yuSdH4D8X7IGAgRu9aKUoJxUyKqICvvCnT9KQjvnWokcWRXEL8bOVQUZ9yY78RQrtrY4II9B2Y4qH5gmcoWOAp3icHp6NZTk=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(7416014)(23010399003)(376014)(1800799024)(19092799006)(56012099006)(11063799006)(4143699003)(22082099003)(18002099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?4ZWfUJw5bdRetyfzrc45hUp+gkdvG27daZIr7O8xOgRUsPa7O7Wdx4bjgr8p?=
+ =?us-ascii?Q?TL8mmwgK4/OpjcqEcKC/MbHCtkFkScRIyFZabz7uVrLQrh/YfIiGsWgrbyuj?=
+ =?us-ascii?Q?8M6JRe1cPQnmWZ9vJV1EsATCyUs7eaH0HaleIpz5RnW4kzQ9VSVbYvupzv5d?=
+ =?us-ascii?Q?KVT6mNFp5c3XmxL0WC03uYI1iunp9tgQu1Ta9Xl+gpyEZ7S3weGtkFD4+Xx2?=
+ =?us-ascii?Q?Yuv/kXPkP3A/HmMJ/N9qB9FqsOVK7JnbAoAldtGNnq3bm42zIqtG351EZkUs?=
+ =?us-ascii?Q?XskAF1WEaHqfFcUlcBlZktnLnHU5e9DACX2YUn8jtAQ2RPWLmWc2gP47uedL?=
+ =?us-ascii?Q?xbb8/zBo0Q7PHOs0Y0R62ljHB5Rvawh77ENWv5vL/ZHHyz16aQoRCnxPK7Ka?=
+ =?us-ascii?Q?WzFXFXJ3tyLoTkve7tKATQ7j0y/7teZLadaWhNTyOyBMvBQw+Y7ujciMeD/Y?=
+ =?us-ascii?Q?Z9diqQ78dojePlYiA5JnN0bgn6whLCmz9bjeFGnzotRhcHwUHkOcexTYi853?=
+ =?us-ascii?Q?1OUi2P2NDnJBzJqByYTc2rbzBSsjBMhtchGpfKuXkvmW+eTK2tu0Il7GgkKF?=
+ =?us-ascii?Q?iDBTEfEU9Mv1WjFp/MN591enNdwjRT1AN1uxWH425A91YCIyn5CALDUctdbn?=
+ =?us-ascii?Q?eSE8UaWU+wn+JztWD0+Cf2h+0Tx7IPBazkjgw3ySGy6mlzdRkenDC0BMBxVl?=
+ =?us-ascii?Q?ojtfsNwzrj7q4du+7XI79t7w+58SQrDuddkcOPO1aMNLHEJeSRYqwNOMhFVz?=
+ =?us-ascii?Q?m0CyPyKusq15rR+z/ZCO+S3jMtzJ2oLIE2wUsHzF75xQ7uIo2qhMqdYW+Kfl?=
+ =?us-ascii?Q?eDRy1dF/wwdYnwQrJdv+KcjOgpynEUdRTzlLRpzWjeUlOE6pE5Gfv40uVMvi?=
+ =?us-ascii?Q?Z7sOTjaELvv6n8ynDdI1StlyRTzKYkUtwH3g06iBbCBXTEIAhjwsJX8tVgT0?=
+ =?us-ascii?Q?QljvXNqLXYJoSMFbGByGn94nQiX++m6hFvi8C0yFFJtWmSupiVxEDR/7RIGd?=
+ =?us-ascii?Q?0gTeYMSxjvB2Zt4YKJV2twHGMvU16wlLIScsjuoA4h16x5sDVxtzXYJOah89?=
+ =?us-ascii?Q?Ay09WKq8KZlyASjbGdBh2Qf35Xnuxu05vzNX+g9+WAG8mtNuiNvseGGC0Bay?=
+ =?us-ascii?Q?MXN5T46O1hYEwZ5+RHzM0CFciWQUGiIIs+67ieg/tdWAgtlTVh9SL0ReXj/W?=
+ =?us-ascii?Q?8dRgD4fPS/5XIE4lMFV/A+bqb5glD3TtaqiSzIU+M8odqeafoT7whs5hsjYR?=
+ =?us-ascii?Q?XebmbMl5X9IQ/VBerECMzvk9WjzZejumHJb6FBSPeoXX0p2v5FDezpgw80V/?=
+ =?us-ascii?Q?WnZHwANJHu5rb61CouE42k+YjS3UBrW7yGOnakbwcCDbTk+ZCTFMJdUuQ+Y0?=
+ =?us-ascii?Q?3kelQ3UjfXEwHQIvV8A39eiuckkt3oHAoyJUr8MSer+gQ0tec705cKdRDsYK?=
+ =?us-ascii?Q?Jz3Ty+yA6Mq+RuAoBCIfFtwU1iaGDFPG+Fm5Z8+YDbqpUw7ktNQMp/HZCcrS?=
+ =?us-ascii?Q?MY0NarOE1jsipbUpqv2ACb4OHiHv8QsfPyq9t1XmtgBM2AZf6WA/V0Be6c2I?=
+ =?us-ascii?Q?DWIsDJKW4+EDED0/4q6VI7/L5RLu/IypZ+LfhxLjTXWw4NEHF/uxFCzgnbqT?=
+ =?us-ascii?Q?gAgXWfBm2/4MgxVcp/wxcxg1xtgZjSM1asLs8+TBVmbBeBO717dSeoitokyX?=
+ =?us-ascii?Q?Ql6/q19AMR9+SeG+PaJdbOII784a55+SfRT49SLL2tDaFXjI02GywBymIeUk?=
+ =?us-ascii?Q?2+QJs75VQUAHGcW+vIGXf7NN8IwkGdA=3D?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2f0695d1-3e90-4f54-0736-08df5c54c1b4
+X-MS-Exchange-CrossTenant-AuthSource: GV2PR04MB12318.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 15:45:20.8881
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: jzeqENR2kwF61qq1cdgkhFoGZMj3GZmDdPuaTQbSwXCTR0t0dkVZmxJ/NuF1bWgnsK/9DeXozS/Zg71vvbmMVQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR04MB10519
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] pmdomain: imx8mp-blk-ctrl: remove() drops bus notifier before
-  sync suspend
-- [Medium] pmdomain: imx8mp-blk-ctrl: teardown race before
-  regcache_cache_only(true)
---
+Hi Miquel,
 
-commit 7b41dd94bd0d3a5b329b51fd703c758753fe6fd9
-Author: Daniel Baluta <daniel.baluta@nxp.com>
+On Thu, Dec 17, 2026 at 04:14:06PM +0100, Miquel Raynal wrote:
+> Hello Laurentiu,
+> 
+> > But, provided Miguel's reply on v1 2/2, it appears the deadlock issue
+> > will be fixed in the clock core.
+> 
+> Indeed, but not yet. I don't foresee this being fixed in the next weeks,
+> it's gonna take months. So up to you & the clock maintainers to continue
+> down this path.
 
-pmdomain: imx8mp-blk-ctrl: Put regmap in cache-only mode while powered off
+Thanks for clarifying (and sorry for misspelling your name :/).
 
-This commit keeps the imx8mp-blk-ctrl regmap in cache-only mode while the
-bus power domain is off by tracking its state in a bus genpd notifier
-wrapper.  It also keeps the bus domain resumed during probe and restores
-cache-only mode on probe failure and removal.
+Then I'll keep 2/3 in v3, flagged as a workaround for the global
+prepare_lock, in the commit message (and I could mention it in a comment
+next to the runtime PM callbacks), to be reverted to
+clk_prepare_enable() / clk_disable_unprepare() once the clk core locking
+is reworked.
 
-Link: https://lore.kernel.org/all/20220620134758.1286480-1-aisheng.dong@nxp=
-.com/
+The core rework wouldn't be backported to stable anyway, while 2/3 fixes a
+deadlock that can be hit on current kernels, so I guess it's still worth
+having in the meantime.
 
-> diff --git a/drivers/pmdomain/imx/imx8mp-blk-ctrl.c b/drivers/pmdomain/im=
-x/imx8mp-blk-ctrl.c
-> index e967ae7eda309..15bb3737865fa 100644
-> --- a/drivers/pmdomain/imx/imx8mp-blk-ctrl.c
-> +++ b/drivers/pmdomain/imx/imx8mp-blk-ctrl.c
-
-[ ... ]
-
-> @@ -789,10 +835,18 @@ static int imx8mp_blk_ctrl_probe(struct platform_de=
-vice *pdev)
-> =20
->  	dev_set_drvdata(dev, bc);
-> =20
-> +	pm_runtime_put(bc->bus_power_dev);
-> +
->  	return 0;
-> =20
->  cleanup_provider:
->  	of_genpd_del_provider(dev->of_node);
-> +cleanup_bus_pm:
-> +	/* Sync, to power down the bus domain before its notifier is removed */
-> +	pm_runtime_put_sync(bc->bus_power_dev);
-> +cleanup_bus_notifier:
-> +	dev_pm_genpd_remove_notifier(bc->bus_power_dev);
-> +	regcache_cache_only(bc->regmap, true);
->  cleanup_pds:
-
-[Severity: Medium]
-Can a concurrent regmap debugfs read still hit unpowered hardware between
-dev_pm_genpd_remove_notifier() and regcache_cache_only(bc->regmap, true)?
-
-Because bc->regmap is managed via devm_regmap_init_mmio(), its debugfs
-registers file stays live until devres_release_all() runs after probe
-failure or remove returns.
-
-At cleanup_bus_pm, pm_runtime_put_sync() does not guarantee the bus genpd
-powered off (for example if genpd->stay_on is set), leaving cache_only
-false across dev_pm_genpd_remove_notifier().  The same window exists in
-imx8mp_blk_ctrl_remove() after detaching child domains sharing the bus genp=
-d.
-
-CPU0 (teardown)                   CPU1 (pm_wq)              CPU2 (debugfs)
-dev_pm_genpd_remove_notifier()
-                                  genpd_power_off_work_fn()
-                                    genpd_power_off()
-                                      (no notifier runs)
-                                                            regmap_read()
-                                                              MMIO read
-                                                              <-- SoC hang
-regcache_cache_only(regmap, true)
-
-Simply swapping the two lines would not close this, because a concurrent
-GENPD_NOTIFY_ON before dev_pm_genpd_remove_notifier() can clear cache_only
-again.
-
-[ ... ]
-
-> @@ -824,6 +878,7 @@ static void imx8mp_blk_ctrl_remove(struct platform_de=
-vice *pdev)
->  	}
-> =20
->  	dev_pm_genpd_remove_notifier(bc->bus_power_dev);
-> +	regcache_cache_only(bc->regmap, true);
-> =20
->  	device_link_remove(&pdev->dev, bc->bus_power_dev);
->  	dev_pm_domain_detach(bc->bus_power_dev, true);
-
-[Severity: Medium]
-Does imx8mp_blk_ctrl_remove() leave a pending async runtime suspend on
-bc->bus_power_dev to power off the bus domain without its notifier?
-
-imx8mp_blk_ctrl_probe() now resumes bc->bus_power_dev and releases it with
-async pm_runtime_put().  If remove runs before that work completes,
-dev_pm_genpd_remove_notifier() unregisters bc->power_nb before
-dev_pm_domain_detach() -> genpd_dev_pm_detach() runs.
-
-genpd_dev_pm_detach() calls pm_runtime_disable(), cancelling the queued
-async suspend via __pm_runtime_barrier(), then queues
-genpd_queue_power_off_work() with no notifier registered.  For HSIO
-blk-ctrl, the ADB400 power-down handshake in imx_pgc_power_down() times out.
-
-Synchronously suspending bc->bus_power_dev before removing the notifier
-would match the probe error path.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217145754.2601=
-603-1-stefan.ghetu@nxp.com?part=3D1
+-- 
+Thanks,
+Laurentiu
