@@ -1,58 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797517309;
-	b=Iz2VhHSubTnbrlAv1mdBIfeabA9zNQRnvoHEcRFBOXeFBsZfiVhDWyeYmEdzH8zP/tZz
-	 HGHOPRIjGxROGN5eTftgJwJ5mRMfgGWdht4RzkDtokU7Htqwz25o0k50iuEiCgahVOLHR
-	 j+il3MCQppw5/YiDyWGCiFXXREEZvwtRSN9kqcK3oNPBhe1Gj778q80hzQJvRPyFWpmFx
-	 Seewih7g8hAqMRR+BTPG6LXkh6ERikbaoc5QyHc4OA5gqeCsTK5cEz25PFos3MtHZQbLi
-	 d6IGjf9PaNH/yZoFw8g5LFlWo2yVzGWe/X8Z5lX5PIUM9SwwGgXWm4HZxMOr8O9gBuw==
+	t=1797517316;
+	b=5nu572wD83ygnNCo+AdK/H7I7GgTL36waybalp4oWWqzmcNbws3gX1M+9bqe/f3VfMjD
+	 r4RFlE9yhkjzn2NS02/73x7NDy+RPeXaHe25xUxTya4BYMPz4K578w1nVPVVW/41gDrLM
+	 Hf7KXsgOSWuoBNos5t49oYl9xZkVFt0dxypVhkJVW+pXDGkiU6dazvQLz5NbR8xWW+5S8
+	 pdBWPi0de1pyUDCgiOI/QZsR89usPjwYXEB/0Mi3J8VH6yX+gxrfLl+tB49UKa+l/7nOA
+	 GNkIFbRzSERO3VodbW62QPVk8rpvWhgT/sxuMoluMs9S3FTeuvUUjqT6SS+IINg8wdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797517309;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
-	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
-	bh=tCDuYwbGx4bP7hVe2QPArc1VL2qoQ3ovSNByN3rKLWc=;
-	b=0+LrSRQqR+2eHlrapQOe1UFkQ2wZCx8hNGMDJm/3il0GdbuAKsSKNtF45yfPNFxLlqDB
-	 mjcr0LZD7DORX6O2oVlFAZKiW5ovtPK0pmidscMuxDQ4/g6WKkfCH8hTEw/XQvV9tnyVt
-	 BoMU+6/rPO+6iMHoZrQFiqprMcLCociceeausIaYHoE0BgmGRh/v5Cuh9QYTBPE7PxYIf
-	 YXBrBq7Y/LFsY4fwmsk0aunbGBes9LGrHqtYC3t7CM3EIHXAyt39uQJPzCkFhim0MjlXP
-	 5Lyfl80sQjeOKkEdM7n1gisoFOPiYSmmg6xxp/IUB47jQ4VCvKkd+f185bJrKJqW1aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797517316;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Last-TLS-Session-Version;
+	bh=0ZGuD934SATtvuZy1/av7XLwe1VBI+fNXpk/hA5zZGc=;
+	b=mffWmn7GjMOr2k0EIG7o03vrm8HcoATgIU8eQi+7UI+hUz4CHvrhwuEoM+RFD2MDid3L
+	 tEFLmqzD2dWPwVZQJXtE7phy8d72z5JatD+ARev3l/pGly01LrhipZp/OeatYbqjJGKLj
+	 znBl6LmHUENBRV8n78vDqWKgl+0RC/NusAnmVPNwymONg/vv+o5Ojd9g6tJsBApFhKw7z
+	 EvGKUYymUqXwyofnlYOiacCn3l33MJYd1QoTt1f3/M526oQ0zlL2z9c2ZZ0fSMvgyI7LC
+	 wuog74t7m3C3iBrm6ZrDA/cCmTegntowkYPjAgNm7PBFzacqOpZqLT+aDmpmHY/3/mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1z4Um6b3;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=pYiIcktd;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9F21606A31D
-	for <imx@lists.linux.dev>; Thu, 17 Dec 2026 14:21:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9F21606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F02D0606A329
+	for <imx@lists.linux.dev>; Thu, 17 Dec 2026 14:21:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F02D0606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1z4Um6b3
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=pYiIcktd
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 043C04E419FE;
-	Thu, 17 Dec 2026 14:21:46 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 95FC51A1AFA;
+	Thu, 17 Dec 2026 14:21:54 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id BF1DC604ED;
-	Thu, 17 Dec 2026 14:21:45 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C8284103C1015;
-	Thu, 17 Dec 2026 15:21:30 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 63E42604ED;
+	Thu, 17 Dec 2026 14:21:54 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 70D98103C1EE0;
+	Thu, 17 Dec 2026 15:21:44 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797517300; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=tCDuYwbGx4bP7hVe2QPArc1VL2qoQ3ovSNByN3rKLWc=;
-	b=1z4Um6b3TpKfEebsy4la7zCJOW29xCe77rX5ZTI5OMRfuBMnJg5+BHTapQY6A/UE3tnBjf
-	NlvjoKsLFkL2M2g8t+4AqSKlx/Bef4E0ofnuPuSpgg5pnuMyD0DALxRhP9YBS69U/tWKZU
-	bWSM7NJ8EPLRkZvwV2iXvQM5lMGn+1mnqr7cbVHAmEW+OZXc/KdW6WbmjNtbk37scoucgj
-	0OsKnG+VMDEO8G3zUg8Q+KF1DI1A8haEwXpwLmirjSjjhHyu1M4pGMjniIZw9yARztW4ES
-	6945EmsHaGqniFW5r2rdnwU0KyWC9LYVWZdrBgWovs43OPl/XObF2Y0thI+5sQ==
+	t=1797517308; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=0ZGuD934SATtvuZy1/av7XLwe1VBI+fNXpk/hA5zZGc=;
+	b=pYiIcktdzKNZdaoXz3VejSEWZpZoRBS8cceUIFAyIEdcdvxKs02fc8beA1u0xGoOIUC7IM
+	J37wEJatJZ8MayplerBwyPtQvEI8jM7G40t9PDPkDtvmyQq4Gggm5CAyrngCJ7yO2r6ToU
+	vqM7HvVKRzZyFCVV8qx08+HmHRgQsITX7dI80IPGueRYM75XnGyqAnkFll0m8NWrDCCJqm
+	9zfY0LoIaNnf+lFaOaEQbu43usWjHTUswNmtNUA8z9jMsEavB8yic79WfEmsIiRGJSt3p2
+	x+RjgXKnupQteIJqkEteViN2GaGH8L+br1lBnZV7ANgy6hJv2/cBEDXV8WE8hg==
 From: Luca Ceresoli <luca.ceresoli@bootlin.com>
-Subject: [PATCH 00/23] drm: remove devm_drm_of_get_bridge(), part 1
-Date: Thu, 17 Dec 2026 15:21:19 +0100
-Message-Id: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-0-ef065e26b301@bootlin.com>
+Date: Thu, 17 Dec 2026 15:21:20 +0100
+Subject: [PATCH 01/23] drm/bridge: anx7625: fix bridge relinking
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -63,11 +64,10 @@ List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/zWNQQrCMBAAv1L27IIJVqlfEQlJs6krJimbGoTSv
- xsVj8PAzAqFhKnAuVtBqHLhnBqoXQfjzaaJkH1j0Ht9VEpp9BJxtokexgn75oViroSeajRNmhz
- MRMvfKhxsr/WpD84eBmjZWSjw67u8XH9cnu5O4/L5wLa9AZkHM6qUAAAA
-X-Change-ID: 20261112-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-9a52275fba49
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-1-ef065e26b301@bootlin.com>
+References: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-0-ef065e26b301@bootlin.com>
+In-Reply-To: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-0-ef065e26b301@bootlin.com>
 To: Andrzej Hajda <andrzej.hajda@intel.com>, 
  Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
  Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
@@ -93,127 +93,142 @@ Cc: Hui Pu <Hui.Pu@gehealthcare.com>, Ian Ray <ian.ray@gehealthcare.com>,
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-devm_drm_of_get_bridge() is deprecated. By now it is just a complicated
-wrapper to of_drm_get_bridge_by_endpoint(), and it does not implement
-bridge refcounting. Replace all users in drivers/gpu/drm/bridge/.
+When the DP AUX endpoint created, the DRM bridge is added and the DSI
+device is attached to the DSI host. Under normal usage, these actions are
+unwound on device remove, by devres actions.
 
-== Two problematic drivers
+However if the DP AUX endpoint is unbound and rebound (e.g. through sysfs
+unbind/bind):
 
-Most conversions are trivial, but two drivers (anx7625 and parade-ps8640)
-had a semi-theoretical bug that this series would have worsened. So I added
-a fix commit for each to fix at least the most dangerous effects in a
-relatively simple way.
+ - on unbind the bridge is not removed and the DSI device is not detached,
+   so on final device removal the bridge will leak;
+ - in rebind the bridge is added again, the DSI device is attached again
+   and another instance of the DSI detach devm action is added
 
-The fixes are in patches 1 and 15.
+The devm_of_dp_aux_populate_bus() infrastructure has no provision to allow
+user drivers to unwind when the DP AUX endpoint is removed. So fix this
+issue by:
 
-@Doug: I think you are the most qualified to look at those fixes in
-addition to the respective driver authors, because it involves
-devm_of_dp_aux_populate_bus().
+ - adding a flag to keep track of whether the DRM bridge was added
+ - skipping re-registration on relink, based on the flag
+ - add code to unwind:
+   - explicitly when possible: error path in anx7625_link_bridge,
+     device .remove after successful .probe
+   - with a devm action for when it is not possible: probe errors after a
+     successful async call to anx7625_link_bridge
 
-== Grand plan
+These changes avoid leaks and duplicated devm actions, but do not make
+relinking fully reliable: on reattach there is no check that the newly
+attached AUX endpoint is still the same and has the same features. Given
+the unbind/rebind use case is pretty theoretical, and fixing is would be
+very complex, do not try fixing it all, and add a dev_err() if it happens,
+to make users aware of the risk.
 
-This is part of the work to support hotplug of DRM bridges.
-
-Here's the work breakdown (➜ marks the current series):
-
-1. ➜ add refcounting to DRM bridges struct drm_bridge,
-      based on devm_drm_bridge_alloc()
-    A. ✔ add new alloc API and refcounting (v6.16)
-    B. ✔ convert all bridge drivers to new API (v6.17)
-    C. ✔ kunit tests (v6.17)
-    D. ✔ add get/put to drm_bridge_add/remove() + attach/detach()
-         and warn on old allocation pattern (v6.17)
-    E. ➜ add get/put on drm_bridge accessors
-       1. ✔ drm_bridge_chain_get_first_bridge(), add cleanup action (v6.18)
-       2. ✔ drm_bridge_get_prev_bridge() (v6.18)
-       3. ✔ drm_bridge_get_next_bridge() (v6.19)
-       4. ✔ drm_for_each_bridge_in_chain() (v6.19)
-       5. ✔ drm_bridge_connector_init (v6.19)
-       6. ✔ protect encoder bridge chain with a mutex (v7.2)
-       7. ✔ of_drm_find_bridge
-          a. ✔ add of_drm_get_bridge() (v7.0),
-               convert basic direct users (v7.0-v7.1)
-          b. ✔ convert direct of_drm_get_bridge() users, part 2 (v7.0)
-          c. ✔ convert direct of_drm_get_bridge() users, part 3 (v7.0)
-          d. ✔ convert direct of_drm_get_bridge() users, part 4 (v7.1-v7.2)
-          e. ✔ bridge-only drm_of_find_panel_or_bridge() users (v7.2)
-       8. ➜ panel_bridge lifetime
-          a. ✔ cleanup DRM_PANEL in bridge drivers (v7.4)
-	  b. ✔ embed a drm_bridge in every drm_panel (v7.4)
-	  c. ✔ remove *_of_get_bridge(): non-OF drivers (v7.5)
-	  d. ✔ remove drmm_of_get_bridge() (v7.5)
-	  e. ➜ remove devm_drm_of_get_bridge(), part 1
-	  f.   remove devm_drm_of_get_bridge(), part 2
-       9. ✔ enforce drm_bridge_add before drm_bridge_attach (v6.19)
-    F. ✔ debugfs improvements
-       1. ✔ add top-level 'bridges' file (v6.16)
-       2. ✔ show refcount and list lingering bridges (v6.19)
- 2. ✔ handle gracefully atomic updates during bridge removal
-    A. ✔ Add drm_bridge_enter/exit() to protect device resources (v7.0)
-    B. ✔ Add drm_bridge_clear_and_put() (v7.1)
- 3. ✕ DSI host-device driver interaction
- 4. ✔ removing the need for the "always-disconnected" connector
- 5. ✔ Migrate i.MX LCDIF driver to bridge-connector (v7.2)
- 6. … DRM bridge hotplug
-    A. … Bridge hotplug management in the DRM core
-       1. ✔ bridge-connector: attach encoder to the connector (v7.2)
-       2. … drm bridge hotplug
-    B.   Device tree description
+Cc: Douglas Anderson <dianders@chromium.org>
+Fixes: 1464e48d69ab ("drm/bridge: anx7625: Prevent endless probe loop")
+Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 
 ---
-Luca Ceresoli (23):
-      drm/bridge: anx7625: fix bridge relinking
-      drm/bridge: anx7625: stop using devm_drm_of_get_bridge(), handle bridge refcounting
-      drm/bridge: aux-bridge: stop using devm_drm_of_get_bridge(), handle bridge refcounting
-      drm/bridge: cdns-dsi: stop using devm_drm_of_get_bridge(), handle bridge refcounting
-      drm/bridge: chipone-icn6211: stop using devm_drm_of_get_bridge(), handle bridge refcounting
-      drm/bridge: imx8*-ldb: stop using devm_drm_of_get_bridge(), handle bridge refcounting
-      drm/bridge: imx8*-ldb: simplify and improve error logging
-      drm/bridge: imx93-pdfc: stop using devm_drm_of_get_bridge(), handle bridge refcounting
-      drm/bridge: ite-it6263: stop using devm_drm_of_get_bridge(), handle bridge refcounting
-      drm/bridge: microchip-lvds: fix missing bridge removal
-      drm/bridge: microchip-lvds: stop using devm_drm_of_get_bridge(), handle bridge refcounting
-      drm/bridge: nwl-dsi: stop using devm_drm_of_get_bridge(), handle bridge refcounting
-      drm/bridge: nxp-ptn3460: stop using devm_drm_of_get_bridge(), handle bridge refcounting
-      drm/bridge: parade-ps8622: stop using devm_drm_of_get_bridge(), handle bridge refcounting
-      drm/bridge: parade-ps8640: fix bridge relinking
-      drm/bridge: parade-ps8640: stop using devm_drm_of_get_bridge(), handle bridge refcounting
-      drm/bridge: parade-ps8640: replace "panel [bridge]" naming with "next bridge"
-      drm/bridge: tc358762: stop using devm_drm_of_get_bridge(), handle bridge refcounting
-      drm/bridge: tc358764: stop using devm_drm_of_get_bridge(), handle bridge refcounting
-      drm/bridge: tc358775: stop using devm_drm_of_get_bridge(), handle bridge refcounting
-      drm/bridge: ti-dlpc3433: stop using devm_drm_of_get_bridge(), handle bridge refcounting
-      drm/bridge: ti-sn65dsi83: stop using devm_drm_of_get_bridge(), handle bridge refcounting
-      drm/bridge: ti-sn65dsi86: stop using devm_drm_of_get_bridge(), handle bridge refcounting
 
- drivers/gpu/drm/bridge/analogix/anx7625.c      | 60 ++++++++++++++++++--------
- drivers/gpu/drm/bridge/analogix/anx7625.h      |  2 +-
- drivers/gpu/drm/bridge/aux-bridge.c            | 11 +++--
- drivers/gpu/drm/bridge/cadence/cdns-dsi-core.c |  6 ++-
- drivers/gpu/drm/bridge/chipone-icn6211.c       |  9 ++--
- drivers/gpu/drm/bridge/imx/imx-ldb-helper.c    | 22 +++++-----
- drivers/gpu/drm/bridge/imx/imx-ldb-helper.h    |  1 -
- drivers/gpu/drm/bridge/imx/imx93-pdfc.c        |  5 +--
- drivers/gpu/drm/bridge/ite-it6263.c            | 12 +++---
- drivers/gpu/drm/bridge/microchip-lvds.c        | 16 +++----
- drivers/gpu/drm/bridge/nwl-dsi.c               | 10 ++---
- drivers/gpu/drm/bridge/nxp-ptn3460.c           | 13 +++---
- drivers/gpu/drm/bridge/parade-ps8622.c         | 13 +++---
- drivers/gpu/drm/bridge/parade-ps8640.c         | 59 ++++++++++++++++++-------
- drivers/gpu/drm/bridge/tc358762.c              | 15 +++----
- drivers/gpu/drm/bridge/tc358764.c              | 11 ++---
- drivers/gpu/drm/bridge/tc358775.c              | 13 +++---
- drivers/gpu/drm/bridge/ti-dlpc3433.c           | 11 ++---
- drivers/gpu/drm/bridge/ti-sn65dsi83.c          | 16 +++----
- drivers/gpu/drm/bridge/ti-sn65dsi86.c          | 21 ++++-----
- 20 files changed, 177 insertions(+), 149 deletions(-)
+I stumbled upon this issue while working on the following patch converting
+from the deprecated devm_drm_of_get_bridge() API, which would have made
+this issue even worse. This is a minimal fix to avoid the worst
+consequences. A full fix would probably involve changes in the
+drm_dp_aux_bus.c framework, but it looks overkill and also risky as I have
+no hardware to test on.
 ---
-base-commit: 6d57ffe5e2ee7faf042f39e2a802e304200f7395
-change-id: 20261112-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-9a52275fba49
+ drivers/gpu/drm/bridge/analogix/anx7625.c | 26 ++++++++++++++++++++++++--
+ drivers/gpu/drm/bridge/analogix/anx7625.h |  1 +
+ 2 files changed, 25 insertions(+), 2 deletions(-)
 
-Best regards,
---  
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+diff --git a/drivers/gpu/drm/bridge/analogix/anx7625.c b/drivers/gpu/drm/bridge/analogix/anx7625.c
+index c3af88e14f8b..e9b33e2d7264 100644
+--- a/drivers/gpu/drm/bridge/analogix/anx7625.c
++++ b/drivers/gpu/drm/bridge/analogix/anx7625.c
+@@ -2765,12 +2765,28 @@ static const struct dev_pm_ops anx7625_pm_ops = {
+ 			   anx7625_runtime_pm_resume, NULL)
+ };
+ 
++static void anx7625_unlink_bridge(void *data)
++{
++	struct anx7625_data *platform = data;
++
++	if (!platform->bridge_registered)
++		return;
++
++	drm_bridge_remove(&platform->bridge);
++	platform->bridge_registered = false;
++}
++
+ static int anx7625_link_bridge(struct drm_dp_aux *aux)
+ {
+ 	struct anx7625_data *platform = container_of(aux, struct anx7625_data, aux);
+ 	struct device *dev = aux->dev;
+ 	int ret;
+ 
++	if (platform->bridge_registered) {
++		dev_err(dev, "DP AUX endpoint relink is not reliable!\n");
++		return 0;
++	}
++
+ 	ret = anx7625_parse_dt_panel(dev, &platform->pdata);
+ 	if (ret) {
+ 		DRM_DEV_ERROR(dev, "fail to parse DT for panel : %d\n", ret);
+@@ -2778,6 +2794,7 @@ static int anx7625_link_bridge(struct drm_dp_aux *aux)
+ 	}
+ 
+ 	platform->bridge.of_node = dev->of_node;
++	platform->bridge.ops = 0;
+ 	if (!anx7625_of_panel_on_aux_bus(dev))
+ 		platform->bridge.ops |= DRM_BRIDGE_OP_EDID;
+ 	if (!platform->pdata.panel_bridge || !anx7625_of_panel_on_aux_bus(dev))
+@@ -2788,11 +2805,12 @@ static int anx7625_link_bridge(struct drm_dp_aux *aux)
+ 	platform->bridge.support_hdcp = true;
+ 
+ 	drm_bridge_add(&platform->bridge);
++	platform->bridge_registered = true;
+ 
+ 	if (!platform->pdata.is_dpi) {
+ 		ret = anx7625_attach_dsi(platform);
+ 		if (ret)
+-			drm_bridge_remove(&platform->bridge);
++			anx7625_unlink_bridge(platform);
+ 	}
+ 
+ 	return ret;
+@@ -2822,6 +2840,10 @@ static int anx7625_i2c_probe(struct i2c_client *client)
+ 	platform->dev = &client->dev;
+ 	i2c_set_clientdata(client, platform);
+ 
++	ret = devm_add_action_or_reset(dev, anx7625_unlink_bridge, platform);
++	if (ret)
++		return ret;
++
+ 	pdata->supplies[0].supply = "vdd10";
+ 	pdata->supplies[1].supply = "vdd18";
+ 	pdata->supplies[2].supply = "vdd33";
+@@ -2975,7 +2997,7 @@ static void anx7625_i2c_remove(struct i2c_client *client)
+ 
+ 	anx7625_typec_unregister(platform);
+ 
+-	drm_bridge_remove(&platform->bridge);
++	anx7625_unlink_bridge(platform);
+ 
+ 	if (platform->pdata.intp_irq)
+ 		destroy_workqueue(platform->workqueue);
+diff --git a/drivers/gpu/drm/bridge/analogix/anx7625.h b/drivers/gpu/drm/bridge/analogix/anx7625.h
+index 957d234ec07c..f2f2f882e1dc 100644
+--- a/drivers/gpu/drm/bridge/analogix/anx7625.h
++++ b/drivers/gpu/drm/bridge/analogix/anx7625.h
+@@ -504,6 +504,7 @@ struct anx7625_data {
+ 	struct display_timing dt;
+ 	u8 display_timing_valid;
+ 	struct drm_bridge bridge;
++	bool bridge_registered;
+ 	u8 bridge_attached;
+ 	struct drm_connector *connector;
+ 	struct mipi_dsi_device *dsi;
+
+-- 
+2.56.1
 
