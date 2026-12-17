@@ -1,98 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797513952;
-	b=CEEkKh7fJ66hNO+YE2/pincRbYBjKAw/f3VpXD6kjTLO40LP6J2V7o7/hjNFphh7Dqgi
-	 xElzlzjb+ZyON51/kJp+a9neGfbQGeqgrVGY6svJsTxIknJ1sSAyqHvUljdz/PyeRAnln
-	 VdYVaXa3oH6atMElDnMFDkUXuD0Ewl+P44UUN/vIMdOGXug3G651U+qOOWq2d4AmT8uqI
-	 Qanj9x0q4AQs1Rhpfr3Fpfa9GvYitDy8TorCcqY0QkQa5p1azUrDqwAdUKrnaTbHBWG5H
-	 ViMyBz7KHv6nXxLgOKrg4+F3cJmNqz6QXTlOPuYQu2kZQEON2Meyw4356gjEtAHoFPg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797513952;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=02N706TOIkzInbAPjqQNI7r/3yMk2cw2N36VOkm2wck=;
-	b=sd0swu8pzAtEQDk0vYWBMDFGhnDaX6Cb5jEIyDGvnuiPRX4DJuf2MjjYRj8LrmW6wZfd
-	 /A6AnoibUvs+42SzewFVHjW5WBuXmrSh7B/ERVdw1L85bOObfpyKIGBAgQhTc+Cc79ADi
-	 v4zLlXrkSab0salz9aNzsKpHO+wquvVUg8LCbtZZMt4COICncjj7uUX12XVaFNZ+xdKZX
-	 R4UZyh2/dJsnQMFw9ygPbprd0FJDJsDt3vaB4Gz7N8zMkeVERIVOnB01E+p0BtW3gT73R
-	 F6OOY2wduJvf3zIo6J3h6IrEkeqQRFlcn/Yi5jXW1JiT9iiD8kPxpHrB5CG1pEzyFNg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amarulasolutions.com;
-	spf=pass smtp.mailfrom=amarulasolutions.com;
-	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=RrjFAPXZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
-Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.55
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797513965;
+	b=sWuww4I6BpWOiMEFJjidxCXal1PBBpojVy5wPdm32TmB03IC8F4yQuAKfZlfjQ077tS4
+	 4Co0BrybRVashktbNNQVaQPE4RZERE5iZWnXzhpttpgPg21wFxrR0MNWmlZlHzQ4UtvgJ
+	 d4thvA5gGmuVx3lqDjfnDjxubAPcaliDGt9X5z1YiQd83lDT3TRPzF/77DbT9CaxtDtvH
+	 80p5LeNwpkNPYQBTfKtBlOWFF1Ns5pVKEwtqh2ZzpjmJVb64nBkAJ7h38Qy81Ez5Rkzvt
+	 E5onx4Byd6W4sBoPFMXdsnzdSkB0On48vvu32RxpjJoloScpVNkLhxF98SJ1ao4y19A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797513965;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=DcU7E8VBZ+yZE+c/dAcJHf4lHzamNyqSmm8yQ5hwIEo=;
+	b=ZGWO44lBmwAnXtwbCipt2obpPlywEfvrp3mOtoBmxAjlwcXos66ZO3jrHN0GXdLQ6+Ty
+	 /ds4RXGf/sBGIfC8RR3UQdGm5bcZEczwMaLa8810N1Ipy9UfoWlEfZy6qD4h2JsPayBWx
+	 L3KfadufkkvimgZ+YIezh/ce5FNUUzdesLgJyHVdl0Y1f86pnnNvBQNbU7cbytLKHNFK7
+	 IEGTb3Yimq4qwoH6siYGbzpyzHWn8U3Hz7mlcgTnlpU8b9RCDE/CFOG+gERTxCaIxDe4k
+	 gvjf3KmCTEYPgTFI3vnOZdEkOD2wiKBsouFsLIBHIU3CKIPrkoBntZ7yDH302u7yYTQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=Bc9ilhG2;
+	arc=none smtp.remote-ip=92.121.32.55
+Received: from inva130.nxp.com (inva130.nxp.com [92.121.32.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F8B3606A323
-	for <imx@lists.linux.dev>; Thu, 17 Dec 2026 13:25:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F8B3606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4E5B606A323
+	for <imx@lists.linux.dev>; Thu, 17 Dec 2026 13:26:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4E5B606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=RrjFAPXZ
-Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-680bbcc9b6dso558602d50.2
-        for <imx@lists.linux.dev>; Thu, 17 Dec 2026 05:25:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797513950; cv=none;
-        d=google.com; s=arc-20260327;
-        b=snsjm1JMVTC3Dqu1TS3MJUCjlsRihKmA8nCVf+NRCESYLbzSGO2hwr4YoIJ97tQy9S
-         TknlAFrweCrnDFQpvY6+t0/8E9pHPrhbGCPL/sXVD4pgoAiYYFpgwuV5ngW8smVlKQBv
-         D+7GdlMWGgN7Ea5Z2mHB537niD6GKqeIYmAgIiornuLOjY9dkK+zLfUoOTSUkN/ctcV0
-         YlpyL2bBse7xXSVqA2dzDO80RqR0offzQuczA05FOi76Ltv+sr6UXhNt4uGZHAGLmFii
-         lMGQKM30KXNd2uAXv6BG5loCLeqMlWPXN4E5iqMhKaGMDnbwmq1hcPi5WWZ4gUxdSTE5
-         wVqg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=02N706TOIkzInbAPjqQNI7r/3yMk2cw2N36VOkm2wck=;
-        fh=8VO27kIf/fHgA2EIcaRWZZziG4fkzU3B8LlrBZ5gKWE=;
-        b=cscMN7hMtqneI3Cozz0kPVjv3zK/wtN2/JtlHBTsirk5VrS5QSt2M3RgOdv2VmFQ37
-         G3rweYWE3fKJMBRfemzKr65fy3f8051h1XavNMvmXmKqYudHSKziHdWN7EGneSqVBmqO
-         uBLe/+0loM52U3ZjJC3En2CHt4dSavQ1f5z5p3cx/nW6OqlcGoYSPyIt7xMTCD/ui2j9
-         F3sIKC54pS+t0fEeygt6r3AYEsSU6AAUTND/KCaSmOIxS3kAUhWWgVNUYcnwlJHN+seG
-         5IwvSwNh6x+eJyDD18MWgmfgsiPk78R+GYzF3//rzWF2Afg7gbpZheABdUWW/DFQsoOJ
-         W+vg==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amarulasolutions.com; s=google; t=1797513950; x=1798118750; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=02N706TOIkzInbAPjqQNI7r/3yMk2cw2N36VOkm2wck=;
-        b=RrjFAPXZlIyQsaLe2C87WTjSjIfVM+6fohF3FqRBO0VxNuDiA8CVOnMqivDmHKf0T0
-         2XNH7pTpUstKhzHky8exji+osUuGkqAqqidp2IAvmOMGpktJtNYJAYeKz9CqRBhoTHDp
-         hqaG3huhvbeHjWBbQ+yGuYmWrwVzmlo75bVrU=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797513950; x=1798118750;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=02N706TOIkzInbAPjqQNI7r/3yMk2cw2N36VOkm2wck=;
-        b=kfOe7NVf3CAWTZstUIDfanRnALD07XCxRxExWhmSLKsUtHEbD8I14SZavoN7FRQgBz
-         Z2KhJ1YRhSEDqbnr8m3eQ17bGrIMVH4AEcqaeOALQfibczsywtiprrv42/EvIlPA4DRv
-         bMJro+1wLAe6EGYcASZvMYUW1zXj9oKzZoLpEUi38zzVkKlh8i62t/5UveFMNtvnXrYj
-         k12gIwCVY+4HyxjVn5edPpiCf3CK8DcbpgZ6/WXWT82jK7FoAnHpqrg+g4hICT33kF17
-         uEKQthiPOOxiHjJqv0lJ4Oe3/HuAWhuO40gk6KlJ4TFBEzMXKntKmOnpBF7w3A/nD3em
-         yxuw==
-X-Forwarded-Encrypted: i=1; AL+hErErld9WmU6K3jPrylPg5VGpk0LW2x4qApvgwKqLgAfw4IXclUEZzEolOiQ5jXuzgTQ+wus=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFBbQb3zKLU5InI1aPM3zCysOzO9bmZHCYbWFnRGiezeLol2DRU
-	R1Ra3wEYUCxznCQhgyNfmLRLzMDNv77TBvW1zcrHNjNH6iK7gCTn+PUjIfpCQ8/nc9EJeQyCuxZ
-	Qa4J1oibxmOniXT+/LtfEMtPTpNYL7qAv9VBhJgCpLQ==
-X-Gm-Gg: AZFdTZcUWwQjcC5U5eYCcD71J1BIm9iYoEY5dKZHxsVyycGf4BpA1V3YeM6Qfg32pdE
-	Yse7yjUXH6q3bBf1cIeeByB/zurOL/sDdfXkEV/hJ5WavrxzcbEosuQkY4nf2Edi9MaJVEpQXFE
-	VcXEDGQUj+OJVCfXHh7JqxT5Hrg9+GB9iRDI0xBCD4soadW5MjrlLXeBQFpOjSjsZPEK+hBGMGb
-	xyAjpSsVtafkSMAlIZnNS3PI/Y5BDFdsXykFkhaFR746raiuIKzBuoiIybNdfetrFycSRJNwP6a
-	sX7/3M2LKwWK3g+9LbacYFayGjyg6+8fMxUHDRjFAdxrj7ApOVIwGt+Qe2bZXA2Nxx5HfaQyblz
-	XTWbxwQ9LY7Zet6DgRhxTjOzFsCjctf8Vgj/HOetblYWIho8Ewmq/nq/BtXTbwHBt9H84Sk4c3p
-	lCmczyG/IQ+TtP
-X-Received: by 2002:a05:690e:4510:10b0:680:95b3:5fe5 with SMTP id
- 956f58d0204a3-680bd5abe83mr477860d50.30.1797513950152; Thu, 17 Dec 2026
- 05:25:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=Bc9ilhG2
+Received: from localhost (localhost [127.0.0.1])
+	by inva130.nxp.com (Postfix) with ESMTP id 49AAE6000F1F;
+	Thu, 17 Dec 2026 14:26:03 +0100 (CET)
+X-Virus-Scanned: amavis at nxp.com
+Received: from inva130.nxp.com ([127.0.0.1])
+ by localhost (inva130.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id V7yonvI-r8AE; Thu, 17 Dec 2026 14:26:02 +0100 (CET)
+Received: from inva024.eu-rdc02.nxp.com (inva024.eu-rdc02.nxp.com [134.27.226.22])
+	by inva130.nxp.com (Postfix) with ESMTP id 032896000F1B;
+	Thu, 17 Dec 2026 14:26:02 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 inva130.nxp.com 032896000F1B
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
+	s=nselector2; t=1797513962;
+	bh=DcU7E8VBZ+yZE+c/dAcJHf4lHzamNyqSmm8yQ5hwIEo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=Bc9ilhG2h79Mh3GbFQH2z3Vc0FvIlFxF+etcaX3Hi9RZ1Yhd1vp/ZVPTBmqahFkRc
+	 PhguONtELhlfyB6MWreY5NUVParJ3h509XfHo80qKtdVy4V0X61yoCLv/4cBYm73fq
+	 7fRrt5p8Nxd8JWFjFvmleOvvQednh4zweemCMY6lpZWyFVF78pkKYUUcckXXWIyiL0
+	 c5fwxsBz9d7ZQfWj+QCS/1sIamhrlBEuAMW7lvkZo48qyQ8Obo8jazpOEo3JdXlVvx
+	 eDsCGVOFqvLui0BWF+L3X95xwHgY6RV8ujcTB4Dh6K5+poEZuSB0gum9TSFoUHRyEN
+	 KgtLXRalhxH0w==
+Received: from lsv15141.swis.ro-buh01.nxp.com (lsv15141.swis.ro-buh01.nxp.com [10.162.246.138])
+	by inva024.eu-rdc02.nxp.com (Postfix) with ESMTP id C54BB20316;
+	Thu, 17 Dec 2026 14:26:00 +0100 (CET)
+From: Claudiu Manoil <claudiu.manoil@nxp.com>
+To: linux-pci@vger.kernel.org,
+	netdev@vger.kernel.org
+Cc: bhelgaas@google.com,
+	vladimir.oltean@nxp.com,
+	wei.fang@nxp.com,
+	xiaoning.wang@nxp.com,
+	imx@lists.linux.dev,
+	s32@nxp.com,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>
+Subject: [PATCH net-next v2 2/2] net: enetc: Reset ENETC v4 VFs through the PCI core at probe
+Date: Thu, 17 Dec 2026 15:25:58 +0200
+Message-Id: <20261217132558.2526772-3-claudiu.manoil@nxp.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261217132558.2526772-1-claudiu.manoil@nxp.com>
+References: <20261217132558.2526772-1-claudiu.manoil@nxp.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -102,107 +87,58 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211143522.1625424-1-dario.binacchi@amarulasolutions.com>
- <20261211143522.1625424-3-dario.binacchi@amarulasolutions.com> <179732852525.298758.15646485013440395581.b4-reply@b4>
-In-Reply-To: <179732852525.298758.15646485013440395581.b4-reply@b4>
-From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-Date: Thu, 17 Dec 2026 14:25:38 +0100
-X-Gm-Features: Aa3M54rRRQBsd2ADBOgTEsUOprZIFJ0zFDHXNXT0RCmxvVqYjmvBsa6wRJhN8FU
-Message-ID: <CABGWkvpkJf58W5N1kEYr-yNKBRoPbi5JidjSr=YrRL=AYSLg7g@mail.gmail.com>
-Subject: Re: [RFC PATCH v3 2/6] drm/mxsfb: Use the bridge connector
-To: Luca Ceresoli <luca.ceresoli@bootlin.com>
-Cc: Maxime Ripard <mripard@kernel.org>, linux-amarula@amarulasolutions.com, 
-	michael@amarulasolutions.com, 
-	=?UTF-8?Q?M=C3=A0xim_Pedraza_Padilla?= <maximpedraza@gmail.com>, 
-	simon.holesch@bshg.com, David Airlie <airlied@gmail.com>, 
-	Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Marek Vasut <marex@denx.de>, 
-	Pengutronix Kernel Team <kernel@pengutronix.de>, Sascha Hauer <s.hauer@pengutronix.de>, 
-	Simona Vetter <simona@ffwll.ch>, Stefan Agner <stefan@agner.ch>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org, imx@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Luca,
+enetc_pci_probe() issues a function level reset with pcie_flr() before
+enabling the device. pcie_flr() bypasses the device specific reset
+methods, so the work around for erratum ERR053454 is not applied: on
+ENETC v4 devices with a hardware coherent interconnect, a VSI FLR loads
+SIBCAR and SICCAR with the register map reset values instead of the
+IERB values, and the VF does not work.
 
-On Tue, Dec 15, 2026 at 10:55=E2=80=AFAM Luca Ceresoli
-<luca.ceresoli@bootlin.com> wrote:
->
-> Hi Dario,
->
-> On 2026-12-11 15:35 +0100, Dario Binacchi wrote:
-> > The state readout of a connector is implemented by the bridge
-> > connector helper.
->
-> Even if you didn't need SRO, this patch would definitely be worthwhile! :=
-)
->
-> > Use it, as the LCDIF driver already does, in place
-> > of the connector each bridge creates on its own.
-> >
-> > Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-> >
-> > ---
-> > The bridges used with this driver have not been checked one by one
-> > for DRM_BRIDGE_ATTACH_NO_CONNECTOR support.
->
-> Thanks for clarifying that. I'll be glad to add by R-by when that is done=
-.
+Reset ENETC v4 VFs with pci_reset_function_locked() instead, so that the
+PCI core uses the reset quirk for these devices, which saves SIBCAR and
+SICCAR before the FLR and restores them afterwards. The device lock is
+already held during probe, as required by this helper, and the helper
+also saves and restores the PCI state around the reset.
 
-Done. As far as I can tell from reading the code, all bridges
-connected to this driver
-in the in-tree DTs handle the flag. I only tested the BSH board
-(samsung-dsim and a panel).
+Fail the probe if the reset fails, so that a VF is never used with the
+wrong cache attributes. All other ENETC devices keep using pcie_flr().
 
-I built the in-tree dtbs of the SoCs using this driver, overlays
-included, and followed the graph
-from the LCDIF. Here are the results.
+Depends on "PCI: Add reset quirk for NXP ENETC v4 VFs (erratum
+ERR053454)".
 
-Forward the flags to the next bridge:
-  - lontium-lt9211
-  - lontium-lt9611
-  - lvds-codec
-  - nwl-dsi
-  - samsung-dsim
-  - tc358762
-  - ti-sn65dsi83
+Fixes: 24579bb24660 ("net: enetc: Enable probing of version 4.4 devices")
+Signed-off-by: Claudiu Manoil <claudiu.manoil@nxp.com>
+---
+ drivers/net/ethernet/freescale/enetc/enetc.c | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-Don't create the connector when the flag is set:
-  - adv7511
-  - lontium-lt8912b
-  - simple-bridge
-  - tda998x
-  - ti-sn65dsi86
-  - drm_panel.c (all the panels)
+diff --git a/drivers/net/ethernet/freescale/enetc/enetc.c b/drivers/net/ethernet/freescale/enetc/enetc.c
+index d72e7dcbe606..a8a946254857 100644
+--- a/drivers/net/ethernet/freescale/enetc/enetc.c
++++ b/drivers/net/ethernet/freescale/enetc/enetc.c
+@@ -3784,7 +3784,19 @@ int enetc_pci_probe(struct pci_dev *pdev, const char *name, int sizeof_priv)
+ 	size_t alloc_size;
+ 	int err, len;
+ 
+-	pcie_flr(pdev);
++	if (pdev->revision == ENETC_REV4 &&
++	    pdev->device == NXP_ENETC_VF_DEV_ID) {
++		/* Reset through the PCI core, so that the device specific
++		 * reset method applies the ERR053454 workaround.
++		 */
++		err = pci_reset_function_locked(pdev);
++		if (err)
++			return dev_err_probe(&pdev->dev, err,
++					     "VF reset failed\n");
++	} else {
++		pcie_flr(pdev);
++	}
++
+ 	err = pci_enable_device_mem(pdev);
+ 	if (err)
+ 		return dev_err_probe(&pdev->dev, err, "device enable failed\n");
+-- 
+2.34.1
 
-Requires the flag:
-  display-connector
-
-This shows the relevant lines:
-
-  git grep -nE -A1 'drm_bridge_attach\(enc|& DRM_BRIDGE_ATTACH_NO_CONN' \
-      -- drivers/gpu/drm/bridge drivers/gpu/drm/drm_panel.c
-
-I will update the note in v4.
-
-Thanks and regards,
-Dario
->
-> Thanks for converting yet another driver to the drm_bridge_connector!
->
-> Luca
->
-
-
---=20
-Dario Binacchi
-Senior Embedded Software Engineer
-M. +39 328 0625246
-dario.binacchi@amarulasolutions.com
-=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=
-=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95
-Amarula Solutions SRL
- Via Felice Cavallotti 25D, 41012 Carpi, MO, IT
-info@amarulasolutions.com
-www.amarulasolutions.com
