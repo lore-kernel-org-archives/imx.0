@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797512560;
-	b=CS1n1jvL7UOcwSokgKZuMV6sgXXrKxOfePn7cLlVA16AstW6MC5jAz+0lltTyhkzm6UD
-	 Z4e5bY6F52UQ60J712px54/AJsj9POqSzESTrzsmeZNOOuyi6RQb6ZaLot2JJ0YZckEnM
-	 cSjYah5NORw5QJuksirB2aVxiiqEtYWl49HSYE2BAxyOHx4hXJ0EeZN2Y9GRyGjqaMCzj
-	 ewAPHdM4dkhFpCrJiBaXaUBZiTXua0Fz9ylcj4ZJmYSHzuEqoKDf7OUA9u0gsDDDpnUCO
-	 nhLiYsv+FpIZHATitPHRSz6FNvTSFRrOjkH6G6LJAfkRX2VXIIt+LJx2+ZK2dzUQ4dg==
+	t=1797512571;
+	b=hHRd90/iUEGig+7Uu9qjgBPLAe6ngcpd8ZZZDDMCUexitLEaEi4jrMSnGmow2QsrZBwl
+	 tsK4wypOaMceGtjg8z8fl22n/GClZnOSgyYftsWRFUoHkQqjyg3caXnhOb2otZjD5gXCZ
+	 fTomc4dwTnWi7/qlXgctOj4SF7D3T9oq/OSWNXxRYws4oHaSttadwvR35kiZGKytacNnj
+	 ehM3mA9L418W8gnJIIu6FK9apv5Mzjxc7f/wKUA//FYnKTvWbqTDv6V5eijHPP/SRXqWq
+	 /P7P0fwm1v5mxKeZK7iuwyGoclHaT/LHjNfneyuljrsLj6bKEa8M30AOmiOL0xgOz0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797512560;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512571;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=7gzVsGBS50gjqZvww5hYtQqOYrUjeFjm4TMfn7/LD+E=;
-	b=qgXx7/Re9GzqreQwX+MXCYzcZ/Wbr3YVupX7nUfEk9tA9S7WTv9k4x9UY0taIyWc8BaV
-	 Lhdw7ED0QYX0i6U0JjBW4FBZeueyqmwe4CZp2EStye5JOPv16bU5n5mAIhot7bS4VquxE
-	 IyHcozG6hOcsKS9mAxUmwuAf8swc/IF126pMsWQosaFim4R+zZamAu+gKVZaXQuiYQqwD
-	 jngeBZJIw5pZEBgN82Tm5jb/uRiWFRivbqxgq+Mmzhol8TtCWuunHzaTHPZrYWM1rPaEF
-	 aTrlT+s3ah3wFmH64hH8PPDYF7VmS8LHE8IMBRl97A39bMxQ56P8/JWspd4KF1teAHg==
+	bh=D2Iaj+0FzOE9s/IVl8jZTlmXydm2nrukU9OBVHnbH0k=;
+	b=mE0WoeW14kZ9pNLSg7/oaOH01rF60JGOeppUzRB2Okq+Qf4CqcqWwnP4LJOUvwlLnlQJ
+	 QjVTAav6/GneCCvEds0vrNMDgZJ7ajETMHBFoHnVmAK6R77G9lOfjptxZcz+ny0wVKu8S
+	 /bgOH7YLF6qvo63mg1s08Z7Qon2NljkD0VorCcb16bl1N4c9Wp0z8nmyPfWy5oteuatIg
+	 EXQ7P+UkEWkhUZoe8Ub7m3rtouOU0Sc1+lTpQIvL1Wd/d0dOUg9PqcVOmkGTiPOJhytSD
+	 qmndvlFbJrkQvKdrBR4/2u+0gcQPddmFiT73G2wsgR8bdE9Gd76d2phDJNq/e6yQDfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="efzw8lI/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W1xuMoGX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64880606A31D;
-	Thu, 17 Dec 2026 13:02:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E12A606A31D;
+	Thu, 17 Dec 2026 13:02:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=efzw8lI/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A68D31F00936;
-	Thu, 17 Dec 2026 13:02:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W1xuMoGX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 628691F01564;
+	Thu, 17 Dec 2026 13:02:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797512559;
-	bh=7gzVsGBS50gjqZvww5hYtQqOYrUjeFjm4TMfn7/LD+E=;
+	s=k20260515; t=1797512570;
+	bh=D2Iaj+0FzOE9s/IVl8jZTlmXydm2nrukU9OBVHnbH0k=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=efzw8lI/VtePacMw9c1QspcjyuW5CxWXAB8dlYS2vQRnSMFTKC+RSPubmuZnV4PlH
-	 /J6v0/ZuUKFC6oSZIJd0eEKAZEhkBiFO5WL8bUWJhtk7jZTDE9UjBXFOdJriWMCNDA
-	 SC5s7FqCprZRAlNByG7qhzOA7i3FfhHIoVQTE4musdRklpV8+T2ziEi7WX0dyRbl0D
-	 2LzzPhfPqhjSm7OQ0rgcX8/uOtKFkY8UXsrENnlJ9auT9RcLTrDStbxjZPrg2WlIOv
-	 h7xgBZVdL0e6kMLaBuCQ5ngkXmzX1QoPZdOUjkLfk8RrDdsbGeb+mBNCeoB0eu3FmP
-	 edQo1IpzsrQNQ==
-Message-ID: <sashiko-outbox-275285@kernel.org>
+	b=W1xuMoGXmsaB79jZMVCJkhkGZwjyhzOhqkOBqLsz2OmX3uNaR3unFbal/zWmeQtYD
+	 E/B5jSaw/JLh+/mV3dVCpLaPlncYxSQECfbe2IumYl2OmU1p4uOGLXSKU7VFQrCmr4
+	 VErS25KZZ6tQUaw3W+VrjctnXVhN86eLgpTkcMtpa8uZNfQ5a6FvOghCClLWNEqZhS
+	 x8Q3m/S5imV20M9Y514SIsb1iT5TmqxRmyLTqFyEGuI2KIrlYwVw2DAG6hvBR3zcT3
+	 W3aTMtW+PiVZBunXjS+F8uMphAUhitGjj8Mr1Hsu1hxobWgsSTdQMwYP2stAwSi/VS
+	 Es3sdpomtrcrw==
+Message-ID: <sashiko-outbox-275287@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 11/19] ARM: dts: imx6ul: Add LVDS support to
+Subject: Re: [PATCH v7 10/19] ARM: dts: imx6ulz: Add DART-6UL on
  VAR-6ULCustomBoard
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Stefano Radaelli" <stefano.radaelli21@gmail.com>, devicetree@vger.kernel.org, imx@lists.linux.dev
 Cc: robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <90c7d94f8a1f4e476caf3ae1d571c66ce004bd08.1797508448.git.stefano.r@variscite.com>
+In-Reply-To: <004b0068cb49db65d344597d34c78e63822c2892.1797508448.git.stefano.r@variscite.com>
 References: <cover.1797508448.git.stefano.r@variscite.com>
- <90c7d94f8a1f4e476caf3ae1d571c66ce004bd08.1797508448.git.stefano.r@variscite.com>
+ <004b0068cb49db65d344597d34c78e63822c2892.1797508448.git.stefano.r@variscite.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
@@ -61,70 +61,54 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 13:02:39 +0000
+Date: Thu, 17 Dec 2026 13:02:50 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] ARM: dts: imx6ul: split lvds_panel definition and redundant
-  status in dtsi
+- [Low] ARM: dts: imx6ulz: redundant lcdif disabled override in
+  customboard dtsi
 --
 
-commit 0f74c9a3ba6634a5d8a2f2d3b8ef4101a07e7916
+commit b0e3f67838fddf0afdeb7ce628518a1ac80f0b13
 Author: Stefano Radaelli <stefano.r@variscite.com>
 
-ARM: dts: imx6ul: Add LVDS support to VAR-6ULCustomBoard
+ARM: dts: imx6ulz: Add DART-6UL on VAR-6ULCustomBoard
 
-This commit moves the lvds_panel node from the Concerto carrier dtsi into
-imx6ul-var-som-lvds-panel.dtsi so both carriers can share it, and adds LVDS
-panel support with PWM1 backlight wiring for DART-6UL on VAR-6ULCustomBoard.
+This commit adds device tree support for the i.MX6ULZ-based Variscite
+DART-6UL on the VAR-6ULCustomBoard with eMMC and microSD by reusing the
+i.MX6ULL carrier files and disabling peripherals absent from the i.MX6ULZ.
 
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-lvds-panel.dtsi b/a=
-rch/arm/boot/dts/nxp/imx/imx6ul-var-som-lvds-panel.dtsi
-> index 996b37d35d6e0..f2ce219d9f3f9 100644
-> --- a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-lvds-panel.dtsi
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-lvds-panel.dtsi
-
-[ ... ]
-
-> @@ -41,6 +42,29 @@ lvds_enc_out: endpoint {
->  			};
->  		};
->  	};
+> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-6ulcustomboard.dt=
+si b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-6ulcustomboard.dtsi
+> new file mode 100644
+> index 0000000000000..c2b27175e32a1
+> --- /dev/null
+> +++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-6ulcustomboard.dtsi
+> @@ -0,0 +1,18 @@
+> +// SPDX-License-Identifier: GPL-2.0+
+> +/*
+> + * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
+> + */
 > +
-> +	lvds_panel: lvds-panel {
-> +		compatible =3D "sgd,gktw70sdae4se", "panel-lvds";
-> +		data-mapping =3D "jeida-18";
-> +		width-mm =3D <153>;
-> +		height-mm =3D <86>;
+> +#include "imx6ull-var-dart-6ulcustomboard.dtsi"
 > +
-> +		panel-timing {
-> +			clock-frequency =3D <35000000>;
-> +			hactive =3D <800>;
-> +			vactive =3D <480>;
-> +			hback-porch =3D <40>;
-> +			hfront-porch =3D <40>;
-> +			vback-porch =3D <29>;
-> +			vfront-porch =3D <13>;
-> +			hsync-len =3D <48>;
-> +			vsync-len =3D <3>;
-> +			hsync-active =3D <0>;
-> +			vsync-active =3D <0>;
-> +			de-active =3D <1>;
-> +			pixelclk-active =3D <0>;
-> +		};
-> +	};
->  };
+> +&can1 {
+> +	status =3D "disabled";
+> +};
+> +
+> +&fec2 {
+> +	status =3D "disabled";
+> +};
+> +
+> +&lcdif {
+> +	status =3D "disabled";
+> +};
 
 [Severity: Low]
-Can the port subnode from the &lvds_panel block later in this file be folded
-directly into lvds_panel here, and that &lvds_panel block removed?
-
-Previously lvds_panel was defined in imx6ul-var-som-concerto-common.dtsi,
-which is why this file reopened it with &lvds_panel.  Now that both live in
-imx6ul-var-som-lvds-panel.dtsi, the split node is unnecessary, and the
-status =3D "okay" in &lvds_panel is redundant since lvds_panel is never
-disabled.
+Is this &lcdif override redundant?  lcdif@21c8000 is already disabled in
+imx6ul.dtsi, and unlike can1 and fec2, none of the included DART-6UL or
+VAR-6ULCustomBoard dtsi files enable it.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797508448.gi=
-t.stefano.r@variscite.com?part=3D11
+t.stefano.r@variscite.com?part=3D10
