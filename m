@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797513212;
-	b=Pt8t+q9pDoHHDOdCysV8A7uPV5K8irkR9o6XRlXlg+kGt/CZlWCZ9NYNArsn3rxHuL81
-	 DFylalGaen/aGhpl1u1Z3ghKRTk6dqsMXIYl3phkyOgPWsqxAU9cABjNkEZfz7bvC05Cb
-	 HDseOvFFogh2luoUBQANHKGDEEui/hARWIvjG1O4Gm/DWATQ/6pFrLS4MQH2MsCwLtPN1
-	 TP8g7ncnjUGIAEzMnKmFU7skWhiGvvlQ8nb8LNLoRF+QiZlFRxHtuTuvcLkkpKxSkvcgK
-	 EgwFGKa94N5snztXZblTzLjbVnnN/H0PBmwAGBWnGrtTUB9vAATG4o8N2WXk2Ew7fDg==
+	t=1797513461;
+	b=n8Rb3XRflOwdI6WhdXSsUiP2zw+Gb+CKbgcgdWWt+vM7dSStoPF29kvr8N2ggFITOCI2
+	 5nTRsylRTdIbPA4h79cs4I8ALtLVUD2vu7QUn6/LiXrRfKb6EPi89n5A6cYn1eXkXp0Aw
+	 gdxixbGQ6fL3q0LfHgWrVr8ASilcYKB5yo+qOzSjwaHpwsjd33iwWDMz+PSbTNiCsqlaC
+	 ECIb8+f4o7Wi5ytdrBdmpLdg5bWPEVPF6j8w/gMPJ6vn4i00bcRBf7aqRpezchqLTw+al
+	 m8otMGeMBAkd/FjvU8wZzKQmTgQlmaBI80s9PO0x6AS/aV04qDrlM8zqcus6XExbWVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797513212;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797513461;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=5CoQdzWN8tGjX/3AmVRtmpYbHU0RWPVSnrr+JwVlsT4=;
-	b=omHPOLVwACUsKcOv+uqbgwV2Nn5B1JPnxdjJhd3fIipXryV9WI5AOxotS/hvNQDcmCLy
-	 YmZJ+fFn0YSQyIKnnmZrdj5J4q0z7Z/Qo8FawiEW2A4FOPay7QC9SFsOmcTNOUu+c86ol
-	 y0M5BgdZdZd6LEaq8pS+eHOrLvLWP2279i0dpGRlnzBdRer4kc23eaK0ZtrPfo5G9Nnov
-	 YcZPerYxRCYBmd/it+v8/V/hdXFRaf5zflDPJZa52tgCKIbVKJyaaZizg3Gtq3mNmEP/f
-	 Ssv0r3ivdx1JBr6ritQ3WUxXiZaokvPRr1Oag8krFeXhRzQlqE4EPXC4l4bpiaPckqQ==
+	bh=Ye1sOh06GiSGY+RHED8laK8HKTaePO/yy9uXjorMY7M=;
+	b=kzCPWAp54enj2KvUUYiUcpB8bP+PtFMLvA21MY2vNofIocTeRLesAg094d+UEj+jC548
+	 o0hJaAo89240aKMp3+IPimU8hgUA47YtYWsNhoHNeWjqlTHLeQe2Zfp6YtEou0AlGT8LK
+	 dZXAC8IEgwaeH02MnwKMwExCmNotDdgtaQTbzMenff3/+vAkIWtIUHUBWuE7fUOSw3IrU
+	 fKMhlolnzkKiV/TmH1EG8HBC8qVd7HXg1ARRAEl0W+Xw4ruyrq1tKrY0vwQXqhhOsjbGU
+	 DuTxX+em+YQcUvt/4p01Ke+1Ivhm4x3+3vJ6ftHZOd/lWQldTHbIYE+fbbNtJCXuTBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hMxB2p8T;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TguiYjHN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53821606A323;
-	Thu, 17 Dec 2026 13:13:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C89FA606A323;
+	Thu, 17 Dec 2026 13:17:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hMxB2p8T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C85A51F01564;
-	Thu, 17 Dec 2026 13:13:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TguiYjHN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1813A1F00936;
+	Thu, 17 Dec 2026 13:17:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797513212;
-	bh=5CoQdzWN8tGjX/3AmVRtmpYbHU0RWPVSnrr+JwVlsT4=;
+	s=k20260515; t=1797513461;
+	bh=Ye1sOh06GiSGY+RHED8laK8HKTaePO/yy9uXjorMY7M=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hMxB2p8TfBDT7UmTegmKpuC/5qQm4Tc0GsyZtTfJu2ED52dGAVq6JhiuJORvJTq1d
-	 SFKLI55/Sn9TwGQgKFIjL/LE1CJyv4zfMM+cKxMXfYHpp2qyoFyc4jaZE8b4FrA6Ot
-	 OyZj0SLORx8vjWD/TF7f6qLp6VV8AM2FIapK8AEPt+95L1hFnxoAZEO/k6OF8twHR1
-	 KOfkm0iyiBXiPRzWcn/ZClPLSZ2TNvrNL1g+m/Gvd83mK1FT2innnG9o/rYLsNzRhO
-	 pY0RmfB4hFh25pccNTgGBUyN+8mkw58/kuXq7wvChmj+oeV4QmFtb3Z33ON90LuPYk
-	 sziBA+vGkOofw==
-Message-ID: <sashiko-outbox-275309@kernel.org>
+	b=TguiYjHNLJrkJSQSW8hkFVfIaJMRwdbqVVqQPGRdwkEKywwyaTddZvLzYyfU/yq7f
+	 16N7ZJDA+PrLyOl2efayJBnGq2QhRWDxCEePoHlcZA6T7rzzR5QHMlHIhzPaNntJCt
+	 R96qrqJp1WwxakpEd5I7KxhWam1su18+fQKjny3apgsHl44zR/PcKWlxOpFrMlrRJx
+	 DGXSo+6J3b99wcXxNzcl298ytfY3h1D38Aeorma6nmAq6nEw7380h/HhfHtDQMX52C
+	 xfgMWFP9jprFHoJGTZmPwg/Yqk+/jBVfRyRLK+1El1SEBA8jXLUndidMOMG7vgcj+b
+	 WcvAtdpuVzKjg==
+Message-ID: <sashiko-outbox-275321@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 19/19] ARM: dts: imx6ulz: Add Variscite i.MX6ULZ
- board variants
+Subject: Re: [PATCH v7 17/19] ARM: dts: imx6ul: Add Variscite i.MX6UL board
+ variants
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Stefano Radaelli" <stefano.radaelli21@gmail.com>, devicetree@vger.kernel.org, imx@lists.linux.dev
 Cc: robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <32d03a1bdd8319dea58e4badcd29d9a24ec9ca1e.1797508448.git.stefano.r@variscite.com>
+In-Reply-To: <b3047975e34ffe663d43093c0e7d3372b6af5fc8.1797508448.git.stefano.r@variscite.com>
 References: <cover.1797508448.git.stefano.r@variscite.com>
- <32d03a1bdd8319dea58e4badcd29d9a24ec9ca1e.1797508448.git.stefano.r@variscite.com>
+ <b3047975e34ffe663d43093c0e7d3372b6af5fc8.1797508448.git.stefano.r@variscite.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
@@ -61,87 +61,122 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 13:13:31 +0000
+Date: Thu, 17 Dec 2026 13:17:40 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] ARM: dts: imx6ulz: Symphony boards have no enabled RTC
-- [Low] ARM: dts: imx6ulz: unused pinctrl_enet2_gpio and redundant
-  disabled overrides
+- [High] ARM: dts: imx6ul: inverted TPM reset-gpios polarity on Symphony
+  board
+- [Medium] ARM: dts: imx6ul: DAPM routing cycle between MICIN and Mic
+  Bias on WM8731
+- [Low] ARM: dts: imx6ul: NAND CE0_B pad conflicts with reg_gpio_dvfs
+  GPIO4_IO13
 --
 
-commit 601a2c354bdb021da1a8e9fcd88d9cbd1d67a05c
+commit d1ccb41459c582ff74134292f4115aad94ba1572
 Author: Stefano Radaelli <stefano.r@variscite.com>
 
-ARM: dts: imx6ulz: Add Variscite i.MX6ULZ board variants
+ARM: dts: imx6ul: Add Variscite i.MX6UL board variants
 
-This commit adds device tree files and Makefile targets for the Variscite
-VAR-SOM-6UL with i.MX6ULZ on Concerto and Symphony boards, along with the
-remaining DART-6UL configurations on VAR-6ULCustomBoard.
-
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-concerto-board.dts=
-i b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-concerto-board.dtsi
-> new file mode 100644
-> index 0000000000000..5a11e43027a4e
-> --- /dev/null
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-concerto-board.dtsi
-> @@ -0,0 +1,38 @@
+This commit adds Variscite VAR-SOM-6UL Symphony carrier board support and t=
+he
+remaining Concerto and VAR-6ULCustomBoard i.MX6UL configurations, along with
+shared DTSI files for GPMI NAND, IW61x WiFi/BT, and the WM8731 audio codec.
 
 [ ... ]
 
-> +&fec2 {
-> +	status =3D "disabled";
-> +};
-> +
-> +&lcdif {
-> +	status =3D "disabled";
-> +};
-> +
-> +&iomuxc_snvs {
-> +	pinctrl_enet2_gpio: enet2-gpiogrp {
+> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-nand.dtsi b/arc=
+h/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-nand.dtsi
+> new file mode 100644
+> index 0000000000000..cc11408dbd308
+> --- /dev/null
+> +++ b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-nand.dtsi
+> @@ -0,0 +1,67 @@
+
+[ ... ]
+
+> +&iomuxc {
+> +	pinctrl_gpmi_nand_1: gpmi-nand-1-grp {
 > +		fsl,pins =3D <
-> +			MX6ULL_PAD_SNVS_TAMPER5__GPIO5_IO05	0x1b0b0
-> +		>;
-> +	};
+> +			MX6UL_PAD_NAND_CLE__RAWNAND_CLE		0xb0b1
+> +			MX6UL_PAD_NAND_ALE__RAWNAND_ALE		0xb0b1
+> +			MX6UL_PAD_NAND_WP_B__RAWNAND_WP_B	0xb0b1
+> +			MX6UL_PAD_NAND_READY_B__RAWNAND_READY_B	0xb000
+> +			MX6UL_PAD_NAND_CE0_B__RAWNAND_CE0_B	0xb0b1
 
 [Severity: Low]
-Is pinctrl_enet2_gpio referenced anywhere on i.MX6ULZ Concerto?  Because
-i.MX6ULZ has no Ethernet MACs, imx6ul-var-som-enet2.dtsi is never included,
-leaving this pin group unused in the compiled DTBs.
+Does muxing MX6UL_PAD_NAND_CE0_B to RAWNAND_CE0_B conflict with reg_gpio_dv=
+fs
+from imx6ul-var-som-common.dtsi and imx6ul-imx6ull-var-dart.dtsi?
 
-Also, the status =3D "disabled" overrides for fec2 and lcdif here, fec2 and
-lcdif in imx6ulz-var-som-symphony-board.dtsi, and fec1 in
-imx6ulz-var-som.dtsi are redundant, since imx6ul.dtsi already leaves them
-disabled and none of the included files enable them before those points.
+MX6UL_PAD_NAND_CE0_B is the same physical pad as GPIO4_IO13, which
+reg_gpio_dvfs claims at boot in gpio_regulator_probe(), registering a
+non-functional gpio_dvfs regulator on the NAND chip-select pin.  Should
+reg_gpio_dvfs be disabled in this file?
 
 [ ... ]
 
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-symphony-board.dts=
-i b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-symphony-board.dtsi
+> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-wm8731.dtsi b/a=
+rch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-wm8731.dtsi
 > new file mode 100644
-> index 0000000000000..b20a67dcea7ae
+> index 0000000000000..ed9af0a39714c
 > --- /dev/null
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-symphony-board.dtsi
-> @@ -0,0 +1,30 @@
-> +// SPDX-License-Identifier: GPL-2.0+
-> +/*
-> + * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
-> + */
-> +
-> +#include "imx6ul-imx6ull-var-som-symphony-board.dtsi"
+> +++ b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-wm8731.dtsi
+> @@ -0,0 +1,50 @@
+
+[ ... ]
+
+> +		simple-audio-card,routing =3D
+> +			"Headphone Jack", "RHPOUT",
+> +			"Headphone Jack", "LHPOUT",
+> +			"LLINEIN", "Line Jack",
+> +			"RLINEIN", "Line Jack",
+> +			"MICIN", "Mic Bias",
+> +			"Mic Bias", "Mic Jack";
 
 [Severity: Medium]
-Does this leave the i.MX6ULZ Symphony boards without any enabled RTC?
+Does routing "MICIN", "Mic Bias" create a DAPM cycle with the wm8731 codec
+driver?
 
-imx6ul-imx6ull-var-som-symphony-board.dtsi disables snvs_rtc because the
-Symphony carrier provides an external DS1337 RTC on i2c3, but imx6ulz.dtsi
-deletes i2c3.  As a result, all i.MX6ULZ VAR-SOM-6UL Symphony DTBs boot
-with neither the external DS1337 nor the on-SoC snvs_rtc enabled.
+sound/soc/codecs/wm8731.c:wm8731_intercon already defines the reverse
+internal route:
 
-Should snvs_rtc be re-enabled here, or should disabling snvs_rtc move to
-the i.MX6UL and i.MX6ULL Symphony files that actually enable rtc@68 on
-i2c3?
+	{"Mic Bias", NULL, "MICIN"},
+
+With both edges present, dapm_is_connected_ep() hits the active cycle in bo=
+th
+directions and keeps Mic Bias permanently powered on even when no microphone
+stream is active or Mic Jack is disconnected.  Routing "MICIN", "Mic Jack"
+directly avoids the cycle.
+
+[ ... ]
+
+> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-symphony-board.dtsi=
+ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-symphony-board.dtsi
+> new file mode 100644
+> index 0000000000000..04868ef8a4259
+> --- /dev/null
+> +++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-symphony-board.dtsi
+> @@ -0,0 +1,96 @@
+
+[ ... ]
+
+> +	/* TPM */
+> +	st33ktpm2xi2c: tpm@2e {
+> +		compatible =3D "st,st33ktpm2xi2c", "tcg,tpm-tis-i2c";
+> +		reg =3D <0x2e>;
+> +		reset-gpios =3D <&pcal6408 4 GPIO_ACTIVE_HIGH>;
+> +	};
+
+[Severity: High]
+Should reset-gpios for st33ktpm2xi2c be GPIO_ACTIVE_LOW instead of
+GPIO_ACTIVE_HIGH?
+
+During tpm_tis_i2c_probe(), reset_control_deassert() drives logical 0, which
+with GPIO_ACTIVE_HIGH pulls PCAL6408 pin 4 physically low and holds the TPM
+in reset, breaking I2C communication.  Other Symphony DTS files such as
+imx8mp-var-som-symphony.dts specify GPIO_ACTIVE_LOW here.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797508448.gi=
-t.stefano.r@variscite.com?part=3D19
+t.stefano.r@variscite.com?part=3D17
