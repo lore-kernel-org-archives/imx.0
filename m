@@ -1,59 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797514319;
-	b=4HAcfv4qz97+rfg65dNQc2kNPb/v3S6kLw0d/nJS2CgTyD61/OgSUNHNcRowrPE2Ysug
-	 ufxlx5azv5z+BK4WqA6yH2lXsFuHeL4lf9rcuBBziBd7rg9YLHuRF7v7sSKfbbvuSRMNn
-	 VYRbcDF7tc6qEkui9aBIYY+6Ij/ZYYZWZk/10H56uI6Wb7GqsLdKw9/ZMuWF+tujvf9YN
-	 NxTH1XM3c50NNvoglIRHx7qEuzHQDyZ5M+qNQlT24JjHiNOkS8Pc35jwx9urriP6Xa2zI
-	 mjDM6FLh+4duT4o8+BxtR78Dta7mtMI8yu2C62QQwZ8XhBgvw+LvzNgveWjNJnNN6ZQ==
+	t=1797514333;
+	b=tCgOy3tumGQ+VmWISTek7TRgZKbNcHRylj3Ee1NlA3jAXcoggm7iE8wKWPhs/VmuSWZS
+	 UU4iNNlScqpYaitWnQ1zJsH/t0sS96SynCrFY93EijjHXQIF+gGv0gyWK5R63hMK/BF8A
+	 XY9MEGKOV6PctHHrDwD+0e/q1evOcBBy+H2ygn7JcTQWJdMPGyHbrxVzp691Fp0iqTsLs
+	 AM1gAHlG0pkC0whSQJkA7dyJst++APsPn5rruH67/K+4ferFpVryekcaB3Yk9t3yqJwzU
+	 ElJkKoZXZ1vMZ+V9Bz2fTEVWmWMkGflTjM8MVaFWpJyIhH48jlRaoGANWwxELdLvJtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797514319;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	b=bdpy3h6GQR0/Dq2TgtzyzuMjC7JPn5BixO6aF+a7Bm7/r9bU3qHAUdsbnFOAZsr0VLMB
-	 TRDXZzBZYE+y5KKHdBuIk5c7pioUcoSHvKBcxedKmWBxlNuGkjKkbQcsCLq4ZNYBn5CZY
-	 6kyTsEgiAK1zRqtrm1Es2x2gmeErxDon+v97HaV0YoWpOAv7grdDUH9fHlWvW6HqL0bWe
-	 u9f2raTr5o5OTe7SsaV2zdnNHMfIJoVIyl5hMyXWC5TFXv5yNwqoR4KXCcBIfH33Zr5P6
-	 utw0BxIn6Z+oZDqduaSrDnTjsOPS58ZLubmkK7OD4BLsz9tZ0wabD3yy5Sl5qeSDuvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514333;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=g8fJg8nM5xl2wuR0BfsfkU3jeX3o+kuHPxxIrPdXCas=;
+	b=T2EIDiJbG0N6g9J+jyUlASmvWvT2jkAqGdCXqN+A9KlGkPnlTkE5pdyxM/Jjyu6ccY4n
+	 MC35PYRzW5idM+yqpEiS8uThW0QtywiwFBUBxXzKU3CyEVkZCTIUbBuNTo4oI6C8NlfTA
+	 mySOzNdxg8xLeMKpZsKUFwf0m1VqpLWIqMSkqifZXZRYLc9bRa2naK0uCMoHrQb8hWyEi
+	 05YpTVyeKdga3wbWfIZsultxzP4J448wHUih+qMpsXb51TEt92wDz3378PEUvwR/+YvH1
+	 LZFpu15+/Ns9ptiKBH8Gcy5l/yXsmZiGtqnyTGrPRJBO0FS7SGBHzQAzawDFbFUFXOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZdYtAce;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Y31QzxPa;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="U8L/6YH4";
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D9D9606A31D;
-	Thu, 17 Dec 2026 13:31:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D7BC606A329;
+	Thu, 17 Dec 2026 13:32:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D7BC606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZdYtAce
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66D2E1F00936;
-	Thu, 17 Dec 2026 13:31:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797514318;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nZdYtAce5UrUXB9SmQ/iboWoT+k+xYm9MbudyqIOhKfmkaFxSi6S7Y8BhUQBIRMsE
-	 FNGCPqJRg/BVp2y+5+SNnrTUW+3diLky+YjraREJdzKY5G31ET3IuA6WlY1/EhIXRT
-	 BIbUzeHtlh3xarcV+6r2Nq49LiYM/2n43Q+YoOy51DoFcZ6uyeXFWvpm6flGydrg0r
-	 SPy4hyZ5cwmoqMcIHY+cTGbzLRvkkHBxAHvrvZdX0NWEpwBIL3Y8YcW/krEKMVfHom
-	 RuaJeCP4Yh70dLYjI/F9gjYlL7ih61SOZ4l6ROpAB4UN5UWxVuNgb5tSzArhkf/qBi
-	 +BX+oJva16TaQ==
-From: netdev-bot+sinfo@kernel.org
-To: Claudiu Manoil <claudiu.manoil@nxp.com>
-Cc: linux-pci@vger.kernel.org, netdev@vger.kernel.org, bhelgaas@google.com,
- vladimir.oltean@nxp.com, wei.fang@nxp.com, xiaoning.wang@nxp.com,
- imx@lists.linux.dev, s32@nxp.com
-Subject: 
- Re: [PATCH net-next v2 0/2] Fix ENETC v4 VF reset for erratum ERR053454
-Date: Thu, 17 Dec 2026 13:31:57 +0000
-Message-ID: <179751431798.3303.13841250211591063902@kernel.org>
-In-Reply-To: <20261217132558.2526772-1-claudiu.manoil@nxp.com>
-References: <20261217132558.2526772-1-claudiu.manoil@nxp.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Y31QzxPa;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=U8L/6YH4
+Date: Thu, 17 Dec 2026 14:32:09 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797514331;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=g8fJg8nM5xl2wuR0BfsfkU3jeX3o+kuHPxxIrPdXCas=;
+	b=Y31QzxPaAxk9VZ0vw/+UrPKLuf4EB5mYCtUyK4AqVMDmTq5H1+kXMKgXcKzpZWyRjmTvuv
+	huhhsrZxiV9hCZ4OWdKNJwGzP6ePox0m0pBaeJL7Bsr6Wir90+e4UeMgIFi5u2qat6rsfh
+	H6d2LeQAT4Ty6/bxKB1QkifFYImzK9ETgqxuA+KMQw8N6UlZhlcKPzHvNjJhNwT+hmB79a
+	Eqh2cm3XG78XQKWELwoTBBLX5D1ZN70OPGwDWVjSjKq3WyF1QT0MZ5A6scT1qs29e8geBg
+	OMUoePSVVH5JNIbSBOhxgk7PfuOSZhgOUUrZYX1kwK+Nz1KwJWmYkCxBE2NcEg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797514331;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=g8fJg8nM5xl2wuR0BfsfkU3jeX3o+kuHPxxIrPdXCas=;
+	b=U8L/6YH4gd9Xqv8pK/6QeVBtxWtA0wSHP1nFgY/U7db2O8HzuBmg16Ynp1Yj+oCfXDc2Gs
+	axA4U/+y81xNLfBw==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	linux-rt-devel@lists.linux.dev, Yauhen Kharuzhy <jekhor@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-rtc@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH] rtc: mxc: fix recursive locking of irq_lock in the alarm
+ interrupt
+Message-ID: <20261217133209.3GRZ7Rdr@linutronix.de>
+References: <20261217130431.2742015-1-sashal@kernel.org>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -63,22 +80,20 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261217130431.2742015-1-sashal@kernel.org>
 
-Hi!
+On 2026-12-17 08:04:31 [-0500], Sasha Levin wrote:
+> 
+> Found with slockdep.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Just to be clear: this is not a new tool, this is just a typo, right?
+(coming from the typo king).
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+> Fixes: c92182ee0b5a ("drivers/rtc/rtc-mxc.c: make alarm work")
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Sebastian
