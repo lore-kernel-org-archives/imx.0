@@ -1,62 +1,93 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530750;
-	b=Vkp5FrMy+NqJYjvVmis3v1K7WPBkHdFpf3TONHvgQjFPSa/E8sQYJE0ErG0cJNspeyFM
-	 NwRxHVzi8oTfTTtS7uq4kBJEKSx7rlMNp8vydJJpWgxg2OGkK55ujKKik2qHbCItAds6N
-	 5LFL3l4hGNyzMly+VUtdglrDFx0UKnyE7UcKBeChGwU9gNTY6hOv6fVfbVfzHpRPL2276
-	 J5LFnd6OSWBskR7XboCf+tPJ6k3kerCkdrb0kLf2ILd2zbdfOvXl0gbehJRWoHcINNerm
-	 1bkNFxJbKNQ/OUVAyMqplrOqALMO2p4+IVZ6dHxl9euRd6FVSMjoPK+nSIL+R9ADtUA==
+	t=1797531774;
+	b=tqC14Q9TI0suQ3/+iHKHDvA0hB8bGi0KJ/VSN9O4e206urkefzSjQ2wpnK6fe49gGVC+
+	 BIE9W/82H3EfHA+W01ksCQNg9iQQrAO6/b9ukygaJezUJF1tDtBFIU0QSXyQeEqzQ7oRQ
+	 4sA+PjH3CrqVTvFM+lkUZZEk4rZoy69nVYtCV9AGg7o11rBX1JBOzqaSplcaXlC88grNm
+	 y3FhXQOT2uXQybhQ9E9ektsy2Oze0OZuYLhPvalxw0SmoBdI+XLvgLLGI1pZf1AP7oPeQ
+	 v0LT17bvoovlLEhwvmxgqhB/lCMJDem9s9TGOjlcAmj0378NlTRSHQ3IsrS6/+lFpsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530750;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=M+bxKH7e1vs2bMb2CYpKnTXVeCCzWfiVgobmPmhtJ2k=;
-	b=39RrgybWseh+aDPBB/wUwNtCVhpsk0wvgRZsDSDe2aoGTILWUzY3g6tIxWJNTU3tDI2G
-	 r/igrpyhMgy2w2RTRyYFMdcVmtXNZaWiEiHZtnSAaxE1mNHtbApSy7U9bKc1Hik0Ebscv
-	 usnSsGuT4EKfcbdwsF7nPE+LuctfhCqYLql6UP3MLNAmtqrrCNQhZIWO08DUp8kAniOtc
-	 utkfMsVXPT3B1Na4hx9RwA8gi5V3mu7S4zO0wnTL+Ze3ZdX9UsMiMmRFBjhiT49zo2oyL
-	 pQ0o794YtJxi3C6p+vdxCcngCA3UkjrYoaNTOVjLpSq1R6XUqKkv0xAusxm2SLJV3aQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797531774;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=mBn7Ym5D+QvhR6lrJHdO0NNrZSp39OyIlv9cj151lDs=;
+	b=fFismRHc7fTVEp22m4CJvqtfw7U2jVvwgnyUWlemuTr1s+m3qM6HnD/2izg2xbPdrU8z
+	 IL2RasHuVZ8Yik9OicIFKzi0uhg59Svtvg9QHuga6dk19/LKZsr6YoEgwDm2EpowSSW+M
+	 zf0Wb4q1JtqkgGN57G/kAIlLKL/Z9F6Ncwf2gHPSlECnCziU+4KjN3rgxypuLJ4WScG7O
+	 yqK8lW8024v53DBzxuUglWwlnjiN9cb7Vc8itaxZj7Ty1XL635BlCZGOv/iJSpNLLgecT
+	 txJTPHl96VtftfKVDPYowtEbWiXm0Fg3qX515M59eTG8xlrw40sxv4LFlOOr/vU8eEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FmwiwCNf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MU21k3Ir;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01568606A329;
-	Thu, 17 Dec 2026 18:05:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1087A606A31D;
+	Thu, 17 Dec 2026 18:22:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FmwiwCNf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5566B1F000DA;
-	Thu, 17 Dec 2026 18:05:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MU21k3Ir
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 759F51F000D9;
+	Thu, 17 Dec 2026 18:22:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797530749;
-	bh=M+bxKH7e1vs2bMb2CYpKnTXVeCCzWfiVgobmPmhtJ2k=;
+	s=k20260515; t=1797531773;
+	bh=mBn7Ym5D+QvhR6lrJHdO0NNrZSp39OyIlv9cj151lDs=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FmwiwCNfEfwnSVKbwTZVPZfLd9XwJxX7C+eCcok3GgnjN0PDiL2lCL7L1s4rILSwH
-	 BxUfmgX2snAfmVW9VqQSmtJBq5/Ev43aB4b44l5F7fjeyAjZe972yqY9j7h5aXiSKu
-	 VKigoPG4Z2KNc3ApqaYp9I8ts36HjGxCFhJeO5vi04KqRWgvqFJRvW0n767wr0M2oY
-	 kHRf4N5Z+riPuIFPstewXDpa7/2d+NqUUwoP5lcMFgQpITVw10cUURtNIvS0TMAfLB
-	 S//5vvwk89UifHeJ4lwJJWmGkIgzjXZigLLKEQIBROSww94697cp3EXGN+3f4Ae76V
-	 KMm3R4KJqtOeg==
-Date: Thu, 17 Dec 2026 13:05:47 -0500
-From: Sasha Levin <sashal@kernel.org>
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Clark Williams <clrkwllms@kernel.org>,
+	b=MU21k3Ir1aP7TnIphRPgXndtKSFhllVIhdMg31wZf+GLKatJFSEvVRB5IUYRuWM3O
+	 eHyJmA/rRsp3pdevyHpr6tWEnkTDrAC42RdpWeUS7m79XbtnYJN0vuaj6dz6EqmgI1
+	 nuNfRU5mxPxeSZ8YwUS6IUqPNOgb76Filu5qnIfwCaZr9Yv/6R58NeAO5cBw70fCbK
+	 gl6TXyF7iwLhRdaiNvDjd73G9ue5PyGOdjqfsEBqGQWQ8SQHePSABVERKad8DwQ+rm
+	 EwP+Ih5z50Y8ZAQqDUoamsbWsXRY0qdb99o/O4rvX3YYXpxVVA+nVMY7Il9V5Ibeiv
+	 o1q813b6lMF4A==
+Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
+	id 8283A38FC7EE; Thu, 17 Dec 2026 18:22:50 +0000 (GMT)
+Date: Thu, 17 Dec 2026 18:22:50 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Liang Yang <liang.yang@amlogic.com>, Feng Chen <feng.chen@amlogic.com>,
+	Xianwei Zhao <xianwei.zhao@amlogic.com>, Han Xu <han.xu@nxp.com>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	Valentina Fernandez <valentina.fernandezalanis@microchip.com>,
+	Daire McNamara <daire.mcnamara@microchip.com>,
+	Haibo Chen <haibo.chen@nxp.com>, Jyan Chou <jyanchou@realtek.com>,
+	Yu-Chun Lin <eleanor.lin@realtek.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Michael Walle <mwalle@kernel.org>,
+	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
 	Steven Rostedt <rostedt@goodmis.org>,
-	linux-rt-devel@lists.linux.dev, Yauhen Kharuzhy <jekhor@gmail.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	linux-rtc@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH] rtc: mxc: fix recursive locking of irq_lock in the alarm
- interrupt
-Message-ID: <ayQkezPInu-025wL@laps>
-References: <20261217130431.2742015-1-sashal@kernel.org>
- <20261217133209.3GRZ7Rdr@linutronix.de>
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Yogesh Gaur <yogeshgaur.83@gmail.com>,
+	Chris Packham <chris.packham@alliedtelesis.co.nz>,
+	Jonathan =?iso-8859-1?Q?Neusch=E4fer?= <j.neuschaefer@gmx.net>,
+	Michal Simek <michal.simek@amd.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Alvin Zhou <alvinzhou@mxic.com.tw>,
+	Cheng Ming Lin <chengminglin@mxic.com.tw>,
+	linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-amlogic@lists.infradead.org, imx@lists.linux.dev,
+	linux-riscv@lists.infradead.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org, linux-mtd@lists.infradead.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-mediatek@lists.infradead.org, openbmc@lists.ozlabs.org
+Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase using
+ cycles when relevant
+Message-ID: <2a1bbc4a-63f9-40cd-89dc-91ea4f07b25e@sirena.org.uk>
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
+ <d95e931f-0521-42db-85ac-a4d1fc4018fd@sirena.org.uk>
+ <878q1nddxf.fsf@bootlin.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -66,28 +97,41 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="khxZv6B6daAeNJ1a"
 Content-Disposition: inline
-In-Reply-To: <20261217133209.3GRZ7Rdr@linutronix.de>
+In-Reply-To: <878q1nddxf.fsf@bootlin.com>
+X-Cookie: Phasers locked on target, Captain.
 
-On Thu, Dec 17, 2026 at 02:32:09PM +0100, Sebastian Andrzej Siewior wrote:
->On 2026-12-17 08:04:31 [-0500], Sasha Levin wrote:
->>
->> Found with slockdep.
->
->Just to be clear: this is not a new tool, this is just a typo, right?
->(coming from the typo king).
 
-It is a new tool! :)
+--khxZv6B6daAeNJ1a
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-slockdep is a static checker version of lockdep that hooks into the kernel
-build (make C=2 CHECK=slx-check), uses Clang's AST and control flow graph to do
-something similar to what lockdep does.
+On Thu, Dec 17, 2026 at 06:17:48PM +0100, Miquel Raynal wrote:
 
-I'll push the source out probably after new year's when I had a chance to clean
-it up a bit, right now I'm just sending out fixes for the initial issues that
-it caught and I verified myself.
+> > Please do not stack serieses on top of of each other like this,
+> > especially not enormous ones like this.  It makes it far too difficult
+> > to track what is going on.
 
--- 
-Thanks,
-Sasha
+> These were marked RFC, I didn't thought you would try to apply them, I
+> instead wanted to show off what was going on since it is a pretty
+> impacting series.
+
+I track everything with b4 review which works with things in git, and
+frankly so many people are sending things in various states which can't
+be applied that I'm just getting incredibly frustrated with the whole
+idea anyway independently of any given series.
+
+--khxZv6B6daAeNJ1a
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCayQodgAKCRAv73Ows9A4
+iV1oAQDCroVCUwJ3KuGUNvco7OCrciWhZlmZ8nilmAa4+7pc8AEAuhlYoxwSrh4O
+TrZenGiKrHQ1pDxJf8BJNzNyOJ6UwA0=
+=PksW
+-----END PGP SIGNATURE-----
+
+--khxZv6B6daAeNJ1a--
