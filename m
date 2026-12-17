@@ -1,57 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797513461;
-	b=n8Rb3XRflOwdI6WhdXSsUiP2zw+Gb+CKbgcgdWWt+vM7dSStoPF29kvr8N2ggFITOCI2
-	 5nTRsylRTdIbPA4h79cs4I8ALtLVUD2vu7QUn6/LiXrRfKb6EPi89n5A6cYn1eXkXp0Aw
-	 gdxixbGQ6fL3q0LfHgWrVr8ASilcYKB5yo+qOzSjwaHpwsjd33iwWDMz+PSbTNiCsqlaC
-	 ECIb8+f4o7Wi5ytdrBdmpLdg5bWPEVPF6j8w/gMPJ6vn4i00bcRBf7aqRpezchqLTw+al
-	 m8otMGeMBAkd/FjvU8wZzKQmTgQlmaBI80s9PO0x6AS/aV04qDrlM8zqcus6XExbWVg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797513461;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Ye1sOh06GiSGY+RHED8laK8HKTaePO/yy9uXjorMY7M=;
-	b=kzCPWAp54enj2KvUUYiUcpB8bP+PtFMLvA21MY2vNofIocTeRLesAg094d+UEj+jC548
-	 o0hJaAo89240aKMp3+IPimU8hgUA47YtYWsNhoHNeWjqlTHLeQe2Zfp6YtEou0AlGT8LK
-	 dZXAC8IEgwaeH02MnwKMwExCmNotDdgtaQTbzMenff3/+vAkIWtIUHUBWuE7fUOSw3IrU
-	 fKMhlolnzkKiV/TmH1EG8HBC8qVd7HXg1ARRAEl0W+Xw4ruyrq1tKrY0vwQXqhhOsjbGU
-	 DuTxX+em+YQcUvt/4p01Ke+1Ivhm4x3+3vJ6ftHZOd/lWQldTHbIYE+fbbNtJCXuTBw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TguiYjHN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797513952;
+	b=CEEkKh7fJ66hNO+YE2/pincRbYBjKAw/f3VpXD6kjTLO40LP6J2V7o7/hjNFphh7Dqgi
+	 xElzlzjb+ZyON51/kJp+a9neGfbQGeqgrVGY6svJsTxIknJ1sSAyqHvUljdz/PyeRAnln
+	 VdYVaXa3oH6atMElDnMFDkUXuD0Ewl+P44UUN/vIMdOGXug3G651U+qOOWq2d4AmT8uqI
+	 Qanj9x0q4AQs1Rhpfr3Fpfa9GvYitDy8TorCcqY0QkQa5p1azUrDqwAdUKrnaTbHBWG5H
+	 ViMyBz7KHv6nXxLgOKrg4+F3cJmNqz6QXTlOPuYQu2kZQEON2Meyw4356gjEtAHoFPg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797513952;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=02N706TOIkzInbAPjqQNI7r/3yMk2cw2N36VOkm2wck=;
+	b=sd0swu8pzAtEQDk0vYWBMDFGhnDaX6Cb5jEIyDGvnuiPRX4DJuf2MjjYRj8LrmW6wZfd
+	 /A6AnoibUvs+42SzewFVHjW5WBuXmrSh7B/ERVdw1L85bOObfpyKIGBAgQhTc+Cc79ADi
+	 v4zLlXrkSab0salz9aNzsKpHO+wquvVUg8LCbtZZMt4COICncjj7uUX12XVaFNZ+xdKZX
+	 R4UZyh2/dJsnQMFw9ygPbprd0FJDJsDt3vaB4Gz7N8zMkeVERIVOnB01E+p0BtW3gT73R
+	 F6OOY2wduJvf3zIo6J3h6IrEkeqQRFlcn/Yi5jXW1JiT9iiD8kPxpHrB5CG1pEzyFNg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amarulasolutions.com;
+	spf=pass smtp.mailfrom=amarulasolutions.com;
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=RrjFAPXZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
+Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C89FA606A323;
-	Thu, 17 Dec 2026 13:17:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F8B3606A323
+	for <imx@lists.linux.dev>; Thu, 17 Dec 2026 13:25:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F8B3606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TguiYjHN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1813A1F00936;
-	Thu, 17 Dec 2026 13:17:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797513461;
-	bh=Ye1sOh06GiSGY+RHED8laK8HKTaePO/yy9uXjorMY7M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TguiYjHNLJrkJSQSW8hkFVfIaJMRwdbqVVqQPGRdwkEKywwyaTddZvLzYyfU/yq7f
-	 16N7ZJDA+PrLyOl2efayJBnGq2QhRWDxCEePoHlcZA6T7rzzR5QHMlHIhzPaNntJCt
-	 R96qrqJp1WwxakpEd5I7KxhWam1su18+fQKjny3apgsHl44zR/PcKWlxOpFrMlrRJx
-	 DGXSo+6J3b99wcXxNzcl298ytfY3h1D38Aeorma6nmAq6nEw7380h/HhfHtDQMX52C
-	 xfgMWFP9jprFHoJGTZmPwg/Yqk+/jBVfRyRLK+1El1SEBA8jXLUndidMOMG7vgcj+b
-	 WcvAtdpuVzKjg==
-Message-ID: <sashiko-outbox-275321@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 17/19] ARM: dts: imx6ul: Add Variscite i.MX6UL board
- variants
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Stefano Radaelli" <stefano.radaelli21@gmail.com>, devicetree@vger.kernel.org, imx@lists.linux.dev
-Cc: robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <b3047975e34ffe663d43093c0e7d3372b6af5fc8.1797508448.git.stefano.r@variscite.com>
-References: <cover.1797508448.git.stefano.r@variscite.com>
- <b3047975e34ffe663d43093c0e7d3372b6af5fc8.1797508448.git.stefano.r@variscite.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=RrjFAPXZ
+Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-680bbcc9b6dso558602d50.2
+        for <imx@lists.linux.dev>; Thu, 17 Dec 2026 05:25:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797513950; cv=none;
+        d=google.com; s=arc-20260327;
+        b=snsjm1JMVTC3Dqu1TS3MJUCjlsRihKmA8nCVf+NRCESYLbzSGO2hwr4YoIJ97tQy9S
+         TknlAFrweCrnDFQpvY6+t0/8E9pHPrhbGCPL/sXVD4pgoAiYYFpgwuV5ngW8smVlKQBv
+         D+7GdlMWGgN7Ea5Z2mHB537niD6GKqeIYmAgIiornuLOjY9dkK+zLfUoOTSUkN/ctcV0
+         YlpyL2bBse7xXSVqA2dzDO80RqR0offzQuczA05FOi76Ltv+sr6UXhNt4uGZHAGLmFii
+         lMGQKM30KXNd2uAXv6BG5loCLeqMlWPXN4E5iqMhKaGMDnbwmq1hcPi5WWZ4gUxdSTE5
+         wVqg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=02N706TOIkzInbAPjqQNI7r/3yMk2cw2N36VOkm2wck=;
+        fh=8VO27kIf/fHgA2EIcaRWZZziG4fkzU3B8LlrBZ5gKWE=;
+        b=cscMN7hMtqneI3Cozz0kPVjv3zK/wtN2/JtlHBTsirk5VrS5QSt2M3RgOdv2VmFQ37
+         G3rweYWE3fKJMBRfemzKr65fy3f8051h1XavNMvmXmKqYudHSKziHdWN7EGneSqVBmqO
+         uBLe/+0loM52U3ZjJC3En2CHt4dSavQ1f5z5p3cx/nW6OqlcGoYSPyIt7xMTCD/ui2j9
+         F3sIKC54pS+t0fEeygt6r3AYEsSU6AAUTND/KCaSmOIxS3kAUhWWgVNUYcnwlJHN+seG
+         5IwvSwNh6x+eJyDD18MWgmfgsiPk78R+GYzF3//rzWF2Afg7gbpZheABdUWW/DFQsoOJ
+         W+vg==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amarulasolutions.com; s=google; t=1797513950; x=1798118750; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=02N706TOIkzInbAPjqQNI7r/3yMk2cw2N36VOkm2wck=;
+        b=RrjFAPXZlIyQsaLe2C87WTjSjIfVM+6fohF3FqRBO0VxNuDiA8CVOnMqivDmHKf0T0
+         2XNH7pTpUstKhzHky8exji+osUuGkqAqqidp2IAvmOMGpktJtNYJAYeKz9CqRBhoTHDp
+         hqaG3huhvbeHjWBbQ+yGuYmWrwVzmlo75bVrU=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797513950; x=1798118750;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=02N706TOIkzInbAPjqQNI7r/3yMk2cw2N36VOkm2wck=;
+        b=kfOe7NVf3CAWTZstUIDfanRnALD07XCxRxExWhmSLKsUtHEbD8I14SZavoN7FRQgBz
+         Z2KhJ1YRhSEDqbnr8m3eQ17bGrIMVH4AEcqaeOALQfibczsywtiprrv42/EvIlPA4DRv
+         bMJro+1wLAe6EGYcASZvMYUW1zXj9oKzZoLpEUi38zzVkKlh8i62t/5UveFMNtvnXrYj
+         k12gIwCVY+4HyxjVn5edPpiCf3CK8DcbpgZ6/WXWT82jK7FoAnHpqrg+g4hICT33kF17
+         uEKQthiPOOxiHjJqv0lJ4Oe3/HuAWhuO40gk6KlJ4TFBEzMXKntKmOnpBF7w3A/nD3em
+         yxuw==
+X-Forwarded-Encrypted: i=1; AL+hErErld9WmU6K3jPrylPg5VGpk0LW2x4qApvgwKqLgAfw4IXclUEZzEolOiQ5jXuzgTQ+wus=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFBbQb3zKLU5InI1aPM3zCysOzO9bmZHCYbWFnRGiezeLol2DRU
+	R1Ra3wEYUCxznCQhgyNfmLRLzMDNv77TBvW1zcrHNjNH6iK7gCTn+PUjIfpCQ8/nc9EJeQyCuxZ
+	Qa4J1oibxmOniXT+/LtfEMtPTpNYL7qAv9VBhJgCpLQ==
+X-Gm-Gg: AZFdTZcUWwQjcC5U5eYCcD71J1BIm9iYoEY5dKZHxsVyycGf4BpA1V3YeM6Qfg32pdE
+	Yse7yjUXH6q3bBf1cIeeByB/zurOL/sDdfXkEV/hJ5WavrxzcbEosuQkY4nf2Edi9MaJVEpQXFE
+	VcXEDGQUj+OJVCfXHh7JqxT5Hrg9+GB9iRDI0xBCD4soadW5MjrlLXeBQFpOjSjsZPEK+hBGMGb
+	xyAjpSsVtafkSMAlIZnNS3PI/Y5BDFdsXykFkhaFR746raiuIKzBuoiIybNdfetrFycSRJNwP6a
+	sX7/3M2LKwWK3g+9LbacYFayGjyg6+8fMxUHDRjFAdxrj7ApOVIwGt+Qe2bZXA2Nxx5HfaQyblz
+	XTWbxwQ9LY7Zet6DgRhxTjOzFsCjctf8Vgj/HOetblYWIho8Ewmq/nq/BtXTbwHBt9H84Sk4c3p
+	lCmczyG/IQ+TtP
+X-Received: by 2002:a05:690e:4510:10b0:680:95b3:5fe5 with SMTP id
+ 956f58d0204a3-680bd5abe83mr477860d50.30.1797513950152; Thu, 17 Dec 2026
+ 05:25:50 -0800 (PST)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -61,122 +102,107 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 13:17:40 +0000
+References: <20261211143522.1625424-1-dario.binacchi@amarulasolutions.com>
+ <20261211143522.1625424-3-dario.binacchi@amarulasolutions.com> <179732852525.298758.15646485013440395581.b4-reply@b4>
+In-Reply-To: <179732852525.298758.15646485013440395581.b4-reply@b4>
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Date: Thu, 17 Dec 2026 14:25:38 +0100
+X-Gm-Features: Aa3M54rRRQBsd2ADBOgTEsUOprZIFJ0zFDHXNXT0RCmxvVqYjmvBsa6wRJhN8FU
+Message-ID: <CABGWkvpkJf58W5N1kEYr-yNKBRoPbi5JidjSr=YrRL=AYSLg7g@mail.gmail.com>
+Subject: Re: [RFC PATCH v3 2/6] drm/mxsfb: Use the bridge connector
+To: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Cc: Maxime Ripard <mripard@kernel.org>, linux-amarula@amarulasolutions.com, 
+	michael@amarulasolutions.com, 
+	=?UTF-8?Q?M=C3=A0xim_Pedraza_Padilla?= <maximpedraza@gmail.com>, 
+	simon.holesch@bshg.com, David Airlie <airlied@gmail.com>, 
+	Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Marek Vasut <marex@denx.de>, 
+	Pengutronix Kernel Team <kernel@pengutronix.de>, Sascha Hauer <s.hauer@pengutronix.de>, 
+	Simona Vetter <simona@ffwll.ch>, Stefan Agner <stefan@agner.ch>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org, imx@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] ARM: dts: imx6ul: inverted TPM reset-gpios polarity on Symphony
-  board
-- [Medium] ARM: dts: imx6ul: DAPM routing cycle between MICIN and Mic
-  Bias on WM8731
-- [Low] ARM: dts: imx6ul: NAND CE0_B pad conflicts with reg_gpio_dvfs
-  GPIO4_IO13
---
+Hi Luca,
 
-commit d1ccb41459c582ff74134292f4115aad94ba1572
-Author: Stefano Radaelli <stefano.r@variscite.com>
+On Tue, Dec 15, 2026 at 10:55=E2=80=AFAM Luca Ceresoli
+<luca.ceresoli@bootlin.com> wrote:
+>
+> Hi Dario,
+>
+> On 2026-12-11 15:35 +0100, Dario Binacchi wrote:
+> > The state readout of a connector is implemented by the bridge
+> > connector helper.
+>
+> Even if you didn't need SRO, this patch would definitely be worthwhile! :=
+)
+>
+> > Use it, as the LCDIF driver already does, in place
+> > of the connector each bridge creates on its own.
+> >
+> > Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+> >
+> > ---
+> > The bridges used with this driver have not been checked one by one
+> > for DRM_BRIDGE_ATTACH_NO_CONNECTOR support.
+>
+> Thanks for clarifying that. I'll be glad to add by R-by when that is done=
+.
 
-ARM: dts: imx6ul: Add Variscite i.MX6UL board variants
+Done. As far as I can tell from reading the code, all bridges
+connected to this driver
+in the in-tree DTs handle the flag. I only tested the BSH board
+(samsung-dsim and a panel).
 
-This commit adds Variscite VAR-SOM-6UL Symphony carrier board support and t=
-he
-remaining Concerto and VAR-6ULCustomBoard i.MX6UL configurations, along with
-shared DTSI files for GPMI NAND, IW61x WiFi/BT, and the WM8731 audio codec.
+I built the in-tree dtbs of the SoCs using this driver, overlays
+included, and followed the graph
+from the LCDIF. Here are the results.
 
-[ ... ]
+Forward the flags to the next bridge:
+  - lontium-lt9211
+  - lontium-lt9611
+  - lvds-codec
+  - nwl-dsi
+  - samsung-dsim
+  - tc358762
+  - ti-sn65dsi83
 
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-nand.dtsi b/arc=
-h/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-nand.dtsi
-> new file mode 100644
-> index 0000000000000..cc11408dbd308
-> --- /dev/null
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-nand.dtsi
-> @@ -0,0 +1,67 @@
+Don't create the connector when the flag is set:
+  - adv7511
+  - lontium-lt8912b
+  - simple-bridge
+  - tda998x
+  - ti-sn65dsi86
+  - drm_panel.c (all the panels)
 
-[ ... ]
+Requires the flag:
+  display-connector
 
-> +&iomuxc {
-> +	pinctrl_gpmi_nand_1: gpmi-nand-1-grp {
-> +		fsl,pins =3D <
-> +			MX6UL_PAD_NAND_CLE__RAWNAND_CLE		0xb0b1
-> +			MX6UL_PAD_NAND_ALE__RAWNAND_ALE		0xb0b1
-> +			MX6UL_PAD_NAND_WP_B__RAWNAND_WP_B	0xb0b1
-> +			MX6UL_PAD_NAND_READY_B__RAWNAND_READY_B	0xb000
-> +			MX6UL_PAD_NAND_CE0_B__RAWNAND_CE0_B	0xb0b1
+This shows the relevant lines:
 
-[Severity: Low]
-Does muxing MX6UL_PAD_NAND_CE0_B to RAWNAND_CE0_B conflict with reg_gpio_dv=
-fs
-from imx6ul-var-som-common.dtsi and imx6ul-imx6ull-var-dart.dtsi?
+  git grep -nE -A1 'drm_bridge_attach\(enc|& DRM_BRIDGE_ATTACH_NO_CONN' \
+      -- drivers/gpu/drm/bridge drivers/gpu/drm/drm_panel.c
 
-MX6UL_PAD_NAND_CE0_B is the same physical pad as GPIO4_IO13, which
-reg_gpio_dvfs claims at boot in gpio_regulator_probe(), registering a
-non-functional gpio_dvfs regulator on the NAND chip-select pin.  Should
-reg_gpio_dvfs be disabled in this file?
+I will update the note in v4.
 
-[ ... ]
+Thanks and regards,
+Dario
+>
+> Thanks for converting yet another driver to the drm_bridge_connector!
+>
+> Luca
+>
 
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-wm8731.dtsi b/a=
-rch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-wm8731.dtsi
-> new file mode 100644
-> index 0000000000000..ed9af0a39714c
-> --- /dev/null
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-wm8731.dtsi
-> @@ -0,0 +1,50 @@
-
-[ ... ]
-
-> +		simple-audio-card,routing =3D
-> +			"Headphone Jack", "RHPOUT",
-> +			"Headphone Jack", "LHPOUT",
-> +			"LLINEIN", "Line Jack",
-> +			"RLINEIN", "Line Jack",
-> +			"MICIN", "Mic Bias",
-> +			"Mic Bias", "Mic Jack";
-
-[Severity: Medium]
-Does routing "MICIN", "Mic Bias" create a DAPM cycle with the wm8731 codec
-driver?
-
-sound/soc/codecs/wm8731.c:wm8731_intercon already defines the reverse
-internal route:
-
-	{"Mic Bias", NULL, "MICIN"},
-
-With both edges present, dapm_is_connected_ep() hits the active cycle in bo=
-th
-directions and keeps Mic Bias permanently powered on even when no microphone
-stream is active or Mic Jack is disconnected.  Routing "MICIN", "Mic Jack"
-directly avoids the cycle.
-
-[ ... ]
-
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-symphony-board.dtsi=
- b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-symphony-board.dtsi
-> new file mode 100644
-> index 0000000000000..04868ef8a4259
-> --- /dev/null
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-symphony-board.dtsi
-> @@ -0,0 +1,96 @@
-
-[ ... ]
-
-> +	/* TPM */
-> +	st33ktpm2xi2c: tpm@2e {
-> +		compatible =3D "st,st33ktpm2xi2c", "tcg,tpm-tis-i2c";
-> +		reg =3D <0x2e>;
-> +		reset-gpios =3D <&pcal6408 4 GPIO_ACTIVE_HIGH>;
-> +	};
-
-[Severity: High]
-Should reset-gpios for st33ktpm2xi2c be GPIO_ACTIVE_LOW instead of
-GPIO_ACTIVE_HIGH?
-
-During tpm_tis_i2c_probe(), reset_control_deassert() drives logical 0, which
-with GPIO_ACTIVE_HIGH pulls PCAL6408 pin 4 physically low and holds the TPM
-in reset, breaking I2C communication.  Other Symphony DTS files such as
-imx8mp-var-som-symphony.dts specify GPIO_ACTIVE_LOW here.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797508448.gi=
-t.stefano.r@variscite.com?part=3D17
+Dario Binacchi
+Senior Embedded Software Engineer
+M. +39 328 0625246
+dario.binacchi@amarulasolutions.com
+=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=
+=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95
+Amarula Solutions SRL
+ Via Felice Cavallotti 25D, 41012 Carpi, MO, IT
+info@amarulasolutions.com
+www.amarulasolutions.com
