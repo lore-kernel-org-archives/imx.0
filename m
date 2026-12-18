@@ -1,45 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797585638;
-	b=SZ1hZ9NL/OXTlgnUx41NtaO/YgzhldE09IjEZmgoWihgrsEln2fQhroXZVrASwaKX/F4
-	 8k2f88kZMxn8rWpHCNjEB5k3gPi/5J23Yj95Kp6PDyOa/gf/A7CATvdxJFPeT6IY5Rsff
-	 6EKs2Zu536el4r7lmGrixKQizygu6Lmovju2TQILjB4bsY5cgazp8d8U9k386z/c0odZd
-	 nOO9Id3ghiKR+HFVrjLcm+Mn3bNeP0s3S2y+87ua8n0oYdzQMlrWGrAM19xBM3bu7akIs
-	 XXQ4f6+e+TDK7LUk1vee0YzTWdnGoOOviS6TIavgzybIH8o9E4tLqI88s9evbJcIegg==
+	t=1797585781;
+	b=nspA/vT1zLpBN6xJOlThpVjc0fyU8piVYGKagZwsbAioXLABjMwkRgC00On0F6b5eDxR
+	 clJpTqoTkXEfuh5LeID7iPsUHOqEl2vv8YBmVTYKuKdHeX1StC46XgaieZbD6PwLSY5Vi
+	 mBKR2ml9esmbCtuYcgj9x6uUHDql/PRL7phXl7gKzMuly/dMG62ToSPMZQHF0OzikW65P
+	 L7qHy1nZORbgpLd7nJaujGy+8VbUYSzLVrCfdaX1Aj9knbMCprLMJb8/FcEQDSt+mrYr7
+	 iKREKml2HCEN2TfJJk0K+k2ha/QRVzCXI1Sgt7tHZHQ6sQ9lVect8uapjAj3GCitYXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797585638;
-	h=Received:DKIM-Signature:Mime-Version:Content-Type:Date:Message-Id:
-	 Subject:Cc:From:To:Content-Transfer-Encoding:X-Mailer:References:
-	 In-Reply-To;
-	bh=J8UnPP3YjI78b2uxN/2WDu75KD8FmEiZwKu8eKW10KA=;
-	b=limdA9umm+EyIH7MP0NA9G5dmKCKy/i0Tm52sqwwL63LwqB2r+if8WdaJe7smJAdQWKT
-	 5hdw1YyAYrLFa4PGKpl8apG2jXugg9SEKUItBudzBziytq7fSzOjrPRg7Fj0qg/a0eJ2c
-	 0Aanhl/rRTGcRPB473mUABboopeN3bXTVNKxfEz9tGEUXOQHp6psZhsKea9fGTHC5q6eT
-	 TMJllY8KHnIULYOWpCDHtfcyUHF5ZbIvqM/Lw6WfUzo/zGPOXKbY2q2a/WYImc/TSuvBv
-	 IlYKjMFWlXNa4D/zB4EnVlXthDhLVxnWfGzCO8U6Pc0YwP5kZg1frCmSYeNNvDzdFpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797585781;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Lc4DnhrfgP+oQ2zwzi8YF2NYdxGmMWnc4xHXr1nO6YY=;
+	b=HibNfIRuMj+aLCwniDI3xLBfMHj0xK6q8wF5iZmsgtt4Omi4VAaXdCCT0FW4F9Re//0R
+	 Reu2v8tQ3sa7ckJgSRoANIlc+QrOgPOgMHTs4RA015CD4rjgbSNNA+LbrAGW9JqWDE3z+
+	 grs8eg3xPbZzbgHci2KSn95WLQpVfqNsQe9wYI7mfvjz6bFamybD6BjYdMMgv+M/+7stu
+	 A1aMYDDTPUrpp7WcWmm1Q8jPfHNsO6nxbOl/drBcrEBMhsvioa7wJQUPytu+eJ9bz3xqJ
+	 i/Q/a2OOAna4q6b7tVavQU8EyFOr2rxpgDFdEuOD/WRKqWWLaXmTNSBrv00hoPQVSxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cis/LtXg";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PJCU+lRy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3EA55606A32D;
-	Fri, 18 Dec 2026 09:20:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D734606A32D;
+	Fri, 18 Dec 2026 09:23:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cis/LtXg
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1F9451F000D9;
-	Fri, 18 Dec 2026 09:20:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PJCU+lRy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1F481F000D9;
+	Fri, 18 Dec 2026 09:23:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797585637;
-	bh=J8UnPP3YjI78b2uxN/2WDu75KD8FmEiZwKu8eKW10KA=;
-	h=Date:Subject:Cc:From:To:References:In-Reply-To;
-	b=cis/LtXgpzUT54t5poyft1mtLDkDFEOY+BInHEVwlt3P0S+RZSHubRTEEb/NPs54Q
-	 yBxZpOggvPTI6C60IPO2hTrX7z9e6s60QFgUHRO7PCYUeY2qTP9akh9RFa+LnkS9aN
-	 tL+Y1/dADOnajr0g9dWmWQXcayWVEDTlth8rTlCPXGYoiBIPWIl+IgMJ8MaophhSSa
-	 iyfDxuLZbyC27J+S0ZBrosgjJbT2TjNvKcFNLGteqzmEv4czdW28fEonapSiG0dZRC
-	 Jq1A3e4NTQAZgLR4qNj+b7dELkH1sTkaiHgzugvRpLYT3UGeD1YXfSiWMs435ZsiDR
-	 gvKgDV5D+5gEg==
+	s=k20260515; t=1797585781;
+	bh=Lc4DnhrfgP+oQ2zwzi8YF2NYdxGmMWnc4xHXr1nO6YY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=PJCU+lRyRd5oCgMpgaewfJ67REzxtznIQ5pi6XdrDrRmQDWQYFY/DpcRyjzm4i+md
+	 OwL7UIAyW0VFNXavr83u4+Hq7r65ELBm0z/kOugRTYuIOSNwCah4tI6Te9pZz/tR3P
+	 2vQO/C3KlWPY9utkoGQsoKxNkjlGIML0qGrVj3zaREXXZbTVzCqvAHNA3w9XacYDaP
+	 J8DkT9wE163+tqkiegtisvNTAX1TnBOlwHpUUQTrFvyLH/tfo/MjvaWRM3MmlCY01r
+	 O2qsz6ZO7PhCGCW5ypFscd4YwVrH14JRhJVM6xCtBZ7d8hpG1hPHm/Ny3d+pbBnbyC
+	 vO7Q5M2Z5GeVg==
+Message-ID: <sashiko-outbox-277156@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] arm64: dts: freescale: Add Ronetix
+ RNX-iMX93-SMARC
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ilko Iliev" <iliev@ronetix.at>
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261218090155.931001-3-iliev@ronetix.at>
+References: <20261218090155.931001-1-iliev@ronetix.at>
+ <20261218090155.931001-3-iliev@ronetix.at>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -48,82 +60,73 @@ List-Subscribe: <mailto:imx+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=7de829e1dd61b5c69c0037086787564d557fbc0d841a981df4fabbc171db;
- micalg=pgp-sha384; protocol="application/pgp-signature"
-Date: Fri, 18 Dec 2026 10:20:34 +0100
-Message-Id: <DNNQXC1E6BKJ.AR4MJBJ74KZX@kernel.org>
-Subject: Re: [PATCH RFC v2 04/35] spi: spi-mem: Sanitize mixed DTR modes
-Cc: "Mark Brown" <broonie@kernel.org>, "Liang Yang"
- <liang.yang@amlogic.com>, "Feng Chen" <feng.chen@amlogic.com>, "Xianwei
- Zhao" <xianwei.zhao@amlogic.com>, "Han Xu" <han.xu@nxp.com>, "Conor Dooley"
- <conor.dooley@microchip.com>, "Valentina Fernandez"
- <valentina.fernandezalanis@microchip.com>, "Daire McNamara"
- <daire.mcnamara@microchip.com>, "Haibo Chen" <haibo.chen@nxp.com>, "Jyan
- Chou" <jyanchou@realtek.com>, "Yu-Chun Lin" <eleanor.lin@realtek.com>,
- "Maxime Coquelin" <mcoquelin.stm32@gmail.com>, "Alexandre Torgue"
- <alexandre.torgue@foss.st.com>, "Pratyush Yadav" <pratyush@kernel.org>,
- "Takahiro Kuwano" <takahiro.kuwano@infineon.com>, "Richard Weinberger"
- <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>, "Tudor Ambarus"
- <tudor.ambarus@linaro.org>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
- Hiramatsu" <mhiramat@kernel.org>, "Mathieu Desnoyers"
- <mathieu.desnoyers@efficios.com>, "Nicolas Ferre"
- <nicolas.ferre@microchip.com>, "Alexandre Belloni"
- <alexandre.belloni@bootlin.com>, "Claudiu Beznea"
- <claudiu.beznea@tuxon.dev>, "Matthias Brugger" <matthias.bgg@gmail.com>,
- "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
- "Yogesh Gaur" <yogeshgaur.83@gmail.com>, "Chris Packham"
- <chris.packham@alliedtelesis.co.nz>, =?utf-8?q?Jonathan_Neusch=C3=A4fer?=
- <j.neuschaefer@gmx.net>, "Michal Simek" <michal.simek@amd.com>, "Thomas
- Petazzoni" <thomas.petazzoni@bootlin.com>, "Alvin Zhou"
- <alvinzhou@mxic.com.tw>, "Cheng Ming Lin" <chengminglin@mxic.com.tw>,
- <linux-spi@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-amlogic@lists.infradead.org>, <imx@lists.linux.dev>,
- <linux-riscv@lists.infradead.org>,
- <linux-stm32@st-md-mailman.stormreply.com>,
- <linux-arm-kernel@lists.infradead.org>, <linux-mtd@lists.infradead.org>,
- <linux-trace-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
- <openbmc@lists.ozlabs.org>
-From: "Michael Walle" <mwalle@kernel.org>
-To: "Miquel Raynal" <miquel.raynal@bootlin.com>, "Bough Chen"
- <haibo.chen@oss.nxp.com>
-Content-Transfer-Encoding: quoted-printable
-X-Mailer: aerc 0.20.0
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com> <20261127-macronix-upstreaming-spi-mem-cycles-v2-4-5c93f5e5d630@bootlin.com> <20261130103040.4yj5iue7j4hkmxnm@shlinux89> <875wxe37ue.fsf@bootlin.com>
-In-Reply-To: <875wxe37ue.fsf@bootlin.com>
+MIME-Version: 1.0
+Date: Fri, 18 Dec 2026 09:23:00 +0000
 
---7de829e1dd61b5c69c0037086787564d557fbc0d841a981df4fabbc171db
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] arm64: dts: imx93-rnx-smarc-carrier: usbotg1 omits
+  HNP/SRP/ADP disable props
+- [Low] arm64: dts: imx93-rnx-smarc-carrier: missing bootph-some-ram on
+  VMMC pinctrl
+--
 
-On Mon Nov 30, 2026 at 11:57 AM CET, Miquel Raynal wrote:
->
->>> +	/* xD-xS-xS is not allowed */
->>
->> better change the comment to xD-xS-xS-xS, add dummy inside.
->
-> I have mixed feelings about this, I think SPI NOR maintainers prefer the
-> more common triptych.
+commit 95c6d56268baf533cc1232b9f6bf181225c2b657
+Author: Ilko Iliev <iliev@ronetix.at>
 
-Yeah, esp. because the jedec standard also uses that format. That
-being said, I had to look twice if that is not a typo. Maybe replace
-the four-tuple with a "only dummy cycles in DTR aren't allowed"
-or similar. But as I said in my previous reply, this field should be
-ignored anyway - or be checked that it is always false.
+arm64: dts: freescale: Add Ronetix RNX-iMX93-SMARC
 
--michael
+This commit adds devicetree support for the Ronetix RNX-iMX93-SMARC SoM
+and the RNX-SMARC-CARRIER board, enabling the debug UART, eMMC, SD card,
+both Ethernet ports, USB, heartbeat LED, and RTC.
 
---7de829e1dd61b5c69c0037086787564d557fbc0d841a981df4fabbc171db
-Content-Type: application/pgp-signature; name="signature.asc"
+> diff --git a/arch/arm64/boot/dts/freescale/imx93-rnx-smarc-carrier.dts b/=
+arch/arm64/boot/dts/freescale/imx93-rnx-smarc-carrier.dts
+> new file mode 100644
+> index 0000000000000..2462871e4ca10
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/freescale/imx93-rnx-smarc-carrier.dts
+> @@ -0,0 +1,215 @@
 
------BEGIN PGP SIGNATURE-----
+[ ... ]
 
-iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCayT64hIcbXdhbGxlQGtl
-cm5lbC5vcmcACgkQEic87j4CH/iZiAF9Hh8VsesNqtT0s3/7RxbEN0x77/a9ZSH4
-hTqT2B8IfYjKTq0OmSzGoIsqLXKz+nqyAYCz4269sZiVjS+mqFsyKAVSsBYSQ4uK
-3yzbkH0fpl204Nrl1kjq1KEYObR2o0N1kCE=
-=yno+
------END PGP SIGNATURE-----
+> +&usbotg1 {
+> +	dr_mode =3D "otg";
+> +	disable-over-current;
+> +	vbus-supply =3D <&reg_usbotg1_vbus>;
+> +	status =3D "okay";
+> +};
 
---7de829e1dd61b5c69c0037086787564d557fbc0d841a981df4fabbc171db--
+[Severity: Medium]
+Should usbotg1 set hnp-disable, srp-disable, and adp-disable?
+
+With dr_mode =3D "otg", ci_get_platdata() defaults hnp_support and
+srp_support to true unless disabled in DT.  When CONFIG_USB_OTG_FSM is
+enabled, ci_otg_is_fsm_mode() returns true, so host_start() skips normal
+VBUS regulator control and runs the OTG 2.0 FSM instead of dual-role.
+
+Once TA_WAIT_BCON expires without a B-device attached, the FSM turns
+VBUS off and enters OTG_STATE_A_IDLE, so non-SRP USB devices will not
+enumerate on hotplug.  Other i.MX93 boards (imx93-11x11-evk-common.dtsi,
+imx93-14x14-evk.dts) set all three disable properties to avoid this.
+
+[ ... ]
+
+> +	pinctrl_reg_usdhc2_vmmc: regusdhc2vmmcgrp {
+> +		fsl,pins =3D <
+> +			MX93_PAD_SD2_RESET_B__GPIO3_IO07	0x31e
+> +		>;
+> +		bootph-pre-ram;
+> +	};
+
+[Severity: Low]
+Should pinctrl_reg_usdhc2_vmmc also include bootph-some-ram?
+
+Its consumer reg_usdhc2_vmmc declares both bootph-pre-ram and
+bootph-some-ram, as do the other early-boot pinctrl groups in this
+patch.  If a bootloader filters the DTB for bootph-some-ram alone, this
+phandle is unresolved and pinmux setup for GPIO3_IO07 is skipped.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218090155.9310=
+01-1-iliev@ronetix.at?part=3D2
