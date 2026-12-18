@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797559524;
-	b=4xdOBnCcBQm1Z0eH9eFp5TPgfpyCtCWPTQGDqXAMW49PukTvCga9feNFlBZC3jqYRwgR
-	 B36J21Mlc1hUuy4OTHmfWTX7dh1G1gcp4QacjkmHb/936Ut14qyJGrF65K4w9aM4EB26A
-	 cXkEEKylFeOViTmDM1XAOt8viGWcr2JGyDhbmgVf1At2VcC/Wl60npRKSUeb/H1t0ZJcI
-	 WNviQ6dH/kfwhqkfINstn50usZiqcXo87CUu+O4rl1E/gz4m7+67wzgCRNfrqIQCIswGq
-	 vrWTRduCw5RCrQNoAq0KJbvcHIv0dWZAM5a2ahiVgca1Si1YK2PNGRQpFQ4CuXNY7Lg==
+	t=1797559565;
+	b=fiPsFpc/9ODgaM+/ffFWf4CfrcNGXdfRVqkGdpybq4gcTN7pugyyls/dfotQLFwJ0sFz
+	 jqtCYpi/pyhPPcj9rLqKaSelPPjdJQzpTwdOSwfEYRmJoTcgKBNJTsiDiNHCJyYWx3GI9
+	 T2iIHNLetwkhMxIcwGAXwyeh91euIk97xEb08s4XVeiEuRY3/ZHuWatzsPQ1MnwDoNa4C
+	 pr45MP5a7gF94ICqsjLb/VMFyz+7lc95MFPkEHOX8up+UEOL/1rdYT23LFUwvUnDaLJ3I
+	 Igc6bVnkB4vlW6H/cz361xl613SWquacAmiqF8hsOrDNcFQlvGUwzIiUDFtf8a0qfVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797559524;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797559565;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=XstvWJOZ6cObOU2HCzsDm3w8URyy1ZV9FFsyH6d5BZU=;
-	b=Cn6bQJZVrUpAsgsgsgy8nGCbmRjNb4V5aYF0urXwLJdi4Ywkc6d43RKHjvlSEkBBtl0k
-	 aQlVSxBguWhfvhT3hopKGFFGkcje0QEsYyTdUENylmHA9pNGeoXz3WcKmysTr2eZ5C9UT
-	 70QGf/E/3opJIyGG2M4nkXhpzknVucoLsbqkjoNMEQYn96jwdmnbH/sP+uck8pVL0nO9h
-	 /StAr06JYQZwT/ArZjvcs+Z/gEg/OfgmJCjM5Uc6PkVSwOWq7Fym/xUThcLg5Ufjl88EO
-	 VlxRZn/ghf+LvHVrSlTdozQ8oNaGtSDEq0fDMWN/8MyEHLa5M6AgzLBPJxciZNQZOGg==
+	bh=ew7+buDHTaO1lh3YpuaBJ4JEmk+7f2zNRtHdAUjcmqk=;
+	b=sxKtFA8nfwSZezJeTdQxuVQY9gLu/czT1r33GbK3dE2DR29yRAP9R0DFsQFNxeSe6xBD
+	 JW1lIid/g7wO7zY5EtJbR+BEm4/I1tE6/gQPgH0SDydJ6qaYNHk1hGOkVZB/DLVKU3ZqF
+	 DcZf5OqGxhdRHA7vT7/oEX2XnR9tg90bPnpCwXrs/FDYBoxdo90ZpO6/wWcYsxxUcdqJH
+	 VOGLc0ch39zRF+roHkhGOsvohpVt7P+ANc7T0cIe1ki+4bPxy0eQqYr6FO4BpVRsZNvBB
+	 hl5Fxdd6Pz2nO6gyj1RMvoJDbunbDp4dbkUol9bGQ77qk9lDtIYoQqJY/MMyaJt6Gxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g5nimLg5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDcFoUic;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ED54606A690;
-	Fri, 18 Dec 2026 02:05:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42B5B606A695;
+	Fri, 18 Dec 2026 02:06:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g5nimLg5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5C2A1F000D9;
-	Fri, 18 Dec 2026 02:05:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDcFoUic
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D08DF1F000D9;
+	Fri, 18 Dec 2026 02:06:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797559524;
-	bh=XstvWJOZ6cObOU2HCzsDm3w8URyy1ZV9FFsyH6d5BZU=;
+	s=k20260515; t=1797559565;
+	bh=ew7+buDHTaO1lh3YpuaBJ4JEmk+7f2zNRtHdAUjcmqk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=g5nimLg5HaKtM/8Am0rNv0FQx3DnWPq4eojW17ZkqPnv/Cm9ypaffr4iuM08U1Mk1
-	 8m/aPnpItDicBIuuM5toP6q1YeAWBLGZAwDhC30dS2138j9AwIHvl5mxfdDdlVPI49
-	 vxtPe8GXX26LmG94z/n/W1kmK89DNGEw3Jrk3ZAwFtnaCoirpp5sqWiSEEsIHs0Pv1
-	 bU2wm3YlNyG6vJGaw37gbSAJS2Q9fwZY+96RONPYVhBdF0GvmnDst7nUgytxNNgTWe
-	 0qT2u3eTlT73wmwgwac4J2MDDpoSxILCfkHZtnWwV+6xNuS5099YSpjtKC9NbxSuxy
-	 kt2YIxSsVMc8g==
-Message-ID: <sashiko-outbox-276546@kernel.org>
+	b=bDcFoUicfY8jb+ndKUY+ak1inf2xAH/KF/yNK/uA3/yxL691Mthkvkoo6vwtS3wwS
+	 HftOnGhQUDS5TLa+uLfrkO5i6iZavjRvTFKgjHMv6J9xGpkUs6eAUc+hy331i76NNr
+	 ChEmE2eozVpdOQV81DFQwK3lnyEahxsHKUK98fki4c8/vps639QyW9eazOBp0KXqkQ
+	 yj/1mfL+8qqLm+0wzpdP1ZxvceoTmESM24b9JBJcgkfgybcfoHb7qHPvI8ukzSJ70U
+	 hwdXbDBrM/9ZFIcFLWASMTkSMW3jAsKgAm3fKPvAM42k37zo6NFvG1OzOTzfxQxpex
+	 MrLORs0LuTqxw==
+Message-ID: <sashiko-outbox-276547@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 2/6] media: imx8-isi: Exclude RAW10/12/14 output
- formats on i.MX95
+Subject: Re: [PATCH v7 6/6] media: imx8-isi: Enable RAW10/12/14 output LSB
+ alignment on i.MX952
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Guoniu Zhou" <guoniu.zhou@oss.nxp.com>
 Cc: imx@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261218-isi_imx952_v6-v7-2-f745c3c4864d@oss.nxp.com>
+In-Reply-To: <20261218-isi_imx952_v6-v7-6-f745c3c4864d@oss.nxp.com>
 References: <20261218-isi_imx952_v6-v7-0-f745c3c4864d@oss.nxp.com>
- <20261218-isi_imx952_v6-v7-2-f745c3c4864d@oss.nxp.com>
+ <20261218-isi_imx952_v6-v7-6-f745c3c4864d@oss.nxp.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
@@ -61,83 +61,53 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 02:05:23 +0000
+Date: Fri, 18 Dec 2026 02:06:04 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] media: imx8-isi: subdevs still expose RAW10/12/14 mbus codes
-  on i.MX95
-- [Low] media: imx8-isi: missing Fixes trailer for i.MX95 RAW format fix
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] media: imx8-isi: undisclosed CHNL_CTRL_RAW_IN_MSB_ALIGN change
+  for i.MX952
 --
 
-commit 43b9f0f7c7bc8d34bc865e3e081c196bdcc135ca
+commit 6e2079c67dc992497982acef67735dcda12d3a00
 Author: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
 
-> media: imx8-isi: Exclude RAW10/12/14 output formats on i.MX95
->
-> On i.MX95, the Pixel Link provides MSB-aligned RAW data to the ISI.
->
-> The ISI can left-align RAW samples further when using RAW10/12/14
-> output modes, but it has no capability to shift samples right.
->
-> As a result, neither the RAW10/12/14 output modes nor the RAW16
-> passthrough can produce the LSB-aligned RAW10/12/14 formats required
-> by the V4L2 API.
->
-> Exclude RAW10/12/14 formats from format enumeration on i.MX95.
->
-> Reviewed-by: Frank Li <Frank.Li@nxp.com>
-> Signed-off-by: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
+media: imx8-isi: Enable RAW10/12/14 output LSB alignment on i.MX952
 
-[Severity: Low]
-This looks like a bug fix for i.MX95 support.  Should this include:
+This commit enables CHNL_CTRL_RAW_OUT_LSB_ALIGN and bypasses the RAW16
+fallback on i.MX952 so the ISI outputs V4L2-compatible LSB-aligned
+RAW10/12/14 formats.
 
-  Fixes: 77458ad25ec0 ("media: nxp: imx8-isi: Add ISI support for i.MX95")
+> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c b/drivers/=
+media/platform/nxp/imx8-isi/imx8-isi-hw.c
+> index ddaf9b452663d..eee59e36e6ca9 100644
+> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
+> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
 
 [ ... ]
 
-> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c b/drive=
-rs/media/platform/nxp/imx8-isi/imx8-isi-video.c
-> index ca8fe8782af82..f92d2d0c4c2ba 100644
-> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-> @@ -458,14 +458,35 @@ static const struct mxc_isi_format_info mxc_isi_for=
-mats[] =3D {
->  	}
->  };
-> =20
-> +/*
-> + * On i.MX95, the Pixel Link provides MSB-aligned RAW data, so neither t=
-he
-> + * RAW16 passthrough nor the native RAW10/12/14 output formats can produ=
-ce
-> + * correct V4L2-compatible LSB-aligned output. Exclude these formats.
-> + */
-> +static bool
-> +mxc_isi_format_supported(const struct mxc_isi_pipe *pipe,
-> +			 const struct mxc_isi_format_info *fmt)
-> +{
-> +	if (pipe->isi->pdata->model =3D=3D MXC_ISI_IMX95 &&
-> +	    isi_out_raw_default_msb(fmt->isi_out_format))
-> +		return false;
-> +
-> +	return true;
-> +}
+> @@ -362,8 +367,18 @@ static void mxc_isi_channel_set_control(struct mxc_i=
+si_pipe *pipe,
+>  	 * that unconditionally aligns data to the MSB. Configure the ISI to
+>  	 * select MSB-aligned data.
+>  	 */
+> -	if (pipe->isi->pdata->model =3D=3D MXC_ISI_IMX95)
+> +	if (pipe->isi->pdata->model =3D=3D MXC_ISI_IMX95 ||
+> +	    pipe->isi->pdata->model =3D=3D MXC_ISI_IMX952) {
+>  		val |=3D CHNL_CTRL_RAW_IN_MSB_ALIGN;
+> +	}
 
-[Severity: Medium]
-Should the crossbar and pipe subdevices also filter out RAW10/12/14 media
-bus codes on i.MX95?
+[Severity: Low]
+Should enabling CHNL_CTRL_RAW_IN_MSB_ALIGN for i.MX952 be moved to commit
+"media: imx8-isi: Add i.MX952 ISI support", or at least mentioned in the
+commit message?
 
-mxc_isi_format_supported() excludes all RAW10/12/14 capture pixel formats on
-MXC_ISI_IMX95, but mxc_isi_crossbar_enum_mbus_code(),
-mxc_isi_pipe_enum_mbus_code(), and mxc_isi_bus_format_by_code() still
-advertise and accept those media bus codes without platform filtering.
-
-Because the crossbar and pipe pads are immutably linked to the capture video
-device, VIDIOC_ENUM_FMT with those mbus_code values returns -EINVAL and any
-pipeline configured with them fails at VIDIOC_STREAMON in
-mxc_isi_video_validate_format().
+The commit message only describes CHNL_CTRL_RAW_OUT_LSB_ALIGN for
+RAW10/12/14 output alignment, whereas this change configures MSB-aligned
+RAW input from the Pixel Formatter for all RAW formats.  Leaving it out of
+the earlier i.MX952 enablement commit also leaves RAW input alignment
+broken on i.MX952 at that intermediate commit during bisection.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-isi_imx952=
-_v6-v7-0-f745c3c4864d@oss.nxp.com?part=3D2
+_v6-v7-0-f745c3c4864d@oss.nxp.com?part=3D6
