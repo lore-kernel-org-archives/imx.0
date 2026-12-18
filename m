@@ -1,89 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588447;
-	b=K4AD5h1r7yAwAtLPO7VbinCZo6AS4VUa3f7enNaxs4Mnsl7wB2O8mQqdXoTtA3iWOUEU
-	 oZg7D/TbkrPACVmuEX2OnMFXbqokl3PMs/pdvy09zVEq84BiYHcw87zpYA4980r3Efgzm
-	 n6VjRJNP3gUnEQTamE/WRP7OAWIHpuRtZ2gQbVL1i8YNyW1GqLgmOQDApIRqvR5Ty1aBR
-	 Eg9z43MDakJ1SBS92FSzVQ9MJidU5+daIYhyT9TKrZI9GyXfscKdM7eeQjIfC5WNt5GKP
-	 QGWehFpmzUTo82SMeNAKT7a0Fp3E8Pypui1fJera+Fp1h8o4FDQhQa4sSh8yN1Sl8Cg==
+	t=1797588628;
+	b=dBkbs+TYrHSeb5+Xct2TmT9VsH9YjrzfvtbmFOHTFeiLam5r1kRyWxnf9lAraWAVZS89
+	 wjK1NCRQwqmREcPFFBEmyTkPxIUcQ5CnrjiPs/JVgOS+TQb7ry6+CJzWStKMpfyP9DS2d
+	 UEA/ZAYTImCaEC4Z4LRzU6Jn6POEl7+ZIInXrAstno5j3X0wKz0aHerJy5sHlSRk9Cpqf
+	 RdxeoSfxxXEzUXPRnTnvr39Wh/BGQXfhVwsaBubvBPp97hZVSTbgdSFXt89E2JfkPtiOs
+	 hPXrUK6qu+lATUgq42mLT9gJYsopvREm+JtZrEZJEqB87NvACDIcok9zG6ImkislqVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588447;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=QVdmhI9SmrUB1Hkz3+y0hXnsyWcZaMXp1lLbX92c6jg=;
-	b=v5F8EdWDsbnguWZgl5GpvitRp7l+Gk4ka9dXun/UmGAMTTKw2Ob3VqUbgdYVFWZKadVu
-	 1uCSmW2H1DMX1Gi66tPhugJbyc36OJrTLukS8htD0ktKsRi2li0XvOZcIIKsIVF32RNaq
-	 f0FnNaATBlcveOzKijqKC7fnmHuS4Qa/guSJy29FVW7ORG9+7/PUqTTIGvsLofT93+72L
-	 jfhuLxpVb/0Pofw67OQFeIIA8F/YUciC+572657PI0riljw01Zg52hD7uHA9++5R2aCgt
-	 GOHd5+Bd6LoVF8TFj6Jb4CwsHn/9DyIy4wC3pBIUgJKWq/5mdbCAbYtLzkz2mMq3uTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588628;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=IX2IVU5cAyc5UR+kd4D9W0s60PbI5+RVTVLiypLOkJg=;
+	b=N82q8m67wmnqNOB1X5SVxJD3P9HFVmTqCViMogw3LGta7Y+w54K/zyLGy6Kgq6K3kCZs
+	 ScGiffxRvQVTOjjFZ+zzQuwueoHWjhnhDvXCVHjm5W9GHPPquxdvVkPMWFuhXM6UaBKob
+	 HxzzFyjzgoqYpF0G+BHNypgK0c9EVsUU3ffCqSIv9EzFAwq+ymbkP24EGJIDcZCUtNJ5Z
+	 XfrfvZyO9pzRcOTbee2TUSZwrQrM+w9CGwXZgsyCMJm+jIm1K5YFun3/Rd4/cCALFRhaY
+	 bbdH/VGeAr+CvajP5WSEEfShhy7ephGxU45cr5CQgZ230ggbFUxpezetgn0zkHd30QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b9SwtLg+;
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="zOM7xuP/";
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A44AB606A32E
-	for <imx@lists.linux.dev>; Fri, 18 Dec 2026 10:07:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A44AB606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 352BF606A32F
+	for <imx@lists.linux.dev>; Fri, 18 Dec 2026 10:10:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 352BF606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b9SwtLg+
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b44bdcea8aso257628a91.1
-        for <imx@lists.linux.dev>; Fri, 18 Dec 2026 02:07:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797588446; x=1798193246; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QVdmhI9SmrUB1Hkz3+y0hXnsyWcZaMXp1lLbX92c6jg=;
-        b=b9SwtLg+uNWdaSPos/sqBx8lAUGYFHPSo3R8Flc5J4Y5AjIZ9mOjMfRl2u9Y3VkP+3
-         3BIf+NCNQ7MmALeBHc218lCVWLQ3sc+b+0bUnlvXqzJUkU2myAHKey5l+sK5zFePma5X
-         ZO78WNYO1E448c1dvM1+wq8yloL3L5lYyJ93BkxaZnTjWLB+aGwwPEYy+gGioIYnLuQr
-         lthYfWzTJUwOOfuEMhekVM9X89IQkrYCckkTYjW+UybcxbnawHGlcDi/7/DMxntsspq8
-         l6dAfyel51yIfPQGhgVym2U/I0+A+GggcPfXVAFgIORmSFxLpDbPmnRTeAyA7zT/Lyrw
-         nAww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797588446; x=1798193246;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QVdmhI9SmrUB1Hkz3+y0hXnsyWcZaMXp1lLbX92c6jg=;
-        b=WWw4eRalbbDeDewQzCtM15e1bOrNFxs+/1WfnDKu424zQAMn6fNh1w/TYz8oTECRAb
-         LB6euA0JwaQhllBgdnDqduQ4ojejYw2m4fESaQoyfzG2fiuTfWG2ETV3InT0/wt5akOE
-         Pb5R/FugkKUiToGlnwTR7XHKz8G6ZF/11CANVibsxERUoSOoj60m3jY2DHJx4XyA7FR7
-         Ltf815sDZeOrV/e0HmB+DC7EePB0UATu/cZClUnDuvVhTiVtv1BfWueFmR/PGpd2GRNF
-         Hl+LojsnVWvg863aq9zYdEQtWcTN09m65kCFFpTePuAtM2o5uR3ma9S5Jl+15K2dC98j
-         qPvg==
-X-Forwarded-Encrypted: i=1; AL+hErHVpX1JEgS78GHhxQ/dFDFeEfoKpsXPj1nOvrdEQ3TX38JQdu8BbZW7zRFhADCl6pB31O4=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEc34Yih4hfuMgB8BTIsJW75COIlzbcs/0OQFS0VqzoQUq8mF2y
-	a47EVIWKaRt3vTaNgw1Y9VYKuXJ6tEApRlaRnyNiuXvjkErfj0Ghy/Ro
-X-Gm-Gg: AZFdTZd49lxieAMDSyTklWzZoQz2fJjFcdMxYrSIdgGHjsF7aqj4zMhiTmfY99x15Qt
-	dS8htV+8obH+0GAVcE5DgJRkh5g9VA1heXkd4TvChzhR0H8lXnd/ifrCS2GuaIKaEx3hGKck4F0
-	gJ65/NwWO0oRFdIvyO05YNKcOSh+g9WR2kGFzx48Fc3ax5eA6fzvJyHMGueLOiP84XjtSyerLJE
-	vRQhP04a3MdAqp/iKbzePevLC8iJBE0hYDfpMFC3fVMCzSHcz3u1ag+0pmOVUt/X4MQE+nUj0Xb
-	wA76y+igfmZomitGZZiMjoPqa+RqmjBqF4lzEd0siRBRS2y45fQXLy+tPMpn50DH0FN1mjX3LqA
-	WY0Z5p1bEHTIGstMi7Sab7aSCAIsWKVp5hslxkxx0b9YdZpsaMGvMSR0UHUmpnEv6cQ+f3OlRcU
-	QwgMr/ylZgEZhckmJ5MSk7X3BlMvGSmI3i0FZTdGVIRGEYaTOy3P9xDc8UwngUP+RYnRRryoHr0
-	PQEkad9vg+QdFV0vMehRPejV4nu9wREFLwmpFVhFJT1/AlZjdmASQkIxXTDTD2bzrYhpHVuOpdo
-	a/M5l8wVX9QtrtIOnBpgmv8kGJ59U+hXEDDsKOU9PYkKrzcM7YFI0JGXuVsaI/tlVrpgCkBLQP2
-	l8moNDncxKGs6LgfH
-X-Received: by 2002:a17:90b:4ecf:b0:3b5:32db:130 with SMTP id 98e67ed59e1d1-3b970007201mr2650047a91.13.1797588445977;
-        Fri, 18 Dec 2026 02:07:25 -0800 (PST)
-Received: from [10.11.17.178] ([165.85.203.123])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98c51b354sm1894307a91.4.2026.12.18.02.07.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 02:07:25 -0800 (PST)
-Message-ID: <dacfc916-59c2-4078-b067-eae3d8d0d139@gmail.com>
-Date: Fri, 18 Dec 2026 18:07:19 +0800
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zOM7xuP/
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id AB15E1A1B1B;
+	Fri, 18 Dec 2026 10:10:26 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 76D266054E;
+	Fri, 18 Dec 2026 10:10:26 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 87D9F103C1D10;
+	Fri, 18 Dec 2026 11:10:07 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797588624; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=IX2IVU5cAyc5UR+kd4D9W0s60PbI5+RVTVLiypLOkJg=;
+	b=zOM7xuP/RlIKIgI6guCrE2HV7zawueUrSbp0r1OaEtPSASEhkv/+1oYMR5hpkBdwE9BC6R
+	RdVvszd7qOCx6WsdcTzmcFFHAlHhurV/V74xmNoC8KXaMWVoiOrzPUOHJfA6k6kGRU58oE
+	ibOSrqqrBnxBXMA2YYxRg+TeZzIAVH0JOTdGIZueCxhsmsc11A2zEGgPP6ZwmJ0xiBYf/S
+	1D6htqiOkDrEj0OnNt2nXoViPCpW3YbBH0yJlg/oQVi6qv9SykwsbTyaMBmxBECJ0kDfOI
+	Y+e8k+SJb8AL9LHAg73gju8MYU7glIx7cMrurtr2Ltps4OwIT9eLQDW1TOruvA==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: "Michael Walle" <mwalle@kernel.org>
+Cc: "Mark Brown" <broonie@kernel.org>,  "Liang Yang"
+ <liang.yang@amlogic.com>,  "Feng Chen" <feng.chen@amlogic.com>,  "Xianwei
+ Zhao" <xianwei.zhao@amlogic.com>,  "Han Xu" <han.xu@nxp.com>,  "Conor
+ Dooley" <conor.dooley@microchip.com>,  "Valentina Fernandez"
+ <valentina.fernandezalanis@microchip.com>,  "Daire McNamara"
+ <daire.mcnamara@microchip.com>,  "Haibo Chen" <haibo.chen@nxp.com>,  "Jyan
+ Chou" <jyanchou@realtek.com>,  "Yu-Chun Lin" <eleanor.lin@realtek.com>,
+  "Maxime Coquelin" <mcoquelin.stm32@gmail.com>,  "Alexandre Torgue"
+ <alexandre.torgue@foss.st.com>,  "Pratyush Yadav" <pratyush@kernel.org>,
+  "Takahiro Kuwano" <takahiro.kuwano@infineon.com>,  "Richard Weinberger"
+ <richard@nod.at>,  "Vignesh Raghavendra" <vigneshr@ti.com>,  "Tudor
+ Ambarus" <tudor.ambarus@linaro.org>,  "Steven Rostedt"
+ <rostedt@goodmis.org>,  "Masami Hiramatsu" <mhiramat@kernel.org>,
+  "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>,  "Nicolas Ferre"
+ <nicolas.ferre@microchip.com>,  "Alexandre Belloni"
+ <alexandre.belloni@bootlin.com>,  "Claudiu Beznea"
+ <claudiu.beznea@tuxon.dev>,  "Matthias Brugger" <matthias.bgg@gmail.com>,
+  "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
+  "Yogesh Gaur" <yogeshgaur.83@gmail.com>,  "Chris Packham"
+ <chris.packham@alliedtelesis.co.nz>,  Jonathan =?utf-8?Q?Neusch=C3=A4fer?=
+ <j.neuschaefer@gmx.net>,  "Michal Simek" <michal.simek@amd.com>,  "Thomas
+ Petazzoni" <thomas.petazzoni@bootlin.com>,  "Alvin Zhou"
+ <alvinzhou@mxic.com.tw>,  "Cheng Ming Lin" <chengminglin@mxic.com.tw>,
+  <linux-spi@vger.kernel.org>,  <linux-kernel@vger.kernel.org>,
+  <linux-amlogic@lists.infradead.org>,  <imx@lists.linux.dev>,
+  <linux-riscv@lists.infradead.org>,
+  <linux-stm32@st-md-mailman.stormreply.com>,
+  <linux-arm-kernel@lists.infradead.org>,  <linux-mtd@lists.infradead.org>,
+  <linux-trace-kernel@vger.kernel.org>,
+  <linux-mediatek@lists.infradead.org>,  <openbmc@lists.ozlabs.org>
+Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
+ using cycles when relevant
+In-Reply-To: <DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org> (Michael Walle's message
+	of "Fri, 18 Dec 2026 10:56:53 +0100")
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
+	<DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> <87qzffaqit.fsf@bootlin.com>
+	<DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Fri, 18 Dec 2026 11:10:06 +0100
+Message-ID: <87ld5mc329.fsf@bootlin.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -93,55 +102,54 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6/6] media: amphion: Restore VPU setup after power loss
-To: "Ming Qian(OSS)" <ming.qian@oss.nxp.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
- Hans Verkuil <hverkuil@kernel.org>,
- Nicolas Dufresne <nicolas.dufresne@collabora.com>,
- Frank Li <Frank.Li@nxp.com>, Zhou Peng <eagle.zhou@nxp.com>,
- linux-imx@nxp.com, imx@lists.linux.dev, linux-media@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261218-amphion-pm-v1-0-280413ab07de@oss.nxp.com>
- <20261218-amphion-pm-v1-6-280413ab07de@oss.nxp.com>
- <95758186-21e6-4cba-a18e-7a16a67ba42f@gmail.com>
- <ayTp77KQfLzPFOYV@lsvm11u0000189.swis.ap-northeast-2.aws.nxp.com>
-Content-Language: en-US
-From: Chancel Liu <chancel.liu@gmail.com>
-In-Reply-To: <ayTp77KQfLzPFOYV@lsvm11u0000189.swis.ap-northeast-2.aws.nxp.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
->>> @@ -708,6 +726,7 @@ static int vpu_core_probe(struct platform_device *pdev)
->>>       pm_runtime_put_sync(dev);
->>>  err_runtime_disable:
->>>       pm_runtime_disable(dev);
->>> +     vpu_core_release_active_resources(core);
->>>
->>>       return ret;
->>>  }
->>> @@ -721,6 +740,7 @@ static void vpu_core_remove(struct platform_device *pdev)
->>>
->>>       vpu_core_remove_dbgfs_file(core);
->>>       pm_runtime_disable(dev);
+On 18/12/2026 at 10:56:53 +01, "Michael Walle" <mwalle@kernel.org> wrote:
+
+> On Fri Dec 18, 2026 at 10:26 AM CET, Miquel Raynal wrote:
+>>> That being said, there is another angle to this: mode bits. At the
+>>> moment, spi-nor just conflate both phases into the dummy phase,
+>>> assuming they are only used for xip, which we don't support or ever
+>>> intent to support. *But* the jedec standard says the controller
+>>> shall tristate their output during dummy cycles, so they are not
+>>> just wait states but also a turnaround time for bidirectional signal
+>>> lines (so you don't have two drivers on one signal line). So if a
+>>> controller will tristate it's output the (conflated) mode bits might
+>>> sample as random values. Thus I think we must not conflate the mode
+>>> cycles and the dummy cycles. During mode cycles the controller has
+>>> to drive a known value on the bus; that is also what the standard
+>>> says. If you prepare such a large series, I think it makes sense to
+>>> then have both a ncycles for dummy and ncycles for the mode. For
+>>> both, buswidth and dtr should be ignored. If I read the standard
+>>> correct, it assumes the mode bit width follows the bit width of the
+>>> address phase.
 >>
->> You can use devm_pm_runtime_enable() to simplify code in probe/remove.
->>
->> Regards,
->> Chancel Liu
->>
-> 
-> Thanks for the suggestion.
-> 
-> The probe/remove PM calls predate this patch.
-> And the new cleanup relies on runtime PM being disabled before it
-> releases the core resources. A direct conversion to
-> devm_pm_runtime_enable() would defer the disable until after .remove().
-> I'd prefer to handle the conversion separately so we can preserve that
-> ordering.
+>> There are no users of those mode bits, so I didn't plan to describe use
+>> them. But if we ever have such a need, the conversion will be much
+>> easier than today. I am also not aware of any mode bits in SPI NAND at
+>> this stage.
+>
+> Even if there are no users of the mode bits, they actively has to be
+> driven as either 0 or 1. While during the dummy cycles the IO lines
+> has to be tristate. Yes, we probably don't do this today either -
+> maybe some controllers do some magic - but that doesn't mean it is
+> correct. Thus we need do distinguish between the dummy cycles and
+> the mode cycles.
 
-Indeed, it's another topic.
+Yes, but maybe not now? I honestly don't think controllers today make
+any use of it, because it is too easy to just turn the lines tristate
+sometimes during the dummy phase. If we ever need this, we can add a
+spi-mem capability 'mode-bits' and add a second field 'nmodes' next to
+'ncycles' in the dummy structure and fill those fields based on SPI NOR
+SFDP data.
 
-Regards,
-Chancel Liu
+But at this stage I would like to spare myself the need to think about
+those other possible use cases. It's already quite complex to stop using
+bytes, bus width and DTR information everywhere without breaking all
+those controller drivers. Let's not extend this 70-patch series with a
+feature nobody uses today?
 
+Thanks,
+Miqu=C3=A8l
