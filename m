@@ -1,95 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797559057;
-	b=T2cO8QpMEOsNDLNJMDyf3sHDYDMdmKCX3Z0DHmP6jvOCK2zV4bbGtRksrHZH+qXJDktj
-	 n8Ngw4BFcZl6EtFOmBrwbgq20vfFuXCgg0qZO8peeElBo3c4QiCJiUHT4ioEKuTowH02q
-	 YUirC54YwGmd2pk0eUw1Fx5md7GBil32JZWBKYn6PA4nxtIty/WJgxL7KEQGPofzLVLyI
-	 1dgiAEcpdjbCbEHWTHaKHrf7o7bUx3RqIcpIZKrwnG2NIhi4U+P33zuGy1En0B3lADEzL
-	 vxSMZG0Dn5JzkTO8D7Fs9Hy8h2+WsvbJBUXuG/srLgGft+D1ZnYvzC9qhQLNz9wpgaA==
+	t=1797559524;
+	b=4xdOBnCcBQm1Z0eH9eFp5TPgfpyCtCWPTQGDqXAMW49PukTvCga9feNFlBZC3jqYRwgR
+	 B36J21Mlc1hUuy4OTHmfWTX7dh1G1gcp4QacjkmHb/936Ut14qyJGrF65K4w9aM4EB26A
+	 cXkEEKylFeOViTmDM1XAOt8viGWcr2JGyDhbmgVf1At2VcC/Wl60npRKSUeb/H1t0ZJcI
+	 WNviQ6dH/kfwhqkfINstn50usZiqcXo87CUu+O4rl1E/gz4m7+67wzgCRNfrqIQCIswGq
+	 vrWTRduCw5RCrQNoAq0KJbvcHIv0dWZAM5a2ahiVgca1Si1YK2PNGRQpFQ4CuXNY7Lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797559057;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=WMNk9l/yg9M3T1H7iS2aECQihukhEIIrR2c3SU0M2mY=;
-	b=iKP4LbYU3yrQ3JIkY7UMLk0yCCwbB4r9i+0ybnCtW0snu0u3LOsYVMP26H6EQdT6XzHg
-	 iIdmP8T3t+Vnel/DDSSGelcRLJjEa9MfSxQBj4NEt/QXkD2RF5KX5VXGMuW8QurVviKCx
-	 7fe573IxPd0hHgMaWt+cNQHr8OURb8CGG6RnzhHmkkal1485V3FqCkKyJPWGVHCd8xar5
-	 KXl6ZJ4Vhpkk14xxp5m0AzgXAbru2VxC0vVo8WUIBaiwjFYaz6oZ0EqGRgGKfD3X8VAq0
-	 ugI3AQtpQmhxM5gcJg+K06rsz0sUYzXFS4RILvR97LJtfHcNLfOO7plSthCbw0GAz7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797559524;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=XstvWJOZ6cObOU2HCzsDm3w8URyy1ZV9FFsyH6d5BZU=;
+	b=Cn6bQJZVrUpAsgsgsgy8nGCbmRjNb4V5aYF0urXwLJdi4Ywkc6d43RKHjvlSEkBBtl0k
+	 aQlVSxBguWhfvhT3hopKGFFGkcje0QEsYyTdUENylmHA9pNGeoXz3WcKmysTr2eZ5C9UT
+	 70QGf/E/3opJIyGG2M4nkXhpzknVucoLsbqkjoNMEQYn96jwdmnbH/sP+uck8pVL0nO9h
+	 /StAr06JYQZwT/ArZjvcs+Z/gEg/OfgmJCjM5Uc6PkVSwOWq7Fym/xUThcLg5Ufjl88EO
+	 VlxRZn/ghf+LvHVrSlTdozQ8oNaGtSDEq0fDMWN/8MyEHLa5M6AgzLBPJxciZNQZOGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hHjON2mU;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g5nimLg5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C581B606A69B
-	for <imx@lists.linux.dev>; Fri, 18 Dec 2026 01:57:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C581B606A69B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ED54606A690;
+	Fri, 18 Dec 2026 02:05:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hHjON2mU
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b43d30822fso733281a91.3
-        for <imx@lists.linux.dev>; Thu, 17 Dec 2026 17:57:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797559055; x=1798163855; darn=lists.linux.dev;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=WMNk9l/yg9M3T1H7iS2aECQihukhEIIrR2c3SU0M2mY=;
-        b=hHjON2mUuFBttAil0JinIFqwi+8+qkc1OnM1QkX86TfHIgQBhdW+mWwUC0cglZkXQT
-         BIIFY1OXzuEsNSBWe+N3U6HxBXaQpSEfKenQvUgZQlxp+5wFMQJdevrnrmx57q3SBzny
-         23wV5QtM3NlLKvUPeH9cx0afP5vj1OwH0OnMRisHIT2dDbhGFIuNDaY9vp7hkxwPAeHq
-         /vU+avHBWKp0Vvs3QlafKOaq5hctyC3LfiIuhE99n0JmkyLq806UHFc+1148fKNGpMTc
-         2PCKpEfRzHkR4KFQLqSFj6fGB/+NiiPuWS5naxLfYLeaTIrRBmMDMdvd2UCNDgHW3kVD
-         XWjA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797559055; x=1798163855;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WMNk9l/yg9M3T1H7iS2aECQihukhEIIrR2c3SU0M2mY=;
-        b=CGW6Q4jASQ1Ry/xtWgC2JurONONxaqZjytNWhAZVa4bF8e/eMAz+Wv4OLlcPjCH88+
-         vbJ9yVDKWYkPUTZNi43Yr052qKLw6LBijV6PPMUDP/qXnGTluymVPIlTWQ9mHtKWU6EM
-         PP9Cw9SA7/AaTRok5s/xEEtnd/ULj6U5hFfQYnljP+mvBeaOAbusy2/m+thpN6vlQHIl
-         GpHS90aYuWPZusm6qKW1liHzFKpoHwsEbJ1iHvpleat+tTq0Hav/Ab5cGgfmThHlxpeY
-         kqOrCGTj/096XXUPlhx4Ud88A4Und788SnUS0Zm1641bnnpyDj6ItxfgxvrxNCxexzTl
-         nN4w==
-X-Forwarded-Encrypted: i=1; AL+hErGaTZix8TktAFi9Z8aVRRgXBDNAsdQQ88EXV/hSsE1fsLLNU+zY9p6x+OKYkW8vdPOCVfY=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHkRobqea6t9k9JgtOeLpZ6jhAJFoczPgJMLsJpmVCPu2bN2nqK
-	V4vypUWHZlirD7XB9x2E0/AMivN/ylEtPySqhbAUVZwrCj2BAuZ20zA9
-X-Gm-Gg: AZFdTZdtHjNgSahEgic7838gv5LbYT4NxHbl9EtUCyRMSQzmLeejbBPCiCuylgaLZJB
-	B94WlHf7CXLp62gf+z1i3bKCOQWjdmvE253hmxV+c6X7Zsqj2u/2k/5NV12479QoJHpVWRo3YPO
-	vOF9xuwO6KzEnGEid1ZOMJRwIxKdDMKgj9uJHHRK+gNDo/9RhJ/S+d0N1vlMjOd3QnBSqvYGp4i
-	8qQfNaLQR54/ffEIhKs9TqMsohByIu9Fysxm5RzCezFXLmpIIqsNw46vNXeyMvIjdXO2RxL7LnK
-	lgwrwxxcQFTU4FhCt1QDblqj6ftmIsGfOO8pyxs057cG3XSxNjPKF4f6PCEGUigIHJY1uqcDhgK
-	3O1O4MKwVcigrStpw/B7aPqY1+ttAFncd95pEcf6rvezWzMoC1Cu8l4wS1lntn/vlE4gvxD/buD
-	gUhpXTFtiqer/QpQYlJKCaES2UAa7XEGKU7xDMdkn8vb5LYkYXzlyCZ1IJkaMItOkJXLcVrnjO0
-	1kBAx0Cg2gInYvL4U9gPtRjtY5uCX8yUfw3ihL4s5jSe9giVRp1aYKakyBy5tAzjfIktPGkzmMt
-	yQPjZmsoitVBVrFHwaA5urZQKaEPyMC9L2WDl9ZQvc8OQV6D325iQG2pNRkymP2mXGCNybHLi6r
-	HcrHRkrMlRGZDHa/rqxt8mMiRLEAx2jh8VZSTqX9mYrgzGT+SeB6hIBa41tKfuXgCz0E=
-X-Received: by 2002:a17:90b:4fc3:b0:3b9:5155:eafa with SMTP id 98e67ed59e1d1-3b96ff8d5e9mr3158019a91.36.1797559054928;
-        Thu, 17 Dec 2026 17:57:34 -0800 (PST)
-Received: from [127.0.1.1] ([74.176.208.23])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b970a5a0dcsm6076548a91.3.2026.12.17.17.57.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 17:57:34 -0800 (PST)
-From: Yaohan Li <shunsheng1218@gmail.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Wei Fang <wei.fang@nxp.com>, Frank Li <frank.li@nxp.com>, Shenwei Wang <shenwei.wang@nxp.com>, Richard Cochran <richardcochran@gmail.com>, imx@lists.linux.dev, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v4 2/3] net: fec: ptp: guard PTP register accesses when PTP clock is disabled
-Date: Fri, 18 Dec 2026 09:57:30 +0800
-Message-ID: <179755905046.2804281.3946823514800413233.2804281@gmail.com>
-In-Reply-To: <179752697810.3147.10758551860168725975@kernel.org>
-References: <20261215050030.1809001-1-shunsheng1218@gmail.com> <20261215050030.1809001-3-shunsheng1218@gmail.com> <179752697810.3147.10758551860168725975@kernel.org>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g5nimLg5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5C2A1F000D9;
+	Fri, 18 Dec 2026 02:05:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797559524;
+	bh=XstvWJOZ6cObOU2HCzsDm3w8URyy1ZV9FFsyH6d5BZU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=g5nimLg5HaKtM/8Am0rNv0FQx3DnWPq4eojW17ZkqPnv/Cm9ypaffr4iuM08U1Mk1
+	 8m/aPnpItDicBIuuM5toP6q1YeAWBLGZAwDhC30dS2138j9AwIHvl5mxfdDdlVPI49
+	 vxtPe8GXX26LmG94z/n/W1kmK89DNGEw3Jrk3ZAwFtnaCoirpp5sqWiSEEsIHs0Pv1
+	 bU2wm3YlNyG6vJGaw37gbSAJS2Q9fwZY+96RONPYVhBdF0GvmnDst7nUgytxNNgTWe
+	 0qT2u3eTlT73wmwgwac4J2MDDpoSxILCfkHZtnWwV+6xNuS5099YSpjtKC9NbxSuxy
+	 kt2YIxSsVMc8g==
+Message-ID: <sashiko-outbox-276546@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 2/6] media: imx8-isi: Exclude RAW10/12/14 output
+ formats on i.MX95
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Guoniu Zhou" <guoniu.zhou@oss.nxp.com>
+Cc: imx@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261218-isi_imx952_v6-v7-2-f745c3c4864d@oss.nxp.com>
+References: <20261218-isi_imx952_v6-v7-0-f745c3c4864d@oss.nxp.com>
+ <20261218-isi_imx952_v6-v7-2-f745c3c4864d@oss.nxp.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -99,47 +61,83 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Date: Fri, 18 Dec 2026 02:05:23 +0000
 
-On Thu, Dec 17, 2026 at 05:02:58PM +0000, netdev-bot+sashiko@kernel.org wrote:
-> [Severity: Medium]
-> Can this loop spin forever with interrupts disabled?
-> fec_ptp_disarm_tcsr() has no iteration limit or timeout.
-> fec_ptp_clock_off() runs it with tmreg_lock held through
-> spin_lock_irqsave().
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] media: imx8-isi: subdevs still expose RAW10/12/14 mbus codes
+  on i.MX95
+- [Low] media: imx8-isi: missing Fixes trailer for i.MX95 RAW format fix
+--
+
+commit 43b9f0f7c7bc8d34bc865e3e081c196bdcc135ca
+Author: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
+
+> media: imx8-isi: Exclude RAW10/12/14 output formats on i.MX95
 >
-> [...]
+> On i.MX95, the Pixel Link provides MSB-aligned RAW data to the ISI.
 >
-> What happens if the 1588 timer block does not handle the TCSR write
-> while the stop request is asserted? The same question applies if the
-> 1588 timer clock is not running when the poll executes. In either
-> case, TIE and TMODE would keep reading back as set.
+> The ISI can left-align RAW samples further when using RAW10/12/14
+> output modes, but it has no capability to shift samples right.
+>
+> As a result, neither the RAW10/12/14 output modes nor the RAW16
+> passthrough can produce the LSB-aligned RAW10/12/14 formats required
+> by the V4L2 API.
+>
+> Exclude RAW10/12/14 formats from format enumeration on i.MX95.
+>
+> Reviewed-by: Frank Li <Frank.Li@nxp.com>
+> Signed-off-by: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
 
-Thanks for the review.
+[Severity: Low]
+This looks like a bug fix for i.MX95 support.  Should this include:
 
-You are right that fec_ptp_disarm_tcsr() has no software iteration bound
-and executes with tmreg_lock held and local interrupts disabled. The
-readback sequence follows the existing FEC_TCSR loops in
-fec_ptp_enable_pps() and fec_pps_interrupt().
+  Fixes: 77458ad25ec0 ("media: nxp: imx8-isi: Add ISI support for i.MX95")
 
-During the v3 review, Wei explained that WoL stop mode does not itself
-prevent ENET register accesses, and that TMODE readback is synchronized
-to the 1588 clock domain and normally settles within a few cycles.
+[ ... ]
 
-In v4, fec_ptp_clock_off() runs before clk_disable_unprepare(fep->clk_ptp),
-so the driver has not yet gated the PTP clock when the readback occurs.
-The fec_suspend() ordering remains unchanged.
+> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c b/drive=
+rs/media/platform/nxp/imx8-isi/imx8-isi-video.c
+> index ca8fe8782af82..f92d2d0c4c2ba 100644
+> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
+> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
+> @@ -458,14 +458,35 @@ static const struct mxc_isi_format_info mxc_isi_for=
+mats[] =3D {
+>  	}
+>  };
+> =20
+> +/*
+> + * On i.MX95, the Pixel Link provides MSB-aligned RAW data, so neither t=
+he
+> + * RAW16 passthrough nor the native RAW10/12/14 output formats can produ=
+ce
+> + * correct V4L2-compatible LSB-aligned output. Exclude these formats.
+> + */
+> +static bool
+> +mxc_isi_format_supported(const struct mxc_isi_pipe *pipe,
+> +			 const struct mxc_isi_format_info *fmt)
+> +{
+> +	if (pipe->isi->pdata->model =3D=3D MXC_ISI_IMX95 &&
+> +	    isi_out_raw_default_msb(fmt->isi_out_format))
+> +		return false;
+> +
+> +	return true;
+> +}
 
-Our QEMU MMIO tests cannot establish progress on physical hardware if
-the 1588 clock domain unexpectedly stops responding. I would not add a
-timeout-and-continue path without defining how a failed disarm should be
-handled, since gating clk_ptp with TIE or TMODE still active could
-introduce another problem.
+[Severity: Medium]
+Should the crossbar and pipe subdevices also filter out RAW10/12/14 media
+bus codes on i.MX95?
 
-If there is evidence of a supported i.MX clock-off or WoL path where
-this readback cannot make progress, I will revisit the disarm ordering
-and bounded polling together with error propagation. Otherwise, I
-propose retaining v4 rather than adding speculative timeout recovery
-code.
+mxc_isi_format_supported() excludes all RAW10/12/14 capture pixel formats on
+MXC_ISI_IMX95, but mxc_isi_crossbar_enum_mbus_code(),
+mxc_isi_pipe_enum_mbus_code(), and mxc_isi_bus_format_by_code() still
+advertise and accept those media bus codes without platform filtering.
 
-Thanks,
-Yaohan
+Because the crossbar and pipe pads are immutably linked to the capture video
+device, VIDIOC_ENUM_FMT with those mbus_code values returns -EINVAL and any
+pipeline configured with them fails at VIDIOC_STREAMON in
+mxc_isi_video_validate_format().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-isi_imx952=
+_v6-v7-0-f745c3c4864d@oss.nxp.com?part=3D2
