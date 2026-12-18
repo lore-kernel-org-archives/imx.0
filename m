@@ -1,104 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588253;
-	b=jl/FYIMS7OHet4RsE90Wxxl0tLmfCj0DJAc5Q7VbkBT7DSsKLulV32cBPbImT0Wqm/pJ
-	 1FmnHxBEd7Tj1EY/o7f5WomhDrCXfS2GNaxfdyS0YcW1HlLaSIK1aDsK5qWeOBvdMqgHF
-	 KerQ51GmUqUG+2zYm25ne5Es66Vi48tLJjZ0lHgsbl0bStQxMy0BV8+NK/zITJEHRiqeH
-	 /0xZ71++mjQOJd8DSOaXhd86+I3IoYoy4z7yGYVk/HegAJq4Gbfez4+OCDx8Awavbas/J
-	 CB2sSdgtk14qkiLuxOaiNb8ANqWw61NnrYZ7nerUm3nrR091/2TbbaBvtMpH0IXcMNQ==
+	t=1797588447;
+	b=K4AD5h1r7yAwAtLPO7VbinCZo6AS4VUa3f7enNaxs4Mnsl7wB2O8mQqdXoTtA3iWOUEU
+	 oZg7D/TbkrPACVmuEX2OnMFXbqokl3PMs/pdvy09zVEq84BiYHcw87zpYA4980r3Efgzm
+	 n6VjRJNP3gUnEQTamE/WRP7OAWIHpuRtZ2gQbVL1i8YNyW1GqLgmOQDApIRqvR5Ty1aBR
+	 Eg9z43MDakJ1SBS92FSzVQ9MJidU5+daIYhyT9TKrZI9GyXfscKdM7eeQjIfC5WNt5GKP
+	 QGWehFpmzUTo82SMeNAKT7a0Fp3E8Pypui1fJera+Fp1h8o4FDQhQa4sSh8yN1Sl8Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588253;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588447;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=OlRzHD1GlqPG08DgtdypBSBN4+H7ygeoiZPRhNCOgHM=;
-	b=jd8OnhZ9URRGuFasxSGQBa4KhcJ8R5ZAyLlRD/d8J9ca7jtPPtSpPuw6XACvwNdQMr+f
-	 IIiLLFYQ+LSyMaDd6ffUltovOou4Uvujy+4uL7hSSSCUsRcVcJ3XvcSI7oZhZ2eJen/Sa
-	 yWNWIHqewTxnfEOTijNTKKbr5Nt0Lse74izrrz77hq8v3zPFmRe+qT8a8U8EXtHOlXXol
-	 yOHxeuzKvfu3U+J4GEVMYbHdTqqmFl+qOio5N44qqhC/cW+zXLWn4eJLIPaLRDkx9rtOt
-	 bm/1DVP5g/nfYfqu3TdEOroeLCh4jj1R+rCZlyFhsqhVlUFF34SE59hA8ayL+0+IbWg==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=QVdmhI9SmrUB1Hkz3+y0hXnsyWcZaMXp1lLbX92c6jg=;
+	b=v5F8EdWDsbnguWZgl5GpvitRp7l+Gk4ka9dXun/UmGAMTTKw2Ob3VqUbgdYVFWZKadVu
+	 1uCSmW2H1DMX1Gi66tPhugJbyc36OJrTLukS8htD0ktKsRi2li0XvOZcIIKsIVF32RNaq
+	 f0FnNaATBlcveOzKijqKC7fnmHuS4Qa/guSJy29FVW7ORG9+7/PUqTTIGvsLofT93+72L
+	 jfhuLxpVb/0Pofw67OQFeIIA8F/YUciC+572657PI0riljw01Zg52hD7uHA9++5R2aCgt
+	 GOHd5+Bd6LoVF8TFj6Jb4CwsHn/9DyIy4wC3pBIUgJKWq/5mdbCAbYtLzkz2mMq3uTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="MNR9p/h/";
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b9SwtLg+;
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0480606A339
-	for <imx@lists.linux.dev>; Fri, 18 Dec 2026 10:04:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0480606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A44AB606A32E
+	for <imx@lists.linux.dev>; Fri, 18 Dec 2026 10:07:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A44AB606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MNR9p/h/
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso336221f8f.1
-        for <imx@lists.linux.dev>; Fri, 18 Dec 2026 02:04:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b9SwtLg+
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b44bdcea8aso257628a91.1
+        for <imx@lists.linux.dev>; Fri, 18 Dec 2026 02:07:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797588251; x=1798193051; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OlRzHD1GlqPG08DgtdypBSBN4+H7ygeoiZPRhNCOgHM=;
-        b=MNR9p/h/PijLz6ebp8MtOo5YVYN2gWe7++gJ2uMEKgMI3DCSq5hF0LUWPZ/1gYq3QD
-         2CyUn0BUGNyKnXYarKC3i4qP+/V0GTkcFJwsKGtVmWSjw0/+XnSRyqdsOCI2QaJGdkMu
-         I2AGqp24kfqAOzZV/wERAdBGtD1VS11/2/KNJUMC91xzqucbm2baDPA+HN9egMqKUTc2
-         t7uadxuCeqtoCH/2+1ePu1Rhq3863zJ0hc33AR6cKHKL+SS4jSGJkVyUYl9iWERigX35
-         zL5AOHTxRGrTmznTRSp0SVQH05WEVF8/EICram4FXpkrCcBA12jLfcxtw8ZurMfDYJSq
-         jb3A==
+        d=gmail.com; s=20260707; t=1797588446; x=1798193246; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QVdmhI9SmrUB1Hkz3+y0hXnsyWcZaMXp1lLbX92c6jg=;
+        b=b9SwtLg+uNWdaSPos/sqBx8lAUGYFHPSo3R8Flc5J4Y5AjIZ9mOjMfRl2u9Y3VkP+3
+         3BIf+NCNQ7MmALeBHc218lCVWLQ3sc+b+0bUnlvXqzJUkU2myAHKey5l+sK5zFePma5X
+         ZO78WNYO1E448c1dvM1+wq8yloL3L5lYyJ93BkxaZnTjWLB+aGwwPEYy+gGioIYnLuQr
+         lthYfWzTJUwOOfuEMhekVM9X89IQkrYCckkTYjW+UybcxbnawHGlcDi/7/DMxntsspq8
+         l6dAfyel51yIfPQGhgVym2U/I0+A+GggcPfXVAFgIORmSFxLpDbPmnRTeAyA7zT/Lyrw
+         nAww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797588251; x=1798193051;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797588446; x=1798193246;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OlRzHD1GlqPG08DgtdypBSBN4+H7ygeoiZPRhNCOgHM=;
-        b=QvERp4ncE/q02UWrH5A9do6MeCa8L2QBjB3n6gdDM2o3tMH4i62NSlix8sGsUSvX/n
-         L9Z228swbTYS0udKdr0i/iG83FrkxFQW7OjXJBnOGWBgzczsOt4eFyok8OrbDbsmZ1DL
-         sYP65Q7Be42sLBp7XI1ChOsGYpFVP7w0mEWj1xVadFNmjc83mXu6YfRDKx3WKrbibVX3
-         SntAy3qVnBEe8Bw6qjTyGZUGsWUYNzfIAb7jt0cH1sw0U27YBXYudsoC3pHkze+rMDZ4
-         MTI8K3U+eYh5ALVfE1zeidO5Mg/uBOPbwVdVmhFy7m14wCgstWxssm/pqUr6xrAs8RaE
-         dSrA==
-X-Forwarded-Encrypted: i=1; AL+hErFbN+Lvm1McmoiCtixbC0AtyeqO7wC38NQaaDJF2ZanOqMB9KyPbrqhWAhGP3QuuhzqmMM=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHnkfJNOIlMGelRD1IXzOFCYbkY9xTGgSlcjjtIAf5/Vmm50TfX
-	HAzgXEAk2A40OyJXMboesvHAo3nB4qb15tuctl/P4bYWiudqCxpjapbBS03LfH2z
-X-Gm-Gg: AZFdTZexOTJPIrpD30inX5tkumgnFIqF5X+IWdMQ7pNj9EZJXdKM0qYrDfb9bmRt28D
-	HaHu9WsHOCFuRwoDexUf/bigpxHvwhT5HwspTOv6mNlaN4od/yoLswJXpU9zaBWVGGpSyv8Cja1
-	qdaX+7C+12wBLL1rAVPNIRB7jA+Fw7TA+pAZBa0rMzfYc8ZPQfx2bPTqjXKzlbKX/LpK36osbyK
-	n5GJibf0haGtQvoXwvpA5RA5ydeWDd9N94Z5Si0R3fDNSdzoGgXYHoYC8XzbBzvGfj0VLd8b+gw
-	Ysin/bBParNqbXzIJhxtA6PlClM1LCXUn4Kqme8HzVkHaouMBLOTzNYbUdncEVWWsjxQ1lH2Qe1
-	9Ud8KH26GT1IuQExd6QETx9HEVCoHpfalP61n5yKwWtzF4BVMwXoaLFdhRAjxmc1wVvXDMJaOv8
-	ueWCdoeIi+PUJcGbDpSsFnlpY7DpGYLd9j6Ol5QdnmKDNKGETJFLzSewMv1B+yAEOwyOpECt2/I
-	10HXMx8/Z0TyLvP43jZFpYZ5e6bV60A8wQwZ9ILU7qNmBK6L+/pqEbAvkyXCBT8t2HUwj4Iifsb
-	hfplkrX6kkOin0exMdQOCijofS5mmShGLeP0sTZqwf7+xeW/Xuonn3MVElFTFREVLSGA8K/mSGx
-	1rOZ6TW55SeE/x0STezKKqIa1x4PI+abDd1QaFWTIm8BL/EEANfLi1qzsp9mapWYSNIs1DLIAlr
-	PVOcEdoSuw1wA=
-X-Received: by 2002:a05:6000:3109:b0:498:364d:7509 with SMTP id ffacd0b85a97d-4eb856ac340mr10906194f8f.24.1797588250771;
-        Fri, 18 Dec 2026 02:04:10 -0800 (PST)
-Received: from bojack.localdomain ([187.13.215.240])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c8e6c73sm19799427f8f.53.2026.12.18.02.04.09
+        bh=QVdmhI9SmrUB1Hkz3+y0hXnsyWcZaMXp1lLbX92c6jg=;
+        b=WWw4eRalbbDeDewQzCtM15e1bOrNFxs+/1WfnDKu424zQAMn6fNh1w/TYz8oTECRAb
+         LB6euA0JwaQhllBgdnDqduQ4ojejYw2m4fESaQoyfzG2fiuTfWG2ETV3InT0/wt5akOE
+         Pb5R/FugkKUiToGlnwTR7XHKz8G6ZF/11CANVibsxERUoSOoj60m3jY2DHJx4XyA7FR7
+         Ltf815sDZeOrV/e0HmB+DC7EePB0UATu/cZClUnDuvVhTiVtv1BfWueFmR/PGpd2GRNF
+         Hl+LojsnVWvg863aq9zYdEQtWcTN09m65kCFFpTePuAtM2o5uR3ma9S5Jl+15K2dC98j
+         qPvg==
+X-Forwarded-Encrypted: i=1; AL+hErHVpX1JEgS78GHhxQ/dFDFeEfoKpsXPj1nOvrdEQ3TX38JQdu8BbZW7zRFhADCl6pB31O4=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEc34Yih4hfuMgB8BTIsJW75COIlzbcs/0OQFS0VqzoQUq8mF2y
+	a47EVIWKaRt3vTaNgw1Y9VYKuXJ6tEApRlaRnyNiuXvjkErfj0Ghy/Ro
+X-Gm-Gg: AZFdTZd49lxieAMDSyTklWzZoQz2fJjFcdMxYrSIdgGHjsF7aqj4zMhiTmfY99x15Qt
+	dS8htV+8obH+0GAVcE5DgJRkh5g9VA1heXkd4TvChzhR0H8lXnd/ifrCS2GuaIKaEx3hGKck4F0
+	gJ65/NwWO0oRFdIvyO05YNKcOSh+g9WR2kGFzx48Fc3ax5eA6fzvJyHMGueLOiP84XjtSyerLJE
+	vRQhP04a3MdAqp/iKbzePevLC8iJBE0hYDfpMFC3fVMCzSHcz3u1ag+0pmOVUt/X4MQE+nUj0Xb
+	wA76y+igfmZomitGZZiMjoPqa+RqmjBqF4lzEd0siRBRS2y45fQXLy+tPMpn50DH0FN1mjX3LqA
+	WY0Z5p1bEHTIGstMi7Sab7aSCAIsWKVp5hslxkxx0b9YdZpsaMGvMSR0UHUmpnEv6cQ+f3OlRcU
+	QwgMr/ylZgEZhckmJ5MSk7X3BlMvGSmI3i0FZTdGVIRGEYaTOy3P9xDc8UwngUP+RYnRRryoHr0
+	PQEkad9vg+QdFV0vMehRPejV4nu9wREFLwmpFVhFJT1/AlZjdmASQkIxXTDTD2bzrYhpHVuOpdo
+	a/M5l8wVX9QtrtIOnBpgmv8kGJ59U+hXEDDsKOU9PYkKrzcM7YFI0JGXuVsaI/tlVrpgCkBLQP2
+	l8moNDncxKGs6LgfH
+X-Received: by 2002:a17:90b:4ecf:b0:3b5:32db:130 with SMTP id 98e67ed59e1d1-3b970007201mr2650047a91.13.1797588445977;
+        Fri, 18 Dec 2026 02:07:25 -0800 (PST)
+Received: from [10.11.17.178] ([165.85.203.123])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98c51b354sm1894307a91.4.2026.12.18.02.07.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 02:04:10 -0800 (PST)
-From: Stefano Radaelli <stefano.radaelli21@gmail.com>
-X-Google-Original-From: Stefano Radaelli <stefano.r@variscite.com>
-To: Frank Li <Frank.Li@nxp.com>,
-	linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Cc: pierluigi.p@variscite.com,
-	natasha.k@variscite.com,
-	Stefano Radaelli <stefano.r@variscite.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>
-Subject: [PATCH v1 1/1] arm64: dts: imx95-var-dart-sonata: Fix TPM reset GPIO polarity
-Date: Fri, 18 Dec 2026 11:03:50 +0100
-Message-ID: <20261218100350.1485761-1-stefano.r@variscite.com>
-X-Mailer: git-send-email 2.47.3
+        Fri, 18 Dec 2026 02:07:25 -0800 (PST)
+Message-ID: <dacfc916-59c2-4078-b067-eae3d8d0d139@gmail.com>
+Date: Fri, 18 Dec 2026 18:07:19 +0800
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -108,42 +93,55 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6/6] media: amphion: Restore VPU setup after power loss
+To: "Ming Qian(OSS)" <ming.qian@oss.nxp.com>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Hans Verkuil <hverkuil@kernel.org>,
+ Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+ Frank Li <Frank.Li@nxp.com>, Zhou Peng <eagle.zhou@nxp.com>,
+ linux-imx@nxp.com, imx@lists.linux.dev, linux-media@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261218-amphion-pm-v1-0-280413ab07de@oss.nxp.com>
+ <20261218-amphion-pm-v1-6-280413ab07de@oss.nxp.com>
+ <95758186-21e6-4cba-a18e-7a16a67ba42f@gmail.com>
+ <ayTp77KQfLzPFOYV@lsvm11u0000189.swis.ap-northeast-2.aws.nxp.com>
+Content-Language: en-US
+From: Chancel Liu <chancel.liu@gmail.com>
+In-Reply-To: <ayTp77KQfLzPFOYV@lsvm11u0000189.swis.ap-northeast-2.aws.nxp.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-From: Stefano Radaelli <stefano.r@variscite.com>
+>>> @@ -708,6 +726,7 @@ static int vpu_core_probe(struct platform_device *pdev)
+>>>       pm_runtime_put_sync(dev);
+>>>  err_runtime_disable:
+>>>       pm_runtime_disable(dev);
+>>> +     vpu_core_release_active_resources(core);
+>>>
+>>>       return ret;
+>>>  }
+>>> @@ -721,6 +740,7 @@ static void vpu_core_remove(struct platform_device *pdev)
+>>>
+>>>       vpu_core_remove_dbgfs_file(core);
+>>>       pm_runtime_disable(dev);
+>>
+>> You can use devm_pm_runtime_enable() to simplify code in probe/remove.
+>>
+>> Regards,
+>> Chancel Liu
+>>
+> 
+> Thanks for the suggestion.
+> 
+> The probe/remove PM calls predate this patch.
+> And the new cleanup relies on runtime PM being disabled before it
+> releases the core resources. A direct conversion to
+> devm_pm_runtime_enable() would defer the disable until after .remove().
+> I'd prefer to handle the conversion separately so we can preserve that
+> ordering.
 
-The reset input of the ST33KTPM2XI2C TPM on the Sonata carrier
-board is active low, but its reset GPIO is described as active high.
+Indeed, it's another topic.
 
-Since commit 95ae1ad34565 ("tpm: tis_i2c: Deassert optional reset line
-before probing"), the TPM driver deasserts the reset line before
-accessing the device. With the incorrect polarity, this drives the
-reset line low, keeping the TPM in reset and causing probe to fail.
-
-Mark the reset GPIO as active low to properly release the TPM
-from reset.
-
-Fixes: 7122bf640f67 ("arm64: dts: imx95-var-dart-sonata: add TPM reset GPIO")
-Co-developed-by: Natalia Kovalenko <natasha.k@variscite.com>
-Signed-off-by: Natalia Kovalenko <natasha.k@variscite.com>
-Signed-off-by: Stefano Radaelli <stefano.r@variscite.com>
----
- arch/arm64/boot/dts/freescale/imx95-var-dart-sonata.dts | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/arch/arm64/boot/dts/freescale/imx95-var-dart-sonata.dts b/arch/arm64/boot/dts/freescale/imx95-var-dart-sonata.dts
-index ed3e2e1b995c..549f1e9b1c5c 100644
---- a/arch/arm64/boot/dts/freescale/imx95-var-dart-sonata.dts
-+++ b/arch/arm64/boot/dts/freescale/imx95-var-dart-sonata.dts
-@@ -302,7 +302,7 @@ st33ktpm2xi2c: tpm@2e {
- 		compatible = "st,st33ktpm2xi2c", "tcg,tpm-tis-i2c";
- 		reg = <0x2e>;
- 		label = "tpm";
--		reset-gpios = <&pca9534 0 GPIO_ACTIVE_HIGH>;
-+		reset-gpios = <&pca9534 0 GPIO_ACTIVE_LOW>;
- 	};
- };
- 
--- 
-2.47.3
+Regards,
+Chancel Liu
 
