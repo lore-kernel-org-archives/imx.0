@@ -1,97 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797611926;
-	b=qSXK5tzywIDO6Et6kYw1J5OphtF3BCliVSNvyhKlmLgvIArcRAoIJkf6SojScwrBSm/B
-	 CXsLbOZrR8IOueNbpWrrAEtIM9ETwco/zXLmd27jqURaSUtllhlOIeWcrUJ07W0VkFPox
-	 mWVr28m2b8Qgt4/K50I7Y+jhMUTcjBx6u9EGkwVyebReZkQf7HCD5cTL74czxagMEaU7O
-	 xAN9QoMolQzDyTJHJarcguu/8v5J5zyx4eHboo1wsxYyEC+/Z+befa5IpgV9saAKgMpa2
-	 FFBKJ7uNd+VjF4DbcwdmVpZx5bj3J2pb3CFQmcQsoeW9eAV5PaNfM5N17DavAcLcxVA==
+	t=1797612916;
+	b=OGOFOcDu3DxHIvYrsX8FrrGcqJRpfrKQWyfjXLvoW7HlyQiFld6U5yJQH4TtIK5M7KSb
+	 Pk0cOIzaBlSMK+lLGF4J98utAufkRCT+gPen38hts7A9VgappNNxgAPYY876hBvB8uxrU
+	 o4u36RgAkKoGQpB3nHGIOu5ifZBVn/90j2iBUPwa2Uql2ZldFjy+g3pUEp1p6oezLjjmV
+	 IO+b2W+2xXfCyXcKPtx+72h9WDvRYAYzcv73nPyP/jgRl4kg+grqgyFtb7g+0iEkBdggB
+	 UtvS9eRq7oOrQDzaKFir3fkIp+amP4iAGJS2UGYaDuy5psobV26SSVBcEtXqtb7lhQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797611926;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:X-Last-TLS-Session-Version;
-	bh=8zWBDd8wFY88C84V6rwppxleB1Kypup8J+FE6htg5NQ=;
-	b=WW7TrHuc0Pqo7kXOX7lTzYKTbBwJ71Nuv5Qdm+hGwIP6Thot5EaGEK0QfYnJqnGYA7uD
-	 epEFrPmo6rpmblpE7IZSFJIUPG1yurBmtpLuhYXPEbCUTeqLnEvUnnQ//CrKWgcVlpg15
-	 mWTya4kChL1J42KQtu8kZZaMW27UMwN3NhQiIeW/YTCqEJiC0fjIS62QC9bmz0sU1fSyK
-	 NILh/ANjJYc9zqJ8WDJPTLAXJmhktwvGljsxTGSTQTMeRULD5Ah49329cnnRqDCXLVL47
-	 EDwcbLMTQN/HGGKvaUmhvHCXWic4tzMQ6PBCpu/8ck99/jJ0AM9BBRH3/NrWzs2Gqqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612916;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=hhsdvhjo7lrTMlz4joV+53OF0T22jL+/rt5V6tlQ9nM=;
+	b=h6A9anSNyvUXR7MBDC3UzFnkrMQ1MlX3W/3aTWdoe2rRXWsRd9AA3k50NTPanajmieir
+	 jpzJp/oMLpd//hoZlpssOHsKs1XbXI3ZJtTvdzZqM7iWgJCnJQJ38vcJRN3rOneXFjYDm
+	 HKPr4mmQEBTlPtDGAIHQ8csWS8cB5IUqzybl0xI8ukKLc8Oo2K5DMf/c7K7l7M35IIGBy
+	 phjRHv0bkoZrAFbdA7ObMRhVUWpBx9S018yqRZqxPkaMcceQmHp504UWq1/LQE4Q+ZiYH
+	 hvN42qzsYueoNs0Z7ytBpMqj7JUXr8Okxb0too/4szyX9LeWyxKRTbdwIZ8bm/JTt9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=QieJ8Mkc;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=VUp14J5U;
+	arc=none smtp.remote-ip=162.62.57.64
+Received: from out162-62-57-64.mail.qq.com (out162-62-57-64.mail.qq.com [162.62.57.64])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44B30606A339
-	for <imx@lists.linux.dev>; Fri, 18 Dec 2026 16:38:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44B30606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F64E606A336
+	for <imx@lists.linux.dev>; Fri, 18 Dec 2026 16:55:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F64E606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=QieJ8Mkc
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 2089B1A1B15;
-	Fri, 18 Dec 2026 16:38:43 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id DE74B6044E;
-	Fri, 18 Dec 2026 16:38:42 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D93A9103C1ABE;
-	Fri, 18 Dec 2026 17:38:21 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797611916; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=8zWBDd8wFY88C84V6rwppxleB1Kypup8J+FE6htg5NQ=;
-	b=QieJ8MkcOj1xy+ZrLybdmIdnPWsX4O81utalpHoFlb9/zXKwAXCuf8guhpqx/xzwkH7QXr
-	KSptXs5bqYlEcPm/2eOeAHKtkbsahTPg068GvuMlIA9DwNSwhDIhexlxUQ0/xVoum9APa/
-	LBknN4n9gCCtOI8Gso2ByWuNVEtWu9sR6VeJrDKFxBcjJxuOeFd5WxIdN4htUVHbuqxQVg
-	brYnfJMkvhRP8f/y9Sy8S/+YtHZiVhS2W/jX/tOwZZ2XVk3zsNQBjKKpizRyj6Id0qF6H1
-	d5FBakU1X972ObT4W9DRuQ7yk5/XKKDKuWw1tJB8uPXvaRFu2IXp0sIWZdKj4A==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: "Michael Walle" <mwalle@kernel.org>
-Cc: "Mark Brown" <broonie@kernel.org>,  "Liang Yang"
- <liang.yang@amlogic.com>,  "Feng Chen" <feng.chen@amlogic.com>,  "Xianwei
- Zhao" <xianwei.zhao@amlogic.com>,  "Han Xu" <han.xu@nxp.com>,  "Conor
- Dooley" <conor.dooley@microchip.com>,  "Valentina Fernandez"
- <valentina.fernandezalanis@microchip.com>,  "Daire McNamara"
- <daire.mcnamara@microchip.com>,  "Haibo Chen" <haibo.chen@nxp.com>,  "Jyan
- Chou" <jyanchou@realtek.com>,  "Yu-Chun Lin" <eleanor.lin@realtek.com>,
-  "Maxime Coquelin" <mcoquelin.stm32@gmail.com>,  "Alexandre Torgue"
- <alexandre.torgue@foss.st.com>,  "Pratyush Yadav" <pratyush@kernel.org>,
-  "Takahiro Kuwano" <takahiro.kuwano@infineon.com>,  "Richard Weinberger"
- <richard@nod.at>,  "Vignesh Raghavendra" <vigneshr@ti.com>,  "Tudor
- Ambarus" <tudor.ambarus@linaro.org>,  "Steven Rostedt"
- <rostedt@goodmis.org>,  "Masami Hiramatsu" <mhiramat@kernel.org>,
-  "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>,  "Nicolas Ferre"
- <nicolas.ferre@microchip.com>,  "Alexandre Belloni"
- <alexandre.belloni@bootlin.com>,  "Claudiu Beznea"
- <claudiu.beznea@tuxon.dev>,  "Matthias Brugger" <matthias.bgg@gmail.com>,
-  "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
-  "Yogesh Gaur" <yogeshgaur.83@gmail.com>,  "Chris Packham"
- <chris.packham@alliedtelesis.co.nz>,  Jonathan =?utf-8?Q?Neusch=C3=A4fer?=
- <j.neuschaefer@gmx.net>,  "Michal Simek" <michal.simek@amd.com>,  "Thomas
- Petazzoni" <thomas.petazzoni@bootlin.com>,  "Alvin Zhou"
- <alvinzhou@mxic.com.tw>,  "Cheng Ming Lin" <chengminglin@mxic.com.tw>,
-  <linux-spi@vger.kernel.org>,  <linux-kernel@vger.kernel.org>,
-  <linux-amlogic@lists.infradead.org>,  <imx@lists.linux.dev>,
-  <linux-riscv@lists.infradead.org>,
-  <linux-stm32@st-md-mailman.stormreply.com>,
-  <linux-arm-kernel@lists.infradead.org>,  <linux-mtd@lists.infradead.org>,
-  <linux-trace-kernel@vger.kernel.org>,
-  <linux-mediatek@lists.infradead.org>,  <openbmc@lists.ozlabs.org>
-Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
- using cycles when relevant
-In-Reply-To: <DNNY8STV3M9W.7BO68LKN6R56@kernel.org> (Michael Walle's message
-	of "Fri, 18 Dec 2026 16:04:40 +0100")
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
-	<DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> <87qzffaqit.fsf@bootlin.com>
-	<DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org> <87ld5mc329.fsf@bootlin.com>
-	<DNNY8STV3M9W.7BO68LKN6R56@kernel.org>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Fri, 18 Dec 2026 17:38:20 +0100
-Message-ID: <87a4m2bl37.fsf@bootlin.com>
+	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=VUp14J5U
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797612910;
+	bh=hhsdvhjo7lrTMlz4joV+53OF0T22jL+/rt5V6tlQ9nM=;
+	h=From:To:Cc:Subject:Date;
+	b=VUp14J5U7TGrZDIQBv/2slGw75YIMVarwb7mGiXhh54zxM1da2+w3Fs/3nN6KunX3
+	 IFgwE35nD+DHNm9Wi21WQn8W7LY8f1Hx2JYXj4ih15mbDIRaPdNL7A3J5JYkUkBWnX
+	 XXCBg6HjRr6vGu1ssn8L1rG4i65UIlBn+6BRjXzI=
+Received: from LAPTOP-TKBJAGN4.localdomain ([121.235.10.95])
+	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+	id DC0BB4C9; Sat, 19 Dec 2026 00:55:00 +0800
+X-QQ-mid: xmsmtpt1797612900tex5dqh8l
+Message-ID: <tencent_F0EFC5F395D25F28650064F4175F534BD608@qq.com>
+X-QQ-XMAILINFO: MlWHLI1Iugf/Wnahm6+gCK/smGEFb/FJXhi+4x6lLcl6O/QdTVM3M1/6ZpjxPW
+	 /p3PPV79uNldpNhQCulf1NxgJy0vRJd3Z/VbE3RHZiUcg13qGVMgztkg2R0Ym6SKKeGRibz0zdRr
+	 iTb7KutFHwZuLzmQ813Il8l8AyVLjaz3ROKGWOQS29psbpGi5TMApIlXDbsBwyGmspOdrlliyaAI
+	 PCWwQegDxNQh5u4tLhBMIHPU9swLFv1oNlCKiInjKkBpjg5HhyImrSwJHVmWyeBG6Kg6FJ0s7E0B
+	 Mz81Ah2tanYt+feOPDrlRpGQ7GJybuIu0mOCrOLzAqbEYOlJbexOb4HAtfpetxp7ON5ARn9Ul1xf
+	 /yOaIn+NxTxFsUVO+DDQWYSRq1docSINvWsVHXil4w7nubi1mp0FjuNQ+XanZxi3w6+aN7ZrS5Wq
+	 GRjhtwt9cQUgP/3yYY7Xz+kjgYKBGaYFqhAXbj049jSKtLGNPFXuHPDfvpGVbsrHMbBB/JGKiVh5
+	 9wPRPikvdyrQm0hVsX3i5Zeju9sMBedRvvV/FAPYJfg9/6/eZ0UTp6bGVyto/UIV/ogtEa7mIXJ6
+	 T9uyHIuR0kbzvLOa0h6jewMr1TyOHCrrpEIMSso8ODSUlke1A4H14XvWdL9868n9h4VLJwSDNVhZ
+	 fPs5gdsNb8QGz1SpBwHLCG6ooAplhjyD5hzGqI3pc/36GX0t0090yQpryDvea6L7i71wkvS1hHWn
+	 wsP7lIYZdT8mU1b73D/jICpNh0M2ev4SuFYKFEo84NwQy2vSxhw69bQtxEmDfT6e1OOe1E43yrOd
+	 XE046+mVTtk+cXnfZbbVUOFN37NC0l4uqpYzhvcBuGKDLa/aKZap/rSxRKwzxok8EZpMeygZyovt
+	 WEYZeEl/vhpSFEgs6PzlnPvblvwQpQW5U1evTuKIvJjc8SB+JKKfK0UYapwOMYLartUOjNur6lpO
+	 3TPkBKjdLavKYvytZ0ifj6x6tZwUK/S6sUuzW+0B2WPUINc+nrb9zYqjhjZKtul6uNvO4NYQIzvx
+	 l9kghAWLvsRDyj4v+t352sqlKVHO9DLXKxB7ix72nIOIXYCHnI/050gLQDJxex1wGJ5wCMVlRDh9
+	 MNdrF6
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+From: Haobin Jiang <lemonoutput@foxmail.com>
+To: Andi Shyti <andi.shyti@kernel.org>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	linux-i2c@vger.kernel.org
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Carlos Song <carlos.song@oss.nxp.com>,
+	Vincent Jardin <vjardin@free.fr>,
+	dillon.minfei@gmail.com,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Haobin Jiang <lemonoutput@foxmail.com>
+Subject: [PATCH v7] i2c: imx: honour I2C_M_IGNORE_NAK
+Date: Sat, 19 Dec 2026 00:54:58 +0800
+X-OQ-MSGID: <20261218165458.115412-1-lemonoutput@foxmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -101,67 +89,196 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 7bit
 
-On 18/12/2026 at 16:04:40 +01, "Michael Walle" <mwalle@kernel.org> wrote:
+The driver rejects I2C_M_IGNORE_NAK with -EOPNOTSUPP. This prevents
+sending wake-tokens that need to continue after an address NACK.
+Honour the flag in both interrupt-driven and polled PIO transfers.
+Keep these messages off DMA to avoid DMA stalls.
 
-> On Fri Dec 18, 2026 at 11:10 AM CET, Miquel Raynal wrote:
->> On 18/12/2026 at 10:56:53 +01, "Michael Walle" <mwalle@kernel.org> wrote:
->>
->>> On Fri Dec 18, 2026 at 10:26 AM CET, Miquel Raynal wrote:
->>>>> That being said, there is another angle to this: mode bits. At the
->>>>> moment, spi-nor just conflate both phases into the dummy phase,
->>>>> assuming they are only used for xip, which we don't support or ever
->>>>> intent to support. *But* the jedec standard says the controller
->>>>> shall tristate their output during dummy cycles, so they are not
->>>>> just wait states but also a turnaround time for bidirectional signal
->>>>> lines (so you don't have two drivers on one signal line). So if a
->>>>> controller will tristate it's output the (conflated) mode bits might
->>>>> sample as random values. Thus I think we must not conflate the mode
->>>>> cycles and the dummy cycles. During mode cycles the controller has
->>>>> to drive a known value on the bus; that is also what the standard
->>>>> says. If you prepare such a large series, I think it makes sense to
->>>>> then have both a ncycles for dummy and ncycles for the mode. For
->>>>> both, buswidth and dtr should be ignored. If I read the standard
->>>>> correct, it assumes the mode bit width follows the bit width of the
->>>>> address phase.
->>>>
->>>> There are no users of those mode bits, so I didn't plan to describe use
->>>> them. But if we ever have such a need, the conversion will be much
->>>> easier than today. I am also not aware of any mode bits in SPI NAND at
->>>> this stage.
->>>
->>> Even if there are no users of the mode bits, they actively has to be
->>> driven as either 0 or 1. While during the dummy cycles the IO lines
->>> has to be tristate. Yes, we probably don't do this today either -
->>> maybe some controllers do some magic - but that doesn't mean it is
->>> correct. Thus we need do distinguish between the dummy cycles and
->>> the mode cycles.
->>
->> Yes, but maybe not now? I honestly don't think controllers today make
->> any use of it, because it is too easy to just turn the lines tristate
->> sometimes during the dummy phase. If we ever need this, we can add a
->> spi-mem capability 'mode-bits' and add a second field 'nmodes' next to
->> 'ncycles' in the dummy structure and fill those fields based on SPI NOR
->> SFDP data.
->>
->> But at this stage I would like to spare myself the need to think about
->> those other possible use cases. It's already quite complex to stop using
->> bytes, bus width and DTR information everywhere without breaking all
->> those controller drivers. Let's not extend this 70-patch series with a
->> feature nobody uses today?
->
-> If I look at the NXP fspi driver (just because I know that driver),
-> I see that it's actually wrong and it uses the dummy bits for
-> everything. Honestly, not surprising as there are no mode cycles
-> available. I don't expect you to fix all the drivers, but at least
-> lay the ground work so that drivers can be fixed. I.e. split the
-> dummy cycles into dummy cycles and mode cycles. The spi-nor already
-> reads that from SFDP.
+Allowing the I2C_M_STOP flag preserves existing behavior and
+backward compatibility [1]. Reject flagged zero-length reads before
+START with -EOPNOTSUPP to avoid an existing receive-path overrun [2].
+Unflagged zero-length reads are unchanged. Tested on an ALIENTEK
+i.MX6ULL mini board [3].
 
-Can you show me how to use those mode bits in the fspi driver? If you
-can give me a diff that can be applied and writes nmodes and ndummy cycles
-to the correct fields, I'll have a look. Don't bother about the external
-details, just assume you get those two u8 variables as part of the
-op->dummy structure, show me how you would use them.
+AI assistance: GLM 5.3 assisted with driver code; GPT-6.1Sol/Codex
+assisted with test plan and submission text.
+
+Link: https://lore.kernel.org/linux-i2c/392c76a6-1ba5-4bc1-bfba-524025359042@oss.nxp.com/ # [1]
+Link: https://lore.kernel.org/imx/sashiko-outbox-187010@kernel.org/ # [2]
+Link: https://github.com/JHB11Hinson/i2c-imx-ignore-nak-test # [3]
+
+Signed-off-by: Haobin Jiang <lemonoutput@foxmail.com>
+---
+Changes in v7:
+- Rebase onto 95793dd6f77d and rework the commit message following
+  Carlos Song's review; no functional change from v6.
+- Link to v6: https://lore.kernel.org/linux-i2c/tencent_D0E2628A4AA62FB8B265B2A28BBFA9566B07@qq.com/
+
+Changes in v6:
+- Clarify the I2C_M_STOP comment; no functional change from v5.
+- Rebase onto f7813d226107; the base driver is unchanged from
+  123cffeca4a3.
+- Rework the commit message and review history following Carlos Song's
+  feedback, and document AI assistance.
+- Retest on an ALIENTEK i.MX6ULL mini board on the new base.
+- Link to v5: https://lore.kernel.org/linux-i2c/tencent_E6D69775D91AD9FE45C994B3755CB1452506@qq.com/
+
+Changes in v5:
+- Reject zero-length reads carrying I2C_M_IGNORE_NAK before START,
+  following Sashiko's review of v4.
+- Link to v4: https://lore.kernel.org/linux-i2c/tencent_877C99956190215D644EB959DF1663542A0A@qq.com/
+
+Changes in v4:
+- Rebase onto i2c/i2c after Vincent Jardin's series was merged as
+  c2867bb0fa1d ("i2c: imx: add I2C_M_REV_DIR_ADDR and I2C_M_NOSTART").
+- No functional change from v3.
+- Link to v3: https://lore.kernel.org/linux-i2c/tencent_342A87BFCECA70C9982E68A79AAD878B6909@qq.com/
+
+Changes in v3:
+- Rebase onto Vincent Jardin's I2C_M_REV_DIR_ADDR and I2C_M_NOSTART
+  series; move flag checks to i2c_imx_check_msgs().
+- Keep ignore_nak=false in the DMA write ACK check and leave
+  I2C_M_STOP unhandled for compatibility, as agreed during review.
+- Fix spacing, disclose AI assistance and record v6.6.44 backport tests.
+- Link to v2: https://lore.kernel.org/linux-i2c/tencent_E6A52FBBB25132C90B8E296FEB96E2C8CA07@qq.com/
+
+Changes in v2:
+- Honour I2C_M_IGNORE_NAK on reads and force flagged messages to PIO.
+- Reject I2C_M_NO_RD_ACK; leave I2C_M_STOP unhandled for ov2659/SCCB.
+- Link to v1: https://lore.kernel.org/linux-i2c/tencent_0D2E46A782AC418BC52A1BBF04CA1AC98E09@qq.com/
+
+ drivers/i2c/busses/i2c-imx.c | 37 +++++++++++++++++++++++++++---------
+ 1 file changed, 28 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/i2c/busses/i2c-imx.c b/drivers/i2c/busses/i2c-imx.c
+index 38d15a8253c7..e91c0fb2573f 100644
+--- a/drivers/i2c/busses/i2c-imx.c
++++ b/drivers/i2c/busses/i2c-imx.c
+@@ -611,9 +611,12 @@ static int i2c_imx_trx_complete(struct imx_i2c_struct *i2c_imx, bool atomic)
+ 	return 0;
+ }
+ 
+-static int i2c_imx_acked(struct imx_i2c_struct *i2c_imx)
++static int i2c_imx_acked(struct imx_i2c_struct *i2c_imx, bool ignore_nak)
+ {
+ 	if (imx_i2c_read_reg(i2c_imx, IMX_I2C_I2SR) & I2SR_RXAK) {
++		if (ignore_nak)
++			return 0;
++
+ 		dev_dbg(&i2c_imx->adapter.dev, "<%s> No ACK\n", __func__);
+ 		return -ENXIO;  /* No ACK */
+ 	}
+@@ -970,11 +973,15 @@ static int i2c_imx_unreg_slave(struct i2c_client *client)
+ 	return ret;
+ }
+ 
+-static inline int i2c_imx_isr_acked(struct imx_i2c_struct *i2c_imx)
++static inline int i2c_imx_isr_acked(struct imx_i2c_struct *i2c_imx,
++				    bool ignore_nak)
+ {
+ 	i2c_imx->isr_result = 0;
+ 
+ 	if (imx_i2c_read_reg(i2c_imx, IMX_I2C_I2SR) & I2SR_RXAK) {
++		if (ignore_nak)
++			return 0;
++
+ 		i2c_imx->state = IMX_I2C_STATE_FAILED;
+ 		i2c_imx->isr_result = -ENXIO;
+ 		wake_up(&i2c_imx->queue);
+@@ -987,7 +994,7 @@ static inline int i2c_imx_isr_write(struct imx_i2c_struct *i2c_imx)
+ {
+ 	int result;
+ 
+-	result = i2c_imx_isr_acked(i2c_imx);
++	result = i2c_imx_isr_acked(i2c_imx, i2c_imx->msg->flags & I2C_M_IGNORE_NAK);
+ 	if (result)
+ 		return result;
+ 
+@@ -1016,7 +1023,7 @@ static inline int i2c_imx_isr_read(struct imx_i2c_struct *i2c_imx)
+ {
+ 	int result;
+ 
+-	result = i2c_imx_isr_acked(i2c_imx);
++	result = i2c_imx_isr_acked(i2c_imx, i2c_imx->msg->flags & I2C_M_IGNORE_NAK);
+ 	if (result)
+ 		return result;
+ 
+@@ -1248,7 +1255,8 @@ static int i2c_imx_dma_write(struct imx_i2c_struct *i2c_imx,
+ 	if (result)
+ 		return result;
+ 
+-	return i2c_imx_acked(i2c_imx);
++	/* I2C_M_IGNORE_NAK messages never take the DMA path. */
++	return i2c_imx_acked(i2c_imx, false);
+ }
+ 
+ static int i2c_imx_prepare_read(struct imx_i2c_struct *i2c_imx,
+@@ -1267,7 +1275,7 @@ static int i2c_imx_prepare_read(struct imx_i2c_struct *i2c_imx,
+ 		result = i2c_imx_trx_complete(i2c_imx, !use_dma);
+ 		if (result)
+ 			return result;
+-		result = i2c_imx_acked(i2c_imx);
++		result = i2c_imx_acked(i2c_imx, msgs->flags & I2C_M_IGNORE_NAK);
+ 		if (result)
+ 			return result;
+ 	}
+@@ -1400,7 +1408,7 @@ static int i2c_imx_atomic_write(struct imx_i2c_struct *i2c_imx,
+ 		result = i2c_imx_trx_complete(i2c_imx, true);
+ 		if (result)
+ 			return result;
+-		result = i2c_imx_acked(i2c_imx);
++		result = i2c_imx_acked(i2c_imx, msgs->flags & I2C_M_IGNORE_NAK);
+ 		if (result)
+ 			return result;
+ 	}
+@@ -1415,7 +1423,7 @@ static int i2c_imx_atomic_write(struct imx_i2c_struct *i2c_imx,
+ 		result = i2c_imx_trx_complete(i2c_imx, true);
+ 		if (result)
+ 			return result;
+-		result = i2c_imx_acked(i2c_imx);
++		result = i2c_imx_acked(i2c_imx, msgs->flags & I2C_M_IGNORE_NAK);
+ 		if (result)
+ 			return result;
+ 	}
+@@ -1612,8 +1620,9 @@ static int i2c_imx_read(struct imx_i2c_struct *i2c_imx, struct i2c_msg *msgs,
+ 	return ret;
+ }
+ 
++/* I2C_M_STOP is not implemented between messages; leave it unhandled. */
+ #define I2C_IMX_UNSUPPORTED_PROTOCOL_MANGLING_FLAGS \
+-	(I2C_M_IGNORE_NAK | I2C_M_NO_RD_ACK | I2C_M_STOP)
++	I2C_M_NO_RD_ACK
+ 
+ static int i2c_imx_check_msgs(struct i2c_msg *msgs, int num)
+ {
+@@ -1624,6 +1633,12 @@ static int i2c_imx_check_msgs(struct i2c_msg *msgs, int num)
+ 		if (msgs[i].flags & I2C_IMX_UNSUPPORTED_PROTOCOL_MANGLING_FLAGS)
+ 			return -EOPNOTSUPP;
+ 
++		/* The receive path cannot handle zero-length reads. */
++		if ((msgs[i].flags & I2C_M_RD) &&
++		    (msgs[i].flags & I2C_M_IGNORE_NAK) &&
++		    msgs[i].len == 0)
++			return -EOPNOTSUPP;
++
+ 		if (msgs[i].flags & I2C_M_NOSTART) {
+ 			/*
+ 			 * NOSTART continues an already open frame. The first
+@@ -1711,6 +1726,10 @@ static int i2c_imx_xfer_common(struct i2c_adapter *adapter,
+ 		use_dma = i2c_imx->dma && msgs[i].len >= DMA_THRESHOLD &&
+ 			msgs[i].flags & I2C_M_DMA_SAFE &&
+ 			!(msgs[i].flags & I2C_M_NOSTART);
++
++		/* A NAK'd byte may not generate a further DMA request. */
++		if (msgs[i].flags & I2C_M_IGNORE_NAK)
++			use_dma = false;
+ 		if (msgs[i].flags & I2C_M_RD) {
+ 			int block_data = msgs->flags & I2C_M_RECV_LEN;
+ 
+
+base-commit: 95793dd6f77dffe55ebc81c06df5880a5af88126
+-- 
+2.34.1
+
