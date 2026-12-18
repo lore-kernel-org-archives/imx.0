@@ -1,57 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797576790;
-	b=TOsXik2rnQp3oFi3/sf3UkFQm1JI5CWq2EvGpRjSqdvBGT1BB4isJuoF2Qe5vEj0LGpc
-	 UrnWk06YbN4TmiUg18qeB9iPQiCqp8QKu79IYS+07Y7bgFL0bwPTYvsUeUuOHyZJlYNTj
-	 2ZP7ghoeBZ24MJLx1QrW1jTdi4lnUiTlf0kUmXvQvFIv4NHvi+k0Xn4FMwVgSYpkcCkfZ
-	 yt37czMtPHhg1BpRTfz2KcReL65mmLFHLBYfW0/JpHqYOwgM4HyxBpEvUwPBhWiOyHN6K
-	 AFQc1+TsNBFR88W2lXJ6tqIpGsx97mD9FuxwYll3DtXE2XnBeCIpVnRzdmxr9OzNYIw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797576790;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Ln1mVE2vl4b1eIDhvbofasf6Qp9T7JP8UijcgFfvEmA=;
-	b=FjF2ZBluv+5VpMXN91G/+8lMsbu+lVEPHzjaNqQwIbmtc3sJm6Jx6ecoZw4/wSSaJbqe
-	 mS75bDghzs6BOUUHpc1SpD1bt2Q81y/J6xBGxvOl1kN2A+28t2D8Od6ZV25i+4aDn2QDM
-	 +TyXxUw3lBwC3lhAPOJMOWruA9TTgtuv9c20eeY61MuxtKl68QbcqXj0vgusG2OgTLqdV
-	 Vp4Sjy8oWR9+fp6qlduetXcjT89SjsBLwB7SKbVY6LZBCi2+TKKri6/xv9h0cqMInus13
-	 U1ZxpaXq7TKfi8sf8/E9QTkJAogsuEa326DrXfkVRf7rRDkZv/zJ/2kK1zXhaoF2Dpw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LDhJd/hb";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.23
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797578446;
+	b=P1gKjL1l34BkSpBLlw5PSwqJn/luOJgRUolVcalE+eQZ0sRi2kz6EnBNnZ6QLmdT1gjn
+	 8ObDhZkdZ2e8tzs0RP/mEkyCneWNPlH/eqQHYOhahdJ7IKbV3mIK+Abc2nlWKPG2J6Ktt
+	 c+bgMCxeFcGMWoOUi3Mts33Np0ZS50rp7jg/pqqn8wrUbekr3UebeDt1v7h/4S2NhkMb6
+	 nQc7Mz8MUd3AoTilo+sW6Orp08ZIOtfp8+ttoK/gX65Rg6lEKHiAodiYSAuO9wzXCHo+1
+	 AQk3ej0k9hQAUbuECXBOYMw9oxnQ7rv9MPNO9tp+LTEqqaDForLbB9rjhKrifauurPg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797578446;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=HZz6R0ZNQdOf9cRgaLj2kwvwhuTiPZcO9Gg4Km+vUuE=;
+	b=svDGBb8l5AIGWEDWmXPozTRiZq4YGomQP5cJ2Xm39as3EB9e03mMUgzD2LLSmJNvYGOd
+	 4IX9lM+Okb96kHydqf/+49CCarQp6jwJPcZmqJ+FqkkUMEtYi8BVsFLSr/iCF6UrjT51C
+	 rKa0PelM4uNghNHMwZa5X9TmMtNbtXiYWWrzUfM+6VkR/TbtAzfeFNgEPKQFnq/qWzVMF
+	 cJecpgKghRpjxpSZmnT4I4JJ+6C7FE/kZ/aGApZ1wniwCcsYRV5/P4t95afKpBxRGemlB
+	 IpD2kfa/Bp633/757V4eO/JPro/70/iPuj5zldTcr73tMlbwG/dbsAZ2fXz9OwXfBdg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=OyRcWzFD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.23
+Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011023.outbound.protection.outlook.com [52.101.65.23])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9D5D606A32D;
-	Fri, 18 Dec 2026 06:53:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5796C606A32D
+	for <imx@lists.linux.dev>; Fri, 18 Dec 2026 07:20:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5796C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LDhJd/hb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED2281F000D9;
-	Fri, 18 Dec 2026 06:53:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797576790;
-	bh=Ln1mVE2vl4b1eIDhvbofasf6Qp9T7JP8UijcgFfvEmA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LDhJd/hbwXRM3daEdv00zLSKMvsemvSOtrIU9BmIvfIg3/eLh8ymr4cpI9VDMSS4T
-	 vpFRV42UIcJMYkHDQ6KMQr9qQWeY90I5gQZNMT4GbHMOAzTdlAY2XQ3JdgKZtXHT6e
-	 mDWrE0kx5Bi2a+wSVBfDZ4aIOMYQLBlZudXx96GHB/EbHGafzQnXR+HEPSiOWS+8vo
-	 Jn0YdZ9c9I7xoW4Cg5alpvettkZ28Sw2jNJw4q5mMHY9OhRXtUuD2UzL76xrQaHCrD
-	 1451wiZa/0EDz/4oWuc3IqXQYHfI95btiheHn87IATVNgXF+ndl4Wu5hnAd4aS9oLT
-	 Nda6xRM9/2z4A==
-Message-ID: <sashiko-outbox-276855@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] arm64: dts: qcom:
- monaco-arduino-monza-camera-imx577: Add DT overlay
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nihal Kumar Gupta" <nihal.gupta@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261218-monza_sensor-v1-2-b2bc4891c1fc@oss.qualcomm.com>
-References: <20261218-monza_sensor-v1-0-b2bc4891c1fc@oss.qualcomm.com>
- <20261218-monza_sensor-v1-2-b2bc4891c1fc@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=OyRcWzFD
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=al2rku/yi1aquNI0sCtikKlbKJGWh1jce1Cj1HtREYS13JligP5yHUjCAoExywTqUBeSyTr4g+kGJmcmLbB8o6fmgVPg4r0NmcikboR4Neg6RL/V0pOe9SifnZOtbo1jxeGMjH05hvUQST9Yd9OSNAoQJmrQYBj/H3hcjRob59wobtmxX4/LgIgEzD+B2tkawT8r6nb8U3vpKGWtTGe6F325ppYrpx6+9jKG8HuINN5BFAfQ4IvmNcFdRFv0SJT/K2jCk0K/VINvFkouP5yz3JuDF9W5E5zChdImkVOwyiCGC12Mj5IbKU8v3as6k/dfJFzoJdxxnOjB3UwZYOJH9A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=HZz6R0ZNQdOf9cRgaLj2kwvwhuTiPZcO9Gg4Km+vUuE=;
+ b=eAAjZ3srLcHc2Of6hmUIFwVoik7ervnPr/agj2T7xcNVZvP2p039bpl8l1uHPuon9wL7vh+jCBoz/rni6naPCcOWVticHTOq3bBo284FN6tcK+xt+FXxZGkpEhk+Ef2adrpyO87cdIUIHIm7URA59jUCEG4yZ+GayGSbhouNbLP1AfiTZR6Yqk7wmlLzOsV7ca6g4DXaPUtayAOhEwuoZ+ywmnB/SbNXr3PytDpRBc+/Xr0gCx5ZL7gSZsVC2WBiGRACAf6U8ao8xFRW93ndWgd4Cv2+a1A13Sy8pReDsgNRtJTaHfx/SXtPBc1737ZJ2jy9fTyInY7NtMM72p2o9w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=HZz6R0ZNQdOf9cRgaLj2kwvwhuTiPZcO9Gg4Km+vUuE=;
+ b=OyRcWzFDjlZQjEGgwknO6O5RUmucqReAmdFsFdEd1Ra0PVguKLrwMMHV6F5FDcWZewANmJg9xLqSztkDWZaHhbSjC4DkrAJPxhnmJiTgfhgQSrQBnx1frVPV5pYaTttw5yP2WYaeWUnxw0ttktDLg3Fpo5oi5b0zY0+bnE3OcbOC1maxWobvAJubgW4HjmJueFCrM5wFhosSjTF+kJeX6dHtjWsHQSvZfa2BLmSZE2lPKGtdpZYfUE3qr2z9gsMJZdN7m8q80OPktsQSI2QvSpYzfy+J6TEOkJ/Sthn7MMLR52KuXu7AWtLik6wbcqwNegPJQwbtgDmzO0/Dii80eQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+Received: from DB7PR04MB4474.eurprd04.prod.outlook.com (2603:10a6:5:3c::17) by
+ GVXPR04MB11654.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec 2026
+ 07:20:42 +0000
+Received: from DB7PR04MB4474.eurprd04.prod.outlook.com
+ ([fe80::c22a:1b5e:12e7:8b3e]) by DB7PR04MB4474.eurprd04.prod.outlook.com
+ ([fe80::c22a:1b5e:12e7:8b3e%4]) with mapi id 15.21.0709.015; Fri, 18 Dec 2026
+ 07:20:42 +0000
+Date: Fri, 18 Dec 2026 09:20:31 +0200
+From: Stefan Ghetu <stefan.ghetu@nxp.com>
+To: Alexander Stein <alexander.stein@ew.tq-group.com>
+Cc: Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+	linux-arm-kernel@lists.infradead.org, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>, Dong Aisheng <aisheng.dong@nxp.com>, 
+	Jacky Bai <ping.bai@nxp.com>, LnxRevLi@nxp.com, imx@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] soc: imx: Report i.MX6QP in the SoC device attributes
+Message-ID: <ayTd1DEoOP9-1cbO@pc>
+References: <20261215125033.2253286-1-stefan.ghetu@nxp.com>
+ <4491484.mvXUDI8C0e@steina-w>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4491484.mvXUDI8C0e@steina-w>
+X-ClientProxiedBy: FR2P281CA0177.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:9f::13) To DB7PR04MB4474.eurprd04.prod.outlook.com
+ (2603:10a6:5:3c::17)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -61,138 +96,70 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 06:53:09 +0000
+X-MS-TrafficTypeDiagnostic: DB7PR04MB4474:EE_|GVXPR04MB11654:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 12956b6d-ca59-40e7-aa9b-ad152c961109
+request-id: 521071b8-169c-4187-b1e0-08df5cd76caa
+X-MS-Office365-Filtering-Correlation-Id: 521071b8-169c-4187-b1e0-08df5cd76caa
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|1800799024|376014|366016|19092799006|18002099003|22082099003|10067099003|261022075727099003|11063799006|56012099006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	oeYgcQE3W0cRs5CejfuPJruXwPYGERsFdApdntxfrP2+DF7Ehh8ilGbhrMxbqLtE+trXyMES2iJzAiTNbigFvvVpR0k9QnrFJCEItEPrQiA7v9yxQ2z+hx0TCYekuLE8eAdoYQM41HihWNS8UDP1x4vi2ectgdSCgZy5BmV0fSrBQ3xNEeswvQ+3g5P93sbLMTKUqSeUsl7O0Fi8exvQgtboAMT87uoig7hJm+BI1ubhRVevGUsdVUwMEkWFc4+tmxxpH3jHOOJKd6Xmqjv9wOMWCaB4G6cv7VwZvn3Xqm++9JeEacL/lqm/FL3K/Fyk6odrf3jm7KETnu2mFNsb+t3Px4elsLFSXpevNfFtu0yJv6tp16lbnFkKIT0JoH+/WhJvwDNL7GJNb4cJORmIConV3E4/MQ9Jz8BC4UaXrkh2Anny9qAaFbumsmQbZKYAW3DaZ86YicyhUkkHKIafrpHoj2IlE3mAZbj5HqL+OxEhNoSwHQlasgHO4/QCkM9tx0j/7tbtK46tp5/btgHxagJhFZTaFxin7EuwjIad3GshiTf9Ix0lsWO42CMRGEXWvT6cvgk/IlXVB1dePAsA4phtG1FfwUsbuZ98EXRPEsKolToMDGj5irODzngm2OE8u5rlMRS6mydkyqSzmXTg7qWfxMBqntQ0yz7pYPu1Nck=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(376014)(366016)(19092799006)(18002099003)(22082099003)(10067099003)(261022075727099003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?crj4VuUxdnDfXpunIeNkwzpntMiD8Cds4k4VXXTXv4bAJXOO947URZ/5c7iK?=
+ =?us-ascii?Q?7Xq4zQ0bsCgo4w46fkdS2dGLgUD+PPvdnVzJDCgHvMJ5mCFyEPi8d1xczqeu?=
+ =?us-ascii?Q?hYxwJlIgCsrVZ5ycKh3PA08lpfAoPBFp5QhtzOvwEcXRgBzo6ci1JGImFctA?=
+ =?us-ascii?Q?T/h1XKRU5hCymRWLuQbxPcyqvJoRT0yxWM+iH9WReD2b27R+hnzRrMrSTy/0?=
+ =?us-ascii?Q?7qcyYZdn85Y7D8wjvr/S094W69BfF8KEFbROSgkrEO9Vuo6mCEVYByv+3ze7?=
+ =?us-ascii?Q?JuFnLUpMc8aa57SvVejuO8rT9tpBm/o1HYR7WXfM3H3xC8inOt5wxClSECsQ?=
+ =?us-ascii?Q?IVdYY89PmK9zZ87q64o6RbjIF3wgzKU5IwbpBN4IqukeUhpRGXtHFqfWpzax?=
+ =?us-ascii?Q?sqM9Pz0Cz9sEsUUCrgGUoNA8BcbHikHY0WQFaVLHR4Rk7/6yBWkkVDYKS953?=
+ =?us-ascii?Q?N+MfVnQXI6fFn9s/Actnav7EWaNXwNp1i0K5zOOUNRQ1TJ+yZlIKMFbg4P2i?=
+ =?us-ascii?Q?aX/eMqgPAr0vYSSrHHx9CoaQMRMEoRjDsgOMwFtvEtPyAjM38bnHaEltAfLC?=
+ =?us-ascii?Q?tyPwqwfpqe7DAwU8tK14ZmkJ8yrJDnvOUzcLLjRVdOm2nB1R2bmJAzvNogFY?=
+ =?us-ascii?Q?PhttPAj/mkr+HakFlYIHLkB1aFH6BlzREv6d8erRyPJWmBjYjmlRR3GRTr7f?=
+ =?us-ascii?Q?0vxuLouRjMw0vewoOXCgE2psguuxGzPG4BZhiJjND4SLapjYXMS7+W07hkwD?=
+ =?us-ascii?Q?TqFsghzkJFSxPweS4ZjHbwvWKLbvjUnAtYQrKRAVYQpzA9KjqDhNw96Il5oV?=
+ =?us-ascii?Q?li69yfKR98yIc4js4pdTtWpPc/82An2wXJi8VKq/FLJ+7lGDzWC+2qZJKvQ2?=
+ =?us-ascii?Q?pt9kbXFNQTzSnxN4cC49CeTQ1yZcwgx6IkQSg9jUXtA+f9y7g9Lv+2Yrr8lo?=
+ =?us-ascii?Q?Sp0Pe2DdANjbUzY+tn7Dm8qtVoHNHr0/ARb9I5tfYtksZ7TMxZLwYBT052Rh?=
+ =?us-ascii?Q?irMh9ZCvvNYWL2xLdn2HM49uEVWFsps9d/rv1RFI+WQUoPUrsw1oiorVUgbR?=
+ =?us-ascii?Q?/uwQnwBU9n/T8xvbsdRML3rupWALKimDb1O4qJwM8x0HKnSGVLOEVGuK8SVo?=
+ =?us-ascii?Q?68e2Yrw36QV0rbz8G98XVsi7bdcnHkfn8V7RIEuUmTZVKkeClyF8vNZeuGBb?=
+ =?us-ascii?Q?Eu+71E5Zfxdy/99HC0GPQKpZJaJPqdWCnlke6s1qSwNCKaeQllc8ZcF3OFo3?=
+ =?us-ascii?Q?TcSd7mlDhAAg/e9zEvzdLExDD+ooVeMdcJ29DVecIKHLDpgbKgLvk8sAXpzp?=
+ =?us-ascii?Q?IQFXsgJN32xem3vxuVhEJqszKmT3jU/+T7bk5NQrtLQzi8WLax8qOyUOEqKi?=
+ =?us-ascii?Q?+3+IN7kb7PLU+xE5nZTlLDp2MGXI+eLo+OGlK8yNbxrKTdh+f8RPHGYAv0Vl?=
+ =?us-ascii?Q?n9WQPQtdz5cml66rIg2OAxb+NYUHK4+C/QdCxFtCmlllE9G04lrRi3TkwilB?=
+ =?us-ascii?Q?lF1hCSAgylrf8RrS/wY/X8AZL9CmRKNja3/iPjgyAHBNBvNlmN2LYrlAo1+v?=
+ =?us-ascii?Q?3Yhg+NjkYwDEPQSr/gzj+95FCJqtc/o5YE54bZlUGpFBvYS1BjyYzkEKp3l7?=
+ =?us-ascii?Q?5UucS1cEquZs44Jn0UOTYQofbV7e1/8H08e7NCWljUQ27TSpuS7078vy5mfa?=
+ =?us-ascii?Q?V+kwp9gk3d5jVkVu+qRNrgaAh99q85oGDKb/DgASSzam3r4u0ZJc2JKma53l?=
+ =?us-ascii?Q?XrTr19N2RA=3D=3D?=
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 521071b8-169c-4187-b1e0-08df5cd76caa
+X-MS-Exchange-CrossTenant-AuthSource: DB7PR04MB4474.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 07:20:42.5165
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: XsRDgq2ikHOM+q/Pja5ZVOlX6KbA6+MNlm/ZgmThhvogr3PkNaGqN0hoanEk9riSBMR3pwDFuemFDvW17fMCHA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR04MB11654
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] arm64: dts: qcom: placing cam_clk under &clocks breaks
-  dynamic overlay apply
-- [Medium] arm64: dts: qcom: imx577 reset-gpios uses gpio 64 instead of
-  65 (FLAT0)
-- [Low] arm64: dts: qcom: cci0 overlay claims unused cci0_1 pins
-  gpio29/gpio30
-- [Low] arm64: dts: qcom: fixed-clock node cam-clk uses deprecated
-  non-generic name
-- [Low] arm64: dts: qcom: unused sa8775p-camcc.h header in imx577
-  overlay
---
+On Wed, Dec 16, 2026 at 09:42:04AM +0100, Alexander Stein wrote:
+> That about the i.MX6DP?
 
-commit e3b7bba97c8e24096edfed282b2b4ca76f4ad232
-Author: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
+i.MX6DP reads the same digprog as i.MX6QP, so it is reported as
+"i.MX6QP" too, matching the boot message. Same as i.MX6D, which
+already shows up as "i.MX6Q". Telling Dual from Quad apart would
+need the core-count fuse, which I'd leave out of scope here.
 
-arm64: dts: qcom: monaco-arduino-monza-camera-imx577: Add DT overlay
-
-This commit adds a device tree overlay for attaching an IMX577 camera
-sensor to CSIPHY0 on the Monaco Arduino Monza board, and adds a clocks
-label to monaco.dtsi for the overlay's fixed-clock node.
-
-> diff --git a/arch/arm64/boot/dts/qcom/monaco-arduino-monza-camera-imx577.=
-dtso b/arch/arm64/boot/dts/qcom/monaco-arduino-monza-camera-imx577.dtso
-> new file mode 100644
-> index 0000000000000..36f3235649f74
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/qcom/monaco-arduino-monza-camera-imx577.dtso
-> @@ -0,0 +1,72 @@
-> +// SPDX-License-Identifier: BSD-3-Clause
-> +/*
-> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-> + */
-> +
-> +/dts-v1/;
-> +/plugin/;
-> +
-> +#include <dt-bindings/clock/qcom,sa8775p-camcc.h>
-> +#include <dt-bindings/gpio/gpio.h>
-
-[Severity: Low]
-Is qcom,sa8775p-camcc.h needed here?  This overlay clocks the sensor from
-the local fixed-clock node and does not reference any camcc clock IDs.
-
-[ ... ]
-
-> +&cci0 {
-> +	status =3D "okay";
-> +};
-
-[Severity: Low]
-Should &cci0 override pinctrl-0 and pinctrl-1 to use only cci0_0_default
-and cci0_0_sleep?
-
-As written, &cci0 inherits cci0_1_default and cci0_1_sleep from
-monaco.dtsi, which claims and muxes unused gpio29 and gpio30 and would
-conflict with another overlay or driver using qup0_se4.  Sibling overlays
-such as monaco-arduino-monza-waveshare-8-dsi-touch-a.dtso restrict pinctrl
-to the active CCI bus pins.
-
-> +
-> +&cci0_i2c0 {
-> +	#address-cells =3D <1>;
-> +	#size-cells =3D <0>;
-> +
-> +	camera@1a {
-> +		compatible =3D "sony,imx577";
-> +		reg =3D <0x1a>;
-> +
-> +		reset-gpios =3D <&tlmm 64 GPIO_ACTIVE_LOW>;
-> +		pinctrl-0 =3D <&cam0_reset_default>;
-> +		pinctrl-names =3D "default";
-
-[Severity: Medium]
-Should reset-gpios and cam0_reset_default use gpio 65 instead of gpio 64?
-
-In monaco-arduino-monza.dts, tlmm gpio-line-names leaves gpio 64 unnamed
-and assigns FLAT0_P17_GPIO to gpio 65, matching FLAT1_P17_GPIO (gpio 75 /
-cam1_reset_default) and FLAT2_P17_GPIO (gpio 82 / cam2_reset_default) from
-commit "arm64: dts: qcom: monaco-arduino-monza: Add camera reset pinctrl".
-
-If gpio 65 is the physical reset line, driving gpio 64 will fail to
-release the IMX577 from reset during probe.  If gpio 64 is wired instead,
-gpio-line-names is inconsistent with the hardware.
-
-[ ... ]
-
-> +&clocks {
-> +	cam_clk: cam-clk {
-> +		compatible =3D "fixed-clock";
-> +		#clock-cells =3D <0>;
-> +		clock-frequency =3D <24000000>;
-> +	};
-> +};
-
-[Severity: Low]
-Should cam-clk be renamed to match the generic clock-* pattern (for
-example clock-24000000 or clock-camera-24m)?  The fixed-clock binding
-marks node names that do not match ^clock-([0-9]+|[a-z0-9-]+)$ as
-deprecated.
-
-> diff --git a/arch/arm64/boot/dts/qcom/monaco.dtsi b/arch/arm64/boot/dts/q=
-com/monaco.dtsi
-> index a4943cbcc96c7..95f467a333b79 100644
-> --- a/arch/arm64/boot/dts/qcom/monaco.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/monaco.dtsi
-> @@ -29,7 +29,7 @@ / {
->  	#address-cells =3D <2>;
->  	#size-cells =3D <2>;
-> =20
-> -	clocks {
-> +	clocks: clocks {
->  		xo_board_clk: xo-board-clk {
->  			compatible =3D "fixed-clock";
->  			#clock-cells =3D <0>;
-
-[Severity: Medium]
-Does placing cam_clk under &clocks break dynamic overlay application?
-
-The /clocks container has no compatible property, so OF_POPULATED_BUS is
-never set on it.  On dynamic overlay apply, of_platform_notify() ignores
-children of non-root, non-OF_POPULATED_BUS parents, so of_fixed_clk_probe()
-never runs and the IMX577 sensor remains stuck in -EPROBE_DEFER.
-
-Adding the clocks label also breaks compatibility with existing base DTB
-binaries and is not mentioned in the commit message.  Placing the
-fixed-clock node under &{/} avoids modifying monaco.dtsi and works for
-both static and dynamic overlays.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-monza_sens=
-or-v1-0-b2bc4891c1fc@oss.qualcomm.com?part=3D2
+Thanks,
+Stefan
