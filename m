@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.44
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.52
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797558945;
-	b=QfTlSUDm97SGbCDcFvj/OsSXtqwkyeh/8h7csISv8F+TDeIeV4+1RiN/z3G/CbTSlKYl
-	 6h50x+JiDG/WEo4+corQ6tkgUib6xsjg3KP7Ejl8by1dH1gVSSL/dRku8ycCt2VnqmpSb
-	 lSailPvvLaUdk2G5lPCA+1v+IyXvqZVxdIXL6fMf7DxyfLjdCB6Dl38P9z60lK6+NHzDv
-	 MV3TZCl5eN88XLh3o19hO3wXjDRBYjhyWt4m5Si6N9e7b4AHkv/k4eCKyvpE1VRuw5DwS
-	 hU7gNKT9doxvvlBur+JYySHwZX9urrzGiM8R0/BjdVeBbZ7AnBh31sQiLaWNFoZxpEA==
+	t=1797558948;
+	b=C1sUrgVmfLPbJCyjKRcty5OTw88vPiakPlA/jchzu05aRzi6DnAs21r0DIeCbQEpPWLG
+	 JHW3Tw5CSks5Hgfeim2BJpr24liYUydXNL4cu6g/WNZV6CCziI1BcrgHTjFuBwAghz6KX
+	 mspUknlMA+AGF/xSTvlZniK0jVox+C4E8dz9khxj6X7ZPxxoYFgPTvpyQuy1r789uxdFw
+	 vQjbMPEFy+JvxvM/IwBOGxT4CLqmXIApaQCg3+0BoX8yRUJN7QM52XqLcMVw6lEomINku
+	 zpzOEhkxHugd3xNwRh+bUcRDFAABrlwPdKCwNBrQ35SR88ywIdJKKtIZXnm2aomn9xg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797558945;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797558948;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
@@ -25,59 +25,59 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=x81csod/IIHLEP8YtHfxrFGnTYnpJGO1dA+tAYykGVU=;
-	b=iQd2GFf3NvNwNP8uqGb6P+700OnfUxNPiFQ0ktgNiegoZ3CfFySAF23dl8qAAyAERfDL
-	 Ed8WNwWSa311pbGWgnVFDPBxtjnN/rSqs2+M2ueqMSGk+8+uJ3NRSnqtAWpKPr4uzLpbK
-	 ZUS0QOwBXqy6UtuBmDbqbQiny/ofpXlqJUtGrd5s6UTM3lIX9YAMQZHeYn7LjClG7jwN7
-	 Z0GQW5q/1dL1HeRlT3Dmx24uim9Zkuua4tthiWXa/yo+yC50znxEWN9Cv6UxWGQbo4KlR
-	 Z8kFGb4SFNISM1t/vnSwFHNeq/A59OX17EbYqvpxeEl8fzDo/ZS3H7mJLSVOeatK3VA==
+	bh=0gOU42lyqL3GFEMFfW5xo+sUQw3QOC8BSelPkNPk20c=;
+	b=vlWx89Syk7/jqJQUWPwHUyN+02ZN9xXX/rQUlRvywK1r9hst+f1OnPMcr3yrvQMmwBON
+	 cnWVVSF5naQGK9OFuEjBC/bq9p261DRNyU51pA8EuTP7rqIkUWGYTCSHJZTJS+HHJ7PYR
+	 Jo3yCaS4uaiclybWnHnlwyjAiMjFS9GGGEqtrdk/gpJsqHC7OCYmCj0FMg8wJygGgeZqX
+	 bchPm5nt1KIfDcnQFokye6viqsF4NBZmNBcctqkMOX0t7sKFNMxZLG1r4neM6fFyCBS/i
+	 Z3218KE5S6sPAShizsqEeLeM6h9FgMX9mtD3vO7v+M7njXkSNs1+/Bt5Tm06ru8cJ6A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.nxp.com;
 	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=NcnKpCPz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.44
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012044.outbound.protection.outlook.com [52.101.66.44])
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=rUXlxRUB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.52
+Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011052.outbound.protection.outlook.com [40.107.130.52])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A2EE606A6B7
-	for <imx@lists.linux.dev>; Fri, 18 Dec 2026 01:55:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A2EE606A6B7
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 583C7606A687
+	for <imx@lists.linux.dev>; Fri, 18 Dec 2026 01:55:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 583C7606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=NcnKpCPz
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=rUXlxRUB
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=tzwcyw61C3T3sDfMiwu9Ei7Q4pVLTpTfSxWnNHA27zPvg6ZEXM9sMnBE7JLsUVHaUXVjn686fol0LzW8BULowz0nQPYHq8XI/7dPbdwX3foXn8/UF0gu516juTgAyOHWaQTXYXcKjcbmkpO0XoeGJicJ9Zwxdc39HBHIcvkKLqCN3DMXrxsNqEtnQ95SBD8X71CNOiMYymWRdx3T+4iUyvR0VHNj7F9ChLAa3pJCQuyV02qlkvYPlHdxBf3G5HuGlgphjZ8tIY6e/EPKupueeyUPOEix0Vw4Sl/RPSuyExGcJzY8rKUMZb+2ModZsG7ZePnnovOE0Mzu/wuJl3E20Q==
+ b=tLi74TYOTfA7NnDNdAJp13l8GowAUiy7FkpDLoxecIpi3e8e8pER5Z4L8d7jT2rjmGXUPK2bh+Y7TH3zU22NLxXH6sqzaLjzOgjKxgG7O1RclVFcecFZVLb7xbddk9bRmVa02yefRl3UXYEV8h2sRQm6SKgKNGDQiX9JqQYY99BYhnEjrJv3w4+RaHpuHkSRJfZFcTZbkgmDqxR0Nnxz+Lv2Q2ubQcSroU63jAi7qBufliT04Wd+H2WrW5g85Go51HC4HPqK0zVemWhNNn/d1b8gBgNThllZnHYdHadJhHYO2SPgezePDxYyYviTI3PJJ1i8qH+4fZRaRQIS+n1gFQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=x81csod/IIHLEP8YtHfxrFGnTYnpJGO1dA+tAYykGVU=;
- b=pae+KXEeM375fucDcAnkFAUoPL9tIlPcacXsAibAOLKO/9wfp65OguTrvO3sIjb+3y7BMkqjSnDBV4sStyBblciZmfWI6HMQ2mqNx54c3ofUcWy2vd56EREqYBRPY2y+JyumEOoCVV2SYK5s/ZE91GONR5nfWYD73xoHvlXaglIAYu6bwa8TwrHnzXXVftB66jFjETCqmQrFYFoWP8ztUnZFmdHvcz/3TqSkDcWluCA+9U+dwlfO528w2DJqJ/2onxXNzq3seeh5IeJbQxatM73Ew1qui7L0rNHD5Qke9T/YrcgKRbcNCOPjxJ1McXAbb25A+coT0I0Nq8a46LIz4w==
+ bh=0gOU42lyqL3GFEMFfW5xo+sUQw3QOC8BSelPkNPk20c=;
+ b=t0JRjL1nZv9AQIWltaFyPFDObvLlKK7+0wzru7CCaTYGIeHuCEImbW+Zsue2CGN2czUvUBek3WwBWOAEnJ4jpihzH714o+LxTHJkxssBqK67h16vkNaOVGhC1lKGN0OZMF55HdV4CO4ftve/1jmyqF4KoR0GDfG4rbz2haNWrTd3Vr4OclonVMRaUNl2jn6o+Y5Ojo9rU6M7UWM2/49uJBKBCLJs7XfBc3eOXmethsF8cNImHxljvb7bakYe5NBDioisJmWzFDGiO99LrZLKing9fEywG9YYpbeereKqp7hfUvGAHwEfJQltzxrO97qf6ZcrnUbQuqb5uNPrKonqJA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=x81csod/IIHLEP8YtHfxrFGnTYnpJGO1dA+tAYykGVU=;
- b=NcnKpCPzrOhSxC1OkdxyPBmtwelV0f5qOgsXEhHeu8wdvlIfNOClVF5Zqfc+OTy18e/+1yGBN3JO9mV0A4JaVxlEFUdcZX4M49V44lCuyflt7Mbe+K3A+jbJlHhbATxvf5vd+g0rj1yH9pO0Bu25w63Ori6iUfWmCpQUwoxc/df0SoVGhHMwckiLmuUiU0QeXtduRtGqhOsTeyf4Uai581EsBfMPAaxlb4YEb9yDUxYkEXbvVIEN4ldKSRjRG+r8khNWkYr4mwzR9keMOAokzTb6X4B9pliZWaFeIepOqJrOqoJFtUTFs4QkOxAtITda6q2tIjat0xJDGKj8+AaGSA==
+ bh=0gOU42lyqL3GFEMFfW5xo+sUQw3QOC8BSelPkNPk20c=;
+ b=rUXlxRUBggsUVG0WpVKGKEO0qV+ldPWsNzcE9KORXmq/FF3mXBk+Ny8VsEH4Mh90zmSe1WfYEBjhfkfCkdAuEh4n47OPCnzedo5fjvpD/xb03Vqko1100zHqIRBg58u9N3tsN95lPKaL5yYhJJce/DzsymK2iyo98d8htrXGLTItIOwWwQmbRTr9Vc+K8r8x8dziOAqxC4tzX8u9sc//ulOwwhkbQWlEdbKzcIhn4YNfhTRKrF9bewu5iosZ/cVkzcoJUz7FfC+REDM2TVWfoEf+YccWdYuNhx7YLyNEcdt44cumuY273IWnE7fbwzWNvzlHKymqc84CmS5hAy7ezg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from DB8PR04MB6667.eurprd04.prod.outlook.com (2603:10a6:10:10e::22)
- by AMDPR04MB11679.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
- 2026 01:55:39 +0000
+ by DB9PR04MB8447.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
+ 2026 01:55:33 +0000
 Received: from DB8PR04MB6667.eurprd04.prod.outlook.com
  ([fe80::e1b:d361:7aba:6960]) by DB8PR04MB6667.eurprd04.prod.outlook.com
  ([fe80::e1b:d361:7aba:6960%5]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
- 01:55:39 +0000
+ 01:55:33 +0000
 From: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
-Date: Fri, 18 Dec 2026 10:00:48 +0800
-Subject: [PATCH v7 2/6] media: imx8-isi: Exclude RAW10/12/14 output formats
- on i.MX95
+Date: Fri, 18 Dec 2026 10:00:47 +0800
+Subject: [PATCH v7 1/6] media: imx8-isi: Apply RAW output configuration at
+ runtime
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-isi_imx952_v6-v7-2-f745c3c4864d@oss.nxp.com>
+Message-Id: <20261218-isi_imx952_v6-v7-1-f745c3c4864d@oss.nxp.com>
 References: <20261218-isi_imx952_v6-v7-0-f745c3c4864d@oss.nxp.com>
 In-Reply-To: <20261218-isi_imx952_v6-v7-0-f745c3c4864d@oss.nxp.com>
 To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
@@ -92,14 +92,14 @@ Cc: linux-media@vger.kernel.org, imx@lists.linux.dev,
  linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
  devicetree@vger.kernel.org, Guoniu Zhou <guoniu.zhou@oss.nxp.com>
 X-Mailer: b4 0.14.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797559248; l=7076;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797559248; l=10298;
  i=guoniu.zhou@oss.nxp.com; s=20250815; h=from:subject:message-id;
- bh=udo+rEyAZgp10PYXhCsrIWQ6EWZlByMRwIGmX9V4Lwk=;
- b=2ZCY+CyNN/F03NJXxQ/QG53xRaJbjqWkFJZyqVU9EnRnUoKE9g2XPgy501d1qPb+ZM+t1cJ1y
- sVG7CK9BxqHAULD5Uv3ZFFE8TKpImecEFaT58BbVEzUTpHDIuZ0qRab
+ bh=KVR2L/aOqUNMayCs7Q5B8AuUNS/wzV/nSiSqaTMOet8=;
+ b=W5pRWWl7nsvmq1IVoDYZNaWCm9kenYxTpNaIYUxen8rd1BDNgNngBxh1hscn4aWr8BcSn1HFH
+ nYdaLy7ce16DMrcwSxzsqUH/bTocwMmSV9Knsiq8xzo99IEsc7qRHgo
 X-Developer-Key: i=guoniu.zhou@oss.nxp.com; a=ed25519;
  pk=MM+/XICg5S78/gs+f9wtGP6yIvkyjTdZwfaxXeu5rlo=
-X-ClientProxiedBy: SG2PR06CA0245.apcprd06.prod.outlook.com (2603:1096:4:c8::9)
+X-ClientProxiedBy: SG2P153CA0036.APCP153.PROD.OUTLOOK.COM (2603:1096:4:c7::23)
  To DB8PR04MB6667.eurprd04.prod.outlook.com (2603:10a6:10:10e::22)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
@@ -110,247 +110,324 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: DB8PR04MB6667:EE_|AMDPR04MB11679:EE_
+X-MS-TrafficTypeDiagnostic: DB8PR04MB6667:EE_|DB9PR04MB8447:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 99be8c01-6656-4396-8500-4271c618ae2d
-request-id: 86b8dfae-7a6f-40e7-8d5a-08df5caa0411
-X-MS-Office365-Filtering-Correlation-Id: 86b8dfae-7a6f-40e7-8d5a-08df5caa0411
+client-request-id: ef9447d9-4a3f-41f2-a43a-5bcd66f6014b
+request-id: 899566d2-3741-45ad-6ea5-08df5caa0068
+X-MS-Office365-Filtering-Correlation-Id: 899566d2-3741-45ad-6ea5-08df5caa0068
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|19092799006|23010399003|366016|7416014|261026140227099003|56012099006|11063799006|261009223027099003|3023799007|921020|18002099003|22082099003|261028144727099003|261021121427099003|261022075727099003|261102123227099003|10067099003|261022105027099003|261021123027099003;
+	BCL:0;ARA:13230040|19092799006|366016|23010399003|1800799024|7416014|376014|56012099006|11063799006|261009223027099003|6133799003|3023799007|921020|18002099003|22082099003|261021123027099003|261022105027099003|261021121427099003|261028144727099003|261022075727099003|261026140227099003|261102123227099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	1Vzhd+IIKyhpblUYAUEAbLLgiZTvB6EcjDon0fSTqcInC42XbbC405RYK+EnEK3tBLfHulUsNy+2RodPj9miuhHi5ZjySd1mUuuZIjdy1ZpdMao5+NZal46EoWt97maS2MRwR/CZaH7FUFZTfMdz1dhLAZGj9eQxxtrOm8jLrlLKaomEcF3olyRM8JZEofzgOFHpzXEWgNP5BStU8GEqVi2OMBzs2xDqgN9QcMiny9zCRRB5LJsNLIJuBnhUqbaak0fRpWvYKYOf44WkZhu26pH3jdCV+cWv1zzp1hIeK57LvzyXKuuhdQkDY/UnNoP/1QpuvDKNUwteljw6KqaXZLSkIDSmnHVSzn9cpSNKpHj/Kf2wffIYw/O7BGBOEAP3NZtR5QUsPwT4ea/loI5xF2BNgu9LOJCQNeLSyVq2VNhkgxcNWHPdRDTdvHecfA1iOdwPSqc12jq57hNFk8LhtYXo9ZsGgghV7aRGc2c0FUgpI1ZE3BCcStZgcn6yB1fShR01AEAQGCONJdPPnbYolXFaSdKU+UKp7Wh0hhmUd6x/xTZmJrNFdzEKtPb7DAfIzLEEEgAsMk30gjk1kkxJa9afpKX1IPzU70LIRdQHRhJ105fVTQqiiVlDQFq+11y2qwcsnAb7f2lH2GTV7mGT78PJI19jk/mUruA5UOv2SGDtUyatVEowYYdsgtjOTg8lqdraX/dGuaSu3hRMW2GgwQ==
+	5ybP9Aj0ZYjfFFt6paxGTyQS3O/DW5aUMZrAi4a5T29c4i2eHAOBShYG+VdxlfHVc66601JMHe3wK/FhlVJEwlsFMC4fdjhyYRi7jmt/XT14ld9C5aHdXNUwF/vvwIIyfrlMeuAOoInsKjiNbAthFkd6oHZWDzZVKLm54Fy+O16XDto0fTua3jxRjyN3RbX0SO2iWL5o1PT5PGfrxcBCR702LLQCTYozDMOykH39lhii/w+mkolqTDdCDIsiL+xnn68e/bpakDxeeMSBGzUpKf0KaXx+i6NcioZHawpZMsrtQ+TD9djXqMYsSWZXUtb13VEaCLYnWgE8NOwUrEMQR6epRzOVlOItoyPu27oUB3GvhrKr2uUi7CzFisgwWMnT5PNd+ppgTrO1iXdjeofkoOw4N9u0SJ5Ku8Szhg8VnCWD20Chs68mJq3FoTLSBHPbE1bQFv9gHoQTviihd/S+gycAPd08sMxu8IQovzH79ssrzdWuzrIXmRTtF7NoFdOiAPeK/IHpa7KsCppzBvIO9LweFXaI+16t7YP3UHkRovZ+lsoW+FAhpL+AUwlryzARMGu8gDGYPZJqtLz89LeF5G+y4G2+KwIolxTEZLA1fawGabsISc7UJA0qn903+sjgb/MwseQnIocUuNqjIKx/sEhOEqtibJuL1yDyfjSDCMktM/lbqvmqwMnubzmD3wWQ4FxaEEL6OdmOMckkivT44g==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(19092799006)(23010399003)(366016)(7416014)(261026140227099003)(56012099006)(11063799006)(261009223027099003)(3023799007)(921020)(18002099003)(22082099003)(261028144727099003)(261021121427099003)(261022075727099003)(261102123227099003)(10067099003)(261022105027099003)(261021123027099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(23010399003)(1800799024)(7416014)(376014)(56012099006)(11063799006)(261009223027099003)(6133799003)(3023799007)(921020)(18002099003)(22082099003)(261021123027099003)(261022105027099003)(261021121427099003)(261028144727099003)(261022075727099003)(261026140227099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?L0Vxb2dHOTh1aW13NUdMVTRXY3U2K0V5UE5PYzI4K1hEMG13TUloVFlOZDBC?=
- =?utf-8?B?bU4rMjB1Wm5NcyttcDNpKzVKVDN1RWVmRlAxWGVvVEdJRDAwSTd0Q0dMRWE4?=
- =?utf-8?B?QlFnNFk0VW0xcHpHMnRiLytlTy9TZGIxMm9GdksyME9zMnROQ25RU1ZFNzBM?=
- =?utf-8?B?cG5YYncwQllsMmhiZEZkak81cmdSRTFZcDZmaEJYQTZZblJuSTN4cnVPVkNV?=
- =?utf-8?B?TWZiYkMwQUg4TWZHNnVQRHBwUHF2cGhEVmppOVFUeDgwUXVxaGkrb3BubmpQ?=
- =?utf-8?B?TGE5ajFKOFJTVE43RmNvdVhTNkRDV1FtSmtWR1Q4dmx0bmo0M203eGsrZGVD?=
- =?utf-8?B?U1NDclhyUlc2b1g3STdIWUtFSCswUmd3VWNRWkp1dWk4T3M4ZFhDVEo1aktE?=
- =?utf-8?B?UEVKSmp6NUxRQ09pWGdPRE9Qci96dzRvdzU0YlcxbUIvMGtsN29VNnBKQzJs?=
- =?utf-8?B?VWViczh5dGZ0TzVwL1JoVmJITTZmdGg5c3hQbGRtSzRoeU9ZbHpJaXpzU1Rn?=
- =?utf-8?B?MEo5R083RFhvaHdiVWVFOXZoeDdTNHZXZytCVGhGaHl6N2xtd3p1MlI3MkxS?=
- =?utf-8?B?OTdCb3JsRW8veGQ4eUFrMTROWmFjMXBSY1NRdUl4SnJ2cGxOTlBxcjdhQmJq?=
- =?utf-8?B?eWQ3MERCYTZhSmZJVWM3cDNmTVlGTW5Hak5JSzFwYklNVnlNaHdIR1ZPQ2V1?=
- =?utf-8?B?SXk0YUY4OEZ1RW1adHdUTjFoOW0rR3FNSXNhZ3Z5RGxjd295RWZid3k0SDQ3?=
- =?utf-8?B?alB5RDllU0xNaitJcjNqTHRLS1IxRElQSUZlOW45YWs0NGZFcVFYcThZQ1ky?=
- =?utf-8?B?UGN1SU96WGV4K014NnZaYWVTeFBpbWxNYThLeFo0cGkzeDdqWXpuRTAwT3Mr?=
- =?utf-8?B?K0ltNWdZNHFuVS9zL1FyaGx6eDBaQ2MrdjBlUGpnRlVvdWczWmp6S3liK0ta?=
- =?utf-8?B?S2pBRlBoOE9mR20vWTB1azY2YU9MZXNyYjkweGxSZDJ2TW01aTNPWi9QSkZN?=
- =?utf-8?B?ZDhENml1eDExTXNjaENmeFd1VU5jTWNVYnNBWU50Qk9OVTh4NkNNSnp0NXM2?=
- =?utf-8?B?Z2JTSEY2NWd4SUZUcTB4aGh2dVpUTjhNVGQ4aXVoSzg3a3VZOUgvSCszcnAy?=
- =?utf-8?B?V0paWWRwZGxHVXBXUERqS1BKeHFUQVJOZzkxYndhenpiOEVtSzZuVkRIb0xs?=
- =?utf-8?B?WFNIaXVIRDVqbEgycWxvVUdnVWt0dGpUUVFGRGFNSXNhc2NJdjFKNFJDZUhY?=
- =?utf-8?B?UVM5RmxORG9oWERYdDgxZElnNHhRbDRwVWhHMzdFV2wzdWRTb0dMMWtlUU04?=
- =?utf-8?B?bCswNWNmcm5iVXdoTStiTndLNlRUK0lVUWk5c3kzZ2pvVEhUcGdOclp3U3oy?=
- =?utf-8?B?dFpQY1U2aUJGTFQ5SitBZ0crNzZlemxQM0xpRkp1T0pBQlUvdDdvMXhJbkhR?=
- =?utf-8?B?UzVuTTc2LzhZcG4xMWRYMWNTZHY4bVduYlh1QjliSFQzZ2NhaHZhbURYQjd1?=
- =?utf-8?B?a3I3RzF2aURRendnbnJ1U2gxL2JPSGFIcnFUNVlCN2p2NExwdDEyL012WWVN?=
- =?utf-8?B?ZHRhVzYydEMwU3kwbS9KT0g1ZlFOaElqOHQvYXQySk9wandlT2EydVZmcSts?=
- =?utf-8?B?enN4SXR6eVZaZzlNTjlEZHhZdGh0NWRWQnJlWWs3b1Zoc09CUzl4Ty9xYUtk?=
- =?utf-8?B?cituS0ZxY1M4dkZYNXR6aTE3cm04K0c3Y3B3NnZpaGRibVlLaUpzNkJiditQ?=
- =?utf-8?B?c0xCRjA2bVFsanRVTHdteHFxSDQvWnRFMEljdFNmZCt1Y0kzQ1JpZWJ5SEN5?=
- =?utf-8?B?VTBROGdTRXJvemgzUlIwWjFqdUN2TjM0MW5XRG5BYlQxeGpXcG1JZDIvY01O?=
- =?utf-8?B?WVVXNDVGMkJJZTJiMTgzbHk1ZzhlUGl2SmtoQlo4bnYrVFZaMmpXSlBsNWJH?=
- =?utf-8?B?YndVUUllOFVSZ2dEUlRaajd4Q2FQVkVMc28xM3VOZ2R6KzVOeUVsZDl0N1RS?=
- =?utf-8?B?d1RxU3VIc3N5YWVvajdsT2ZSa1h0dmlSdlFjUUpOcUt2UzFyeXFkZ1NtWmln?=
- =?utf-8?B?aW9pVnNVb2oyVER5N2VxVUl4K2RwN0pYNHZtT0dzRlUzSFd1N1FFaEp4SUhh?=
- =?utf-8?B?OVpJSWZVdzZxQzFLZ3JlM0VmcmF5MVlBeWY4RXkrdGJpemc0Sll3a3J6Uy9D?=
- =?utf-8?B?VHhRS0xJRGZRNkRmWlBJLzN5QVExcFFzMTV0NnBUcWs3Tzg4aUtCUnNrUm0w?=
- =?utf-8?B?S0krL1pRZG13RHV3STFTMGdCOG4rTEJVNU42YjBaK1ZrZWRJQ3hiSUlPZnBE?=
- =?utf-8?B?TGFobk9lVmFxK3BCUmV5c0grR3FXVU43MzFQbHgwSWpXUVpPMFdJcUF1RFlJ?=
- =?utf-8?Q?GVQhn4UojfYCNfrqVhb3ceKK9kc/qC2i4tKEL?=
+	=?utf-8?B?L0xxakEvbm5iSXdJN3B2WXZ0VjFhQW9XYkhUSE94MzRublZIMjQ3TU5WaWFp?=
+ =?utf-8?B?UTNQRVRPMDlZQmNyUUNEdnBCZjlXUGNUSlE1V2ZIUjZxTEdHWWFhK1VkK1B4?=
+ =?utf-8?B?eHhWN05IQmZjZmtmUmFtNFZ3OTExQjBpcDJhUWtNaWpYMVBIUmZyemR5bkFJ?=
+ =?utf-8?B?Q2M5ZGRmZU82N1JTYVc4a0hKU2RDM252WHVxTklHVGlFZHJkdlQ1WVNySXdP?=
+ =?utf-8?B?bnUvSTl3Zm5kN0MzOGp4SVFoY2lBV1pONXhRNGdFU1doSWpoa2tNMmQyZ01T?=
+ =?utf-8?B?YThPNkN4ZkVXNVZiUW9EMmNtMTlybjBkQUNEMkpzMEE1NElJK1NtNVE3cCt5?=
+ =?utf-8?B?QjZaenhvK2RFdEp1d29jaHd4ZHJnZVRQV3NVUlBBdU81T2gxMGJURlp6UFBV?=
+ =?utf-8?B?c0dlZzd0TXgyWmQ3K1BRTVloeW9KbkdQYThmWHM5NmFXS3lqcDBDM3M5M1p4?=
+ =?utf-8?B?Tm1oZXkrQkZocE8rY3lvTVNCeURHcVV6ckxtRDJKdmtwQ0QwQmN6NzY5VnNT?=
+ =?utf-8?B?SEQ2b2k0MVJHNG5MOHRvM09nbmQ2RDgwUDRKYVBKV3VFTGV6VlZYbCszQ3U2?=
+ =?utf-8?B?QTYxNXplZVkwTVkzaGVGMmpZcml5MDhTa0RYOXR0UVZkc0taVkZ1Sm1aQ2E3?=
+ =?utf-8?B?YllNWWFlT3hQazROM2ZuR25YZ05mUjlVRG9ySHZKRlBPYTc1bVpZaUt2Tzk2?=
+ =?utf-8?B?ZVVqcC9obGdubHFQZEFFeDFFb244RGlXRVkyeE1kZDVXY0N0eURmeUxKeVRk?=
+ =?utf-8?B?RFpqOCsyRDNHQmYrY3NLV0VqSWcyRmxqK2hWNTJkbWwwOFU1Y0d6SmEzRG1j?=
+ =?utf-8?B?aHJVMmRmbEJTV2RQUUp6RmdvSFhuUktTQ01rVWhnL2lJUTY4NERNci93Sm8v?=
+ =?utf-8?B?WnpPLzFBUjJYRXRCTjBPU04zUTZNZ3hDZUpVNWtjQzZ3NXM4SzNhUkdjSDcx?=
+ =?utf-8?B?bjNuM29ncEo5NTNHSzZCSDhQd01wQUhoU0twYUVGZFpyT0hOd1lqbEM4cm5F?=
+ =?utf-8?B?Uyt3WmQxMlNLZzVLa1dUbW9ESE9MOGNGQm9qSGJjeEI2enR0czZYL0ErMG12?=
+ =?utf-8?B?Q2w4VmhxRE54VFdvaTJFUm0wdTE4V3BteDh2TXZGb3EwWUc5MDI2WnhXRTUr?=
+ =?utf-8?B?MlZKRTE3L0RKWEVDamdrWkFQZzB5MG9FSUZxREd0V0Flcy8zbjYvRWlwQlpD?=
+ =?utf-8?B?U3ExZFVpWXQydGtUdGg1SHZvU0IxaWFadkgzbGdOVnRSdXhseXpsY2tsMjFG?=
+ =?utf-8?B?b2pSbXNBVzc5cDUwSkFERXJENEVoYVQ5YmI1Ylg2b1ZrSFd4OHJsUHQyeVZ6?=
+ =?utf-8?B?VWtvQnVBcThZM21tNTBDSGJ1SDUyZ1R2ZzJING5kNjRnZFFWZnljYW4zb3RL?=
+ =?utf-8?B?SHdhZEFaWTduWC85RERHZW11YzV0NHJEMkpxVnl0N0ErNzFScll6K1RFR0cx?=
+ =?utf-8?B?cEtLSjBaSHhhVVBSY25zOStOeE9Gc1FodWxjeHR1RWQrVGVYL3RGbE5KMW9C?=
+ =?utf-8?B?cTFDMmxoM21xemQzcERSbzZMNi9KYW5mOVNUTTI4SDRNYVBKbGkzbk8wcFVP?=
+ =?utf-8?B?cjhuSnZ1NzdKeDZhNnR5RW1aeG5BNXp0SkdhTUl0ZDk1bHJ2akRWb0IxV09v?=
+ =?utf-8?B?ckpOVHVCTktIZmEwUStITWlaOVI5L0xhbWoveUdlZEVhdjIxZUtqOUN4UzZm?=
+ =?utf-8?B?MjlmcEM3QkkxTmV6VE1vZ0gzK3p5WVlPL3VtQXN2VGZvcHRudzBSNDErcldO?=
+ =?utf-8?B?SnRyVzV6NEFGdFJUR1NoR2svR0xhQ0VuOW44MFJ1OWRMaVk0WlRvK1M4OUtG?=
+ =?utf-8?B?am80OWRaSCtpMDdRSGNYeVdrY0tsR05kQTJLVUdXMEg1UExKZURwaU9kRlMx?=
+ =?utf-8?B?bkd5NW5qdlN5V29hVXBpTHg0TnJJS2RsNElvalZQL2FWVFVlS05YMVdacXRP?=
+ =?utf-8?B?ZjRUWkl6M3BiVEg3NnhHRFp5a0hxaUhZMGI5MVFGekc4MldUYzRZZVhQamkx?=
+ =?utf-8?B?YVRMV01BU2dNdFNtcXk0R2JoVWZQcnd6TTBPbE1HdHBEMXRPZGpmd0ZNMTVu?=
+ =?utf-8?B?RnJneDdOMmZqMUVRVkZPRjhiWkpueGhON3dLUTZtUkRBa0JPcU00NHNoaG9F?=
+ =?utf-8?B?ek5ldFFZUkVJTXNXWGlQMlFkcytqNmVrOWJSOVNTaFg0c2c2ZGVkQnNDdnFY?=
+ =?utf-8?B?QlNVSFNudksrMEhxcjRrSGVlTm53WDJwSkdwSWlnM2cySlQvRWllNmliT2NU?=
+ =?utf-8?B?Y0JJZlBuQVFJQ2l5Y3I3OFFKeUtobnRaUUFhdEV4ZHhodW5IRmE0V3YxdGg5?=
+ =?utf-8?B?bHE5cU1OQlBORXNSS2taZXZBMnJkS1BlMVQxUkh6Yzc2eGZUSUQ2N0xFSCtT?=
+ =?utf-8?Q?BRmTHqoxuEWkODKI4U4r5iYtC35DZtvrU6Xx6?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 86b8dfae-7a6f-40e7-8d5a-08df5caa0411
+X-MS-Exchange-CrossTenant-Network-Message-Id: 899566d2-3741-45ad-6ea5-08df5caa0068
 X-MS-Exchange-CrossTenant-AuthSource: DB8PR04MB6667.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 01:55:39.3930
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 01:55:33.2367
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: f06rxZ5exGiMj+k6cjBoC3NbcjGg6henqzAIg3cVEYcQJVQc3yYfOWgiWa12e6pSDWqSIC69t8oApucAD/3rG3+a38KrgsosaHJJfr30OuX1kPL8a18nXFaTKTcI833C
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMDPR04MB11679
+X-MS-Exchange-CrossTenant-UserPrincipalName: lqnU7JX8xNUKE6f95lbXA3cRHKdrp0WidlrjowCbE1wg2qrNjF51EiKW6qkDYVB7k11OK/Nx2Z5tRVxCORBzhJV1rFT65ZNjmDUkTfUuFlv+rqN224Sk4WgPpcwbJijl
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR04MB8447
 
-On i.MX95, the Pixel Link provides MSB-aligned RAW data to the ISI.
+The format table currently maps RAW10, RAW12 and RAW14 V4L2 formats
+to CHNL_IMG_CTRL_FORMAT_RAW16.
 
-The ISI can left-align RAW samples further when using RAW10/12/14
-output modes, but it has no capability to shift samples right.
+On older platforms, the Pixel Link supplies LSB-aligned RAW samples.
+The native RAW output modes shift these samples left, whereas V4L2
+expects them to be right-aligned in a 16-bit container. Selecting RAW16
+passes the samples through without shifting them.
 
-As a result, neither the RAW10/12/14 output modes nor the RAW16
-passthrough can produce the LSB-aligned RAW10/12/14 formats required
-by the V4L2 API.
+On i.MX95, the Pixel Link supplies MSB-aligned RAW samples, so RAW16
+passthrough cannot produce the right-aligned V4L2 formats.
 
-Exclude RAW10/12/14 formats from format enumeration on i.MX95.
+i.MX952 adds selectable alignment to the native RAW10/12/14 output
+modes, allowing the ISI to produce the V4L2 layout directly.
+
+Move the RAW output format selection to the hardware configuration path.
+This allows platform-specific RAW output requirements to be handled at
+runtime, while the format table describes the native RAW formats
+supported by the hardware. This separation prepares the driver for newer
+ISI generations with different RAW alignment capabilities.
+
+No functional change intended.
 
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
 Signed-off-by: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
 ---
 Changes in v7:
-- Use the renamed RAW output helper for i.MX95 format filtering (Laurent).
+- Explain RAW14 handling and RAW16 passthrough (Laurent).
+- Rename the RAW output helper to describe default MSB alignment (Laurent).
 
 Changes in v6:
-- Pass struct mxc_isi_pipe to format lookup helpers instead of pdata (Laurent).
-- Remove the NULL special case for M2M format enumeration and use the
-  actual pipe context (Laurent).
-- Rename the format filtering helper to use positive logic (Laurent).
-- Clarify in the commit message that i.MX95 cannot produce V4L2 RAW
-  10/12/14 formats because the hardware cannot shift MSB-aligned RAW
-  data to LSB alignment (Laurent).
+- Update commit message to explain that RAW16 is no longer suitable for
+  newer ISI generations, where RAW alignment requirements differ from older platforms (Laurent).
+- Squash the former v5 06/11 RAW14 format definition patch into this patch (Laurent).
 
 Changes in v4:
 - New patch
 ---
- .../media/platform/nxp/imx8-isi/imx8-isi-core.h    |  6 ++--
- drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c |  3 +-
- .../media/platform/nxp/imx8-isi/imx8-isi-video.c   | 41 ++++++++++++++++++----
- 3 files changed, 41 insertions(+), 9 deletions(-)
+ drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c  |  7 +++-
+ .../media/platform/nxp/imx8-isi/imx8-isi-regs.h    | 13 +++++++
+ .../media/platform/nxp/imx8-isi/imx8-isi-video.c   | 40 +++++++++-------------
+ 3 files changed, 35 insertions(+), 25 deletions(-)
 
-diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
-index a30633a7e2e9..c5cceff67dd6 100644
---- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
-+++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
-@@ -320,9 +320,11 @@ mxc_isi_bus_format_by_code(u32 code, unsigned int pad);
- const struct mxc_isi_bus_format_info *
- mxc_isi_bus_format_by_index(unsigned int index, unsigned int pad);
- const struct mxc_isi_format_info *
--mxc_isi_format_by_fourcc(u32 fourcc, enum mxc_isi_video_type type);
-+mxc_isi_format_by_fourcc(const struct mxc_isi_pipe *pipe, u32 fourcc,
-+			 enum mxc_isi_video_type type);
- const struct mxc_isi_format_info *
--mxc_isi_format_enum(const struct v4l2_fmtdesc *f, enum mxc_isi_video_type type);
-+mxc_isi_format_enum(const struct mxc_isi_pipe *pipe,
-+		    const struct v4l2_fmtdesc *f, enum mxc_isi_video_type type);
- const struct mxc_isi_format_info *
- mxc_isi_format_try(struct mxc_isi_pipe *pipe, struct v4l2_pix_format_mplane *pix,
- 		   enum mxc_isi_video_type type);
-diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
-index 1178947bb548..3e0c0b97b6a8 100644
---- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
-+++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
-@@ -487,12 +487,13 @@ static int mxc_isi_m2m_querycap(struct file *file, void *fh,
- static int mxc_isi_m2m_enum_fmt_vid(struct file *file, void *fh,
- 				    struct v4l2_fmtdesc *f)
+diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
+index 6aa760ce3605..8a4f980124cf 100644
+--- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
++++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
+@@ -411,13 +411,18 @@ void mxc_isi_channel_set_output_format(struct mxc_isi_pipe *pipe,
+ 				       struct v4l2_pix_format_mplane *format)
  {
-+	struct mxc_isi_m2m *m2m = video_drvdata(file);
- 	const enum mxc_isi_video_type type =
- 		f->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE ?
- 		MXC_ISI_VIDEO_M2M_OUT : MXC_ISI_VIDEO_M2M_CAP;
- 	const struct mxc_isi_format_info *info;
+ 	u32 val;
++	u32 fmt;
  
--	info = mxc_isi_format_enum(f, type);
-+	info = mxc_isi_format_enum(m2m->pipe, f, type);
- 	if (!info)
- 		return -EINVAL;
+ 	/* set outbuf format */
+ 	dev_dbg(pipe->isi->dev, "output format %p4cc", &format->pixelformat);
  
-diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-index ca8fe8782af8..f92d2d0c4c2b 100644
---- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-+++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-@@ -458,14 +458,35 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
- 	}
- };
++	fmt = isi_out_raw_default_msb(info->isi_out_format)
++	    ? CHNL_IMG_CTRL_FORMAT_RAW16
++	    : info->isi_out_format;
++
+ 	val = mxc_isi_read(pipe, CHNL_IMG_CTRL);
+ 	val &= ~CHNL_IMG_CTRL_FORMAT_MASK;
+-	val |= CHNL_IMG_CTRL_FORMAT(info->isi_out_format);
++	val |= CHNL_IMG_CTRL_FORMAT(fmt);
+ 	mxc_isi_write(pipe, CHNL_IMG_CTRL, val);
+ 
+ 	/* line pitch */
+diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h b/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
+index c704be882705..08a70147cd47 100644
+--- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
++++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
+@@ -89,6 +89,8 @@
+ #define CHNL_IMG_CTRL_FORMAT_YUV420_3P10P			0x3a
+ #define CHNL_IMG_CTRL_FORMAT_YUV420_2P12			0x3d
+ #define CHNL_IMG_CTRL_FORMAT_YUV420_3P12			0x3e
++#define CHNL_IMG_CTRL_FORMAT_RAW14				0x41	/* i.MX{8ULP,91,93,95} */
++
+ #define CHNL_IMG_CTRL_GBL_ALPHA_VAL(n)				((n) << 16)
+ #define CHNL_IMG_CTRL_GBL_ALPHA_VAL_MASK			GENMASK(23, 16)
+ #define CHNL_IMG_CTRL_GBL_ALPHA_EN				BIT(15)
+@@ -421,4 +423,15 @@
+ /* Channel Input Buffer Extended Address Bits */
+ #define CHNL_IN_BUF_XTND_ADDR					0x00b8
  
 +/*
-+ * On i.MX95, the Pixel Link provides MSB-aligned RAW data, so neither the
-+ * RAW16 passthrough nor the native RAW10/12/14 output formats can produce
-+ * correct V4L2-compatible LSB-aligned output. Exclude these formats.
++ * Return true for native RAW formats whose valid bits are left-aligned
++ * by default in a 16-bit output word.
 + */
-+static bool
-+mxc_isi_format_supported(const struct mxc_isi_pipe *pipe,
-+			 const struct mxc_isi_format_info *fmt)
++static inline bool isi_out_raw_default_msb(u32 format)
 +{
-+	if (pipe->isi->pdata->model == MXC_ISI_IMX95 &&
-+	    isi_out_raw_default_msb(fmt->isi_out_format))
-+		return false;
-+
-+	return true;
++	return format == CHNL_IMG_CTRL_FORMAT_RAW10 ||
++	       format == CHNL_IMG_CTRL_FORMAT_RAW12 ||
++	       format == CHNL_IMG_CTRL_FORMAT_RAW14;
 +}
 +
- const struct mxc_isi_format_info *
--mxc_isi_format_by_fourcc(u32 fourcc, enum mxc_isi_video_type type)
-+mxc_isi_format_by_fourcc(const struct mxc_isi_pipe *pipe, u32 fourcc,
-+			 enum mxc_isi_video_type type)
- {
- 	unsigned int i;
- 
- 	for (i = 0; i < ARRAY_SIZE(mxc_isi_formats); i++) {
- 		const struct mxc_isi_format_info *fmt = &mxc_isi_formats[i];
- 
-+		/* Skip formats unsupported by the platform. */
-+		if (!mxc_isi_format_supported(pipe, fmt))
-+			continue;
-+
- 		if (fmt->fourcc == fourcc && fmt->type & type)
- 			return fmt;
- 	}
-@@ -474,7 +495,8 @@ mxc_isi_format_by_fourcc(u32 fourcc, enum mxc_isi_video_type type)
- }
- 
- const struct mxc_isi_format_info *
--mxc_isi_format_enum(const struct v4l2_fmtdesc *f, enum mxc_isi_video_type type)
-+mxc_isi_format_enum(const struct mxc_isi_pipe *pipe,
-+		    const struct v4l2_fmtdesc *f, enum mxc_isi_video_type type)
- {
- 	unsigned int index = f->index;
- 	unsigned int i;
-@@ -482,6 +504,10 @@ mxc_isi_format_enum(const struct v4l2_fmtdesc *f, enum mxc_isi_video_type type)
- 	for (i = 0; i < ARRAY_SIZE(mxc_isi_formats); i++) {
- 		const struct mxc_isi_format_info *fmt = &mxc_isi_formats[i];
- 
-+		/* Skip formats unsupported by the platform. */
-+		if (!mxc_isi_format_supported(pipe, fmt))
-+			continue;
-+
- 		if (f->mbus_code && fmt->mbus_code != f->mbus_code)
- 			continue;
- 
-@@ -509,7 +535,7 @@ mxc_isi_format_try(struct mxc_isi_pipe *pipe, struct v4l2_pix_format_mplane *pix
- 		  ? MXC_ISI_MAX_WIDTH_UNCHAINED
- 		  : MXC_ISI_MAX_WIDTH_CHAINED;
- 
--	fmt = mxc_isi_format_by_fourcc(pix->pixelformat, type);
-+	fmt = mxc_isi_format_by_fourcc(pipe, pix->pixelformat, type);
- 	if (!fmt)
- 		fmt = &mxc_isi_formats[0];
- 
-@@ -803,7 +829,8 @@ static int mxc_isi_video_validate_format(struct mxc_isi_video *video)
- 
- 	state = v4l2_subdev_lock_and_get_active_state(sd);
- 
--	info = mxc_isi_format_by_fourcc(video->pix.pixelformat,
-+	info = mxc_isi_format_by_fourcc(video->pipe,
-+					video->pix.pixelformat,
- 					MXC_ISI_VIDEO_CAP);
- 	format = v4l2_subdev_state_get_format(state, MXC_ISI_PIPE_PAD_SOURCE);
- 
-@@ -1222,9 +1249,10 @@ static int mxc_isi_video_querycap(struct file *file, void *priv,
- static int mxc_isi_video_enum_fmt(struct file *file, void *priv,
- 				  struct v4l2_fmtdesc *f)
- {
-+	struct mxc_isi_video *video = video_drvdata(file);
- 	const struct mxc_isi_format_info *fmt;
- 
--	fmt = mxc_isi_format_enum(f, MXC_ISI_VIDEO_CAP);
-+	fmt = mxc_isi_format_enum(video->pipe, f, MXC_ISI_VIDEO_CAP);
- 	if (!fmt)
- 		return -EINVAL;
- 
-@@ -1281,7 +1309,8 @@ static int mxc_isi_video_enum_framesizes(struct file *file, void *priv,
- 	if (fsize->index)
- 		return -EINVAL;
- 
--	info = mxc_isi_format_by_fourcc(fsize->pixel_format, MXC_ISI_VIDEO_CAP);
-+	info = mxc_isi_format_by_fourcc(video->pipe, fsize->pixel_format,
-+					MXC_ISI_VIDEO_CAP);
- 	if (!info)
- 		return -EINVAL;
- 
+ #endif /* __IMX8_ISI_REGS_H__ */
+diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
+index af91bd65b2c1..ca8fe8782af8 100644
+--- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
++++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
+@@ -218,15 +218,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
+ 		.depth		= { 32 },
+ 		.encoding	= MXC_ISI_ENC_RGB,
+ 	},
+-	/*
+-	 * RAW formats
+-	 *
+-	 * The ISI shifts the 10-bit and 12-bit formats left by 6 and 4 bits
+-	 * when using CHNL_IMG_CTRL_FORMAT_RAW10 or MXC_ISI_OUT_FMT_RAW12
+-	 * respectively, to align the bits to the left and pad with zeros in
+-	 * the LSBs. The corresponding V4L2 formats are however right-aligned,
+-	 * we have to use CHNL_IMG_CTRL_FORMAT_RAW16 to avoid the left shift.
+-	 */
++	/* RAW formats */
+ 	{
+ 		.mbus_code	= MEDIA_BUS_FMT_Y8_1X8,
+ 		.fourcc		= V4L2_PIX_FMT_GREY,
+@@ -240,7 +232,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
+ 		.mbus_code	= MEDIA_BUS_FMT_Y10_1X10,
+ 		.fourcc		= V4L2_PIX_FMT_Y10,
+ 		.type		= MXC_ISI_VIDEO_CAP,
+-		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
++		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW10,
+ 		.mem_planes	= 1,
+ 		.color_planes	= 1,
+ 		.depth		= { 16 },
+@@ -249,7 +241,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
+ 		.mbus_code	= MEDIA_BUS_FMT_Y12_1X12,
+ 		.fourcc		= V4L2_PIX_FMT_Y12,
+ 		.type		= MXC_ISI_VIDEO_CAP,
+-		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
++		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW12,
+ 		.mem_planes	= 1,
+ 		.color_planes	= 1,
+ 		.depth		= { 16 },
+@@ -258,7 +250,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
+ 		.mbus_code	= MEDIA_BUS_FMT_Y14_1X14,
+ 		.fourcc		= V4L2_PIX_FMT_Y14,
+ 		.type		= MXC_ISI_VIDEO_CAP,
+-		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
++		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW14,
+ 		.mem_planes	= 1,
+ 		.color_planes	= 1,
+ 		.depth		= { 16 },
+@@ -312,7 +304,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
+ 		.mbus_code	= MEDIA_BUS_FMT_SBGGR10_1X10,
+ 		.fourcc		= V4L2_PIX_FMT_SBGGR10,
+ 		.type		= MXC_ISI_VIDEO_CAP,
+-		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
++		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW10,
+ 		.mem_planes	= 1,
+ 		.color_planes	= 1,
+ 		.depth		= { 16 },
+@@ -321,7 +313,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
+ 		.mbus_code	= MEDIA_BUS_FMT_SGBRG10_1X10,
+ 		.fourcc		= V4L2_PIX_FMT_SGBRG10,
+ 		.type		= MXC_ISI_VIDEO_CAP,
+-		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
++		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW10,
+ 		.mem_planes	= 1,
+ 		.color_planes	= 1,
+ 		.depth		= { 16 },
+@@ -330,7 +322,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
+ 		.mbus_code	= MEDIA_BUS_FMT_SGRBG10_1X10,
+ 		.fourcc		= V4L2_PIX_FMT_SGRBG10,
+ 		.type		= MXC_ISI_VIDEO_CAP,
+-		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
++		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW10,
+ 		.mem_planes	= 1,
+ 		.color_planes	= 1,
+ 		.depth		= { 16 },
+@@ -339,7 +331,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
+ 		.mbus_code	= MEDIA_BUS_FMT_SRGGB10_1X10,
+ 		.fourcc		= V4L2_PIX_FMT_SRGGB10,
+ 		.type		= MXC_ISI_VIDEO_CAP,
+-		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
++		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW10,
+ 		.mem_planes	= 1,
+ 		.color_planes	= 1,
+ 		.depth		= { 16 },
+@@ -348,7 +340,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
+ 		.mbus_code	= MEDIA_BUS_FMT_SBGGR12_1X12,
+ 		.fourcc		= V4L2_PIX_FMT_SBGGR12,
+ 		.type		= MXC_ISI_VIDEO_CAP,
+-		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
++		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW12,
+ 		.mem_planes	= 1,
+ 		.color_planes	= 1,
+ 		.depth		= { 16 },
+@@ -357,7 +349,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
+ 		.mbus_code	= MEDIA_BUS_FMT_SGBRG12_1X12,
+ 		.fourcc		= V4L2_PIX_FMT_SGBRG12,
+ 		.type		= MXC_ISI_VIDEO_CAP,
+-		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
++		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW12,
+ 		.mem_planes	= 1,
+ 		.color_planes	= 1,
+ 		.depth		= { 16 },
+@@ -366,7 +358,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
+ 		.mbus_code	= MEDIA_BUS_FMT_SGRBG12_1X12,
+ 		.fourcc		= V4L2_PIX_FMT_SGRBG12,
+ 		.type		= MXC_ISI_VIDEO_CAP,
+-		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
++		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW12,
+ 		.mem_planes	= 1,
+ 		.color_planes	= 1,
+ 		.depth		= { 16 },
+@@ -375,7 +367,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
+ 		.mbus_code	= MEDIA_BUS_FMT_SRGGB12_1X12,
+ 		.fourcc		= V4L2_PIX_FMT_SRGGB12,
+ 		.type		= MXC_ISI_VIDEO_CAP,
+-		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
++		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW12,
+ 		.mem_planes	= 1,
+ 		.color_planes	= 1,
+ 		.depth		= { 16 },
+@@ -384,7 +376,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
+ 		.mbus_code	= MEDIA_BUS_FMT_SBGGR14_1X14,
+ 		.fourcc		= V4L2_PIX_FMT_SBGGR14,
+ 		.type		= MXC_ISI_VIDEO_CAP,
+-		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
++		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW14,
+ 		.mem_planes	= 1,
+ 		.color_planes	= 1,
+ 		.depth		= { 16 },
+@@ -393,7 +385,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
+ 		.mbus_code	= MEDIA_BUS_FMT_SGBRG14_1X14,
+ 		.fourcc		= V4L2_PIX_FMT_SGBRG14,
+ 		.type		= MXC_ISI_VIDEO_CAP,
+-		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
++		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW14,
+ 		.mem_planes	= 1,
+ 		.color_planes	= 1,
+ 		.depth		= { 16 },
+@@ -402,7 +394,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
+ 		.mbus_code	= MEDIA_BUS_FMT_SGRBG14_1X14,
+ 		.fourcc		= V4L2_PIX_FMT_SGRBG14,
+ 		.type		= MXC_ISI_VIDEO_CAP,
+-		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
++		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW14,
+ 		.mem_planes	= 1,
+ 		.color_planes	= 1,
+ 		.depth		= { 16 },
+@@ -411,7 +403,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
+ 		.mbus_code	= MEDIA_BUS_FMT_SRGGB14_1X14,
+ 		.fourcc		= V4L2_PIX_FMT_SRGGB14,
+ 		.type		= MXC_ISI_VIDEO_CAP,
+-		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
++		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW14,
+ 		.mem_planes	= 1,
+ 		.color_planes	= 1,
+ 		.depth		= { 16 },
 
 -- 
 2.34.1
