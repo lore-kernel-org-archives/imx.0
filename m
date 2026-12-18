@@ -1,112 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797606105;
-	b=B5YWj0L3VsCZWqyEs0J0vq24MO9v2UPKHSf0plBRK40ECpCukC+4ngPACrIyO6eaZwP6
-	 8Ux7jzov8FYslc1H1qPY1tNAlTjuYXGj9d88yzWV9TQ6dd6sz5iVsRhL3ULxRDDiYvnKC
-	 YWwQyd7SFrvOKxuDnnLdrGzykvUYEx0Rln8H2fPHF4A+6adHjfg7A8hCjGY7fEviuDUUZ
-	 anWSt4L5QujVxXvYETbOJQIDQ4oVKUC9WzV4AmMrmZ8pPF+MQwIG2zsONNno5N7skmVU7
-	 wKG8mr7+K1pqCJEkCYkbEwjzy4uS9d33rsrdF80qM0h4SG0gRfTqWp7eJfvKEL7t2GQ==
+	t=1797606284;
+	b=N09/1voOZGg70tgWAOy8KpSYukZPIbOQsmPyJ72YPiE42dAZCJwOSh7lEFu4nAikQP4W
+	 4HR+2UUqkOvN86Ho3xXeWceaCW3/ABA2DknZtVSVf2ehVNwXBVxGqaWvLPuQ15H6IGUdu
+	 v7elQNOBD621KZQBeld5zrvnx0Aw1ye6mifFM0QB3ee/ttIAmhEUg0ytzYzcOENHwvWHY
+	 SyovihN14VpHbrFTTZwnJrD0uK4p19SFXrpDBzGo+sMotY1XvB+2p8zK/gdjB0eRYSHQH
+	 xxdd1A8ecr8Guo45IzUd4DkO8d5Jt2Hd+DsKMkqBDwOwLBKRMjnzbsX0tnHUvwZSnEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606105;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=m0pkedDtRgRGS9s0gZYhOliBqrBYdKKBPw6BQm5vFFU=;
-	b=lll4CHGHWEueHz/Xp1C7fAFSeV2DdBwIBdRRN8utsNbk0zBS1uuFzIp/RaBrV7hWB9db
-	 Fsdg7P1Fim/lXRXSvKoitFGJy9gEKfzAwgze+idtuwXtJdDxb4HJDO0IwlojugZgQqSgk
-	 WnbIc2DlpTnvS/onGb5Nz+USjGB6b/eoC8f6IDYPYL6R6MtDdqRdlOEYV3rrs61q057ca
-	 S9uzpMAEmGhO0yPmMehe4BSSBBxESQ0LCnCCf5uA7G+b74uzoQLfv5kl7cHdsNBrB2EZV
-	 koAAAhKWNVuChW/QJeTB68NyyiPMjk8CHaGJw7zLIIQUoaDT3S+cHrGHLwjiLqddT/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606284;
+	h=Received:DKIM-Signature:Mime-Version:Content-Type:Date:Message-Id:To:
+	 Subject:Cc:From:X-Mailer:References:In-Reply-To;
+	bh=iOeKbCMfIZ6BTzor+Q0Xy4huvjc1/iLo5tmbduewgxE=;
+	b=jJbtkIUyvGA23GwLmQuS8/35CmXmzjqFwoA3HHPYqyJdjxsMZKJ3XDDF2ztaDE8bB+Dx
+	 bo+pvP21IVeW3fN3dflAaT+7WLqf9ncIPVmqmU9VXcMjm9GmzUd7ATCfWGWpf3PSG5jnu
+	 QfmuVJOtJAOcbCOYzpO/cVu8iZPcnUeXn6Xh7SM6M+7ojW9QldO3/VI53swJgEjArJFrz
+	 qE5aPP6MvqCN29EO3hJLsnz9ceRwsd9Ly9Cxchfl7V3hp42NIl56HzebGSdQLApkEMwtF
+	 SujdW6QajyggMgQ18twjchk2WTuQhElFUt9C9Q9L3NkgD9t1mSw2UN7qPA0HSSIwamQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OUpmrxqW;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OV8J8k57;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KxD513KP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FECB606A33C
-	for <imx@lists.linux.dev>; Fri, 18 Dec 2026 15:01:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FECB606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DD7A9606A32E;
+	Fri, 18 Dec 2026 15:04:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OUpmrxqW;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OV8J8k57
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIEboJZ873299
-	for <imx@lists.linux.dev>; Fri, 18 Dec 2026 15:01:44 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	m0pkedDtRgRGS9s0gZYhOliBqrBYdKKBPw6BQm5vFFU=; b=OUpmrxqWNTxhuW6r
-	K2W8twy67zoE0A/M++gy6SnY11RdyOrF34RGGDfAuOhaKLQBi65bCrx9NayMrXq+
-	t/DuW6UQ36MINRxnyyBcgw+6exgzwkp/fVlK5FVAM4+GyJieVWN714WwxNS2moj4
-	TaGo5o/wn9pTa6Hx4dnG30/I1OUr99dB2/unoM4BRRom0Hur0ng8kCeAVLUENb9i
-	z2tUOy/Ja18KnEp2g5si1LSujrGplIuIFpGS0yhaqX1vAz6PLDGiPoHy+HlRjTaK
-	1ZfmdP8HfXoT/10XCLD4zulxK6pfsZzdN/H+25EJoToNZT6HP/rwoZhHoKCh0luL
-	AQtU9A==
-Received: from mail-vk1-f198.google.com (mail-vk1-f198.google.com [209.85.221.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmwjpag8w-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <imx@lists.linux.dev>; Fri, 18 Dec 2026 15:01:42 +0000 (GMT)
-Received: by mail-vk1-f198.google.com with SMTP id 71dfb90a1353d-5f1c573ca4fso111120e0c.2
-        for <imx@lists.linux.dev>; Fri, 18 Dec 2026 07:01:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797606102; x=1798210902; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=m0pkedDtRgRGS9s0gZYhOliBqrBYdKKBPw6BQm5vFFU=;
-        b=OV8J8k57o5vNPMnzgeLgCeAEfWOw+l5HNmZ3AkgZmKnJNAv7Z/JbK6s+XfWT0HMOUa
-         griOMYPRJxgU7ZDaGZDTpEYirVmlWNZjPa2g0k2iYUZN4ZrUXbB/fGQoLDUlpIiClrmX
-         0q/WasEOib51LyNf+thg4ODizXqC7ZQN3JUzTEePe5l0q/mADlfVEpOuVNwByTI3kYcc
-         TBV3MZlHlP3xwN+gffpVe+vZ7/jV3F5R1uopJVXtgnJAQx1E1pQy4Jkgtdwwyc0tCtNW
-         s9dsx514Ju3mfi/CSFu0wL7O2loN4Z873FEaOB4W0S756fOo3A2fKUXDxQle/AJgS5eE
-         7U7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797606102; x=1798210902;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=m0pkedDtRgRGS9s0gZYhOliBqrBYdKKBPw6BQm5vFFU=;
-        b=jC+170AbRcw2N5K1KRO4OQxOf40WQHDsA8MAt/XB9FGHODmKkxgIuYCUii5Y8aRScJ
-         UO1uDju45AEG7x73uKsHdFhjfD9Ipqq9KKFOWaoTTPTFYZWWpiJN9uUc1t+QyQlS3/z5
-         CB/5I29OaqZG37eCk84ieNb0q7UvQF4/vMqRfYHCSn9hMv96vb+2v+evXX83aQjtlVZT
-         N0TP6frgBj0LtodW3AHHzGhTvk6HZ/Y6oyqHE6gthSZ3R+naub7CybtDx58VvKoAnSHw
-         knlgHwSgEbKH71RwZoKuKAD+nDgvTezMqSI+avf97ac0ir7Bd7mGHJ9ZGTh5neo4QQVn
-         nGRg==
-X-Forwarded-Encrypted: i=1; AL+hErGvVJqJEhFSMjGsfNFZZSI1sYQwUUF7+UpEjUi8y3H+/Ce8SYxxY7+UuJZAtwmH5Wtb1CE=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGDVn8MxhnjyrmdJu3uFPpePnLh7m/dr5+7kynqnkDvohgrCXAW
-	q4O4emti5vSgy9uYyx4mSK0Xxo2qlWZVJiNBLU09SIYBN12L6EGtr7wGR0pr2aIynW3bV1VYabZ
-	o4vzUa55Mz+cJYAmyqWWX0ks2R0OlZq0j+qQ7XbBfVlYZVyUfEcdQE70=
-X-Gm-Gg: AZFdTZfYwCfcYRxvPDVOjeCQNqeQFXHl/9r7ozrRSeMdduPd4CiC6oqvBXiKrqTlSYl
-	JRXIRWrvffcYX6KIskbpt+Q38TEOjVjPF6USDHupcuVEDfBdaVUeLTceyioplctiGLa7Ey/VOX4
-	6g+AHSEcOj3VPtbK89vnNbxOEye0+PHBUmnZjXsSuJFziIeuha3x3qkpTjuf/XF8zQXa+9YmhlV
-	B0wPLIMZNznDWv/3mjRUicx+MsCnLjuys1XjWoi4nK35I/q3b0pnQgmXQk4H2+bjw9vayDpV7Mp
-	a+Ua0n5OjUnblOyTmTJ+RBry9sh/4Q/53Spis2mFAuiOT/MCllGIt+rYJzLojvz5ZqM3PpjfP3B
-	y4100sCU420NVVUn0ywgUr3p0dqjXuKybgOOBggFIfpSssESQySZLTjx/lW5cCHLMPNFixWBKSd
-	qXwdFAiQ==
-X-Received: by 2002:a67:f610:0:b0:7dd:7d86:d9 with SMTP id ada2fe7eead31-7dd7d860253mr988262137.1.1797606101293;
-        Fri, 18 Dec 2026 07:01:41 -0800 (PST)
-X-Received: by 2002:a67:f610:0:b0:7dd:7d86:d9 with SMTP id ada2fe7eead31-7dd7d860253mr988101137.1.1797606100494;
-        Fri, 18 Dec 2026 07:01:40 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54040c243sm2507904e87.49.2026.12.18.07.01.32
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 07:01:39 -0800 (PST)
-Message-ID: <084d6fb1-a671-4e59-abf6-7e1cde2c195b@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 16:01:31 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KxD513KP
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D07F61F000DD;
+	Fri, 18 Dec 2026 15:04:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797606284;
+	bh=iOeKbCMfIZ6BTzor+Q0Xy4huvjc1/iLo5tmbduewgxE=;
+	h=Date:To:Subject:Cc:From:References:In-Reply-To;
+	b=KxD513KPfg3/BpfWt2hKAiFRSSnQYWrewr3nGt+tJKUFfGI+0/WG6RwAuPxkglzL1
+	 myvk4/aet4UP2m25KTIx/IuWTb5PjXJuDbfq1pL5rpk/SXAuM++hplzybWUAyqNLZz
+	 dMAggleRF9uafEdjdzsws1Q+wGyzzQoCToJDEonlBjvHXCsHxcTS1wjq8j7H6Pcu/J
+	 sB2vjZI20DlGDMeVR0Pp6mns6tMh2yXFTxUTWIu4zhRNBV/dYK1FO9DpQq1rlBWtMj
+	 bay/VDy3QrD3IowDB10pHUwnHrFEJmaEONyjCJMCbSToHVe/St1+0dQ/ajRiQdbCya
+	 C0uIs0Ul1V3GA==
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -115,129 +47,120 @@ List-Subscribe: <mailto:imx+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFT 11/19] clk: imx: Pass struct device * in clock
- registration
-To: Peng Fan <peng.fan@oss.nxp.com>, Konrad Dybcio <konradybcio@kernel.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
-        Ryan Chen <ryan_chen@aspeedtech.com>, Joel Stanley <joel@jms.id.au>,
-        Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Andrew Jeffery <andrew@codeconstruct.com.au>,
-        Billy Tsai <billy_tsai@aspeedtech.com>,
-        Tan Siewert <tan.siewert@9elements.com>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-        Matthias Brugger <matthias.bgg@gmail.com>,
-        Taichi Sugaya <sugaya.taichi@socionext.com>,
-        Takao Orito <orito.takao@socionext.com>,
-        =?UTF-8?Q?Duje_Mihanovi=C4=87?= <duje@dujemihanovic.xyz>,
-        Andrew Lunn <andrew@lunn.ch>,
-        Gregory Clement <gregory.clement@bootlin.com>,
-        Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-        Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>,
-        Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>,
-        Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-        Pengutronix Kernel Team <kernel@pengutronix.de>,
-        Fabio Estevam <festevam@gmail.com>,
-        Santosh Shilimkar <ssantosh@kernel.org>,
-        Martin Tuma <martin.tuma@digiteqautomotive.com>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-        Lee Jones <lee@kernel.org>, Jiawen Wu <jiawenwu@trustnetic.com>,
-        Mengyuan Lou <mengyuanlou@net-swift.com>,
-        Andrew Lunn
- <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Linus Walleij <linusw@kernel.org>,
-        Thierry Reding <thierry.reding@kernel.org>,
-        Jonathan Hunter <jonathanh@nvidia.com>,
-        Geert Uytterhoeven <geert+renesas@glider.be>,
-        Magnus Damm <magnus.damm@gmail.com>,
-        Krzysztof Kozlowski <krzk@kernel.org>,
-        Sylwester Nawrocki <s.nawrocki@samsung.com>,
-        Chanwoo Choi <cw00.choi@samsung.com>,
-        Peter Griffin <peter.griffin@linaro.org>,
-        Alim Akhtar <alim.akhtar@samsung.com>, Nishanth Menon <nm@ti.com>,
-        linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org,
-        linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org,
-        linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
-        imx@lists.linux.dev, linux-media@vger.kernel.org, mfd@lists.linux.dev,
-        netdev@vger.kernel.org, linux-gpio@vger.kernel.org,
-        linux-tegra@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-        linux-samsung-soc@vger.kernel.org
-References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
- <20261207-topic-clk_chore_nulldev-v1-11-c6e928b44ea4@oss.qualcomm.com>
- <axdRgpptABbVUdj9@shlinux89>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <axdRgpptABbVUdj9@shlinux89>
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=a29f96cb8642ad2eb00b6138b6a08baf4c8fd21c60c4c26a64a2115398f2;
+ micalg=pgp-sha384; protocol="application/pgp-signature"
+Date: Fri, 18 Dec 2026 16:04:40 +0100
+Message-Id: <DNNY8STV3M9W.7BO68LKN6R56@kernel.org>
+To: "Miquel Raynal" <miquel.raynal@bootlin.com>
+Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
+ using cycles when relevant
+Cc: "Mark Brown" <broonie@kernel.org>, "Liang Yang"
+ <liang.yang@amlogic.com>, "Feng Chen" <feng.chen@amlogic.com>, "Xianwei
+ Zhao" <xianwei.zhao@amlogic.com>, "Han Xu" <han.xu@nxp.com>, "Conor Dooley"
+ <conor.dooley@microchip.com>, "Valentina Fernandez"
+ <valentina.fernandezalanis@microchip.com>, "Daire McNamara"
+ <daire.mcnamara@microchip.com>, "Haibo Chen" <haibo.chen@nxp.com>, "Jyan
+ Chou" <jyanchou@realtek.com>, "Yu-Chun Lin" <eleanor.lin@realtek.com>,
+ "Maxime Coquelin" <mcoquelin.stm32@gmail.com>, "Alexandre Torgue"
+ <alexandre.torgue@foss.st.com>, "Pratyush Yadav" <pratyush@kernel.org>,
+ "Takahiro Kuwano" <takahiro.kuwano@infineon.com>, "Richard Weinberger"
+ <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>, "Tudor Ambarus"
+ <tudor.ambarus@linaro.org>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
+ Hiramatsu" <mhiramat@kernel.org>, "Mathieu Desnoyers"
+ <mathieu.desnoyers@efficios.com>, "Nicolas Ferre"
+ <nicolas.ferre@microchip.com>, "Alexandre Belloni"
+ <alexandre.belloni@bootlin.com>, "Claudiu Beznea"
+ <claudiu.beznea@tuxon.dev>, "Matthias Brugger" <matthias.bgg@gmail.com>,
+ "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
+ "Yogesh Gaur" <yogeshgaur.83@gmail.com>, "Chris Packham"
+ <chris.packham@alliedtelesis.co.nz>, =?utf-8?q?Jonathan_Neusch=C3=A4fer?=
+ <j.neuschaefer@gmx.net>, "Michal Simek" <michal.simek@amd.com>, "Thomas
+ Petazzoni" <thomas.petazzoni@bootlin.com>, "Alvin Zhou"
+ <alvinzhou@mxic.com.tw>, "Cheng Ming Lin" <chengminglin@mxic.com.tw>,
+ <linux-spi@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux-amlogic@lists.infradead.org>, <imx@lists.linux.dev>,
+ <linux-riscv@lists.infradead.org>,
+ <linux-stm32@st-md-mailman.stormreply.com>,
+ <linux-arm-kernel@lists.infradead.org>, <linux-mtd@lists.infradead.org>,
+ <linux-trace-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
+ <openbmc@lists.ozlabs.org>
+From: "Michael Walle" <mwalle@kernel.org>
+X-Mailer: aerc 0.20.0
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com> <DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> <87qzffaqit.fsf@bootlin.com> <DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org> <87ld5mc329.fsf@bootlin.com>
+In-Reply-To: <87ld5mc329.fsf@bootlin.com>
+
+--a29f96cb8642ad2eb00b6138b6a08baf4c8fd21c60c4c26a64a2115398f2
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1OSBTYWx0ZWRfX8BWVx67Ib/4m
- Qvn6CZ6tAlCrNgYQr8UMG2uVbLiJhdH7zKdVUTW/SC2LBmPrVOW45mmMx1nfQDst0daXUgSoCjO
- cGt0ExH4FbsyUX9dSri3OvCCGfk+4zQ=
-X-Proofpoint-GUID: ErP41XJSoKpzqITL_8y7l0za3Dh9w4vZ
-X-Proofpoint-ORIG-GUID: ErP41XJSoKpzqITL_8y7l0za3Dh9w4vZ
-X-Authority-Analysis: v=2.4 cv=XuJvqlF9 c=1 sm=1 tr=0 ts=6b254ad6 cx=c_pps
- a=1Os3MKEOqt8YzSjcPV0cFA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=EUspDBNiAAAA:8 a=6Ci8Ao-O2_WJugAtvMEA:9 a=QEXdDO2ut3YA:10
- a=hhpmQAJR8DioWGSBphRh:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1OSBTYWx0ZWRfX3dfAyI9XyU/3
- g7KvBXIEAWf6DWl1rZE0h69m0wQB5j9Phq+1PsQeMixyGqqmcrxhiVzQ9GVhF4u8e6HFH5UinEj
- Ir84KRb97PTuCPk5Zil+yPOeSpieT80Fi2bFa8kRUlvpjBf5waDbVZtwO2iraXnqIhUGR9Fu6oZ
- cBdhRfwQn/utl+7kVV50PiQS/3nwE4130HBPxhjPNmYCEGqgmUCnZW5rfr4xr97wvnRarVjfpVr
- xwymzD8xFkRGuD4k55Jb9DsmPncTQUSnRvt/5gVy3koOwABT3/SFk5TJxgM8TXUpb2y0RB1BOay
- k4MySMMzxDeHs1i2gaNaXUBhQSMO/g/knQxg15+rsrXSdl+0rvzZXL2VC9MrHXZl8SLuMYy4tRm
- 9vVBDbvSKige/focZnssMEiRy9rrEzjiNgw3GbYimt2I0vtrjNgKgWSm6QqYtAe82ubyZmt5GSG
- 8+CTtN/0Ko6g0g7z+Tw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_03,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 adultscore=0 lowpriorityscore=0 clxscore=1015 malwarescore=0
- phishscore=0 suspectscore=0 spamscore=0 impostorscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180059
 
-On 12/8/26 1:38 AM, Peng Fan wrote:
-> On Mon, Dec 07, 2026 at 05:40:48PM +0100, Konrad Dybcio wrote:
->> From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+On Fri Dec 18, 2026 at 11:10 AM CET, Miquel Raynal wrote:
+> On 18/12/2026 at 10:56:53 +01, "Michael Walle" <mwalle@kernel.org> wrote:
+>
+>> On Fri Dec 18, 2026 at 10:26 AM CET, Miquel Raynal wrote:
+>>>> That being said, there is another angle to this: mode bits. At the
+>>>> moment, spi-nor just conflate both phases into the dummy phase,
+>>>> assuming they are only used for xip, which we don't support or ever
+>>>> intent to support. *But* the jedec standard says the controller
+>>>> shall tristate their output during dummy cycles, so they are not
+>>>> just wait states but also a turnaround time for bidirectional signal
+>>>> lines (so you don't have two drivers on one signal line). So if a
+>>>> controller will tristate it's output the (conflated) mode bits might
+>>>> sample as random values. Thus I think we must not conflate the mode
+>>>> cycles and the dummy cycles. During mode cycles the controller has
+>>>> to drive a known value on the bus; that is also what the standard
+>>>> says. If you prepare such a large series, I think it makes sense to
+>>>> then have both a ncycles for dummy and ncycles for the mode. For
+>>>> both, buswidth and dtr should be ignored. If I read the standard
+>>>> correct, it assumes the mode bit width follows the bit width of the
+>>>> address phase.
+>>>
+>>> There are no users of those mode bits, so I didn't plan to describe use
+>>> them. But if we ever have such a need, the conversion will be much
+>>> easier than today. I am also not aware of any mode bits in SPI NAND at
+>>> this stage.
 >>
->> Clock registration functions allow the clocks to be associated with
->> their provider, e.g. to track their runtime PM state. Pass the nearby
-> 
-> For the SoCs listed below, there is no runtime for clock generator, they
-> are always on when SoC is powered up.
-> 
-> Not sure whether there are other benifits.
+>> Even if there are no users of the mode bits, they actively has to be
+>> driven as either 0 or 1. While during the dummy cycles the IO lines
+>> has to be tristate. Yes, we probably don't do this today either -
+>> maybe some controllers do some magic - but that doesn't mean it is
+>> correct. Thus we need do distinguish between the dummy cycles and
+>> the mode cycles.
+>
+> Yes, but maybe not now? I honestly don't think controllers today make
+> any use of it, because it is too easy to just turn the lines tristate
+> sometimes during the dummy phase. If we ever need this, we can add a
+> spi-mem capability 'mode-bits' and add a second field 'nmodes' next to
+> 'ncycles' in the dummy structure and fill those fields based on SPI NOR
+> SFDP data.
+>
+> But at this stage I would like to spare myself the need to think about
+> those other possible use cases. It's already quite complex to stop using
+> bytes, bus width and DTR information everywhere without breaking all
+> those controller drivers. Let's not extend this 70-patch series with a
+> feature nobody uses today?
 
-One thing I failed to emphasize or even mention was that there's
-added (and perhaps unnecessary) complexity in the clock core stemming
-from device-less clocks.
+If I look at the NXP fspi driver (just because I know that driver),
+I see that it's actually wrong and it uses the dummy bits for
+everything. Honestly, not surprising as there are no mode cycles
+available. I don't expect you to fix all the drivers, but at least
+lay the ground work so that drivers can be fixed. I.e. split the
+dummy cycles into dummy cycles and mode cycles. The spi-nor already
+reads that from SFDP.
 
-My intent was to get rid of the cases that we easily can to shrink the
-number of them, and to squash the remaining ones which require more
-insight later on.
+-michael
 
->> struct device ptr to enable that.
->>
->> Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
->> ---
->> drivers/clk/imx/clk-composite-93.c | 10 +++++-----
->> drivers/clk/imx/clk-frac-pll.c     |  7 +++----
->> drivers/clk/imx/clk-fracn-gppll.c  | 18 +++++++++---------
->> drivers/clk/imx/clk-imx8mm.c       | 24 ++++++++++++++++--------
->> drivers/clk/imx/clk-imx8mn.c       | 24 ++++++++++++++++--------
->> drivers/clk/imx/clk-imx8mp.c       | 30 ++++++++++++++++++++----------
->> drivers/clk/imx/clk-imx8mq.c       | 28 +++++++++++++++++++---------
-> 
-> For i.MX8M, seems composite clks are not handled in your changes.
+--a29f96cb8642ad2eb00b6138b6a08baf4c8fd21c60c4c26a64a2115398f2
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Right, I asked an LLM to start with the trivial cases first.
+-----BEGIN PGP SIGNATURE-----
 
-Konrad
+iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCayVLiBIcbXdhbGxlQGtl
+cm5lbC5vcmcACgkQEic87j4CH/h1ggF+KRqXmc9f73gQKrEOWiw+gVQYdOHjUHAQ
+zXCKbYyGjAEFmm4zwKL0Emps5d7t418iAYChYXaf1ThtiQwEzL5EYpVweGo2zMRI
+fa4s3egBVXlw8HkpimNVkwYu52KMz1l2EfE=
+=qysw
+-----END PGP SIGNATURE-----
+
+--a29f96cb8642ad2eb00b6138b6a08baf4c8fd21c60c4c26a64a2115398f2--
