@@ -1,91 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.65.109.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797718855;
-	b=MUtA4X1T1QaBS/1DEnNMkeDB2VZqzLc7IBnwsZQTtPkiTwrKeOF0WeHjyFi1giPMH22u
-	 /uwdBPZqa/+V3Z4x6XBMc367lH6VIU8K2eKR4Ys7TRWH+f53tkr/uRnSzzvk4bX8yzk6s
-	 2erGVP83byAR7Vx/X3BOiNEu7oP8lpJcFGTqS66eZHR8NbQXGh03rT5TrRcc9To8b4TBM
-	 tmCtcuA7DyIdE+yUBvDDoWOsmtTiEK2sXp8OawvDooIjeSRg48cLf9zESTrOxSqAMif7o
-	 5s0U0yxGKYi7EgsrUWITedcerfyNFm4NMuXI8jwW20a7ADpAzsCFqq8SXc58upGtA4Q==
+	t=1797719378;
+	b=ke1fkA2fmBp2AK4tPPTGs7wnTrxvRBKCYbxC3esFC9zn6D3/sQ7gPs8lBcMg7JPCiBsj
+	 rwE1x0la0PDWoshsY3D91EDwisLb1YC0AhMbQ7UayWggcAOVFvLLZ7byCx7Wz1U08LwF1
+	 5nOqXMqhO2VXXPmweIcTUUKRl94E8YzRxWrOsg0LH+KBpPjk0U6tK8+QbPWet8XV4rz/A
+	 QHQ2q0tWRZyk0vd2yBTBaE+Yd0k8OpHOjDqal1U/yZX09rRdCYzBs/af/NY920rmA0sBi
+	 s4WNbeiv43hC9V3aB7SHEVsVBd/UeA0h7EPjRD53NMfai0Uh5hh8KEHd704y0u6TH/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797718855;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Ch/JCFb9R0ICRmBJLXnb4/cEv/klv/I5RMo7ui9sW2Y=;
-	b=o2e0+w5otHk+2UH9xDngzt+c9Th5nBBzWh6M4aUjrbXl55q6o5G24JyBWxsWGXeID9JS
-	 3jKoXmaIIEvJBskCVlKz/MgQSUtvrQ2Spy9iAgGw3sTmX+uTj28IQZeQDRTDhRG8rTesP
-	 I6X1TGQ50f/ZL1uDQOAoPCF6mSNUVBioHqftOov23uHf2AmGkjvIWSEGnEAxdy8c8VMut
-	 Qsd3F4qpW/AV0PcJjCSQk2RDxtK1VFJrDt6TberxGXR7hS5cLrEihnzG2WtCk53x9imGB
-	 ZobVGHVL/EOOMGYSR6Q3+lsMxTzIFyDQPNsGyyZwPE+RJc+gTSf6vZbQk+1xI/aUTNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797719378;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Sqr63Rp6QEXXuWB1ENqG+x2Iy+DXn3eIVlL/eFeCr04=;
+	b=eYUmHWxgexhsMP9ThpW2Y9q7xoB8NwzWjzgIiQJdSN+3KifRPlGRM4X7ASFWOwc4D9qx
+	 Cfqsfs/jpwsddKRmQC/E/wPQND11Q32BfTLhRSZDsiNT7okM/eUsJila9GvtG1qjdvohh
+	 KJ8D2o7eM9MSfSt/VISGaPollRa0APppdouqYlIAzQKAIW602JnPHpsUOvtnm28zU/Ep4
+	 RbNW9CAq4pQN2vpIP6hmq5qM1uqqfWo6gCkqEDnhEdM37YqafFjS1cM0WBitBbOEkh/Xg
+	 Hmk6peXEOgexI5qoxbygprwqeIrbKqTs14iNh0WkftZE8msMyECxl8TehEq+FyWvCnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linkmauve.fr;
-	spf=pass smtp.mailfrom=linkmauve.fr;
-	arc=none smtp.remote-ip=82.65.109.163
-Received: from linkmauve.fr (linkmauve.fr [82.65.109.163])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CKzWzV0z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2513C606A337;
-	Sat, 19 Dec 2026 22:20:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2513C606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linkmauve.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linkmauve.fr
-Received: by linkmauve.fr (Postfix, from userid 1000)
-	id 9A7B472DB7CC; Sat, 19 Dec 2026 23:20:45 +0100 (CET)
-From: Link Mauve <linkmauve@linkmauve.fr>
-To: Srinivas Kandagatla <srini@kernel.org>
-Cc: Link Mauve <linkmauve@linkmauve.fr>,
-	Sasha Finkelstein <k@chaosmail.tech>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Sven Peter <sven@kernel.org>,
-	Janne Grunau <j@jannau.net>,
-	Neal Gompa <neal@gompa.dev>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Vladimir Zapolskiy <vz@mleia.com>,
-	=?UTF-8?q?Andr=C3=A9=20Draszik?= <andre.draszik@linaro.org>,
-	Orson Zhai <orsonzhai@gmail.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Chunyan Zhang <zhang.lyra@gmail.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Kalyani Akula <kalyani.akula@amd.com>,
-	Michal Simek <michal.simek@amd.com>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	Johan Hovold <johan@kernel.org>,
-	Ronald Claveau <linux-kernel-dev@aliel.fr>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	asahi@lists.linux.dev,
-	imx@lists.linux.dev,
-	linux-arm-msm@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	rust-for-linux@vger.kernel.org
-Subject: [PATCH v8 2/3] nvmem: core: deprecate reg_write callback with reg_write_const
-Date: Sat, 19 Dec 2026 23:20:37 +0100
-Message-ID: <20261219222040.1846187-3-linkmauve@linkmauve.fr>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261219222040.1846187-1-linkmauve@linkmauve.fr>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A848606A32F
+	for <imx@lists.linux.dev>; Sat, 19 Dec 2026 22:29:37 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CKzWzV0z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 609F81F000D9;
+	Sat, 19 Dec 2026 22:29:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797719377;
+	bh=Sqr63Rp6QEXXuWB1ENqG+x2Iy+DXn3eIVlL/eFeCr04=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=CKzWzV0z56hocUZzvo9ZC1wf2/Bt5EHxNpct9gtj/JAqsTkXyyqlLaKVq3Op3rfz2
+	 7HUeYn20m+1GnSxQkcbg54OI3pMeZUC7XmlwdIHpqkRZ7qNezv4w1ypJExrIrY+Ynn
+	 nKdpEmiGCwL4o+IzIJW5KlcomAIPH+7OBNbnHiq3xo3xk6u+Qfry9dGp3CYdWW6iUz
+	 tmRJ2QCCNTvx4MM09ehihtEjy6pFTbMULKFs4o84EQ3oSBSL/6qn9MpUcNDM3WW/ih
+	 4w826WHOZFKzeau/vqbBUVk1QC7lh6hWeX9wWNqAAwp8QARC+VfNXDwcLpKcr0+orM
+	 VxNVpp5+pVrIA==
+Message-ID: <sashiko-outbox-279864@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 2/3] nvmem: core: deprecate reg_write callback with
+ reg_write_const
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Link Mauve" <linkmauve@linkmauve.fr>
+Cc: linux-amlogic@lists.infradead.org, imx@lists.linux.dev, Frank.Li@kernel.org, neil.armstrong@linaro.org, ojeda@kernel.org, gary@garyguo.net
+In-Reply-To: <20261219222040.1846187-3-linkmauve@linkmauve.fr>
 References: <20261219222040.1846187-1-linkmauve@linkmauve.fr>
+ <20261219222040.1846187-3-linkmauve@linkmauve.fr>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -95,146 +61,49 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sat, 19 Dec 2026 22:29:36 +0000
 
-This callback used to take a mutable void * for no reason, which causes
-the compiler to be unaware that the val buffer should never be modified
-by the callback.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] nvmem: unconditional dev_warn() in nvmem_register() warns on
+  boot
+--
 
-This was found while drafting the nvmem-provider Rust abstraction.
+commit 129cc02543106fe035fb6cf592cb9e81de3204c5
+Author: Link Mauve <linkmauve@linkmauve.fr>
 
-Signed-off-by: Link Mauve <linkmauve@linkmauve.fr>
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
----
- drivers/nvmem/core.c           | 24 ++++++++++++++++--------
- drivers/nvmem/internals.h      |  1 +
- include/linux/nvmem-provider.h |  6 +++++-
- 3 files changed, 22 insertions(+), 9 deletions(-)
+nvmem: core: deprecate reg_write callback with reg_write_const
 
-diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
-index 0da4c509ad40..dbb5d6987bbf 100644
---- a/drivers/nvmem/core.c
-+++ b/drivers/nvmem/core.c
-@@ -67,14 +67,17 @@ static int nvmem_access_chunk(struct nvmem_device *nvmem,
- 		return ops->reg_read(nvmem->priv, offset, val, bytes);
- 	}
- 
--	if (!ops->reg_write)
-+	if (!ops->reg_write && !ops->reg_write_const)
- 		return -EOPNOTSUPP;
- 
- 	ret = gpiod_set_value_cansleep(nvmem->wp_gpio, 0);
- 	if (ret)
- 		return ret;
- 
--	wr_ok = ops->reg_write(nvmem->priv, offset, val, bytes);
-+	if (ops->reg_write_const)
-+		wr_ok = ops->reg_write_const(nvmem->priv, offset, val, bytes);
-+	else
-+		wr_ok = ops->reg_write(nvmem->priv, offset, val, bytes);
- 
- 	ret = gpiod_set_value_cansleep(nvmem->wp_gpio, 1);
- 	if (ret)
-@@ -305,7 +308,7 @@ static umode_t nvmem_bin_attr_get_umode(struct nvmem_device *nvmem)
- 	if (!nvmem->read_only)
- 		mode |= 0200;
- 
--	if (!ops->reg_write)
-+	if (!ops->reg_write && !ops->reg_write_const)
- 		mode &= ~0200;
- 
- 	if (!ops->reg_read)
-@@ -347,13 +350,13 @@ static umode_t nvmem_attr_is_visible(struct kobject *kobj,
- 		return 0;
- 
- 	/*
--	 * If the device has no .reg_write operation, do not allow
--	 * configuration as read-write.
-+	 * If the device has no .reg_write or .reg_write_const operation, do
-+	 * not allow configuration as read-write.
- 	 * If the device is set as read-only by configuration, it
- 	 * can be forced into read-write mode using the 'force_ro'
- 	 * attribute.
- 	 */
--	if (attr == &dev_attr_force_ro.attr && !ops->reg_write)
-+	if (attr == &dev_attr_force_ro.attr && !ops->reg_write && !ops->reg_write_const)
- 		return 0;	/* Attribute not visible */
- 
- 	return attr->mode;
-@@ -971,7 +974,7 @@ struct nvmem_device *nvmem_register(const struct nvmem_config *config)
- 	if (!config->dev)
- 		return ERR_PTR(-EINVAL);
- 
--	if (!config->reg_read && !config->reg_write)
-+	if (!config->reg_read && !config->reg_write && !config->reg_write_const)
- 		return ERR_PTR(-EINVAL);
- 
- 	nvmem = kzalloc_obj(*nvmem);
-@@ -1027,6 +1030,7 @@ struct nvmem_device *nvmem_register(const struct nvmem_config *config)
- 
- 	ops->reg_read = config->reg_read;
- 	ops->reg_write = config->reg_write;
-+	ops->reg_write_const = config->reg_write_const;
- 
- 	nvmem->owner = config->owner;
- 	if (!nvmem->owner && config->dev->driver)
-@@ -1061,8 +1065,12 @@ struct nvmem_device *nvmem_register(const struct nvmem_config *config)
- 	if (rval)
- 		goto err_put_device;
- 
-+	if (ops->reg_write)
-+		dev_warn(&nvmem->dev, "Usage of reg_write in nvmem is deprecated, please "
-+		                      "migrate to reg_write_const.\n");
-+
- 	nvmem->read_only = device_property_present(config->dev, "read-only") ||
--			   config->read_only || !ops->reg_write;
-+			   config->read_only || (!ops->reg_write && !ops->reg_write_const);
- 
- #ifdef CONFIG_NVMEM_SYSFS
- 	nvmem->dev.groups = nvmem_dev_groups;
-diff --git a/drivers/nvmem/internals.h b/drivers/nvmem/internals.h
-index b461ec6a0e86..f531a62dc22b 100644
---- a/drivers/nvmem/internals.h
-+++ b/drivers/nvmem/internals.h
-@@ -13,6 +13,7 @@
- struct nvmem_operations {
- 	nvmem_reg_read_t	reg_read;
- 	nvmem_reg_write_t	reg_write;
-+	nvmem_reg_write_const_t	reg_write_const;
- };
- 
- struct nvmem_device {
-diff --git a/include/linux/nvmem-provider.h b/include/linux/nvmem-provider.h
-index 6063fe5b7784..e944530999b4 100644
---- a/include/linux/nvmem-provider.h
-+++ b/include/linux/nvmem-provider.h
-@@ -20,6 +20,8 @@ typedef int (*nvmem_reg_read_t)(void *priv, unsigned int offset,
- 				void *val, size_t bytes);
- typedef int (*nvmem_reg_write_t)(void *priv, unsigned int offset,
- 				 void *val, size_t bytes);
-+typedef int (*nvmem_reg_write_const_t)(void *priv, unsigned int offset,
-+				       const void *val, size_t bytes);
- /* used for vendor specific post processing of cell data */
- typedef int (*nvmem_cell_post_process_t)(void *priv, const char *id, int index,
- 					 unsigned int offset, void *buf,
-@@ -93,7 +95,8 @@ struct nvmem_cell_info {
-  * @root_only:	Device is accessibly to root only.
-  * @of_node:	If given, this will be used instead of the parent's of_node.
-  * @reg_read:	Callback to read data; return zero if successful.
-- * @reg_write:	Callback to write data; return zero if successful.
-+ * @reg_write:	**DEPRECATED** - please use reg_write_const instead.
-+ * @reg_write_const:	Callback to write data; return zero if successful.
-  * @size:	Device size.
-  * @word_size:	Minimum read/write access granularity.
-  * @stride:	Minimum read/write access stride.
-@@ -128,6 +131,7 @@ struct nvmem_config {
- 	struct device_node	*of_node;
- 	nvmem_reg_read_t	reg_read;
- 	nvmem_reg_write_t	reg_write;
-+	nvmem_reg_write_const_t	reg_write_const;
- 	int	size;
- 	int	word_size;
- 	int	stride;
--- 
-2.56.1
+This commit adds a reg_write_const callback taking a const void * buffer
+to struct nvmem_config and struct nvmem_operations, and deprecates
+reg_write with a warning in nvmem_register().
 
+> diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
+> index 0da4c509ad40d..dbb5d6987bbf7 100644
+> --- a/drivers/nvmem/core.c
+> +++ b/drivers/nvmem/core.c
+
+[ ... ]
+
+> @@ -1061,8 +1065,12 @@ struct nvmem_device *nvmem_register(const struct n=
+vmem_config *config)
+>  	if (rval)
+>  		goto err_put_device;
+> =20
+> +	if (ops->reg_write)
+> +		dev_warn(&nvmem->dev, "Usage of reg_write in nvmem is deprecated, plea=
+se "
+> +		                      "migrate to reg_write_const.\n");
+
+[Severity: Low]
+Should nvmem_register() emit a runtime dev_warn() while in-tree providers
+still use reg_write?
+
+Even after commit "nvmem: make all reg_write callbacks take const void *"
+converts drivers/nvmem/*, 37 in-tree providers such as cmos_do_probe() in
+drivers/rtc/rtc-cmos.c still set reg_write.  This logs an unactionable
+warning on every x86 boot and can trip tests that flag new kernel warnings.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219222040.1846=
+187-1-linkmauve@linkmauve.fr?part=3D2
