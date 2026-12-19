@@ -1,57 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797719378;
-	b=ke1fkA2fmBp2AK4tPPTGs7wnTrxvRBKCYbxC3esFC9zn6D3/sQ7gPs8lBcMg7JPCiBsj
-	 rwE1x0la0PDWoshsY3D91EDwisLb1YC0AhMbQ7UayWggcAOVFvLLZ7byCx7Wz1U08LwF1
-	 5nOqXMqhO2VXXPmweIcTUUKRl94E8YzRxWrOsg0LH+KBpPjk0U6tK8+QbPWet8XV4rz/A
-	 QHQ2q0tWRZyk0vd2yBTBaE+Yd0k8OpHOjDqal1U/yZX09rRdCYzBs/af/NY920rmA0sBi
-	 s4WNbeiv43hC9V3aB7SHEVsVBd/UeA0h7EPjRD53NMfai0Uh5hh8KEHd704y0u6TH/g==
+	t=1797724217;
+	b=MPbxdKqlqEqU1PzwBJUA+sSLlnqExCQxYzkOcjJ1WrL4yK8iAWtpEJBZMQFSMJnFuMcJ
+	 2rbbC/NlvVuOyvuuWjJlbzcB/5VIaRXi5H1u32tI/h2LJvlOg1coSGo7LcRnW913Qw70J
+	 +WqHbEBnJ0xxqIEm5pju17ovwy4vsvXxzlWjcztaWKwAVGKsFoJo/jaBsaMrXEwXGaMKK
+	 OovnKRGZFlKpSUrJZC6WKjUeoJNye8Bq969dvQv+jim8ff54dW8klKXCt7mu9OF8rcLhz
+	 H2AB5ZvEm7JwIiczMkgKtS4BmQX21B5lmzMa0HG5egkPLDfWj8I9Bh10Z0eXMqthFlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797719378;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Sqr63Rp6QEXXuWB1ENqG+x2Iy+DXn3eIVlL/eFeCr04=;
-	b=eYUmHWxgexhsMP9ThpW2Y9q7xoB8NwzWjzgIiQJdSN+3KifRPlGRM4X7ASFWOwc4D9qx
-	 Cfqsfs/jpwsddKRmQC/E/wPQND11Q32BfTLhRSZDsiNT7okM/eUsJila9GvtG1qjdvohh
-	 KJ8D2o7eM9MSfSt/VISGaPollRa0APppdouqYlIAzQKAIW602JnPHpsUOvtnm28zU/Ep4
-	 RbNW9CAq4pQN2vpIP6hmq5qM1uqqfWo6gCkqEDnhEdM37YqafFjS1cM0WBitBbOEkh/Xg
-	 Hmk6peXEOgexI5qoxbygprwqeIrbKqTs14iNh0WkftZE8msMyECxl8TehEq+FyWvCnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797724217;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=yRsxrf6ShvRA2HGVwSfoPU2Gj/rF6nIGz7f/W/y12Zk=;
+	b=YlqVzll3wQjeY1u0cVuYZg+lYLoS6nEtadBFuCY0VvrTWmVHfzse9/yfJYTIGwszhuzW
+	 vrbARbyKO+a0EX8ynlGq9w8qAXsYVlbxgyZkoLc+qN9XgSUDSoBik4g7ecxFrC+t6YNfR
+	 P5k9S1/8IbWFARDU4pLxuPSyyMZsjnbPUW6p+5tvBTx470Rn17Mh8GyKTXnDNeXm9V+HX
+	 tOWakPaMIfixKEKMfYBo5ZucaBFeY61ZW6GXP4HSvVm8iUa/RgCBXlSvpP+7PQiJ8WMC3
+	 4Ft1FsOpR07ksabayXuSYUAo26+MnXHTWQABU1vsW9j+iHUykycRm1NhGO+HA2EeNQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CKzWzV0z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hZ+/DvQ3";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A848606A32F
-	for <imx@lists.linux.dev>; Sat, 19 Dec 2026 22:29:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9901606A338;
+	Sat, 19 Dec 2026 23:50:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CKzWzV0z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 609F81F000D9;
-	Sat, 19 Dec 2026 22:29:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZ+/DvQ3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B52F1F000DC;
+	Sat, 19 Dec 2026 23:50:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797719377;
-	bh=Sqr63Rp6QEXXuWB1ENqG+x2Iy+DXn3eIVlL/eFeCr04=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CKzWzV0z56hocUZzvo9ZC1wf2/Bt5EHxNpct9gtj/JAqsTkXyyqlLaKVq3Op3rfz2
-	 7HUeYn20m+1GnSxQkcbg54OI3pMeZUC7XmlwdIHpqkRZ7qNezv4w1ypJExrIrY+Ynn
-	 nKdpEmiGCwL4o+IzIJW5KlcomAIPH+7OBNbnHiq3xo3xk6u+Qfry9dGp3CYdWW6iUz
-	 tmRJ2QCCNTvx4MM09ehihtEjy6pFTbMULKFs4o84EQ3oSBSL/6qn9MpUcNDM3WW/ih
-	 4w826WHOZFKzeau/vqbBUVk1QC7lh6hWeX9wWNqAAwp8QARC+VfNXDwcLpKcr0+orM
-	 VxNVpp5+pVrIA==
-Message-ID: <sashiko-outbox-279864@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 2/3] nvmem: core: deprecate reg_write callback with
- reg_write_const
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Link Mauve" <linkmauve@linkmauve.fr>
-Cc: linux-amlogic@lists.infradead.org, imx@lists.linux.dev, Frank.Li@kernel.org, neil.armstrong@linaro.org, ojeda@kernel.org, gary@garyguo.net
-In-Reply-To: <20261219222040.1846187-3-linkmauve@linkmauve.fr>
-References: <20261219222040.1846187-1-linkmauve@linkmauve.fr>
- <20261219222040.1846187-3-linkmauve@linkmauve.fr>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797724217;
+	bh=yRsxrf6ShvRA2HGVwSfoPU2Gj/rF6nIGz7f/W/y12Zk=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=hZ+/DvQ39v3Co9u0KsJkXjM1AxnOSkqQQxCYnmj4CTE56iO9FLWgGl4YxeaC584/g
+	 qqZP8jHgIqsAfQTs+vksD1XPVEOazzkOOup6f5Gr4IsTmIPWy0rHyrEm3tFeauH/PR
+	 L+rUKtcjHrt7Zz7kZ4SfHkyM5sM1tt+FRi8KQyz0UU2fpEXpABU5gMAgzGo2ETEUUh
+	 blNc51TNNSanT6u7+TMWM29bvGXYG2Ni7g5ZX95PhdJzBqT3oOnAH+ZrS6Mhw7iHbD
+	 +e84v6Y7lagSMebinRGqwHZ2WMWS9jLEBTnvuh+HbQBstFoT1k0gypw4/wKbNnBVqp
+	 AknA+f8sHG3aQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FC6539D5FD8;
+	Sat, 19 Dec 2026 23:50:17 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -61,49 +53,62 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 22:29:36 +0000
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next V4 0/7] net: enetc: add i.MX952 NETC v4.6 support
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179772421604.2525140.5052076686661974555.git-patchwork-notify@kernel.org>
+Date: Sat, 19 Dec 2026 23:50:16 +0000
+References: <20261215065846.3525103-1-xiaoning.wang@oss.nxp.com>
+In-Reply-To: <20261215065846.3525103-1-xiaoning.wang@oss.nxp.com>
+To: Clark Wang (OSS) <xiaoning.wang@oss.nxp.com>
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, daniel.baluta@oss.nxp.com,
+ frieder.schrempf@kontron.de, wei.fang@nxp.com, robh@kernel.org,
+ claudiu.manoil@nxp.com, vladimir.oltean@nxp.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, krzk+dt@kernel.org,
+ conor+dt@kernel.org, richardcochran@gmail.com, imx@lists.linux.dev,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ xiaoning.wang@nxp.com
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] nvmem: unconditional dev_warn() in nvmem_register() warns on
-  boot
---
+Hello:
 
-commit 129cc02543106fe035fb6cf592cb9e81de3204c5
-Author: Link Mauve <linkmauve@linkmauve.fr>
+This series was applied to netdev/net-next.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-nvmem: core: deprecate reg_write callback with reg_write_const
+On Tue, 15 Dec 2026 14:58:39 +0800 you wrote:
+> From: Clark Wang <xiaoning.wang@nxp.com>
+> 
+> This series adds Ethernet support for the NXP i.MX952, whose NETC is
+> revision 4.6. Its NETC integration differs from i.MX95 and i.MX94 in
+> the following ways:
+>  - there are two standalone ENETCs and no switch: ENETC 0 on PCIe bus 0
+>    (RMII/RGMII) and ENETC 1 on PCIe bus 1 (RMII/RGMII/SGMII), plus a
+>    single IEEE 1588 timer;
+>  - the NETC system clock is 133 MHz instead of 333 MHz;
+>  - the reset value of the ENETC 0 Tx byte credit registers is too small
+>    for jumbo frames.
+> 
+> [...]
 
-This commit adds a reg_write_const callback taking a const void * buffer
-to struct nvmem_config and struct nvmem_operations, and deprecates
-reg_write with a warning in nvmem_register().
+Here is the summary with links:
+  - [net-next,V4,1/7] dt-bindings: net: netc-blk-ctrl: add compatible string for i.MX952 platforms
+    https://git.kernel.org/netdev/net-next/c/80758493ccaf
+  - [net-next,V4,2/7] net: enetc: netc-blk-ctrl: factor out common link MII protocol helpers
+    https://git.kernel.org/netdev/net-next/c/3c65c41083af
+  - [net-next,V4,3/7] net: enetc: netc-blk-ctrl: share ENETC port MDIO PHY address config
+    https://git.kernel.org/netdev/net-next/c/5ef25cecdf5f
+  - [net-next,V4,4/7] net: enetc: add i.MX952 NETC blocks control support
+    https://git.kernel.org/netdev/net-next/c/25dac9ca6614
+  - [net-next,V4,5/7] net: enetc: look up VF ptp-timer from its PF device node
+    https://git.kernel.org/netdev/net-next/c/87aa341049a8
+  - [net-next,V4,6/7] net: enetc: add i.MX952 ENETC support
+    https://git.kernel.org/netdev/net-next/c/5da34083d3fc
+  - [net-next,V4,7/7] ptp: netc: use 133MHz as the default reference clock rate for i.MX952
+    https://git.kernel.org/netdev/net-next/c/0283280c2332
 
-> diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
-> index 0da4c509ad40d..dbb5d6987bbf7 100644
-> --- a/drivers/nvmem/core.c
-> +++ b/drivers/nvmem/core.c
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-[ ... ]
 
-> @@ -1061,8 +1065,12 @@ struct nvmem_device *nvmem_register(const struct n=
-vmem_config *config)
->  	if (rval)
->  		goto err_put_device;
-> =20
-> +	if (ops->reg_write)
-> +		dev_warn(&nvmem->dev, "Usage of reg_write in nvmem is deprecated, plea=
-se "
-> +		                      "migrate to reg_write_const.\n");
-
-[Severity: Low]
-Should nvmem_register() emit a runtime dev_warn() while in-tree providers
-still use reg_write?
-
-Even after commit "nvmem: make all reg_write callbacks take const void *"
-converts drivers/nvmem/*, 37 in-tree providers such as cmos_do_probe() in
-drivers/rtc/rtc-cmos.c still set reg_write.  This logs an unactionable
-warning on every x86 boot and can trip tests that flag new kernel warnings.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219222040.1846=
-187-1-linkmauve@linkmauve.fr?part=3D2
