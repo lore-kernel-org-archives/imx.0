@@ -1,57 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797657639;
-	b=qKklPsE6xSMj/HP7veLYzv+n81zZMd8O6cDybra+VzJ+Bt/tYM4UYommSIo0TC9WRPP1
-	 /+gzH9wyRT9FgGS2e6YZyzsmoPPl5dRHqxrIRlzIG5gqzXeJbXcrBDUSFuE3b16CsHNto
-	 izFn8+p7yWb98XolyA1OM5rVqgA1rVao1esgTwdaewCgAln7CmBbh1fjjzLdYoZN4wKDO
-	 39nUfGS3MGvM9kIZLr0GD+cfDrlKd3EHsohvKTyZN6NxJVSr8ZZ6iZ2sd+x/qRFBXss0q
-	 UENhtCKdMUfqhJBFuOXllAaNS7JFTzXlziJ2MXyiH6JLKIyO+UxKr5QTPj1/3Q11PPA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797657639;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=it7V3gN+MFYS4yWEzEKtKC1EddbRnaDx2YwgaY52V2g=;
-	b=ns+M9vVUpAMc3NVidzQRKiFQQiWAu2/lmAcm0tm7w6Ti7nROrNTNt1lh+8/sIRFy6TJs
-	 uZuVNVK7txLD913aGn/rr6ZrFZVJutV7w1YoCqOVYQNNNDoid/89fGjuBG7hroV+sjBgb
-	 fTnH4K6hmhRloyxZa3oW0Ym6zQdi/ec809OPtWMaC9aSNi+AGg3RnpGTU4Y3v1/CVjiJS
-	 gzBylYcvNh+4+KTULKgcfJuR9pzM8avqSbujhaViTLJ4D4WG7DJO5EYdYQ3x+8MDQfolp
-	 aqqiB65Rqt1V3cbWRJw/FPGmkgF7VlNklhjqjM6wH9gtooAehzxjlrrhThypL3giB6g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aWdqQm1U;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797666583;
+	b=irETWpSnAsjL/17EGRybgSJV1oaKSuhGZSLo772OH9peDzUM6rK4k/fM9TQ4Tw/a325E
+	 7uTwP/7qgk7LB7d70ss3ZGTUcsERH64DWIzo8ggVehgvP6pO/Z8+VsRDvCrt3FuvKuFfk
+	 52C9d1uWbK8Ajrd8m+2Met7Q/CKzy6Kf8g23hHHouTFKVXckFplyGfRkOBPatJER+YBlF
+	 8Zs8S9rEw8Lo7K1vEaYZkZUJkfNaX6FE/YVE88VGYuIvSNxkzJwNiWu4VeA+gYLR4S9KW
+	 8nK0/u9KoUjbZ5oaM4j3n4Ba+8+uxuYOvZUv2MQqe4M+4IZqdrMq/eXkb80+FiBaAJA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797666583;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=/CvHCdjh6cXlSDVNRknESs6MUgqsdpyQHBeUqJ8Vwjw=;
+	b=JvJDsd2ON52dIWXq5nZELsJ3ofNEWv5Ky+TmWMfNs2byzXgtzfvgxs40d2C/fFFtyIaz
+	 wJuXglSUJl3lQIUu/Tk/d1cyUZ0Y1O8WxMyG1NbAPmyS2zMymAjsoGkjWZExFtwwrxuT3
+	 y5c2hNVXle7KhR5IPh8bgODYD31uJbqcepjm/E0u2yLAtDdH0ZLEmL54GrhGeJzJfNRb5
+	 LwZQGPHT2A/Y0x4Ch39GzJla8fTyMwyTC1Nh5opsc50tMIjDIXbF0GIr2sx1FfTKqB1WS
+	 FzKV+6f+H6+FU2VEMBWxFzbBr1Hefqd64O7vgXeShlryC/68z/T/gCZp42kk8ZIYLDQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amarulasolutions.com;
+	spf=pass smtp.mailfrom=amarulasolutions.com;
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=fAPpOXjG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
+Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A641606A32D;
-	Sat, 19 Dec 2026 05:20:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15741606A332
+	for <imx@lists.linux.dev>; Sat, 19 Dec 2026 07:49:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15741606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aWdqQm1U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34DB61F000DA;
-	Sat, 19 Dec 2026 05:20:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797657639;
-	bh=it7V3gN+MFYS4yWEzEKtKC1EddbRnaDx2YwgaY52V2g=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aWdqQm1UxbKP60AnLlKiIQ94mTx9xGdwKNP/Q/4cxGVijC0Tbw/06/2fuQqAMQIb7
-	 jl/91SW6oPXwwbo9UXgiULUwjocncB/54Y0r1iQp+coFpUtNEFyNiIfV+YjIGfP4E4
-	 nm8EuJbwg5Ladb9SdEPqN1w1BPjVStMhkKtc6cjFx4YPMLkN14ZXwMpVuAL75jW5hW
-	 KEMpk+qhNmUDnM+qK13+DilQlB8DH1fpcpURvDH+AYd633SZqoZ/Afh7kZNnOfpl33
-	 DUCtxjKLhkbbPd2wK/U6C9YP8BPRVUqp5Onqt0jmqtOGOoOUww+rZLd8vll0cRJyuX
-	 pBN8gBPMtPbFQ==
-Message-ID: <sashiko-outbox-279035@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v18 15/15] serial: 8250: defer DMA cleanup if a channel
- fails to stop
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Hilliard" <james.hilliard1@gmail.com>
-Cc: linux-serial@vger.kernel.org, imx@lists.linux.dev, dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261218-submit-serial-8250-dma-cancel-v1-v18-15-02f62c3f636f@gmail.com>
-References: <20261218-submit-serial-8250-dma-cancel-v1-v18-0-02f62c3f636f@gmail.com>
- <20261218-submit-serial-8250-dma-cancel-v1-v18-15-02f62c3f636f@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=fAPpOXjG
+Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-680b9ae988fso2657052d50.2
+        for <imx@lists.linux.dev>; Fri, 18 Dec 2026 23:49:42 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797666582; cv=none;
+        d=google.com; s=arc-20260327;
+        b=mFh8HU6e6p9Cml3LFALUafBbTQMYt0SGj3+kMzcUbbXKGGaKutl45L8NFup5DnhWfn
+         4s8re2Q3BiYlKK83jUjYUKz6ADFumQrXim5UGJ4UllF2yIt+vl9z5k5kJ47qX0hUqt6G
+         N5G4gODQZ9rvhBV1esK87EVLKIouGlfmp3texILzqiMMTwVk56pvZ4YsbigAN37lTWiG
+         qPMG0VEgndf/0t3qNLrNbzNf2av09VYRlEnhGDakrzSUkHvwUSzgJ/hM7UgPLKdm64h3
+         vUg3D+vJzfTOqgelffD4ZXrFJvdq2MpX+zR9Zq5eoQRYxmwDzKnABVUIaalV9dyH8u/5
+         JLfQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=/CvHCdjh6cXlSDVNRknESs6MUgqsdpyQHBeUqJ8Vwjw=;
+        fh=10L1uE06USH4kBj+lY8B92W3aUPAHJH/8Nys+X+x0IM=;
+        b=APk5uSSXrfvcVA+u+fKFBM49zD/2MKO3CjvWmtOZ0+dRM16yvb26ESMfqQATRVmzKk
+         RNJA5QfH17oyqvCILJp2yescP2rC1eu+83dCXm36ptFa8pSGnYze0T3YGDlTGwSOEz/F
+         oaviZSzbNqIroQDOBacLXfPr+hyQkGrtZ9dyBOpzyAWUF3QRT5HHyk/Ppcu5uTz9B8vW
+         pq0uzY/X3fSoKvJXTkOWFEINWtn0tZAmrTRiqdSlz78EAYVqJ513DqMv9GxMgQ2B3qX+
+         gB96cueaaIeVjvD68dYrVCn0KCu2mM9dlUzuaGlxMt615ciupsRSknNX3m7eHfRtE/0D
+         EG0w==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amarulasolutions.com; s=google; t=1797666582; x=1798271382; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/CvHCdjh6cXlSDVNRknESs6MUgqsdpyQHBeUqJ8Vwjw=;
+        b=fAPpOXjGQQSvmG3TrgA+LJJgIxAbKMzuxQy+FaLgyZgiqplAPooQQ1vkzwUq7nuLyr
+         sAVMRcA0SAi6USPMxvHuENQ0HBK7M56hn/KsYJAbfXAq9q0lIedg0x292OQ7PPoDTLCC
+         xyCho6pWuqJunQ4cacvD37LsE0nR0L9mOTrnQ=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797666582; x=1798271382;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/CvHCdjh6cXlSDVNRknESs6MUgqsdpyQHBeUqJ8Vwjw=;
+        b=oaC6h7R+BJHpAFFIekMZ8vuj+Ins/RBYVJPNLuSAy1oDYBZVwna0I302FkRfhKxMpL
+         HRON72KX+FpUI7bqZXeoh8tTAS3BzaiA3g+CSxpn8w09Aegks9qZkHApc4ZFpSRe4ZQe
+         HUJP4eWr/8KPxMJ+76T91+qzYbgbZDrAg7mx9VHn/FPMlM2MZvSnzimwmJO2yzx+Bp3K
+         udI9tiAhJFxx8P0TiquhrkL+W4aRrYw+LTR31OpAoCZJUEElypx9sGwElfDSuILO9FdK
+         nGCIrx9JtLF7FiXbS4SnZX+8XJpjinoWn4jaKQazLlDSKv39ZDdKymrMWtpK+P8CwFrU
+         /0kg==
+X-Forwarded-Encrypted: i=1; AL+hErFMlbqb2gdnJwwu391nrvK2AA16G3CixvL91oM/KTjq9IiT7NxZS67mugqO+b3JHAuQKDg=@lists.linux.dev
+X-Gm-Message-State: AB4q+uH2+CjEQ/FZRJ5GNzGqMPbZydnTlQnj9VdZyw4KtHvFEc+1V48X
+	gStSf8IWFe6P8B3fBByStIU22KU3tP0aNuIV7cDBDw/2+9uXUTiiJ4fyi+1zp4Rf+bQYghH9vdr
+	ftE+1m5c+AD4CH57kSj41BS6z2Jj9bJrbro3F4EDJWA==
+X-Gm-Gg: AZFdTZcX2lQYJSgfXASKOnheqEzpf6MW6wNqLLSUin0bHuK4dPA9wnAuzvgPWuUEBW6
+	mUuipmHlI/mlxtLAWuQcNaXD6jnkiPM/yObjsQt7dseoWPfCqhNl7z0oIfjDevx6eDASJKfAnPb
+	L5br3EueDoGxaWnygryy193szXCJ8vDv5AG9sBm3HHQB+fp0YHjaYUuskrx72RDa7/orV8qTWuI
+	XNCyb0Y0mteszq06revva+crcBrRaFPx2qZ+h+UA9ar8tiLuAXCmYNqoSj7sEQGrYIOp98hw1h+
+	m6uJK5tC14kmGfkKtPeQ7UZeGMbnMdaYlsKMiKQHhwHxjkSzDboqcM1nPSVocu53aE/loEYAmOm
+	Zs0E4a0iu/DmWfxWyusdCk3/iwacdcTHeZ0A9zkOq0aI0e2wOCCxEfgBfB1iNYsMM1wLSfgkK3a
+	pVztI7sPCxcchwtw==
+X-Received: by 2002:a05:690e:4145:b0:67d:f3b7:4af1 with SMTP id
+ 956f58d0204a3-681d9fa4a66mr226836d50.87.1797666581836; Fri, 18 Dec 2026
+ 23:49:41 -0800 (PST)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -61,342 +102,127 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 05:20:38 +0000
+References: <20261218195611.3026387-1-dario.binacchi@amarulasolutions.com> <sashiko-outbox-278613@kernel.org>
+In-Reply-To: <sashiko-outbox-278613@kernel.org>
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Date: Sat, 19 Dec 2026 08:49:31 +0100
+X-Gm-Features: Aa3M54qh3lVG8i0EJ-GelqCWu_MMsFsAHrh70CZpYfcBd2jd-aEHUXJWn_Fg_yw
+Message-ID: <CABGWkvq65uLMnEn0vE_EWvPFAU19ZWrCCSQo3wp=2JPcoEG0sA@mail.gmail.com>
+Subject: Re: [PATCH] arm64: dts: imx8mp: Set arm,primecell-periphid in the ETM nodes
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, 
+	conor+dt@kernel.org, Frank.Li@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [High] serial: 8250: suspend deadlock between serial8250_dma_wait()
-  and freezable wq
-- [Medium] serial: 8250: clearing port.dev on busy fallback skips
-  serial8250_dma_wait()
-- [Medium] serial: 8250: stale dma->stop_failed breaks DW LCR recovery
-  after cleanup
-- [Medium] serial: 8250: unconditional synchronize_rcu() in
-  serial8250_dma_stop()
-- [Medium] serial: core: missing uart_shutdown_pending() check in
-  uart_poll_init()
-- [Medium] serial: core: uart_set_info() and uart_do_autoconfig() leak
-  PM ref on -EBUSY
-- [Low] serial: 8250: uart_change_pm() desynchronizes pm_state when
-  sleep is skipped
-- [Low] serial: core: uart_set_info() misses target DMA-busy check
-  before port change
---
+On Fri, Dec 18, 2026 at 9:06=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] arm64: dts: imx8mp: etm4_probe() can still stall on etm1-etm3
+>   with CPU0 idle
+> - [Low] arm64: dts: imx8mp: missing Fixes trailer for commit
+>   ba345b77fae7
+> --
+>
+> commit d23336c52b83ccf80b46f1f0aede67f5a41812fd
+> Author: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+>
+> > arm64: dts: imx8mp: Set arm,primecell-periphid in the ETM nodes
+> >
+> > With CPU0 powered down, a read of the peripheral ID registers of the
+> > ETMs blocks until CPU0 is powered up again.
+> >
+> > Since commit 65705b18162b ("cpuidle: psci: Move initialization a bit
+> > earlier in the boot sequence") CPU0 may already be in cpu-pd-wait when
+> > the AMBA bus reads them. The boot then stalls or hangs until the
+> > watchdog resets the board.
+> >
+> > Provide the peripheral ID in the device tree, as it was before commit
+> > ba345b77fae7 ("arm64: dts: imx8mp: remove arm,primecell-periphid at etm
+> > nodes"), so that the registers are no longer read at boot.
+> >
+> > With this change the ETM driver, when enabled, still binds to the
+> > nodes and its probe does not stall.
+> >
+> > Closes: https://lore.kernel.org/all/20261030171910.2822677-1-dario.bina=
+cchi@amarulasolutions.com/
+> > Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+>
+> [Severity: Low]
+> This fixes a boot-stall regression introduced when arm,primecell-periphid
+> was removed from the ETM nodes.  Should this include:
+>
+>   Fixes: ba345b77fae7 ("arm64: dts: imx8mp: remove arm,primecell-periphid=
+ at etm nodes")
 
-commit e286b200fc0cfb900bcfab8c163a7be48ff5f6ec
-Author: James Hilliard <james.hilliard1@gmail.com>
+Yes, I will add it in v2.
 
-serial: 8250: defer DMA cleanup if a channel fails to stop
+>
+> > diff --git a/arch/arm64/boot/dts/freescale/imx8mp.dtsi b/arch/arm64/boo=
+t/dts/freescale/imx8mp.dtsi
+> > index bec64cbb36347..96d49defdd9b4 100644
+> > --- a/arch/arm64/boot/dts/freescale/imx8mp.dtsi
+> > +++ b/arch/arm64/boot/dts/freescale/imx8mp.dtsi
+>
+> [ ... ]
+>
+> > @@ -431,6 +432,7 @@ etm0_out_port: endpoint {
+> >               etm1: etm@28540000 {
+> >                       compatible =3D "arm,coresight-etm4x", "arm,primec=
+ell";
+> >                       reg =3D <0x28540000 0x1000>;
+> > +                     arm,primecell-periphid =3D <0xbb95d>;
+> >                       cpu =3D <&A53_1>;
+> >                       clocks =3D <&clk IMX8MP_CLK_MAIN_AXI>;
+> >                       clock-names =3D "apb_pclk";
+>
+> [Severity: Medium]
+> Can etm4_probe() still stall on etm1 through etm3 when
+> CONFIG_CORESIGHT_SOURCE_ETM4X is enabled?
+>
+> Setting arm,primecell-periphid skips amba_read_periphid() at AMBA bus
+> registration, but the nodes keep their reg resources.  When
+> coresight-etm4x binds, etm4_probe_amba() maps drvdata->base and
+> etm4_probe() runs etm4_init_arch_data() on the target CPU.
+>
+> For etm1 through etm3, etm4_init_arch_data() runs on CPU1 through CPU3
+> with local interrupts disabled and calls etm4_init_iomem_access(),
+> which reads TRCDEVARCH, CORESIGHT_CIDRn(), and TRCDEVTYPE over MMIO
+> without waking CPU0.
+>
+> If CPU0 is in cpu-pd-wait during probe (or during secondary CPU hotplug
+> in etm4_probe_cpu()), those MMIO reads can still block until CPU0 wakes
+> up or the watchdog resets the board, contrary to the commit message
+> claim that ETM driver probe does not stall.
 
-This commit defers DMA channel and buffer release to a freezable retry work
-item when device_terminate_all() fails during 8250 shutdown, while blocking
-port startup, reconfiguration, suspend, and removal teardown until cleanup
-completes.
+Yes, it can. In 200 boots with the ETM driver built in it never did,
+because the probe of etm1 runs right after the one of etm0, which has
+just woken CPU0 up. With a test delay of 100 ms between the two it
+stalled.
 
-Link: https://lore.kernel.org/r/20261029222734.3086943-2-rrangel@chromium.o=
-rg/
+I will drop that sentence from the commit message in v2. The patch
+only removes the read done by the AMBA bus at boot. The dependence of
+the debug registers on the power of CPU0 needs an answer from NXP.
 
-> diff --git a/drivers/tty/serial/8250/8250_core.c b/drivers/tty/serial/825=
-0/8250_core.c
-> index 86a7c7ed6e309..b53696bc408c1 100644
-> --- a/drivers/tty/serial/8250/8250_core.c
-> +++ b/drivers/tty/serial/8250/8250_core.c
+Thanks and regards,
+Dario
 
-[ ... ]
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218195611.30=
+26387-1-dario.binacchi@amarulasolutions.com?part=3D1
 
-> @@ -951,7 +962,30 @@ struct uart_8250_port *serial8250_register_8250_port=
-(const struct uart_8250_port
->  	if (uart->port.type =3D=3D PORT_8250_CIR)
->  		return ERR_PTR(-ENODEV);
-> =20
-> -	ret =3D __serial8250_register_8250_port(uart, up);
-> +	/* Preserve specified console flow control. */
-> +	cons_flow =3D uart_cons_flow_enabled(&uart->port);
-> +	if (uart->port.dev) {
-> +		if (serial8250_dma_busy(&uart->port))
-> +			return ERR_PTR(-EBUSY);
-> +		if (uart->port.port_dev) {
-> +			scoped_guard(mutex, &uart->port.state->port.mutex) {
-> +				/* Do not remove an open DMA port before it has stopped. */
-> +				if (serial8250_dma_busy(&uart->port) ||
-> +				    (uart->dma && uart->dma->ctx))
-> +					return ERR_PTR(-EBUSY);
-> +				/* Exclude both open and ioctl-driven restarts. */
-> +				uart->port.flags |=3D UPF_DEAD;
-> +			}
-> +		}
-> +		uart_remove_one_port(&serial8250_reg, &uart->port);
-> +		if (serial8250_dma_busy(&uart->port)) {
-> +			uart->port.dev =3D NULL;
-> +			uart->gpios =3D NULL;
-> +			return ERR_PTR(-EBUSY);
-> +		}
-> +	}
 
-[Severity: Medium]
-Can clearing uart->port.dev to NULL on the post-removal busy fallback cause
-serial8250_unregister_port() to skip serial8250_dma_wait()?
-
-If the existing port is suspended, its dma->ctx is already NULL, so the
-check under port->mutex passes.  uart_resume_port() does not check UPF_DEAD
-before calling ops->startup(uport), so a concurrent resume on the original
-owner device can race in after port->mutex is dropped:
-
-CPU0                                  CPU1
-serial8250_register_8250_port()
-  lock(&port->mutex)
-  uart->port.flags |=3D UPF_DEAD
-  unlock(&port->mutex)
-                                      uart_resume_port()
-                                        lock(&port->mutex)
-                                        ops->startup() -> requests DMA
-                                        unlock(&port->mutex)
-  uart_remove_one_port()
-    ... -> serial8250_release_dma()
-      stop fails; queues ctx->dev
-  uart->port.dev =3D NULL
-                                      serial8250_unregister_port()
-                                        dev =3D uart->port.dev (NULL)
-                                        serial8250_dma_wait(NULL)
-                                          <-- returns immediately
-
-When the original owner later unbinds, serial8250_dma_wait(NULL) does not
-match ctx->dev and returns immediately, allowing remove and devres teardown
-to disable clocks, assert reset, and unmap MMIO while DMA is still active.
-
-> diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250=
-/8250_dma.c
-> index 3d4763c6c0f55..29f49b1f5a09f 100644
-> --- a/drivers/tty/serial/8250/8250_dma.c
-> +++ b/drivers/tty/serial/8250/8250_dma.c
-
-[ ... ]
-
-> +	/*
-> +	 * A failed stop can leave readers of ctx->port. Providers without
-> +	 * device_synchronize can also have a tasklet between dropping the
-> +	 * channel lock and entering the callback, even on a successful stop.
-> +	 * Wait before releasing channels, callback storage or module text.
-> +	 */
-> +	if (disconnect ||
-> +	    (ctx->rxchan && !rx && !ctx->rxchan->device->device_synchronize) ||
-> +	    (ctx->txchan && !tx && !ctx->txchan->device->device_synchronize))
-> +		synchronize_rcu();
-
-[Severity: Medium]
-Does calling synchronize_rcu() unconditionally here introduce a full RCU
-grace-period stall on every normal close, suspend, and port removal for
-DMA providers without device_synchronize?
-
-Many 8250 DMA controllers omit device_synchronize, including DesignWare AHB
-DMAC (drivers/dma/dw/core.c), MediaTek UART APDMA, and ARM PL330.  On those
-systems, every clean close(), each active port in uart_suspend_port(), and
-__serial8250_unregister_port() (while holding global serial_mutex) will now
-block for an RCU grace period even when no DMA transfer was submitted, and
-serial8250_dma_retry() pays one per pending port in its loop.
-
-[ ... ]
-
-> +	if (!list_empty(&serial8250_dma_pending))
-> +		queue_delayed_work(system_freezable_wq, &serial8250_dma_work, delay);
-
-[Severity: High]
-Can queuing serial8250_dma_work on system_freezable_wq deadlock system
-suspend against device removal waiting in serial8250_dma_wait()?
-
-Device removal holds device_lock(dev) across serial8250_unregister_port()
-and blocks uninterruptibly in wait_event() until serial8250_dma_retry()
-clears the pending entry.  If system suspend starts during hot-unplug or
-another non-freezable removal path, freeze_kernel_threads() freezes
-system_freezable_wq before dpm_suspend() acquires device_lock(dev):
-
-CPU0 (hot-unplug)                     CPU1 (system suspend)
-device_lock(dev)
-serial8250_unregister_port()
-  serial8250_dma_wait(dev)
-    wait_event(...)
-                                      freeze_kernel_threads()
-                                        freezes system_freezable_wq
-                                      dpm_suspend()
-                                        device_suspend(dev)
-                                          device_lock(dev)  <-- deadlock
-
-Because serial8250_dma_retry() cannot run while system_freezable_wq is
-frozen and thaw_kernel_threads() cannot run until dpm_suspend() completes,
-suspend hangs permanently (or trips dpm_watchdog).  For userspace unbind or
-rmmod, waiting uninterruptibly across backoff intervals up to 60 seconds
-can also exceed freeze_timeout_msecs and fail process freezing.
-
-> diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/=
-8250_dw.c
-> index be234224e82eb..12ee8b21409e8 100644
-> --- a/drivers/tty/serial/8250/8250_dw.c
-> +++ b/drivers/tty/serial/8250/8250_dw.c
-
-[ ... ]
-
-> @@ -308,6 +310,17 @@ static void dw8250_check_lcr(struct uart_port *p, un=
-signed int offset, u32 value
->  	if ((value & ~UART_LCR_SPAR) =3D=3D (lcr & ~UART_LCR_SPAR))
->  		return;
-> =20
-> +	/*
-> +	 * Never enter the FIFO-clearing recovery path after a DMA stop
-> +	 * failure. Try the shadow break register if this UART has one.
-> +	 */
-> +	if (up->dma && up->dma->stop_failed) {
-> +		if (!(value & UART_LCR_SBC) && d->data.srbr !=3D UART_RX)
-> +			dw8250_writel_ext(p, DW_UART_SBCR, 0);
-> +		d->break_clear_failed =3D !!(serial_port_in(p, UART_LCR) & UART_LCR_SB=
-C);
-> +		return;
-> +	}
-
-[Severity: Medium]
-Does dma->stop_failed remain stale on DesignWare ports after deferred DMA
-cleanup finishes, breaking later UART_LCR busy recovery?
-
-On 8250_dw, up->dma stays non-NULL across dw8250_shutdown(), and
-dma->stop_failed is only cleared inside serial8250_request_dma().  Once
-serial8250_dma_retry() releases the channels, reopening the port runs
-serial8250_do_startup() -> serial8250_initialize(), which writes UART_LCR
-before serial8250_request_dma() runs, and TIOCSERCONFIG runs
-serial8250_config_port() -> autoconfig() without calling
-serial8250_request_dma() at all.
-
-If USR.BUSY is set during those writes, dw8250_check_lcr() skips
-dw8250_idle_enter() recovery, leaving UART_LCR unprogrammed while
-spuriously clearing DW_UART_SBCR and overwriting d->break_clear_failed.
-Clearing dma->stop_failed once shutdown's break-clear write completes
-would avoid leaving it set past shutdown.
-
-> diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/825=
-0/8250_port.c
-> index 98d007df96549..8a34faf909764 100644
-> --- a/drivers/tty/serial/8250/8250_port.c
-> +++ b/drivers/tty/serial/8250/8250_port.c
-
-[ ... ]
-
-> @@ -3153,7 +3163,8 @@ void serial8250_do_pm(struct uart_port *port, unsig=
-ned int state,
->  {
->  	struct uart_8250_port *p =3D up_to_u8250p(port);
-> =20
-> -	serial8250_set_sleep(p, state !=3D 0);
-> +	if (!serial8250_dma_busy(port))
-> +		serial8250_set_sleep(p, state !=3D 0);
->  }
-
-[Severity: Low]
-Does skipping serial8250_set_sleep() here (and returning early in
-omap_8250_pm()) leave state->pm_state desynchronized from hardware sleep
-mode?
-
-uart_change_pm() unconditionally sets state->pm_state =3D UART_PM_STATE_OFF
-after calling port->ops->pm().  When serial8250_dma_retry() later releases
-the channels, nothing programs UART_IERX_SLEEP, and subsequent
-uart_change_pm(state, UART_PM_STATE_OFF) calls such as on suspend become
-no-ops because state->pm_state is already UART_PM_STATE_OFF, leaving the
-UART out of hardware sleep mode until reopened and cleanly closed.
-
-> diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial=
-_core.c
-> index c63a8a760280a..adc6864a3acc7 100644
-> --- a/drivers/tty/serial/serial_core.c
-> +++ b/drivers/tty/serial/serial_core.c
-
-[ ... ]
-
-> @@ -412,6 +441,9 @@ static int uart_port_startup(struct tty_struct *tty, =
-struct uart_state *state,
->  	struct uart_port *uport =3D uart_port_check(state);
->  	int retval;
-> =20
-> +	/* Even a configuration-only open must wait for hardware release. */
-> +	if (uart_shutdown_pending(uport))
-> +		return -EBUSY;
->  	if (uport->type =3D=3D PORT_UNKNOWN)
->  		return 1;
-
-[Severity: Medium]
-Should uart_poll_init() also check uart_shutdown_pending() under
-tport->mutex?
-
-drivers/tty/serial/serial_core.c:uart_poll_init() {
-	...
-	port =3D uart_port_check(state);
-	if (!port || port->type =3D=3D PORT_UNKNOWN ||
-	    !(port->ops->poll_get_char && port->ops->poll_put_char))
-		return -1;
-
-	pm_state =3D state->pm_state;
-	uart_change_pm(state, UART_PM_STATE_ON);
-	...
-}
-
-Attaching kgdboc at runtime via tty_find_polling_driver() to a UART with
-pending DMA cleanup powers on the port, calls poll_init() and
-uart_set_options() -> set_termios(), and permits polling reads/writes on
-FIFOs and data registers still owned by DMA.
-
-[ ... ]
-
-> @@ -1128,6 +1160,8 @@ static int uart_set_info(struct tty_struct *tty, st=
-ruct tty_port *port,
->  		 * port/type/irq combination.
->  		 */
->  		uart_shutdown(tty, state);
-> +		if (uart_shutdown_pending(uport))
-> +			return -EBUSY;
->  	}
-> =20
->  	if (change_port) {
-
-[Severity: Low]
-Can TIOCSSERIAL mutate uport and claim IO/MMIO resources for a DMA-busy
-target address before uart_startup() rejects it?
-
-The check above tests uart_shutdown_pending(uport) only against the old
-address.  If an unused non-fixed slot is retargeted via uart_change_port()
-to a DMA-busy port's mapbase or iobase whose region was released before
-serial8250_dma_wait(), serial8250_request_port() (which does not check
-serial8250_dma_busy()) claims the region and uart_set_info() updates uport
-before uart_startup() returns -EBUSY without rolling back.
-
-[ ... ]
-
-> @@ -1300,14 +1334,16 @@ static int uart_do_autoconfig(struct tty_struct *=
-tty, struct uart_state *state)
->  	 */
->  	scoped_cond_guard(mutex_intr, return -ERESTARTSYS, &port->mutex) {
->  		uport =3D uart_port_check(state);
-> -		/* As in uart_set_info(), only refuse a hung up port. */
-> -		if (!uport || !tty_port_active(port))
-> +		/* As in uart_set_info(), exclude hangup and removal. */
-> +		if (!uport || (uport->flags & UPF_DEAD) || !tty_port_active(port))
->  			return -EIO;
-> =20
->  		if (tty_port_users(port) !=3D 1)
->  			return -EBUSY;
-> =20
->  		uart_shutdown(tty, state);
-> +		if (uart_shutdown_pending(uport))
-> +			return -EBUSY;
-
-[Severity: Medium]
-Does returning -EBUSY here (and on the matching path in uart_set_info())
-leak the open path's runtime PM reference?
-
-uart_shutdown() clears tty_port_initialized(port) without calling
-uart_change_pm(state, UART_PM_STATE_OFF).  When userspace later closes the
-tty, tty_port_shutdown_locked() sees !tty_port_initialized(port) and skips
-uart_tty_port_shutdown(), so uart_change_pm(state, UART_PM_STATE_OFF) is
-never called.  On drivers such as 8250_dw (dw8250_do_pm()) and 8250_mtk,
-this leaks the pm_runtime_get_sync() reference taken at open and keeps
-UART clocks enabled even after deferred DMA cleanup finishes and the port
-is closed.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-submit-ser=
-ial-8250-dma-cancel-v1-v18-0-02f62c3f636f@gmail.com?part=3D15
+Dario Binacchi
+Senior Embedded Software Engineer
+M. +39 328 0625246
+dario.binacchi@amarulasolutions.com
+=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=
+=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95
+Amarula Solutions SRL
+ Via Felice Cavallotti 25D, 41012 Carpi, MO, IT
+info@amarulasolutions.com
+www.amarulasolutions.com
