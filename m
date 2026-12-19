@@ -1,63 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797666744;
-	b=DBB81hYiNDTxLiIv1vDzjCyqzPbI6Q0fQwuS0AaU5To9KBMLXNcSRY0PQUhPfLGXEGux
-	 /KS0yqxLBHvcRluDRkslx0slg8eKFYOvefLje2zEff3taE5YcMtOBBN2xpwpxzhp6/6ab
-	 jEZPqpeF24tAMuPe8O9hh2dGzgo/A2DbGsAKLLMpVGFVEgK5I9Q2E/oPDKY6kfxf4kkT3
-	 nuLfB9w6VpuUW8GjutrMlXcptORdIQ1xT9EQWGiSpmqhWZ4J2i/a90IAkHNGgdi/hI9oz
-	 or1kpYapfA0VG+YrxWsGu0QcBwSc8YsGNVnpZ54z3eBBHhUEZX5Q5f3WusjM/2lMUqw==
+	t=1797667133;
+	b=NeNgDxDxhcTqMxe63PoT8W7+fMrrU8hClFjvPQD11/0dDmnO4a23JNFOsc80g39M0SVR
+	 p/NP02J8uEesW2Zyd1YlYMxaW37mBuPH3nYu0B9+ZjKR6IdaCe67NJThPvsYdf+XWOuwZ
+	 60au0M6+rxMcyXFiF/i2g2OLKyVqm+0YYGSKdx6g6zFe53xHUqlwWSwDETY2rQhQlQJY0
+	 /88l/ycobX7D/6IUw5gbapwILxp20XNIeHXZaWyg4nDd4EEMxlg8KgRVOS2o6cgzQfWZs
+	 AfBhTAnzcfyvRM4CYrykkWx4jr5GtaEYNQbMV+tt3S0yEsFBlZkxbD9/m2s1AB7nUtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797666744;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=RWmeykbmD/Exg70DbskPdsCG5ktLEeJzrnflsXnXFV4=;
-	b=c6qDlEBiZTNgKhdB7nFJk73/pmh6JfKcnV6pHIo8dKyLLPz5gWpFQ92BllMyVQOI4g1V
-	 u7Vp+SUJq3qMFodowETAJgT2afj5dGz6oPXYRK0YEXs9FYXP06n1WjosOvATjrZjCY5wg
-	 SoZ1eU/mw9gykeQyQFoQgA4TzX5HVILuPEo59k140j3eunpE4jIQqEXe2fXx4sOCGDhZh
-	 0Vqf1bEasRrnSpHscoAr1tKQYy520+AcWRf859q+pESDRQ8Zh7QeRnlPaeIm1oLET5M4F
-	 tx+uG2/S26ai9oMTzsMCzua/zoKdKJTLQ5Z/0YHFEg35R199ifB4X8wumvpgzp6mULg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797667133;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=UOILuQUJtXgJ+p5DwiuqZYfDT1M/LG5zX2S0L71N1g4=;
+	b=zjkCOlJfKEq1hjlghWkK/qSsRCSmGK6zg6gG/lW5MBUAaaWBGNqLZV6nvJneQpvDs/7I
+	 oieAUg6zgLvNTdiHYvzft5VM9XpLOhgtb5PJB4/cerDP3u42pWbvsW1CpM/DrHJJClAnU
+	 CCv0JRMpk5gT585if369x04y1E3YbYtBHhwVopzXiSIsRMecoE1KNiLMP1lIJIlgHZHdX
+	 2Z/ZFacc/Amkj0hdUy+E783ccNlbYVWYOVCMvv5GiS1yiwpXWIicrKttzCnu9XYhWs15L
+	 US99vZ8vA0TQ5l275ZXUHGabUDfki40C3e9ZcMGZVJhGd3OEhxXuQ+e2PqIYYyBtpVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=NhpTAhLP;
-	arc=none smtp.remote-ip=115.124.28.197
-Received: from out28-197.mail.aliyun.com (out28-197.mail.aliyun.com [115.124.28.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=htg1d0VV;
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68B74606A32F
-	for <imx@lists.linux.dev>; Sat, 19 Dec 2026 07:52:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68B74606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19DD3606A332
+	for <imx@lists.linux.dev>; Sat, 19 Dec 2026 07:58:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19DD3606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=NhpTAhLP
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797666734; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=RWmeykbmD/Exg70DbskPdsCG5ktLEeJzrnflsXnXFV4=;
-	b=NhpTAhLP+ZfVf5YAiWPwHfibTWuq2UMSkli+SIJV1jvY8Y38YdIleAt6LDy56Wdb1tjjw6sbEefuhxFYq6/U2TN2++Krbo8IOY6p+n10SJoDHbaRbrmA1wqDx5Y+BFVl7+SM9oRKUMre4W0EhWVsN+EvqhLeYasKkQxDO5qqUk4=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.696177-0.0122956-0.291527;FP=10380776729856458392|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045038069;MF=liuc63@xiaopeng.com;NM=1;PH=DS;RN=11;RT=11;SR=0;TI=SMTPD_---.kRTQmH7_1797666732;
-Received: from localhost(mailfrom:liuc63@xiaopeng.com fp:SMTPD_---.kRTQmH7_1797666732 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Sat, 19 Dec 2026 15:52:13 +0800
-From: Liu Chao <liuc63@xiaopeng.com>
-To: Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Peng Fan <peng.fan@nxp.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=htg1d0VV
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b546061d58so6664461c88.1
+        for <imx@lists.linux.dev>; Fri, 18 Dec 2026 23:58:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797667132; x=1798271932; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UOILuQUJtXgJ+p5DwiuqZYfDT1M/LG5zX2S0L71N1g4=;
+        b=htg1d0VV+mOYrUDHs1Sm61Tsu02a9A6ZXAE0mj1jLfihJ2DDycUHo8xBInQ7akw08H
+         m3e0MtZfGQsS5sTEZoWesYbeKy4jeHtWDU0W2HUsMvnyEoKWkI44plYeLozdSDu7XGPa
+         x1xeAWnTKJdxZdf8K21te152zcVFdHBPrLPOKS+ptfgpJQn1iO6irjCrxU+6xQ5841tv
+         XEVqL0Q5RQ9PAt3IwiV/jn2B0KAOlRN0AvISfVDXMRgGoFXxRdxBfxbdTCRo6/fnnqyT
+         jAHhxnJVoXp7xNAm8bWChl62OjDNrT7RX3WiLDxI/GyfVABLYYAcTdZa6eEgTsYPEyH5
+         +h+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797667132; x=1798271932;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UOILuQUJtXgJ+p5DwiuqZYfDT1M/LG5zX2S0L71N1g4=;
+        b=M+aNiOJ1LC44qabk3ySk3/Leerzax4femfoJ0F++nmIXQGAParj05GetSFGCltwdBB
+         n12vChlWjl3oPwdfMB4U4VuUs9BsAWW88y+lC7mN/AOIXHEUx2319+X4OQVf7hAi3TWP
+         MhAOPHL57ii03TG74T2KrihY6l2qRvPYCs7Fnc2eShD4siapAIUzy9TfpfR2GB/dSWig
+         pp3/A8lRsihBRnSzzoUPExb1r0RfsmqWckweo96t+fDKMZODT3cSvqmqR0q7V+Ru2AFm
+         AtIfWGxBWvX71ll4Nn78anw6RXpQEMWrar36+feJGsoM5Wdrx0WdbwFEwI53lNykLflX
+         D5/A==
+X-Forwarded-Encrypted: i=1; AL+hErHoLp0fzZC4pj/ibYAJgPILGTqyUpX7Hv0WwmJZCepwQzh07hTS8ju0SMuhxcy1dwuJzuY=@lists.linux.dev
+X-Gm-Message-State: AB4q+uELYtqUGi6dUhBM7mLTXO+4N8PpqPE3n2wiZA8S36DoHleo6/EH
+	biT5WYw/tVRSMRSTTWDr34Pc58raj8GjaRojo0lJa3bCqinngY6t/5Um
+X-Gm-Gg: AZFdTZf2B32CLZsHDXh6tZKFAaxd1hOKYU7/Cxg3OoT1W/KHZAyNNDqC9y+dYh0clXi
+	5HsGE6tXZ20tpJgkx4UHSqDFiVvwDjXoNmxLfA/amsh6wHnXRhXbhxjwEEps4ViiRFNpnKCIeuG
+	pg4mX0BZm+u+d8eDoIZ7vm3DdPCa9C5qkHe+xkPFSCnmklG5BGmzSYMI95lQNokqyLaA6jwtqZq
+	/dqLuq0iGpEOXuK1KKXxrg4645HiBdOr3AXMr6rnVASvSMbevQbjNpL0d1t2zNDw09V79WZ4utM
+	pCqExZZyaXxtPtZ0m1AffLqN2prDAlog8NxON7vgrLQ2OAv9jfuW/0sHG9ZMqNJuuposcrvY0Jh
+	tyUBWW/gWgI7yYNVFrE45uCyVHR/u5mcjDo/L8WGGEDaVEgownvihFszjonzDdL3njYCqNdf5pO
+	+4bRu1nODC6qGNZsu+TU+lgpjxaqhyHelMy2TAIqH/xdyNCza60WP4PFScap9uzB6LPo/1NKMZ3
+	xackmEXzW3qIGIbHNNUYyWtL09OfPDO2HUEbk1O8hISzxoDWQTMQ+ue6ZIalYf9ZkrLfLzbuVDq
+	d+nAirOqd1260AWENkEfe1w/vsMzsxCUiaWhCz4tBs0A+1PGd+RZ+GVgQ8JGKE0WjsznhEYBFZd
+	4CCswfek9jfodZ5XYasRhfW6Id5pCVJPNzs3B6MzCArjlZYb1cm0lnuVja2wSVw==
+X-Received: by 2002:a05:701a:cc03:10b0:1b7:7637:2500 with SMTP id a92af1059eb24-1c1c25a561emr732244c88.13.1797667132091;
+        Fri, 18 Dec 2026 23:58:52 -0800 (PST)
+Received: from nugod-NUC15CRHU5.tail9f095a.ts.net ([218.237.104.87])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm4947167c88.11.2026.12.18.23.58.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 23:58:51 -0800 (PST)
+From: HyeongJun An <sammiee5311@gmail.com>
+To: stefan.ghetu@nxp.com
+Cc: Mark Brown <broonie@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
+	Bard Liao <yung-chuan.liao@linux.intel.com>,
+	Daniel Baluta <daniel.baluta@nxp.com>,
+	Kai Vehmanen <kai.vehmanen@linux.intel.com>,
+	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+	Jyri Sarha <jyri.sarha@linux.intel.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	sound-open-firmware@alsa-project.org,
+	linux-sound@vger.kernel.org,
 	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Lin Qiaojie <linqj@xiaopeng.com>
-Subject: [PATCH] firmware: imx: sm-misc: bound the reset reason index from the firmware
-Date: Sat, 19 Dec 2026 15:52:12 +0800
-Message-ID: <20261219075212.1046407-1-liuc63@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+	LnxRevLi@nxp.com,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] ASoC: SOF: sof-client-probes: Fix probe_points debugfs leak on unbind
+Date: Sat, 19 Dec 2026 16:58:46 +0900
+Message-ID: <20261219075846.4154712-1-sammiee5311@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261218074006.2955435-1-stefan.ghetu@nxp.com>
+References: <20261218074006.2955435-1-stefan.ghetu@nxp.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -69,123 +113,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-scmi_imx_misc_get_reason() prints the name of the reset reason that the
-firmware reports:
+On Fri, Dec 18, 2026 at 09:40:06AM +0200, Stefan Ghetu wrote:
+> The probe_points_available entry was stored in dfs_points, which
+> overwrote the probe_points entry. Only the last dentry was removed on
+> unbind, so probe_points was left behind and re-creating it on bind
+> logged 'already exists'.
 
-    rst = (const char **)of_machine_get_match_data(allowlist);
-    ...
-    dev_info(&sdev->dev, "%s Boot reason: %s, origin: %d, errid: %d\n",
-             system ? "SYS" : "LM", rst[boot.reason],
+Hello Stefan,
 
-The reason is an eight bit value that comes from the secure firmware, and
-the two tables behind the match data have 32 entries each, one per reason
-that the SoC defines.  A reason value of 32 or above reads the name past
-the end of the table, up to 224 entries beyond it.
+I tested this on a Dell Latitude 9420 (Tiger Lake, SOF IPC3,
+sof-soundwire card), on v7.4-rc6 with the patch applied to the
+snd-sof-probes module.
 
-Keep the size of the table next to the table itself, and report a reason
-that does not fit as unknown.
+I loaded snd_sof_probes with enable=1, unbound and rebound
+snd_sof.hda-probes.0 three times, then unbound it once more and
+unloaded the module.
 
-Fixes: c17216c1a922 ("firmware: imx: sm-misc: Print boot/shutdown reasons")
-Cc: stable@vger.kernel.org
-Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
-Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
----
- drivers/firmware/imx/sm-misc.c | 45 +++++++++++++++++++++++++++-------
- 1 file changed, 36 insertions(+), 9 deletions(-)
+Without the patch, probe_points stayed in /sys/kernel/debug/sof after
+every unbind and after the unload, and each rebind logged "debugfs:
+'probe_points' already exists in 'sof'". With the patch, the three
+probe entries were created on every bind and all removed on every
+unbind, and the message did not appear. Neither run logged a warning.
 
-diff --git a/drivers/firmware/imx/sm-misc.c b/drivers/firmware/imx/sm-misc.c
-index fb8d7bdb5b08..af210cd238f0 100644
---- a/drivers/firmware/imx/sm-misc.c
-+++ b/drivers/firmware/imx/sm-misc.c
-@@ -34,10 +34,25 @@ static const char * const rst_imx94[] = {
- 	"sm_err", "fusa_sreco", "pmic", "unused", "unused", "unused", "por",
- };
- 
-+struct rst_reason_map {
-+	const char * const *names;
-+	size_t count;
-+};
-+
-+static const struct rst_reason_map rst_imx95_map = {
-+	.names = rst_imx95,
-+	.count = ARRAY_SIZE(rst_imx95),
-+};
-+
-+static const struct rst_reason_map rst_imx94_map = {
-+	.names = rst_imx94,
-+	.count = ARRAY_SIZE(rst_imx94),
-+};
-+
- static const struct of_device_id allowlist[] = {
--	{ .compatible = "fsl,imx952", .data = rst_imx95 },
--	{ .compatible = "fsl,imx95", .data = rst_imx95 },
--	{ .compatible = "fsl,imx94", .data = rst_imx94 },
-+	{ .compatible = "fsl,imx952", .data = &rst_imx95_map },
-+	{ .compatible = "fsl,imx95", .data = &rst_imx95_map },
-+	{ .compatible = "fsl,imx94", .data = &rst_imx94_map },
- 	{ /* Sentinel */ }
- };
- 
-@@ -101,28 +116,38 @@ static void scmi_imx_misc_put(void *p)
- 	debugfs_remove((struct dentry *)p);
- }
- 
-+static const char *rst_reason_name(const struct rst_reason_map *rst, u8 reason)
-+{
-+	if (reason >= rst->count)
-+		return "unknown";
-+
-+	return rst->names[reason];
-+}
-+
- static int scmi_imx_misc_get_reason(struct scmi_device *sdev)
- {
- 	struct scmi_imx_misc_reset_reason boot, shutdown;
--	const char **rst;
-+	const struct rst_reason_map *rst;
- 	bool system = true;
- 	int ret;
- 
- 	if (!of_machine_device_match(allowlist))
- 		return 0;
- 
--	rst = (const char **)of_machine_get_match_data(allowlist);
-+	rst = (const struct rst_reason_map *)of_machine_get_match_data(allowlist);
- 
- 	ret = imx_misc_ctrl_ops->misc_reset_reason(ph, system, &boot, &shutdown, NULL);
- 	if (!ret) {
- 		if (boot.valid)
- 			dev_info(&sdev->dev, "%s Boot reason: %s, origin: %d, errid: %d\n",
--				 system ? "SYS" : "LM", rst[boot.reason],
-+				 system ? "SYS" : "LM",
-+				 rst_reason_name(rst, boot.reason),
- 				 boot.orig_valid ? boot.origin : -1,
- 				 boot.err_valid ? boot.errid : -1);
- 		if (shutdown.valid)
- 			dev_info(&sdev->dev, "%s shutdown reason: %s, origin: %d, errid: %d\n",
--				 system ? "SYS" : "LM", rst[shutdown.reason],
-+				 system ? "SYS" : "LM",
-+				 rst_reason_name(rst, shutdown.reason),
- 				 shutdown.orig_valid ? shutdown.origin : -1,
- 				 shutdown.err_valid ? shutdown.errid : -1);
- 	} else {
-@@ -134,12 +159,14 @@ static int scmi_imx_misc_get_reason(struct scmi_device *sdev)
- 	if (!ret) {
- 		if (boot.valid)
- 			dev_info(&sdev->dev, "%s Boot reason: %s, origin: %d, errid: %d\n",
--				 system ? "SYS" : "LM", rst[boot.reason],
-+				 system ? "SYS" : "LM",
-+				 rst_reason_name(rst, boot.reason),
- 				 boot.orig_valid ? boot.origin : -1,
- 				 boot.err_valid ? boot.errid : -1);
- 		if (shutdown.valid)
- 			dev_info(&sdev->dev, "%s shutdown reason: %s, origin: %d, errid: %d\n",
--				 system ? "SYS" : "LM", rst[shutdown.reason],
-+				 system ? "SYS" : "LM",
-+				 rst_reason_name(rst, shutdown.reason),
- 				 shutdown.orig_valid ? shutdown.origin : -1,
- 				 shutdown.err_valid ? shutdown.errid : -1);
- 	} else {
--- 
-2.50.1
+I did not test the error paths in the probe function, or probe
+streaming itself.
 
+Tested-by: HyeongJun An <sammiee5311@gmail.com>
+
+Tested with Claude Code.
+
+Best regards,
+HyeongJun An
