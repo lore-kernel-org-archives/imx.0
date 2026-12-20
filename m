@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.78.210
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.76.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797793273;
-	b=f48QDumHVAJRKGbQFy/AJrRwYi+L9taE+vLp1enxqDBBEwQecBocKJnzvqFxgmCt+QOt
-	 UlZFDmfK+GbG6N1kBRGRATtsXIbr1qUkIFGE6k+SWZDkfelGePx3x+8rgrjgHLGEegbvT
-	 XPvGxFLUDWIycpD657tkwfViVmZHkkBosaWih6MEMHFuXGhp3pT2XSZwJqVdz46jjUF3/
-	 mL4YqXXyi0SkegV65jDcIKKj5fht8Xu4FPmRXrWOlD3zpmrVWeao21lgWTFUl+OPlZBSR
-	 VOlDpk4xLG5UZV38lR3ZFkSN1kb4W62Ms41b4bHiUnwKTO1ZkaSoZetZ3GskuJHUiTw==
+	b=xpy0r+uLP9eAy2kdO37KEDa3brlbqUt0707i4wWLvtO/X1LrZwe4PbuHidCOSLKT/CHn
+	 42ADKDM0mt1k6o2wNA6pwkhJllFws00Lc7yUdPZOCOdQJLA6YgGWpe531V0jLUkytXUkG
+	 bFoSwzWXQsyyb9UUT6RxIlPZcXMFqdrKM+2HQjIwgQHkXHOTNPQ9IH9cQmZBATOABrq0Q
+	 2EASc3sfL6FslXhV8UDxtXaECygNdGH8jdE8oe+nKW/goWrFRizZ+KBYl5O2uYiuERogf
+	 Bsm0bty/7ilfNzey8ctOtqwA26/m94Se3HIBtIAHcG4c87OyL92Xu8hlXoupBOQMhvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797793273;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=mv/EurxyGRBiHhuLXa5BLtLppgegKY+5HBWLjI0nw24=;
-	b=A/RkMEdRp3fmOpoMVvYjfJNI08Pe8KjpZ+FqiI8Ta18qPNgAILGpoxNPXyI2Qqh3f6u1
-	 +K8VwZAnb/ENZJedV/SKsPf1exo+gdX2JOXwjRpRFSr/ytMPJ7HHkv6YwqCHBPeuLsL1b
-	 9rsiD84Fugx+wye22+ANaWX20fYUg0gdnlrbqdHrEfQq3qCI+Vvkmg3GyZtoFbcvfGncf
-	 eDJuB8o9ArH4AhYsLje6oCS7ja8YZgzPkL3fEwuf6elCaaW/sdrwT25Vfuryrb7rxfxMm
-	 98Ce+QV3gwQRPKr1ZG1fa40CKehF3P38XM1K4DZBklcdufUOCzMJjuuCfiU7XFq/waQ==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=m63SUAwvJWJi78DykzB0MIKa4Ke/PoITcxjPz1NfDsk=;
+	b=Kd5lxqrvrZaL4yJfnnNNFcAAsfRwGwKauNkQQ12zE5KiK453IzY4bk5IiMwV69Qvf8jp
+	 aaY0z4LSaPAEcP6JydVbyQ96n8UJKadB4CLj8pfjFKWxhZTLY7I4xHdWrTTzRCwXrGpM4
+	 Zipumko1TwP0b+0Qwc0DI2N1Etya0qOm+BN1SDivQPR3pMBxEtMa1nn/SiHhOjIfIpFs5
+	 by4C6Whb8wjU62gFsKNccsKQKUsYCO98NAnWQWXZRHzy5WZjIAuED3ZccC6sl6JWraCUH
+	 pfEZIrdJzTvsHOP3I7bvgBHFWmP0MwNA5kaSJzxMjreILeuWIRyerq0rolV8lp0okwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=email.cz;
 	spf=pass smtp.mailfrom=email.cz;
-	dkim=pass header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=lbVvZWCQ;
-	arc=none smtp.remote-ip=77.75.78.210
-Received: from mxd.seznam.cz (mxd.seznam.cz [77.75.78.210])
+	dkim=pass header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=M+9nFoZr;
+	arc=none smtp.remote-ip=77.75.76.210
+Received: from mxd.seznam.cz (mxd.seznam.cz [77.75.76.210])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF3D7606A32F
-	for <imx@lists.linux.dev>; Sun, 20 Dec 2026 19:01:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF3D7606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D398606A334
+	for <imx@lists.linux.dev>; Sun, 20 Dec 2026 19:01:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D398606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=email.cz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=email.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=lbVvZWCQ
+	dkim=pass (2048-bit key, unprotected) header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=M+9nFoZr
 Received: from email.seznam.cz
-	by smtpc-mxd-64cc55b57b-5nwbq
-	(smtpc-mxd-64cc55b57b-5nwbq [2a02:598:64:8a00::1000:a10])
-	id 4d6fca13b39b78b94de1440b;
-	Sun, 20 Dec 2026 20:00:36 +0100 (CET)
+	by smtpc-mxd-64cc55b57b-lzmf6
+	(smtpc-mxd-64cc55b57b-lzmf6 [2a02:598:96:8a00::1200:711])
+	id 4c488bb1b2bc391b4cc605a9;
+	Sun, 20 Dec 2026 20:01:01 +0100 (CET)
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed; d=email.cz; s=szn1;
-	t=1797793236; bh=mv/EurxyGRBiHhuLXa5BLtLppgegKY+5HBWLjI0nw24=;
+	t=1797793261; bh=m63SUAwvJWJi78DykzB0MIKa4Ke/PoITcxjPz1NfDsk=;
 	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding;
-	b=lbVvZWCQ7DTCWlN+n2/TbL12yUfc5DhKSzY7OvTqrO4ELOW4beAIal0z4NdkpyS3W
-	 XKoXSEChDtJnLCU9Q8wE3P86Aavx8QYnfiB9wezPbkRhG/pDxOggBH/RjmEtRt0AGr
-	 MuNyC5Zlh37DkTCak6ciLIHl65fW3MvozMdbUqXlTKbnziX/8tWD3ExUf4wRGHY17b
-	 QcuEDrs/S21rfo3aL9Ob0e6JkfY1gnYKoID+y7ObGMihBdEGTcc7PJCk2eZdyVNtUC
-	 E4/TqLi7Is9WRu8NUel4DWBkkTgjfuRRVeslmn1apZSjZmu5ndmc1LzrDiBSB1/+R7
-	 spj3msNWUrVSw==
+	b=M+9nFoZrcTP5Q8w+52FXAMfL8NymHdDnj5+UwcDdvr1ylT5kD0fK6PfDr2s4WYzEY
+	 Lm2gDvwQ8w78VKbi7l1fEOP3MEoql4w+bV7yV66E8V1i3KHiexvzysoUPepKzZba/2
+	 1xPxDeDK40Um0+AGzAeDrUd+X/d9qTF9riHPPjLoJ15gPmBemngJ7EWX/DN7a5tVRj
+	 YeqOa9CJlqUojhrEX2/93VaCcSsg+h86gI53oLfcvzh80Pyj5shNKqKERv3I5HdLX7
+	 xKv1pTPyeM+r3c+wZXmd/v62TKMTAsq9O2LUAkA+xFbtLa61uMqjCcom898jlfq2Rc
+	 w24nzhqAELrFw==
 Received: from localhost.localdomain (184-143.ktuo.cz [82.144.143.184])
 	by smtpd-relay-5dfd47847-k67kg (szn-email-smtpd/2.1.9) with ESMTPSA
-	id 78d5b361-6092-4762-a3af-543263e324bc;
-	Sun, 20 Dec 2026 20:00:24 +0100
+	id 06e7bfb8-2891-40f7-8a09-221c70244f1d;
+	Sun, 20 Dec 2026 20:00:39 +0100
 From: Tomas Paukrt <tomaspaukrt@email.cz>
 To: Herbert Xu <herbert@gondor.apana.org.au>,
 	"David S. Miller" <davem@davemloft.net>
@@ -67,10 +68,12 @@ Cc: Tomas Paukrt <tomaspaukrt@email.cz>,
 	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 0/7] crypto: mxs-dcp - Fixes and faster request processing
-Date: Sun, 20 Dec 2026 19:59:58 +0100
-Message-ID: <20261220190011.313877-1-tomaspaukrt@email.cz>
+Subject: [PATCH v2 4/7] crypto: mxs-dcp - Do not map the bounce buffers for each transfer
+Date: Sun, 20 Dec 2026 20:00:02 +0100
+Message-ID: <20261220190011.313877-5-tomaspaukrt@email.cz>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261220190011.313877-1-tomaspaukrt@email.cz>
+References: <20261220190011.313877-1-tomaspaukrt@email.cz>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -82,134 +85,327 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hello,
+The descriptor, the payload and the bounce buffers are mapped and
+unmapped for each transfer, so the cache lines of the whole 4 KB bounce
+buffers are cleaned or invalidated for every transfer, even if only a
+single block is processed.
 
-this series fixes several bugs of the i.MX DCP driver and removes most
-of the overhead that the driver adds to each request.
+Allocate the descriptors, the payloads and the input buffers, which the
+CPU mostly writes, as coherent memory. As reading uncached memory is
+slow, allocate the output buffer of the AES channel once as non-coherent
+memory, which is synchronized for the length of each transfer only, and
+copy the digest from the coherent memory at once.
 
-Patch 1 fixes a wrong CBC output IV of requests whose length is a
-multiple of the bounce buffer size and whose data ends at the end of a
-scatterlist entry that is not the last one. Patch 2 stops registering
-the hashes that cannot be allocated, because their software fallback is
-not built. Patch 3 does not allow unbinding the device through sysfs,
-as the transforms that exist at that time keep using the freed device.
-All three are independent of the rest of the series.
+This also removes the error handling of the mappings and the manual
+alignment of the coherent block.
 
-Patches 4 and 5 speed up the AES path. The buffers are no longer mapped
-and unmapped for each transfer, and the requests are started from the
-context of the caller and completed from a BH work item instead of the
-kernel thread of the channel.
+Measured on i.MX6ULL with one request in flight (throughput and CPU
+time per request):
 
-Patch 6 keeps the state of a hash in the request, using the context
-switching of the hardware. Currently the state is kept in the hardware
-and in the transform, so concurrent requests get wrong digests, update()
-takes a mutex in atomic context, and export() and import() do not carry
-the state of the hash, so the hmac template cannot be used on top of the
-driver. The patch is large, as it replaces the hash path as a whole and
-moves it to the request processing introduced by patch 5.
+                   before               after
+  AES-CBC 1424 B   24.0 MB/s, 30.1 us   27.6 MB/s, 22.8 us
+  AES-CBC 4096 B   34.7 MB/s, 38.0 us   37.3 MB/s, 29.4 us
+  SHA-256 1424 B   36.3 MB/s, 24.3 us   41.1 MB/s, 19.9 us
+  SHA-256 4096 B   56.8 MB/s, 27.7 us   61.4 MB/s, 22.1 us
 
-Patch 7 resets the block after an error or a timeout, as a channel does
-not recover from an error without it.
+Signed-off-by: Tomas Paukrt <tomaspaukrt@email.cz>
+---
+ drivers/crypto/mxs-dcp.c | 136 +++++++++++++++------------------------
+ 1 file changed, 52 insertions(+), 84 deletions(-)
 
-Results on i.MX6ULL (single Cortex-A7), current driver vs. the series:
-
-                                        current   series
-  cbc(aes), 1424 B requests [MB/s]         23.0     39.4
-  sha256, 1424 B requests [MB/s]           34.6     61.7
-  IPsec ESP, board sends [Mbit/s]          24.4     29.2
-  IPsec ESP, board receives [Mbit/s]       24.9     53.0
-
-The first two lines are measured by a kernel module with 8 requests in
-flight. The IPsec lines are iperf3 with one TCP stream over 100 Mbit/s
-Ethernet, transport mode, AES-128-CBC with HMAC-SHA256, where cbc(aes)
-is provided by the driver and the HMAC by the software implementation.
-With hmac(sha256-dcp), which can be instantiated since patch 6, the
-board sends 32.7 Mbit/s and receives 69.9 Mbit/s.
-
-The series was tested on an i.MX6ULL board with v7.4-rc1:
-
- - the crypto self-tests including the full tests,
- - a test module comparing random AES and hash requests with the
-   software implementations, after each patch,
- - IPsec traffic, also for one hour together with the test module,
- - injected errors and timeouts, also while the device is stopped the
-   way remove() stops it,
- - lockdep, DMA-API debugging and KFENCE.
-
-Changes in v2:
-
- - Patch 2: The hashes are registered also when their software
-   implementation is built as a module, as the core loads it when it
-   allocates the fallback. Because of this change, I dropped the
-   Reviewed-by tag of Frank Li.
- - Patch 3 is new.
-
-Changes in v2, from the review by Frank Li:
-
- - Patch 1: Added the Reviewed-by tag.
- - Patch 4: Added measurements to the commit message.
- - Patch 5: DCP_TIMEOUT is now DCP_TIMEOUT_MS, the value in
-   milliseconds.
-
-Changes in v2, from the review by Sashiko:
-
- - Patch 5: The status of the interrupts is read, cleared and passed to
-   the work item under a lock, as both interrupt lines share it. The
-   interrupts are requested after the reset of the block. When the
-   device goes away, new requests are refused, the interrupts, the
-   timers and the work item are stopped before the block is reset, the
-   transfer in progress is allowed to finish and the requests that are
-   left are failed. The first transfer of a request is started before
-   the second one is prepared.
- - Patch 6: The hash algorithms are registered with
-   CRYPTO_ALG_DUP_FIRST, so the core does not use the copies in the
-   memory of the device. Messages of 512 MB or more are passed to the
-   software fallback instead of being rejected with -EOVERFLOW, and so
-   are empty messages. The commit message no longer claims that
-   requests with virtual addresses work: updates of such requests give
-   wrong digests because of a bug of the core, for which I sent a
-   separate patch [1].
- - Patch 7: All channels are checked before any transfer is started,
-   so nothing is started right before the reset, and the first error is
-   reported. The channels are disabled while the driver waits for the
-   transfer in progress. The block is reset under the lock of the
-   interrupt status, so no interrupt of an aborted transfer is taken for
-   an interrupt of a new one.
-
-Not changed:
-
- - Patch 4: On ARMv5 (i.MX23, i.MX28) coherent memory is neither cached
-   nor buffered, so I tried input buffers allocated with
-   dma_alloc_noncoherent() and synchronized for the length of each
-   transfer. On i.MX6ULL this takes 8 to 19 % more CPU time per 1424 B
-   request and 30 to 45 % more per 4096 B request, so the series keeps
-   the coherent input buffers. I have no i.MX23 or i.MX28 board to
-   measure it there.
- - The lock is still held while the data is copied to and from the
-   bounce buffers. All SoCs with the DCP have a single core, and copying
-   outside of the lock would need the kernel thread back.
- - The error path still waits up to 1 ms for the transfer of the other
-   channel with the lock held. It only runs after an error or a timeout
-   of the hardware, and a reset during a transfer can hang the system.
-
-v1: https://lore.kernel.org/linux-crypto/20261213231310.397182-1-tomaspaukrt@email.cz/
-
-[1] https://lore.kernel.org/linux-crypto/20261214055008.542404-1-tomaspaukrt@email.cz/
-
-Tomas Paukrt (7):
-  crypto: mxs-dcp - Do not submit an empty bounce buffer
-  crypto: mxs-dcp - Register only the hashes with a software fallback
-  crypto: mxs-dcp - Do not allow unbinding the device
-  crypto: mxs-dcp - Do not map the bounce buffers for each transfer
-  crypto: mxs-dcp - Process AES requests without a kernel thread
-  crypto: mxs-dcp - Keep the state of a hash in the request
-  crypto: mxs-dcp - Reset the block after an error
-
- drivers/crypto/mxs-dcp.c | 1457 ++++++++++++++++++++++----------------
- 1 file changed, 858 insertions(+), 599 deletions(-)
-
-
-base-commit: b4ad2021a7c1b66188b13649a5b6c10c13dd6f56
+diff --git a/drivers/crypto/mxs-dcp.c b/drivers/crypto/mxs-dcp.c
+index bbef3dc53ad0..67b4ba6c4972 100644
+--- a/drivers/crypto/mxs-dcp.c
++++ b/drivers/crypto/mxs-dcp.c
+@@ -28,8 +28,6 @@
+ #define DCP_BUF_SZ	PAGE_SIZE
+ #define DCP_SHA_PAY_SZ  64
+ 
+-#define DCP_ALIGNMENT	64
+-
+ /*
+  * Null hashes to align with hw behavior on imx6sl and ull
+  * these are flipped for consistency with hw output
+@@ -59,7 +57,6 @@ struct dcp_dma_desc {
+ /* Coherent aligned block for bounce buffering. */
+ struct dcp_coherent_block {
+ 	uint8_t			aes_in_buf[DCP_BUF_SZ];
+-	uint8_t			aes_out_buf[DCP_BUF_SZ];
+ 	uint8_t			sha_in_buf[DCP_BUF_SZ];
+ 	uint8_t			sha_out_buf[DCP_SHA_PAY_SZ];
+ 
+@@ -75,6 +72,9 @@ struct dcp {
+ 	uint32_t			caps;
+ 
+ 	struct dcp_coherent_block	*coh;
++	dma_addr_t			coh_phys;
++	uint8_t				*aes_out_buf;
++	dma_addr_t			aes_out_phys;
+ 
+ 	struct completion		completion[DCP_MAX_CHANS];
+ 	spinlock_t			lock[DCP_MAX_CHANS];
+@@ -173,20 +173,19 @@ static struct dcp *global_sdcp;
+ 
+ #define MXS_DCP_CONTROL1_KEY_SELECT_SHIFT	8
+ 
++/* DMA address of a member of the coherent block. */
++static dma_addr_t dcp_phys(struct dcp *sdcp, void *p)
++{
++	return sdcp->coh_phys + ((uint8_t *)p - (uint8_t *)sdcp->coh);
++}
++
+ static int mxs_dcp_start_dma(struct dcp_async_ctx *actx)
+ {
+-	int dma_err;
+ 	struct dcp *sdcp = global_sdcp;
+ 	const int chan = actx->chan;
+ 	uint32_t stat;
+ 	unsigned long ret;
+ 	struct dcp_dma_desc *desc = &sdcp->coh->desc[actx->chan];
+-	dma_addr_t desc_phys = dma_map_single(sdcp->dev, desc, sizeof(*desc),
+-					      DMA_TO_DEVICE);
+-
+-	dma_err = dma_mapping_error(sdcp->dev, desc_phys);
+-	if (dma_err)
+-		return dma_err;
+ 
+ 	reinit_completion(&sdcp->completion[chan]);
+ 
+@@ -194,7 +193,7 @@ static int mxs_dcp_start_dma(struct dcp_async_ctx *actx)
+ 	writel(0xffffffff, sdcp->base + MXS_DCP_CH_N_STAT_CLR(chan));
+ 
+ 	/* Load the DMA descriptor. */
+-	writel(desc_phys, sdcp->base + MXS_DCP_CH_N_CMDPTR(chan));
++	writel(dcp_phys(sdcp, desc), sdcp->base + MXS_DCP_CH_N_CMDPTR(chan));
+ 
+ 	/* Increment the semaphore to start the DMA transfer. */
+ 	writel(1, sdcp->base + MXS_DCP_CH_N_SEMA(chan));
+@@ -214,8 +213,6 @@ static int mxs_dcp_start_dma(struct dcp_async_ctx *actx)
+ 		return -EINVAL;
+ 	}
+ 
+-	dma_unmap_single(sdcp->dev, desc_phys, sizeof(*desc), DMA_TO_DEVICE);
+-
+ 	return 0;
+ }
+ 
+@@ -225,7 +222,7 @@ static int mxs_dcp_start_dma(struct dcp_async_ctx *actx)
+ static int mxs_dcp_run_aes(struct dcp_async_ctx *actx,
+ 			   struct skcipher_request *req, int init)
+ {
+-	dma_addr_t key_phys, src_phys, dst_phys;
++	dma_addr_t key_phys;
+ 	struct dcp *sdcp = global_sdcp;
+ 	struct dcp_dma_desc *desc = &sdcp->coh->desc[actx->chan];
+ 	struct dcp_aes_req_ctx *rctx = skcipher_request_ctx(req);
+@@ -233,31 +230,13 @@ static int mxs_dcp_run_aes(struct dcp_async_ctx *actx,
+ 	int ret;
+ 
+ 	if (key_referenced)
+-		key_phys = dma_map_single(sdcp->dev, sdcp->coh->aes_key + AES_KEYSIZE_128,
+-					  AES_KEYSIZE_128, DMA_TO_DEVICE);
++		key_phys = dcp_phys(sdcp, sdcp->coh->aes_key + AES_KEYSIZE_128);
+ 	else
+-		key_phys = dma_map_single(sdcp->dev, sdcp->coh->aes_key,
+-					  2 * AES_KEYSIZE_128, DMA_TO_DEVICE);
+-	ret = dma_mapping_error(sdcp->dev, key_phys);
+-	if (ret)
+-		return ret;
+-
+-	src_phys = dma_map_single(sdcp->dev, sdcp->coh->aes_in_buf,
+-				  DCP_BUF_SZ, DMA_TO_DEVICE);
+-	ret = dma_mapping_error(sdcp->dev, src_phys);
+-	if (ret)
+-		goto err_src;
+-
+-	dst_phys = dma_map_single(sdcp->dev, sdcp->coh->aes_out_buf,
+-				  DCP_BUF_SZ, DMA_FROM_DEVICE);
+-	ret = dma_mapping_error(sdcp->dev, dst_phys);
+-	if (ret)
+-		goto err_dst;
++		key_phys = dcp_phys(sdcp, sdcp->coh->aes_key);
+ 
+ 	if (actx->fill % AES_BLOCK_SIZE) {
+ 		dev_err(sdcp->dev, "Invalid block size!\n");
+-		ret = -EINVAL;
+-		goto aes_done_run;
++		return -EINVAL;
+ 	}
+ 
+ 	/* Fill in the DMA descriptor. */
+@@ -288,25 +267,21 @@ static int mxs_dcp_run_aes(struct dcp_async_ctx *actx,
+ 		desc->control1 |= sdcp->coh->aes_key[0] << MXS_DCP_CONTROL1_KEY_SELECT_SHIFT;
+ 
+ 	desc->next_cmd_addr = 0;
+-	desc->source = src_phys;
+-	desc->destination = dst_phys;
++	desc->source = dcp_phys(sdcp, sdcp->coh->aes_in_buf);
++	desc->destination = sdcp->aes_out_phys;
+ 	desc->size = actx->fill;
+ 	desc->payload = key_phys;
+ 	desc->status = 0;
+ 
++	/* Only the used part of the output buffer is synchronized. */
++	dma_sync_single_for_device(sdcp->dev, sdcp->aes_out_phys, actx->fill,
++				   DMA_FROM_DEVICE);
++
+ 	ret = mxs_dcp_start_dma(actx);
+ 
+-aes_done_run:
+-	dma_unmap_single(sdcp->dev, dst_phys, DCP_BUF_SZ, DMA_FROM_DEVICE);
+-err_dst:
+-	dma_unmap_single(sdcp->dev, src_phys, DCP_BUF_SZ, DMA_TO_DEVICE);
+-err_src:
+-	if (key_referenced)
+-		dma_unmap_single(sdcp->dev, key_phys, AES_KEYSIZE_128,
+-				 DMA_TO_DEVICE);
+-	else
+-		dma_unmap_single(sdcp->dev, key_phys, 2 * AES_KEYSIZE_128,
+-				 DMA_TO_DEVICE);
++	dma_sync_single_for_cpu(sdcp->dev, sdcp->aes_out_phys, actx->fill,
++				DMA_FROM_DEVICE);
++
+ 	return ret;
+ }
+ 
+@@ -324,7 +299,7 @@ static int mxs_dcp_aes_block_crypt(struct crypto_async_request *arq)
+ 
+ 	const int out_off = DCP_BUF_SZ;
+ 	uint8_t *in_buf = sdcp->coh->aes_in_buf;
+-	uint8_t *out_buf = sdcp->coh->aes_out_buf;
++	uint8_t *out_buf = sdcp->aes_out_buf;
+ 
+ 	uint32_t dst_off = 0;
+ 	uint8_t *src_buf = NULL;
+@@ -607,21 +582,12 @@ static int mxs_dcp_paes_init_tfm(struct crypto_skcipher *tfm)
+ static int mxs_dcp_run_sha(struct ahash_request *req)
+ {
+ 	struct dcp *sdcp = global_sdcp;
+-	int ret;
+ 
+ 	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
+ 	struct dcp_async_ctx *actx = crypto_ahash_ctx(tfm);
+ 	struct dcp_sha_req_ctx *rctx = ahash_request_ctx(req);
+ 	struct dcp_dma_desc *desc = &sdcp->coh->desc[actx->chan];
+ 
+-	dma_addr_t digest_phys = 0;
+-	dma_addr_t buf_phys = dma_map_single(sdcp->dev, sdcp->coh->sha_in_buf,
+-					     DCP_BUF_SZ, DMA_TO_DEVICE);
+-
+-	ret = dma_mapping_error(sdcp->dev, buf_phys);
+-	if (ret)
+-		return ret;
+-
+ 	/* Fill in the DMA descriptor. */
+ 	desc->control0 = MXS_DCP_CONTROL0_DECR_SEMAPHORE |
+ 		    MXS_DCP_CONTROL0_INTERRUPT |
+@@ -631,7 +597,7 @@ static int mxs_dcp_run_sha(struct ahash_request *req)
+ 
+ 	desc->control1 = actx->alg;
+ 	desc->next_cmd_addr = 0;
+-	desc->source = buf_phys;
++	desc->source = dcp_phys(sdcp, sdcp->coh->sha_in_buf);
+ 	desc->destination = 0;
+ 	desc->size = actx->fill;
+ 	desc->payload = 0;
+@@ -646,32 +612,16 @@ static int mxs_dcp_run_sha(struct ahash_request *req)
+ 			(actx->alg == MXS_DCP_CONTROL1_HASH_SELECT_SHA1) ?
+ 			sha1_null_hash : sha256_null_hash;
+ 		memcpy(sdcp->coh->sha_out_buf, sha_buf, halg->digestsize);
+-		ret = 0;
+-		goto done_run;
++		return 0;
+ 	}
+ 
+ 	/* Set HASH_TERM bit for last transfer block. */
+ 	if (rctx->fini) {
+-		digest_phys = dma_map_single(sdcp->dev, sdcp->coh->sha_out_buf,
+-					     DCP_SHA_PAY_SZ, DMA_FROM_DEVICE);
+-		ret = dma_mapping_error(sdcp->dev, digest_phys);
+-		if (ret)
+-			goto done_run;
+-
+ 		desc->control0 |= MXS_DCP_CONTROL0_HASH_TERM;
+-		desc->payload = digest_phys;
++		desc->payload = dcp_phys(sdcp, sdcp->coh->sha_out_buf);
+ 	}
+ 
+-	ret = mxs_dcp_start_dma(actx);
+-
+-	if (rctx->fini)
+-		dma_unmap_single(sdcp->dev, digest_phys, DCP_SHA_PAY_SZ,
+-				 DMA_FROM_DEVICE);
+-
+-done_run:
+-	dma_unmap_single(sdcp->dev, buf_phys, DCP_BUF_SZ, DMA_TO_DEVICE);
+-
+-	return ret;
++	return mxs_dcp_start_dma(actx);
+ }
+ 
+ static int dcp_sha_req_to_buf(struct crypto_async_request *arq)
+@@ -685,7 +635,7 @@ static int dcp_sha_req_to_buf(struct crypto_async_request *arq)
+ 	struct hash_alg_common *halg = crypto_hash_alg_common(tfm);
+ 
+ 	uint8_t *in_buf = sdcp->coh->sha_in_buf;
+-	uint8_t *out_buf = sdcp->coh->sha_out_buf;
++	uint8_t digest[SHA256_DIGEST_SIZE];
+ 
+ 	struct scatterlist *src;
+ 
+@@ -739,8 +689,9 @@ static int dcp_sha_req_to_buf(struct crypto_async_request *arq)
+ 		actx->fill = 0;
+ 
+ 		/* For some reason the result is flipped */
++		memcpy(digest, sdcp->coh->sha_out_buf, halg->digestsize);
+ 		for (i = 0; i < halg->digestsize; i++)
+-			req->result[i] = out_buf[halg->digestsize - i - 1];
++			req->result[i] = digest[halg->digestsize - i - 1];
+ 	}
+ 
+ 	return 0;
+@@ -1066,6 +1017,15 @@ static irqreturn_t mxs_dcp_irq(int irq, void *context)
+ 	return IRQ_HANDLED;
+ }
+ 
++static void mxs_dcp_free_out_buf(void *data)
++{
++	struct dcp *sdcp = data;
++
++	dma_free_noncoherent(sdcp->dev, DCP_BUF_SZ,
++			     sdcp->aes_out_buf, sdcp->aes_out_phys,
++			     DMA_FROM_DEVICE);
++}
++
+ static int mxs_dcp_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+@@ -1112,13 +1072,21 @@ static int mxs_dcp_probe(struct platform_device *pdev)
+ 		return ret;
+ 
+ 	/* Allocate coherent helper block. */
+-	sdcp->coh = devm_kzalloc(dev, sizeof(*sdcp->coh) + DCP_ALIGNMENT,
+-				   GFP_KERNEL);
++	sdcp->coh = dmam_alloc_coherent(dev, sizeof(*sdcp->coh),
++					&sdcp->coh_phys, GFP_KERNEL);
+ 	if (!sdcp->coh)
+ 		return -ENOMEM;
+ 
+-	/* Re-align the structure so it fits the DCP constraints. */
+-	sdcp->coh = PTR_ALIGN(sdcp->coh, DCP_ALIGNMENT);
++	/* The output buffer is synchronized for each transfer. */
++	sdcp->aes_out_buf = dma_alloc_noncoherent(dev, DCP_BUF_SZ,
++						  &sdcp->aes_out_phys,
++						  DMA_FROM_DEVICE, GFP_KERNEL);
++	if (!sdcp->aes_out_buf)
++		return -ENOMEM;
++
++	ret = devm_add_action_or_reset(dev, mxs_dcp_free_out_buf, sdcp);
++	if (ret)
++		return ret;
+ 
+ 	/* DCP clock is optional, only used on some SOCs */
+ 	sdcp->dcp_clk = devm_clk_get_optional_enabled(dev, "dcp");
 -- 
 2.43.0
 
