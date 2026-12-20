@@ -1,61 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.204.71.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797774164;
-	b=Qtj5gQYt24fF58P4trlQyBn/pmE12/5QHfjm/v1cUq+kZlt3+NHkWS+5l90HdUwDvPsO
-	 flelNvSszO8ly62Qi0L8ArKenFfQvaITMmEKPcJClTRK+LBbRDJzH9hxmhVUQbCHtS/kr
-	 01oFR540btdZczq7UvVl9zk3l303adjw9F+DiK8eUSt6nu/mABRWvd0jwfAR22998LhMI
-	 fOVascPWavFaMWTOMsPSmja0RKIMZpFxROlRRPejEKWGSOoNGvih4bq2+j9UVeRnlS0Qb
-	 lwuqXcqx9td/E5ltbYBQPO+DrpxbAzZLLrt+IjCoKclHhxAKf+L+IrVJeYT0Z0Cn8Fw==
+	t=1797775718;
+	b=qEz2jMdlqzm01O70Kvd8fR+wFYIOT2u3B0RJfYyTsi+/P2EKvRjGXYH3d0+vrKsD1w4T
+	 zX2I5HFQyZMKo38INlPQr6pwW/NspPKrIPlvlvNzIvNYMjFvcu8StPC7DrPv74FvuQ0ET
+	 PNZQKwFT7QMPW7/HambTr34+3o5Sio2zj6wmUd+3Ewt5v6ALFPEuOEeF11ItYl6ScQXGR
+	 6QqxksrorHvSLLbdWREXpog3C7iRVpIgv0veHX5eDrtmXXYVpQ+GNHQ7LeB2/4t00sJjS
+	 QAX1N0XwjonLKCrByhYqALayK2/hAPbpKku31owkRn3NzLD8U2rthHoBw2/OV3bsQFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797774164;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=ZPOnazBGM1moM5qRP0vWuGhs/8S0X0zCPKG/mrja5/4=;
-	b=uOoeYPWAY9u9fxRlngcb6NNnYnXjDL0yVDRgAl/ezEjf9HeMcPMOpD+KRGXyl4OnI2ER
-	 IiXUXJRN17swN2pTkOfsGinKAXv+tHFY3A6Dalitma7qxzXM1FCs9YA/NOTYRiW/dJDlq
-	 Sb07VYflARt/bcTW+4k3YXyPz8tTf/3yLsOCAY0Dk2Zmp+nbcaev3VHge2MHRYO3kel4m
-	 WJpWrQ9ehwDGIxcHLsHaq3k2IqlWuXYMm7Ep/xNNFNc1gkowt4EdUBiceAa0MLZXk8gHt
-	 Dj4qqeMdYZKakr0vVc3nKJqbBK0ERUrxAykE8rd9fOksb9ql8+O9C4JUWzgfMAskszA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797775718;
+	h=DMARC-Filter:Received:X-SECURESERVER-ACCT:x-originating-ip:
+	 X-CMAE-Analysis:Received:Received-SPF:Received:DKIM-Signature:From:To:
+	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:X-Last-TLS-Session-Version:
+	 X-CMAE-Envelope;
+	bh=C591jx3KhrfyM8xGSEBSH3oIQNIooUIsi6U0qsK1ZnM=;
+	b=0RskBbIPH9fUo2Fge4JvJmcPtJHyGTPOgzZSueZqxWidb3s8Fu8XP4mcFq2VibGeFpsg
+	 POVTE1+Iv5kvxcI/NTA1AlZGuZgWpaALpWq9cp33pkYEfgVHW6W/Z5DlqP3BObUtgalIH
+	 6fKQBWo10pXl3RfG4kM/2RuKVSsQ1WFRuHksQjtazlcpCPagUlflazuzdPjRuguBnqr9t
+	 Rgo3AywDZXuY/JM39Nd2pUx/pU0xhaBEoznE3jmQZsk2t8/DRswM1wOYvrTwN+ezcKi+9
+	 AzGwYXXO4lxzzlaiLSXvJbhlvTIFtQe1JPwBWWEsVZudxjzAv2Jmvn6ah5cbh7PEWOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=seu.edu.cn;
-	spf=pass smtp.mailfrom=seu.edu.cn;
-	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=UTw6dAam;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dmarc=pass header.from=ronetix.at;
+	spf=pass smtp.mailfrom=ronetix.at;
+	arc=none smtp.remote-ip=92.204.71.142
+Received: from sxb1nlsmtp02-01.prod.sxb1.secureserver.net (sxb1nlsmtp02-01.prod.sxb1.secureserver.net [92.204.71.142])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D480B606A33E
-	for <imx@lists.linux.dev>; Sun, 20 Dec 2026 13:42:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D480B606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=UTw6dAam
-Received: from PC-202605011814.localdomain (unknown [222.191.246.242])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71925bbe4;
-	Sun, 20 Dec 2026 21:42:40 +0800 (GMT+08:00)
-From: Runyu Xiao <runyu.xiao@seu.edu.cn>
-To: Vinod Koul <vkoul@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>
-Cc: Frank Li <Frank.Li@kernel.org>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Shawn Guo <shawnguo@kernel.org>,
-	Lucas Stach <l.stach@pengutronix.de>,
-	Robin Gong <yibin.gong@nxp.com>,
-	dmaengine@vger.kernel.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E18A5606A32F
+	for <imx@lists.linux.dev>; Sun, 20 Dec 2026 14:08:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E18A5606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ronetix.at
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ronetix.at
+Received: from 231.29.205.92.host.secureserver.net ([92.205.29.231])
+	by : HOSTING RELAY : with ESMTPS
+	id fHZQxxsJztq6lfHZQxYGpa; Sun, 20 Dec 2026 14:07:28 +0000
+X-SECURESERVER-ACCT: 92.205.29.231
+X-CMAE-Analysis: v=2.4 cv=Rp9QvymK c=1 sm=1 tr=0 ts=6b27e120
+ a=LII3X3R592Ck8OAKyCFUZw==:117 a=LII3X3R592Ck8OAKyCFUZw==:17
+ a=pUM-KoujPXoA:10 a=zPMjwnpXkM0A:10 a=fkjSb1Irf7jxrpFrZMAA:9
+Received: from mailcow.ronetix.at (unknown [78.142.71.97])
+	by 231.29.205.92.host.secureserver.net (Postfix) with ESMTPSA id 1C519CD42A;
+	Sun, 20 Dec 2026 15:07:28 +0100 (CET)
+Authentication-Results: 231.29.205.92.host.secureserver.net;
+	spf=pass (sender IP is 78.142.71.97) smtp.mailfrom=iliev@ronetix.at smtp.helo=mailcow.ronetix.at
+Received-SPF: pass (231.29.205.92.host.secureserver.net: connection is authenticated)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 97A2812528;
+	Sun, 20 Dec 2026 15:07:23 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ronetix.at; s=dkim;
+	t=1797775646; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=C591jx3KhrfyM8xGSEBSH3oIQNIooUIsi6U0qsK1ZnM=;
+	b=ErwCayUJjTVmvM/KP6WnukXyb5LgOmjJubrsG5ANsZOF1lwRvcruuiOBImhSipBgifLExU
+	GHj+mFCkxerCmNOdxrvRiD+nYrMcXDqAvyzynOk5EdUc+kT60XL0dchjrxnOIBY4ZYOhg8
+	WVyzIgIZaelPMgI7kDQvXIIcgs9Iw3NAW64Ac9Ns7tVT+WmeXHaxJG2v+cF+HTWbWIzjRc
+	3N6sWO1gaVuqXiCpFqDC56DhNqh4JvRMHQUckUXCSDM0xFB1a//vOgU4wy1TV+4w3nEbIe
+	i7G+m74tF/swpyWeTYdvh39aL9Vl+zmtGxLFWnGeWKLYwSAui0LXNfXEsj2vhg==
+From: Ilko Iliev <iliev@ronetix.at>
+To: Frank.Li@nxp.com,
+	s.hauer@pengutronix.de,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org
+Cc: Ilko Iliev <iliev@ronetix.at>,
+	kernel@pengutronix.de,
+	festevam@gmail.com,
+	devicetree@vger.kernel.org,
 	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Runyu Xiao <runyu.xiao@seu.edu.cn>,
-	Jianhao Xu <jianhao.xu@seu.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH] dmaengine: imx-sdma: Protect sdmac->terminated with vc.lock
-Date: Sun, 20 Dec 2026 22:42:40 +0900
-Message-Id: <20261220134240.4173463-1-runyu.xiao@seu.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] arm64: dts: freescale: Add Ronetix RNX-iMX93-SMARC
+Date: Sun, 20 Dec 2026 15:07:19 +0100
+Message-ID: <20261220140720.2558190-1-iliev@ronetix.at>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261218090155.931001-3-iliev@ronetix.at>
+References: <20261218090155.931001-1-iliev@ronetix.at> <20261218090155.931001-3-iliev@ronetix.at>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -66,69 +85,39 @@ List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa293b0b21803a1kunmb588bb82b4d85
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGUsYVk1KGEgaTBgfS09IQ1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkJKVUlPTVVJT0lZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pPSExVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=UTw6dAam5prl1i+WaPTl9y9vTdIyo1d+tdtdwqYiYXAhYQCbnewH3ayK418LOWA1GuVT/0rq1eheu5Ergzn3Ekiz0R3v9MRrUMzqopB1+pounr69TNLSrEitcRXZuHgIFGITEenL+RR3CL4mGSgMnW1W3rxReALzIAf/DI/CqO8=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
-	bh=ZPOnazBGM1moM5qRP0vWuGhs/8S0X0zCPKG/mrja5/4=;
-	h=date:mime-version:subject:message-id:from;
+X-Last-TLS-Session-Version: TLSv1.3
+X-CMAE-Envelope: MS4xfFH2OgxtTU9pNq/OpW98Jh/iuDE7fbXvX6aLEdq0sb+hBmYxEU0r7o9HdA1mgTslfktIRDdBIWd+oIXkmSs3zmsl3XynnFKTId7yP+9fqijsJ0GoA75q
+ 2crHDHqB+9ggqvaktb4fyfrFV19QxRWWvHLO8SBgvMQrWm7Qe70XzVFUoB2DlpJNO0Q5k7/0UuELdzRF+kEpIEKCKBeBU/smDJO57GL+PrF55NFFIQFuJ91X
+ 45YQwTBA4qnvYLuftfPW1YK3uP5G7iqU6o9DZzvjlDvpAGDhBV4gm2gqTJVMBCL37z0kSy8qlbreKjAF8P4CsHSx43AakHo2vVMsRUAXADt+AxTrnMLVI4Ud
+ nJvArGaSMlvWJVsrCvaYPJk30iDp6GK0GiwmNOrq+iUJNpniyZNTtd+nM/Jx0QWmUdkE0MXlAbMl8edcs9aPo9+3IlbLhXLn1+K0KY2QeG+157uBcvoPcVQf
+ pSIsSmzgT8FK9TZJaU8S7O7HQPV/h5D6nitCDxliB9VC7VIKDuqpJXMt6J4KMU6+tBb80iaavw1av1K2CcJiNxI+ZX7ErkUJgylE+A==
 
-sdma_terminate_all() holds sdmac->vc.lock while splicing descriptors
-into the persistent sdmac->terminated list and scheduling
-terminate_worker. However, sdma_channel_terminate_work() passes
-&sdmac->terminated directly to vchan_dma_desc_free_list() without
-holding sdmac->vc.lock. If another sdma_terminate_all() runs
-concurrently while the worker is freeing descriptors, both paths mutate
-sdmac->terminated simultaneously and can corrupt the list.
+On Fri, Dec 18, 2026 at 10:01:55AM +0100, Ilko Iliev wrote:
+> +	pcal6416: gpio@20 {
+> +		compatible = "nxp,pcal6416";
 
-Splice sdmac->terminated onto a local list under sdmac->vc.lock before
-freeing the descriptors outside the lock.
+[...]
 
-This issue was found by a static analysis tool and validated by manual
-code inspection (not reproduced at runtime; no i.MX SDMA hardware was
-available). An LLM assisted with this patch.
+> +	pmic@25 {
+> +		compatible = "nxp,pca9451a";
+> +		reg = <0x25>;
+> +		interrupt-parent = <&pcal6416>;
+> +		interrupts = <0 IRQ_TYPE_LEVEL_LOW>;
 
-Compile-tested only (ARCH=arm64 defconfig W=1 build of
-drivers/dma/imx-sdma.o with Clang 21.1.8, zero warnings).
+A second SoM variant showed that the PCAL6416 GPIO expander is not
+fitted on all RNX-iMX93-SMARC variants: the variant without WiFi has
+neither the expander nor the WiFi module. On that variant the PMIC
+never probes, because it waits for its interrupt parent, and
+imx93-lpm, which needs the BUCK1 regulator, stays unavailable as well.
 
-Fixes: 4e2b10be1f4f ("dmaengine: imx-sdma: add terminated list for freed descriptor in worker")
-Cc: stable@vger.kernel.org
-Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
----
- drivers/dma/imx-sdma.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+The pca9450 driver works without an interrupt, so v3 will drop the
+PMIC interrupt, and with it the PCAL6416 node and its pinctrl group,
+which have no other user in this device tree. The SoM .dtsi then
+describes only what all variants have. The expander can come back
+together with the WiFi support.
 
-diff --git a/drivers/dma/imx-sdma.c b/drivers/dma/imx-sdma.c
-index 749f1fe779075..304a2a484bc16 100644
---- a/drivers/dma/imx-sdma.c
-+++ b/drivers/dma/imx-sdma.c
-@@ -1187,6 +1187,9 @@ static void sdma_channel_terminate_work(struct work_struct *work)
- {
- 	struct sdma_channel *sdmac = container_of(work, struct sdma_channel,
- 						  terminate_worker);
-+	unsigned long flags;
-+	LIST_HEAD(head);
-+
- 	/*
- 	 * According to NXP R&D team a delay of one BD SDMA cost time
- 	 * (maximum is 1ms) should be added after disable of the channel
-@@ -1195,7 +1198,11 @@ static void sdma_channel_terminate_work(struct work_struct *work)
- 	 */
- 	usleep_range(1000, 2000);
- 
--	vchan_dma_desc_free_list(&sdmac->vc, &sdmac->terminated);
-+	spin_lock_irqsave(&sdmac->vc.lock, flags);
-+	list_splice_tail_init(&sdmac->terminated, &head);
-+	spin_unlock_irqrestore(&sdmac->vc.lock, flags);
-+
-+	vchan_dma_desc_free_list(&sdmac->vc, &head);
- }
- 
- static int sdma_terminate_all(struct dma_chan *chan)
--- 
-2.34.1
+Frank, this removes the interrupt line you reviewed in v1, hence the
+heads-up. I will wait for further review of v2 before sending v3.
 
+Thanks,
+Ilko
