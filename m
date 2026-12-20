@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797778083;
-	b=dbMI8zrABSMPyLGD6lgmkn4VPChK4ppm4Kc446UeDE4N54IB1XZhkZ93yg17Vnu27R+V
-	 rFsotgh8XyuFOrpOaEtCug8zBhBotTaZQ5/H0WMr4Mb/OLq5c5slyQJH5QC8y0QEdhQPH
-	 r5ukPi8RwCNQBwX5Qd8b0vR8OtpJsqzaHu11A3pvGwv7eItLcp9duYLalRqxpHTVNj1wo
-	 d1OwRRgeBnz6tHNTV0rt9+LnLgFNp80SaTxiDTO4SSEYliJipTXhCbDnQ8H7BWGc+gmBl
-	 wbELbpmQXV0ljgQMCVxCW1uHkXPECeHXyPW1eerJzjIoXG2IbbpW28vR7CaAsLwRW4w==
+	t=1797778099;
+	b=uFUOhCt17fiABCylrJcQhhvnMzgf4q4RenuGJ7zwuaGpwJyzh1Dut3adYC6Ast53NbSx
+	 O0UrD9m/TjqVhm3sMtGAqYozi5zN1v8AbYB1/ZbsttcerT61vTNdqlukC2eOFPcN7boMe
+	 l9xKe/Jvqg8G5rwk42QtSLzLjZGMrBtUZVrwo4orDWFKx5qioECiJIUZGioprZ+Qk4La0
+	 BxCzSCQfP10xzLoamJuAwkL+A4MtZ0aheHblkJ5HWh7vL+mpmCN3DIFINt5+Yb4+zYNJr
+	 8Klpqi8xDDok6H9kqL0Df3YV8A/yEtXUEcBL9u8Q4BdrGWDQ72HDPCjskYDUDIVQEUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797778083;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797778099;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=34utybryD4SAWygxWLWyDY2SpPkv+NgvxhTggSIW47o=;
-	b=C1fdELlk+ARx6sWTV1/f/pROIOM0hZ0ik4X63lB6Xy6csJuAMCOYZpFhTgIVrWoppjkf
-	 PZunw+vloRgn2BbtA7eoeMRpvLaNnKcxh4ycXn8fT5+NmXm5L/KYCGYWIo8B1TIZwQxWn
-	 XeWczGM53BBu0LLBu7YV+SL0yoAMmhe8Yes/O+Sbe0idt5H3On4DGh9NKQS3FcjYlLEHV
-	 K/HgZR8+9Mylqk1Go3W0UdBpmvAjn3Tz9ITCubPAUyR6N8ti8viGLRIrTK2xLTxLaVHVn
-	 /mLEfpCPLfAXDnYJNw9ZnKkpp1MYOWv4SiwhmA70ZXkON2i4VyE1adi+Su0c27vemzg==
+	bh=h8iLPGLtNb863HngSAyRDtONAQlIGhA1UCfbVJOuHG0=;
+	b=zm3SNK377Sl0YYduDPx8r2jc0W3mZyuWQAgjhH0nBbNpMFX2IF7QFA/BytfNBm0k4Yur
+	 aKe9ryqcHsm5ZQjVUqoGeQD1wHawzZjTM9/4fiYy9SJEjtAicvZpG8x7r/0cuakrStvap
+	 a/RKWxZH5L4zwjXKBwjkEzkwaPcnBNUOsg5n0uZkQyKi5IuOlOPIKRWJLtFtJupBtYHgW
+	 vTT/zcJgtIg3cC21PE+LMiObQM7W+HPLheZ6D7zHkALGHSflWdc5sZWzl5zA++DpEBA+P
+	 /oCgFpsN/rZyTxCtT7xIrEj+EhTVclqNs+thqJBUqum2JhO5uT1xF6mBQMRZG7CvDPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HXGTwF6j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IrvD22PV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6175B606A31A
-	for <imx@lists.linux.dev>; Sun, 20 Dec 2026 14:48:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03C2D606A333
+	for <imx@lists.linux.dev>; Sun, 20 Dec 2026 14:48:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HXGTwF6j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB8B11F000D9;
-	Sun, 20 Dec 2026 14:48:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IrvD22PV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72B3A1F000D9;
+	Sun, 20 Dec 2026 14:48:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797778083;
-	bh=34utybryD4SAWygxWLWyDY2SpPkv+NgvxhTggSIW47o=;
+	s=k20260515; t=1797778098;
+	bh=h8iLPGLtNb863HngSAyRDtONAQlIGhA1UCfbVJOuHG0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HXGTwF6jBK9rDKkLgGVxqg6lOKUa5rVWc8utI2HVLa5N7/ZSDRbNUFBWxpN8I8dJS
-	 3Y0qJyHZ//NlsNKG+15T8islTJQM1A5Uj9Pel0I43q2a4vBHwHbGxc2mRTwjwmLv42
-	 a4hPmINIltsJfywzVD2Y2nsxNNLqkJW95x7qUBzU93HdFypIW+XkiWLeNJ9zNXo7Zu
-	 T++HbG8kamzHmjsh3/O87t+GmLQxC3Iy2rYagXbzKgJ2F3/GUZGI/l1UxdclpLv/zu
-	 1KAmJN7sysKaayWH+QveHQ+o4+GRCbK2/v+pBPJqY8BuSVW9Jto88CgQC+Vm/09wpf
-	 tgU39G/k24MSg==
-Message-ID: <sashiko-outbox-280450@kernel.org>
+	b=IrvD22PVVlep3JbhMpb3z+DIwTNrLWn9QC8fno7akdlbs53eoaPXFGSP3oa8zASJi
+	 QnmtLINCoXKg5PnWOsI5ygd7T/eqPt4R4wsfWEn/1YjaoWSyhDSn9JAplpzU4mlXQs
+	 i/GgYApcb8RLweqxRJNT7ZvbQp+wFer1SutbA8171Ap3WvR1K6I4QNmYQpHrlDaZPZ
+	 z1AaN4qN3hgZzjHMQZbyghIoe8ffE2SMM/KM1SuqFtaKsD+dwmfPjD9s4GVoqkjIpR
+	 1R4E5Gl3NO3qaipB0SgWlfLEWn7OqiL6Uj3SZzkQTl1gZLxZM6WYDHdeuO8KDXvbrg
+	 iDN7hBeO0MwVg==
+Message-ID: <sashiko-outbox-280451@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6/6] ARM: imx: tzic: return -ENOMEM if of_iomap() fails
+Subject: Re: [PATCH 5/6] ARM: imx: src: bail out if of_iomap() fails in
+ imx_src_init()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "David Maximiliano Hermitte" <davemadmaxxx@gmail.com>
 Cc: imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261220143926.15706-7-davemadmaxxx@gmail.com>
+In-Reply-To: <20261220143926.15706-6-davemadmaxxx@gmail.com>
 References: <20261220143926.15706-1-davemadmaxxx@gmail.com>
- <20261220143926.15706-7-davemadmaxxx@gmail.com>
+ <20261220143926.15706-6-davemadmaxxx@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
@@ -60,70 +61,64 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 14:48:00 +0000
+Date: Sun, 20 Dec 2026 14:48:18 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] ARM: imx: tzic: NULL dereference in tzic_enable_wake() when
-  tzic_init_dt() fails
-- [Low] ARM: imx: tzic: missing Fixes trailer for unchecked of_iomap()
-  in tzic_init_dt()
+- [Medium] ARM: imx: src: imx_src_probe() registers reset controller
+  with NULL src_base
+- [Low] ARM: imx: src: missing Fixes trailer for commit 0575fb754dbf
 --
 
-commit ed9b22a559a9d25e4b24e8156332592df60bbb64
+commit 68c7bad2be8f16a3d3082b0afb659e0358b0f351
 Author: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
 
-> ARM: imx: tzic: return -ENOMEM if of_iomap() fails
+> ARM: imx: src: bail out if of_iomap() fails in imx_src_init()
 >
-> In tzic_init_dt(), if of_iomap() fails and returns NULL,
-> WARN_ON(!tzic_base) only logs a warning and execution continues directly
-> into imx_readl(tzic_base + TZIC_INTCNTL), causing a NULL pointer
+> In imx_src_init(), if of_iomap() fails and returns NULL,
+> WARN_ON(!src_base) only logs a warning and execution continues directly
+> into readl_relaxed(src_base + SRC_SCR), causing a NULL pointer
 > dereference.
 >
-> Return -ENOMEM if of_iomap() fails.
+> Return early when of_iomap() fails, matching imx7_src_init().
 >
 > Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
 
 [Severity: Low]
-This fixes a NULL pointer dereference introduced with the unchecked
-of_iomap() call in tzic_init_dt().  Should this include:
+This fixes the NULL pointer dereference introduced when commit 0575fb754dbf
+("ARM: 7198/1: arm/imx6: add restart support for imx6q") added the SRC_SCR
+register accesses after WARN_ON(!src_base).  Should this include:
 
-  Fixes: fffa051281f7 ("ARM: imx5: tzic_init_irq() can directly be .init_ir=
-q hook")
+  Fixes: 0575fb754dbf ("ARM: 7198/1: arm/imx6: add restart support for imx6=
+q")
 
-> diff --git a/arch/arm/mach-imx/tzic.c b/arch/arm/mach-imx/tzic.c
-> index 50a5668e65d22..36516c3dc967a 100644
-> --- a/arch/arm/mach-imx/tzic.c
-> +++ b/arch/arm/mach-imx/tzic.c
-> @@ -152,7 +152,8 @@ static int __init tzic_init_dt(struct device_node *np=
-, struct device_node *p)
->  	int i;
->
->  	tzic_base =3D of_iomap(np, 0);
-> -	WARN_ON(!tzic_base);
-> +	if (WARN_ON(!tzic_base))
-> +		return -ENOMEM;
->
->  	/* put the TZIC into the reset value with
->  	 * all interrupts disabled
+> diff --git a/arch/arm/mach-imx/src.c b/arch/arm/mach-imx/src.c
+> index e49525276f4a6..f8897f2d5b9ba 100644
+> --- a/arch/arm/mach-imx/src.c
+> +++ b/arch/arm/mach-imx/src.c
+> @@ -172,7 +172,8 @@ void __init imx_src_init(void)
+>  		return;
+>  	src_base =3D of_iomap(np, 0);
+>  	of_node_put(np);
+> -	WARN_ON(!src_base);
+> +	if (WARN_ON(!src_base))
+> +		return;
+> =20
+>  	/*
+>  	 * force warm reset sources to generate cold reset
 
 [Severity: Medium]
-Does returning -ENOMEM here defer the NULL pointer dereference to
-tzic_enable_wake()?
+Does returning early here allow imx_src_probe() to register the reset
+controller with a NULL src_base?
 
-of_irq_init() treats a non-zero return as non-fatal and continues booting.
-Later, imx5_pm_common_init() unconditionally installs imx5_pm_idle, so
-entering idle calls imx5_cpu_do_idle() -> tzic_enable_wake(), which writes
-to tzic_base + TZIC_DSMINT with tzic_base still NULL.
+When of_iomap() fails, the fsl,imx51-src node is still present, so
+imx_src_probe() binds and registers imx_src_ops without checking src_base.
+Any later reset_control_reset() call then dereferences src_base + SRC_SCR
+in imx_src_reset_module() under scr_lock with IRQs disabled.
 
-Checking for !tzic_base in tzic_enable_wake() and returning an error
-would avoid that crash, since imx5_cpu_do_idle() already skips
-cpu_do_idle() on failure.
-
-In addition, skipping set_handle_irq() leaves handle_arch_irq NULL, so
-any hardware IRQ delivered later will call a NULL function pointer in
-generic_handle_arch_irq().
+Checking if (!src_base) in imx_src_probe() and returning -ENODEV would
+prevent registering an unmapped reset controller.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220143926.1570=
-6-1-davemadmaxxx@gmail.com?part=3D6
+6-1-davemadmaxxx@gmail.com?part=3D5
