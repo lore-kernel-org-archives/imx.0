@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.76.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797793273;
-	b=uT8JBFuJy+3PObCkKZirvikI21QxXx/xsxDmVR/0pmJMDg9fPyd8Cl1hzgMUe8Nr6R80
-	 9lVeaB140oV8BfgpRKOEo5e510hIeWL6fI7X9m6vOa8EB4oPY55hhCG7YrZDHTa8yHMUX
-	 wAtlGRxGgcs6/rcZ3ngcrxfjxC6XaqZ59/Vrx8uJ3sDSdyMLQ584VR/r71X3XiKFrWvvy
-	 ubUeXiEfVE2FBOvlK4iNnSZtHUbuGEy2SGlplbp6R36lKb0+m7a9aysC2vx9799IWp9fQ
-	 +mtVthTKuqod0gVHmfQMfF9CR1rJtkw6QVaOXQ9XF5epbxzJL5bCjGWf4qsMFkoB/fw==
+	t=1797793275;
+	b=1NMCkcf9DEKa+S9w/dZfgENhy5wvIYEYtu9Yz4XSFuxUVLEVguwr9kchjWdIqfkzm4gD
+	 mnCqt4wGesfDTzsOKVa7UfF62ZnDm6FAoTlpbbSFTsDWjTDEmolaEP/LBZnY5BB0qLIJL
+	 no+tp/15Wg6LM1rgBxaHBCJETF1K45Stx5UdIpp/eQTqlwm4ymwvqxkdXunPOFyAeeG6n
+	 HnpAcDLDMK0GVYxMKlcidP5dtKUePmr+GyN5NdQYfJQC3nnW59i4JwXRbKPssFs9m4bCi
+	 MJKKJ4YptuZyvfS3rYeg8HLCbmO6kBJ3i+v4liNew5BfK15khLi/INXCjyh3qx3AonA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797793273;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797793275;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=rKoK2eWqi2kLQiGlc8tI3hIYb2qCKQXx0t49Qe6UMwo=;
-	b=Wn+SRcQTtObodBwCNm2Kh1vL2PlQ/PWdw4Sc8rQfqcXby8Vje0rv4bJieaf29zfnMXPL
-	 7C4I3FhOwfz0OnnLk9cI3I2GZwfSjr9Hov3BdYLGJMF9XzVhmy4gvpp/1k3L4yZ7qSOVE
-	 8JeOIzoEx+vPsEZwnGpsew6ChshM6Ptxz1OO9tbCSl+zqmzEyo78fEx7H7ZAityeQgekS
-	 loiJAfrVrpgx+d1rGl6dmmm9/tgM4Ho/9H691WCKknSA9QUM3rJu+UhIvGmlrYUcbsg4W
-	 rv/7XrmX06cUKWfaTaUmB7iihQnJo6ZCZhpjB7fdqP0S3wN52++zNcDzAE9tQnojqtA==
+	bh=stxJQC+JHkhHSzSet4qAmpuKuYsB8aCS3DpuGubElJs=;
+	b=D9lsw4I2hIMLn04IB3jB46MUa4cwdIgXfdDJivOc4thBPsrN+Sx/+cn9RFB/FFsIE485
+	 xNfQw4CyZk/XpDg5l4NM+tIC/GVsYA27XMUEs9zcVc3i3XVSiaEXET4K70YpIaLImBftP
+	 36J9tlc3s9McU5EB47gvPKtBn1ceS5uor86JTckL+hcyiV19ZA8IOc+Q4jjUoK76tTbY4
+	 ppxyKKhzKo2nVRIM2+ecbt7sOBR2PRAzksWCvicd6E46ldbUmrt3zPkHqaxJftNypj4tV
+	 Szjz4IowI6y477Yr8nYUa1ogNZ3b5Tp/dfPZi6sMuFyr1QifF56Uss+0AHd3HJbW5dQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=email.cz;
 	spf=pass smtp.mailfrom=email.cz;
-	dkim=pass header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=zdocZJTk;
+	dkim=pass header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=XiFvaiGk;
 	arc=none smtp.remote-ip=77.75.76.210
 Received: from mxd.seznam.cz (mxd.seznam.cz [77.75.76.210])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69CE5606A333
-	for <imx@lists.linux.dev>; Sun, 20 Dec 2026 19:01:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69CE5606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBB38606A32F
+	for <imx@lists.linux.dev>; Sun, 20 Dec 2026 19:01:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBB38606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=email.cz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=email.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=zdocZJTk
+	dkim=pass (2048-bit key, unprotected) header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=XiFvaiGk
 Received: from email.seznam.cz
 	by smtpc-mxd-64cc55b57b-lzmf6
 	(smtpc-mxd-64cc55b57b-lzmf6 [2a02:598:96:8a00::1200:711])
-	id 26361939d8c2ab9326b89721;
-	Sun, 20 Dec 2026 20:00:43 +0100 (CET)
+	id 5d4a8aa9a3be38035dc404b1;
+	Sun, 20 Dec 2026 20:00:41 +0100 (CET)
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed; d=email.cz; s=szn1;
-	t=1797793243; bh=rKoK2eWqi2kLQiGlc8tI3hIYb2qCKQXx0t49Qe6UMwo=;
+	t=1797793241; bh=stxJQC+JHkhHSzSet4qAmpuKuYsB8aCS3DpuGubElJs=;
 	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding;
-	b=zdocZJTkkqfb8npu7BzVp3ZBX9gcDhhcS1eYKOHJ7ig20Hdx7zNDt1IM6zTCtKGlJ
-	 /0EFaglYswTVwq4pJJQWBjXP5bVFe01yo0V7d2QiVu4muhrEwe8qKv7RxHi7QWunjf
-	 rdWxo6lSD7t6MyXZKg05gEH4igeV1N0Sf+Dno7oW6XdzxEhmumalxS2YYOhcux5Nvg
-	 RrKA7wNL1u/8ZBunQz0gVInLSEw116pnNzVbmZaoe20eG1GijFxyTH3C49uQAvlvmH
-	 DYvbyBm/9RSVGOSTK5lGi56bHdd7N0bpiNH7UQK3IROHS1ll/nBoz3y14bo7OH9/Ip
-	 VQpwvx0jdPZiA==
+	b=XiFvaiGkRRTjCGBpoCB+IZbmsHaBJzXyV8EJEnMPffGzF/nLw5sFprvbLE/Gag8hJ
+	 d1u7FoCFznEhotS2bhRyihgvl0LlxbDWd2i9kNwrXyxhjJXiQO5oBUsLEWNF1lCBtc
+	 dEl8ycvInMRHdVYTK2mBZzIJ4u9GJNii6im6E+uG9EdkqYsbA6NU7Kt2PzsL8oOsn0
+	 chdzpk9Aus5jMuduFGBGKJB/eHIC+62w90CzQcaDaZtOtW3c+cN0siRzqQ5lVvMUu2
+	 4LqLVjSuvzey+zbjmJLnkUW8FsIjxWxfVeU8duiRjbsbzEWE8K5BODPKjB2wgm8MSD
+	 N+y6MY+HYl9WA==
 Received: from localhost.localdomain (184-143.ktuo.cz [82.144.143.184])
 	by smtpd-relay-5dfd47847-k67kg (szn-email-smtpd/2.1.9) with ESMTPSA
-	id 36c68453-c578-42da-b34c-7c198830f2a6;
-	Sun, 20 Dec 2026 20:00:42 +0100
+	id 4b369610-ad74-42bc-8603-d546500064a6;
+	Sun, 20 Dec 2026 20:00:41 +0100
 From: Tomas Paukrt <tomaspaukrt@email.cz>
 To: Herbert Xu <herbert@gondor.apana.org.au>,
 	"David S. Miller" <davem@davemloft.net>
@@ -68,9 +68,9 @@ Cc: Tomas Paukrt <tomaspaukrt@email.cz>,
 	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 6/7] crypto: mxs-dcp - Keep the state of a hash in the request
-Date: Sun, 20 Dec 2026 20:00:04 +0100
-Message-ID: <20261220190011.313877-7-tomaspaukrt@email.cz>
+Subject: [PATCH v2 5/7] crypto: mxs-dcp - Process AES requests without a kernel thread
+Date: Sun, 20 Dec 2026 20:00:03 +0100
+Message-ID: <20261220190011.313877-6-tomaspaukrt@email.cz>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261220190011.313877-1-tomaspaukrt@email.cz>
 References: <20261220190011.313877-1-tomaspaukrt@email.cz>
@@ -85,476 +85,684 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The state of a hash is kept in the hardware and in the context of the
-transform, and partial blocks are collected in a bounce buffer that is
-shared by all requests. The hashes of concurrent requests are therefore
-mixed up, which gives wrong digests as soon as two requests are hashed
-at the same time. Moreover, update() takes a mutex even in atomic
-context, and export() and import() copy the contexts of the request and
-of the transform instead of the state of the hash, so neither the hmac
-template nor the fallback can use them.
+Each AES request is handed over to the kernel thread of the AES channel,
+which copies the data to the bounce buffer, starts the transfer, sleeps
+until the interrupt arrives and completes the request. This costs at
+least two context switches per transfer, and the hardware is idle while
+the thread wakes up and prepares the next transfer.
 
-Enable the context switching of the hardware, which restores the context
-of a channel from memory before each transfer and saves it to memory
-after the transfer, and keep the state of a hash in the request. The
-state is loaded to the context before each transfer and stored back
-after it. The core takes care of partial blocks, and the state is
-exported in the format of the generic implementation, so that the hmac
-template and the software fallback can use it. This follows the
-conversion of the aspeed-hace driver.
+Start a request directly from the context of the caller if the channel
+is idle, otherwise queue it. The interrupt handler only schedules a BH
+work item, which processes the result of the transfer, starts the next
+transfer of the channel and completes the request after the lock has
+been released. A timer detects a lost interrupt after one second, as
+before. The status of the channel is not cleared before each transfer
+any more, as a channel does not recover from an error without a reset
+of the block anyway. A transfer that timed out is still not aborted,
+which is fixed by a later patch.
 
-Process the hash requests like the AES requests, without a kernel
-thread. The hardware cannot hash an empty message and keeps the bit
-count of a message in 32 bits, so empty messages and messages of 512 MB
-or more are passed to the software fallback, which takes over the state
-of the hash.
+Prepare up to two transfers per channel in slots, which contain the
+descriptor and the payload, so that the next transfer is started as
+soon as the previous one has finished, before its result is processed.
+The data is copied between the scatterlists and the bounce buffers with
+scatter walks. Requests whose length is not a multiple of the block
+size are rejected before they are queued.
 
-As the core modifies the hash algorithms with
-CRYPTO_AHASH_ALG_BLOCK_ONLY when registering them, copies of them are
-registered for the device. They are registered with
-CRYPTO_ALG_DUP_FIRST, so the core uses its own copies, which stay valid
-until their last user is gone.
+One lock protects all channels now. The hash channel still uses its
+kernel thread. Both interrupt lines of the block share one status, so
+it is read, cleared and passed to the work item under another lock,
+which reports each finished transfer exactly once.
+
+The interrupts are requested after the block has been reset, when none
+can be pending. When the driver is removed or the probe fails, new
+requests are refused, the interrupts, the timer and the work item are
+stopped, the block is reset after the transfer in progress has finished
+and the requests that are left are failed. A failed probe also clears
+the global pointer to the device.
 
 Signed-off-by: Tomas Paukrt <tomaspaukrt@email.cz>
 ---
- drivers/crypto/mxs-dcp.c | 648 +++++++++++++++++----------------------
- 1 file changed, 286 insertions(+), 362 deletions(-)
+ drivers/crypto/mxs-dcp.c | 732 ++++++++++++++++++++++++++++-----------
+ 1 file changed, 522 insertions(+), 210 deletions(-)
 
 diff --git a/drivers/crypto/mxs-dcp.c b/drivers/crypto/mxs-dcp.c
-index a3bdafd6f3bb..337e62aa4d7c 100644
+index 67b4ba6c4972..a3bdafd6f3bb 100644
 --- a/drivers/crypto/mxs-dcp.c
 +++ b/drivers/crypto/mxs-dcp.c
-@@ -10,13 +10,13 @@
+@@ -8,6 +8,7 @@
+ #include <linux/dma-mapping.h>
+ #include <linux/interrupt.h>
  #include <linux/io.h>
- #include <linux/iopoll.h>
++#include <linux/iopoll.h>
  #include <linux/kernel.h>
--#include <linux/kthread.h>
+ #include <linux/kthread.h>
  #include <linux/module.h>
- #include <linux/of.h>
+@@ -15,6 +16,8 @@
  #include <linux/platform_device.h>
  #include <linux/stmp_device.h>
  #include <linux/clk.h>
- #include <linux/timer.h>
-+#include <linux/unaligned.h>
- #include <linux/workqueue.h>
++#include <linux/timer.h>
++#include <linux/workqueue.h>
  #include <soc/fsl/dcp.h>
  
-@@ -36,20 +36,6 @@
+ #include <crypto/aes.h>
+@@ -28,6 +31,11 @@
+ #define DCP_BUF_SZ	PAGE_SIZE
+ #define DCP_SHA_PAY_SZ  64
  
- #define DCP_TIMEOUT_MS	1000
- 
--/*
-- * Null hashes to align with hw behavior on imx6sl and ull
-- * these are flipped for consistency with hw output
-- */
--static const uint8_t sha1_null_hash[] =
--	"\x09\x07\xd8\xaf\x90\x18\x60\x95\xef\xbf"
--	"\x55\x32\x0d\x4b\x6b\x5e\xee\xa3\x39\xda";
--
--static const uint8_t sha256_null_hash[] =
--	"\x55\xb8\x52\x78\x1b\x99\x95\xa4"
--	"\x4c\x93\x9b\x64\xe4\x41\xae\x27"
--	"\x24\xb9\x6f\x99\xc8\xf4\xfb\x9a"
--	"\x14\x1c\xfc\x98\x42\xc4\xb0\xe3";
--
- /* DCP DMA descriptor. */
- struct dcp_dma_desc {
- 	uint32_t	next_cmd_addr;
-@@ -62,6 +48,19 @@ struct dcp_dma_desc {
++/* Number of transfers prepared in advance for each channel. */
++#define DCP_NR_SLOTS	2
++
++#define DCP_TIMEOUT_MS	1000
++
+ /*
+  * Null hashes to align with hw behavior on imx6sl and ull
+  * these are flipped for consistency with hw output
+@@ -54,15 +62,56 @@ struct dcp_dma_desc {
  	uint32_t	status;
  };
  
-+/*
-+ * Context of a channel, which the hardware restores from memory before and
-+ * saves to memory after each transfer. The words of the hash state are
-+ * stored in reverse order, the length is the number of bytes hashed so far.
-+ */
-+struct dcp_context {
-+	uint32_t	cipher[4];
-+	struct_group(hash_state,
-+		uint32_t	hash[8];
-+		uint32_t	length;
-+	);
++/* Descriptor and payload of a transfer. */
++struct dcp_hw_slot {
++	struct dcp_dma_desc	desc;
++	uint8_t			payload[DCP_SHA_PAY_SZ];
 +};
 +
- /* Descriptor and payload of a transfer. */
- struct dcp_hw_slot {
- 	struct dcp_dma_desc	desc;
-@@ -71,10 +70,10 @@ struct dcp_hw_slot {
  /* Coherent aligned block for bounce buffering. */
  struct dcp_coherent_block {
- 	uint8_t			aes_in_buf[DCP_NR_SLOTS][DCP_BUF_SZ];
--	uint8_t			sha_in_buf[DCP_BUF_SZ];
--	uint8_t			sha_out_buf[DCP_SHA_PAY_SZ];
-+	uint8_t			sha_in_buf[DCP_NR_SLOTS][DCP_BUF_SZ];
+-	uint8_t			aes_in_buf[DCP_BUF_SZ];
++	uint8_t			aes_in_buf[DCP_NR_SLOTS][DCP_BUF_SZ];
+ 	uint8_t			sha_in_buf[DCP_BUF_SZ];
+ 	uint8_t			sha_out_buf[DCP_SHA_PAY_SZ];
  
--	struct dcp_dma_desc	desc[DCP_MAX_CHANS];
-+	/* The contexts of the channels are stored in reverse order. */
-+	struct dcp_context	context[DCP_MAX_CHANS];
- 
- 	struct dcp_hw_slot	hw[DCP_MAX_CHANS][DCP_NR_SLOTS];
- };
-@@ -96,6 +95,10 @@ struct dcp;
- struct dcp_chan_ops {
- 	/* Prepare the next chunk of the request in the slot. */
- 	void (*prepare)(struct dcp *sdcp, struct dcp_slot *slot);
-+	/* Optional, called right before the hardware starts the slot. */
-+	void (*load)(struct dcp *sdcp, struct dcp_slot *slot);
-+	/* Optional, called right after the hardware finished the slot. */
-+	void (*save)(struct dcp *sdcp, struct dcp_slot *slot);
- 	/* Process the result, return the result of the request if last. */
- 	int (*finish)(struct dcp *sdcp, struct dcp_slot *slot);
- };
-@@ -137,9 +140,13 @@ struct dcp {
- 	int				irq[2];
- 	struct work_struct		done_work;
- 
--	struct completion		completion[DCP_MAX_CHANS];
--	struct task_struct		*thread[DCP_MAX_CHANS];
--	struct crypto_queue		queue[DCP_MAX_CHANS];
-+	/*
-+	 * The core modifies the hash algorithms when registering them. It
-+	 * uses its own copies, which can outlive the device.
-+	 */
-+	struct ahash_alg		sha1_alg;
-+	struct ahash_alg		sha256_alg;
+-	uint8_t			aes_key[2 * AES_KEYSIZE_128];
+-
+ 	struct dcp_dma_desc	desc[DCP_MAX_CHANS];
 +
++	struct dcp_hw_slot	hw[DCP_MAX_CHANS][DCP_NR_SLOTS];
++};
++
++/* Transfer of a chunk of a request. */
++struct dcp_slot {
++	struct dcp_hw_slot		*hw;
++	uint8_t				*in_buf;
++	uint8_t				*out_buf;
++	dma_addr_t			out_phys;
++	struct crypto_async_request	*req;
++	unsigned int			len;
++	bool				init;
++	bool				last;
++};
++
++struct dcp;
++
++struct dcp_chan_ops {
++	/* Prepare the next chunk of the request in the slot. */
++	void (*prepare)(struct dcp *sdcp, struct dcp_slot *slot);
++	/* Process the result, return the result of the request if last. */
++	int (*finish)(struct dcp *sdcp, struct dcp_slot *slot);
++};
++
++struct dcp_channel {
++	const struct dcp_chan_ops	*ops;
++	struct crypto_queue		queue;
++	/* Request with chunks that have not been prepared yet. */
++	struct crypto_async_request	*req;
++	/* Prepared slots, the first one is processed by the hardware if busy. */
++	struct dcp_slot			slot[DCP_NR_SLOTS];
++	unsigned int			first;
++	unsigned int			count;
++	bool				busy;
++	unsigned long			started;
++	struct timer_list		timer;
+ };
+ 
+ struct dcp {
+@@ -76,8 +125,19 @@ struct dcp {
+ 	uint8_t				*aes_out_buf;
+ 	dma_addr_t			aes_out_phys;
+ 
++	/* Protects the channels and the hardware. */
++	spinlock_t			lock;
++	struct dcp_channel		chan[DCP_MAX_CHANS];
++	/* Set when the device is going away, no requests are accepted. */
++	bool				dead;
++
++	/* Protects the status of the interrupts, taken inside the lock. */
++	spinlock_t			irq_lock;
++	uint32_t			irq_stat;
++	int				irq[2];
++	struct work_struct		done_work;
++
+ 	struct completion		completion[DCP_MAX_CHANS];
+-	spinlock_t			lock[DCP_MAX_CHANS];
+ 	struct task_struct		*thread[DCP_MAX_CHANS];
+ 	struct crypto_queue		queue[DCP_MAX_CHANS];
  	struct clk			*dcp_clk;
- };
- 
-@@ -149,15 +156,6 @@ enum dcp_chan {
- };
- 
- struct dcp_async_ctx {
--	/* Common context */
--	enum dcp_chan	chan;
--	uint32_t	fill;
--
--	/* SHA Hash-specific context */
--	struct mutex			mutex;
--	uint32_t			alg;
--	unsigned int			hot:1;
--
- 	/* Crypto-specific context */
- 	struct crypto_skcipher		*fallback;
- 	unsigned int			key_len;
-@@ -175,13 +173,12 @@ struct dcp_aes_req_ctx {
- };
- 
- struct dcp_sha_req_ctx {
--	unsigned int	init:1;
--	unsigned int	fini:1;
--};
--
--struct dcp_export_state {
--	struct dcp_sha_req_ctx req_ctx;
--	struct dcp_async_ctx async_ctx;
-+	uint32_t		state[SHA256_DIGEST_SIZE / 4];
-+	uint64_t		count;
-+	unsigned int		nbytes;
+@@ -108,6 +168,9 @@ struct dcp_async_ctx {
+ struct dcp_aes_req_ctx {
+ 	unsigned int	enc:1;
+ 	unsigned int	ecb:1;
 +	unsigned int		prepared;
-+	bool			fini;
-+	struct scatter_walk	walk;
++	struct scatter_walk	src_walk;
++	struct scatter_walk	dst_walk;
+ 	struct skcipher_request fallback_req;	// keep at the end
  };
  
- /* Requests to complete after the lock has been released. */
-@@ -205,6 +202,7 @@ static struct dcp *global_sdcp;
- #define MXS_DCP_CTRL				0x00
- #define MXS_DCP_CTRL_GATHER_RESIDUAL_WRITES	(1 << 23)
- #define MXS_DCP_CTRL_ENABLE_CONTEXT_CACHING	(1 << 22)
-+#define MXS_DCP_CTRL_ENABLE_CONTEXT_SWITCHING	(1 << 21)
+@@ -121,6 +184,17 @@ struct dcp_export_state {
+ 	struct dcp_async_ctx async_ctx;
+ };
  
++/* Requests to complete after the lock has been released. */
++#define DCP_MAX_DONE	(DCP_MAX_CHANS * (2 * DCP_NR_SLOTS + 1))
++
++struct dcp_done {
++	unsigned int			n;
++	struct {
++		struct crypto_async_request	*req;
++		int				err;
++	} r[DCP_MAX_DONE];
++};
++
+ /*
+  * There can even be only one instance of the MXS DCP due to the
+  * design of Linux Crypto API.
+@@ -135,6 +209,7 @@ static struct dcp *global_sdcp;
  #define MXS_DCP_STAT				0x10
  #define MXS_DCP_STAT_CLR			0x18
-@@ -267,55 +265,26 @@ static void dcp_done_complete(struct dcp_done *done)
- 		crypto_request_complete(done->r[i].req, done->r[i].err);
- }
+ #define MXS_DCP_STAT_IRQ_MASK			0xf
++#define MXS_DCP_STAT_CUR_CHANNEL_MASK		(0xf << 24)
  
-+static struct dcp_context *dcp_chan_context(struct dcp *sdcp, int chan)
+ #define MXS_DCP_CHANNELCTRL			0x20
+ #define MXS_DCP_CHANNELCTRL_ENABLE_CHANNEL_MASK	0xff
+@@ -173,6 +248,25 @@ static struct dcp *global_sdcp;
+ 
+ #define MXS_DCP_CONTROL1_KEY_SELECT_SHIFT	8
+ 
++static void dcp_done_add(struct dcp_done *done,
++			 struct crypto_async_request *req, int err)
 +{
-+	return &sdcp->coh->context[DCP_MAX_CHANS - 1 - chan];
++	if (WARN_ON_ONCE(done->n == DCP_MAX_DONE))
++		return;
++
++	done->r[done->n].req = req;
++	done->r[done->n].err = err;
++	done->n++;
++}
++
++static void dcp_done_complete(struct dcp_done *done)
++{
++	unsigned int i;
++
++	for (i = 0; i < done->n; i++)
++		crypto_request_complete(done->r[i].req, done->r[i].err);
 +}
 +
  /* DMA address of a member of the coherent block. */
  static dma_addr_t dcp_phys(struct dcp *sdcp, void *p)
  {
- 	return sdcp->coh_phys + ((uint8_t *)p - (uint8_t *)sdcp->coh);
+@@ -216,35 +310,263 @@ static int mxs_dcp_start_dma(struct dcp_async_ctx *actx)
+ 	return 0;
  }
  
--static int mxs_dcp_start_dma(struct dcp_async_ctx *actx)
--{
--	struct dcp *sdcp = global_sdcp;
--	const int chan = actx->chan;
--	uint32_t stat;
--	unsigned long ret;
--	struct dcp_dma_desc *desc = &sdcp->coh->desc[actx->chan];
--
--	reinit_completion(&sdcp->completion[chan]);
--
--	/* Clear status register. */
--	writel(0xffffffff, sdcp->base + MXS_DCP_CH_N_STAT_CLR(chan));
--
--	/* Load the DMA descriptor. */
--	writel(dcp_phys(sdcp, desc), sdcp->base + MXS_DCP_CH_N_CMDPTR(chan));
--
--	/* Increment the semaphore to start the DMA transfer. */
--	writel(1, sdcp->base + MXS_DCP_CH_N_SEMA(chan));
--
--	ret = wait_for_completion_timeout(&sdcp->completion[chan],
--					  msecs_to_jiffies(1000));
--	if (!ret) {
--		dev_err(sdcp->dev, "Channel %i timeout (DCP_STAT=0x%08x)\n",
--			chan, readl(sdcp->base + MXS_DCP_STAT));
--		return -ETIMEDOUT;
--	}
--
--	stat = readl(sdcp->base + MXS_DCP_CH_N_STAT(chan));
--	if (stat & 0xff) {
--		dev_err(sdcp->dev, "Channel %i error (CH_STAT=0x%08x)\n",
--			chan, stat);
--		return -EINVAL;
--	}
--
--	return 0;
--}
--
- /* Start the first prepared slot, called with the lock held. */
- static void dcp_chan_start(struct dcp *sdcp, int chan)
- {
- 	struct dcp_channel *ch = &sdcp->chan[chan];
- 	struct dcp_slot *slot = &ch->slot[ch->first];
- 
-+	if (ch->ops->load)
-+		ch->ops->load(sdcp, slot);
-+
- 	/* Load the DMA descriptor. */
- 	writel(dcp_phys(sdcp, &slot->hw->desc),
- 	       sdcp->base + MXS_DCP_CH_N_CMDPTR(chan));
-@@ -410,6 +379,9 @@ static void dcp_chan_done(struct dcp *sdcp, int chan, struct dcp_done *done)
- 	ch->first = (ch->first + 1) % DCP_NR_SLOTS;
- 	ch->count--;
- 
-+	if (ch->ops->save)
-+		ch->ops->save(sdcp, slot);
-+
- 	/* Keep the hardware busy while the result is processed. */
- 	if (ch->count)
- 		dcp_chan_start(sdcp, chan);
-@@ -791,294 +763,269 @@ static int mxs_dcp_paes_init_tfm(struct crypto_skcipher *tfm)
- 
- /*
-  * Hashing (SHA1/SHA256)
-+ *
-+ * The state of the hash is kept in the request and loaded to the context of
-+ * the channel before each transfer, so the hashes of several requests can be
-+ * calculated at the same time and the state can be exported and imported.
-+ * The core takes care of partial blocks, the hardware gets only whole blocks
-+ * except for the last transfer.
-  */
--static int mxs_dcp_run_sha(struct ahash_request *req)
-+static unsigned int dcp_sha_words(struct ahash_request *req)
- {
--	struct dcp *sdcp = global_sdcp;
-+	return crypto_ahash_digestsize(crypto_ahash_reqtfm(req)) / 4;
-+}
- 
--	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
--	struct dcp_async_ctx *actx = crypto_ahash_ctx(tfm);
-+static void mxs_dcp_sha_prepare(struct dcp *sdcp, struct dcp_slot *slot)
++/* Start the first prepared slot, called with the lock held. */
++static void dcp_chan_start(struct dcp *sdcp, int chan)
 +{
-+	struct ahash_request *req = ahash_request_cast(slot->req);
- 	struct dcp_sha_req_ctx *rctx = ahash_request_ctx(req);
++	struct dcp_channel *ch = &sdcp->chan[chan];
++	struct dcp_slot *slot = &ch->slot[ch->first];
++
++	/* Load the DMA descriptor. */
++	writel(dcp_phys(sdcp, &slot->hw->desc),
++	       sdcp->base + MXS_DCP_CH_N_CMDPTR(chan));
++
++	/* Increment the semaphore to start the DMA transfer. */
++	writel(1, sdcp->base + MXS_DCP_CH_N_SEMA(chan));
++
++	ch->busy = true;
++	ch->started = jiffies;
++
++	/* The timer is rearmed by the BH work while the channel is busy. */
++	if (!timer_pending(&ch->timer))
++		mod_timer(&ch->timer, ch->started +
++			  msecs_to_jiffies(DCP_TIMEOUT_MS));
++}
++
++/*
++ * Prepare the chunks of the current request and of the queued requests in the
++ * free slots and start the hardware if it is idle. Called with the lock held.
++ * Without @done, no requests are taken from the queue.
++ */
++static void dcp_chan_fill(struct dcp *sdcp, int chan, struct dcp_done *done)
++{
++	struct dcp_channel *ch = &sdcp->chan[chan];
++	struct crypto_async_request *backlog;
++	struct dcp_slot *slot;
++
++	while (ch->count < DCP_NR_SLOTS) {
++		if (!ch->req) {
++			if (!done)
++				break;
++
++			backlog = crypto_get_backlog(&ch->queue);
++			ch->req = crypto_dequeue_request(&ch->queue);
++			if (backlog)
++				dcp_done_add(done, backlog, -EINPROGRESS);
++			if (!ch->req)
++				break;
++		}
++
++		slot = &ch->slot[(ch->first + ch->count) % DCP_NR_SLOTS];
++		slot->req = ch->req;
++		ch->ops->prepare(sdcp, slot);
++		ch->count++;
++
++		if (slot->last)
++			ch->req = NULL;
++
++		/* Let the hardware work while the next slot is prepared. */
++		if (!ch->busy)
++			dcp_chan_start(sdcp, chan);
++	}
++}
++
++/*
++ * Check the transfer of the first slot of a busy channel, called with the
++ * lock held. Returns -EINPROGRESS if the hardware has not finished it yet.
++ */
++static int dcp_chan_check(struct dcp *sdcp, int chan, uint32_t irq_stat)
++{
++	struct dcp_channel *ch = &sdcp->chan[chan];
++	uint32_t stat;
++
++	if (!(irq_stat & BIT(chan))) {
++		if (time_before(jiffies, ch->started +
++				msecs_to_jiffies(DCP_TIMEOUT_MS)))
++			return -EINPROGRESS;
++
++		dev_err(sdcp->dev, "Channel %i timeout (DCP_STAT=0x%08x)\n",
++			chan, readl(sdcp->base + MXS_DCP_STAT));
++		return -ETIMEDOUT;
++	}
++
++	stat = readl(sdcp->base + MXS_DCP_CH_N_STAT(chan));
++	if (stat & 0xff) {
++		dev_err(sdcp->dev, "Channel %i error (CH_STAT=0x%08x)\n",
++			chan, stat);
++		return -EIO;
++	}
++
++	return 0;
++}
++
++/* The hardware finished the first slot, called with the lock held. */
++static void dcp_chan_done(struct dcp *sdcp, int chan, struct dcp_done *done)
++{
++	struct dcp_channel *ch = &sdcp->chan[chan];
++	struct dcp_slot *slot = &ch->slot[ch->first];
++	int ret;
++
++	ch->busy = false;
++	ch->first = (ch->first + 1) % DCP_NR_SLOTS;
++	ch->count--;
++
++	/* Keep the hardware busy while the result is processed. */
++	if (ch->count)
++		dcp_chan_start(sdcp, chan);
++
++	ret = ch->ops->finish(sdcp, slot);
++	if (slot->last)
++		dcp_done_add(done, slot->req, ret);
++}
++
++/* Fail the requests of the channel, called with the lock held. */
++static void dcp_chan_fail(struct dcp *sdcp, int chan, int err,
++			  struct dcp_done *done)
++{
++	struct dcp_channel *ch = &sdcp->chan[chan];
++	struct dcp_slot *slot;
++	unsigned int i;
++
++	for (i = 0; i < ch->count; i++) {
++		slot = &ch->slot[(ch->first + i) % DCP_NR_SLOTS];
++		if (slot->last)
++			dcp_done_add(done, slot->req, err);
++	}
++	if (ch->req)
++		dcp_done_add(done, ch->req, err);
++
++	ch->req = NULL;
++	ch->count = 0;
++	ch->busy = false;
++}
++
++/*
++ * Let the hardware finish the transfer in progress before a reset of the
++ * block, which could lock up the bus otherwise.
++ */
++static void dcp_wait_idle(struct dcp *sdcp)
++{
++	uint32_t stat;
++
++	/* Do not let the hardware start the transfers that are waiting. */
++	writel(MXS_DCP_CHANNELCTRL_ENABLE_CHANNEL_MASK,
++	       sdcp->base + MXS_DCP_CHANNELCTRL + STMP_OFFSET_REG_CLR);
++
++	/* A transfer that does not finish in time is reset anyway. */
++	if (readl_poll_timeout_atomic(sdcp->base + MXS_DCP_STAT, stat,
++				      !(stat & MXS_DCP_STAT_CUR_CHANNEL_MASK),
++				      1, 1000))
++		dev_warn(sdcp->dev, "Reset during a transfer (DCP_STAT=0x%08x)\n",
++			 stat);
++}
++
++static void mxs_dcp_done_work(struct work_struct *work)
++{
++	struct dcp *sdcp = container_of(work, struct dcp, done_work);
++	struct dcp_done done = { };
++	struct dcp_channel *ch;
++	uint32_t stat;
++	int chan, ret;
++
++	spin_lock(&sdcp->lock);
++
++	spin_lock_irq(&sdcp->irq_lock);
++	stat = sdcp->irq_stat;
++	sdcp->irq_stat = 0;
++	spin_unlock_irq(&sdcp->irq_lock);
++
++	for (chan = 0; chan < DCP_MAX_CHANS; chan++) {
++		ch = &sdcp->chan[chan];
++		if (!ch->busy)
++			continue;
++
++		ret = dcp_chan_check(sdcp, chan, stat);
++		if (!ret)
++			dcp_chan_done(sdcp, chan, &done);
++		else if (ret != -EINPROGRESS)
++			dcp_chan_fail(sdcp, chan, ret, &done);
++	}
++
++	for (chan = 0; chan < DCP_MAX_CHANS; chan++) {
++		ch = &sdcp->chan[chan];
++		if (!ch->ops)
++			continue;
++
++		dcp_chan_fill(sdcp, chan, &done);
++
++		if (ch->busy && !timer_pending(&ch->timer))
++			mod_timer(&ch->timer, ch->started +
++				  msecs_to_jiffies(DCP_TIMEOUT_MS));
++	}
++
++	spin_unlock(&sdcp->lock);
++
++	dcp_done_complete(&done);
++}
++
++static void mxs_dcp_timeout(struct timer_list *t)
++{
++	queue_work(system_bh_wq, &global_sdcp->done_work);
++}
++
++static int dcp_enqueue(struct dcp *sdcp, int chan,
++		       struct crypto_async_request *req)
++{
++	struct dcp_channel *ch = &sdcp->chan[chan];
++	int ret = -EINPROGRESS;
++
++	spin_lock_bh(&sdcp->lock);
++
++	if (unlikely(sdcp->dead)) {
++		ret = -ENODEV;
++	} else if (ch->req || ch->queue.qlen || ch->count == DCP_NR_SLOTS) {
++		ret = crypto_enqueue_request(&ch->queue, req);
++		if (!ch->req && ch->count < DCP_NR_SLOTS)
++			queue_work(system_bh_wq, &sdcp->done_work);
++	} else {
++		/* Start the request directly from the context of the caller. */
++		ch->req = req;
++		dcp_chan_fill(sdcp, chan, NULL);
++	}
++
++	spin_unlock_bh(&sdcp->lock);
++
++	return ret;
++}
++
+ /*
+  * Encryption (AES128)
+  */
+-static int mxs_dcp_run_aes(struct dcp_async_ctx *actx,
+-			   struct skcipher_request *req, int init)
++static void mxs_dcp_aes_prepare(struct dcp *sdcp, struct dcp_slot *slot)
+ {
+-	dma_addr_t key_phys;
+-	struct dcp *sdcp = global_sdcp;
 -	struct dcp_dma_desc *desc = &sdcp->coh->desc[actx->chan];
++	struct skcipher_request *req = skcipher_request_cast(slot->req);
++	struct dcp_async_ctx *actx = crypto_tfm_ctx(req->base.tfm);
+ 	struct dcp_aes_req_ctx *rctx = skcipher_request_ctx(req);
+-	bool key_referenced = actx->key_referenced;
+-	int ret;
 +	struct dcp_dma_desc *desc = &slot->hw->desc;
++	uint8_t *iv = slot->hw->payload;
 +	unsigned int len;
+ 
+-	if (key_referenced)
+-		key_phys = dcp_phys(sdcp, sdcp->coh->aes_key + AES_KEYSIZE_128);
+-	else
+-		key_phys = dcp_phys(sdcp, sdcp->coh->aes_key);
+-
+-	if (actx->fill % AES_BLOCK_SIZE) {
+-		dev_err(sdcp->dev, "Invalid block size!\n");
+-		return -EINVAL;
++	slot->init = !rctx->prepared;
++	if (slot->init) {
++		scatterwalk_start(&rctx->src_walk, req->src);
++		scatterwalk_start(&rctx->dst_walk, req->dst);
+ 	}
+ 
++	len = min_t(unsigned int, req->cryptlen - rctx->prepared, DCP_BUF_SZ);
++	memcpy_from_scatterwalk(slot->in_buf, &rctx->src_walk, len);
++	dma_sync_single_for_device(sdcp->dev, slot->out_phys, len,
++				   DMA_FROM_DEVICE);
 +
-+	if (!rctx->prepared && rctx->nbytes)
-+		scatterwalk_start(&rctx->walk, req->src);
-+
-+	len = min_t(unsigned int, rctx->nbytes - rctx->prepared, DCP_BUF_SZ);
-+	if (len)
-+		memcpy_from_scatterwalk(slot->in_buf, &rctx->walk, len);
-+
-+	slot->init = !rctx->count && !rctx->prepared;
 +	slot->len = len;
 +	rctx->prepared += len;
-+	slot->last = rctx->prepared == rctx->nbytes;
- 
++	slot->last = rctx->prepared == req->cryptlen;
++
  	/* Fill in the DMA descriptor. */
  	desc->control0 = MXS_DCP_CONTROL0_DECR_SEMAPHORE |
  		    MXS_DCP_CONTROL0_INTERRUPT |
- 		    MXS_DCP_CONTROL0_ENABLE_HASH;
--	if (rctx->init)
-+	if (slot->init)
- 		desc->control0 |= MXS_DCP_CONTROL0_HASH_INIT;
+ 		    MXS_DCP_CONTROL0_ENABLE_CIPHER;
  
--	desc->control1 = actx->alg;
-+	if (dcp_sha_words(req) == SHA1_DIGEST_SIZE / 4)
-+		desc->control1 = MXS_DCP_CONTROL1_HASH_SELECT_SHA1;
-+	else
-+		desc->control1 = MXS_DCP_CONTROL1_HASH_SELECT_SHA256;
+-	if (!key_referenced)
++	if (!actx->key_referenced)
+ 		/* Payload contains the key. */
+ 		desc->control0 |= MXS_DCP_CONTROL0_PAYLOAD_KEY;
+ 	else if (actx->key[0] == DCP_PAES_KEY_OTP)
+@@ -253,8 +575,6 @@ static int mxs_dcp_run_aes(struct dcp_async_ctx *actx,
+ 
+ 	if (rctx->enc)
+ 		desc->control0 |= MXS_DCP_CONTROL0_CIPHER_ENCRYPT;
+-	if (init)
+-		desc->control0 |= MXS_DCP_CONTROL0_CIPHER_INIT;
+ 
+ 	desc->control1 = MXS_DCP_CONTROL1_CIPHER_SELECT_AES128;
+ 
+@@ -263,167 +583,64 @@ static int mxs_dcp_run_aes(struct dcp_async_ctx *actx,
+ 	else
+ 		desc->control1 |= MXS_DCP_CONTROL1_CIPHER_MODE_CBC;
+ 
+-	if (key_referenced)
+-		desc->control1 |= sdcp->coh->aes_key[0] << MXS_DCP_CONTROL1_KEY_SELECT_SHIFT;
++	if (actx->key_referenced) {
++		/* Payload contains only the IV. */
++		desc->control1 |= actx->key[0] <<
++				  MXS_DCP_CONTROL1_KEY_SELECT_SHIFT;
++	} else {
++		/* Payload contains the key followed by the IV. */
++		memcpy(iv, actx->key, AES_KEYSIZE_128);
++		iv += AES_KEYSIZE_128;
++	}
 +
- 	desc->next_cmd_addr = 0;
--	desc->source = dcp_phys(sdcp, sdcp->coh->sha_in_buf);
-+	desc->source = dcp_phys(sdcp, slot->in_buf);
- 	desc->destination = 0;
--	desc->size = actx->fill;
-+	desc->size = len;
- 	desc->payload = 0;
- 	desc->status = 0;
++	/*
++	 * The IV is passed with the first chunk only, the hardware continues
++	 * with the IV saved in the context for the following chunks.
++	 */
++	if (slot->init && !rctx->ecb) {
++		desc->control0 |= MXS_DCP_CONTROL0_CIPHER_INIT;
++		memcpy(iv, req->iv, AES_BLOCK_SIZE);
++	} else {
++		memset(iv, 0, AES_BLOCK_SIZE);
++	}
  
--	/*
--	 * Align driver with hw behavior when generating null hashes
--	 */
--	if (rctx->init && rctx->fini && desc->size == 0) {
--		struct hash_alg_common *halg = crypto_hash_alg_common(tfm);
--		const uint8_t *sha_buf =
--			(actx->alg == MXS_DCP_CONTROL1_HASH_SELECT_SHA1) ?
--			sha1_null_hash : sha256_null_hash;
--		memcpy(sdcp->coh->sha_out_buf, sha_buf, halg->digestsize);
--		return 0;
--	}
+ 	desc->next_cmd_addr = 0;
+-	desc->source = dcp_phys(sdcp, sdcp->coh->aes_in_buf);
+-	desc->destination = sdcp->aes_out_phys;
+-	desc->size = actx->fill;
+-	desc->payload = key_phys;
++	desc->source = dcp_phys(sdcp, slot->in_buf);
++	desc->destination = slot->out_phys;
++	desc->size = len;
++	desc->payload = dcp_phys(sdcp, slot->hw->payload);
+ 	desc->status = 0;
 -
- 	/* Set HASH_TERM bit for last transfer block. */
--	if (rctx->fini) {
-+	if (slot->last && rctx->fini) {
- 		desc->control0 |= MXS_DCP_CONTROL0_HASH_TERM;
--		desc->payload = dcp_phys(sdcp, sdcp->coh->sha_out_buf);
-+		desc->payload = dcp_phys(sdcp, slot->hw->payload);
- 	}
+-	/* Only the used part of the output buffer is synchronized. */
+-	dma_sync_single_for_device(sdcp->dev, sdcp->aes_out_phys, actx->fill,
+-				   DMA_FROM_DEVICE);
 -
--	return mxs_dcp_start_dma(actx);
+-	ret = mxs_dcp_start_dma(actx);
+-
+-	dma_sync_single_for_cpu(sdcp->dev, sdcp->aes_out_phys, actx->fill,
+-				DMA_FROM_DEVICE);
+-
+-	return ret;
  }
  
--static int dcp_sha_req_to_buf(struct crypto_async_request *arq)
-+/*
-+ * The context is in uncached memory, so it is copied at once to and from a
-+ * temporary buffer.
-+ */
-+static void mxs_dcp_sha_load(struct dcp *sdcp, struct dcp_slot *slot)
+-static int mxs_dcp_aes_block_crypt(struct crypto_async_request *arq)
++static int mxs_dcp_aes_finish(struct dcp *sdcp, struct dcp_slot *slot)
  {
 -	struct dcp *sdcp = global_sdcp;
 -
--	struct ahash_request *req = ahash_request_cast(arq);
--	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
--	struct dcp_async_ctx *actx = crypto_ahash_ctx(tfm);
-+	struct ahash_request *req = ahash_request_cast(slot->req);
- 	struct dcp_sha_req_ctx *rctx = ahash_request_ctx(req);
--	struct hash_alg_common *halg = crypto_hash_alg_common(tfm);
-+	struct dcp_context *ctx = dcp_chan_context(sdcp, DCP_CHAN_HASH_SHA);
-+	unsigned int i, n = dcp_sha_words(req);
-+	uint32_t hash[ARRAY_SIZE(ctx->hash) + 1];
+-	struct skcipher_request *req = skcipher_request_cast(arq);
+-	struct dcp_async_ctx *actx = crypto_tfm_ctx(arq->tfm);
++	struct skcipher_request *req = skcipher_request_cast(slot->req);
+ 	struct dcp_aes_req_ctx *rctx = skcipher_request_ctx(req);
  
--	uint8_t *in_buf = sdcp->coh->sha_in_buf;
-+	if (slot->init)
-+		return;
-+
-+	for (i = 0; i < ARRAY_SIZE(ctx->hash); i++)
-+		hash[i] = i < n ? rctx->state[n - 1 - i] : 0;
-+	hash[i] = rctx->count;
-+	memcpy(&ctx->hash_state, hash, sizeof(ctx->hash_state));
-+}
-+
-+static void mxs_dcp_sha_save(struct dcp *sdcp, struct dcp_slot *slot)
-+{
-+	struct ahash_request *req = ahash_request_cast(slot->req);
-+	struct dcp_sha_req_ctx *rctx = ahash_request_ctx(req);
-+	struct dcp_context *ctx = dcp_chan_context(sdcp, DCP_CHAN_HASH_SHA);
-+	unsigned int i, n = dcp_sha_words(req);
-+	uint32_t hash[ARRAY_SIZE(ctx->hash)];
-+
-+	if (slot->last && rctx->fini)
-+		return;
-+
-+	memcpy(hash, ctx->hash, sizeof(hash));
-+	for (i = 0; i < n; i++)
-+		rctx->state[i] = hash[n - 1 - i];
-+	rctx->count += slot->len;
-+}
-+
-+static int mxs_dcp_sha_finish(struct dcp *sdcp, struct dcp_slot *slot)
-+{
-+	struct ahash_request *req = ahash_request_cast(slot->req);
-+	struct dcp_sha_req_ctx *rctx = ahash_request_ctx(req);
-+	unsigned int i, ds = crypto_ahash_digestsize(crypto_ahash_reqtfm(req));
- 	uint8_t digest[SHA256_DIGEST_SIZE];
- 
--	struct scatterlist *src;
+-	struct scatterlist *dst = req->dst;
+-	struct scatterlist *src = req->src;
+-	int dst_nents = sg_nents(dst);
 -
--	unsigned int i, len, clen, oft = 0;
--	int ret;
+-	const int out_off = DCP_BUF_SZ;
+-	uint8_t *in_buf = sdcp->coh->aes_in_buf;
+-	uint8_t *out_buf = sdcp->aes_out_buf;
 -
--	int fin = rctx->fini;
--	if (fin)
--		rctx->fini = 0;
+-	uint32_t dst_off = 0;
+-	uint8_t *src_buf = NULL;
+-	uint32_t last_out_len = 0;
 -
--	src = req->src;
--	len = req->nbytes;
+-	uint8_t *key = sdcp->coh->aes_key;
 -
--	while (len) {
--		if (actx->fill + len > DCP_BUF_SZ)
--			clen = DCP_BUF_SZ - actx->fill;
--		else
--			clen = len;
+-	int ret = 0;
+-	unsigned int i, len, clen, tlen = 0;
+-	int init = 0;
+-	bool limit_hit = false;
 -
--		scatterwalk_map_and_copy(in_buf + actx->fill, src, oft, clen,
--					 0);
+-	actx->fill = 0;
 -
--		len -= clen;
--		oft += clen;
--		actx->fill += clen;
+-	/* Copy the key from the temporary location. */
+-	memcpy(key, actx->key, actx->key_len);
 -
--		/*
--		 * If we filled the buffer and still have some
--		 * more data, submit the buffer.
--		 */
--		if (len && actx->fill == DCP_BUF_SZ) {
--			ret = mxs_dcp_run_sha(req);
--			if (ret)
--				return ret;
--			actx->fill = 0;
--			rctx->init = 0;
--		}
+-	if (!rctx->ecb) {
+-		/* Copy the CBC IV just past the key. */
+-		memcpy(key + AES_KEYSIZE_128, req->iv, AES_KEYSIZE_128);
+-		/* CBC needs the INIT set. */
+-		init = 1;
+-	} else {
+-		memset(key + AES_KEYSIZE_128, 0, AES_KEYSIZE_128);
 -	}
 -
--	if (fin) {
--		rctx->fini = 1;
+-	for_each_sg(req->src, src, sg_nents(req->src), i) {
+-		src_buf = sg_virt(src);
+-		len = src->length;
+-		tlen += len;
+-		limit_hit = tlen > req->cryptlen;
 -
--		/* Submit whatever is left. */
--		if (!req->result)
--			return -EINVAL;
+-		if (limit_hit)
+-			len = req->cryptlen - (tlen - len);
 -
--		ret = mxs_dcp_run_sha(req);
--		if (ret)
--			return ret;
+-		do {
+-			if (actx->fill + len > out_off)
+-				clen = out_off - actx->fill;
+-			else
+-				clen = len;
 -
--		actx->fill = 0;
+-			memcpy(in_buf + actx->fill, src_buf, clen);
+-			len -= clen;
+-			src_buf += clen;
+-			actx->fill += clen;
 -
--		/* For some reason the result is flipped */
--		memcpy(digest, sdcp->coh->sha_out_buf, halg->digestsize);
--		for (i = 0; i < halg->digestsize; i++)
--			req->result[i] = digest[halg->digestsize - i - 1];
+-			/*
+-			 * If we filled the buffer or this is the last SG,
+-			 * submit the buffer.
+-			 */
+-			if (actx->fill && (actx->fill == out_off ||
+-					   sg_is_last(src) || limit_hit)) {
+-				ret = mxs_dcp_run_aes(actx, req, init);
+-				if (ret)
+-					return ret;
+-				init = 0;
+-
+-				sg_pcopy_from_buffer(dst, dst_nents, out_buf,
+-						     actx->fill, dst_off);
+-				dst_off += actx->fill;
+-				last_out_len = actx->fill;
+-				actx->fill = 0;
+-			}
+-		} while (len);
+-
+-		if (limit_hit)
+-			break;
+-	}
++	dma_sync_single_for_cpu(sdcp->dev, slot->out_phys, slot->len,
++				DMA_FROM_DEVICE);
++	memcpy_to_scatterwalk(&rctx->dst_walk, slot->out_buf, slot->len);
+ 
+ 	/* Copy the IV for CBC for chaining */
+-	if (!rctx->ecb) {
++	if (slot->last && !rctx->ecb) {
+ 		if (rctx->enc)
+-			memcpy(req->iv, out_buf+(last_out_len-AES_BLOCK_SIZE),
+-				AES_BLOCK_SIZE);
++			memcpy(req->iv,
++			       slot->out_buf + slot->len - AES_BLOCK_SIZE,
++			       AES_BLOCK_SIZE);
+ 		else
+-			memcpy(req->iv, in_buf+(last_out_len-AES_BLOCK_SIZE),
+-				AES_BLOCK_SIZE);
 -	}
 -
--	return 0;
+-	return ret;
 -}
 -
--static int dcp_chan_thread_sha(void *data)
+-static int dcp_chan_thread_aes(void *data)
 -{
 -	struct dcp *sdcp = global_sdcp;
--	const int chan = DCP_CHAN_HASH_SHA;
+-	const int chan = DCP_CHAN_CRYPTO;
 -
 -	struct crypto_async_request *backlog;
 -	struct crypto_async_request *arq;
+-
 -	int ret;
 -
 -	while (!kthread_should_stop()) {
 -		set_current_state(TASK_INTERRUPTIBLE);
 -
--		spin_lock_bh(&sdcp->lock);
+-		spin_lock_bh(&sdcp->lock[chan]);
 -		backlog = crypto_get_backlog(&sdcp->queue[chan]);
 -		arq = crypto_dequeue_request(&sdcp->queue[chan]);
--		spin_unlock_bh(&sdcp->lock);
+-		spin_unlock_bh(&sdcp->lock[chan]);
 -
 -		if (!backlog && !arq) {
 -			schedule();
@@ -570,508 +778,341 @@ index a3bdafd6f3bb..337e62aa4d7c 100644
 -		}
 -
 -		if (arq) {
--			ret = dcp_sha_req_to_buf(arq);
+-			ret = mxs_dcp_aes_block_crypt(arq);
 -			local_bh_disable();
 -			crypto_request_complete(arq, ret);
 -			local_bh_enable();
 -		}
--	}
--
--	return 0;
--}
--
--static int dcp_sha_init(struct ahash_request *req)
--{
--	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
--	struct dcp_async_ctx *actx = crypto_ahash_ctx(tfm);
--
--	struct hash_alg_common *halg = crypto_hash_alg_common(tfm);
--
--	/*
--	 * Start hashing session. The code below only inits the
--	 * hashing session context, nothing more.
--	 */
--	memset(actx, 0, sizeof(*actx));
--
--	if (strcmp(halg->base.cra_name, "sha1") == 0)
--		actx->alg = MXS_DCP_CONTROL1_HASH_SELECT_SHA1;
--	else
--		actx->alg = MXS_DCP_CONTROL1_HASH_SELECT_SHA256;
--
--	actx->fill = 0;
--	actx->hot = 0;
--	actx->chan = DCP_CHAN_HASH_SHA;
--
--	mutex_init(&actx->mutex);
--
--	return 0;
--}
--
--static int dcp_sha_update_fx(struct ahash_request *req, int fini)
--{
--	struct dcp *sdcp = global_sdcp;
--
--	struct dcp_sha_req_ctx *rctx = ahash_request_ctx(req);
--	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
--	struct dcp_async_ctx *actx = crypto_ahash_ctx(tfm);
--
--	int ret;
--
--	/*
--	 * Ignore requests that have no data in them and are not
--	 * the trailing requests in the stream of requests.
--	 */
--	if (!req->nbytes && !fini)
-+	if (!slot->last)
- 		return 0;
++			memcpy(req->iv,
++			       slot->in_buf + slot->len - AES_BLOCK_SIZE,
++			       AES_BLOCK_SIZE);
+ 	}
  
--	mutex_lock(&actx->mutex);
-+	/* Return the number of bytes left for the core. */
-+	if (!rctx->fini)
-+		return req->nbytes - rctx->nbytes;
- 
--	rctx->fini = fini;
-+	/* For some reason the result is flipped */
-+	memcpy(digest, slot->hw->payload, ds);
-+	for (i = 0; i < ds; i++)
-+		req->result[i] = digest[ds - i - 1];
- 
--	if (!actx->hot) {
--		actx->hot = 1;
--		rctx->init = 1;
--	}
--
--	spin_lock_bh(&sdcp->lock);
--	ret = crypto_enqueue_request(&sdcp->queue[actx->chan], &req->base);
--	spin_unlock_bh(&sdcp->lock);
--
--	wake_up_process(sdcp->thread[actx->chan]);
--	mutex_unlock(&actx->mutex);
--
--	return ret;
-+	return 0;
+ 	return 0;
  }
  
--static int dcp_sha_update(struct ahash_request *req)
-+static const struct dcp_chan_ops mxs_dcp_sha_ops = {
-+	.prepare	= mxs_dcp_sha_prepare,
-+	.load		= mxs_dcp_sha_load,
-+	.save		= mxs_dcp_sha_save,
-+	.finish		= mxs_dcp_sha_finish,
++static const struct dcp_chan_ops mxs_dcp_aes_ops = {
++	.prepare	= mxs_dcp_aes_prepare,
++	.finish		= mxs_dcp_aes_finish,
 +};
 +
-+/*
-+ * The state is exported in the format of the generic implementation, so that
-+ * it can be imported by the fallback.
-+ */
-+static unsigned int dcp_sha_count_offset(struct ahash_request *req)
+ static int mxs_dcp_block_fallback(struct skcipher_request *req, int enc)
  {
--	return dcp_sha_update_fx(req, 0);
-+	if (dcp_sha_words(req) == SHA1_DIGEST_SIZE / 4)
-+		return offsetof(struct sha1_ctx, bytecount);
+ 	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(req);
+@@ -451,7 +668,6 @@ static int mxs_dcp_aes_enqueue(struct skcipher_request *req, int enc, int ecb)
+ 	struct crypto_async_request *arq = &req->base;
+ 	struct dcp_async_ctx *actx = crypto_tfm_ctx(arq->tfm);
+ 	struct dcp_aes_req_ctx *rctx = skcipher_request_ctx(req);
+-	int ret;
+ 
+ 	if (!req->cryptlen)
+ 		return 0;
+@@ -459,17 +675,14 @@ static int mxs_dcp_aes_enqueue(struct skcipher_request *req, int enc, int ecb)
+ 	if (unlikely(actx->key_len != AES_KEYSIZE_128 && !actx->key_referenced))
+ 		return mxs_dcp_block_fallback(req, enc);
+ 
++	if (req->cryptlen % AES_BLOCK_SIZE)
++		return -EINVAL;
 +
-+	return offsetof(struct __sha256_ctx, bytecount);
+ 	rctx->enc = enc;
+ 	rctx->ecb = ecb;
+-	actx->chan = DCP_CHAN_CRYPTO;
++	rctx->prepared = 0;
+ 
+-	spin_lock_bh(&sdcp->lock[actx->chan]);
+-	ret = crypto_enqueue_request(&sdcp->queue[actx->chan], &req->base);
+-	spin_unlock_bh(&sdcp->lock[actx->chan]);
+-
+-	wake_up_process(sdcp->thread[actx->chan]);
+-
+-	return ret;
++	return dcp_enqueue(sdcp, DCP_CHAN_CRYPTO, arq);
  }
  
--static int dcp_sha_final(struct ahash_request *req)
-+static int dcp_sha_export(struct ahash_request *req, void *out)
+ static int mxs_dcp_aes_ecb_decrypt(struct skcipher_request *req)
+@@ -709,10 +922,10 @@ static int dcp_chan_thread_sha(void *data)
+ 	while (!kthread_should_stop()) {
+ 		set_current_state(TASK_INTERRUPTIBLE);
+ 
+-		spin_lock_bh(&sdcp->lock[chan]);
++		spin_lock_bh(&sdcp->lock);
+ 		backlog = crypto_get_backlog(&sdcp->queue[chan]);
+ 		arq = crypto_dequeue_request(&sdcp->queue[chan]);
+-		spin_unlock_bh(&sdcp->lock[chan]);
++		spin_unlock_bh(&sdcp->lock);
+ 
+ 		if (!backlog && !arq) {
+ 			schedule();
+@@ -791,9 +1004,9 @@ static int dcp_sha_update_fx(struct ahash_request *req, int fini)
+ 		rctx->init = 1;
+ 	}
+ 
+-	spin_lock_bh(&sdcp->lock[actx->chan]);
++	spin_lock_bh(&sdcp->lock);
+ 	ret = crypto_enqueue_request(&sdcp->queue[actx->chan], &req->base);
+-	spin_unlock_bh(&sdcp->lock[actx->chan]);
++	spin_unlock_bh(&sdcp->lock);
+ 
+ 	wake_up_process(sdcp->thread[actx->chan]);
+ 	mutex_unlock(&actx->mutex);
+@@ -998,34 +1211,131 @@ static struct ahash_alg dcp_sha256_alg = {
+ static irqreturn_t mxs_dcp_irq(int irq, void *context)
  {
--	ahash_request_set_crypt(req, NULL, req->result, 0);
--	req->nbytes = 0;
--	return dcp_sha_update_fx(req, 1);
--}
-+	struct dcp_sha_req_ctx *rctx = ahash_request_ctx(req);
-+	unsigned int off = dcp_sha_count_offset(req);
+ 	struct dcp *sdcp = context;
++	unsigned long flags;
+ 	uint32_t stat;
+ 	int i;
  
--static int dcp_sha_finup(struct ahash_request *req)
--{
--	return dcp_sha_update_fx(req, 1);
--}
-+	memset(out, 0, off);
-+	memcpy(out, rctx->state, dcp_sha_words(req) * 4);
-+	put_unaligned(rctx->count, (u64 *)(out + off));
++	/*
++	 * The status is shared by both interrupt lines, a finished transfer
++	 * must be reported to the BH work exactly once.
++	 */
++	spin_lock_irqsave(&sdcp->irq_lock, flags);
++
+ 	stat = readl(sdcp->base + MXS_DCP_STAT);
+ 	stat &= MXS_DCP_STAT_IRQ_MASK;
+-	if (!stat)
+-		return IRQ_NONE;
  
--static int dcp_sha_digest(struct ahash_request *req)
--{
--	int ret;
--
--	ret = dcp_sha_init(req);
+ 	/* Clear the interrupts. */
+-	writel(stat, sdcp->base + MXS_DCP_STAT_CLR);
++	if (stat)
++		writel(stat, sdcp->base + MXS_DCP_STAT_CLR);
++
++	sdcp->irq_stat |= stat;
++
++	spin_unlock_irqrestore(&sdcp->irq_lock, flags);
++
++	if (!stat)
++		return IRQ_NONE;
+ 
+ 	/* Complete the DMA requests that finished. */
+ 	for (i = 0; i < DCP_MAX_CHANS; i++)
+ 		if (stat & (1 << i))
+ 			complete(&sdcp->completion[i]);
+ 
++	/* Let the BH work process the finished transfers. */
++	queue_work(system_bh_wq, &sdcp->done_work);
++
+ 	return IRQ_HANDLED;
+ }
+ 
++/* Fail the requests in the queue of the channel. */
++static void dcp_chan_drain(struct dcp_channel *ch, int err)
++{
++	struct crypto_async_request *backlog, *req;
++
++	for (;;) {
++		backlog = crypto_get_backlog(&ch->queue);
++		req = crypto_dequeue_request(&ch->queue);
++		if (!req)
++			break;
++
++		if (backlog)
++			crypto_request_complete(backlog, -EINPROGRESS);
++		crypto_request_complete(req, err);
++	}
++}
++
++/*
++ * Stop the deferred processing of the transfers and the hardware and fail
++ * the requests that have not been finished.
++ */
++static void mxs_dcp_quiesce(struct dcp *sdcp)
++{
++	struct dcp_done done = { };
++	int chan;
++
++	/* Do not accept new requests. */
++	spin_lock_bh(&sdcp->lock);
++	sdcp->dead = true;
++	spin_unlock_bh(&sdcp->lock);
++
++	/* Nothing else uses the channels and the hardware after this. */
++	disable_irq(sdcp->irq[0]);
++	disable_irq(sdcp->irq[1]);
++	for (chan = 0; chan < DCP_MAX_CHANS; chan++) {
++		if (sdcp->chan[chan].ops)
++			timer_shutdown_sync(&sdcp->chan[chan].timer);
++	}
++	cancel_work_sync(&sdcp->done_work);
++
++	spin_lock_bh(&sdcp->lock);
++
++	dcp_wait_idle(sdcp);
++	stmp_reset_block(sdcp->base);
++
++	for (chan = 0; chan < DCP_MAX_CHANS; chan++) {
++		if (sdcp->chan[chan].ops)
++			dcp_chan_fail(sdcp, chan, -ENODEV, &done);
++	}
++
++	spin_unlock_bh(&sdcp->lock);
++
++	local_bh_disable();
++	dcp_done_complete(&done);
++	for (chan = 0; chan < DCP_MAX_CHANS; chan++) {
++		if (sdcp->chan[chan].ops)
++			dcp_chan_drain(&sdcp->chan[chan], -ENODEV);
++	}
++	local_bh_enable();
++}
++
+ static void mxs_dcp_free_out_buf(void *data)
+ {
+ 	struct dcp *sdcp = data;
+ 
+-	dma_free_noncoherent(sdcp->dev, DCP_BUF_SZ,
++	dma_free_noncoherent(sdcp->dev, DCP_NR_SLOTS * DCP_BUF_SZ,
+ 			     sdcp->aes_out_buf, sdcp->aes_out_phys,
+ 			     DMA_FROM_DEVICE);
+ }
+ 
++static void mxs_dcp_init_chan(struct dcp *sdcp, int chan,
++			      const struct dcp_chan_ops *ops)
++{
++	struct dcp_channel *ch = &sdcp->chan[chan];
++	struct dcp_slot *slot;
++	int i;
++
++	ch->ops = ops;
++	crypto_init_queue(&ch->queue, 50);
++	timer_setup(&ch->timer, mxs_dcp_timeout, 0);
++
++	for (i = 0; i < DCP_NR_SLOTS; i++) {
++		slot = &ch->slot[i];
++		slot->hw = &sdcp->coh->hw[chan][i];
++		slot->in_buf = sdcp->coh->aes_in_buf[i];
++		slot->out_buf = sdcp->aes_out_buf + i * DCP_BUF_SZ;
++		slot->out_phys = sdcp->aes_out_phys + i * DCP_BUF_SZ;
++	}
++}
++
+ static int mxs_dcp_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+@@ -1055,22 +1365,17 @@ static int mxs_dcp_probe(struct platform_device *pdev)
+ 	if (IS_ERR(sdcp->base))
+ 		return PTR_ERR(sdcp->base);
+ 
++	spin_lock_init(&sdcp->lock);
++	spin_lock_init(&sdcp->irq_lock);
++	INIT_WORK(&sdcp->done_work, mxs_dcp_done_work);
++	sdcp->irq[0] = dcp_vmi_irq;
++	sdcp->irq[1] = dcp_irq;
++
+ 	for (i = 0; i < DCP_MAX_CHANS; i++) {
+-		spin_lock_init(&sdcp->lock[i]);
+ 		init_completion(&sdcp->completion[i]);
+ 		crypto_init_queue(&sdcp->queue[i], 50);
+ 	}
+ 
+-	ret = devm_request_irq(dev, dcp_vmi_irq, mxs_dcp_irq, 0,
+-			       "dcp-vmi-irq", sdcp);
 -	if (ret)
 -		return ret;
 -
--	return dcp_sha_finup(req);
-+	return 0;
- }
- 
- static int dcp_sha_import(struct ahash_request *req, const void *in)
- {
- 	struct dcp_sha_req_ctx *rctx = ahash_request_ctx(req);
--	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
--	struct dcp_async_ctx *actx = crypto_ahash_ctx(tfm);
--	const struct dcp_export_state *export = in;
- 
--	memset(rctx, 0, sizeof(struct dcp_sha_req_ctx));
--	memset(actx, 0, sizeof(struct dcp_async_ctx));
--	memcpy(rctx, &export->req_ctx, sizeof(struct dcp_sha_req_ctx));
--	memcpy(actx, &export->async_ctx, sizeof(struct dcp_async_ctx));
-+	memcpy(rctx->state, in, dcp_sha_words(req) * 4);
-+	rctx->count = get_unaligned((const u64 *)(in +
-+						 dcp_sha_count_offset(req)));
- 
- 	return 0;
- }
- 
--static int dcp_sha_export(struct ahash_request *req, void *out)
-+/* Process the request by the software fallback of the core. */
-+static noinline int dcp_sha_fallback(struct ahash_request *req,
-+				     unsigned int nbytes, bool fini)
- {
--	struct dcp_sha_req_ctx *rctx_state = ahash_request_ctx(req);
--	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
--	struct dcp_async_ctx *actx_state = crypto_ahash_ctx(tfm);
--	struct dcp_export_state *export = out;
-+	HASH_FBREQ_ON_STACK(fbreq, req);
-+	/* The state of SHA-1 is smaller. */
-+	u8 state[offsetof(struct __sha256_ctx, buf)];
-+	int ret;
- 
--	memcpy(&export->req_ctx, rctx_state, sizeof(struct dcp_sha_req_ctx));
--	memcpy(&export->async_ctx, actx_state, sizeof(struct dcp_async_ctx));
-+	BUILD_BUG_ON(offsetof(struct sha1_ctx, buf) > sizeof(state));
-+
-+	ahash_request_set_crypt(fbreq, req->src, req->result, nbytes);
-+
-+	ret = dcp_sha_export(req, state) ?:
-+	      crypto_ahash_import_core(fbreq, state);
-+
-+	if (fini)
-+		ret = ret ?: crypto_ahash_finup(fbreq);
-+	else
-+		ret = ret ?: crypto_ahash_update(fbreq) ?:
-+			     crypto_ahash_export_core(fbreq, state) ?:
-+			     dcp_sha_import(req, state);
-+
-+	HASH_REQUEST_ZERO(fbreq);
-+	memzero_explicit(state, sizeof(state));
-+
-+	/* Return the number of bytes left for the core. */
-+	if (!ret && !fini)
-+		ret = req->nbytes - nbytes;
-+
-+	return ret;
-+}
-+
-+static int dcp_sha_enqueue(struct ahash_request *req, unsigned int nbytes,
-+			   bool fini)
-+{
-+	struct dcp_sha_req_ctx *rctx = ahash_request_ctx(req);
-+
-+	/*
-+	 * The hardware pads the message with its length in bits, which it
-+	 * keeps in 32 bits only.
-+	 */
-+	if (unlikely(rctx->count + nbytes > U32_MAX / 8))
-+		return dcp_sha_fallback(req, nbytes, fini);
-+
-+	rctx->nbytes = nbytes;
-+	rctx->prepared = 0;
-+	rctx->fini = fini;
-+
-+	return dcp_enqueue(global_sdcp, DCP_CHAN_HASH_SHA, &req->base);
-+}
-+
-+static int dcp_sha_init(struct ahash_request *req)
-+{
-+	struct dcp_sha_req_ctx *rctx = ahash_request_ctx(req);
-+
-+	if (dcp_sha_words(req) == SHA1_DIGEST_SIZE / 4) {
-+		rctx->state[0] = SHA1_H0;
-+		rctx->state[1] = SHA1_H1;
-+		rctx->state[2] = SHA1_H2;
-+		rctx->state[3] = SHA1_H3;
-+		rctx->state[4] = SHA1_H4;
-+	} else {
-+		rctx->state[0] = SHA256_H0;
-+		rctx->state[1] = SHA256_H1;
-+		rctx->state[2] = SHA256_H2;
-+		rctx->state[3] = SHA256_H3;
-+		rctx->state[4] = SHA256_H4;
-+		rctx->state[5] = SHA256_H5;
-+		rctx->state[6] = SHA256_H6;
-+		rctx->state[7] = SHA256_H7;
-+	}
-+	rctx->count = 0;
- 
- 	return 0;
- }
- 
--static int dcp_sha_cra_init(struct crypto_tfm *tfm)
-+static int dcp_sha_update(struct ahash_request *req)
- {
--	crypto_ahash_set_reqsize(__crypto_ahash_cast(tfm),
--				 sizeof(struct dcp_sha_req_ctx));
--	return 0;
-+	unsigned int bs = crypto_ahash_blocksize(crypto_ahash_reqtfm(req));
-+
-+	return dcp_sha_enqueue(req, round_down(req->nbytes, bs), false);
- }
- 
--static void dcp_sha_cra_exit(struct crypto_tfm *tfm)
-+static int dcp_sha_finup(struct ahash_request *req)
- {
-+	struct dcp_sha_req_ctx *rctx = ahash_request_ctx(req);
-+
-+	if (!req->result)
-+		return -EINVAL;
-+
-+	/*
-+	 * The hardware cannot hash an empty message, it can only finish a
-+	 * hash without any more data.
-+	 */
-+	if (!rctx->count && !req->nbytes)
-+		return dcp_sha_fallback(req, 0, true);
-+
-+	return dcp_sha_enqueue(req, req->nbytes, true);
-+}
-+
-+static int dcp_sha_digest(struct ahash_request *req)
-+{
-+	return dcp_sha_init(req) ?: dcp_sha_finup(req);
- }
- 
- /* AES 128 ECB and AES 128 CBC */
-@@ -1157,53 +1104,51 @@ static struct skcipher_alg dcp_aes_algs[] = {
- };
- 
- /* SHA1 */
--static struct ahash_alg dcp_sha1_alg = {
-+static const struct ahash_alg dcp_sha1_alg = {
- 	.init	= dcp_sha_init,
- 	.update	= dcp_sha_update,
--	.final	= dcp_sha_final,
- 	.finup	= dcp_sha_finup,
- 	.digest	= dcp_sha_digest,
- 	.import = dcp_sha_import,
- 	.export = dcp_sha_export,
- 	.halg	= {
- 		.digestsize	= SHA1_DIGEST_SIZE,
--		.statesize	= sizeof(struct dcp_export_state),
-+		.statesize	= offsetof(struct sha1_ctx, buf),
- 		.base		= {
- 			.cra_name		= "sha1",
- 			.cra_driver_name	= "sha1-dcp",
- 			.cra_priority		= 400,
--			.cra_flags		= CRYPTO_ALG_ASYNC,
-+			.cra_flags		= CRYPTO_ALG_ASYNC |
-+						  CRYPTO_ALG_DUP_FIRST |
-+						  CRYPTO_AHASH_ALG_BLOCK_ONLY,
- 			.cra_blocksize		= SHA1_BLOCK_SIZE,
--			.cra_ctxsize		= sizeof(struct dcp_async_ctx),
-+			.cra_reqsize		= sizeof(struct dcp_sha_req_ctx),
- 			.cra_module		= THIS_MODULE,
--			.cra_init		= dcp_sha_cra_init,
--			.cra_exit		= dcp_sha_cra_exit,
- 		},
- 	},
- };
- 
- /* SHA256 */
--static struct ahash_alg dcp_sha256_alg = {
-+static const struct ahash_alg dcp_sha256_alg = {
- 	.init	= dcp_sha_init,
- 	.update	= dcp_sha_update,
--	.final	= dcp_sha_final,
- 	.finup	= dcp_sha_finup,
- 	.digest	= dcp_sha_digest,
- 	.import = dcp_sha_import,
- 	.export = dcp_sha_export,
- 	.halg	= {
- 		.digestsize	= SHA256_DIGEST_SIZE,
--		.statesize	= sizeof(struct dcp_export_state),
-+		.statesize	= offsetof(struct __sha256_ctx, buf),
- 		.base		= {
- 			.cra_name		= "sha256",
- 			.cra_driver_name	= "sha256-dcp",
- 			.cra_priority		= 400,
--			.cra_flags		= CRYPTO_ALG_ASYNC,
-+			.cra_flags		= CRYPTO_ALG_ASYNC |
-+						  CRYPTO_ALG_DUP_FIRST |
-+						  CRYPTO_AHASH_ALG_BLOCK_ONLY,
- 			.cra_blocksize		= SHA256_BLOCK_SIZE,
--			.cra_ctxsize		= sizeof(struct dcp_async_ctx),
-+			.cra_reqsize		= sizeof(struct dcp_sha_req_ctx),
- 			.cra_module		= THIS_MODULE,
--			.cra_init		= dcp_sha_cra_init,
--			.cra_exit		= dcp_sha_cra_exit,
- 		},
- 	},
- };
-@@ -1213,7 +1158,6 @@ static irqreturn_t mxs_dcp_irq(int irq, void *context)
- 	struct dcp *sdcp = context;
- 	unsigned long flags;
- 	uint32_t stat;
--	int i;
- 
- 	/*
- 	 * The status is shared by both interrupt lines, a finished transfer
-@@ -1235,11 +1179,6 @@ static irqreturn_t mxs_dcp_irq(int irq, void *context)
- 	if (!stat)
- 		return IRQ_NONE;
- 
--	/* Complete the DMA requests that finished. */
--	for (i = 0; i < DCP_MAX_CHANS; i++)
--		if (stat & (1 << i))
--			complete(&sdcp->completion[i]);
--
- 	/* Let the BH work process the finished transfers. */
- 	queue_work(system_bh_wq, &sdcp->done_work);
- 
-@@ -1330,9 +1269,13 @@ static void mxs_dcp_init_chan(struct dcp *sdcp, int chan,
- 	for (i = 0; i < DCP_NR_SLOTS; i++) {
- 		slot = &ch->slot[i];
- 		slot->hw = &sdcp->coh->hw[chan][i];
--		slot->in_buf = sdcp->coh->aes_in_buf[i];
--		slot->out_buf = sdcp->aes_out_buf + i * DCP_BUF_SZ;
--		slot->out_phys = sdcp->aes_out_phys + i * DCP_BUF_SZ;
-+		if (chan == DCP_CHAN_HASH_SHA) {
-+			slot->in_buf = sdcp->coh->sha_in_buf[i];
-+		} else {
-+			slot->in_buf = sdcp->coh->aes_in_buf[i];
-+			slot->out_buf = sdcp->aes_out_buf + i * DCP_BUF_SZ;
-+			slot->out_phys = sdcp->aes_out_phys + i * DCP_BUF_SZ;
-+		}
- 	}
- }
- 
-@@ -1371,11 +1314,6 @@ static int mxs_dcp_probe(struct platform_device *pdev)
- 	sdcp->irq[0] = dcp_vmi_irq;
- 	sdcp->irq[1] = dcp_irq;
- 
--	for (i = 0; i < DCP_MAX_CHANS; i++) {
--		init_completion(&sdcp->completion[i]);
--		crypto_init_queue(&sdcp->queue[i], 50);
--	}
+-	ret = devm_request_irq(dev, dcp_irq, mxs_dcp_irq, 0,
+-			       "dcp-irq", sdcp);
+-	if (ret)
+-		return ret;
 -
  	/* Allocate coherent helper block. */
  	sdcp->coh = dmam_alloc_coherent(dev, sizeof(*sdcp->coh),
  					&sdcp->coh_phys, GFP_KERNEL);
-@@ -1393,6 +1331,7 @@ static int mxs_dcp_probe(struct platform_device *pdev)
+@@ -1078,7 +1383,7 @@ static int mxs_dcp_probe(struct platform_device *pdev)
+ 		return -ENOMEM;
+ 
+ 	/* The output buffer is synchronized for each transfer. */
+-	sdcp->aes_out_buf = dma_alloc_noncoherent(dev, DCP_BUF_SZ,
++	sdcp->aes_out_buf = dma_alloc_noncoherent(dev, DCP_NR_SLOTS * DCP_BUF_SZ,
+ 						  &sdcp->aes_out_phys,
+ 						  DMA_FROM_DEVICE, GFP_KERNEL);
+ 	if (!sdcp->aes_out_buf)
+@@ -1088,6 +1393,8 @@ static int mxs_dcp_probe(struct platform_device *pdev)
  	if (ret)
  		return ret;
  
-+	mxs_dcp_init_chan(sdcp, DCP_CHAN_HASH_SHA, &mxs_dcp_sha_ops);
- 	mxs_dcp_init_chan(sdcp, DCP_CHAN_CRYPTO, &mxs_dcp_aes_ops);
- 
++	mxs_dcp_init_chan(sdcp, DCP_CHAN_CRYPTO, &mxs_dcp_aes_ops);
++
  	/* DCP clock is optional, only used on some SOCs */
-@@ -1407,23 +1346,20 @@ static int mxs_dcp_probe(struct platform_device *pdev)
- 		return ret;
- 	}
- 
--	/* Initialize control register. */
-+	/*
-+	 * Initialize control register. The hardware has to save and restore
-+	 * the contexts of the channels in memory, so that the state of the
-+	 * hash can be saved and restored by the driver.
-+	 */
- 	writel(MXS_DCP_CTRL_GATHER_RESIDUAL_WRITES |
--	       MXS_DCP_CTRL_ENABLE_CONTEXT_CACHING | 0xf,
-+	       MXS_DCP_CTRL_ENABLE_CONTEXT_SWITCHING | 0xf,
- 	       sdcp->base + MXS_DCP_CTRL);
- 
- 	/* Enable all DCP DMA channels. */
- 	writel(MXS_DCP_CHANNELCTRL_ENABLE_CHANNEL_MASK,
- 	       sdcp->base + MXS_DCP_CHANNELCTRL);
- 
--	/*
--	 * We do not enable context switching. Give the context buffer a
--	 * pointer to an illegal address so if context switching is
--	 * inadvertantly enabled, the DCP will return an error instead of
--	 * trashing good memory. The DCP DMA cannot access ROM, so any ROM
--	 * address will do.
--	 */
--	writel(0xffff0000, sdcp->base + MXS_DCP_CONTEXT);
-+	writel(dcp_phys(sdcp, sdcp->coh->context), sdcp->base + MXS_DCP_CONTEXT);
- 	for (i = 0; i < DCP_MAX_CHANS; i++)
+ 	sdcp->dcp_clk = devm_clk_get_optional_enabled(dev, "dcp");
+ 	if (IS_ERR(sdcp->dcp_clk))
+@@ -1121,25 +1428,28 @@ static int mxs_dcp_probe(struct platform_device *pdev)
  		writel(0xffffffff, sdcp->base + MXS_DCP_CH_N_STAT_CLR(i));
  	writel(0xffffffff, sdcp->base + MXS_DCP_STAT_CLR);
-@@ -1443,15 +1379,6 @@ static int mxs_dcp_probe(struct platform_device *pdev)
+ 
++	/* No interrupt can be pending after the reset of the block. */
++	ret = devm_request_irq(dev, dcp_vmi_irq, mxs_dcp_irq, 0,
++			       "dcp-vmi-irq", sdcp);
++	if (ret)
++		return ret;
++
++	ret = devm_request_irq(dev, dcp_irq, mxs_dcp_irq, 0,
++			       "dcp-irq", sdcp);
++	if (ret)
++		return ret;
++
+ 	global_sdcp = sdcp;
  
  	platform_set_drvdata(pdev, sdcp);
  
--	/* Create the SHA handler thread. */
--	sdcp->thread[DCP_CHAN_HASH_SHA] = kthread_run(dcp_chan_thread_sha,
--						      NULL, "mxs_dcp_chan/sha");
--	if (IS_ERR(sdcp->thread[DCP_CHAN_HASH_SHA])) {
--		dev_err(dev, "Error starting SHA thread!\n");
--		ret = PTR_ERR(sdcp->thread[DCP_CHAN_HASH_SHA]);
--		goto err_clear_global;
+-	/* Create the SHA and AES handler threads. */
++	/* Create the SHA handler thread. */
+ 	sdcp->thread[DCP_CHAN_HASH_SHA] = kthread_run(dcp_chan_thread_sha,
+ 						      NULL, "mxs_dcp_chan/sha");
+ 	if (IS_ERR(sdcp->thread[DCP_CHAN_HASH_SHA])) {
+ 		dev_err(dev, "Error starting SHA thread!\n");
+ 		ret = PTR_ERR(sdcp->thread[DCP_CHAN_HASH_SHA]);
+-		return ret;
 -	}
 -
- 	/* Register the various crypto algorithms. */
- 	sdcp->caps = readl(sdcp->base + MXS_DCP_CAPABILITY1);
+-	sdcp->thread[DCP_CHAN_CRYPTO] = kthread_run(dcp_chan_thread_aes,
+-						    NULL, "mxs_dcp_chan/aes");
+-	if (IS_ERR(sdcp->thread[DCP_CHAN_CRYPTO])) {
+-		dev_err(dev, "Error starting SHA thread!\n");
+-		ret = PTR_ERR(sdcp->thread[DCP_CHAN_CRYPTO]);
+-		goto err_destroy_sha_thread;
++		goto err_clear_global;
+ 	}
  
-@@ -1467,12 +1394,13 @@ static int mxs_dcp_probe(struct platform_device *pdev)
+ 	/* Register the various crypto algorithms. */
+@@ -1157,7 +1467,7 @@ static int mxs_dcp_probe(struct platform_device *pdev)
  		if (ret) {
  			/* Failed to register algorithm. */
  			dev_err(dev, "Failed to register AES crypto!\n");
--			goto err_destroy_sha_thread;
-+			goto err_clear_global;
+-			goto err_destroy_aes_thread;
++			goto err_destroy_sha_thread;
  		}
  	}
  
- 	if (sdcp->caps & MXS_DCP_CAPABILITY1_SHA1) {
--		ret = crypto_register_ahash(&dcp_sha1_alg);
-+		sdcp->sha1_alg = dcp_sha1_alg;
-+		ret = crypto_register_ahash(&sdcp->sha1_alg);
- 		if (ret) {
- 			dev_err(dev, "Failed to register %s hash!\n",
- 				dcp_sha1_alg.halg.base.cra_name);
-@@ -1481,7 +1409,8 @@ static int mxs_dcp_probe(struct platform_device *pdev)
- 	}
- 
- 	if (sdcp->caps & MXS_DCP_CAPABILITY1_SHA256) {
--		ret = crypto_register_ahash(&dcp_sha256_alg);
-+		sdcp->sha256_alg = dcp_sha256_alg;
-+		ret = crypto_register_ahash(&sdcp->sha256_alg);
- 		if (ret) {
- 			dev_err(dev, "Failed to register %s hash!\n",
- 				dcp_sha256_alg.halg.base.cra_name);
-@@ -1493,15 +1422,12 @@ static int mxs_dcp_probe(struct platform_device *pdev)
- 
- err_unregister_sha1:
- 	if (sdcp->caps & MXS_DCP_CAPABILITY1_SHA1)
--		crypto_unregister_ahash(&dcp_sha1_alg);
-+		crypto_unregister_ahash(&sdcp->sha1_alg);
- 
- err_unregister_aes:
+@@ -1189,12 +1499,13 @@ static int mxs_dcp_probe(struct platform_device *pdev)
  	if (sdcp->caps & MXS_DCP_CAPABILITY1_AES128)
  		crypto_unregister_skciphers(dcp_aes_algs, ARRAY_SIZE(dcp_aes_algs));
  
--err_destroy_sha_thread:
--	kthread_stop(sdcp->thread[DCP_CHAN_HASH_SHA]);
+-err_destroy_aes_thread:
+-	kthread_stop(sdcp->thread[DCP_CHAN_CRYPTO]);
 -
- err_clear_global:
- 	mxs_dcp_quiesce(sdcp);
- 	global_sdcp = NULL;
-@@ -1514,16 +1440,14 @@ static void mxs_dcp_remove(struct platform_device *pdev)
- 	struct dcp *sdcp = platform_get_drvdata(pdev);
+ err_destroy_sha_thread:
+ 	kthread_stop(sdcp->thread[DCP_CHAN_HASH_SHA]);
  
- 	if (sdcp->caps & MXS_DCP_CAPABILITY1_SHA256)
--		crypto_unregister_ahash(&dcp_sha256_alg);
-+		crypto_unregister_ahash(&sdcp->sha256_alg);
++err_clear_global:
++	mxs_dcp_quiesce(sdcp);
++	global_sdcp = NULL;
++
+ 	return ret;
+ }
  
- 	if (sdcp->caps & MXS_DCP_CAPABILITY1_SHA1)
--		crypto_unregister_ahash(&dcp_sha1_alg);
-+		crypto_unregister_ahash(&sdcp->sha1_alg);
- 
- 	if (sdcp->caps & MXS_DCP_CAPABILITY1_AES128)
+@@ -1212,7 +1523,8 @@ static void mxs_dcp_remove(struct platform_device *pdev)
  		crypto_unregister_skciphers(dcp_aes_algs, ARRAY_SIZE(dcp_aes_algs));
  
--	kthread_stop(sdcp->thread[DCP_CHAN_HASH_SHA]);
--
- 	mxs_dcp_quiesce(sdcp);
+ 	kthread_stop(sdcp->thread[DCP_CHAN_HASH_SHA]);
+-	kthread_stop(sdcp->thread[DCP_CHAN_CRYPTO]);
++
++	mxs_dcp_quiesce(sdcp);
  
  	platform_set_drvdata(pdev, NULL);
+ 
 -- 
 2.43.0
 
