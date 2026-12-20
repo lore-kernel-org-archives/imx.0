@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797778896;
-	b=LYv2yFeOjH8gPrL9kutncr7gtmFxxz8ciBO/Tz8ijUAluBrh8iKqlKI/4j5IV9d/YQfc
-	 k68/oCx95c91cYYSe6SxuHEG9v8wR0q9QrZXpLH7CS6ERkMpzcyAuLAy9Vw/IgcW70L/0
-	 K1p/vmF2ccdn8avpCUbJDwn2AsIKWAQrKrF0dyd+EsxH3jJ4nkHvYePh8nKQ+v0nLVhF2
-	 7HGVI4vCigQUJa3pStQ2SYaLT+mcE684RFFKSq7aimGy6peLEAR4erZd41ypnaMydu1is
-	 9lYHP8RVgVJ9MjSw8aOXhjlMo+fKybTCVEmRC5r8PRoLaf7kwNPdDpYXgpIEBA90oLw==
+	t=1797778990;
+	b=IR6RfLzV9IvMNStkwiXPdyxRYh3USqt/NUbbTN5C0vr+lip8PXh/IeqM8ZUFGECULUhE
+	 +CoBZNn8vNZrMEb6ixBw0ut6rc0vrDKrpAxkGhdsc+9sfB0u7I4fuX4aqXu/ZKfa9GXVn
+	 fh3QRK4+RRttltG/MLbWiLdhU7MqSwhYSnPVO0NgyGrTKnyhkulicCR2TemyrYNrE/38c
+	 wT9gIHCkKR7NwVHCBO/cGB7dWLA84NVP+WbjJKuFGrIUB+vRXNjRUmj8xNheAgaZHyT8k
+	 lD8XSIHcd8WTUm4cglggBgkVWtjPDyZ7UDiKr2U7e/xaWl7MfubxmutRcFeg4Ykcfbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797778896;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797778990;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=45c/RhsSNzZCHAlh+WuFyDnDImBJKPLgNJrz5MYyOjA=;
-	b=ZbU16C+TsXjLeSQG/kWnwKqX6Csipt/EycKEyHSn+w32Al7Ao5Nxr+AtXOQLJ1UViYTx
-	 b45dXrlnZysOu6Er2ojr/H/0R1FlvPIpmvL7ZwqWD1DDoSwvkjv0Q3m8bCY1jX93mDuK2
-	 kCgs62zV3zQed2PzJWdC/jsOOmSzob9JHBcevoNKhhaqtXbtI2r7IevqwCSqYSgxYkiNS
-	 4AbHOcX+B6tqlPSj26P38WH1eooC+Ulaa406rR+PVD2cvzHDBvlDqd3iZkbE/87DoKoOa
-	 +9aBKd7Fs1HBGLUhVZq6PyjDy/bolrWnfXUzagdbaIlb/MDe5I+z4a0m3fUrP5/amew==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=dfSNTW0WZqFo67gN+Q3uk3iSBeQLohRoJ+3YNacZiCs=;
+	b=MzpfKSnE4MAL4KVajVjCDj4+BXm7PPsw0MeurU6oEMxKLSJKquar41s+/QofyIk0Ka8O
+	 v8RBAS08CQXycehurnfHdGz1cF31oqG7M5BYMNw7Imx0Z2xZcebxFKgbbUY2eUh7zjePC
+	 54hORyoDv7xIR4ttdexHxyopqRayv8JeItVP6R0K8ug/bs3No0ktNKenlPtIi4CULy2C4
+	 DPU3x0reg1+hM1d/yHuz1f4JzGZMVa0QFdqrGX9BCrZGSpkn0PPe5VJF3TqhyIJf5tYyr
+	 A7iY+2N6bKLu50DwvGW7d1El5zb+y3o3lQ+u4MDbAyko6gGw2+iExBN6dmTy7cWMdgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u8FaeuTH;
-	arc=none smtp.remote-ip=209.85.222.54
-Received: from mail-ua1-f54.google.com (mail-ua1-f54.google.com [209.85.222.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pkcb4qcb;
+	arc=none smtp.remote-ip=209.85.221.170
+Received: from mail-vk1-f170.google.com (mail-vk1-f170.google.com [209.85.221.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 683F5606A31A
-	for <imx@lists.linux.dev>; Sun, 20 Dec 2026 15:01:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 683F5606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42B20606A31A
+	for <imx@lists.linux.dev>; Sun, 20 Dec 2026 15:03:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42B20606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u8FaeuTH
-Received: by mail-ua1-f54.google.com with SMTP id a1e0cc1a2514c-9a3592a5541so110896241.2
-        for <imx@lists.linux.dev>; Sun, 20 Dec 2026 07:01:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pkcb4qcb
+Received: by mail-vk1-f170.google.com with SMTP id 71dfb90a1353d-5ee36376a0dso2110878e0c.0
+        for <imx@lists.linux.dev>; Sun, 20 Dec 2026 07:03:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797778895; x=1798383695; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=45c/RhsSNzZCHAlh+WuFyDnDImBJKPLgNJrz5MYyOjA=;
-        b=u8FaeuTHYg/h0CLxFsJFu33ZHd4cRWGLPVzPatNI7AD5oS18XUvDZGid0KOmLb6yhR
-         mFn8ggMapps0IGmXKV/2YnVpMdPxiNkkNiMVoOJvHRimzB6zV7NvfK1sKc+9s76WFW8V
-         dIfcbG0MgiZ4yUALHcD1go70kSvqjkoPyzfNiHAQ48DXjJpQ9KJnFsJUEEFL4j0Naal0
-         bN0nv/X/XJZfS/bt9+TFe0k4r8mPSPlKTpL/hT5Le70jzRiC6L/ZL8HFa+Btg6Xn54XS
-         y0A284hwC36XlVSr++S7SamoH1hSvu9X21UDe2QdtW0P3G+aPKuKsxsOwrGSGy0s4/UZ
-         2urQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797778895; x=1798383695;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797778989; x=1798383789; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=45c/RhsSNzZCHAlh+WuFyDnDImBJKPLgNJrz5MYyOjA=;
-        b=adtk/cTzkcseEZtkEaJZocC4tIERHAmcaRPsyvKuo90CR0HF4kXmTBgROHCOpqVIm8
-         ZL2OxI3SERxVdf713YecMaIaWlHQy0wcjyB00E8W+qhecs14+sWhmRJ8tq2gZJvUwdhE
-         Ncw9r1FugWqSeKbVBNgwysvFZBYvOqa4zyJDmiZzcdh11zk5b39TpB5qXSiM6Ed7c2bY
-         CrJLHUv6KJxF3G7F3vazSu1qjFee0mL7Dt6PJo/UarOuruiXzrytv/4xNCPnAOaOhLbc
-         TZo8LO+OiKn7mHFBr2w+150w3fFqHnTVE72Q8v5yIiNmNGMpL+8yjfRPWzFqYuwC5wCZ
-         pYVw==
-X-Forwarded-Encrypted: i=1; AL+hErEV8pgyWva5q8NHjYj3jxctMJ7Zy8I4KIttDb1Wc2h4ygLd+aWPOlRa5Rz8janJxVPxR6E=@lists.linux.dev
-X-Gm-Message-State: AB4q+uF35GRHAooD83M33cInHNKYvvA6NN7j6NJ8WJjb/hW6k1IKnBKc
-	Hv7IF2hpgAOJmh8tG8YdFCTH3GFLCSq4HGZBfraBmfItZRc2df9cZMNn
-X-Gm-Gg: AZFdTZc9EUOoUw1IYV4L0D7lzpKyk/OVrV7FgxakTDjTgLV8tCLh18sduK2FoWZCtoE
-	GOcTmjam1wfWuMMZMLkgPDa1Vvr+aavhUG+QpOv7SQuu1bauvSgyA3gMRJJXo9m/EqcAp0COBgc
-	sxwvRL95vfcXRDW5Kgf9LSY+Njs7LSYiR/VoBkzXST6QRPvRzv/hkXb/fkuGbH9EqIUq+HOogE5
-	Wnq/7JrQZHiTEBBv8pnI6g4MaGT7+Se0kBnk2ML9m+e9fVsJY+bG8g3lysP6nZmRbrQTcXxxvvU
-	ra023i+5sztUboBR+MRGWAJSPn85XIxUwlz+1sA1bMNuFyWCQwO6EzGJhABDFc7VjAASEuuYXVr
-	OIouMuSnEs6bVVKkPEo4UBnVS+WeRSoTfuaD2P/D2w59lL9ESGUta09/nXzugHp3i6yR0bqISJr
-	jS7erYmGo4KQIhFITUlgq+6o2lcslNAAT6lfPVx5XvpNCKKWZIhH6nEiJ2ENj3MYAHBcK8k306g
-	ddejMGiHY0ICRtXJFMAxmNyjWQEWsc7LGO0DCwA6pjC6teYy8L+KuhmgN+f1y9P9oKaOJp/nOjC
-	8n4OT7JReu4iO69HfLusUXJaSTFyIngybgI0l1CnevuYOODKtNJZnDnZtsUB4y7JeQVw4BFPdsH
-	WfSXgLccASmUTCQjppPryPLiiCJseWPpJqI4SOBaGDzgkhLcqMvpAi2jMZpxuNRhSM+DwYmIOQk
-	G5TaoKVpmQnPwCuF93Wtff5w==
-X-Received: by 2002:a05:6122:208b:b0:5f0:41a0:6063 with SMTP id 71dfb90a1353d-5f1d9f041cbmr1020451e0c.14.1797778895026;
-        Sun, 20 Dec 2026 07:01:35 -0800 (PST)
+        bh=dfSNTW0WZqFo67gN+Q3uk3iSBeQLohRoJ+3YNacZiCs=;
+        b=Pkcb4qcbIzt0XMT41Kb24o90DGXt/RkbGcU0VkUuLdS8LtaDrdWPA8Wl6YyL1cwgf7
+         Brqwjg/OOy1Qehx2t4YenoxCTEWaJvDUrTNu8WcD1PDlYaafmjXtgkjgkoqpYADtjY3O
+         CcYlk64Hcraz80Q7vGwoAzyTDY2yOHCAH5SaMh0NO/+VnB0baHTdPPWo1Oqbtd1dt2VY
+         0Y+qgEbVlCNH2lLTG6UYLoXxRTbm8vh2UhneZRsaJipq9brdR6so3RIENo9Rx3GOjKUv
+         jG6xsq8ptS+9kVRD8lxn6d5Jnet3ATczVuEV6pkdz1PguQ0xmJJ2PaZe4hQ+t/Yh6H48
+         my6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797778989; x=1798383789;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dfSNTW0WZqFo67gN+Q3uk3iSBeQLohRoJ+3YNacZiCs=;
+        b=ZdSk6UbN8PqKaBVowFMm6zJfJZBBfuLDCPm7acqgOU3sn/uf1bq7ZekeR0+9jWuw5e
+         QlzFMghmFrqJswewVThbYrkB8vueGEtgIfYqp6m8ZXhImKsb8/cg9oCzZVJgMKyuOgLw
+         E6fqtRnZkKOuRGt366i4jPgrqmxCbKtQfozyvP1eLoqIDRQAhyY22CmcmjpscANfP+Aa
+         qdDyh3yc2sMUGpmliTMuYI7sCxx8xlNi+Df04V1UORXi2BBlYGbfhZ5J3Vn1XDRGRzcZ
+         BwoZ4UpTBSi3Mox8A8ys17ns5D0D+MZMtV9yW+yEGX6CMgZFE9MqoHBp56J7zz+BUA3X
+         X0jA==
+X-Forwarded-Encrypted: i=1; AL+hErHjMHkpYD0VM2CdQZI9cTDQL9TzJ3EIzl9xm+1rKv8IfkkYZXGZ2Z0r3mnwVKHpjK7BwSo=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHmpfSDi7hUVynknMl/Ak17P/8QN78m8XC6vZujMgjk4DxDGvcp
+	/Vs6UTqcIbrEzmPk5CUXVxp+WncabdVrFaYXPfjXOcgBVxWGOkLVf4Wl
+X-Gm-Gg: AZFdTZdjfoDL1zh26IjPD8zZhm19IyyLigIJAUIA2v+6hBH1qTl0s8Wrb678J6dkKSr
+	OB+s3o2b+egN8Th53/jSHWvq0rhLOxxLC3mHlqT0LThgOw8AUgl8+T5M7dH5fYrKhj9fKKqXzAK
+	3Ps6GYD13AVte/fXl+y6Vi0VzfZAmNMy0vVESQUnd+h/s2k/GQhjV5mVr6f6ESa8AzBoHNP3mQo
+	+R8vemowJ3cRyXI0wCd/lk4OmUQNVKb6S9bOX9aVUjuBNY9m1gQmrPYY4aFqmCo8qhkKR2ZDpNH
+	/K3haw/1sK/cwcrXKVBc5PJCjZ1LKAO/CZEPkNmsjxHlq1fmuJNzWa3GiKooV/idYVTmi7v++7e
+	AibNrHUW/Q1E723MPrsVByxjkbZFVrdFAVxwfWhvJHpQA5pcItT0Pr3IIzxhaNpdFe0qj2nJhrn
+	xXOVZBl4wLOUn0N1B3NkJYwm68jvRiyPAwxfOMFwAUdMWfOyGw6Ese7DH9qD6HUhvKAPHs7aCKc
+	0CMSM+WJAAnzdeTL4FtY/WVnr6SQJQAT9rYCo7avOGY95VsrgOAN/gvdDx3UJDZAWngaRg5Riou
+	ItYAy6P+k2HdZDnI9s1xJ5uWArBGsooo7We3JTpAtiBG6f4vHhufAvADPE/bRcmBku6Zvus535g
+	S+EceUHz+o3ky3GN5uVY4NYElSGS8bvI8wUr3OOeGOgte+2C6CegzRMlVNjJJHAZIUW1ugqv7w1
+	zgoJFc5TSqK5Dy/KxLizAohYxT9VsbV+lFBb470LWNJIw=
+X-Received: by 2002:a05:6122:f1b:b0:5f0:3964:5bf6 with SMTP id 71dfb90a1353d-5f1d8975a75mr1403212e0c.14.1797778988998;
+        Sun, 20 Dec 2026 07:03:08 -0800 (PST)
 Received: from instance-20261220-120427.us-east1-b.c.kerneles-bugger-518311.internal (31.152.196.104.bc.googleusercontent.com. [104.196.152.31])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a36b2a17c2sm455766241.1.2026.12.20.07.01.34
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a36b2a17c2sm455766241.1.2026.12.20.07.03.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 07:01:34 -0800 (PST)
+        Sun, 20 Dec 2026 07:03:08 -0800 (PST)
 From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
 To: Frank.Li@nxp.com,
 	s.hauer@pengutronix.de
@@ -89,10 +90,12 @@ Cc: linux@armlinux.org.uk,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-Subject: [PATCH v2 0/6] ARM: imx: check ioremap/of_iomap return values before dereference
-Date: Sun, 20 Dec 2026 15:01:04 +0000
-Message-ID: <20261220150110.17055-1-davemadmaxxx@gmail.com>
+Subject: [PATCH v2 2/6] ARM: imx: pm-imx5: bail out and clean up if ioremap() fails
+Date: Sun, 20 Dec 2026 15:01:06 +0000
+Message-ID: <20261220150110.17055-3-davemadmaxxx@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261220150110.17055-1-davemadmaxxx@gmail.com>
+References: <20261220150110.17055-1-davemadmaxxx@gmail.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -104,33 +107,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series fixes missing error handling after ioremap(), of_iomap(),
-and __arm_ioremap_exec() calls across arch/arm/mach-imx/ where a NULL
-mapping either falls through WARN_ON() or is dereferenced directly.
+In imx5_pm_common_init(), if any of the ioremap() calls for ccm_base,
+cortex_base, or gpc_base fails, WARN_ON() only logs a warning and
+execution continues into mx5_cpu_lp_set(), which immediately dereferences
+all three pointers via imx_readl(). In addition, arm_pm_idle was already
+assigned and gpc_dvfs_clk was left enabled.
 
-Changes in v2:
-- Add Fixes: trailers to all six patches (per Sashiko AI review).
-- Patch 5/6 (src.c): return -ENODEV in imx_src_probe() when src_base
-  is NULL so the reset controller is not registered unmapped.
-- Patch 6/6 (tzic.c): return -ENODEV in tzic_enable_wake() when
-  tzic_base is NULL so idle entry does not dereference NULL if
-  tzic_init_dt() failed.
+Return -ENOMEM if any mapping fails after unmapping any successful
+mappings and disabling/putting gpc_dvfs_clk, and defer assigning
+arm_pm_idle until after the mappings succeed. Also call clk_put() if
+clk_prepare_enable() fails.
 
-David Maximiliano Hermitte (6):
-  ARM: imx: pm-imx6: check __arm_ioremap_exec() return value
-  ARM: imx: pm-imx5: bail out and clean up if ioremap() fails
-  ARM: imx: anatop: bail out if of_iomap() fails
-  ARM: imx: cpu-imx5: return early if of_iomap() fails
-  ARM: imx: src: bail out if of_iomap() fails in imx_src_init()
-  ARM: imx: tzic: return -ENOMEM if of_iomap() fails
+Fixes: 36b66c3fc20a ("ARM: imx5: use dynamic mapping for Cortex and GPC block")
+Fixes: 565fa91f2365 ("ARM: imx: clean and consolidate imx5 suspend and idle code")
+Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+---
+v2:
+- Add Fixes: tags.
 
- arch/arm/mach-imx/anatop.c   | 22 +++++++++++++---------
- arch/arm/mach-imx/cpu-imx5.c |  3 ++-
- arch/arm/mach-imx/pm-imx5.c  | 20 ++++++++++++++++----
- arch/arm/mach-imx/pm-imx6.c  |  6 ++++++
- arch/arm/mach-imx/src.c      |  6 +++++-
- arch/arm/mach-imx/tzic.c     |  6 +++++-
- 6 files changed, 47 insertions(+), 16 deletions(-)
+ arch/arm/mach-imx/pm-imx5.c | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
+diff --git a/arch/arm/mach-imx/pm-imx5.c b/arch/arm/mach-imx/pm-imx5.c
+index 6f0de45b7..8f4dd82b9 100644
+--- a/arch/arm/mach-imx/pm-imx5.c
++++ b/arch/arm/mach-imx/pm-imx5.c
+@@ -381,15 +381,27 @@ static int __init imx5_pm_common_init(const struct imx5_pm_data *data)
+ 		return PTR_ERR(gpc_dvfs_clk);
+ 
+ 	ret = clk_prepare_enable(gpc_dvfs_clk);
+-	if (ret)
++	if (ret) {
++		clk_put(gpc_dvfs_clk);
+ 		return ret;
+-
+-	arm_pm_idle = imx5_pm_idle;
++	}
+ 
+ 	ccm_base = ioremap(data->ccm_addr, SZ_16K);
+ 	cortex_base = ioremap(data->cortex_addr, SZ_16K);
+ 	gpc_base = ioremap(data->gpc_addr, SZ_16K);
+-	WARN_ON(!ccm_base || !cortex_base || !gpc_base);
++	if (WARN_ON(!ccm_base || !cortex_base || !gpc_base)) {
++		iounmap(gpc_base);
++		iounmap(cortex_base);
++		iounmap(ccm_base);
++		gpc_base = NULL;
++		cortex_base = NULL;
++		ccm_base = NULL;
++		clk_disable_unprepare(gpc_dvfs_clk);
++		clk_put(gpc_dvfs_clk);
++		return -ENOMEM;
++	}
++
++	arm_pm_idle = imx5_pm_idle;
+ 
+ 	/* Set the registers to the default cpu idle state. */
+ 	mx5_cpu_lp_set(IMX5_DEFAULT_CPU_IDLE_STATE);
 -- 
 2.43.0
