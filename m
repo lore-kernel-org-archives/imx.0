@@ -1,101 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797777604;
-	b=dZ5HYovXsQ72LnIv+yjHPWosYDnfsoVYIUfBj5Ad2bL1ORbEr12lwP9HBkPMGNL7R5UE
-	 xhAH4ltEIS5acFP5T6rUkS+JIIXJe8x2JhDl+gk4x7KsilYpaqv/EltAAw4F5S9kJ4SbV
-	 8//nW0M2aaahBn9zvYp3n3Uoli3GvKohHQJ8ZWzIUrFzdsVyvMvYJtkmmJ768YHCkJbII
-	 fRydCf5T+W7fJDC834VvbmufSzTIH56rp3x4WrB6D6Km+iq9SJK2C1q9FAvFBqfcKcVvP
-	 gTKbYrQm6NASdgWigcUzM+U+g21gliMOcQD3dIxJ6SbxLBtTZJPAF7w09F1mLW7sLgg==
+	t=1797777927;
+	b=FKZm1NkwvKJUAH79u+5K38wPyGT1fbbPlZGUyEXTb9aHM1qYYWhl1q8rXNHYVR1COksM
+	 jEIaod4X2SDTekeO5iOPK13KesHvVgOv9lbxl+2/lGhWgukxqFrKZ1jPoCEsmvJ5gv7TG
+	 u7ae/b8RU0OKG61sY114RsqSNqdro2hqjhrjYgFfmboFi9iV36SL0aBqZqgwZOHBE4iPp
+	 xJhz7BSPQQiBlGUx+pkLXVCwqbbw3eq0pDOEkIOGG6b25xP5FG2bAiEUTYLFFBYKXyhpt
+	 4/oFhlSqwXhidH5ZtEH8ixZNCJHQNrodABm3ccH2uiE+c0Jaz9MZekquWYTmALMs1gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797777604;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=dwxFcKlXysn8qmVFi8ZKMeIn0r8adpdctuAeO8aKdjM=;
-	b=t5yrmG2CNKN48wSpY+V9lSNciWIu41/OceBA6pGhH0SaHtbZ8cVQR+mru04MXJziB3S3
-	 E8oL5guS838c+cdC5bPUy+NylBMp6I2r9Vrf/4pK7ob2izrB9G85p4m8uc75QTQ0sgTns
-	 R58FsoeR6EJaVBxM302QuTvBExoj2e4TBR6QjI2+3Ak3caf3aaD/jhVNMzG+fxxohBFa+
-	 zmqt08mbu4v3QbRDh9ZbJC6nQ0GMmGQosTVbRF8GCpZj41M0WsqrgC9ylGPcoRxnYJiL0
-	 EkJ1LK/sF1COve/pIBzwhCKXtkp/fQ1lAyCF+G0d/HkOtgUuuRJQUReO1p5QZwTGDXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797777927;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Pk5yO0NAFkHlGLf+DSZ4n8pgWq2rtuSZHlIoAeqIcSg=;
+	b=yyrCm2IXbpGZtp8I35tnM1zI9+UU2AMvdE2qEiuvyWEF9RnR+NwZaF+ZB0cgIUJeVTvv
+	 urCytiQ3jc0eAP2c4ogWW5z+FhE7yUMgxXcRmIDbPi0MtJPx7aLPqp0aFbjQBgdqQTvmN
+	 n04T9LC4W48bhj0W7cU+b2XDaFQpHEWXwFsjQ09Y3KDY+PP0jjxIH4ir9JS4psOVHydTs
+	 gKydPrgaXo0xlP6B6oz1C0PrAtivo/EWYEZ64FsltWq7O/G8NKPXOSscVE8kZTKDUvode
+	 8r0lSOz1+J8DdTRJOFNw1Rt1Ur1B8l54bGRhEHOxPr1/N7KIHFwgtlSqMziZbmVlk2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eHDFriFz;
-	arc=none smtp.remote-ip=209.85.221.180
-Received: from mail-vk1-f180.google.com (mail-vk1-f180.google.com [209.85.221.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ToJFb4ez;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 981F7606A33C
-	for <imx@lists.linux.dev>; Sun, 20 Dec 2026 14:40:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 981F7606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E831A606A31A
+	for <imx@lists.linux.dev>; Sun, 20 Dec 2026 14:45:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eHDFriFz
-Received: by mail-vk1-f180.google.com with SMTP id 71dfb90a1353d-5f0339ec561so1202319e0c.3
-        for <imx@lists.linux.dev>; Sun, 20 Dec 2026 06:40:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797777603; x=1798382403; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dwxFcKlXysn8qmVFi8ZKMeIn0r8adpdctuAeO8aKdjM=;
-        b=eHDFriFz8ERi/8yfGfXvFh+c6pceHRpnqfO15OGO4T2XH6EexnJdhvVoaMn1vRDETy
-         O1TNJWjRQkIXPNJUbiW/r/e2jC/p9nIS+/eC1cBN0fP2iDxm+WlMLgaeZ1Knk3nLhLAx
-         r4vuWO88kt+ylANDpC0PvS0aA88jyEVHy6dxSZyvSL39bjCpBomRKH2ttwWRIBLeHcaf
-         k6THpLgXNYmUaDJuqahiGsjwMjaNKQnYPlUlHoL/ljg1232PIKNMj8pEqyPDsY58f1Y5
-         dNmwGbjXg5ivm/pfK7oBdYp7HuZ0U0yVPwp8a+qeOl+goq+X+4+evFCLLFQ97/Qo9pTK
-         kbbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797777603; x=1798382403;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dwxFcKlXysn8qmVFi8ZKMeIn0r8adpdctuAeO8aKdjM=;
-        b=havGDSyC1uoC7ODco4Qedf7l6hGSjeH0Jbv0473m5nGvskd/1KlLV3UwVSWHHONCVy
-         c/dKY2kwKBXFKjNv/2mbhipqn6mUxAxwLWsLEmBPD7L2IYCPJxUOn0/seuMQW93zRDxK
-         mzncU2AAg9rBB09p5yqY5LiLdFk24jClBbEYwTCnIlrH0zCUuizDRi8aG7GdmqyVJfRr
-         EenNgbWmvE7I/DI+qWR23Sib3w4E236KkR9X6MjXAHnEmJcc4Zf/8UdD7WOiM1mxtC96
-         3+RYY4tzdY2SFhU2XRBbU0F7fNvFDHY74BoWpq4nxNHorstMGUMNBFjdVlbautPnS3zT
-         urtQ==
-X-Forwarded-Encrypted: i=1; AL+hErEpEMW511bvnzUemcsNYZ1SZBWjxmCyJAhacXhIV31b5Rwn2Xfi68b3aU1/VC7qtj7T2YQ=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEspY8x2YKIT3CxmdNjsoIg2vaDAohpLY0m6xeAC9ScBfC26BDm
-	4PIRuch2aOt4rZk+N6pYODCtYpOZ3E9cNqrk+azV6c6EhM4M80hTb4rc
-X-Gm-Gg: AZFdTZeFxDvsKawqi4AYIeWzBfVryQQxdfuWeoE8MkGodEKz3/Gcpj0IRoWzrdbRlI6
-	pJ/lb8FzsUNbEwB/KtcXVYmE6zXGXz1gsmkOcNl2P/yqVS+WdrjAoFMZgmy9AHZfRX1i5EspIjc
-	HetRUU5rz5PiBzNQzv6wsQadGvR7tMkU8o2Gsyahhfl+C9x+tBqrNUk9qkfOqvWN8hBBr99jXIU
-	5Xw/6yXuudPh7FkU+gr2SyJJCXW7SjZjdOixL2DNsOEym/ffENfJjbV8KBtT3b9Ihm7oYhRfgHm
-	ufThxan992lGLAltp76aqOlVGR83mOO/0eR/Cuvy2EtcW5cDJQJhig638+FV+6qj9Le+e6yXciR
-	BiDSpkabjM5mMu8MbLuQcQRpGh3PwdYpkoPJXEVnmpLLle1eb5MJDg8xSRlB+blzV+aaBrm7j+W
-	ZzwxqkZ/GJ1RjRAN1inNBI7psodOXcMsV5hSsljXIyH78cpVIr9kq71DXeVs65RyKxGgOes3AO/
-	FAdFJItOgi+dyolAFYnTUkyKk9BvKfDIMJEbD3tW44KoI6EqoG6vkcSXKxjoKpHa7kgQChNaSPw
-	xNboNdPc9DSaTOzCtlytafYVbbSbLTux7hRl0sLR/ji2HI5M9FvtEAGB1cBZy/0Kv7OLBV46q50
-	efCW4aOSU9pv2WiNNK0/Jcg0fpvL6ucIS4GAgVrxzVQ3p7W8nXdcwSdcc+eEDq3W7ZjUo39LC9B
-	7UNDbheazsHbQ36dnRLbuFLA==
-X-Received: by 2002:a05:6122:1d9f:b0:5f1:cff0:7f94 with SMTP id 71dfb90a1353d-5f1d8943d04mr1126601e0c.10.1797777603496;
-        Sun, 20 Dec 2026 06:40:03 -0800 (PST)
-Received: from instance-20261220-120427.us-east1-b.c.kerneles-bugger-518311.internal (31.152.196.104.bc.googleusercontent.com. [104.196.152.31])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d8f50f86sm1095160e0c.1.2026.12.20.06.40.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 06:40:03 -0800 (PST)
-From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-To: Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>
-Cc: Russell King <linux@armlinux.org.uk>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-Subject: [PATCH 6/6] ARM: imx: tzic: return -ENOMEM if of_iomap() fails
-Date: Sun, 20 Dec 2026 14:39:26 +0000
-Message-ID: <20261220143926.15706-7-davemadmaxxx@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261220143926.15706-1-davemadmaxxx@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ToJFb4ez
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AC621F000D9;
+	Sun, 20 Dec 2026 14:45:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797777926;
+	bh=Pk5yO0NAFkHlGLf+DSZ4n8pgWq2rtuSZHlIoAeqIcSg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ToJFb4ezDfT5q8FMHZwNYDKGuKkeRm4vjOou41vgWRX2iAt5Cz5J7OSnGB2Wx1Gvj
+	 9lasUzOfh/9/dLykJpHziSWhCUdBiq90UnPaZ5EzfRoTiZrXssgVQ/GpRI13jHlWAT
+	 MLXLzdxOjEle00tl9fsDQ2EsNnvsEMiKOGTifcsRzOi1ADKDcObXMyicOi+UXCMVh1
+	 Y8RCcJ222SonpOhcafF9ubPFr6s4D90fMfEuiJdYuFy+oCRgpmki1Lm3UNnDN/1DyO
+	 xdD0MtIZti5V466M7fe/GnU2iRShk2pWFkdDr3bWFUSOd0VCAGPSY9rZhpxNrsiU8b
+	 +i2FmbVOOS0sg==
+Message-ID: <sashiko-outbox-280446@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/6] ARM: imx: anatop: bail out if of_iomap() fails
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "David Maximiliano Hermitte" <davemadmaxxx@gmail.com>
+Cc: imx@lists.linux.dev, Frank.Li@kernel.org
+In-Reply-To: <20261220143926.15706-4-davemadmaxxx@gmail.com>
 References: <20261220143926.15706-1-davemadmaxxx@gmail.com>
+ <20261220143926.15706-4-davemadmaxxx@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -105,34 +60,38 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sun, 20 Dec 2026 14:45:26 +0000
 
-In tzic_init_dt(), if of_iomap() fails and returns NULL,
-WARN_ON(!tzic_base) only logs a warning and execution continues directly
-into imx_readl(tzic_base + TZIC_INTCNTL), causing a NULL pointer
-dereference.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ARM: imx: missing Fixes trailers for
+  imx_init_revision_from_anatop() fix
+--
 
-Return -ENOMEM if of_iomap() fails.
+commit d1483669ff8fded6d32b781c2f5477cafec21ab5
+Author: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
 
-Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
----
- arch/arm/mach-imx/tzic.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> ARM: imx: anatop: bail out if of_iomap() fails
+>
+> In imx_init_revision_from_anatop(), if either of_iomap() call for
+> anatop_base or src_base fails and returns NULL, WARN_ON() only logs a
+> warning and execution continues directly into readl_relaxed(), causing
+> a NULL pointer dereference.
+>
+> Release the device node reference and return early if anatop_base fails
+> to map, and skip reading SRC_SBMR2 if src_base fails to map.
+>
+> Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
 
-diff --git a/arch/arm/mach-imx/tzic.c b/arch/arm/mach-imx/tzic.c
-index 50a5668e6..36516c3dc 100644
---- a/arch/arm/mach-imx/tzic.c
-+++ b/arch/arm/mach-imx/tzic.c
-@@ -152,7 +152,8 @@ static int __init tzic_init_dt(struct device_node *np, struct device_node *p)
- 	int i;
- 
- 	tzic_base = of_iomap(np, 0);
--	WARN_ON(!tzic_base);
-+	if (WARN_ON(!tzic_base))
-+		return -ENOMEM;
- 
- 	/* put the TZIC into the reset value with
- 	 * all interrupts disabled
--- 
-2.43.0
+[Severity: Low]
+This fixes two NULL pointer dereferences in imx_init_revision_from_anatop().
+Should this include Fixes tags for the commits that introduced the unchecked
+of_iomap() calls?
 
+  Fixes: 7006ba24c263 ("ARM: imx: do not use regmap_read for ANADIG_DIGPROG=
+")
+  Fixes: c90dec00cc84 ("ARM: imx: add i.mx6ulz msl support")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220143926.1570=
+6-1-davemadmaxxx@gmail.com?part=3D3
