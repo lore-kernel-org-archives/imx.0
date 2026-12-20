@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797778014;
-	b=KaM6Fq+jAxw9i1g67Z7qA4jptZJYv/Nz7FcSnxFLAQEp5a41P+Yq0TCBbmz01L42Ffuw
-	 7G0/eEzHB2V5vRhg57OQLlg44H+RTpO8G8sKOx1tn6tNtzc1uf25yl5cbLs0RrlVjMInf
-	 mssnywf/QOgwgsqCV5diI60UsDiL+iTUUgLinhfto/IaKw0kiHPqrNvK1mkVJdfjtwdSR
-	 CodsSXtcXqgpzj4vWFxwQttCSvDSx6jQPsLEeYI6cgl2E/Oyafh5mUCYtU4zgqTGwMUds
-	 rbGuA1215COgeuN73jx4yecTvTheE6xhGCoadQRsUDy+avrRZhxAXJNUaGXVFf1XQBA==
+	t=1797778076;
+	b=4v+iU7B9ySmFFDm8gJxij7Nkb0hohVwCbBLoyg5wPZjfdCILyHbMhyOaAn8btG1ouxuJ
+	 0kYbQ8ueu2YgW7zQg7lKYbO/TJ6M85CgUE1vobdx83SRVYAtTiMPLyYZRrbtKnmPKmCh0
+	 mxlaTzMeGR1VDUOAwcm8J5Sh1iGGW/A2LPsfFEC54SoYVhWcZm0+oueJsqg3pbKWPDSf7
+	 De5YTC4EghfqjWaVxuGtquzd/BIhjSXuditQm0Yo999kpGr3PRh1iWOZxJK6ZzOv25e0u
+	 dW6+QYot8BO1qJK0OXwOxfV2W90DZJLFXa3u2Sdgd7wP+c16CBbQhZFZz0kSCKSa6Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797778014;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797778076;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=zqEfLCWUT3bv/JjZXuSZ5681EREoev37+IACl9Gsars=;
-	b=Tt/2stuXDWTefJ70rnDsOVMOdHh0BIN3ayucmXtadWWBUbOASkwrgGpEGTHPGj2nH0ms
-	 B8hV144tPF+ZvVzN979ul0FRDZ8Smz1Bm3Gy7y3WAdkdpisJDyDYWyjgS2JGbreIBpZZB
-	 KK79v3wx1XS88RKk4wEEReeWw99zFVz7o9le9WlVkkDt68dm6NBqWAMj2gPZYidwa+G5i
-	 BN5fPxG35O7p/cLsUB+BJPxgedHL3Tr8BH//nd9yxZHT79ZJF07LtmJn0IfFuB/y3fz7C
-	 8I9Vkf2/QMD4t7p6hNweKD3vQmSy30l5Ui6t/65yZY3knyefbcMDJ7CSkQfkreemXJg==
+	bh=F+N+C5l/+Fi4NcBzZFW+c5eqWijgTBu081HYocOxhSs=;
+	b=Ay4DWRrRvX00fSZFE+tsvNgULtASJ+PBMi/Xlj3vyWmPmwCPy7lCZmaD4bFNCU40WkIl
+	 lvdSjDBRKt9nGnbWhlQOmUXzwHwvzsQT06LfU7x7sXg9kY8Qw4BYjlkTOvOIRcAa4CM92
+	 9cHarNFQvn7WxoH1eL2z89/7HkH+pLsCQM9nM5EQqQ64QU41sU2KhPlwWXEd6lE/bFg2b
+	 sq9OXUzJK/YB0h0PfoyQxJqDPhAHHUbokJD66cgeByTV5LXbVrMgtQg+KrYSbLrF/UlFW
+	 iC77LLJIeDlPhGt4utBtwd+6yv8C/Zp21ccC17BSCCWX5SNuJoyguHSlqGCU+J2SWdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7plIH0P;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+UKoW2+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A4F9606A31A
-	for <imx@lists.linux.dev>; Sun, 20 Dec 2026 14:46:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9A37606A31A
+	for <imx@lists.linux.dev>; Sun, 20 Dec 2026 14:47:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7plIH0P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE1CB1F000D9;
-	Sun, 20 Dec 2026 14:46:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+UKoW2+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 509701F000D9;
+	Sun, 20 Dec 2026 14:47:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797778014;
-	bh=zqEfLCWUT3bv/JjZXuSZ5681EREoev37+IACl9Gsars=;
+	s=k20260515; t=1797778075;
+	bh=F+N+C5l/+Fi4NcBzZFW+c5eqWijgTBu081HYocOxhSs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=I7plIH0PSxlqa48qS5Lis5ErTgpU7zpIKBonZBjIk6Jo7wnNjs6DKSgbJyQEOyuMW
-	 0LxG0YdmUOi0uLZ8py9UC0evew/oTZIySigbmi3BRsvQWEi9rtlDt7jS5UxybQT2fV
-	 U67AsFUnEd0vShUT47/zhOjP2aS1GtST/y/lLxF4Ufy4GUi7088ATUV1cJUGpKfVE8
-	 zKzyp7HA97GiZlKlHPRFI8P3sCey+UiJhHvosuGklIvSq4it4nf6fPqZg8fRYWMxmI
-	 lGgyErqXFlBiOgN9UkEDs6M+9H/imh2sgIzCUpKXRTICmJT+UykjE8hfd6xfU6rYIV
-	 nl92MDeiPrkmg==
-Message-ID: <sashiko-outbox-280448@kernel.org>
+	b=Y+UKoW2+w8hBt6h8JWN5ZkeYAJQsiMINHEBYdAfrfqs7LKZIA+lwGX2O6y8qXim+d
+	 c/u+cYOGkiDJs5y5UlayX5SMP6XQ5tl3EZPZ9N+lVnb4NQjrxerCVStR3KHGRCVrOz
+	 bGYpzAsVOq7qwOBx82D7HxpTDJiJ6FKtuilyCIMN3Pc8nUU0f+nOaPgnO7scaLJaYC
+	 7dFmYWHSZrzWRNdQtF9kdPjK/fJ17HAwo6nnn7Xyltis5tKJr+J8UglWIcesLd8ilC
+	 GTVuXAxayLc/uMow8k2W3ffZ+PHVInK/MmRypIvxX3i3ZLbOhkoZNmwmP0flc5Lf+9
+	 o6sWhGZaNgNcg==
+Message-ID: <sashiko-outbox-280449@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/6] ARM: imx: pm-imx6: check __arm_ioremap_exec()
- return value
+Subject: Re: [PATCH 4/6] ARM: imx: cpu-imx5: return early if of_iomap()
+ fails
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "David Maximiliano Hermitte" <davemadmaxxx@gmail.com>
 Cc: imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261220143926.15706-2-davemadmaxxx@gmail.com>
+In-Reply-To: <20261220143926.15706-5-davemadmaxxx@gmail.com>
 References: <20261220143926.15706-1-davemadmaxxx@gmail.com>
- <20261220143926.15706-2-davemadmaxxx@gmail.com>
+ <20261220143926.15706-5-davemadmaxxx@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
@@ -61,34 +61,34 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 14:46:53 +0000
+Date: Sun, 20 Dec 2026 14:47:54 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] ARM: imx: missing Fixes trailer for imx6q_suspend_init() bug fix
+- [Low] ARM: imx: missing Fixes trailer for imx5_read_srev_reg() NULL
+  dereference fix
 --
 
-commit fb6fee05567e2d14197da076ab9a2e648e302b5e
+commit d8e8adc999d9a4ebcb4b7b8d74228d99932d0a18
 Author: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
 
-> ARM: imx: pm-imx6: check __arm_ioremap_exec() return value
+> ARM: imx: cpu-imx5: return early if of_iomap() fails
 >
-> In imx6q_suspend_init(), __arm_ioremap_exec() can fail and return NULL,
-> but its return value is not checked before memset(suspend_ocram_base, ...)
-> is called, leading to a NULL pointer dereference.
+> In imx5_read_srev_reg(), if of_iomap() fails and returns NULL,
+> WARN_ON(!iim_base) only logs a warning and execution continues into
+> readl(iim_base + IIM_SREV), causing a NULL pointer dereference.
 >
-> Check for a NULL return value, free the allocated OCRAM pool buffer,
-> set ret to -ENOMEM, and jump to put_device to release the device and
-> device-tree node references.
+> Return ~0U when of_iomap() fails so callers fall through to
+> IMX_CHIP_REVISION_UNKNOWN without dereferencing a NULL pointer.
 >
 > Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
 
 [Severity: Low]
-This fixes an unchecked __arm_ioremap_exec() call in
-imx6q_suspend_init().  Should this include:
+This fixes a NULL pointer dereference in imx5_read_srev_reg() introduced
+when dynamic mapping was added.  Should this include:
 
-  Fixes: df595746fa69 ("ARM: imx: add suspend in ocram support for i.mx6q")
+  Fixes: ee18a7154ee0 ("ARM: imx5: retrieve iim base from device tree")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220143926.1570=
-6-1-davemadmaxxx@gmail.com?part=3D1
+6-1-davemadmaxxx@gmail.com?part=3D4
