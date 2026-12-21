@@ -1,57 +1,93 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797871532;
-	b=bdV3lWEOy7vCbzU+mlCHw0wM05B4oYQux8n4PR5R3nW3c4EjMneZ6OqQ4TNQ2QXKRZHU
-	 N7BErJULTGeRxXlOXPxi2rmOGpz6DEBe2oVAscd6I3woRLAn4pwiD2GtoMtwW6i4q2cK4
-	 l5jg/wc8m4N0ddZHMRhfFL/sQ/+RQXoDTbj0rPIcTe+yTrlm6yx1kWQOisRVdCs3kh04j
-	 aaQ2AyMnsO/hHJ71Xp81jOGrB4K8RTCvVQFG2lgCM8ErtblpgQUpC32nyZRAjbL5ulpg9
-	 tJgWpZUxrQfTxF5yqXV9DqKmIv/wJ3n805RKoRMNNbGpKv6fViZOipLe2mhaIu/qglQ==
+	t=1797871632;
+	b=Dit4+IN9K4wsHi+7Zt4JE5x0zrRdFkADkzzVA13y5QdcLt6AhdVRHbAMPaOlslNbePQ8
+	 /53UFhwFBaRCmXX00i/Z1h2U08dg9/XDOO1H5/2bkRYsjnFmAJutb5Afgr0ZVUxhgappi
+	 lyHESmvcR3TZu6n0wX6j27+1TAqIS5niKnHlHQXSowjbTVaHXy4KqEViWeox1ONYh+u0n
+	 xIc5SJ5dvwkZcofungOmJmTvzwNLFHXkQTbYSzAg7bOHCbfARWPIgAbwYprufr1dtiXL5
+	 AmXSLQvBugGlQbSWLQpqXJAMiquZsgz0GuR4xXu+Dz+V53po+omYM3d8HKLUuUbuHzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797871532;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Y+q1VSUx3xBZnQbwk+KYuxK4HQVc6zvyhHagC/M3u0I=;
-	b=M2IjdpradEbS17OVrCpaz6DZ0QMguiZseWMdE+mVRSKWmDo/m3EXtSsN+VYyfIM8V4kj
-	 q+nFwVnxi8K2cye1HARgxkYqyVmeXW9b08fF7rHLwcvqeJXmYhHa09IndtRXIiYqqivmf
-	 cfG8QXFU5RkljhZkHobqO9XHXnZsCTkRP+qdkgDNUlvEYw468S/7DhiZ8cthrI+yVKROo
-	 jQ0RvZsAtZQo1sKxbhNfiEDnRhOpkg/3JaDZYpYpNfgCFb4NW60fqnt1IMzImFjUD12+1
-	 dyaIwPz/DaqOg4pS39c2TiA5jWbk1ZMx1XASoKXywEbTMQpv83vKEFhm5+3jD9vYpNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797871632;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=qNX2OCz9jDNxmuynrmTB/gvP2BoFVZQmFniNVBRE0SI=;
+	b=QjuvSUL+LIFXMZriVNkfniG4AT8ewJ6HQhy/QeJjYuLAI+K2lyEVF7mGpwN5zgwSiXvk
+	 /Vh3TehZuDqk+OE+JJ6EtLMF7u3BnsA32xqpafFenYKG0SVuuJvQNe8B42SCaNVS1eIs6
+	 g6YRvtVvWJS9CHhv6f4riWv4/YUMv+rWk6ScBdCvWL3vKwWYdJNNbkmpJmXf6nUEZATHF
+	 EA8R2FJztPtnwaMld5Nc4DuBVbJ0PgqvERStVd4/VrRbdaWaA9k8WGQSDOwL4WMvmbuuP
+	 cMwxZuJV307glUQK9KYI6obC9ok+wklcfzmLHvcMherwvU9CcgJdL9lwKtO1WYTM4iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GqUK8LaC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aL0pfCYK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0A2A606A31A
-	for <imx@lists.linux.dev>; Mon, 21 Dec 2026 16:45:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8292F606A31A;
+	Mon, 21 Dec 2026 16:47:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GqUK8LaC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AA2F1F000DA;
-	Mon, 21 Dec 2026 16:45:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aL0pfCYK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09C681F000D9;
+	Mon, 21 Dec 2026 16:47:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797871531;
-	bh=Y+q1VSUx3xBZnQbwk+KYuxK4HQVc6zvyhHagC/M3u0I=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GqUK8LaCNMvSl0deppLnHqeYTwgbAwgQ+2pJpUDdxP5xu8LZK0+jdaUBHTfL6FYYq
-	 1MmTkTxzZG2DNgyemoxjb6tctod2GL+WefKkRYQll7JXHz9QYXU/iuh1G21cJK1deK
-	 KKQxWAmg2dw9PND5CpkyC1niIKq5oCEcbyaYJiyuD1Y37f00Le+KOZdXsCGVLlKDRv
-	 27UeQhjnxA9AEQgH1MBiCvO50FhFNN6YLM7P+qKkQbM4Jak7cv1QLmaRddsIzOgnGd
-	 ZJLeoWfzpgLzCfFZiI5ZMwag9kxgp6g37nyhMWXLmt2C6i5MQkAd6uPw1HOeJeqWtT
-	 7V48DgsoB8fsA==
-Message-ID: <sashiko-outbox-281946@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/1] drm: bridge: samsung-dsim: Add platform-specific
- data for the imx7d soc
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jan Kuliga" <jan.kuliga@camlingroup.com>, dri-devel@lists.freedesktop.org, imx@lists.linux.dev
-Cc: Frank.Li@kernel.org
-In-Reply-To: <20261221162728.916533-2-jan.kuliga@camlingroup.com>
-References: <20261221162728.916533-1-jan.kuliga@camlingroup.com>
- <20261221162728.916533-2-jan.kuliga@camlingroup.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797871632;
+	bh=qNX2OCz9jDNxmuynrmTB/gvP2BoFVZQmFniNVBRE0SI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=aL0pfCYKyLj328Tc6TZgLXgC0uIq36FOA/lSRPNNaP4nGoH0HKHGQafsym+ybOSaY
+	 ZzRu1npjvZU64Ds4O1iMfQDOu8PlWzveW36DvNbKh7myrko1zx9ACOZBKI7Bfv97Jx
+	 IGB791GzmwOf4yW/WrdMlgj2SLqZp8ZtIgGGb1fcz/Pa3fUy4NpsSHaC0hckLXrBhE
+	 ojykWNHa+kzIwExHPgHxuo4Otk+bQgL1IiyBTnUFfwVXs6L4aCnYQmgVd1YA8k8qLD
+	 WaDHvrWXLXqVThZbI+kTFW6UUN0DASelm2PmeiuQCygah1Yyu7Q/CLwD+LMMfx/Psv
+	 n+F7KudWViZiQ==
+Date: Mon, 21 Dec 2026 16:47:01 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Liang Yang <liang.yang@amlogic.com>, Feng Chen <feng.chen@amlogic.com>,
+	Xianwei Zhao <xianwei.zhao@amlogic.com>, Han Xu <han.xu@nxp.com>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	Valentina Fernandez <valentina.fernandezalanis@microchip.com>,
+	Daire McNamara <daire.mcnamara@microchip.com>,
+	Haibo Chen <haibo.chen@nxp.com>, Jyan Chou <jyanchou@realtek.com>,
+	Yu-Chun Lin <eleanor.lin@realtek.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Michael Walle <mwalle@kernel.org>,
+	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Yogesh Gaur <yogeshgaur.83@gmail.com>,
+	Chris Packham <chris.packham@alliedtelesis.co.nz>,
+	Jonathan =?iso-8859-1?Q?Neusch=E4fer?= <j.neuschaefer@gmx.net>,
+	Michal Simek <michal.simek@amd.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Alvin Zhou <alvinzhou@mxic.com.tw>,
+	Cheng Ming Lin <chengminglin@mxic.com.tw>,
+	linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-amlogic@lists.infradead.org, imx@lists.linux.dev,
+	linux-riscv@lists.infradead.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org, linux-mtd@lists.infradead.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-mediatek@lists.infradead.org, openbmc@lists.ozlabs.org
+Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase using
+ cycles when relevant
+Message-ID: <7d87de3c-c3b6-4b31-8d58-d978104fd0d7@sirena.org.uk>
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
+ <d95e931f-0521-42db-85ac-a4d1fc4018fd@sirena.org.uk>
+ <878q1nddxf.fsf@bootlin.com>
+ <2a1bbc4a-63f9-40cd-89dc-91ea4f07b25e@sirena.org.uk>
+ <878q1iaakj.fsf@bootlin.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -61,88 +97,65 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 16:45:30 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="r3V0OXfq9b/oOi2B"
+Content-Disposition: inline
+In-Reply-To: <878q1iaakj.fsf@bootlin.com>
+X-Cookie: Love IS what it's cracked up to be.
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] drm/bridge: samsung-dsim: broken imx7d PLL VCO min_freq and
-  max_freq bounds
-- [Medium] drm/bridge: samsung-dsim: mismatched pll_p_offset and PLL
-  limits for imx7d
---
 
-commit 2a77c79d57750557b7bd7f1418ae953719efd681
-Author: Jan Kuliga <jan.kuliga@camlingroup.com>
+--r3V0OXfq9b/oOi2B
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-drm: bridge: samsung-dsim: Add platform-specific data for the imx7d soc
+On Mon, Dec 21, 2026 at 04:59:56PM +0100, Miquel Raynal wrote:
+> On 17/12/2026 at 18:22:50 GMT, Mark Brown <broonie@kernel.org> wrote:
+> > On Thu, Dec 17, 2026 at 06:17:48PM +0100, Miquel Raynal wrote:
 
-This commit adds platform-specific driver data, register values, and OF
-match table support for the i.MX7D MIPI DSIM bridge, configuring LCDIF
-sync signal polarity inversion to match i.MX8MM.
+> >> These were marked RFC, I didn't thought you would try to apply them, I
+> >> instead wanted to show off what was going on since it is a pretty
+> >> impacting series.
 
-> diff --git a/drivers/gpu/drm/bridge/samsung-dsim.c b/drivers/gpu/drm/brid=
-ge/samsung-dsim.c
-> index 480e568dd2c9d..4abc8c3d0fc64 100644
-> --- a/drivers/gpu/drm/bridge/samsung-dsim.c
-> +++ b/drivers/gpu/drm/bridge/samsung-dsim.c
+> > I track everything with b4 review which works with things in git, and
+> > frankly so many people are sending things in various states which can't
+> > be applied that I'm just getting incredibly frustrated with the whole
+> > idea anyway independently of any given series.
 
-[ ... ]
+> I haven't transitioned to b4-review yet, looks like a great tool
+> though. Maybe it would be worth asking Konstantin for some magic feature
+> that sends a message to the author of a series you cannot apply and
+> therefore breaks your workflow? LWN shows you've been very **very** busy
 
-> @@ -677,6 +697,36 @@ static const struct samsung_dsim_driver_data imx8mm_=
-dsi_driver_data =3D {
->  	.min_freq =3D 1050,
->  };
-> =20
-> +static const struct samsung_dsim_driver_data imx7d_dsi_driver_data =3D {
+I did mention being able to reply to unapplied stuff from within the
+tool to him already, though probably the message would be basically the
+same as the one I sent you which I've been sending in this situation
+since forever.
 
-[ ... ]
+> during the 7.4 cycle by the way, congratulations!
 
-> +	.pll_p_offset =3D 14,
-> +	.pll_m_offset =3D 4,
-> +	.pll_s_offset =3D 1,
-> +	.pll_fin_min =3D 6,
-> +	.pll_fin_max =3D 12,
-> +	.m_min =3D 25,
-> +	.m_max =3D 125,
+There's still literally hundreds of serieses of backlog to get through
+one way or another ATM :/
 
-[Severity: Medium]
-Does pll_p_offset =3D 14 match the silicon register layout for these PLL
-limits?
+> So I guess I'll anyway try sending this massive 70-patch conversion
+> series (still working on it), you'll tell me if you want it to be
+> handled differently.
 
-All Exynos entries with pll_fin 6..12 MHz and m_max =3D 125 use
-pll_p_offset =3D 13 (9-bit M), while imx8mm_dsi_driver_data pairs
-pll_p_offset =3D 14 (10-bit M) with pll_fin 2..30 MHz and m 64..1023.  An
-off-by-one pll_p_offset in samsung_dsim_set_pll() doubles P and halves Fout.
+Sure, that sounds good - base it off -rc1 when that is released or
+something.
 
-If i.MX7D instead uses the i.MX8MM 10-bit-M D-PHY as its DT fallback
-compatible implies, these limits look like the erroneous MIPI_DPHY_M_PLLPMS
-notes fixed for i.MX8M in 54f1a83c7225 ("drm: bridge: samsung-dsim: Fix PMS
-Calculator on imx8m[mnp]").
+--r3V0OXfq9b/oOi2B
+Content-Type: application/pgp-signature; name="signature.asc"
 
-> +	.max_freq =3D 750,
-> +	.min_freq =3D 38,
+-----BEGIN PGP SIGNATURE-----
 
-[Severity: High]
-Do max_freq =3D 750 and min_freq =3D 38 cause a regression on existing i.MX7
-device trees and disable VCO lower-bound enforcement?
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmspWAQACgkQJNaLcl1U
+h9AIawf/VZvF3SWe23Xi37wFO0mNIYKO7zR5tpCTamuaco+/i04Z4YH1etHEpRx5
+1fZbxP7DKw48bOlcHXLQVWBonQYoSCdnv3jxYAOs0pRDVzR3IE9bKdpHRAjbsSmo
+kJw6WZJWTy0SaER6qyHNnM2pC+F4HM1AtR2mcZODx1MTg/uBQc1AU5hpdfMJK2LJ
+7RdwuRAqUFUrtTUa8um+ZgKKn7J9zO/RtTEkkmL3sHNL8w53Py8wV8OF8ThpE3ly
+hxwz1xLKdvUCDoZxTueMfOKKcthq4kwtS1wmUq7eVjVRzkIAFlM8qC8bB0weYfwr
+MrLgumw+WOIK3M25eL0uLAIwYMX+rA==
+=++fD
+-----END PGP SIGNATURE-----
 
-samsung_dsim_pll_find_pms() compares min_freq and max_freq against the
-pre-post-divider VCO bit clock (_m * fin / _p), not the post-divided DDR
-clock.  arch/arm/boot/dts/nxp/imx/imx7s.dtsi sets an 891 MHz burst clock
-with a 24 MHz PLL clock, which previously worked via the imx8mm fallback.
-
-Matching fsl,imx7d-mipi-dsim first with max_freq =3D 750 rejects every
-candidate for 891 MHz (Fvco >=3D 888 MHz), so samsung_dsim_pll_find_pms()
-returns 0 and samsung_dsim_enable_clock() fails with -EFAULT.
-
-In addition, with pll_fin_min =3D 6 and m_min =3D 25, _m * fin / _p is alwa=
-ys
-at least 150 MHz, so min_freq =3D 38 never triggers.  Low-frequency modes a=
-re
-then accepted at _s =3D 0 instead of picking a larger post-divider to keep =
-the
-VCO in its valid operating range.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221162728.9165=
-33-1-jan.kuliga@camlingroup.com?part=3D1
+--r3V0OXfq9b/oOi2B--
