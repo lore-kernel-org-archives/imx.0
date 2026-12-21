@@ -1,66 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797859873;
-	b=UVA/57UOL5qb9SKEG8Ivt6V+pZOt/lIQr42isN55giYFDiM7qRlgJMMt3ROnNqE9tMj6
-	 cz1dUfNXTL9+GXW3qoORXKxeW1pqOpNeTzr/RL5t4KAr2K1f4Zfxo/x2OwQocmlRf1ENR
-	 y/gnH2H60juhXgOsDWo1p6D+H1V0AYYsAa0J2OYy1hrrMs+kEVnjiRKen5xtjiFMRZ+t9
-	 hPH0a3DVT3vT+7nFb6qhfoWc3G81kD+nUO0jvT6/m8zDMXwUeav2htiCEP8T2RHaR9yUx
-	 XRqiFNFhF64IeOzQExEAbJvsx+waPXsPrFqpaaqDId25okZvqDxfOeFB0h4O5HTttPg==
+	t=1797859874;
+	b=jQuku6pHJh1c7rp7OAPeh0dNcuwZj8BWXzYrgvVF4eGBwwD38MF7uVJ7LwgAzG3t00XQ
+	 S7VOmwn+cY3qA8ocKZ4vdoa8OtZiAZ8HN2YQr+qziD6UAAcOybexn4R0zvC+puf9PWy0D
+	 3xBp73r5DvhXLineUqi5MiodIzeKsa4I27RdmwIVo1iOrA/6azgfU3QoTqK6nU/1VtO+o
+	 dmu+A64gMQq/AD9ybyoVdrA0AI78MD8DQl+0DS3MQHSHz7Yq5Pzc/lqEtYBsuqYub3S5Q
+	 z7Wl1idkKql92aqYj1pTlJ94UOT38Ae1oVWheUoOwy8GcKCaEVup7U5Lsv1SqWvasJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797859873;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797859874;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=WlgACdSxqsh6Rj+W7O5vZm8Q5WMauy+oh53HZX2IkJA=;
-	b=fQA9abuKMjZWD+c1i5LiSskBNqQxLFhdW8MzYiEAoLnEKXgD8JqOFARx9h+Unin7BRb5
-	 YSyKNbqHP6wFT2BTbhbojtNVRsI1Xa2nP+9mcZsGBJtToFxjv4JrIyGyM9/Mzr22dovPp
-	 1ffrGWnfzHoLDf9VH66TXKlsI4PNYVl2RoPg7+9kUXcbhyd/yfXz40w7yS+jd+xjca0an
-	 V59TDg4956y3reoryoORJAaNO6+O4cyc1HeuKwZkhx28zoA9NmFA0NCaR/0Juopp8Wjcl
-	 ULnt+0DKsP50KyqXMOw42cWJOitG4r823WC026F1GehPw/HWqL6UcGAkN4n6nJoydQA==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=+BTP7unuURpCl6bBdmpkWdE/p4z0LAxffxwYM8xBGNc=;
+	b=OJi2m0S3itzKqT2gKSQ4XIciw9hYrrm7+w1fEypJw/g/RPoQJ/sCMEkGyWOnLsTEelGr
+	 tDjuCAFMdfTIwwpAuWSsHDKKbay+PNisNlqbPUK92eWAMUhx90Sro3O20UVLdwJaupxJx
+	 BBYayf97haHoW0wM4d7lpVrK+jSHegSg6r48kbFOiuYyEL1eJbYgPfT2JMwZFre/+T0vl
+	 w8E8QPecL3XxxzZW9whTPpb4L6OFbVEGlxed6kYWnvNyDXqebyXN0DGMV/JLcAchwlraS
+	 /fPIznh+1gsmmoIFvAXPqzx+Q8CAegUtMWOdtrfKMjqRAEyVwh4UXoo0z678td2146w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.sdu.edu.cn;
 	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=Af7rUTdk;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=R9vMevAT;
 	arc=none smtp.remote-ip=45.254.49.197
 Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8559C606A335;
-	Mon, 21 Dec 2026 13:31:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8559C606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F01E9606A333
+	for <imx@lists.linux.dev>; Mon, 21 Dec 2026 13:31:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F01E9606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=Af7rUTdk
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=R9vMevAT
 Received: from lgs.. (unknown [101.76.242.43])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71b410ffa;
-	Mon, 21 Dec 2026 21:31:00 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71b41369e;
+	Mon, 21 Dec 2026 21:31:10 +0800 (GMT+08:00)
 From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: stable@vger.kernel.org,
-	gregkh@linuxfoundation.org,
-	sashal@kernel.org
-Cc: abelvesa@kernel.org,
+To: greg@kroah.com
+Cc: stable@vger.kernel.org,
+	sashal@kernel.org,
+	abelvesa@kernel.org,
 	peng.fan@nxp.com,
-	Frank.Li@nxp.com,
 	shengjiu.wang@nxp.com,
 	sboyd@kernel.org,
-	jbrunet@baylibre.com,
-	dan.carpenter@linaro.org,
-	johan@kernel.org,
-	dakr@kernel.org,
-	rafael@kernel.org,
-	driver-core@lists.linux.dev,
 	linux-clk@vger.kernel.org,
 	imx@lists.linux.dev,
 	dinghao.liu@sdu.edu.cn,
 	guoshanqing@sdu.edu.cn
-Subject: [PATCH 6.12.y 2/4] driver core: auxiliary bus: Fix IS_ERR() vs NULL mixup in __devm_auxiliary_device_create()
-Date: Mon, 21 Dec 2026 21:30:54 +0800
-Message-ID: <20261221133056.1013075-3-liguangshuo@mail.sdu.edu.cn>
+Subject: Re: [PATCH v2 6.12.y 6.18.y] clk: imx: audiomix: Prevent a double free on reset device add failure
+Date: Mon, 21 Dec 2026 21:31:09 +0800
+Message-ID: <20261221133109.1013121-1-liguangshuo@mail.sdu.edu.cn>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261221133056.1013075-1-liguangshuo@mail.sdu.edu.cn>
-References: <20261221133056.1013075-1-liguangshuo@mail.sdu.edu.cn>
+In-Reply-To: <2026121011-cover-gloater-6f45@gregkh>
+References: <20261210125141.181653-1-liguangshuo@mail.sdu.edu.cn> <2026121011-cover-gloater-6f45@gregkh>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -70,60 +64,34 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa298cc614f03a1kunm3f6adaf1fd268
+X-HM-Tid: 0aa298cc865c03a1kunm9a1d8b3afd28a
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTUhKVktPH0NKQklLTR9CT1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9JVU9IWVdZFhoPEhUdFFlBWU9LSFVKS0lCTU
-	tKVUpLS1VLWQY+
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCQh5LVh8eHU9PShpCTxhOT1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9JVU9IWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
+	VKS0tVSkJLQlkG
 DKIM-Signature: a=rsa-sha256;
-	b=Af7rUTdkPF8dEnNt2FKifOnKicG3Y11pWcBlRiHytiRcxuoi975jm505orzMS/EtVl8zuKHKPFGp3ZZvG6FWxaWIY5WRHSD0y6azg5LVlzzF4o16GPwCL/HTH0qT5ANps/cU+Ga75j96udA40R8lUGIeebv4T8DfhwsY2Gy9+gM=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=WlgACdSxqsh6Rj+W7O5vZm8Q5WMauy+oh53HZX2IkJA=;
+	b=R9vMevATcFdTel1a8DTNgOY6NxeJZ+OLg0HwTS2RC3CU2RL8XuKhOA0Avy7Tbm4ohBafGRfQaLZeSHe0nOMdT+Fi1BbzNoYyYTjnPwRJY+6iI04yn832dYL9/BI3TYKpVXEB5px1Ua1X9JR51H81d+uUHQ1tBEmGBZtnY/zGNxo=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=+BTP7unuURpCl6bBdmpkWdE/p4z0LAxffxwYM8xBGNc=;
 	h=date:mime-version:subject:message-id:from;
 
-From: Dan Carpenter <dan.carpenter@linaro.org>
+Hi Greg,
 
-commit 2806c6b8f3d1e406f2b7e3266ddd21100fbe7151 upstream.
+On Thu, Dec 10, 2026 at 02:03:36PM +0100, Greg KH wrote:
+> No, use the real patch for 6.18.y, and add the helper for 6.12.y.
+> Please never do one-off patches for simple stuff like this.
 
-This code was originally going to use error pointers but we decided it
-should return NULL instead.  The error pointer code in
-__devm_auxiliary_device_create() was left over from the first version.
-Update it to use NULL.  No callers have been merged yet, so that makes
-this change simple and self contained.
+Understood, thanks for the guidance.
 
-Fixes: eaa0d30216c1 ("driver core: auxiliary bus: add device creation helpers")
-Signed-off-by: Dan Carpenter <dan.carpenter@linaro.org>
-Reviewed-by: Jerome Brunet <jbrunet@baylibre.com>
-Reviewed-by: Leon Romanovsky <leon@kernel.org>
-Link: https://lore.kernel.org/r/aAi7Kg3aTguFD0fU@stanley.mountain
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
----
- drivers/base/auxiliary.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I have dropped this one-off patch and sent the upstream backports
+separately for each branch:
+- for 6.18.y: a direct cherry-pick of commit 9d97a2fe48ae ("clk: imx:
+  imx8mp-audiomix: use devm_auxiliary_device_create() to simple code");
+- for 6.12.y: a 4-patch series backporting commit eaa0d30216c1 ("driver
+  core: auxiliary bus: add device creation helpers"), its two follow-up
+  fixes 2806c6b8f3d1 and 6beb4ec0f9fd, and commit 9d97a2fe48ae.
 
-diff --git a/drivers/base/auxiliary.c b/drivers/base/auxiliary.c
-index 70685369f34b..9c86b6db30c5 100644
---- a/drivers/base/auxiliary.c
-+++ b/drivers/base/auxiliary.c
-@@ -510,13 +510,13 @@ struct auxiliary_device *__devm_auxiliary_device_create(struct device *dev,
- 	int ret;
- 
- 	auxdev = auxiliary_device_create(dev, modname, devname, platform_data, id);
--	if (IS_ERR(auxdev))
--		return auxdev;
-+	if (!auxdev)
-+		return NULL;
- 
- 	ret = devm_add_action_or_reset(dev, auxiliary_device_destroy,
- 				       auxdev);
- 	if (ret)
--		return ERR_PTR(ret);
-+		return NULL;
- 
- 	return auxdev;
- }
--- 
-2.43.0
-
+Thanks,
+Guangshuo
