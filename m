@@ -1,157 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=52.101.70.27
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797843961;
-	b=Jr5kETOtsvPtlGmRDEp3U7acFalR860I8V2stsIHIQjvThBSSBV22KXOofA/ZzHYju0+
-	 Fjv5ed6injzV/j/+ZKuL9mqxd6z+VguLRz8CBzFbST78G8NFiTnNXXMAb6hj/AdwkWQHe
-	 zWLHuL3uqQiogcUOXWvDoZlkgaUhcAinwr/H7r/fp4hLI0avKOMeVyinaDsNbtx62u/uh
-	 axPDPWomNkx/OJ7gogAZMRwH+a1vjhOL0/4sZic/m5AiUKFy1osjiwxf/+BHr739VMpEo
-	 1JFcGryOkUoocLUPmawZ5aqLZ6pFTNMs+FWO2liUWeI4UL76aPcPXwLCUKhHGjA2LhA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797843961;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-exchange-messagesentrepresentingtype:
-	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
-	 request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-sharedmailbox-routingagent-processed:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Rp1H3EYiRlJFRYQgFWjrRaCf/L/Evme1kpDSWWgFnUY=;
-	b=b36AGDlMEMJgHeGq1o8CJKRRgBURAdOEDeio2O8ff+6FFxcxjT9C5Y9bKiRV+G2mMeR+
-	 mJDUn62fVyRDRtIo0EafINym6NDuEFZgOSmrzweV0Fn97ICrDWdjJkElY5MOWT/yIKQWC
-	 +kBXxBwuzFgX6QRMUUv9t4tmzB+eCC8cUTM78JAdT9FoDRO0Sf3+o0GoVFkhi3wWpKHL4
-	 rXmx2M3yb7tTx5zafCON+p6ZKdrLkdrl1gyp+qza279Wb9JRctZjBA/6OfYdazQxCEGIW
-	 trpfMFAHJ/Yr2KuCieHIfnCcEhRXXAE5mw7TjwSp9sanLI9HLOIg8+CZ/ONrOX30Mkw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=C6oMDmUl;
-	arc=fail smtp.remote-ip=52.101.70.27
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011027.outbound.protection.outlook.com [52.101.70.27])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCD9C606A338;
-	Mon, 21 Dec 2026 09:06:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCD9C606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797848329;
+	b=z4iX5MwSEAEhUE6Cg7Q7OIm+PJoy6K0JDf/9LaItRigIP2FQHsIJeVs7pJC0qAymcJj8
+	 twiyEAFLnIvQazlsIxT6iUPrmQdKW35Be2JparX3T+ZlkwBfZyTlXwYbmknbq/VPQOx5g
+	 ZrwunvA4QpNYaCToH/uGn/lXKo7l7oF/9INO7dn8PaMHl2ZrLsKTPWikUQMeLcC7T9pGX
+	 9lTkuG8EqTKS34qbQ0OBRuftjWA7yU1jmekdiSs6e9VP5YgrwPunOQfgB93rLmBLmcsLH
+	 wUuk+J7DlmtJTXTmIMIagy43pn3Tnbz0/U3xPiYcuTIKNPR08odtdw4K43gd+wkiglA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797848329;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=CJNNX5MuhyFgDsekgUP8ou1zeiK0NYrerPvDhjOMeFE=;
+	b=U2crFgLOtd6cOqQjUq19bsENGkdiTFQRdY+XrB4tmX9ZMovNZFRSdumScnLaLF+peLPd
+	 VhP8nKkQyT/tX82sspOJ7DKJ0QGb/CY4cyUPSKCmBxQ7KSSqbzMrpu6dXqA1LYFvCATgI
+	 0/981sLyVLyCOAWgbcOJdyqNUieTIyQgNtxzneAEDP1/ZnVjAZetZzevmpQ5DTQL4ySuf
+	 zg6tTT2EXLjH809yF26uIRcHyFGTjMpTcuyBOCcUYPo/hAR8f0LCtT8fvbwOOFTgG8QjV
+	 zT8HEtcZgjO7yQvxjLRjGrSp55qwdM664X0knCdA/G4KM6gVRRg9+fnH4glNr62v2tw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=d+n3ETSg;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 53230606A68A;
+	Mon, 21 Dec 2026 10:18:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53230606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=C6oMDmUl
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MEmon/orujn7bA5naQZ5uZw9cUXBj1EH5w3yYWEVhbXwcyLvj1fIFTqqZgkLlhlqWhDoPvpvkk1Y3FBkfbAdoGPf6tVXWibe97D4nOuY7AlBlmGxLnj8ATdTdf+vrnBE1oC55uZerq1w46xTZ2AT/ZgU8Csm8vbv4sxEg7zUuMe2QJt4JF6Ofdx+XnubvACYJcOe5oWEyTNcTz/AylBy2eJ3mlUHy0rW43BYO30snqlzkz1+hk/BhicL/TqgL2mmck/MVBofm5JPPxyTP0oipFQoub74uCu0ktuWPZmxsx4r8jUe8ouijb6cIo0BHi12nWuJBFy2Gun2S3byDCZUUQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Rp1H3EYiRlJFRYQgFWjrRaCf/L/Evme1kpDSWWgFnUY=;
- b=qWvnOX5Blzarj6BjYTfBFoyyjzRoHK/y23oZ+OKfrkC5b5MNbe2Lflc8GMKP9xBQuZ4UX9DBQHzV4qKURZxpp0pnPPR0hCnCyiPT/gPDiG3wECcBTtQ3QWH1dvaXdjSrUYC2j6DrElcyvtH9XinsuHfGZsuUwsinDX4MqYFbnPUPqdvuDTVbHl3ePJbzDqa7/TS+FQvv1GJbldR5Ft/pN28TgIZaF53cpKDAgBBlhSdQ9+cudweySZNT7xu6xWqVoVzqtPiCmgKy9mICz0uykTYimljarX/UV9BnI5lSYVeBSMf3pUEZwv9SG7px9EklJegIne5X2e5xNKf398z4iw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Rp1H3EYiRlJFRYQgFWjrRaCf/L/Evme1kpDSWWgFnUY=;
- b=C6oMDmUlmODujF8PtPzbu4g8W+mnP8i8SsR3QKyxk593BSAd+ku7YuvBHOPeeEPCTbq990+5kQJzod+5dLOen/PwbPXZfWhXOW0eCJMqsd6VhJvT+cyQGwe2Ifafj9uuWFmtoU7L7FmWVvQBuPONkzj/FlL+Yuj0yXYKXNYZ52uyU/zqW9rzInQyMAaVo+xP3gDt4MjvkhUVw0prTCVKLdXi09F4ZCSzho5BCIEVP/5SpMjtLkIsPivVL/ZIuAhkhFcpk9S6DO/d52Ug7L57UrMkWW6q195gOWJ7wPcOrowRNqG4AdOa+LYiaTrFsF65yNsZHgex7V7IdKXGOP1LqA==
-Received: from VI0PR04MB12008.eurprd04.prod.outlook.com
- (2603:10a6:800:317::15) by PAWPR04MB9813.eurprd04.prod.outlook.com with HTTP
- via P2P; Mon, 21 Dec 2026 09:05:55 +0000
-Received: from VI0PR04MB12008.eurprd04.prod.outlook.com
- ([fe80::3e42:1e5:5955:d68a]) by VI0PR04MB12008.eurprd04.prod.outlook.com
- ([fe80::3e42:1e5:5955:d68a%5]) with mapi id 15.21.0731.009; Mon, 21 Dec 2026
- 09:05:55 +0000
-From: "Hongxing Zhu (OSS)" <hongxing.zhu@oss.nxp.com>
-To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>,
-	"Hongxing Zhu (OSS)" <hongxing.zhu@oss.nxp.com>
-CC: "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"imx@lists.linux.dev" <imx@lists.linux.dev>, "Frank.Li@kernel.org"
-	<Frank.Li@kernel.org>
-Subject: RE: [PATCH v2] PCI: imx6: Enable clocks before COLD reset on i.MX95
-Thread-Topic: [PATCH v2] PCI: imx6: Enable clocks before COLD reset on i.MX95
-Thread-Index: AQHdkRvvUFFxnGnLmEGxHnbUeJ14DrdnGgcAgAAEezA=
-Date: Mon, 21 Dec 2026 09:05:55 +0000
-Message-ID:
- <VI0PR04MB120084263369F2643389D20B58C592@VI0PR04MB12008.eurprd04.prod.outlook.com>
-References: <20261221072646.3996416-1-hongxing.zhu@oss.nxp.com>
- <sashiko-outbox-281113@kernel.org>
-In-Reply-To: <sashiko-outbox-281113@kernel.org>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-x-ms-exchange-messagesentrepresentingtype: 1
-x-ms-traffictypediagnostic: VI0PR04MB12008:EE_|PAWPR04MB9813:EE_
-x-ms-publictraffictype: Email
-client-request-id: 6a780d5a-adb0-47f0-beaf-2bb3970f2aa1
-request-id: 2078c796-2c3d-4e73-05d1-08df5f419ee4
-x-ms-office365-filtering-correlation-id: 2078c796-2c3d-4e73-05d1-08df5f419ee4
-x-ms-exchange-sharedmailbox-routingagent-processed: True
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|376014|366016|23010399003|1800799024|19092799006|10067099003|3023799007|6133799003|261028144727099003|261021121427099003|261021123027099003|261022105027099003|261022075727099003|261009223027099003|261026140227099003|261026121527099003|261102123227099003|4143699003|38070700021|11063799006|5023799004|56012099006|22082099003|18002099003;
-x-microsoft-antispam-message-info:
- pdjofj4ovuETE/RocK/fkJ06a06Nahh4n50D6FajeOTnLh7ZKAkuPmsVY+zB3/C/J3suNew4wAa0h5IJ2pfSJfHRCYfSmdbeTXbeAW7Bx7QczuyA8ldu056lpraZOD9C15YYIFvwz8C3vKtf4lWiDhQL7Qn0Ish0rQEti2KuZ2np4WGVd/d50R+UTSbFKNTbSzQ8tcuSspenUU7qeZ6Cow7Dmuw2oVXEy7AmUBO17ErO7v23IfCFBB6yj2LBZN1i32bKovma8EXEg8yDUxmNIm4p4Wh8ja5gamzMbvwJ8k8fw7wXNsYev0mnCWkdaGqSbnczQXuJ+NdGKnu4A8XIcd2+PhiabMaKnUfPsVvPFdfmPm1OcaWT3BPWrJKh0yHS7iT7EDANTy10jj0P0hAJlYkDizJQVxsDvvG3b0hZnXJIZj1qx8q1mAXNUGEzB85lZh+l7PJv1sQPAHKsjWdJ7fQuZCKnlrOXJDmgh30gl6RpCriao1UZVILt1o7sSIg1qXqZZOwtzbqqrxtU9/Lnbw9EO9S50e14YGaXW864SWoOWr92/jSZteLoZcC9rQ7ObEkcLxyvhKmyJNnA7kUGU3+zJwoLJcvAwpksa+gEwp2Z57S5OzLvfbk8Vo4LaySZz34sWXzBUsE25tAMm8soMwCSi4uQuhjo/jKj5N8L3zQ=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(19092799006)(10067099003)(3023799007)(6133799003)(261028144727099003)(261021121427099003)(261021123027099003)(261022105027099003)(261022075727099003)(261009223027099003)(261026140227099003)(261026121527099003)(261102123227099003)(4143699003)(38070700021)(11063799006)(5023799004)(56012099006)(22082099003)(18002099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?YlJPeGJ2SzU4OFd6UnBwT05Bdzl3NXgvN0hkUDZsMzRGMnYyb1FrSXdWOVpJ?=
- =?utf-8?B?QmZ5S1BMeFVQZXN2TXV1Y0o2TE5MczlmNTRYcDZCOEFSM292WFByaFJlb2Fl?=
- =?utf-8?B?K3E5VElENng0RlJNRHhpS0txblJVYVBoM3A0czNnVXRoK2ZHa09JOUMwYjZ6?=
- =?utf-8?B?QmZzdUpST1hSUEl4cTVvSTZWaWk1UkVkMno5bkFPdEtvcU5SZDJKVFZZMm0v?=
- =?utf-8?B?RmI4QmZYdGpLQ1ljYzUwa3p0OVVwdVpEeEZYQ3hWd0IwS2RIcEpiY21SK2Rl?=
- =?utf-8?B?Yks4SGEvaGR3NEd0OU1BbEhJM2FvNlBLOVZmTzg3QlhhK05xTExPcTFJU0pV?=
- =?utf-8?B?clB5ZnZIUkhqVGNydFlVbFFQUGc5MFFXaGs3V3JBeVVBNnh6ZmhNMXR3ek53?=
- =?utf-8?B?RXQ3TU8zMVIrbFhpS1J3dkt4WjdDSXZLRzY1QlArSHptRkttSGo5STJuU1kv?=
- =?utf-8?B?eUdLNnFmcUk0Q2JIbE5Mc0syTXB5UmdtdGMzWjcrN0wyMnVjQVJkV1AwKzRS?=
- =?utf-8?B?dWt0cFNzL25tb3NTQUpIejVUSExUMWRmZUdDcEJpRlBuU2ZlbUxSWUs3aFVF?=
- =?utf-8?B?NFJnZTZleDRjd1dONlhnWE0wWHZzOCt5WFgzT2U2K3VlWmpVd1grMEdxLzNT?=
- =?utf-8?B?Zm1TQ3ZpUHloVGlIY05OZ28vNHMwUFJkU0MxWFlZWHJxeVZXc0lzcXZjNjE0?=
- =?utf-8?B?aFRwZnFwMXhrZnIvbHBOYzl2WG1VZkk4R0tnR2VKK1VLVmFnR1EwTWxPM0Qw?=
- =?utf-8?B?STZxUWZIdFI3b2M5Wmh6bUJ6VnQ0V0dhaGVWRWoxZTZHaXQ2cW5tSk9XbStK?=
- =?utf-8?B?Qkk0WkhLYTMvakNEb253OEd0ZUk1UWpCUkQ1U2FQanJIZE5TcFRYcFE0ayt5?=
- =?utf-8?B?dDM3eWpnUmRiTEhTTUZXaFpxZ2VqV05IZThWQWsrbU5RaUxDTUZPSFdLWXND?=
- =?utf-8?B?T1lqQUV6eEhzNGpHalJSdHVTdmU3aHVqTUViM09IQ3N0eDMxMWJtQWtScGVL?=
- =?utf-8?B?TkIvZHBiRG9Yc1VlVVpoYkJaaW9LVUVsNHZzL0NTVEFxb2Y5eEEyYWtaU0xF?=
- =?utf-8?B?TjM2NGJMVXJnTEdJNzdPUXg0VWNuR0NhSjhTeEh0NE9yMzZzQlQ5b2tzSGZ1?=
- =?utf-8?B?ZVRzcVN4cElpWHZSK3ZxVVowM01EVnZOMWJIeXlod3lmQmkyUlRGNmNsR3Rr?=
- =?utf-8?B?bWVYYU9DTy9ocVFRNGFkRmozU1FGR0tzcEV4UUU1U3lCL2xwUzZuS1dtenp2?=
- =?utf-8?B?U3pQNVhlYWFNcWptM2JQek9MMEhzSFNwK2tpUmRSVGdaaWRFeHFkd29oZHVz?=
- =?utf-8?B?K3BVRDhYMlNKR21CdDU3L1BRVURCNGNZM0IxM2hIZVpVZFJ0MmZiN0liUnA0?=
- =?utf-8?B?dG4zSzRIakdHWEFwSzJMcDFFZ04rK0tJQ2dTbmlxclptemliVnI5STBsMjd0?=
- =?utf-8?B?UVZWdlZjdmxlNklQeGltVjJPd1FBY3IySFdSb3NsQ0gzblBvSkljK1A3RGNG?=
- =?utf-8?B?RG5KRnMybk1YMU5VSWRlaWVEMVVpVWpJdnhxK0ovUjB4NEo4MWo0a3FMakZz?=
- =?utf-8?B?NGl6S0dJeXc1b0wxd3hobFB1aUhCS21aUXpwTUZuSm95SzMwZUdiZFRueUds?=
- =?utf-8?B?VmRXcWxsWUxpUUtWeVQ5UU5hWC9nbFZjQUo4YjlsbjVENUhBWTRlZmtBVjBX?=
- =?utf-8?B?Z1dVaUJoVWVxdGx3RHQ2REpSakREY3BRSmY2THZaWGlnOUt1ZUpvTDdBbUZ5?=
- =?utf-8?B?dUJoaDRMMUpCRmpRc2M2T2l0ZG1lakR0UGh4RVZPTmVaN0R2WU10aGwyZXlJ?=
- =?utf-8?B?SnZ4bUlIUlEwa2RaNElaNDlmTWs4Y0ZQRVZXdWlUVjYyQlppUmRkSmF1ZjBZ?=
- =?utf-8?B?Ui9UeC9ON0thWTRObE1mZnA1OWM3dFIrd25kSXdOeXlvSVB2TnBQWEEyZVRm?=
- =?utf-8?B?NDlQWWk4VGVmRDQ1NmNjVUhxdm9nUVZwS0E5cGhpRi9NMjRzSGV4Szl2SmRt?=
- =?utf-8?B?d2c3S1p3ZE5zQzV1ZFBNNU5EVFpQMUdYNi85ZGQ2dHQ4TEQ2M3d5TEhFR0Ny?=
- =?utf-8?B?cXNiK1NrbEdMUmY3Y2svUjV0VWlEN1ExRzJqMENWeENSMnBqNjE4dVVKbVZP?=
- =?utf-8?B?N05mMTgzTGVKZ0kvOGdOVWpvZ0E0WHBGdVZKM3ZFZzhZWjVUZUpXYkRRanR5?=
- =?utf-8?B?TXRKamQ2U0hLODhTNjNZcnFqRGpyN0FPYTRZY3l4aE1TejJQSTdtWnFMbkU4?=
- =?utf-8?B?cytsczZWZXNNZ1VOaTV4Y3JTaWFCRVNXejgxdks1S255Q2prNC9XeFlmb3Nt?=
- =?utf-8?B?TTVWeVVmeHZZakl2TEJSVGM3OVBTR09JamJtd0JDVm5jV0R1WHZIUT09?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=d+n3ETSg
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D091A1576;
+	Mon, 21 Dec 2026 02:18:45 -0800 (PST)
+Received: from localhost (unknown [10.2.196.114])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 2C2973F85F;
+	Mon, 21 Dec 2026 02:18:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797848328; bh=Fawr7PcG0FLht/E1DvmtJ68tf1II4p/YjT8oUFqJQaA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=d+n3ETSgCfEO2Q66I67XK/ld/md398HOdwOcjJBJh9wTxJ/lRQZZRsz1jlhrwSY7b
+	 9Gui8mlhgWMiGLBFfqgobTIIccKLMyLnQmJ4LTps080VcUChvyGbwc/DbznVr5imCa
+	 KfN3//LpPveNa09A4p//x7h3fDqZpf8z9IdO6urg=
+Date: Mon, 21 Dec 2026 10:18:46 +0000
+From: Leo Yan <leo.yan@arm.com>
+To: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Cc: Frank Li <Frank.Li@nxp.com>, coresight@lists.linaro.org,
+	regressions@lists.linux.dev,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thorsten Leemhuis <regressions@leemhuis.info>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Ulf Hansson <ulfh@kernel.org>, James Clark <james.clark@linaro.org>,
+	linux-pm@vger.kernel.org, Mike Leach <mike.leach@arm.com>,
+	Christian Loehle <christian.loehle@arm.com>,
+	linux-amarula@amarulasolutions.com, Peng Fan <peng.fan@nxp.com>,
+	michael@amarulasolutions.com, Conor Dooley <conor+dt@kernel.org>,
+	Fabio Estevam <festevam@gmail.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Shawn Guo <shawnguo@kernel.org>, devicetree@vger.kernel.org,
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2] arm64: dts: imx8mp: Set arm,primecell-periphid in the
+ ETM nodes
+Message-ID: <20261221101846.GO7232@e132581.arm.com>
+References: <20261219075052.3490810-1-dario.binacchi@amarulasolutions.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -161,131 +78,257 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: VI0PR04MB12008.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2078c796-2c3d-4e73-05d1-08df5f419ee4
-X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Dec 2026 09:05:55.3116
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 5J6gCR4DzkCrvgKZ+YRbfq6JLx6iPHbQO7/E6O6KTUaXueDQKcIzQJY2aW/DN1UqpqzOa8JHnVhl1Y01sAL8jw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAWPR04MB9813
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261219075052.3490810-1-dario.binacchi@amarulasolutions.com>
 
-PiAtLS0tLU9yaWdpbmFsIE1lc3NhZ2UtLS0tLQ0KPiBGcm9tOiBzYXNoaWtvLWJvdEBrZXJuZWwu
-b3JnIDxzYXNoaWtvLWJvdEBrZXJuZWwub3JnPg0KPiBTZW50OiBNb25kYXksIERlY2VtYmVyIDIx
-LCAyMDI2IDM6MzcgUE0NCj4gVG86IEhvbmd4aW5nIFpodSAoT1NTKSA8aG9uZ3hpbmcuemh1QG9z
-cy5ueHAuY29tPg0KPiBDYzogbGludXgtcGNpQHZnZXIua2VybmVsLm9yZzsgaW14QGxpc3RzLmxp
-bnV4LmRldjsgRnJhbmsuTGlAa2VybmVsLm9yZw0KPiBTdWJqZWN0OiBSZTogW1BBVENIIHYyXSBQ
-Q0k6IGlteDY6IEVuYWJsZSBjbG9ja3MgYmVmb3JlIENPTEQgcmVzZXQgb24gaS5NWDk1DQo+IA0K
-PiBUaGFuayB5b3UgZm9yIHlvdXIgY29udHJpYnV0aW9uISBTYXNoaWtvIEFJIHJldmlldyBmb3Vu
-ZCA0IHBvdGVudGlhbCBpc3N1ZXMNCj4gdG8gY29uc2lkZXI6DQo+IC0gW01lZGl1bV0gUENJOiBp
-bXg2OiBpbXhfcGNpZV9ob3N0X2luaXQoKSBkcm9wcyBjbG9jayBzdGFiaWxpemF0aW9uDQo+ICAg
-ZGVsYXkgb24gaS5NWDk1DQo+IC0gW01lZGl1bV0gUENJOiBpbXg2OiBDTEtSRVEgb3ZlcnJpZGUg
-cnVucyBhZnRlciBSRUZfVVNFX1BBRCBhbmQgQ09MRA0KPiAgIHJlc2V0IG9uIGkuTVg5NQ0KPiAt
-IFtMb3ddIFBDSTogaW14NjogdW5iYWxhbmNlZCBlbmFibGVfcmVmX2NsayhmYWxzZSkgb24gZXJy
-b3IgaW4NCj4gICBpbXhfcGNpZV9ob3N0X2luaXQoKQ0KPiAtIFtMb3ddIFBDSTogaW14NjogcHJl
-X2Nsa19lbmFibGUoZmFsc2UpIGlzIGRlYWQgY29kZSBhbmQgYnlwYXNzZWQgaW4NCj4gICBjbGsg
-ZGlzYWJsZQ0KPiAtLQ0KPiANCj4gY29tbWl0IGVlY2M5Njk1MDQ0YTg3MWM0MDI2MTllNDU2ODJj
-ZDQ1Y2JkNDJjMjANCj4gQXV0aG9yOiBSaWNoYXJkIFpodSA8aG9uZ3hpbmcuemh1QG54cC5jb20+
-DQo+IA0KPiBQQ0k6IGlteDY6IEVuYWJsZSBjbG9ja3MgYmVmb3JlIENPTEQgcmVzZXQgb24gaS5N
-WDk1DQo+IA0KPiBUaGlzIGNvbW1pdCBhZGRzIGEgcHJlX2Nsa19lbmFibGUoKSBjYWxsYmFjayBm
-b3IgaS5NWDk1IFBDSWUgY29udHJvbGxlcnMgc28NCj4gdGhhdCBidWxrIGNsb2NrcyBhcmUgZW5h
-YmxlZCBiZWZvcmUgUkVGX1VTRV9QQUQgY29uZmlndXJhdGlvbiBhbmQgY29sZA0KPiByZXNldCwg
-d2hpbGUga2VlcGluZyByZWZfY2xrX2VuIGxvdyB1bnRpbCBhZnRlciByZXNldC4NCj4gDQo+ID4g
-ZGlmZiAtLWdpdCBhL2RyaXZlcnMvcGNpL2NvbnRyb2xsZXIvZHdjL3BjaS1pbXg2LmMNCj4gPiBi
-L2RyaXZlcnMvcGNpL2NvbnRyb2xsZXIvZHdjL3BjaS1pbXg2LmMNCj4gPiBpbmRleCAzMWQzODZh
-ZDkxOWE2Li5hMGMyMmRjNjk4MzEyIDEwMDY0NA0KPiA+IC0tLSBhL2RyaXZlcnMvcGNpL2NvbnRy
-b2xsZXIvZHdjL3BjaS1pbXg2LmMNCj4gPiArKysgYi9kcml2ZXJzL3BjaS9jb250cm9sbGVyL2R3
-Yy9wY2ktaW14Ni5jDQo+IA0KPiBbIC4uLiBdDQo+IA0KPiA+IEBAIC04MzMsNiArODM0LDE4IEBA
-IHN0YXRpYyBpbnQgaW14OTVfcGNpZV9lbmFibGVfcmVmX2NsayhzdHJ1Y3QNCj4gaW14X3BjaWUg
-KmlteF9wY2llLCBib29sIGVuYWJsZSkNCj4gPiAgCXJldHVybiAwOw0KPiA+ICB9DQo+ID4NCj4g
-PiArc3RhdGljIGludCBpbXg5NV9wY2llX3ByZV9jbGtfZW5hYmxlKHN0cnVjdCBpbXhfcGNpZSAq
-aW14X3BjaWUsIGJvb2wNCj4gPiArZW5hYmxlKSB7DQo+ID4gKwlpbnQgciA9IDA7DQo+ID4gKw0K
-PiA+ICsJaWYgKGVuYWJsZSkNCj4gPiArCQlyID0gY2xrX2J1bGtfcHJlcGFyZV9lbmFibGUoaW14
-X3BjaWUtPm51bV9jbGtzLCBpbXhfcGNpZS0NCj4gPmNsa3MpOw0KPiA+ICsJZWxzZQ0KPiA+ICsJ
-CWNsa19idWxrX2Rpc2FibGVfdW5wcmVwYXJlKGlteF9wY2llLT5udW1fY2xrcywgaW14X3BjaWUt
-DQo+ID5jbGtzKTsNCj4gPiArDQo+ID4gKwlyZXR1cm4gcjsNCj4gPiArfQ0KPiANCj4gW1NldmVy
-aXR5OiBMb3ddDQo+IElzIHRoZSBkaXNhYmxlIHBhdGggaW4gaW14OTVfcGNpZV9wcmVfY2xrX2Vu
-YWJsZSgpIGV2ZXIgY2FsbGVkPw0KPiANCj4gaW14X3BjaWVfaG9zdF9leGl0KCkgYW5kIHRoZSBl
-cnJvciBwYXRoIGluIGlteF9wY2llX2hvc3RfaW5pdCgpIGJvdGggY2FsbA0KPiBpbXhfcGNpZV9j
-bGtfZGlzYWJsZSgpLCB3aGljaCBpbnZva2VzIGNsa19idWxrX2Rpc2FibGVfdW5wcmVwYXJlKCkg
-ZGlyZWN0bHkNCj4gcmF0aGVyIHRoYW4gZHJ2ZGF0YS0+cHJlX2Nsa19lbmFibGUoaW14X3BjaWUs
-IGZhbHNlKS4gIFRoZSBlbHNlIGJyYW5jaCBpcw0KPiB1bnJlYWNoYWJsZSBhbmQgYnJlYWtzIGNh
-bGxiYWNrIHN5bW1ldHJ5IGZvciBmdXR1cmUgdmFyaWFudHMuDQo+IA0KPiBTaW5jZSBpbXg5NV9w
-Y2llX3ByZV9jbGtfZW5hYmxlKCkgaGFzIG5vIGkuTVg5NS1zcGVjaWZpYyBsb2dpYywgYSBkcnZk
-YXRhDQo+IGZsYWcgd2l0aCBzaGFyZWQgY2xvY2sgaGVscGVycyB3b3VsZCBhdm9pZCBib3RoIHRo
-ZSBkZWFkIGNvZGUgYW5kIHRoZQ0KPiBkdXBsaWNhdGVkIGVuYWJsZV9yZWZfY2xrKCkgaGFuZGxp
-bmcgaW4gaW14X3BjaWVfaG9zdF9pbml0KCkuDQo+IA0KVG8gc2ltcGxpZnkgdGhlIGVycm9y4oCR
-aGFuZGxpbmcgcGF0aCwgSSBub3cganVzdCB1c2UgaW14X3BjaWVfY2xrX2Rpc2FibGUoKSB0bw0K
-dHVybiB0aGUgY2xvY2sgb2ZmIHdoZW4gYW4gZXJyb3Igb2NjdXJzLiBJIHdpbGwgbW9kaWZ5IHRo
-ZSBjb2RlcyB0byBlbnN1cmUgdGhlDQpjYWxsYmFjayBzeW1tZXRyeS4NCg0KPiBbIC4uLiBdDQo+
-IA0KPiA+IEBAIC0xNDY0LDYgKzE0NzcsMTQgQEAgc3RhdGljIGludCBpbXhfcGNpZV9ob3N0X2lu
-aXQoc3RydWN0IGR3X3BjaWVfcnANCj4gKnBwKQ0KPiA+ICAJCXBwLT5icmlkZ2UtPmRpc2FibGVf
-ZGV2aWNlID0gaW14X3BjaWVfZGlzYWJsZV9kZXZpY2U7DQo+ID4gIAl9DQo+ID4NCj4gPiArCWlm
-IChpbXhfcGNpZS0+ZHJ2ZGF0YS0+cHJlX2Nsa19lbmFibGUpIHsNCj4gPiArCQlyZXQgPSBpbXhf
-cGNpZS0+ZHJ2ZGF0YS0+cHJlX2Nsa19lbmFibGUoaW14X3BjaWUsIHRydWUpOw0KPiA+ICsJCWlm
-IChyZXQpIHsNCj4gPiArCQkJZGV2X2VycihkZXYsICJGYWlsZWQgdG8gcHJlX2VuYWJsZSBQQ0ll
-IENMS1xuIik7DQo+ID4gKwkJCWdvdG8gZXJyX3B3cmN0cmxfcG93ZXJfb2ZmOw0KPiA+ICsJCX0N
-Cj4gPiArCX0NCj4gPiArDQo+ID4gIAlpZiAoaW14X3BjaWUtPmRydmRhdGEtPnNlbGVjdF9yZWZf
-Y2xrX3NyYykNCj4gPiAgCQlpbXhfcGNpZS0+ZHJ2ZGF0YS0+c2VsZWN0X3JlZl9jbGtfc3JjKGlt
-eF9wY2llKTsNCj4gDQo+IFtTZXZlcml0eTogTWVkaXVtXQ0KPiBEb2VzIHRoZSByZWZlcmVuY2Ug
-Y2xvY2sgc3RheSBnYXRlZCBieSBDTEtSRVEjIGR1cmluZyBzZWxlY3RfcmVmX2Nsa19zcmMoKQ0K
-PiBhbmQgaW14X3BjaWVfYXNzZXJ0X2NvcmVfcmVzZXQoKSBvbiBib2FyZHMgbGlrZSB0aGUgaS5N
-WDk1IEVWSz8NClllcywgaXQgaXMuDQoNCj4gDQo+IFBlciBjb21taXQgMjdhMDY0YWJhMmRhICgi
-UENJOiBpbXg2OiBBZGQgQ0xLUkVRIyBvdmVycmlkZSB0byBlbmFibGUNCj4gUkVGQ0xLIGZvciBp
-Lk1YOTUgUENJZSIpLCB0aGUgaS5NWDk1IEVWSyBnYXRlcyBob3N0IFJFRkNMSyB3aXRoIENMS1JF
-USMNCj4gdW5sZXNzDQo+IGlteDk1X3BjaWVfY2xrcmVxX292ZXJyaWRlKCkgaXMgZW5hYmxlZC4g
-IEhlcmUgUEVSU1QjIGlzIGFscmVhZHkgYXNzZXJ0ZWQNCj4gYW5kIHNsb3RzIGxpa2UgcGNpZTEg
-aW4gaW14OTUtMTl4MTktZXZrLmR0cyBkbyBub3QgZHJpdmUgQ0xLUkVRIyBsb3cuDQo+IA0KPiBC
-ZWNhdXNlIGlteDk1X3BjaWVfY2xrcmVxX292ZXJyaWRlKGlteF9wY2llLCB0cnVlKSBzdGF5cyBp
-bnNpZGUNCj4gaW14OTVfcGNpZV9lbmFibGVfcmVmX2NsaygpLCB3aGljaCBydW5zIGFmdGVyIHNl
-bGVjdF9yZWZfY2xrX3NyYygpIGFuZA0KPiBpbXhfcGNpZV9hc3NlcnRfY29yZV9yZXNldCgpLCB0
-aGUgcmVmZXJlbmNlIGNsb2NrIHJlbWFpbnMgZ2F0ZWQgZHVyaW5nDQo+IFJFRl9VU0VfUEFEIHNl
-dHVwIGFuZCBJTVg5NV9QQ0lFX0NPTERfUlNUIHRvZ2dsaW5nLg0KVGhlIHNlcXVlbmNlIG9mIHRo
-aXMgcGFydCBpcyBub3QgY2hhbmdlZCBpbiB0aGlzIGNvbW1pdC4NCg0KPiANCj4gPiBAQCAtMTQ3
-NCwxMCArMTQ5NSwyMCBAQCBzdGF0aWMgaW50IGlteF9wY2llX2hvc3RfaW5pdChzdHJ1Y3QNCj4g
-PiBkd19wY2llX3JwICpwcCkNCj4gPg0KPiA+ICAJaW14X3BjaWVfY29uZmlndXJlX3R5cGUoaW14
-X3BjaWUpOw0KPiA+DQo+ID4gLQlyZXQgPSBpbXhfcGNpZV9jbGtfZW5hYmxlKGlteF9wY2llKTsN
-Cj4gPiAtCWlmIChyZXQpIHsNCj4gPiAtCQlkZXZfZXJyKGRldiwgInVuYWJsZSB0byBlbmFibGUg
-cGNpZSBjbG9ja3M6ICVkXG4iLCByZXQpOw0KPiA+IC0JCWdvdG8gZXJyX3B3cmN0cmxfcG93ZXJf
-b2ZmOw0KPiA+ICsJaWYgKGlteF9wY2llLT5kcnZkYXRhLT5wcmVfY2xrX2VuYWJsZSkgew0KPiA+
-ICsJCWlmIChpbXhfcGNpZS0+ZHJ2ZGF0YS0+ZW5hYmxlX3JlZl9jbGspIHsNCj4gPiArCQkJcmV0
-ID0gaW14X3BjaWUtPmRydmRhdGEtPmVuYWJsZV9yZWZfY2xrKGlteF9wY2llLA0KPiB0cnVlKTsN
-Cj4gPiArCQkJaWYgKHJldCkgew0KPiA+ICsJCQkJZGV2X2VycihkZXYsICJGYWlsZWQgdG8gZW5h
-YmxlIFBDSWUNCj4gUkVGQ0xLXG4iKTsNCj4gPiArCQkJCWdvdG8gZXJyX2Nsa19kaXNhYmxlOw0K
-PiA+ICsJCQl9DQo+ID4gKwkJfQ0KPiANCj4gW1NldmVyaXR5OiBMb3ddDQo+IERvZXMganVtcGlu
-ZyB0byBlcnJfY2xrX2Rpc2FibGUgaGVyZSB0cmlnZ2VyIGFuIHVucGFpcmVkDQo+IGVuYWJsZV9y
-ZWZfY2xrKGlteF9wY2llLCBmYWxzZSkgY2FsbD8NCj4gDQo+IGlteF9wY2llX2Nsa19kaXNhYmxl
-KCkgY2FsbHMgZW5hYmxlX3JlZl9jbGsoaW14X3BjaWUsIGZhbHNlKSBiZWZvcmUNCj4gY2xrX2J1
-bGtfZGlzYWJsZV91bnByZXBhcmUoKSwgdW5saWtlIGlteF9wY2llX2Nsa19lbmFibGUoKSB3aGlj
-aCBvbmx5DQo+IGRpc2FibGVzIGJ1bGsgY2xvY2tzIG9uIGVycm9yLiAgQWx0aG91Z2ggbGF0ZW50
-IHdoaWxlDQo+IGlteDk1X3BjaWVfZW5hYmxlX3JlZl9jbGsoKSByZXR1cm5zIDAsIG9ubHkgYnVs
-ayBjbG9ja3Mgc2hvdWxkIGJlIHVud291bmQuDQpUbyBzaW1wbGlmeSB0aGUgZXJyb3LigJFoYW5k
-bGluZyBwYXRoLCBJIG5vdyBqdW1wIHN0cmFpZ2h0IHRvIGVycl9jbGtfZGlzYWJsZSgpDQp0byB0
-dXJuIHRoZSBjbG9jayBvZmYgd2hlbiBhbiBlcnJvciBvY2N1cnMuIEkgd2lsbCBtb2RpZnkgdGhl
-IGNvZGUgc28gdGhhdA0KZWFjaCBzdWNjZXNzZnVsIGVuYWJsZV9yZWZfY2xrKC4uLiwgdHJ1ZSkg
-aXMgcGFpcmVkIHdpdGggYSBtYXRjaGluZw0KZW5hYmxlX3JlZl9jbGsoLi4uLCBmYWxzZSkgaW4g
-dGhlIGVycm9yIHBhdGgsIGVuc3VyaW5nIGEgYmFsYW5jZWQNCmVuYWJsZS9kaXNhYmxlIHNlcXVl
-bmNlIGxhdGVyLg0KDQo+IA0KPiA+ICsJfSBlbHNlIHsNCj4gPiArCQlyZXQgPSBpbXhfcGNpZV9j
-bGtfZW5hYmxlKGlteF9wY2llKTsNCj4gPiArCQlpZiAocmV0KSB7DQo+ID4gKwkJCWRldl9lcnIo
-ZGV2LCAidW5hYmxlIHRvIGVuYWJsZSBwY2llIGNsb2NrczogJWRcbiIsDQo+IHJldCk7DQo+ID4g
-KwkJCWdvdG8gZXJyX3B3cmN0cmxfcG93ZXJfb2ZmOw0KPiA+ICsJCX0NCj4gPiAgCX0NCj4gDQo+
-IFtTZXZlcml0eTogTWVkaXVtXQ0KPiBEb2VzIGJ5cGFzc2luZyBpbXhfcGNpZV9jbGtfZW5hYmxl
-KCkgb24gaS5NWDk1IGRyb3AgdGhlIHVzbGVlcF9yYW5nZSgyMDAsDQo+IDUwMCkgY2xvY2sgc3Rh
-YmlsaXphdGlvbiBkZWxheT8NClRoaXMgZGVsYXkgaXMgbm90IHJlcXVpcmVkIGJ5IGkuTVg5NSBQ
-Q0llIHJlZmVyIHRvIHRoZSBSTS4gU28sIHRoaXMgZGVsYXkgaXMNCmRyb3BwZWQgaGVyZS4NCg0K
-QmVzdCBSZWdhcmRzDQpSaWNoYXJkIFpodQ0KPiANCj4gUHJldmlvdXNseSBhbGwgdmFyaWFudHMg
-d2FpdGVkIDIwMC01MDB1cyBpbiBpbXhfcGNpZV9jbGtfZW5hYmxlKCkgYWZ0ZXINCj4gZW5hYmxp
-bmcgY2xvY2tzIGFuZCBSRUZDTEsuICBOb3cgbmVpdGhlciBpbXg5NV9wY2llX3ByZV9jbGtfZW5h
-YmxlKCkNCj4gKGJlZm9yZSBSRUZfVVNFX1BBRCBzZXR1cCBhbmQgY29sZCByZXNldCkgbm9yIHRo
-ZSBlbmFibGVfcmVmX2NsaygpIHBhdGgNCj4gYWZ0ZXIgcmVzZXQgd2FpdHMgZm9yIGNsb2NrcyB0
-byBzdGFiaWxpemUuDQo+IA0KPiBUaGUgaS5NWDk1IHJlZmVyZW5jZSBjbG9jayBnYXRlIGluIGNs
-ay1pbXg5NS1ibGstY3RsLmMgaXMgYSByYXcgQ0xLX0dBVEUNCj4gTU1JTyB3cml0ZSB3aXRoIG5v
-IHNldHRsaW5nIGRlbGF5LiAgT24gSU1YOTVfRVAsIG9yIFJDIGJvYXJkcyB3aXRob3V0IGENCj4g
-cmVzZXQgR1BJTywgaW14X3BjaWVfYXNzZXJ0X3BlcnN0KGlteF9wY2llLCBmYWxzZSkgcmV0dXJu
-cyBpbW1lZGlhdGVseSwNCj4gZW50ZXJpbmcgaW14OTVfcGNpZV93YWl0X2Zvcl9waHlfcGxsX2xv
-Y2soKSB3aXRoIG5vIHN0YWJpbGl6YXRpb24gd2FpdC4NCj4gDQo+IC0tDQo+IFNhc2hpa28gQUkg
-cmV2aWV3IMK3IGh0dHBzOi8vc2FzaGlrby5kZXYvIy9wYXRjaHNldC8yMDI2MTIyMTA3MjY0Ni4z
-OTk2NDE2LQ0KPiAxLWhvbmd4aW5nLnpodUBvc3MubnhwLmNvbT9wYXJ0PTENCg==
+Hi Dario,
+
+On Sat, Dec 19, 2026 at 08:50:48AM +0100, Dario Binacchi wrote:
+> With CPU0 powered down, a read of the peripheral ID registers of the
+> ETMs blocks until CPU0 is powered up again.
+> 
+> Since commit 65705b18162b ("cpuidle: psci: Move initialization a bit
+> earlier in the boot sequence") CPU0 may already be in cpu-pd-wait when
+> the AMBA bus reads them. The boot then stalls or hangs until the
+> watchdog resets the board.
+
+Thanks for tracking this down.
+
+> Provide the peripheral ID in the device tree, as it was before commit
+> ba345b77fae7 ("arm64: dts: imx8mp: remove arm,primecell-periphid at etm
+> nodes"), so that the registers are no longer read at boot.
+
+Restoring arm,primecell-periphid would avoid the read. Could we handle
+this in the AMBA bus driver so the fix also works with existing DTBs?
+
+On i.MX8MP, the ETM nodes have a "cpu" phandle but no "power-domains"
+property. AMBA enables apb_pclk, but that alone doesn't keep the
+associated CPU awake.
+
+The change below uses a CPU hotplug callback to read the ID on that
+CPU, either at device registration or when the CPU comes online.
+Could you confirm if it can fix the issue?
+
+Thanks,
+Leo
+
+---8<---
+
+From f60968200404de93a4864cc70ef1378c8fba228f Mon Sep 17 00:00:00 2001
+From: Leo Yan <leo.yan@arm.com>
+Date: Fri, 18 Dec 2026 22:04:18 +0000
+Subject: [PATCH] amba: Read ID registers on the associated CPU
+
+Since commit 65705b18162b ("cpuidle: psci: Move initialization a bit
+earlier in the boot sequence"), PSCI idle initialization has run at the
+subsys_initcall level. A CPU can now enter deep idle and power down
+its CoreSight ETM before AMBA reads the ID registers. Accessing the
+powered-down ETM from another CPU can hang the bus.
+
+For devices with a DT "cpu" phandle and no predefined ID, read the
+ID on the associated CPU to keep it awake during the access. Use a
+hotplug callback to do this at registration or when the CPU comes
+online. Skip subsequent reads once the ID is cached.
+
+Defer matching until the ID is available. The callback can cache the
+ID after amba_device_add() suppresses KOBJ_ADD, so send the deferred
+uevent on the next match.
+
+Remove the embedded hotplug node on registration failure or before
+device teardown so the callback cannot race with device release.
+
+Fixes: 65705b18162b ("cpuidle: psci: Move initialization a bit earlier in the boot sequence")
+Signed-off-by: Leo Yan <leo.yan@arm.com>
+---
+ drivers/amba/bus.c       | 106 +++++++++++++++++++++++++++++++++++++--
+ include/linux/amba/bus.h |   2 +
+ 2 files changed, 104 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/amba/bus.c b/drivers/amba/bus.c
+index d721d64a98580..0f14f05bfbc4c 100644
+--- a/drivers/amba/bus.c
++++ b/drivers/amba/bus.c
+@@ -6,6 +6,7 @@
+  */
+ #include <linux/module.h>
+ #include <linux/init.h>
++#include <linux/cpuhotplug.h>
+ #include <linux/device.h>
+ #include <linux/string.h>
+ #include <linux/slab.h>
+@@ -103,6 +104,8 @@ static struct attribute *amba_dev_attrs[] = {
+ };
+ ATTRIBUTE_GROUPS(amba_dev);
+ 
++static int amba_hp_state __ro_after_init = CPUHP_INVALID;
++
+ static int amba_read_periphid(struct amba_device *dev)
+ {
+ 	struct reset_control *rstc;
+@@ -177,6 +180,74 @@ static int amba_read_periphid(struct amba_device *dev)
+ 	return ret;
+ }
+ 
++static int amba_cpu_online(unsigned int cpu, struct hlist_node *node)
++{
++	struct amba_device *dev = hlist_entry(node, struct amba_device, hp_node);
++
++	/* The peripheral ID does not change across CPU hotplug cycles */
++	if (cpu != dev->cpu || dev->periphid)
++		return 0;
++
++	guard(mutex)(&dev->periphid_lock);
++	amba_read_periphid(dev);
++	return 0;
++}
++
++static int amba_get_cpu(struct amba_device *dev, int *cpu)
++{
++	struct device_node *np __free(device_node) = NULL;
++	int id;
++
++	if (!of_property_present(dev->dev.of_node, "cpu")) {
++		*cpu = -1;
++		return 0;
++	}
++
++	np = of_parse_phandle(dev->dev.of_node, "cpu", 0);
++	if (!np)
++		return -EINVAL;
++
++	id = of_cpu_node_to_id(np);
++	if (id < 0)
++		return id;
++
++	*cpu = id;
++	return 0;
++}
++
++static int amba_init_periphid(struct amba_device *dev)
++{
++	int ret;
++
++	ret = amba_get_cpu(dev, &dev->cpu);
++	if (ret)
++		return ret;
++
++	if (dev->cpu < 0)
++		return amba_read_periphid(dev);
++
++	if (amba_hp_state < 0)
++		return amba_hp_state;
++
++	/*
++	 * CPU idle can power down CPU-associated devices such as ETMs.
++	 * Read the IDs on that CPU, either now or when it comes online.
++	 */
++	ret = cpuhp_state_add_instance(amba_hp_state, &dev->hp_node);
++	if (ret)
++		return ret;
++
++	return dev->periphid ? 0 : -EPROBE_DEFER;
++}
++
++static void amba_remove_cpu(struct amba_device *dev)
++{
++	if (hlist_unhashed_lockless(&dev->hp_node))
++		return;
++
++	cpuhp_state_remove_instance_nocalls(amba_hp_state, &dev->hp_node);
++}
++
+ static int amba_match(struct device *dev, const struct device_driver *drv)
+ {
+ 	struct amba_device *pcdev = to_amba_device(dev);
+@@ -185,7 +256,8 @@ static int amba_match(struct device *dev, const struct device_driver *drv)
+ 
+ 	mutex_lock(&pcdev->periphid_lock);
+ 	if (!pcdev->periphid) {
+-		ret = amba_read_periphid(pcdev);
++		/* CPU-associated devices get their IDs in amba_cpu_online() */
++		ret = pcdev->cpu >= 0 ? -EPROBE_DEFER : amba_read_periphid(pcdev);
+ 
+ 		/*
+ 		 * Returning any error other than -EPROBE_DEFER from bus match
+@@ -197,6 +269,14 @@ static int amba_match(struct device *dev, const struct device_driver *drv)
+ 			mutex_unlock(&pcdev->periphid_lock);
+ 			return -EPROBE_DEFER;
+ 		}
++	}
++
++	/*
++	 * amba_cpu_online() can read the ID after amba_device_add() has
++	 * suppressed KOBJ_ADD. Send the deferred uevent even when the ID
++	 * is already cached.
++	 */
++	if (dev_get_uevent_suppress(dev)) {
+ 		dev_set_uevent_suppress(dev, false);
+ 		kobject_uevent(&dev->kobj, KOBJ_ADD);
+ 	}
+@@ -430,7 +510,22 @@ EXPORT_SYMBOL_GPL(dev_is_amba);
+ 
+ static int __init amba_init(void)
+ {
+-	return bus_register(&amba_bustype);
++	int ret;
++
++	ret = bus_register(&amba_bustype);
++	if (ret)
++		return ret;
++
++	if (of_have_populated_dt()) {
++		amba_hp_state = cpuhp_setup_state_multi(CPUHP_AP_ONLINE_DYN,
++							"amba:online",
++							amba_cpu_online, NULL);
++		if (amba_hp_state < 0)
++			pr_warn("amba: failed to register CPU online callback: %d\n",
++				amba_hp_state);
++	}
++
++	return 0;
+ }
+ 
+ postcore_initcall(amba_init);
+@@ -547,13 +642,15 @@ int amba_device_add(struct amba_device *dev, struct resource *parent)
+ 		 * generation of uevents until we can read the pid and cid
+ 		 * registers.  See also amba_match().
+ 		 */
+-		if (amba_read_periphid(dev))
++		if (amba_init_periphid(dev))
+ 			dev_set_uevent_suppress(&dev->dev, true);
+ 	}
+ 
+ 	ret = device_add(&dev->dev);
+-	if (ret)
++	if (ret) {
++		amba_remove_cpu(dev);
+ 		release_resource(&dev->res);
++	}
+ 
+ 	return ret;
+ }
+@@ -639,6 +736,7 @@ EXPORT_SYMBOL_GPL(amba_device_put);
+  */
+ void amba_device_unregister(struct amba_device *dev)
+ {
++	amba_remove_cpu(dev);
+ 	device_unregister(&dev->dev);
+ }
+ EXPORT_SYMBOL(amba_device_unregister);
+diff --git a/include/linux/amba/bus.h b/include/linux/amba/bus.h
+index 80a74cd2da7ec..aae0738a753b2 100644
+--- a/include/linux/amba/bus.h
++++ b/include/linux/amba/bus.h
+@@ -68,6 +68,8 @@ struct amba_device {
+ 	struct device_dma_parameters dma_parms;
+ 	unsigned int		periphid;
+ 	struct mutex		periphid_lock;
++	struct hlist_node	hp_node;
++	int			cpu;
+ 	unsigned int		cid;
+ 	struct amba_cs_uci_id	uci;
+ 	unsigned int		irq[AMBA_NR_IRQS];
+-- 
+2.34.1
+
