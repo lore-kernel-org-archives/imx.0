@@ -1,56 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864222;
-	b=uLkPTerPa1C6lANWKX4na5oYAKr0FE8ke6+KTjpl+pHosh12ALuaHn1zcL653I7Ff9qC
-	 th16t/CVdHqtjGTJH22sJFv6dFmBDR9IlP7isMRVcpzGYT9Tl8Qpoas9uVBwKkgFdtyYl
-	 fc5DAd34YZFqIDyFhB7v55gh3NG3suz92zIt61TSLdrA+PH5cburg4H+XSqR/aujW7jR2
-	 z2vcrGkRiyWqoxYoaauUahbYZ7Uve8ww/DNTPiSTNxJBaMro552VS9PRsE2CPSCqz9o2C
-	 mWdkrnflo/eptPNjimeGqLrTiVVm5V3X/1EpVgcLeeU3cCUAISYCXZmd0JUrZyrx57Q==
+	t=1797866146;
+	b=KwipKrVsaKSJpMlDQir+FVEK8MDPxAlshG8ObK043DfrO4waAXz1+FY7An/RmdLoOU/u
+	 T+ogapfm9b08zAElpEggVffgQhiN3gLJEwkb+3wDHv29lMc/qCqrS3ezyzmsaz8aeeaX1
+	 8hRMAeUrGlS9ibv437mA4X4XgUCyqHja/cvdf1Afx6av1oGxUIoLyrksyQ+fIO00WxuIp
+	 TWkXnDiw5hMDkcYlGO8fuzOtogldCv4WyXBRgPBhCFIz6HfxTJdwGnl9MsXYmE2HAoFOC
+	 6cX4z2yKmqSn7/eYeL/6E6nLxhfm4eBiK628RXOC1nZwTc3OPNlhZceu7Wl0FYtgkZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864222;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=61ATOuUaSxeOwnSoqj7tQzc4ZaoyhTDRra5GA/EX+Hs=;
-	b=GfT+b6rZ9oKEKZBZix2s2T2vWTcgnhiMFIiylJpN1jh0cz2jyAO3ygrK2ho5dxVQPNcr
-	 cqGFfdWJouPLNeZCZP/yBsaeALBYh1x4juHDwiUKR4oA97Izk9+jAR9g79w21wvKE0bBz
-	 S3uvRjCp4C6DB8pyShpfIa5tv1GvcwCiJaK+lfDz1OZUbraA1b10RPKqhSTCRYZsDQI6J
-	 J+2mBv2t0qUEG6wphmcnvaD4zn5yt/DZB7cwFLZXJwzB8JF95G/RCj88n6OC1NtSpOHNP
-	 PUWJcJsKnEJbHFRITO1f0q6rnYbxxRGiPbkTGmVtYYfYbjCCdELY2inA2tXICPmeH2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797866146;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=dhJX8aZCG1wVRtR84KTE7kazh6ulfG4j6X/2iiWoxPg=;
+	b=ggrsjDxXB0r2urYPUsGYQEBrbHcf8u3hUF+ZOobw/+ofYAgaFZ3lHm0wuRsXg6dkM9vj
+	 W+QHODamD7HGg5bOrmyVeGG7NdvlcEFP24+Dtf7YTuuiI1rFR2VlbfUq4cmfiwDENBKR+
+	 bOcFv9ShstUKZvtiREaj9VeTDGz494MpZ/+PPELymbt52wssZXmOBp51Kw+dDnMGojqeb
+	 Qn9Lggj/4yaDkJtPV291foq9y7dMQzODnD+fQgytNhLNNk1+zSA6149hfb2K2lHmAcRt1
+	 QYjZWMy5kLJKz1gfAfi/ZLclxcbc3mn/JqEHSsoNnvKQGSVa9825Z/3675UexVW8lcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Njw+rDoW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A65F606A31A
-	for <imx@lists.linux.dev>; Mon, 21 Dec 2026 14:43:41 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="gqUd/7HW";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9F4E0606A334;
+	Mon, 21 Dec 2026 15:15:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F4E0606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Njw+rDoW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 961F71F000D9;
-	Mon, 21 Dec 2026 14:43:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797864221;
-	bh=61ATOuUaSxeOwnSoqj7tQzc4ZaoyhTDRra5GA/EX+Hs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Njw+rDoWCKyv3/xqS6vmUGceZFKcXhYdW9NkiLFGy+UEdO3rQjDgdUR4+Gt7W4U5s
-	 W0AwpOKQ7ZE1i2xY3o9HRqSqJLRNUM6Qfy7TKA5ecr3OHFhsA6w4HbNHY8uRR9Qoyz
-	 2Rqb10MIf/UCPKW8hJ0YYWJXxVBr8vP+BaZ5X1mO9G6+ctUcBlwPW7ka1SLXVYjwOX
-	 FRCfcSYdokHBIaQxvCo4ryiTxiaQYZB28oNy3Upk5M7BAAr0IhxTsyqnjdxrosR8MG
-	 rrUTk3vKdgj5ROjY6dqdu02ZNUYcCC9BtxXKQp3rwG4AS9bmW54OJrryNxivFN1sJJ
-	 hU/8rSdQaD9ng==
-Message-ID: <sashiko-outbox-281821@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] firmware: imx: scu: validate hdr->size in
- imx_scu_rx_callback()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Juntao Hu" <hujt25@mail2.sysu.edu.cn>
-Cc: imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261221143017.40278-1-hujt25@mail2.sysu.edu.cn>
-References: <20261221143017.40278-1-hujt25@mail2.sysu.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=gqUd/7HW
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5C7DC1576;
+	Mon, 21 Dec 2026 07:15:42 -0800 (PST)
+Received: from localhost (unknown [10.2.196.114])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id AEE3D3F85F;
+	Mon, 21 Dec 2026 07:15:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797866145; bh=8WgNTU1trnODdLA9vCBMC7QF1NTv3YnwKY+UDTLbE/8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=gqUd/7HWlZYUyPNMD2OZHSki0khswKtGYVPLqiRjXWUlIBSf2D5m3PoyWG11P7Gwv
+	 L6iCOVwv2sIOovLvYAbpHk5zFQOVkl82g62IPyBGoeYVB6LwBPcYjDcaNq9jygqYjy
+	 vAqLol/GSF3QCQV8ef4MN0aKjCf/3MphaqeBkaYo=
+Date: Mon, 21 Dec 2026 15:15:42 +0000
+From: Leo Yan <leo.yan@arm.com>
+To: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Cc: Frank Li <Frank.Li@nxp.com>, coresight@lists.linaro.org,
+	regressions@lists.linux.dev,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thorsten Leemhuis <regressions@leemhuis.info>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Ulf Hansson <ulfh@kernel.org>, James Clark <james.clark@linaro.org>,
+	linux-pm@vger.kernel.org, Mike Leach <mike.leach@arm.com>,
+	Christian Loehle <christian.loehle@arm.com>,
+	linux-amarula@amarulasolutions.com, Peng Fan <peng.fan@nxp.com>,
+	michael@amarulasolutions.com, Conor Dooley <conor+dt@kernel.org>,
+	Fabio Estevam <festevam@gmail.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Shawn Guo <shawnguo@kernel.org>, devicetree@vger.kernel.org,
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2] arm64: dts: imx8mp: Set arm,primecell-periphid in the
+ ETM nodes
+Message-ID: <20261221151542.GR7232@e132581.arm.com>
+References: <20261219075052.3490810-1-dario.binacchi@amarulasolutions.com>
+ <20261221101846.GO7232@e132581.arm.com>
+ <CABGWkvq4CjD=6aZK5kfc8-RoWXAFmHBF3OAykeZB5_NLyAYqwQ@mail.gmail.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -60,108 +80,31 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 14:43:41 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CABGWkvq4CjD=6aZK5kfc8-RoWXAFmHBF3OAykeZB5_NLyAYqwQ@mail.gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] firmware: imx: scu: unexpected rx_mask bits accepted without
-  -EPROTO
-- [Medium] firmware: imx: scu: incomplete MU RX drain on >4-word
-  non-fast_ipc replies
---
+On Mon, Dec 21, 2026 at 03:26:36PM +0100, Dario Binacchi wrote:
 
-commit 4ec2aee825892eed67e421080234c071be61479c
-Author: Juntao Hu <hujt25@mail2.sysu.edu.cn>
+[...]
 
-firmware: imx: scu: validate hdr->size in imx_scu_rx_callback()
+> > On i.MX8MP, the ETM nodes have a "cpu" phandle but no "power-domains"
+> > property. AMBA enables apb_pclk, but that alone doesn't keep the
+> > associated CPU awake.
+> 
+> From what I measured, on this SoC the read depends on the power of
+> CPU0, not of the CPU the ETM belongs to. A read of the etm1 registers
+> from CPU1 blocks while CPU0 is in cpu-pd-wait, and CPU1 powered down
+> does no harm. So reading on the associated CPU would cover etm0 only.
+> This is the question I asked Frank and Peng in the notes of the patch.
 
-This commit validates incoming SCU response sizes against the caller
-buffer capacity, stages responses in an internal buffer protected by
-sc_ipc->rx_lock, and tracks received non-fast_ipc channels with a
-bitmask.
+Sigh... In that case, my proposed patch isn't sufficient for the
+i.MX8MP. I also overlooked the case where apb_pclk isn't ready, as
+you pointed out below. Please disregard my AMBA patch.
 
-> diff --git a/drivers/firmware/imx/imx-scu.c b/drivers/firmware/imx/imx-sc=
-u.c
-> index d879565dc80e7..553b0d6218c13 100644
-> --- a/drivers/firmware/imx/imx-scu.c
-> +++ b/drivers/firmware/imx/imx-scu.c
+I'll reply separately with a possible fix (essentially it is about
+handling PSCI's PC vs OSI modes).
 
-[ ... ]
+Thanks a lot for testing!
 
-> @@ -130,44 +140,84 @@ static void imx_scu_rx_callback(struct mbox_client =
-*c, void *msg)
-
-[ ... ]
-
-> +	if (sc_ipc->rx_mask & BIT(sc_chan->idx)) {
-> +		dev_warn(sc_ipc->dev, "duplicate rx idx %d 0x%08x\n",
-> +			 sc_chan->idx, *data);
-> +		sc_ipc->rx_err =3D -EPROTO;
-> +		sc_ipc->max_rx_size =3D 0;
-> +		complete(&sc_ipc->done);
->  		return;
->  	}
-> =20
->  	if (sc_chan->idx =3D=3D 0) {
->  		hdr =3D msg;
-> -		sc_ipc->rx_size =3D hdr->size;
-> -		dev_dbg(sc_ipc->dev, "msg rx size %u\n", sc_ipc->rx_size);
-> -		if (sc_ipc->rx_size > 4)
-> -			dev_warn(sc_ipc->dev, "RPC does not support receiving over 4 words: %=
-u\n",
-> -				 sc_ipc->rx_size);
-> +		dev_dbg(sc_ipc->dev, "msg rx size %u\n", hdr->size);
-> +		if (!hdr->size || hdr->size > sc_ipc->max_rx_size) {
-> +			dev_warn(sc_ipc->dev, "Invalid rx size %u (max %u)\n",
-> +				 hdr->size, sc_ipc->max_rx_size);
-> +			sc_ipc->rx_err =3D -EPROTO;
-> +			sc_ipc->rx_size =3D clamp_t(u8, hdr->size, 1,
-> +						  SCU_MU_RX_CHAN_NUM);
-
-[Severity: Medium]
-Can clamping rx_size to SCU_MU_RX_CHAN_NUM leave wrapped words undrained
-when the SCU sends an oversized (>4-word) reply in non-fast_ipc mode?
-
-SCU MU responses longer than 4 words wrap modulo 4 across RR0..RR3 (as in
-imx_mu_specific_rx()), so stopping after 4 words leaves words
-4..hdr->size-1 in the MU registers where word 4 on RR0 can spill into the
-next RPC as its header.
-
-Because imx_mu_isr_th() re-enables RIE0 as soon as imx_scu_rx_callback()
-returns for word 0, word 4 on RR0 can also re-trigger rx0 before rx1..rx3
-finish, hitting the duplicate rx_mask check and completing with words 1..3
-still undrained.
-
-> +		} else {
-> +			sc_ipc->rx_size =3D hdr->size;
-> +			if (sc_ipc->rx_mask & ~GENMASK(hdr->size - 1, 0))
-> +				dev_warn(sc_ipc->dev,
-> +					 "unexpected rx mask 0x%x for size %u\n",
-> +					 sc_ipc->rx_mask, hdr->size);
-> +		}
-
-[ ... ]
-
-> +	if (sc_ipc->rx_size) {
-> +		expected =3D GENMASK(sc_ipc->rx_size - 1, 0);
-> +		if ((sc_ipc->rx_mask & expected) =3D=3D expected) {
-> +			sc_ipc->max_rx_size =3D 0;
-> +			complete(&sc_ipc->done);
-> +		}
-> +	}
-
-[Severity: Medium]
-Should unexpected bits in sc_ipc->rx_mask set sc_ipc->rx_err =3D -EPROTO
-instead of only logging a warning?
-
-If stale words from a previously timed-out 3-word RPC arrive on channels
-1 and 2 after a new 2-word RPC arms max_rx_size, rx_mask has
-BIT(1) | BIT(2) set and rx_buf[1] holds stale data.
-
-When channel 0 then arrives with hdr->size =3D=3D 2, the completion check
-only tests (sc_ipc->rx_mask & expected) =3D=3D expected, ignores BIT(2), and
-returns success with the stale word copied into msg.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221143017.4027=
-8-1-hujt25@mail2.sysu.edu.cn?part=3D1
+Leo
