@@ -1,88 +1,85 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797932911;
-	b=x6vdS667lHCCQzOyr4eBbAQSryIFLsazeu0YbDmO/NoZokCEOwkl3KtQjNbHbaJ/H9us
-	 u+xAnk7G+5g2oR1FVXrEgx5UasBVE4Wxk6cbn+osG48imBVNCisoUPtQUMo452UNgGYMn
-	 fJy161g+ezCNk0xjzxX0NYAcfm8dR4BcxaN0aBsJU2zDbq8sJXfP5tbJyNqKf3n2SY1g5
-	 cQfLjSDCVQbDBngvDb6ndkUB4pU6Yg1DS5MZoXklnryM+rP6+8bSpmzx5xr9gezVGPGyW
-	 vrIprMI8pvFiN5gPxEdFhaSC9mbZP6+ydLn3IF8oSYJsY+fUtWmFjs5x1NNxtq7taOQ==
+	t=1797932919;
+	b=414PVySUIIwLgspjnK3ARPiUXwFvJozULlFHpnqqkMLY55XxEvkb2Y7gMndDgdnUMazU
+	 /k7CDgtMSbR5OBnB1hPxOidYw9XUH27lVOokv6u2flxnQLDBQgBKBcef1csN4/CpJwkif
+	 yWHfbA8nNqXLBUaL+8ik+UypOXGOVe9BhqjqEWMDD2iSXNdpCyYx89eqNhI648vAoULUZ
+	 vLIEXkwwvD1wyjO1xL9J/kqjhb5lidNtgQ+ktGg9soVvQdEVRu3NZ7bFYTuLBI/Wg35bz
+	 vRQuhO0L7xYQxFdinkM89WgFCm+xK+HWd6e/NJ2GsLWYixY7Ku19gBgX06rb5zQI5wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797932911;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797932919;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=FAxcfHReFvOzp+tx3ge8d4i+knA2I7OGOYoTCGGNtDs=;
-	b=qLQ/lYPXWXk2gxiCReAI5i88jhnSeumQQzGeT7kiaqMB0L1n2XslAH6UvBwCnKiCWHIe
-	 X7DCkt5K6Jx54otf5+qwtPlSKXwN6We917ePfmONKK7DrmXdk2/T7SI9K0q2jqQuC6N2x
-	 kcRAwpZvQ2WnVAGc/JPRPSNcaSTh3Lf4J6drE+mjSrYQeellzZD9ow9oYgt3YafR4uWnL
-	 bhsi1RUPsVVnq6bkxo+FYfOtio8BazzjQ89Xuw62h6YSxyHCfSwirieBZviOcTv7luuQF
-	 zE0QXk990Sa2YkyhjMBAy5dfXwv6Pe4CRjX8aDQiRR0DlQGAfe6VVd5ADLowrqPPAwA==
+	bh=27dqUFB1VQMCh+qt2iluFGGB66tdtEF+EDi+0NpeOYY=;
+	b=FzmkGcIrMVUsOETEObrH5wlzBbldKoQj0bG2RG2We2QUGovQ15nFYwDACo8eGpdYRJQg
+	 hx+RS/YJGeUP1msRC147Ldvg/Jr6sX+WlT/y74zVYadc8YzbifUZomEvEc2mbmw5Oqv5Z
+	 wes2G3RDrhufkDO7Yq/5CQU35w1+JsQ4rmc76bc1gFrEf7kniAH7ru3jYir5fGCndcNfm
+	 aS0lBGLUwqMdEEV1Dyj7oeRWspQifwbSuwLcJPBbhV0payVRco6h1bW2sJaGGw2X3eCKm
+	 X/ea/YpIsOpoKOlERrZJVANb1uYueo+gy91DnNQt4MVyU6HhCxNUv0U3yyhE1/vOEuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BNV8MOKd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JD0Vrevh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E03CD606A31A;
-	Tue, 22 Dec 2026 09:48:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94DA0606A689;
+	Tue, 22 Dec 2026 09:48:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BNV8MOKd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECE401F000D9;
-	Tue, 22 Dec 2026 09:48:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JD0Vrevh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9702C1F000D9;
+	Tue, 22 Dec 2026 09:48:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797932910;
-	bh=FAxcfHReFvOzp+tx3ge8d4i+knA2I7OGOYoTCGGNtDs=;
+	s=k20260515; t=1797932919;
+	bh=27dqUFB1VQMCh+qt2iluFGGB66tdtEF+EDi+0NpeOYY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BNV8MOKdpdTmJAq1uZDQeScYJj0LVBfRgEWuHcpAb+87EKpO7POf9nFOeKSyTJ6ys
-	 KeOhCW5HNDfoeNjTaMAu6q6c2+eALyTKWYjNdygOUtXEEK92TibnZJ9O6nEUUKwN0Z
-	 QE9BflX2bE6fbWesCow7Zt+B4mPm8xB9PhodREAzKv8FVI74d6p2WLSlyU3xhE7Rxw
-	 ULNTalSUc6rePOJ+0GTQMXsj1AEYG5xQ7uw47/nQmW9Iox6wL0IhGcr/4OJWRZikdN
-	 S64wL717wGkWV4zm6Tv3fZ+vrNS4n1CSrtwPRJ7zCX678+z3rGyfmdMkU4PvppQHqA
-	 QLkoD0JIUBmXg==
-Date: Tue, 22 Dec 2026 10:48:28 +0100
+	b=JD0VrevhuI80oNjmKFcDSYzDIoAb2MFwT6jIvdi4CQAi5QFDFGKGuDKkqAXdNQ3w+
+	 gztRh8NWuwlSdMjqMILWxoJmPOlywEo+x7IzkospHapNxGX2s91AVrIqhMMEtSe+bb
+	 jzf9802RHOj8C/CowVdFFXquQe5j9pV+1RWW6oUW6j4bC+HkkD6d3qC8C0WzP6OMVO
+	 tVOKIh4mDaP//m32pkBUU4HmPCj5cIOr2fiUwASZKhFzu4pOWtkZ2JGxz1yl3KU9FK
+	 Sx+b9BdBc6xZujreLpqPZqQGSscAZ293nKhSLCzFd1SAtO4VdqllQghNo9FE4ADDbP
+	 g71GBgq+gcHYQ==
+Date: Tue, 22 Dec 2026 10:48:37 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Willem de Bruijn <willemb@google.com>
-Cc: Joseph Telaak via B4 Relay <devnull+joseph.telaak.dev@kernel.org>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
-	Samuel Holland <samuel@sholland.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Kevin Hilman <khilman@baylibre.com>, =?utf-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
-	Vladimir Oltean <olteanv@gmail.com>, Claudiu Manoil <claudiu.manoil@nxp.com>, 
-	Wei Fang <wei.fang@nxp.com>, Clark Wang <xiaoning.wang@nxp.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>, 
-	Heiko Stuebner <heiko@sntech.de>, Yixun Lan <dlan@kernel.org>, 
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Parthiban Veerasooran <parthiban.veerasooran@microchip.com>, 
-	Inochi Amaoto <inochiama@gmail.com>, Jerome Brunet <jbrunet@baylibre.com>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Frank Li <frank.li@nxp.com>, Shenwei Wang <shenwei.wang@nxp.com>, 
-	Pengutronix Kernel Team <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, 
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Maxime Ripard <mripard@kernel.org>, 
-	Florian Fainelli <f.fainelli@gmail.com>, Nicolas Ferre <nicolas.ferre@microchip.com>, 
-	Claudiu Beznea <claudiu.beznea@microchip.com>, Paul Cercueil <paul@crapouillou.net>, 
-	Gerhard Engleder <gerhard@engleder-embedded.com>, Po-Yu Chuang <ratbert@faraday-tech.com>, 
-	Shawn Guo <shawnguo@kernel.org>, NXP Linux Team <linux-imx@nxp.com>, 
-	Marcin Wojtas <marcin.s.wojtas@gmail.com>, Lorenzo Bianconi <lorenzo@kernel.org>, 
-	Felix Fietkau <nbd@nbd.name>, Oleksij Rempel <o.rempel@pengutronix.de>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	David Wu <david.wu@rock-chips.com>, Vivian Wang <wangruikang@iscas.ac.cn>, 
-	Christophe Roullier <christophe.roullier@foss.st.com>, Stefan Wahren <wahrenst@gmx.net>, 
-	Alexey Charkov <alchark@flipper.net>, Michal Gorlas <michal.gorlas@9elements.com>, 
-	Marcello Sylvester Bauer <marcello.bauer@9elements.com>, netdev@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-sunxi@lists.linux.dev, linux-amlogic@lists.infradead.org, imx@lists.linux.dev, 
-	linux-arm-msm@vger.kernel.org, linux-rockchip@lists.infradead.org, 
-	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, linux-mediatek@lists.infradead.org, 
-	Joseph Telaak <joseph@telaak.dev>
+To: Joseph Telaak <joseph@telaak.dev>
+Cc: =?utf-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Parthiban Veerasooran <parthiban.veerasooran@microchip.com>, 
+	Shawn Guo <shawnguo@kernel.org>, Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>, 
+	Paul Cercueil <paul@crapouillou.net>, Yixun Lan <dlan@kernel.org>, 
+	Marcin Wojtas <marcin.s.wojtas@gmail.com>, Felix Fietkau <nbd@nbd.name>, 
+	Pengutronix Kernel Team <kernel@pengutronix.de>, Kevin Hilman <khilman@baylibre.com>, 
+	Fabio Estevam <festevam@gmail.com>, Jakub Kicinski <kuba@kernel.org>, 
+	Christophe Roullier <christophe.roullier@foss.st.com>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
+	Claudiu Beznea <claudiu.beznea@microchip.com>, Marcello Sylvester Bauer <marcello.bauer@9elements.com>, 
+	linux-kernel@vger.kernel.org, Oleksij Rempel <o.rempel@pengutronix.de>, 
+	linux-arm-kernel@lists.infradead.org, Sascha Hauer <s.hauer@pengutronix.de>, 
+	Konrad Dybcio <konradybcio@kernel.org>, linux-rockchip@lists.infradead.org, 
+	linux-amlogic@lists.infradead.org, Florian Fainelli <f.fainelli@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, Rob Herring <robh@kernel.org>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Wei Fang <wei.fang@nxp.com>, Paolo Abeni <pabeni@redhat.com>, 
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Eric Dumazet <edumazet@kernel.org>, 
+	Alexey Charkov <alchark@flipper.net>, linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Chen-Yu Tsai <wens@kernel.org>, 
+	Maxime Ripard <mripard@kernel.org>, Nicolas Ferre <nicolas.ferre@microchip.com>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+	Bjorn Andersson <andersson@kernel.org>, devicetree@vger.kernel.org, 
+	Michal Gorlas <michal.gorlas@9elements.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	linux-riscv@lists.infradead.org, Stefan Wahren <wahrenst@gmx.net>, 
+	Heiko Stuebner <heiko@sntech.de>, Frank Li <frank.li@nxp.com>, NXP Linux Team <linux-imx@nxp.com>, 
+	Conor Dooley <conor+dt@kernel.org>, Jerome Brunet <jbrunet@baylibre.com>, spacemit@lists.linux.dev, 
+	imx@lists.linux.dev, Vladimir Oltean <olteanv@gmail.com>, 
+	Clark Wang <xiaoning.wang@nxp.com>, linux-sunxi@lists.linux.dev, 
+	Vivian Wang <wangruikang@iscas.ac.cn>, David Wu <david.wu@rock-chips.com>, 
+	linux-mediatek@lists.infradead.org, Inochi Amaoto <inochiama@gmail.com>, 
+	Claudiu Manoil <claudiu.manoil@nxp.com>, Shenwei Wang <shenwei.wang@nxp.com>, 
+	Gerhard Engleder <gerhard@engleder-embedded.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	Po-Yu Chuang <ratbert@faraday-tech.com>
 Subject: Re: [PATCH net-next] dt-bindings: net: Move nvmem-cells into the
  bindings that use them
-Message-ID: <20261222-enigmatic-blond-vole-19f7cb@quoll>
+Message-ID: <20261222-benevolent-jellyfish-from-ganymede-fb6e0e@quoll>
 References: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
- <willemb.17d233ba165a1@google.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -94,45 +91,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <willemb.17d233ba165a1@google.com>
+In-Reply-To: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
 
-On Wed, Dec 16, 2026 at 07:15:47PM -0500, Willem de Bruijn wrote:
-> Joseph Telaak via B4 Relay wrote:
-> > From: Joseph Telaak <joseph@telaak.dev>
-> > 
-> > ethernet-controller.yaml defines nvmem-cells and nvmem-cell-names for a
-> > single mac-address cell, and every Ethernet binding includes it. A
-> > device with a cell of its own, such as the factory calibration of the
-> > RGMII delay lines on the Siflower SF19A2890 GMAC, cannot add it: the
-> > common schema rejects any other name, and loosening it would let every
-> > binding that does not narrow the properties accept any cell.
-> > 
-> > Define the properties in each binding that uses them, and drop them
-> > from the common schema. Those are the 16 bindings with nodes that take
-> > their MAC address from nvmem, in net-next or queued in linux-next,
-> > ethernet-switch-port.yaml for the switch ports that do, and four
-> > bindings that listed the properties as "true", leaving the constraint
-> > to the common schema. Each allows the single mac-address cell, as
-> > before. The users were found by running dtbs_check on both trees, on
-> > arm, arm64, mips and riscv, the only architectures whose device trees
-> > use nvmem cells, without the properties in the common schema.
-> > 
-> > A binding that does not list the properties no longer allows them, so a
-> > board can take its MAC address from nvmem only where its controller's
-> > binding does.
-> > 
-> > Suggested-by: Rob Herring <robh@kernel.org>
-> > Link: https://lore.kernel.org/r/20261208160129.GA411475-robh@kernel.org
-> > Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+
+On Tue, 08 Dec 2026 22:47:17 -0500, Joseph Telaak wrote:
+> ethernet-controller.yaml defines nvmem-cells and nvmem-cell-names for a
+> single mac-address cell, and every Ethernet binding includes it. A
+> device with a cell of its own, such as the factory calibration of the
+> RGMII delay lines on the Siflower SF19A2890 GMAC, cannot add it: the
+> common schema rejects any other name, and loosening it would let every
+> binding that does not narrow the properties accept any cell.
 > 
-> This needs a device tree binding maintainer ACK.
+> Define the properties in each binding that uses them, and drop them
+> from the common schema. Those are the 16 bindings with nodes that take
+> their MAC address from nvmem, in net-next or queued in linux-next,
+> ethernet-switch-port.yaml for the switch ports that do, and four
+> bindings that listed the properties as "true", leaving the constraint
+> to the common schema. Each allows the single mac-address cell, as
+> before. The users were found by running dtbs_check on both trees, on
+> arm, arm64, mips and riscv, the only architectures whose device trees
+> use nvmem cells, without the properties in the common schema.
 > 
-> I see the Suggested-by, but that is not quite the same.
+> A binding that does not list the properties no longer allows them, so a
+> board can take its MAC address from nvmem only where its controller's
+> binding does.
+> [...]
 
-With a bit of delay, I provided now one. I guess it will wait for end of
-merge window anyway.
-
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
+
+
+
 
