@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.41.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797951807;
-	b=xY6Woq9rq3qxFnkzZIsd/uhFul/SD2uEffWm85TnjLuvnyeEf4k9Pt2tQGaRx6QH8SZh
-	 hQKzH5zNWXMh/f9gNKQl19At3tpl8s7AZEWcyruVYHLBsmNF5wvZEYQLMwiILb9B02kVF
-	 rNuyGlmZkJvD6M+YjDHuCwVKTsqPMi6agcyvSObN0JL2FzaxL08BKiLz4PPgSy8HH4gLI
-	 uWsJYZ+NIxmUGuV8qnHY1MDX9rgiSpDTO3LO/vFHdsgbbxW1xSjTk5l7yXHGdufpWCusI
-	 Dh0toktgYIcC2T7mTAjKOMiCtpxgmrZYaW3fkL2YSLM6Re0ljbPRn7YRNmfwXDxGuRg==
+	t=1797952490;
+	b=Y4+VJz0+a7AX4eANSB93qkkKp6EeqU5UijOqOldTO9teaFdYYaPmX7Hhw5Jw+9y9GYbw
+	 fblhYYioWZZXyHhpqexh1IytVm3gasBTpzFy7O7zrzTYjQL7nPzkS+6udhRjTR3sz1tLd
+	 5E8h4kDRv86vChR4/O4R4Kr1qbwU/eMnRlRY3tfd+r8K/pqckB6/qC75vvgSHjO/2yWr3
+	 fWr5Hp74SWQGI257YonajPSeWS1nKj40E8zdw1xgjz+NXXdlG6haLsNc5HgRHtXyCrcLP
+	 kBJV+q0LzzwNobTkP5cVkT8Ip19J9TjyWh3qMjdXamkKoUQLFBI/6Q3eGZM4cqsMkaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797951807;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Spam-Score:X-Spam-Bar:X-Spam-Report;
-	bh=UuDbaW9BXRQFbb96b1EKZErxF7lcyra6BeQjVPOSWSI=;
-	b=LVXPkgHeg7VHCcbNIEWkvmBVIZ/Z0cODAkhLK+ULogP0xdJUEId62qKkB8oLXmn31gZC
-	 F6rza4d3ZtYUjkIvK3JmFyo6tmS71OX8R8X3udmBhunqmE80QMJa0U67kfrCl5vqXIgxv
-	 HAgzGxicfYqAgeQFF+0cY005QsA5FWNw2EwX36HyPJdyndD+H5knPHS5ocCwd6Y0J3Ck6
-	 BSOW5M3s04jfJfGe7MHn4OKizAAAKU+FV5+kZY7DlI7yv0JNfrYIp3iddruHqIzzlZf91
-	 cTnpfVAQnOEOwcvKSyNalPE888ClSlyxAK/xHkSzjohTfMM6p6o9GVuwmgSthf2r1ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797952490;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=UKqWY7QFQWBMscDDLy2GO+ukqJ6yYppoEtIfpou6mbs=;
+	b=xSs72j0cjZtcJjF51cRYy0klcf3N+JXcyt7f8Aogs75p1dsvY2/JS/fG2E04/HnUnOeU
+	 LQ8wxrs32FS7OaGjh2Wor7HO5wv32PfWyKixfqzi5Kv/kkcliYyIwBFMBjAhcgaFn/AFZ
+	 aH+dqDE4VWAgnpTjHy++AnHQsnLIuNk99cVL2NgXV19fNg0G3fz6hz0jwt2hcl9qFIJLm
+	 bcAK3OCk8vMJWm7HyuYByPIYWV31NXCkeMdIOy0H+yIDQ1LZlIjYAvOWnPggcEu9vwREF
+	 weoZ9Jmx/l33CTtbyXObR8XqSI+kDXdC7BipYIXqOIoXIxSOduCDmL3QDBMUhzGSnBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=emfend.at;
-	spf=pass smtp.mailfrom=emfend.at;
-	dkim=pass header.d=emfend.at header.i=@emfend.at header.a=rsa-sha256 header.s=mail header.b=ZcQ2aPXc;
-	arc=none smtp.remote-ip=168.119.41.54
-Received: from lx20.hoststar.hosting (lx20.hoststar.hosting [168.119.41.54])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="b/MnowaK";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4688660A2611;
-	Tue, 22 Dec 2026 15:03:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4688660A2611
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=emfend.at
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=emfend.at
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65FB9606A333
+	for <imx@lists.linux.dev>; Tue, 22 Dec 2026 15:14:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=emfend.at header.i=@emfend.at header.a=rsa-sha256 header.s=mail header.b=ZcQ2aPXc
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=emfend.at;
-	 s=mail; h=Cc:To:In-Reply-To:References:Message-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Subject:Date:From:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
-	List-Post:List-Owner:List-Archive;
-	bh=UuDbaW9BXRQFbb96b1EKZErxF7lcyra6BeQjVPOSWSI=; b=ZcQ2aPXcFhb7yWqJILNL3y2Swt
-	7wa1BzJ2jf7U61dLq+GeE/0/hku0vjUSaYWfeZjGY/1KcV9+yggYheJV7Jj5vYmpAkgF3WWPoiyXS
-	mBexJwyi8cO+URzVL9elMqCWOUdmPxvmwKUtRm0C338E0vKqKy/UFsUFDZt8HLvqMhXM=;
-Received: from 194-208-226-106.tele.net ([194.208.226.106]:56834 helo=[127.0.1.1])
-	by lx20.hoststar.hosting with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.93)
-	(envelope-from <matthias.fend@emfend.at>)
-	id 1xg1OZ-0039st-1g; Tue, 22 Dec 2026 16:03:19 +0100
-From: Matthias Fend <matthias.fend@emfend.at>
-Date: Tue, 22 Dec 2026 16:03:17 +0100
-Subject: [PATCH 7/7] media: nxp: imx8-isi: m2m: honor data_offset of source
- buffers
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b/MnowaK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AF521F000DA;
+	Tue, 22 Dec 2026 15:14:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797952490;
+	bh=UKqWY7QFQWBMscDDLy2GO+ukqJ6yYppoEtIfpou6mbs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=b/MnowaK4LMBavs8AEg6WKr71gIc1173Tsb8u4j/fT17Xgnu2woGH1t1MNZWJusFl
+	 UDG2VdtDvK+UC/kKNdM04gNLPQezAug0L76+R4pKWqCiMA4SECr4iycwNRZnA/h4P2
+	 Z73PfD8qoCegoBjamnQRq01ixA4RPRIiGWNdD4DBZwEM4TuxwSb0AAtZO83j/JnZSL
+	 KqZEcqD9UeKjRpjAK5UMek2TtKl3UzndoDBSC0HkPsS1tjrb3KeMcSThup4E1uhRAV
+	 W8Hhid64z2vJ2Qd6xItBH/R27YOXEpMcXzwYtA1zVjkrQJFX9AJSmHCIsrocEHTHff
+	 8UmYNut46+vyQ==
+Message-ID: <sashiko-outbox-284507@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 6/7] media: nxp: imx8-isi: m2m: reject horizontal flip
+ with odd widths
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Matthias Fend" <matthias.fend@emfend.at>
+Cc: imx@lists.linux.dev, Frank.Li@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261222-imx8-isi-fixes-v1-6-37dda656b8e9@emfend.at>
+References: <20261222-imx8-isi-fixes-v1-0-37dda656b8e9@emfend.at>
+ <20261222-imx8-isi-fixes-v1-6-37dda656b8e9@emfend.at>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -60,88 +61,116 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-imx8-isi-fixes-v1-7-37dda656b8e9@emfend.at>
-References: <20261222-imx8-isi-fixes-v1-0-37dda656b8e9@emfend.at>
-In-Reply-To: <20261222-imx8-isi-fixes-v1-0-37dda656b8e9@emfend.at>
-To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
- Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Jacopo Mondi <jacopo@jmondi.org>, 
- Dong Aisheng <aisheng.dong@nxp.com>, 
- Stefan Riedmueller <s.riedmueller@phytec.de>, 
- Guoniu Zhou <guoniu.zhou@nxp.com>
-Cc: linux-media@vger.kernel.org, imx@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Christian Hemp <c.hemp@phytec.de>, Matthias Fend <matthias.fend@emfend.at>
-X-Mailer: b4 0.14.2
-X-Spam-Score: -1.0
-X-Spam-Bar: -
-X-Spam-Report: Spam detection software, running on the system "lx20.hoststar.hosting",
- has NOT identified this incoming email as spam.  The original
- message has been attached to this so you can view it or label
- similar future email.  If you have any questions, see
- the administrator of that system for details.
- 
- Content preview:  With horizontal flip and an odd width, the channel doesn't
-    write horizontally subsampled chroma correctly. In tests, chroma samples
-   were lost and the remaining ones shifted by one sample, depending on [...]
-    
- 
- Content analysis details:   (-1.0 points, 5.0 required)
- 
-  pts rule name              description
- ---- ---------------------- --------------------------------------------------
- -1.0 ALL_TRUSTED            Passed through trusted hosts only via SMTP
-  0.0 TVD_RCVD_IP            Message was received from an IP address
-  0.0 KAM_DMARC_STATUS       Test Rule for DKIM or SPF Failure with Strict
-                             Alignment (older systems)
-  0.0 Local_hs_NotFromHoststar Sender is NOT hoststar.(ch|at|com)
-  0.0 Local_hs_NotToHoststar Recipient is NOT hoststar.(ch|at|com)
+Date: Tue, 22 Dec 2026 15:14:49 +0000
 
-The driver ignores the data_offset of source buffers, so the channel
-always reads the frame from the start of the buffer.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] media: imx8-isi: mxc_isi_m2m_vb2_prepare_streaming() rejects
+  OUTPUT STREAMON
+- [Medium] media: imx8-isi: unlocked cap and is_busy reads in
+  mxc_isi_m2m_ctx_s_ctrl()
+- [Low] media: imx8-isi: missing try_ctrl validation for V4L2_CID_HFLIP
+--
 
-Add data_offset to the read address. As it is part of the payload,
-include it in the buffer size check and in the payload.
+commit ffa7d7c4405fe470e129868cd562a735735a717a
+Author: Matthias Fend <matthias.fend@emfend.at>
 
-Fixes: cf21f328fcaf ("media: nxp: Add i.MX8 ISI driver")
-Signed-off-by: Matthias Fend <matthias.fend@emfend.at>
----
- drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c   | 3 ++-
- drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c | 2 ++
- 2 files changed, 4 insertions(+), 1 deletion(-)
+media: nxp: imx8-isi: m2m: reject horizontal flip with odd widths
 
-diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
-index 6886ffeea71c6166fbf0d2b608291ba8d7a4918d..29c727e4fe8d94421ab5d840900d41ec24d3fe73 100644
---- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
-+++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
-@@ -175,7 +175,8 @@ static void mxc_isi_m2m_device_run(void *priv)
- 	src_buf = to_isi_m2m_buffer(src_vbuf);
- 	dst_buf = to_isi_m2m_buffer(dst_vbuf);
- 
--	mxc_isi_channel_set_inbuf(m2m->pipe, src_buf->dma_addrs[0]);
-+	mxc_isi_channel_set_inbuf(m2m->pipe, src_buf->dma_addrs[0] +
-+				  src_vbuf->vb2_buf.planes[0].data_offset);
- 
- 	/* Workaround: vflip writes chroma a line too high for odd heights */
- 	memcpy(dst_addrs, dst_buf->dma_addrs, sizeof(dst_addrs));
-diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-index 78385ab50e16feff4be399fbb7b35a6c598e7cb6..685a94dcd301a4acbe2ebb985d526223a33a0169 100644
---- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-+++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-@@ -977,6 +977,8 @@ int mxc_isi_video_buffer_prepare(struct mxc_isi_dev *isi, struct vb2_buffer *vb2
- 	for (i = 0; i < info->mem_planes; i++) {
- 		unsigned long size = pix->plane_fmt[i].sizeimage;
- 
-+		size += vb2->planes[i].data_offset;
-+
- 		if (vb2_plane_size(vb2, i) < size) {
- 			dev_err(isi->dev, "User buffer too small (%ld < %ld)\n",
- 				vb2_plane_size(vb2, i), size);
+This commit rejects horizontal flip on horizontally subsampled capture
+formats with an odd width when preparing to stream and when setting
+V4L2_CID_HFLIP while the capture queue is busy.
 
--- 
-2.34.1
+> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c b/drivers=
+/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
+> index 04e0f9af434de..6886ffeea71c6 100644
+> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
+> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
 
+[ ... ]
+
+> @@ -258,6 +264,15 @@ static int mxc_isi_m2m_vb2_prepare_streaming(struct =
+vb2_queue *q)
+>  	bool bypass;
+>  	int ret;
+> =20
+> +	if (!mxc_isi_m2m_hflip_supported(&ctx->queues.cap) &&
+> +	    v4l2_ctrl_g_ctrl(v4l2_ctrl_find(&ctx->ctrls.handler,
+> +					    V4L2_CID_HFLIP))) {
+> +		dev_dbg(m2m->isi->dev,
+> +			"horizontal flip requires an even width for %p4cc\n",
+> +			&cap_pix->pixelformat);
+> +		return -EINVAL;
+> +	}
+
+[Severity: Medium]
+Can this reject VIDIOC_STREAMON on the output queue before the capture
+format is finalized?
+
+Both queues share mxc_isi_m2m_vb2_qops, and mxc_isi_m2m_s_fmt_vid()
+propagates the output format to ctx->queues.cap.  Enabling V4L2_CID_HFLIP
+with an odd-width YUYV output format and starting the output queue before
+setting a compatible capture format now fails with -EINVAL.
+
+Restricting this check to V4L2_TYPE_IS_CAPTURE(q->type) would keep
+output-first workflows working.
+
+[ ... ]
+
+> @@ -442,6 +457,10 @@ static int mxc_isi_m2m_ctx_s_ctrl(struct v4l2_ctrl *=
+ctrl)
+> =20
+>  	switch (ctrl->id) {
+>  	case V4L2_CID_HFLIP:
+> +		if (ctrl->val && !mxc_isi_m2m_hflip_supported(&ctx->queues.cap) &&
+> +		    vb2_is_busy(v4l2_m2m_get_dst_vq(ctx->fh.m2m_ctx)))
+> +			return -EINVAL;
+> +
+>  		ctx->ctrls.hflip =3D ctrl->val;
+>  		break;
+
+[Severity: Low]
+Should this validation live in a .try_ctrl callback rather than .s_ctrl?
+
+Because mxc_isi_m2m_ctx_ctrl_ops leaves .try_ctrl unset,
+try_or_set_cluster() skips this check for VIDIOC_TRY_EXT_CTRLS and for
+unchanged values, so VIDIOC_TRY_EXT_CTRLS accepts V4L2_CID_HFLIP=3D1 while
+VIDIOC_S_CTRL rejects it on a busy odd-width capture queue.
+
+A multi-control VIDIOC_S_EXT_CTRLS can also apply earlier controls before
+failing on V4L2_CID_HFLIP.
+
+[Severity: Medium]
+Can mxc_isi_m2m_ctx_s_ctrl() race on ctx->queues.cap and dst_vq->is_busy
+with concurrent ioctls on the same file descriptor?
+
+mxc_isi_m2m_register() leaves vdev->lock NULL, so v4l2_ioctl_get_lock()
+only takes ctx->vb2_lock for queue ioctls.  mxc_isi_m2m_ctx_s_ctrl() runs
+under ctx->ctrls.handler.lock alone, while mxc_isi_m2m_s_fmt_vid() holds
+no lock at all:
+
+CPU0 (VIDIOC_S_CTRL)              CPU1 (VIDIOC_S_FMT)
+lock(&ctx->ctrls.handler.lock)
+mxc_isi_m2m_ctx_s_ctrl()
+                                  mxc_isi_m2m_s_fmt_vid()
+                                    ctx->queues.cap.format =3D *pix;
+  mxc_isi_m2m_hflip_supported()   <-- torn read (old info, new width)
+                                    ctx->queues.cap.info =3D info;
+  ctx->ctrls.hflip =3D 1;
+
+A torn read of ctx->queues.cap can bypass the odd-width check and let
+corrupted chroma frames slip through; the same lockless VIDIOC_S_FMT also
+races with the check in mxc_isi_m2m_vb2_prepare_streaming().
+
+In addition, vb2_is_busy() reads dst_vq->is_busy without ctx->vb2_lock,
+which is a data race on the shared bitfield word in struct vb2_queue and
+allows VIDIOC_S_CTRL to observe is_busy =3D=3D 0 concurrently with
+VIDIOC_REQBUFS.
+
+Note that acquiring ctx->vb2_lock inside mxc_isi_m2m_ctx_s_ctrl() would
+invert the lock order with mxc_isi_m2m_vb2_prepare_streaming(), which
+calls v4l2_ctrl_g_ctrl() while holding ctx->vb2_lock.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-imx8-isi-f=
+ixes-v1-0-37dda656b8e9@emfend.at?part=3D6
