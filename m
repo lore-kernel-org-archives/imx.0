@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.41.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797951804;
-	b=KJENpo1U7A6aKStk52Bep5Zpys0ualw/LdNkDWDxQTyPbNjhHqeLLprHeh3oWRofZLDK
-	 HznG7NROohux7ueHEzQnQs70+Rmbi8n+9NRpQY6emd37lv2oqUVJQJIHUiba9U3vZ+UYR
-	 TelhVTh67eQXy4ubI1YmUG9hVeuAzVcHnR7lXDGD7GP3dFgKSLj0bpkOPz0R7U8jWG4u8
-	 Okq4DJY2T/Mc8pGVnJIq6xwiPc0arXHK29A1Bk84Xu6vBtkP2Fcwmhhb1rcL4bgwLa7pb
-	 YU8yFXrkWQiKP+3ocuKO8RykTAzZEGtQxgI8XooIfOYjyCjn6jzPNVfRxJgo8a3hutA==
+	b=lIxrpORcsDHnOaL/T6ExtB0iWmU5onYXha6Cb4Cp0bjzxGcjB661QcdeaFkZvdYckjJd
+	 JvOfJZUtQbV6c2M2uBfW3QjVY/avhdMmFj11pksgCiMV+Nrn04OhD4Tg6WkgPRhNV0IM8
+	 IqwSoozqC553P9lZhTIjvzbAH3zttAjDFxFnpu9shg6OSbl2h0ghu4XchelNG2sJvBqzX
+	 PKKr3rLI6250CqqiNnpg0X+qJaSbFMbD+H6SwD4ZexIdtnxmIH3Qtbd5hC0/+lrfLltvd
+	 KjElhiPpq83SK7VLqyaQy8Y72a8/yhb76fzIHRgnP52uOe6yrvgyFbftQuTcEDHiPXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797951804;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Spam-Score:X-Spam-Bar:X-Spam-Report;
-	bh=7cchbfmZCgijdNnyEqQutqkfP3rlHq7imctIPvphdPI=;
-	b=WKbNm4yJI3P55x8rA56y5Gh+Kqod+5JCJzwh5XZTMl+kVkXj+rkmwqQNaJsDqp5HMyqP
-	 4yC8YFBJQPclo+vQ/CSS+bdLCK6devWXLlHX501Jiyyka6NdJt1vJgFQ123XjDtmh3kvy
-	 LkdH5pur4rw72RbkhNaLElvuwmrwPrCgNmXlM2NicInMX0FaJTWOCQz3+ZgxbNQoB3A6n
-	 dNNR9bZYu+Sdb/mQnDLVzNhZs7z1EPukDMR+sAllC7rcpZLo3mv932aAGgC9tEv1sJeXi
-	 pJfCPLKJZ8iJcOO7arqrxschS/ew16BxvjkdCOVBvSzpVPlqpQwRvmTXG3PyN1MXiMQ==
+	bh=W/Kp8CZ0qb3Tp0rQlnSnaMbwnb0q5AoVWBeQk3XpO2A=;
+	b=2oJvQNnOw7MMFYBLhkgHUOn3QZ7q4xqUofBixwSjZDp4spxPvefxr6fXdGQELuVNaF/k
+	 t/uTzqvv4I817+rMMjLVKqoN+wOZZvWmBO697bpwrexW6aKr5XcfUyn1++YZoJTmGjHPD
+	 JjzUXiS557NJwQ97Eq7cF1lSEudCvnHzglmfkQ3UHwLAOtkKtCxZ/+wJVhvH4/WNq2ybW
+	 IujZNf/W+QFNynwQD0VQPWN+Vfl0nJOmU0uAYOKbmXJGgLvPu+h3t+5OkiTyvWSwqm9pX
+	 A3xWB6/1whaPgr4lHWvSg/4fAtQkYRj3/RyHpkeC4/N3gpWvII7hN2Gm4nd8GwPo9dQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=emfend.at;
 	spf=pass smtp.mailfrom=emfend.at;
-	dkim=pass header.d=emfend.at header.i=@emfend.at header.a=rsa-sha256 header.s=mail header.b=URZwGJCc;
+	dkim=pass header.d=emfend.at header.i=@emfend.at header.a=rsa-sha256 header.s=mail header.b="MLhs/jlC";
 	arc=none smtp.remote-ip=168.119.41.54
 Received: from lx20.hoststar.hosting (lx20.hoststar.hosting [168.119.41.54])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F77C606A334;
-	Tue, 22 Dec 2026 15:03:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F77C606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61B56606A337;
+	Tue, 22 Dec 2026 15:03:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61B56606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=emfend.at
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=emfend.at
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=emfend.at header.i=@emfend.at header.a=rsa-sha256 header.s=mail header.b=URZwGJCc
+	dkim=pass (1024-bit key) header.d=emfend.at header.i=@emfend.at header.a=rsa-sha256 header.s=mail header.b=MLhs/jlC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=emfend.at;
 	 s=mail; h=Cc:To:In-Reply-To:References:Message-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:Subject:Date:From:Sender:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
 	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
 	List-Post:List-Owner:List-Archive;
-	bh=7cchbfmZCgijdNnyEqQutqkfP3rlHq7imctIPvphdPI=; b=URZwGJCcAmQWxOA2vFi2VZgp9O
-	dCQ731MokS09bHztl24I2UX3HAt1ta43s2p7bQPhucXUHkiCluKG5A6U+QGJoBwhVq2j0AOxHIMjU
-	e5ucjXzWe3suSZd3ff6GYsr3xIT41yigcXq99aGdSRfzHWRCsA9uYi9rNCG16VkitCYg=;
+	bh=W/Kp8CZ0qb3Tp0rQlnSnaMbwnb0q5AoVWBeQk3XpO2A=; b=MLhs/jlC3uNntiphqYUK95VKFx
+	ftj/aOLIHntLPlHX959v4IMdTbqx93vuQL6PdPNpJs3tcKlDYZC8sy1XfoAJ0Q3CrKP7dNJRll9o5
+	g4lbg00wcLv27q/DjrdKvriF/7XI7F9LRFIb9WrudgA2t6U2oEw4+yCD7ztnMzB6DuzE=;
 Received: from 194-208-226-106.tele.net ([194.208.226.106]:56834 helo=[127.0.1.1])
 	by lx20.hoststar.hosting with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.93)
 	(envelope-from <matthias.fend@emfend.at>)
-	id 1xg1OV-0039st-AJ; Tue, 22 Dec 2026 16:03:15 +0100
+	id 1xg1OW-0039st-7W; Tue, 22 Dec 2026 16:03:16 +0100
 From: Matthias Fend <matthias.fend@emfend.at>
-Date: Tue, 22 Dec 2026 16:03:13 +0100
-Subject: [PATCH 3/7] media: nxp: imx8-isi: fix pitch for odd widths with
- chroma subsampling
+Date: Tue, 22 Dec 2026 16:03:14 +0100
+Subject: [PATCH 4/7] media: nxp: imx8-isi: m2m: limit processed frames to
+ 4095 lines
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -62,7 +62,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-imx8-isi-fixes-v1-3-37dda656b8e9@emfend.at>
+Message-Id: <20261222-imx8-isi-fixes-v1-4-37dda656b8e9@emfend.at>
 References: <20261222-imx8-isi-fixes-v1-0-37dda656b8e9@emfend.at>
 In-Reply-To: <20261222-imx8-isi-fixes-v1-0-37dda656b8e9@emfend.at>
 To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
@@ -85,9 +85,11 @@ X-Spam-Report: Spam detection software, running on the system "lx20.hoststar.hos
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  The size of the chroma planes is calculated as bytesperline
-    * height / vsub, which rounds down. For NV12 with an odd height, this allocates
-    only half of the last chroma line. However, the hardware wri [...] 
+ Content preview:  For formats with horizontal chroma subsampling, the minimum
+    pitch is calculated as width * depth / 8, which is too small for an odd width:
+    - For NV12 and NV16, the hardware writes DIV_ROUND_UP(width, 2) chroma samples
+    of two bytes each, one byte more than the pitch. Each chroma line overlaps
+    the start of the next one, and the last one is [...] 
  
  Content analysis details:   (-1.0 points, 5.0 required)
  
@@ -100,64 +102,73 @@ X-Spam-Report: Spam detection software, running on the system "lx20.hoststar.hos
   0.0 Local_hs_NotFromHoststar Sender is NOT hoststar.(ch|at|com)
   0.0 Local_hs_NotToHoststar Recipient is NOT hoststar.(ch|at|com)
 
-For formats with horizontal chroma subsampling, the minimum pitch is
-calculated as width * depth / 8, which is too small for an odd width:
+The channel stalls on input frames with a height of 4096 lines or more
+when they need scaling or color space conversion. The channel never
+signals the end of the frame and the job never completes, which blocks
+the m2m device until reboot. Frames that take the bypass path can use
+the full height of 8191 lines.
 
-- For NV12 and NV16, the hardware writes DIV_ROUND_UP(width, 2) chroma
-  samples of two bytes each, one byte more than the pitch. Each chroma
-  line overlaps the start of the next one, and the last one is written
-  one byte past the end of the buffer.
-- For YUYV, the last pixel needs a whole 4-byte pixel pair, two bytes
-  more than the pitch. When reading YUYV, the last pixel of each line
-  takes its chroma from the next line, and the last line is read past
-  the end of the buffer.
-
-When writing YUYV, the hardware writes only width * 2 bytes per line,
-so the V sample of the last pixel is left unwritten for an odd width.
-The correct pitch doesn't change that.
-
-Align the width to the horizontal subsampling factor when calculating
-the minimum pitch, and set the missing subsampling factor for YUYV.
+Refuse to start streaming if the input height exceeds 4095 lines and
+the channel can't use the bypass path.
 
 This was found and tested on i.MX8MP.
 
 Fixes: cf21f328fcaf ("media: nxp: Add i.MX8 ISI driver")
 Signed-off-by: Matthias Fend <matthias.fend@emfend.at>
 ---
- drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h |  1 +
+ drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c  | 15 +++++++++++----
+ 2 files changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-index 823246e554c8148a8e658c71b9a26688afce0c48..78385ab50e16feff4be399fbb7b35a6c598e7cb6 100644
---- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-+++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-@@ -46,6 +46,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
- 		.mem_planes	= 1,
- 		.color_planes	= 1,
- 		.depth		= { 16 },
-+		.hsub		= 2,
- 		.encoding	= MXC_ISI_ENC_YUV,
- 	}, {
- 		.mbus_code	= MEDIA_BUS_FMT_YUV8_1X24,
-@@ -552,12 +553,15 @@ mxc_isi_format_try(struct mxc_isi_pipe *pipe, struct v4l2_pix_format_mplane *pix
- 		unsigned int bpl;
+diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
+index a30633a7e2e9c7112c4ad6f16499bba687db371c..2e30b9ea473450387a65ed961b96f114ea163655 100644
+--- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
++++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
+@@ -44,6 +44,7 @@ struct v4l2_m2m_dev;
+ #define MXC_ISI_MAX_WIDTH_UNCHAINED	2048U
+ #define MXC_ISI_MAX_WIDTH_CHAINED	4096U
+ #define MXC_ISI_MAX_HEIGHT		8191U
++#define MXC_ISI_MAX_HEIGHT_PROCESSED	4095U
  
- 		/* The pitch must be identical for all planes. */
--		if (i == 0)
-+		if (i == 0) {
-+			unsigned int hsub = max_t(unsigned int, fmt->hsub, 1);
+ #define MXC_ISI_DEF_WIDTH		1920U
+ #define MXC_ISI_DEF_HEIGHT		1080U
+diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
+index 799d5f66efba178473f5de2adbfaccdcac299875..6767e3a21c3d58282be393c578ca8efc75578733 100644
+--- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
++++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
+@@ -243,10 +243,21 @@ static int mxc_isi_m2m_vb2_prepare_streaming(struct vb2_queue *q)
+ 	const struct mxc_isi_format_info *cap_info = ctx->queues.cap.info;
+ 	const struct mxc_isi_format_info *out_info = ctx->queues.out.info;
+ 	struct mxc_isi_m2m *m2m = ctx->m2m;
++	bool bypass;
+ 	int ret;
+ 
+ 	guard(mutex)(&m2m->lock);
+ 
++	bypass = cap_pix->width == out_pix->width &&
++		 cap_pix->height == out_pix->height &&
++		 cap_info->encoding == out_info->encoding;
 +
- 			bpl = clamp(plane->bytesperline,
--				    pix->width * fmt->depth[0] / 8,
-+				    ALIGN(pix->width, hsub) * fmt->depth[0] / 8,
- 				    65535U);
--		else
-+		} else {
- 			bpl = pix->plane_fmt[0].bytesperline;
-+		}
++	if (out_pix->height > MXC_ISI_MAX_HEIGHT_PROCESSED && !bypass) {
++		dev_dbg(m2m->isi->dev, "input height %u requires bypass mode\n",
++			out_pix->height);
++		return -EINVAL;
++	}
++
+ 	if (m2m->usage_count == INT_MAX)
+ 		return -EOVERFLOW;
  
- 		plane->bytesperline = bpl;
- 
+@@ -259,10 +270,6 @@ static int mxc_isi_m2m_vb2_prepare_streaming(struct vb2_queue *q)
+ 	 * the M2M device.
+ 	 */
+ 	if (m2m->usage_count == 0) {
+-		bool bypass = cap_pix->width == out_pix->width &&
+-			      cap_pix->height == out_pix->height &&
+-			      cap_info->encoding == out_info->encoding;
+-
+ 		ret = mxc_isi_channel_acquire(m2m->pipe,
+ 					      &mxc_isi_m2m_frame_write_done,
+ 					      bypass);
 
 -- 
 2.34.1
