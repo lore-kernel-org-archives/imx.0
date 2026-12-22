@@ -1,55 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797932706;
-	b=CaVMNPlomyr+1B7q3ihdEkJUqc7JFQVom8UNt23mEXyZOQ6vb2yCTZCxtLNL6uKCRLDE
-	 AK8sXqn0iUT9lJCP2sECP7qI458XPJg50xirbcJDV+5AWFeLq6K/tFydM23LwuvcCKtUf
-	 2u/ODTXGS8a3vdwz7m6ZjzOnsTPcfJGRNrmlaBP3Oe2X9BqzIoBJR5Bba7TH6USg7/23V
-	 2Ff1io8NteVzRAlo0AebBuUIrSvlpLf5rF8BB8CLtlWYmIJHUQaRqwSnL7Eycd+p8uYuh
-	 ExTwVhyk3SIaAlW4Az7vPo6BCFMB5Q3hb+fN9qFpe2HIgLmcS2e19pyTjuISNfePxLw==
+	t=1797932911;
+	b=x6vdS667lHCCQzOyr4eBbAQSryIFLsazeu0YbDmO/NoZokCEOwkl3KtQjNbHbaJ/H9us
+	 u+xAnk7G+5g2oR1FVXrEgx5UasBVE4Wxk6cbn+osG48imBVNCisoUPtQUMo452UNgGYMn
+	 fJy161g+ezCNk0xjzxX0NYAcfm8dR4BcxaN0aBsJU2zDbq8sJXfP5tbJyNqKf3n2SY1g5
+	 cQfLjSDCVQbDBngvDb6ndkUB4pU6Yg1DS5MZoXklnryM+rP6+8bSpmzx5xr9gezVGPGyW
+	 vrIprMI8pvFiN5gPxEdFhaSC9mbZP6+ydLn3IF8oSYJsY+fUtWmFjs5x1NNxtq7taOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797932706;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:To:
-	 From:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=KXChPSKcetTsqNthuAuON1CeYBAFhipFpqv874ORLGg=;
-	b=bHLrTEbAHUgsuRbYxs8aRijmyU+O581DhKpJAK5jcd7fUDbblzw2vYW3fxV9i+fHIiUs
-	 wAsZsfaCq0Lb7IHY1lFVjLJNPh6nbirwj39jCSd3oc3OLjVdWu+OkV+F2TeMsTqbuRoUz
-	 KNhSct3x6vmWjhA5SWx7Vg/qLHirST8W0o71q8UjfeMUhf5oOy8W5H21DMFtsQGHVB6OE
-	 Wyu/6W46rHYw2kDsaEboa9ShyFUANG+C8Z9BiOIclQBH6Ta9PxGGKWYvaK/twTa21svkj
-	 Rul7tcSGR/LF1yDChA1MX01u89BNi4TnxjHuaK2QgEQ8K45s+k3uAgvrhfyNrGcnzrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797932911;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=FAxcfHReFvOzp+tx3ge8d4i+knA2I7OGOYoTCGGNtDs=;
+	b=qLQ/lYPXWXk2gxiCReAI5i88jhnSeumQQzGeT7kiaqMB0L1n2XslAH6UvBwCnKiCWHIe
+	 X7DCkt5K6Jx54otf5+qwtPlSKXwN6We917ePfmONKK7DrmXdk2/T7SI9K0q2jqQuC6N2x
+	 kcRAwpZvQ2WnVAGc/JPRPSNcaSTh3Lf4J6drE+mjSrYQeellzZD9ow9oYgt3YafR4uWnL
+	 bhsi1RUPsVVnq6bkxo+FYfOtio8BazzjQ89Xuw62h6YSxyHCfSwirieBZviOcTv7luuQF
+	 zE0QXk990Sa2YkyhjMBAy5dfXwv6Pe4CRjX8aDQiRR0DlQGAfe6VVd5ADLowrqPPAwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="QkkZBMy/";
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BNV8MOKd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF249606A33B
-	for <imx@lists.linux.dev>; Tue, 22 Dec 2026 09:45:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF249606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E03CD606A31A;
+	Tue, 22 Dec 2026 09:48:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=QkkZBMy/
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id C6EEB4E41A6F;
-	Tue, 22 Dec 2026 09:45:02 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 868D6602E5;
-	Tue, 22 Dec 2026 09:45:02 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2EB4F103C1A89;
-	Tue, 22 Dec 2026 10:44:48 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797932700; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=KXChPSKcetTsqNthuAuON1CeYBAFhipFpqv874ORLGg=;
-	b=QkkZBMy/Dz9SrifE/+puD3EOk/Aub1RJ9zVwhL8Nrsh5f3ZknedhEsUVDFpZIwH5l+Ma+m
-	8fchXTp/g6aWHn2S3UyV0wzeSaCm6sz3F/llG37oG54kKtG+/A31aqwulTqTzc1p5B8LLS
-	PMq772et9nWaxBYdwyHPXcwxk2i2t5kzXtHRKyUzS2K3UGcucd9W4Xl5Lt/LfF35v/far/
-	z8wlY3aYpESuwLxHYlE3wt4CqDCEmBhoZvfJZWdlZ5Yu974A5UsbLAxg+9y+VUcluBNOkC
-	AU5eit6Bywhd7dw7R1KlGQxQf3pV7pZSVXEzAIXrkF8i2piU3iGT7KUjXVTfcg==
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BNV8MOKd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECE401F000D9;
+	Tue, 22 Dec 2026 09:48:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797932910;
+	bh=FAxcfHReFvOzp+tx3ge8d4i+knA2I7OGOYoTCGGNtDs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=BNV8MOKdpdTmJAq1uZDQeScYJj0LVBfRgEWuHcpAb+87EKpO7POf9nFOeKSyTJ6ys
+	 KeOhCW5HNDfoeNjTaMAu6q6c2+eALyTKWYjNdygOUtXEEK92TibnZJ9O6nEUUKwN0Z
+	 QE9BflX2bE6fbWesCow7Zt+B4mPm8xB9PhodREAzKv8FVI74d6p2WLSlyU3xhE7Rxw
+	 ULNTalSUc6rePOJ+0GTQMXsj1AEYG5xQ7uw47/nQmW9Iox6wL0IhGcr/4OJWRZikdN
+	 S64wL717wGkWV4zm6Tv3fZ+vrNS4n1CSrtwPRJ7zCX678+z3rGyfmdMkU4PvppQHqA
+	 QLkoD0JIUBmXg==
+Date: Tue, 22 Dec 2026 10:48:28 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Willem de Bruijn <willemb@google.com>
+Cc: Joseph Telaak via B4 Relay <devnull+joseph.telaak.dev@kernel.org>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Kevin Hilman <khilman@baylibre.com>, =?utf-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
+	Vladimir Oltean <olteanv@gmail.com>, Claudiu Manoil <claudiu.manoil@nxp.com>, 
+	Wei Fang <wei.fang@nxp.com>, Clark Wang <xiaoning.wang@nxp.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>, 
+	Heiko Stuebner <heiko@sntech.de>, Yixun Lan <dlan@kernel.org>, 
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Parthiban Veerasooran <parthiban.veerasooran@microchip.com>, 
+	Inochi Amaoto <inochiama@gmail.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Frank Li <frank.li@nxp.com>, Shenwei Wang <shenwei.wang@nxp.com>, 
+	Pengutronix Kernel Team <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, 
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Maxime Ripard <mripard@kernel.org>, 
+	Florian Fainelli <f.fainelli@gmail.com>, Nicolas Ferre <nicolas.ferre@microchip.com>, 
+	Claudiu Beznea <claudiu.beznea@microchip.com>, Paul Cercueil <paul@crapouillou.net>, 
+	Gerhard Engleder <gerhard@engleder-embedded.com>, Po-Yu Chuang <ratbert@faraday-tech.com>, 
+	Shawn Guo <shawnguo@kernel.org>, NXP Linux Team <linux-imx@nxp.com>, 
+	Marcin Wojtas <marcin.s.wojtas@gmail.com>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+	Felix Fietkau <nbd@nbd.name>, Oleksij Rempel <o.rempel@pengutronix.de>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	David Wu <david.wu@rock-chips.com>, Vivian Wang <wangruikang@iscas.ac.cn>, 
+	Christophe Roullier <christophe.roullier@foss.st.com>, Stefan Wahren <wahrenst@gmx.net>, 
+	Alexey Charkov <alchark@flipper.net>, Michal Gorlas <michal.gorlas@9elements.com>, 
+	Marcello Sylvester Bauer <marcello.bauer@9elements.com>, netdev@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev, linux-amlogic@lists.infradead.org, imx@lists.linux.dev, 
+	linux-arm-msm@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, linux-mediatek@lists.infradead.org, 
+	Joseph Telaak <joseph@telaak.dev>
+Subject: Re: [PATCH net-next] dt-bindings: net: Move nvmem-cells into the
+ bindings that use them
+Message-ID: <20261222-enigmatic-blond-vole-19f7cb@quoll>
+References: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
+ <willemb.17d233ba165a1@google.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -58,193 +91,48 @@ List-Subscribe: <mailto:imx+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 10:44:47 +0100
-Message-Id: <DNR5Y28BQI4O.1C8YBPDNVFFBK@bootlin.com>
-Subject: Re: [PATCH v4 31/32] drm: drm_hotplug_helper: new helper to
- implement bridge hotplug
-Cc: "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Thomas
- Zimmermann" <tzimmermann@suse.de>, "David Airlie" <airlied@gmail.com>,
- "Simona Vetter" <simona@ffwll.ch>, "Andrzej Hajda"
- <andrzej.hajda@intel.com>, "Neil Armstrong" <neil.armstrong@linaro.org>,
- "Robert Foss" <rfoss@kernel.org>, "Laurent Pinchart"
- <Laurent.pinchart@ideasonboard.com>, "Jonas Karlman" <jonas@kwiboo.se>,
- "Jernej Skrabec" <jernej.skrabec@gmail.com>, "Inki Dae"
- <inki.dae@samsung.com>, "Jagan Teki" <jagan@amarulasolutions.com>, "Marek
- Szyprowski" <m.szyprowski@samsung.com>, "Jessica Zhang"
- <jesszhan0024@gmail.com>, "Douglas Anderson" <dianders@chromium.org>,
- "Marek Vasut" <marex@denx.de>, "Stefan Agner" <stefan@agner.ch>, "Frank Li"
- <Frank.Li@nxp.com>, "Sascha Hauer" <s.hauer@pengutronix.de>, "Pengutronix
- Kernel Team" <kernel@pengutronix.de>, "Fabio Estevam" <festevam@gmail.com>,
- "Javier Martinez Canillas" <javierm@redhat.com>, "Dmitry Baryshkov"
- <dmitry.baryshkov@oss.qualcomm.com>, "Hui Pu" <Hui.Pu@gehealthcare.com>,
- "Ian Ray" <ian.ray@gehealthcare.com>, "Thomas Petazzoni"
- <thomas.petazzoni@bootlin.com>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>, <imx@lists.linux.dev>,
- <linux-arm-kernel@lists.infradead.org>
-To: "Maxime Ripard" <mripard@kernel.org>, "Luca Ceresoli"
- <luca.ceresoli@bootlin.com>
-From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-X-Mailer: aerc 0.22.0
-References: <20261125-drm-bridge-hotplug-v4-0-822722850492@bootlin.com>
- <20261125-drm-bridge-hotplug-v4-31-822722850492@bootlin.com>
- <aw7m_cP9NsaKr2Vq@houat>
-In-Reply-To: <aw7m_cP9NsaKr2Vq@houat>
-X-Last-TLS-Session-Version: TLSv1.3
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <willemb.17d233ba165a1@google.com>
 
-Hi Maxime,
+On Wed, Dec 16, 2026 at 07:15:47PM -0500, Willem de Bruijn wrote:
+> Joseph Telaak via B4 Relay wrote:
+> > From: Joseph Telaak <joseph@telaak.dev>
+> > 
+> > ethernet-controller.yaml defines nvmem-cells and nvmem-cell-names for a
+> > single mac-address cell, and every Ethernet binding includes it. A
+> > device with a cell of its own, such as the factory calibration of the
+> > RGMII delay lines on the Siflower SF19A2890 GMAC, cannot add it: the
+> > common schema rejects any other name, and loosening it would let every
+> > binding that does not narrow the properties accept any cell.
+> > 
+> > Define the properties in each binding that uses them, and drop them
+> > from the common schema. Those are the 16 bindings with nodes that take
+> > their MAC address from nvmem, in net-next or queued in linux-next,
+> > ethernet-switch-port.yaml for the switch ports that do, and four
+> > bindings that listed the properties as "true", leaving the constraint
+> > to the common schema. Each allows the single mac-address cell, as
+> > before. The users were found by running dtbs_check on both trees, on
+> > arm, arm64, mips and riscv, the only architectures whose device trees
+> > use nvmem cells, without the properties in the common schema.
+> > 
+> > A binding that does not list the properties no longer allows them, so a
+> > board can take its MAC address from nvmem only where its controller's
+> > binding does.
+> > 
+> > Suggested-by: Rob Herring <robh@kernel.org>
+> > Link: https://lore.kernel.org/r/20261208160129.GA411475-robh@kernel.org
+> > Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+> 
+> This needs a device tree binding maintainer ACK.
+> 
+> I see the Suggested-by, but that is not quite the same.
 
-On Tue Dec 1, 2026 at 5:06 PM CET, Maxime Ripard wrote:
-> On Wed, Nov 25, 2026 at 06:50:44PM +0100, Luca Ceresoli wrote:
->> Add a new helper to support cards implementing hotpluggable drm_bridges.
->>
->> drmm_hotplug_helper_init() registers to get notified of relevant events =
-and
->> react by creating a bridge (if the pipeline is complete in the hardware)
->> and destroying it on bridge removal.
->>
->> Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+With a bit of delay, I provided now one. I guess it will wait for end of
+merge window anyway.
 
-...
 
->> --- a/MAINTAINERS
->> +++ b/MAINTAINERS
->> @@ -8219,6 +8219,14 @@ F:	Documentation/devicetree/bindings/npu/rockchip=
-,rk3588-rknn-core.yaml
->>  F:	drivers/accel/rocket/
->>  F:	include/uapi/drm/rocket_accel.h
->>
->> +DRM BRIDGE HOTPLUG HELPER
->> +M:	Luca Ceresoli <luca.ceresoli@bootlin.com>
->> +S:	Maintained
->> +T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
->> +F:	Documentation/devicetree/bindings/display/bridge/
->> +F:	drivers/gpu/drm/display/drm_hotplug_helper.c
->> +F:	include/drm/drm_hotplug_helper.h
->> +
->
-> I don't think we want to add a new maintainer entry for each new file we
-> create under drivers/gpu/drm.
+Best regards,
+Krzysztof
 
-I can drop this of course. But that'd mean I am not listed as maintainer of
-this file, potentially not receiving patches against it. Will that be OK?
-
-...
-
->> +/*
->> + * True if the encoder bridge chain is complete, i.e. the last bridge i=
-n
->> + * the chain is the last bridge expected in the hardware (e.g. a panel)=
-.
->> + */
->> +static bool drm_hotplug_helper_bridge_chain_is_complete(struct drm_hotp=
-lug_helper *hotplug_helper)
->> +{
->> +	struct drm_bridge *last_bridge __free(drm_bridge_put) =3D
->> +		drm_bridge_chain_get_last_bridge(hotplug_helper->encoder);
->> +	struct drm_device *drm =3D hotplug_helper->encoder->dev;
->> +
->> +	/* We expect at least one bridge */
->> +	if (!last_bridge) {
->> +		drm_dbg_driver(drm, "no bridges in pipeline (yet)\n");
->> +		return false;
->> +	}
->> +
->> +	struct drm_bridge *next_bridge __free(drm_bridge_put) =3D
->> +		drm_bridge_get_next(last_bridge);
->> +
->> +	/* No next bridge expected, pipeline is complete */
->> +	if (!next_bridge) {
->> +		drm_dbg_driver(drm, "pipeline complete\n");
->> +		return true;
->> +	}
->> +
->> +	/* Next bridge expected but not there now, pipeline incomplete */
->> +	if (next_bridge =3D=3D ERR_PTR(-ENODEV)) {
->> +		drm_dbg_driver(drm, "pipeline not (yet) complete\n");
->> +		return false;
->> +	}
->
-> I'd drop these yet. We don't know if it ever will be here, so I think
-> it's more confusing than anything.
-
-What would you drop exactly? The -ENODEV? The -ENODEV and the following?
-
-It's true that cases after the "return true" are not happening on my
-specific hardware, so I'm OK to drop them and re-add them later as needed
-for othe hardware. I'd just need to better understand what you mean.
-
->> +	/* Unexpected error */
->> +	if (IS_ERR(next_bridge))
->> +		drm_warn(drm, "%s error %pe\n", __func__, next_bridge);
->> +
->> +	/* next_bridge is valid, but not (yet|anymore) in chain */
->> +	return false;
->> +}
-
-...
-
->> +static int drm_hotplug_helper_handle_event(struct notifier_block *nb,
->> +					   unsigned long event, void *data)
->> +{
->> +	struct drm_hotplug_helper *hotplug_helper =3D
->> +		container_of(nb, struct drm_hotplug_helper, drm_event_nb);
->> +	struct device *dev =3D hotplug_helper->encoder->dev->dev;
->> +
->> +	guard(mutex)(&hotplug_helper->event_mutex);
->> +
->> +	dev_dbg(dev, "received event %lu\n", event);
->> +
->> +	switch (event) {
->> +	case DRM_BRIDGE_ADDED:
->> +	case DRM_MIPI_DSI_ATTACHED:
->> +		/*
->> +		 * A bridges hot-plugged, try adding the
->> +		 * drm_bridge_connector
->> +		 */
->> +		drm_hotplug_helper_try_complete(hotplug_helper);
->> +		break;
->
-> I'm still not quite sure why we need to special-case MIPI-DSI here. If
-> the bridge is added, then who cares about the bus it's using?
-
-The bus type does not matter indeed, but the event order matter.
-
-Consider this case:
- - the last fixed bridge is a DSI host, e.g. samsung-dsim
- - the first in the hot-plugged addon is the DSI device, e.g. ti-sn65dsi86
-
-Here the samsung-dsim calls drm_bridge_add() too early, when next_bridge is
-not set and thus the attach chain cannot complete. DSI attach happens
-later, when everything is in place.
-
-For more details, the event sequence is:
-
- ti_sn_bridge_probe
- -> mipi_dsi_attach
-    -> samsung_dsim_host_attach
-    .  -> drm_bridge_add
-    .  .  -> drm_hotplug_helper_handle_event(DRM_BRIDGE_ADDED)
-    .  .     -> tries to attach the hotplugged chain, but
-    .  .	-> samsung_dsim_attach()
-    .  .           finds next_bridge=3D=3DNULL -> -EINVAL
-    .  -> sets dsi->bridge.next_bridge =3D next_bridge
-    .  -> mipi_dsi_host_register
-    -> drm_hotplug_event_notifier_notify(DRM_MIPI_DSI_ATTACHED)
-       -> tries to attach the hotplugged chain, and now
-          -> samsung_dsim_attach() succeeds (next_bridgeis set)
-
-Other DSI host drivers, such as nwl-dsi, call drm_bridge_add() in their
-probe function, so a DRM_BRIDGE_ADDED is not emitted at all on hotplug, and
-DRM_MIPI_DSI_ATTACHED is the only emitted event.
-
-Does this clarify the need for this event?
-
-Luca
-
---
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
