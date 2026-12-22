@@ -1,55 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797957316;
-	b=gFCVABQYEw8vFBn5/FuV/fLLyhet7ddUMDz/Wl4BLYDRc9lCKT/IYWfMUFHLaYQt65Qp
-	 PPnnusSgy8oyr/7k+NgSuNKklJGyKxo3eU9MDNc2wyfTgbhujxPea4QAdA6Bt33Mz5/BH
-	 hpWmMF8yRw50b0EzAl3UZssMF9I+FxLlL3Do2vDwlQdRi9uyY7fzdlYCrCaA87xe/FhDh
-	 AAl91pR9Q8nQHDz/U7jg1TlVCQUkrzGpvZ1K+KJcisqDj9flpcPKTF22NQeoK3vtDLpCK
-	 is2SlPynPW5eoTcDuwh0JQYHaT31VszSI2EKw7XVUTEM2MOeXXs2G8dyu2lTJeeWoYw==
+	t=1797962405;
+	b=xswj17/1xoo3A9+SFbvtLzMQ2pxmhKhiOxFwJ1yq8fTfv1FQvw+b9psOQp86pjD95QQv
+	 uZSBZU30AIQJQsvgwR+Fqa7iugiHXZJ0CvAzV/Fp6qqgrxdShn6oT3Qcw76ycwAN1xpWf
+	 3JDPhfLK2AC7OKvlmdKrTZOe2SvpGqLgBaQYRStKDsZ8MK/bdoP8CvkNSBp24+fcWk+Vg
+	 L5OKRX1NVlaYLLn5Vzcn2O/r3iLjccjdVfzrnsl7HFiPU92AhnafxnvxOxxwiDpcDQ7+v
+	 gnn0sme4aAxGGp+Ijr6BFVZwcW/AESjin5JN7U+FYwdaSo4RFb7GRSXViwdmQqazsBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797957316;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=pBCaS6GjAc9tdKbMhkRzOJBmf3atGF58IX14uMZDdA8=;
-	b=jvOkmX9XKZIvcBarT0ra7s5Hny4dHXZymu/UQHDmUxFgNX0V6NaBYb4gobPX9hfHiaCx
-	 1l9VxTMC/JP4AEmxexTxx2Ak16JHiwr18qnRd999SfZmxAxP7NdTD65tZJlnk/Q61e55D
-	 L5rfuWd7NeBNZ/6YtL8lI5pt/Hzye5//VznSi6jWZAgnou/mrq+L82KgiKh/+HXb+lCzC
-	 FHTO4V1gT1ktlhR9lAVDUnNG/4Ft3Hi6969v+ap90LIB4CVBkajh0DLIiNbUgKpvTqnCJ
-	 rfigt/AgvUvX8YIFhJ+XknxP6LcAGICNbbJaddtZdhGED9g1DoRHi0N+fhAF0zfqOlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797962405;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=VYprB4ACqoTRvCmPoK3n5fmGGN1RonxuwthhOXbnj1Y=;
+	b=Yey5QZVTE+F7of4siqzsTRWPOPj+Pt9zm5b8+zyzLFqV7WDLQBYkTCFYZsBYtogmEoeP
+	 00P04tVBxkiFZsqsGSt9GN5FYB0l+XGu45VNFdKPSlH6Fwy711Deo3HLagso/q1EABMxp
+	 crojIjk9aZAWvvUAp9hnBylxDf/l4w6XNchkMnkkn+hlZSD1sr5KjQg1JU3iMv7OKG9S1
+	 KC9vkvkyiGcTpjda/liYNdbj6onxFFts86jNGzpz3V4kEIe5q4HMDw2BpcuC4Q7/7aa8Q
+	 rfqRmZgCIJ7UM4pGDMaArBp7VdjFTf8+6ent8ONP0m/y0/S92V/MGKc3DnE88/o+a7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UieocT8B;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g2miXO+I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E296606A689
-	for <imx@lists.linux.dev>; Tue, 22 Dec 2026 16:35:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18CA3606A333;
+	Tue, 22 Dec 2026 18:00:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UieocT8B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AA051F000D9;
-	Tue, 22 Dec 2026 16:35:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g2miXO+I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41E9E1F000DD;
+	Tue, 22 Dec 2026 18:00:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797957316;
-	bh=pBCaS6GjAc9tdKbMhkRzOJBmf3atGF58IX14uMZDdA8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UieocT8BAclk6L1RBjk8X9UkHL201COxq6oTIHHvzTgYY//nrpeVTES0Z7w4ZWcAV
-	 46W5uqYES97C+sV5ivW/PWV3imqNh7w44nV+EO/+Hqa7We+FlsRCd5FgosWQZfH6eN
-	 Lgby2cVnQLgg6tSZaoIjL2f/WfbvO0TxKu1Ymqw3SXv86jRMUflapBXcy44hbPcdfV
-	 dKwfkOYwB8C20nddaERqMcSowrrv4z9rBYslbjayRCzsyEMroztxxtNiDAdrV6joxc
-	 EAPgpyCPUlzaUfl2C9hun4JPwsvx7nmCDLuXPFi8IsUmBtihdws+9By/h/GSt5EO2m
-	 x41Ycq7vHlnPA==
-Message-ID: <sashiko-outbox-284618@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC] media: nxp: imx8-isi: m2m: remove the start delay
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Matthias Fend" <matthias.fend@emfend.at>
-Cc: imx@lists.linux.dev, Frank.Li@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261222-imx8-isi-m2m-start-delay-v1-1-3ef9785e9273@emfend.at>
-References: <20261222-imx8-isi-m2m-start-delay-v1-1-3ef9785e9273@emfend.at>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797962404;
+	bh=VYprB4ACqoTRvCmPoK3n5fmGGN1RonxuwthhOXbnj1Y=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=g2miXO+IDE5XhUHw0t0UK9t7ZuBqc5vhZrxybFKRJJ3MVzuQAgvU4NaR+kIrBYX3J
+	 2fSnKCO4Y1wsboPRkWDn+cRfrYjGXMoSioSRNcIBJyMnv47hZZCa8tYg7KJv0Zc7kV
+	 iAYTkfFpqkOPzmKFd0cAmiQVFeOdGaX4s9n5QIFKHb2nxMZW7Cj8rvGYr/pSFenufb
+	 8AuGUc0yRaC5uyT0BWGApAE1hmlS4/pGoi6GDgICZbczmyUpCteySZVQ/uBf+utg1e
+	 0ZLr/prQoZnqCtAnG/zrOiJVl/c65BldKaFl9AdJYujYjBELM19JCnhfrHgTItFPSf
+	 Yx6TMdJCKBErQ==
+From: Sasha Levin <sashal@kernel.org>
+To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>,
+	stable@vger.kernel.org,
+	gregkh@linuxfoundation.org
+Cc: Sasha Levin <sashal@kernel.org>,
+	abelvesa@kernel.org,
+	peng.fan@nxp.com,
+	Frank.Li@nxp.com,
+	shengjiu.wang@nxp.com,
+	sboyd@kernel.org,
+	jbrunet@baylibre.com,
+	dan.carpenter@linaro.org,
+	johan@kernel.org,
+	dakr@kernel.org,
+	rafael@kernel.org,
+	driver-core@lists.linux.dev,
+	linux-clk@vger.kernel.org,
+	imx@lists.linux.dev,
+	dinghao.liu@sdu.edu.cn,
+	guoshanqing@sdu.edu.cn
+Subject: Re: [PATCH 6.12.y 0/4] clk: imx: imx8mp-audiomix: backport devm_auxiliary_device_create() to fix reset double free
+Date: Tue, 22 Dec 2026 12:59:47 -0500
+Message-ID: <2026-12-22-1-daily-reply-0010@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221133056.1013075-1-liguangshuo@mail.sdu.edu.cn>
+References: <20261221133056.1013075-1-liguangshuo@mail.sdu.edu.cn>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -59,58 +74,15 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 16:35:15 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] media: imx8-isi: back-to-back READ_MEM toggle in
-  mxc_isi_channel_m2m_start()
---
+On Mon, Dec 21, 2026 at 01:30:52PM +0000, Guangshuo Li wrote:
+> Backport devm_auxiliary_device_create() and convert clk-imx8mp-audiomix
+> to use it on linux-6.12.y, as requested by Greg Kroah-Hartman [1] instead
+> of carrying a one-off stable fix.
 
-commit c7767b4ad3536213349e339c3fd004148094792a
-Author: Matthias Fend <matthias.fend@emfend.at>
+Queued the series for 6.12, thanks.
 
-media: nxp: imx8-isi: m2m: remove the start delay
-
-This commit removes the 300 us sleep between clearing and setting
-CHNL_MEM_RD_CTRL_READ_MEM in mxc_isi_channel_m2m_start().
-
-> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c b/drivers/=
-media/platform/nxp/imx8-isi/imx8-isi-hw.c
-> index 6aa760ce36053..498c6e4783897 100644
-> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
-> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
-> @@ -86,8 +86,6 @@ void mxc_isi_channel_m2m_start(struct mxc_isi_pipe *pip=
-e)
->  	val &=3D ~CHNL_MEM_RD_CTRL_READ_MEM;
->  	mxc_isi_write(pipe, CHNL_MEM_RD_CTRL, val);
-> =20
-> -	fsleep(300);
-> -
->  	val |=3D CHNL_MEM_RD_CTRL_READ_MEM;
->  	mxc_isi_write(pipe, CHNL_MEM_RD_CTRL, val);
->  }
-
-[Severity: Medium]
-Could the back-to-back writes to CHNL_MEM_RD_CTRL drop the 1-to-0-to-1
-transition on CHNL_MEM_RD_CTRL_READ_MEM on untested SoCs?
-
-On consecutive frames for the same context, mxc_isi_m2m_device_run() skips
-mxc_isi_channel_set_input_format() and leaves CHNL_MEM_RD_CTRL_READ_MEM set.
-Without fsleep(300), clearing and setting it are back-to-back posted writel=
-()
-calls right after mxc_isi_channel_enable(), with no readback.
-
-The ISI spans separate APB and AXI clock domains and this path is shared by
-all eight i.MX8 and i.MX9 variants in mxc_isi_of_match.  If another SoC
-revision misses the toggle or needs settling time after CHNL_CTRL_CHNL_EN,
-the memory-read DMA will not start and the V4L2 M2M job will stall.
-
-Clearing CHNL_MEM_RD_CTRL_READ_MEM earlier, such as in
-mxc_isi_m2m_frame_write_done() or alongside mxc_isi_channel_disable() in
-mxc_isi_m2m_device_run(), would separate the clear from the set without
-sleeping.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-imx8-isi-m=
-2m-start-delay-v1-1-3ef9785e9273@emfend.at?part=3D1
+-- 
+Thanks,
+Sasha
