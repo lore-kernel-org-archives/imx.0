@@ -1,75 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797973249;
-	b=cHBKTeijl/j43HGYAtVA9zaI0WsofzXDLheMuIgV4Nsm64S/bI/nYwGHXMf3vE7tRf6C
-	 ubISiPHgx8nm7d7PAYSo+i3jwEe+GPnvxI3/Lx/5ei6QfXbb2QVvC4vf0PJWHxM0VecM5
-	 OCIFvdxUDgpUdtE1JhQg+mre0G1mKxTW2aYYqE1ScUAn+LGSGLnho4JVDpE35wwwsQdPx
-	 rSFemiu242Y5dsSW3Cp3JK2zJfd/adn+zIGNY6d3UWRfGkOadq51ugRpFhmPEN8XQ2KWZ
-	 +9bP4XCWOt4b83KMYfqFAQXf9ZtIXmBP9+ireFo2bYAa5QQaYlKKgOKRWeYyS2udBTQ==
+	t=1797974329;
+	b=jqUfikvl64iv5VIwHQQKL3fSb7FTLM/TL9E5EZMoAhFC4Ljeq5R4w9VdtNGAeYnqJtJq
+	 MA0Q13tfB6Ug4fhO7uVqOjtJvU4MUCPHUsG4NRR9XbkJi+1NqMsrM47JgtxK6kv9Q+v5U
+	 84frc6R41k1QToAPY4KI4WZIP790AwgPNLLTsB3QqWyNRKVOYnNK0Ekz5q6yEYHRpHCgh
+	 WwK2nPXMFLhwK/+ydMi3tgfTxwzbPF6NT/8GXdIBAyKYzv7/pcC32+3xg0CnwAgdMw836
+	 PIKQL0G1R5ITJVGtbJ8aa5QzghGYI1a2t1Tnr8qscsWSmdauXqekHdWsqg2+ZWlVcxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797973249;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=4REpk4h6Ufg4JniW6wVoqIYgrK9iKHMa5gj3W6v3daM=;
-	b=aKq5xeSPQwNFspcsorpsOs5CUgonDM8kyHL1mLyVHE3lgXvsBffmWSQyk4yV8J58M9bE
-	 YqQjVAZF+4xoL6du1DIUGcYpu2AMN2llLmUa4Ady9nxreE1dNlo3msXlSP4FcM7/UnycJ
-	 fRO0eAqnIOMlWzA/rxePeh3W5as9U/iQELJ4XdPnhN9iIvejwQMu+zspPQg3EPtVYzzFI
-	 XSfr79yVTsUKu5716A7I21+MrVs8EVCP8wPohqNW1GZ3ZvNM6wHpP9zAIF997dojQ/Dx+
-	 STxNiePXHPu0WR9+Qho+MTwHb6N80CDXRRh5bAjQvDeRSsBn9bWdfF+UjRZr4rZSjaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797974329;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=b3/EEntT4yJZD1HeB3Ea8x/xRx+QmGITzWZCHp9+DSI=;
+	b=IEe0vrZleW8s3s7IR1LMs9HLO5sgEK8pZ6MEokRcyYM2DFOjf6bEtb3p/ikIkDXOROyo
+	 A3HIjU7tWqhDaardABvFabLsT1pddlFeHgAdMOjBUY0a/1skyNYZPsPO1Rl9it98Tuibu
+	 64Z00ako7TCvGkgpQKmJUSHUJUi2ZGavv6mJ3Bsd/tDeDPtl8Jz4E1gyPwxxT1HbIalWw
+	 1BMBqupzqrHmMd38GPoj4TZS1Uqni64ISZSKrtvkjtKYJq8jomS8Mv676VbepEtc3QnkN
+	 Qps40ZW1OFOA8CAiSOqGC12rUE0sVq6jKxqTSJVeNOcm7lqeQrqVutqI/O8vdcly7Qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Bi/XKPX2";
-	arc=none smtp.remote-ip=209.85.216.71
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GGDpIRA/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2637606A333
-	for <imx@lists.linux.dev>; Tue, 22 Dec 2026 21:00:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2637606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86BD3606A33B;
+	Tue, 22 Dec 2026 21:18:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Bi/XKPX2
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b59530b9beso1118035a91.3
-        for <imx@lists.linux.dev>; Tue, 22 Dec 2026 13:00:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797973248; x=1798578048; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4REpk4h6Ufg4JniW6wVoqIYgrK9iKHMa5gj3W6v3daM=;
-        b=Bi/XKPX2tRhGy182FmBPyKxOki6B3rxGO6fni+7wAP2j603uyyS+HnM//kQ0wmJZBo
-         NBAQaVfobvOABLBLWS9wjbz2VVg83TA+x8P5Dgb0cHNzVcyPq/Ol8MJ2Y8L1ltybTcyd
-         VMjOPKmugSrWvHfTnpf2K4IxNSlp7addts5HCmwDl4oQJkGi4ne7ySufp+RkQbFOd9ir
-         nlDKtmW3XDm3+esDdIqXvuEvqwBWJLlK6jGQ8D/q3Y6MKIAwohl5JM09f9oE1zm/cu2R
-         1Ez3T4lBxGVRUWxwdkcp/2Io+cV1M4jYX26k+J2mo9bKdHR7p8D2P1MXfEMRDEzcGqP6
-         uiIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797973248; x=1798578048;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4REpk4h6Ufg4JniW6wVoqIYgrK9iKHMa5gj3W6v3daM=;
-        b=QKl1M8AS9BPoEB35TEXD66ht8D5LLQYELOKSSfERKR8jY1S3pxtqUQbIXuSMOtO0F1
-         w+uX2q86HHH8FlyE3ELpMmWPVWgYBAfrmjAQCIZFj1St8qZnHNGM9k39tPX2trKplGfY
-         OrnHJc0RIJ0UR9jP6+OqtiemW0qhmsgPRHfMKFrXX78T9RUGI3eM2YJpg4Y6zPislqeT
-         XUtG9h/ir17EUfiNzFhYm6s/FEtqHE2Om1vjwlRU0M+4LB+ehamRkcfuYaMsfeL4l2Jq
-         rOsxAYGtQdyNr1XvsUR5I1VcRNcKXTPzi8V7nOLAMXXLS09j0AqPvTtkXv1afycEGytQ
-         7HAA==
-X-Forwarded-Encrypted: i=1; AL+hErEaJqD591G+F1nasTdzBgGNJcGuxDR0OB3Qmsyq1vn4h8L5HXlWx4XbhG0msi10qwsZ64U=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHJqFI/gtkU6eiGhSYSs5fMC0xirBI1LAY4XRhfvYG0rxiLxcTU
-	gopi1a8OopEQsTcFZdaQF9cK8muzmBlmDszClsGH1F0f9AHl6awDuStUZ/n/y5fD22nR0A+ShZv
-	p8Yep24nLA231t484kB9jt3ScEAqxuWK4yw==
-X-Received: from pjxd14.prod.google.com ([2002:a17:90a:c24e:b0:3b4:1549:36a6])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:3852:b0:3b9:c166:5ca4 with SMTP id 98e67ed59e1d1-3bbbb7b7042mr3209258a91.44.1797973247895;
- Tue, 22 Dec 2026 13:00:47 -0800 (PST)
-Date: Tue, 22 Dec 2026 21:00:47 +0000
-In-Reply-To: <20261222-pci_wake-v1-0-1079aef6697d@nxp.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GGDpIRA/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC4AF1F000DB;
+	Tue, 22 Dec 2026 21:18:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797974329;
+	bh=b3/EEntT4yJZD1HeB3Ea8x/xRx+QmGITzWZCHp9+DSI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GGDpIRA/XHssYmexy1xuYrPSkC2gRFlZO3g9JipE6H3ZZElqR0Robam/k0yjx7qJY
+	 /qjlBGIcw0lz88jl2sl5FTA+j8hQolcyLdOfT6MHB1xdeb4PlOahwg6dIFPMeD+728
+	 RXKcpmOA53/oWbOD37u8Tk/kVpXxEW/98qABWIUtNUU2vOGRixpF8BAEyvP/dyAnqN
+	 EdDK774dbccZEcPGUIbhRJSMR4UH3WLh47VXS+DfsfunIg2CC4oXIZczsLwgLLtL8A
+	 zuJ+oMGC1BjL5HDKkfJMOJ4dUrz3ak+KlkPvft1ionjCAzx+g6HIB0WJ3BOR5p7z9D
+	 SDfOa1k+z0pBw==
+Date: Tue, 22 Dec 2026 21:18:47 +0000
+From: Eric Biggers <ebiggers@kernel.org>
+To: Tomas Paukrt <tomaspaukrt@email.cz>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, Radu Solea <radu.solea@nxp.com>,
+	Franck LENORMAND <franck.lenormand@nxp.com>,
+	Leonard Crestez <cdleonard@gmail.com>, Marek Vasut <marex@denx.de>,
+	linux-crypto@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 6/7] crypto: mxs-dcp - Keep the state of a hash in the
+ request
+Message-ID: <20261222211847.GC1103432@google.com>
+References: <20261220190011.313877-1-tomaspaukrt@email.cz>
+ <20261220190011.313877-7-tomaspaukrt@email.cz>
+ <20261220194742.GA6798@quark>
+ <1L5.Zr0R.1Vp80ygTzAJ.1hABmf@seznam.cz>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -78,31 +66,51 @@ List-Subscribe: <mailto:imx+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261222-pci_wake-v1-0-1079aef6697d@nxp.com>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261222210047.533027-1-rathodpriyank@google.com>
-Subject: Re: [PATCH 0/2] PCI: Fix dedicated WAKE# IRQ handling
-From: Priyank Rathod <rathodpriyank@google.com>
-To: Sherry Sun <sherry.sun@oss.nxp.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
-	Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, Linus Walleij <linusw@kernel.org>, 
-	linux-pci@vger.kernel.org, imx@lists.linux.dev, frank.li@nxp.com, 
-	hongxing.zhu@nxp.com, Sherry Sun <sherry.sun@nxp.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1L5.Zr0R.1Vp80ygTzAJ.1hABmf@seznam.cz>
 
-Hey Sherry,
+On Mon, Dec 21, 2026 at 06:42:01AM +0100, Tomas Paukrt wrote:
+> Hi Eric,
+> 
+> > This sounds quite critical!  How were these bugs not noticed before, and
+> > why doesn't this commit have Fixes and 'Cc stable'?  And why isn't this
+> > driver already marked BROKEN?
+> 
+> It needs a fairly specific situation to show up. You only get wrong
+> digests when two or more hashes run at the same time and they are done
+> step by step with init/update/final. The driver keeps the state
+> between the steps in the hardware and in the tfm, so the hashes
+> overwrite each other. A one-shot digest() is fine, and so is a single
+> init/update/final sequence running alone, which is why the self-tests
+> don't catch it. I only noticed it because I wrote a test module that
+> runs several hashes in parallel and checks the results against the
+> library.
 
-On patch 1, pci_stop_dev() calls of_pci_remove_node() before
-pci_destroy_dev() calls pci_remove_of_wake_gpio(), so gating cleanup on
-if (!dn) leaks dev->wake and the wake IRQ for dynamic OF nodes; gating
-on dev->wake instead also avoids clearing wakeup when setup failed.
+Actually, the existing hash bugs are even worse than that:
 
-+1 on Sashiko's findings for patch 2 -- note it also forces D3cold
-ports through pci_pm_bridge_power_up_actions() ->
-pci_bridge_wait_for_secondary_bus() (and suppresses direct_complete up
-the hierarchy), while omitting PCI_EXP_TYPE_RC_EC.
+- Concurrent one-shot digest() calls on the same tfm are broken too.
+  dcp_sha_digest() calls dcp_sha_init(), which does memset(actx, 0, ...)
+  and mutex_init(&actx->mutex) on the shared per-tfm context while
+  another request may already be queued or running.  That corrupts
+  actx->mutex, actx->fill, and actx->alg (zeroing actx->alg silently
+  turns SHA-256 into SHA-1), and can also skip setting rctx->init.
 
-Thanks,
-Priyank
+- Even a single digest(), update(), final(), or finup() call in atomic
+  or softirq context sleeps on mutex_lock(&actx->mutex).
+
+- export()/import() copies struct dcp_async_ctx (including struct mutex)
+  and omits the hardware state and sha_in_buf.
+
+As for the self-tests in crypto/testmgr.c, they are primarily designed
+to test the CPU-based code that actually matters, not drivers/crypto/
+which is known to be buggy and must not be used anyway.  None of the
+drivers/crypto/ authors has ever cared to improve the tests, AFAIK.
+
+> Honestly, I don't think many people use the hashes from this driver.
+> It's slower than software for small requests and for IPsec too.
+
+Well, maybe just delete them then, and actually Cc stable on that.
+
+- Eric
