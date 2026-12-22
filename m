@@ -1,45 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.41.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797951695;
-	b=RiN5EeHo29IIvJzsGhbAilMQC8KuyVBYgBAu6h9Ot7zgvhj5w8uwwvfJcuFy7QiR136Y
-	 FxvH2RdjRp3CaY1XYNcncUF9esAcDFiIAtM0JGyKfSNyn01dMC/BnzTuhetBmsO3YvY6k
-	 Lqem2YV59aoMZNFpP5MPxR9wrXCMiA+6JhkdGBps1JoEkIKIHMyEYIM52zZ+1QGPEl+PP
-	 fydCJ6E7MG87NZtYBRgzBd+y+PB64Rv1+zUGGVdD+F7MX0E1cVPs3EN2EtSPupsFR6KCK
-	 Qp75OlQIwoNOMlbycvfIqTxUMjl5pA2IUClEEqMkOm1rgZFwV4RwjorHw/feu9QAskg==
+	t=1797951804;
+	b=yzij193hPPisnsWHOBxm7nr3cnBtQSXoBk0YMu0K0RXQjKrdiQhEIzjVHJYkbLkNcAdm
+	 XaWurEW9Q9vP5elqaCM7zyg/3+qOUWbJb+LawyZDq7+ghqG/asvLKHZvPsrGGUKycUhBg
+	 frfIdkRCkXhluOK3oI9UyGU7pkyFz7ryjEWzFo5LAsSxzd8RlD6hp4f9lBjIiVrOdJVTo
+	 t7SHT87ymk6lJrE1w9tw0tFWJH/qXL21dMDuShL3DhyzIC88KUHzmmucvz5b2sOdwNx55
+	 DoMUVzpQSuYRzkN5fiWeN/Iep6doRRi5egG3e0+JdQCUXwx/QnLlAm0lHsoPStiC6Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797951695;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
-	 In-Reply-To;
-	bh=2+ltXq6A2C/4pd/na/MM9ANbScEm+AgcGmZ2UEyGH4s=;
-	b=GIDrDxmvNMHe9gTzVww1uKLqXZtU7pWhsjiuZrOmt0+fwwmeTV9/4PXeFohGqDWpOasz
-	 s5L8489d+6kXK5B8FZbP3QcXYR5VQaDifozaUkrG4Ikplke3LMY/qO0Kbfe1KnvtZkpor
-	 ewg0OL2YsgEXI2dsJGHUsMd+T5GtIaCg5rKeyJ/aV9OqiP7PR3+rfdxawq9d/tkS1GJ89
-	 exgjYOhW8K8ohsB6j5G0MC2zmoE3Yir2alaQhlhUHDo2U3m6jGF20Z0Xo/LJoeih4GVco
-	 9A/gNpFORiegXO1Z2IxR57R2gSO9ZOYGWBPdmkorTtBfMCWJueeDVvCTu+AbiXeATUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797951804;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Spam-Score:X-Spam-Bar:X-Spam-Report;
+	bh=I0L7QMv5N0IhWses0Nh7SYBwp8BVI4emz48vlbO7ISs=;
+	b=g/M3CO2LFWszzUxuc/eqx0a0ItKzyG2dw6EfFakMGr/Bq9ISR/5M1HBcAG/rrZLzwtcL
+	 gWJAh4QnhhQD67Ck/af5TGJ8d20gBfETDQP+nXGs7+3yW+R51YIUzds0Xor3u8f+rx36c
+	 C50jpk9Fz6cfrbDySXsXs3M4mF4mweItV3C3C4RC9xDcvavV2jTkV7+npKzXYOnKIxjEh
+	 qiRqtHE90wNtcLQ3neGgyskvaF5y+gpbGeHQSnVISF9LoiNimf55Khz2+LWxd3Pde9Pp6
+	 H/W7f4GjzaGLiZow146YacdKs3S+VdXH5lmjPK0/KFyNFefXZmhqUnB3QlL5G27aQgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G+iCwXgh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=emfend.at;
+	spf=pass smtp.mailfrom=emfend.at;
+	dkim=pass header.d=emfend.at header.i=@emfend.at header.a=rsa-sha256 header.s=mail header.b=MVXzV8Qh;
+	arc=none smtp.remote-ip=168.119.41.54
+Received: from lx20.hoststar.hosting (lx20.hoststar.hosting [168.119.41.54])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB599606A31A;
-	Tue, 22 Dec 2026 15:01:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F71D606A31A;
+	Tue, 22 Dec 2026 15:03:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F71D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=emfend.at
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=emfend.at
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G+iCwXgh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD5D71F000D9;
-	Tue, 22 Dec 2026 15:01:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797951694;
-	bh=2+ltXq6A2C/4pd/na/MM9ANbScEm+AgcGmZ2UEyGH4s=;
-	h=Date:Subject:Cc:To:From:References:In-Reply-To;
-	b=G+iCwXghMTufGRfs0S8wtuPUt3RHvzWn5G+s45WHpcAW33dUd/UM6R2bjqv5P44D3
-	 L2klP8oKJ8C26r03XCUliSD05wB0kkXp0BObs8ao1CLAZ+OIX6UWSWArk/UKKx4bVL
-	 ktpiPx9sqzyA6D4xb1SzVmN8oP97DHHDsFViZJuE/7UwU7pBloZfqHro30Xa4Hk/cx
-	 vDemSAg3G23s+9CHEuQGXvqVCRDqOz2Iq2d/eOUdiSemvjaMle1KH2z+ost31WSUJX
-	 MaxYeAnIyXkN9814ntRLTBrgOkhlmr1c1BfrTTNX2Zpli98retSuS7+YqYxbvwvBWU
-	 chH1sQmorCdwA==
+	dkim=pass (1024-bit key) header.d=emfend.at header.i=@emfend.at header.a=rsa-sha256 header.s=mail header.b=MVXzV8Qh
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=emfend.at;
+	 s=mail; h=Cc:To:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	Message-Id:Date:Subject:From:Sender:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+	List-Post:List-Owner:List-Archive;
+	bh=I0L7QMv5N0IhWses0Nh7SYBwp8BVI4emz48vlbO7ISs=; b=MVXzV8QhB7DXJ9EF89Rr/8oG8t
+	1oFnprUb/9HDVBnKATvYFQWuAndJwk7nAuLZ8ZBf+VB8zeV4tCRZ1STI7E4GwSBPV7jrwJTsc3b+5
+	uP6h5j5ixlfrGLzk30sdgW7t2MFSW+f427D/IKngNDMGJsvPAAuXl8T9C6zFKS4JFLrI=;
+Received: from 194-208-226-106.tele.net ([194.208.226.106]:56834 helo=[127.0.1.1])
+	by lx20.hoststar.hosting with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.93)
+	(envelope-from <matthias.fend@emfend.at>)
+	id 1xg1OS-0039st-OZ; Tue, 22 Dec 2026 16:03:13 +0100
+From: Matthias Fend <matthias.fend@emfend.at>
+Subject: [PATCH 0/7] media: nxp: imx8-isi: fix various issues
+Date: Tue, 22 Dec 2026 16:03:10 +0100
+Message-Id: <20261222-imx8-isi-fixes-v1-0-37dda656b8e9@emfend.at>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -48,43 +59,71 @@ List-Subscribe: <mailto:imx+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 16:01:27 +0100
-Message-Id: <DNRCOINO3PEC.3J7Y36N0X3RIQ@kernel.org>
-Subject: Re: [PATCH v4 2/9] pmdomain: core: export genpd_sync_state()
-Cc: "Ulf Hansson" <ulfh@kernel.org>, "Rafael J. Wysocki"
- <rafael@kernel.org>, "Georgi Djakov" <djakov@kernel.org>, "Stephen Boyd"
- <sboyd@kernel.org>, "Jerome Brunet" <jbrunet+clk@baylibre.com>, "Russell
- King" <linux@armlinux.org.uk>, "Greg Kroah-Hartman"
- <gregkh@linuxfoundation.org>, "Johan Hovold" <johan@kernel.org>, "Bjorn
- Andersson" <andersson@kernel.org>, "Abel Vesa" <abelvesa@kernel.org>,
- "Frank Li" <Frank.Li@nxp.com>, "Sascha Hauer" <s.hauer@pengutronix.de>,
- "Pengutronix Kernel Team" <kernel@pengutronix.de>, "Fabio Estevam"
- <festevam@gmail.com>, "Matthias Brugger" <matthias.bgg@gmail.com>,
- "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
- "Sylwester Nawrocki" <s.nawrocki@samsung.com>,
- =?utf-8?q?Artur_=C5=9Awigo=C5=84?= <a.swigon@samsung.com>, "Krzysztof
- Kozlowski" <krzk@kernel.org>, "Peter Griffin" <peter.griffin@linaro.org>,
- "Alim Akhtar" <alim.akhtar@samsung.com>, "Hans de Goede"
- <johannes.goede@oss.qualcomm.com>, "Maxime Ripard" <mripard@kernel.org>,
- "Saravana Kannan" <saravanak@kernel.org>, <linux-pm@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-clk@vger.kernel.org>,
- <driver-core@lists.linux.dev>, <linux-arm-msm@vger.kernel.org>,
- <imx@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
- <linux-mediatek@lists.infradead.org>, <linux-samsung-soc@vger.kernel.org>
-To: "Brian Masney" <bmasney@redhat.com>
-From: "Danilo Krummrich" <dakr@kernel.org>
-References: <20261206-clk-sync-state-v4-0-5990a685ecc6@redhat.com>
- <20261206-clk-sync-state-v4-2-5990a685ecc6@redhat.com>
-In-Reply-To: <20261206-clk-sync-state-v4-2-5990a685ecc6@redhat.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAC6RKmsC/x2LSQqAMAwAv1JyNqCRun1FPNQaNQertCBC8e8Gj
+ 8PMZEgchRMMJkPkW5KcQaEqDPjdhY1RFmWgkpqKiFCOp0PNcJWHE3aeW9dbu9p6Bp2uyL/QZ5z
+ e9wMqPNcQYAAAAA==
+X-Change-ID: 20261222-imx8-isi-fixes-8ce7a955f53b
+To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
+ Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Jacopo Mondi <jacopo@jmondi.org>, 
+ Dong Aisheng <aisheng.dong@nxp.com>, 
+ Stefan Riedmueller <s.riedmueller@phytec.de>, 
+ Guoniu Zhou <guoniu.zhou@nxp.com>
+Cc: linux-media@vger.kernel.org, imx@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Christian Hemp <c.hemp@phytec.de>, Matthias Fend <matthias.fend@emfend.at>
+X-Mailer: b4 0.14.2
+X-Spam-Score: 
+X-Spam-Bar: 
+X-Spam-Report: 
 
-On Mon Dec 7, 2026 at 2:49 AM CET, Brian Masney wrote:
-> +void genpd_sync_state(struct device *dev)
->  {
->  	return of_genpd_sync_state(dev->of_node);
->  }
-> +EXPORT_SYMBOL_GPL(genpd_sync_state);
+This series fixes several issues in the i.MX8 ISI driver, mostly in
+the mem2mem path.
 
-Same here, do we really need to export it?
+I ran into some of them while using the mem2mem device. To test my
+fixes, I let AI create a test tool [1], which checks the output byte
+by byte for many formats, sizes and controls. The tool found even more
+issues, and this series attempts to fix all of them.
+
+I couldn't find documentation for some of the IP core behavior
+involved, so I tried to figure it out by hardware tests.
+
+One limitation remains: with odd widths, the channel doesn't write the
+V sample of the last pixel of YUYV lines (see "media: nxp: imx8-isi:
+fix pitch for odd widths with chroma subsampling"). It might be simpler
+to avoid odd dimensions altogether, but that might break existing use
+cases.
+
+Tested on i.MX8MP only, as I have no access to other SoCs with this
+ISI.
+
+[1] https://github.com/emfend/isi-m2m-test
+
+Signed-off-by: Matthias Fend <matthias.fend@emfend.at>
+---
+Matthias Fend (7):
+      media: nxp: imx8-isi: m2m: chain channels only once for all contexts
+      media: nxp: imx8-isi: fix chroma plane size for odd heights
+      media: nxp: imx8-isi: fix pitch for odd widths with chroma subsampling
+      media: nxp: imx8-isi: m2m: limit processed frames to 4095 lines
+      media: nxp: imx8-isi: m2m: fix chroma with vertical flip and odd heights
+      media: nxp: imx8-isi: m2m: reject horizontal flip with odd widths
+      media: nxp: imx8-isi: m2m: honor data_offset of source buffers
+
+ .../media/platform/nxp/imx8-isi/imx8-isi-core.h    |  1 +
+ drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c | 64 ++++++++++++++++++----
+ .../media/platform/nxp/imx8-isi/imx8-isi-video.c   | 20 +++++--
+ 3 files changed, 68 insertions(+), 17 deletions(-)
+---
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+change-id: 20261222-imx8-isi-fixes-8ce7a955f53b
+
+Best regards,
+-- 
+Matthias Fend <matthias.fend@emfend.at>
+
