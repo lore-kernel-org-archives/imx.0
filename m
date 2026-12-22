@@ -1,57 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797931650;
-	b=kF5XFi8pD/AsWc/AkjgIcfYpCifCX9cDhTEi1RQccHujmVHS8himqA2TIVb6A8G9Harn
-	 ebtpPTfhcCDgOaCFTQWMMuVgleOnNIzWotW9eq2s1TzPkE9NzLtz/M/G5bi6s1L2LXLuh
-	 pMfzQynwVx/jfXtSgZe+7zNxq0bfmMbHjdZk5sn4EvU7LkjqlNkk4WOzkmR+s+wqwFAWH
-	 h4AfPJn2DSUrjbwbixp9FDFDMDZNH36Jk9uZpOfJXlIoGKsVi4XNfQ0AIUN9dFWRZuTnV
-	 4p4hOkQith5F2tZXVWs4SNj7lf9Ef493cGn4IN2rN1pFOyy/ybtGXCGocpNKsps+ywg==
+	t=1797932706;
+	b=CaVMNPlomyr+1B7q3ihdEkJUqc7JFQVom8UNt23mEXyZOQ6vb2yCTZCxtLNL6uKCRLDE
+	 AK8sXqn0iUT9lJCP2sECP7qI458XPJg50xirbcJDV+5AWFeLq6K/tFydM23LwuvcCKtUf
+	 2u/ODTXGS8a3vdwz7m6ZjzOnsTPcfJGRNrmlaBP3Oe2X9BqzIoBJR5Bba7TH6USg7/23V
+	 2Ff1io8NteVzRAlo0AebBuUIrSvlpLf5rF8BB8CLtlWYmIJHUQaRqwSnL7Eycd+p8uYuh
+	 ExTwVhyk3SIaAlW4Az7vPo6BCFMB5Q3hb+fN9qFpe2HIgLmcS2e19pyTjuISNfePxLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797931650;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=J+OBfJi3XGeBaL/Z/lgNzllHjKUABGY2ioPbYrAAFWw=;
-	b=iKCvd+wNzFgTVYwVayohZ+lN43cOAolBkdF0JKgh5/KNM6TswK94OII48OMWF3Nbv4Cf
-	 QKY8RPJ9Q8FqV7YIJFkPFmIyQhw93H0ia9wj9tGijBTGOBN5yEXIFTTMbNoqHaqYHnmeX
-	 EkRwAtVq+oXwMgKi6uSXIsu8wbOUdWuKX67HmVubLGTZJTAsI/nUCXZ0ZVFXfJkoRkjuo
-	 dwxl9PaXQDaHzrHSj3GLOVfFCueCOKq3+1AVESuHO52UAWox904C5d7PvSRlPirt9uFTR
-	 OjVLFlKwq5vFx/zEpDhupLFGEonX9guryM1BRFOWtqj3ScMHPIk8Kn4uA9QpdVlZYaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797932706;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:To:
+	 From:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=KXChPSKcetTsqNthuAuON1CeYBAFhipFpqv874ORLGg=;
+	b=bHLrTEbAHUgsuRbYxs8aRijmyU+O581DhKpJAK5jcd7fUDbblzw2vYW3fxV9i+fHIiUs
+	 wAsZsfaCq0Lb7IHY1lFVjLJNPh6nbirwj39jCSd3oc3OLjVdWu+OkV+F2TeMsTqbuRoUz
+	 KNhSct3x6vmWjhA5SWx7Vg/qLHirST8W0o71q8UjfeMUhf5oOy8W5H21DMFtsQGHVB6OE
+	 Wyu/6W46rHYw2kDsaEboa9ShyFUANG+C8Z9BiOIclQBH6Ta9PxGGKWYvaK/twTa21svkj
+	 Rul7tcSGR/LF1yDChA1MX01u89BNi4TnxjHuaK2QgEQ8K45s+k3uAgvrhfyNrGcnzrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AEYo02n5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="QkkZBMy/";
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF9D8606A31A;
-	Tue, 22 Dec 2026 09:27:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF249606A33B
+	for <imx@lists.linux.dev>; Tue, 22 Dec 2026 09:45:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF249606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AEYo02n5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 362771F000DB;
-	Tue, 22 Dec 2026 09:27:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797931650;
-	bh=J+OBfJi3XGeBaL/Z/lgNzllHjKUABGY2ioPbYrAAFWw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AEYo02n5uGoV6aF8QVmJKyKLLOLoSghbPd+gP/nglkIq2hj143ux5JonVcIy/mwqK
-	 4x+0PcZkZg8txpp+9IAeltWci/YvTt4AiXbuS/HmJM9mvRG8+rvozoPcpmJOHlo5nb
-	 SD26HLWcgLoJDlpt1ggmmIy4ejHrDiuUkIZEukcsaW9RHNbmdpB33t6OmSE2ULakbS
-	 qAU9xENcC+y82iBU6dnhW2wUbCmowOcC868R+lVNjL0SCYFka6CjPLHD1jWGSa680H
-	 L3kpp/s+TMNvaKYDNtlw7XGMpvUTbARaX7kFZbJ5oD4lYmaqgWdVr3VaGjzm37F2cn
-	 AzpS7syK0B5/g==
-Message-ID: <sashiko-outbox-284072@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/3] arm64: dts: imx8dxl-evk: Describe the PCIe M.2
- Key E connector
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?U2hlcnJ5IFN1biAoT1NTKQ==?= <sherry.sun@oss.nxp.com>
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261222-imx8-m2-v2-1-32493e4070a1@nxp.com>
-References: <20261222-imx8-m2-v2-0-32493e4070a1@nxp.com>
- <20261222-imx8-m2-v2-1-32493e4070a1@nxp.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=QkkZBMy/
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id C6EEB4E41A6F;
+	Tue, 22 Dec 2026 09:45:02 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 868D6602E5;
+	Tue, 22 Dec 2026 09:45:02 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2EB4F103C1A89;
+	Tue, 22 Dec 2026 10:44:48 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797932700; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=KXChPSKcetTsqNthuAuON1CeYBAFhipFpqv874ORLGg=;
+	b=QkkZBMy/Dz9SrifE/+puD3EOk/Aub1RJ9zVwhL8Nrsh5f3ZknedhEsUVDFpZIwH5l+Ma+m
+	8fchXTp/g6aWHn2S3UyV0wzeSaCm6sz3F/llG37oG54kKtG+/A31aqwulTqTzc1p5B8LLS
+	PMq772et9nWaxBYdwyHPXcwxk2i2t5kzXtHRKyUzS2K3UGcucd9W4Xl5Lt/LfF35v/far/
+	z8wlY3aYpESuwLxHYlE3wt4CqDCEmBhoZvfJZWdlZ5Yu974A5UsbLAxg+9y+VUcluBNOkC
+	AU5eit6Bywhd7dw7R1KlGQxQf3pV7pZSVXEzAIXrkF8i2piU3iGT7KUjXVTfcg==
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -60,62 +58,193 @@ List-Subscribe: <mailto:imx+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 09:27:29 +0000
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 22 Dec 2026 10:44:47 +0100
+Message-Id: <DNR5Y28BQI4O.1C8YBPDNVFFBK@bootlin.com>
+Subject: Re: [PATCH v4 31/32] drm: drm_hotplug_helper: new helper to
+ implement bridge hotplug
+Cc: "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Thomas
+ Zimmermann" <tzimmermann@suse.de>, "David Airlie" <airlied@gmail.com>,
+ "Simona Vetter" <simona@ffwll.ch>, "Andrzej Hajda"
+ <andrzej.hajda@intel.com>, "Neil Armstrong" <neil.armstrong@linaro.org>,
+ "Robert Foss" <rfoss@kernel.org>, "Laurent Pinchart"
+ <Laurent.pinchart@ideasonboard.com>, "Jonas Karlman" <jonas@kwiboo.se>,
+ "Jernej Skrabec" <jernej.skrabec@gmail.com>, "Inki Dae"
+ <inki.dae@samsung.com>, "Jagan Teki" <jagan@amarulasolutions.com>, "Marek
+ Szyprowski" <m.szyprowski@samsung.com>, "Jessica Zhang"
+ <jesszhan0024@gmail.com>, "Douglas Anderson" <dianders@chromium.org>,
+ "Marek Vasut" <marex@denx.de>, "Stefan Agner" <stefan@agner.ch>, "Frank Li"
+ <Frank.Li@nxp.com>, "Sascha Hauer" <s.hauer@pengutronix.de>, "Pengutronix
+ Kernel Team" <kernel@pengutronix.de>, "Fabio Estevam" <festevam@gmail.com>,
+ "Javier Martinez Canillas" <javierm@redhat.com>, "Dmitry Baryshkov"
+ <dmitry.baryshkov@oss.qualcomm.com>, "Hui Pu" <Hui.Pu@gehealthcare.com>,
+ "Ian Ray" <ian.ray@gehealthcare.com>, "Thomas Petazzoni"
+ <thomas.petazzoni@bootlin.com>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>, <imx@lists.linux.dev>,
+ <linux-arm-kernel@lists.infradead.org>
+To: "Maxime Ripard" <mripard@kernel.org>, "Luca Ceresoli"
+ <luca.ceresoli@bootlin.com>
+From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
+X-Mailer: aerc 0.22.0
+References: <20261125-drm-bridge-hotplug-v4-0-822722850492@bootlin.com>
+ <20261125-drm-bridge-hotplug-v4-31-822722850492@bootlin.com>
+ <aw7m_cP9NsaKr2Vq@houat>
+In-Reply-To: <aw7m_cP9NsaKr2Vq@houat>
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: dts: imx8dxl-evk: W_DISABLE1 toggled on cache-only
-  pca953x in noirq PM
+Hi Maxime,
+
+On Tue Dec 1, 2026 at 5:06 PM CET, Maxime Ripard wrote:
+> On Wed, Nov 25, 2026 at 06:50:44PM +0100, Luca Ceresoli wrote:
+>> Add a new helper to support cards implementing hotpluggable drm_bridges.
+>>
+>> drmm_hotplug_helper_init() registers to get notified of relevant events =
+and
+>> react by creating a bridge (if the pipeline is complete in the hardware)
+>> and destroying it on bridge removal.
+>>
+>> Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+
+...
+
+>> --- a/MAINTAINERS
+>> +++ b/MAINTAINERS
+>> @@ -8219,6 +8219,14 @@ F:	Documentation/devicetree/bindings/npu/rockchip=
+,rk3588-rknn-core.yaml
+>>  F:	drivers/accel/rocket/
+>>  F:	include/uapi/drm/rocket_accel.h
+>>
+>> +DRM BRIDGE HOTPLUG HELPER
+>> +M:	Luca Ceresoli <luca.ceresoli@bootlin.com>
+>> +S:	Maintained
+>> +T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
+>> +F:	Documentation/devicetree/bindings/display/bridge/
+>> +F:	drivers/gpu/drm/display/drm_hotplug_helper.c
+>> +F:	include/drm/drm_hotplug_helper.h
+>> +
+>
+> I don't think we want to add a new maintainer entry for each new file we
+> create under drivers/gpu/drm.
+
+I can drop this of course. But that'd mean I am not listed as maintainer of
+this file, potentially not receiving patches against it. Will that be OK?
+
+...
+
+>> +/*
+>> + * True if the encoder bridge chain is complete, i.e. the last bridge i=
+n
+>> + * the chain is the last bridge expected in the hardware (e.g. a panel)=
+.
+>> + */
+>> +static bool drm_hotplug_helper_bridge_chain_is_complete(struct drm_hotp=
+lug_helper *hotplug_helper)
+>> +{
+>> +	struct drm_bridge *last_bridge __free(drm_bridge_put) =3D
+>> +		drm_bridge_chain_get_last_bridge(hotplug_helper->encoder);
+>> +	struct drm_device *drm =3D hotplug_helper->encoder->dev;
+>> +
+>> +	/* We expect at least one bridge */
+>> +	if (!last_bridge) {
+>> +		drm_dbg_driver(drm, "no bridges in pipeline (yet)\n");
+>> +		return false;
+>> +	}
+>> +
+>> +	struct drm_bridge *next_bridge __free(drm_bridge_put) =3D
+>> +		drm_bridge_get_next(last_bridge);
+>> +
+>> +	/* No next bridge expected, pipeline is complete */
+>> +	if (!next_bridge) {
+>> +		drm_dbg_driver(drm, "pipeline complete\n");
+>> +		return true;
+>> +	}
+>> +
+>> +	/* Next bridge expected but not there now, pipeline incomplete */
+>> +	if (next_bridge =3D=3D ERR_PTR(-ENODEV)) {
+>> +		drm_dbg_driver(drm, "pipeline not (yet) complete\n");
+>> +		return false;
+>> +	}
+>
+> I'd drop these yet. We don't know if it ever will be here, so I think
+> it's more confusing than anything.
+
+What would you drop exactly? The -ENODEV? The -ENODEV and the following?
+
+It's true that cases after the "return true" are not happening on my
+specific hardware, so I'm OK to drop them and re-add them later as needed
+for othe hardware. I'd just need to better understand what you mean.
+
+>> +	/* Unexpected error */
+>> +	if (IS_ERR(next_bridge))
+>> +		drm_warn(drm, "%s error %pe\n", __func__, next_bridge);
+>> +
+>> +	/* next_bridge is valid, but not (yet|anymore) in chain */
+>> +	return false;
+>> +}
+
+...
+
+>> +static int drm_hotplug_helper_handle_event(struct notifier_block *nb,
+>> +					   unsigned long event, void *data)
+>> +{
+>> +	struct drm_hotplug_helper *hotplug_helper =3D
+>> +		container_of(nb, struct drm_hotplug_helper, drm_event_nb);
+>> +	struct device *dev =3D hotplug_helper->encoder->dev->dev;
+>> +
+>> +	guard(mutex)(&hotplug_helper->event_mutex);
+>> +
+>> +	dev_dbg(dev, "received event %lu\n", event);
+>> +
+>> +	switch (event) {
+>> +	case DRM_BRIDGE_ADDED:
+>> +	case DRM_MIPI_DSI_ATTACHED:
+>> +		/*
+>> +		 * A bridges hot-plugged, try adding the
+>> +		 * drm_bridge_connector
+>> +		 */
+>> +		drm_hotplug_helper_try_complete(hotplug_helper);
+>> +		break;
+>
+> I'm still not quite sure why we need to special-case MIPI-DSI here. If
+> the bridge is added, then who cares about the bus it's using?
+
+The bus type does not matter indeed, but the event order matter.
+
+Consider this case:
+ - the last fixed bridge is a DSI host, e.g. samsung-dsim
+ - the first in the hot-plugged addon is the DSI device, e.g. ti-sn65dsi86
+
+Here the samsung-dsim calls drm_bridge_add() too early, when next_bridge is
+not set and thus the attach chain cannot complete. DSI attach happens
+later, when everything is in place.
+
+For more details, the event sequence is:
+
+ ti_sn_bridge_probe
+ -> mipi_dsi_attach
+    -> samsung_dsim_host_attach
+    .  -> drm_bridge_add
+    .  .  -> drm_hotplug_helper_handle_event(DRM_BRIDGE_ADDED)
+    .  .     -> tries to attach the hotplugged chain, but
+    .  .	-> samsung_dsim_attach()
+    .  .           finds next_bridge=3D=3DNULL -> -EINVAL
+    .  -> sets dsi->bridge.next_bridge =3D next_bridge
+    .  -> mipi_dsi_host_register
+    -> drm_hotplug_event_notifier_notify(DRM_MIPI_DSI_ATTACHED)
+       -> tries to attach the hotplugged chain, and now
+          -> samsung_dsim_attach() succeeds (next_bridgeis set)
+
+Other DSI host drivers, such as nwl-dsi, call drm_bridge_add() in their
+probe function, so a DRM_BRIDGE_ADDED is not emitted at all on hotplug, and
+DRM_MIPI_DSI_ATTACHED is the only emitted event.
+
+Does this clarify the need for this event?
+
+Luca
+
 --
-
-commit 80baeba079e53758d518a225771340ac3b70dd92
-Author: Sherry Sun <sherry.sun@nxp.com>
-
-arm64: dts: imx8dxl-evk: Describe the PCIe M.2 Key E connector
-
-This commit adds a pcie-m2-e-connector node for the M.2 Key E slot on
-i.MX8DXL-EVK, links it to pcieb_port0 and lpuart1 via graph endpoints,
-and moves pca6416_1 pin 13 from the reg_pcieb fixed regulator to
-w-disable1-gpios.
-
-> diff --git a/arch/arm64/boot/dts/freescale/imx8dxl-evk.dts b/arch/arm64/b=
-oot/dts/freescale/imx8dxl-evk.dts
-> index 71eff3efa6d32..b71988086a08b 100644
-> --- a/arch/arm64/boot/dts/freescale/imx8dxl-evk.dts
-> +++ b/arch/arm64/boot/dts/freescale/imx8dxl-evk.dts
-> @@ -42,6 +42,39 @@ memory@80000000 {
->  		reg =3D <0x00000000 0x80000000 0 0x40000000>;
->  	};
-> =20
-> +	m2-connector {
-> +		compatible =3D "pcie-m2-e-connector";
-> +		vpcie3v3-supply =3D <&reg_3v3>;
-> +		w-disable1-gpios =3D <&pca6416_1 13 GPIO_ACTIVE_LOW>;
-
-[Severity: Medium]
-Can toggling w-disable1-gpios on pca6416_1 reach the hardware during PCIe
-noirq suspend and resume?
-
-pca6416_1 uses gpio-pca953x, where pca953x_suspend() puts the regmap into
-cache-only mode in the normal suspend phase before imx_pcie_suspend_noirq()
-runs, and pca953x_resume() only exits cache-only mode after
-imx_pcie_resume_noirq() completes.
-
-When skip_pwrctrl_off is false (for example with wakeup disabled),
-imx_pcie_suspend_noirq() -> imx_pcie_host_exit() ->
-pci_pwrctrl_power_off_devices() -> pwrseq_pci_m2_e_pcie_disable() calls
-gpiod_set_value_cansleep() on w-disable1-gpios.
-
-_regmap_write() silently absorbs that write into the regcache and returns 0
-without an I2C transfer, leaving the M.2 radio enabled during suspend while
-reg_3v3 stays always-on.
-
-On resume, imx_pcie_resume_noirq() -> pwrseq_pci_m2_e_pcie_enable() likewise
-writes while cache-only.  If pca6416_1 loses power or resets during suspend,
-the pin stays asserted through the 50 ms power-up delay and
-dw_pcie_wait_for_link(), so PCIe link training can fail.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-imx8-m2-v2=
--0-32493e4070a1@nxp.com?part=3D1
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
