@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.41.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797953896;
-	b=C7A1ncgY6C9j0sFxW9KzNYiKAfxnJqrLhWcdZ9aRc6eQIPDPEIUIydE/9g2TPXOEIgF9
-	 zgNNKKyI/+r1yJBUZX6rpEaH19SJ4TwGycX7nrhx6D0cqmfwmVsYtEfjNLfli03oVejii
-	 ZRXngkupcHDqHgPwMo/tBHbob2jJvoYwwfEWdWaQCB2SH0OVOrSDhRl/EcG9boSO5dnb5
-	 MbV/P6pPwwBw6r+NQ9d82QHF2cM5bQwsHzqpPqP+r2lgMIYCcROYxGVIFTHN9U4V5XHl3
-	 cPpEq/XLHXdr0iv6SJlzsBq4p2nvlWdpZcD7eP+SZAlchbugcd5kfmXMyYx/RB5WlTg==
+	t=1797956947;
+	b=Ei7J2hfXFylzLCHQDDzygwlsfNxjUGVYQnUyCF/TquzdtuR31HHCgNb8u31xzi4N97un
+	 7iCR50WA7tGrmCMAFQ4wEb9Wo2rsxeit5Qbll0EiwMSln11I0sTfAIp4HPuEor6pEtIWC
+	 hFfnb66CqnAWwmkTfsLD71uduu+VbqYcc6hf6thUSmnHM5SomzzN/Yo7jhJKn9LqV+mPL
+	 pwETjOioD2vTWN9yr2zluAEAugAIzARJ5vh9mYHqNgUNIEBnFyPTEah9/IH9hXH06lj+o
+	 jyJxQMuilvOET3VKIYUz/RzloTIjhybSfSGK7PaTpSljbToER3+yW5JBJC3olM+Rw/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797953896;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:To:From:
-	 Subject:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=IZMVfrwkWozSul6uKdh8ww0nsHvvhT5VsPqexsi5gM8=;
-	b=CQgi4b2pgWasQcVaW7MYo1/xvIWtIvS0NR7NNHg03F7wMcjz7ajMypzPrpTX36TuUJg/
-	 MMr8Hjlo/hA09xI5PVueu1ZvkqK7BfJcR27l3EUcMrPb3Qirmf9x49EBeaGvOhiR1ZDRw
-	 APV0QUbo4RVxWV67EfxTE/+ryFF0230CBcDiQZlAVDpvOEjm2SOkhRCJmtFjVnK3XrMJ9
-	 StIq158i8XwL4SBzjKNqFzqKWwZwb9RWkbRMScewUIs16vK0frWPdnXYHFscKgCx2V64/
-	 2kc2CCiFVkVLOgttI29zCSZNpprrPRA40S804D38HSnZg0cp7RVTdVWJq8zfrTTMEqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797956947;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Spam-Score:X-Spam-Bar:X-Spam-Report;
+	bh=vbaIY4JmNh52OlxmQNelwfNwNxdVPIBmtuqCh5sb47g=;
+	b=wjRYQzHEBYf+o/zSSTyDKXB6qJn3f6QLsuj0WqhwizGIBqdUH1UzX4DwuwzHnO6obbPq
+	 M/as+xpPIeK7ly84pYCnDSxW5AXfXV+oNbWCzipuHE1kIzP/N5YUa/iXAv9lmg5Ib84jx
+	 DVMlEwcZFqqx35AxxEMqIwxeY7clhQMw2wqkhv7Ba0VnjPWshguRvJUhu2udT9xAIbrLB
+	 Ds1u7RCLkyhI7o0pUiraACDkfuEmud8+UftnEYbZD86n2LbryXjO7doDMgYSGUGuKXAjz
+	 t6cBGvBvaBGLzPEJy8o/qDG2LO6k56JVULVWky5Wduhgmz2JMQKfW+tOu4ZRpDg9H/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=LHW6DIxM;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dmarc=none header.from=emfend.at;
+	spf=pass smtp.mailfrom=emfend.at;
+	dkim=pass header.d=emfend.at header.i=@emfend.at header.a=rsa-sha256 header.s=mail header.b=gZVY5bxX;
+	arc=none smtp.remote-ip=168.119.41.54
+Received: from lx20.hoststar.hosting (lx20.hoststar.hosting [168.119.41.54])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12554606A31A
-	for <imx@lists.linux.dev>; Tue, 22 Dec 2026 15:38:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12554606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AB17606A688;
+	Tue, 22 Dec 2026 16:29:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AB17606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=emfend.at
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=emfend.at
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=LHW6DIxM
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 34A701A1BA6;
-	Tue, 22 Dec 2026 15:38:13 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 03B70602E5;
-	Tue, 22 Dec 2026 15:38:13 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id DDFAF103C1953;
-	Tue, 22 Dec 2026 16:37:53 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797953886; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=IZMVfrwkWozSul6uKdh8ww0nsHvvhT5VsPqexsi5gM8=;
-	b=LHW6DIxMpbl0VP3zPCYuzd3xNtUtgnadCcdmYhemjQai02YhTfj6mhUuE5roExdjpbes89
-	Pi2+QihHRGVR0XNsWgkP1+UCFda7Dmro9rsEnTdsiq7N8/ZcjUq32E2Kk4nLq+hm4me6HG
-	NmRDnEyNe4lZUsS3aQIJ/v8eKLd87CJ46LUDlZhPojhTn20BsYFOTGgyBuC4WizXAuxVfV
-	BF6M/HM+fs/tbhudzQXS+IAqz/LlHBKfLgwtNYh/ryqbs1F+2GmdO1Gs28exzdx7KJyOsC
-	lzxcUnK9ACWMpfQQX9R3+zUug6HxLAEfIk5BYunjTlY0EqsRdkFRwnDe5FYHdg==
+	dkim=pass (1024-bit key, unprotected) header.d=emfend.at header.i=@emfend.at header.a=rsa-sha256 header.s=mail header.b=gZVY5bxX
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=emfend.at;
+	 s=mail; h=Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Subject:Date:From:Sender:Reply-To:Content-ID:Content-Description
+	:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+	List-Post:List-Owner:List-Archive;
+	bh=vbaIY4JmNh52OlxmQNelwfNwNxdVPIBmtuqCh5sb47g=; b=gZVY5bxXMvDs5Rx8AnkaeBp7go
+	pLMNYz8oF9dremLkvXprqTg30nY+cczCGxjCBeZ/Yxs3f9NcSPec33d70PCNB2SwHoRpE/w95DPHP
+	rma+ZhbVKVCSuaWUUNGBtdUrSWL8m3KhD17va42T846RHsC8oGlI4Yycg6sy/lDpPjII=;
+Received: from 194-208-226-106.tele.net ([194.208.226.106]:55464 helo=[127.0.1.1])
+	by lx20.hoststar.hosting with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.93)
+	(envelope-from <matthias.fend@emfend.at>)
+	id 1xg2jW-005SpA-NH; Tue, 22 Dec 2026 17:29:03 +0100
+From: Matthias Fend <matthias.fend@emfend.at>
+Date: Tue, 22 Dec 2026 17:28:56 +0100
+Subject: [PATCH RFC] media: nxp: imx8-isi: m2m: remove the start delay
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -58,221 +58,78 @@ List-Subscribe: <mailto:imx+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 16:37:52 +0100
-Message-Id: <DNRDGEHU8FN6.378F5XUX8D30K@bootlin.com>
-Cc: "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Thomas
- Zimmermann" <tzimmermann@suse.de>, "David Airlie" <airlied@gmail.com>,
- "Simona Vetter" <simona@ffwll.ch>, "Andrzej Hajda"
- <andrzej.hajda@intel.com>, "Neil Armstrong" <neil.armstrong@linaro.org>,
- "Robert Foss" <rfoss@kernel.org>, "Laurent Pinchart"
- <Laurent.pinchart@ideasonboard.com>, "Jonas Karlman" <jonas@kwiboo.se>,
- "Jernej Skrabec" <jernej.skrabec@gmail.com>, "Inki Dae"
- <inki.dae@samsung.com>, "Jagan Teki" <jagan@amarulasolutions.com>, "Marek
- Szyprowski" <m.szyprowski@samsung.com>, "Jessica Zhang"
- <jesszhan0024@gmail.com>, "Douglas Anderson" <dianders@chromium.org>,
- "Marek Vasut" <marex@denx.de>, "Stefan Agner" <stefan@agner.ch>, "Frank Li"
- <Frank.Li@nxp.com>, "Sascha Hauer" <s.hauer@pengutronix.de>, "Pengutronix
- Kernel Team" <kernel@pengutronix.de>, "Fabio Estevam" <festevam@gmail.com>,
- "Javier Martinez Canillas" <javierm@redhat.com>, "Dmitry Baryshkov"
- <dmitry.baryshkov@oss.qualcomm.com>, "Hui Pu" <Hui.Pu@gehealthcare.com>,
- "Ian Ray" <ian.ray@gehealthcare.com>, "Thomas Petazzoni"
- <thomas.petazzoni@bootlin.com>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>, <imx@lists.linux.dev>,
- <linux-arm-kernel@lists.infradead.org>
-To: "Luca Ceresoli" <luca.ceresoli@bootlin.com>, "Maxime Ripard"
- <mripard@kernel.org>
-From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-Subject: Re: [PATCH v4 31/32] drm: drm_hotplug_helper: new helper to
- implement bridge hotplug
-X-Mailer: aerc 0.22.0
-References: <20261125-drm-bridge-hotplug-v4-0-822722850492@bootlin.com>
- <20261125-drm-bridge-hotplug-v4-31-822722850492@bootlin.com>
- <aw7m_cP9NsaKr2Vq@houat> <DNR5Y28BQI4O.1C8YBPDNVFFBK@bootlin.com>
-In-Reply-To: <DNR5Y28BQI4O.1C8YBPDNVFFBK@bootlin.com>
-X-Last-TLS-Session-Version: TLSv1.3
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261222-imx8-isi-m2m-start-delay-v1-1-3ef9785e9273@emfend.at>
+X-B4-Tracking: v=1; b=H4sIAEelKmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIyMj3czcCgtdoDLdXKNc3eKSxKIS3ZTUnMRKXXNzc9OklBSDtGSDVCW
+ g9oKi1LTMCrDR0UpBbs5KsbW1AG2AMWJvAAAA
+X-Change-ID: 20261222-imx8-isi-m2m-start-delay-7775bdd0fc0e
+To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
+ Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>
+Cc: linux-media@vger.kernel.org, imx@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Matthias Fend <matthias.fend@emfend.at>
+X-Mailer: b4 0.14.2
+X-Spam-Score: 
+X-Spam-Bar: 
+X-Spam-Report: 
 
-Hi Maxime,
+When starting a mem2mem transfer, the driver sleeps for 300 us between
+clearing and setting READ_MEM. The delay has been there since the
+driver was added, without an explanation, and I couldn't find a
+requirement for it in the reference manual.
 
-On Tue Dec 22, 2026 at 10:44 AM CET, Luca Ceresoli wrote:
-> Hi Maxime,
->
-> On Tue Dec 1, 2026 at 5:06 PM CET, Maxime Ripard wrote:
->> On Wed, Nov 25, 2026 at 06:50:44PM +0100, Luca Ceresoli wrote:
->>> Add a new helper to support cards implementing hotpluggable drm_bridges=
-.
->>>
->>> drmm_hotplug_helper_init() registers to get notified of relevant events=
- and
->>> react by creating a bridge (if the pipeline is complete in the hardware=
-)
->>> and destroying it on bridge removal.
->>>
->>> Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
->
-> ...
->
->>> --- a/MAINTAINERS
->>> +++ b/MAINTAINERS
->>> @@ -8219,6 +8219,14 @@ F:	Documentation/devicetree/bindings/npu/rockchi=
-p,rk3588-rknn-core.yaml
->>>  F:	drivers/accel/rocket/
->>>  F:	include/uapi/drm/rocket_accel.h
->>>
->>> +DRM BRIDGE HOTPLUG HELPER
->>> +M:	Luca Ceresoli <luca.ceresoli@bootlin.com>
->>> +S:	Maintained
->>> +T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
->>> +F:	Documentation/devicetree/bindings/display/bridge/
->>> +F:	drivers/gpu/drm/display/drm_hotplug_helper.c
->>> +F:	include/drm/drm_hotplug_helper.h
->>> +
->>
->> I don't think we want to add a new maintainer entry for each new file we
->> create under drivers/gpu/drm.
->
-> I can drop this of course. But that'd mean I am not listed as maintainer =
-of
-> this file, potentially not receiving patches against it. Will that be OK?
->
-> ...
->
->>> +/*
->>> + * True if the encoder bridge chain is complete, i.e. the last bridge =
-in
->>> + * the chain is the last bridge expected in the hardware (e.g. a panel=
-).
->>> + */
->>> +static bool drm_hotplug_helper_bridge_chain_is_complete(struct drm_hot=
-plug_helper *hotplug_helper)
->>> +{
->>> +	struct drm_bridge *last_bridge __free(drm_bridge_put) =3D
->>> +		drm_bridge_chain_get_last_bridge(hotplug_helper->encoder);
->>> +	struct drm_device *drm =3D hotplug_helper->encoder->dev;
->>> +
->>> +	/* We expect at least one bridge */
->>> +	if (!last_bridge) {
->>> +		drm_dbg_driver(drm, "no bridges in pipeline (yet)\n");
->>> +		return false;
->>> +	}
->>> +
->>> +	struct drm_bridge *next_bridge __free(drm_bridge_put) =3D
->>> +		drm_bridge_get_next(last_bridge);
->>> +
->>> +	/* No next bridge expected, pipeline is complete */
->>> +	if (!next_bridge) {
->>> +		drm_dbg_driver(drm, "pipeline complete\n");
->>> +		return true;
->>> +	}
->>> +
->>> +	/* Next bridge expected but not there now, pipeline incomplete */
->>> +	if (next_bridge =3D=3D ERR_PTR(-ENODEV)) {
->>> +		drm_dbg_driver(drm, "pipeline not (yet) complete\n");
->>> +		return false;
->>> +	}
->>
->> I'd drop these yet. We don't know if it ever will be here, so I think
->> it's more confusing than anything.
->
-> What would you drop exactly? The -ENODEV? The -ENODEV and the following?
->
-> It's true that cases after the "return true" are not happening on my
-> specific hardware, so I'm OK to drop them and re-add them later as needed
-> for othe hardware. I'd just need to better understand what you mean.
->
->>> +	/* Unexpected error */
->>> +	if (IS_ERR(next_bridge))
->>> +		drm_warn(drm, "%s error %pe\n", __func__, next_bridge);
->>> +
->>> +	/* next_bridge is valid, but not (yet|anymore) in chain */
->>> +	return false;
->>> +}
->
-> ...
->
->>> +static int drm_hotplug_helper_handle_event(struct notifier_block *nb,
->>> +					   unsigned long event, void *data)
->>> +{
->>> +	struct drm_hotplug_helper *hotplug_helper =3D
->>> +		container_of(nb, struct drm_hotplug_helper, drm_event_nb);
->>> +	struct device *dev =3D hotplug_helper->encoder->dev->dev;
->>> +
->>> +	guard(mutex)(&hotplug_helper->event_mutex);
->>> +
->>> +	dev_dbg(dev, "received event %lu\n", event);
->>> +
->>> +	switch (event) {
->>> +	case DRM_BRIDGE_ADDED:
->>> +	case DRM_MIPI_DSI_ATTACHED:
->>> +		/*
->>> +		 * A bridges hot-plugged, try adding the
->>> +		 * drm_bridge_connector
->>> +		 */
->>> +		drm_hotplug_helper_try_complete(hotplug_helper);
->>> +		break;
->>
->> I'm still not quite sure why we need to special-case MIPI-DSI here. If
->> the bridge is added, then who cares about the bus it's using?
->
-> The bus type does not matter indeed, but the event order matter.
->
-> Consider this case:
->  - the last fixed bridge is a DSI host, e.g. samsung-dsim
->  - the first in the hot-plugged addon is the DSI device, e.g. ti-sn65dsi8=
-6
->
-> Here the samsung-dsim calls drm_bridge_add() too early, when next_bridge =
-is
-> not set and thus the attach chain cannot complete. DSI attach happens
-> later, when everything is in place.
->
-> For more details, the event sequence is:
->
->  ti_sn_bridge_probe
->  -> mipi_dsi_attach
->     -> samsung_dsim_host_attach
->     .  -> drm_bridge_add
->     .  .  -> drm_hotplug_helper_handle_event(DRM_BRIDGE_ADDED)
->     .  .     -> tries to attach the hotplugged chain, but
->     .  .	-> samsung_dsim_attach()
->     .  .           finds next_bridge=3D=3DNULL -> -EINVAL
->     .  -> sets dsi->bridge.next_bridge =3D next_bridge
->     .  -> mipi_dsi_host_register
->     -> drm_hotplug_event_notifier_notify(DRM_MIPI_DSI_ATTACHED)
->        -> tries to attach the hotplugged chain, and now
->           -> samsung_dsim_attach() succeeds (next_bridgeis set)
+As every frame is started this way, the delay limits the frame rate.
+Without it, converting YUYV 1920x1080 to NV12 1920x1080 runs at about
+214 instead of 196 frames per second (+9%).
 
-After thinking more about this, and reading the issue reported by sashiko
-about patch 25 [0], I realized I could just move the
-dsi->bridge.next_bridge assignment eariler in samsung_dsim_host_attach(),
-just before drm_bridge_add().
+As it seems to work without the delay, remove it.
 
-I was skeptical about this because it emits the _ADDED event before doing
-all the initializations. But based on code inspection and runtime tests, it
-seems to be working.
+This was only tested on i.MX8MP.
 
-That means the samsung-dsim might just not need the _DSI_ATTACHED event.
+Signed-off-by: Matthias Fend <matthias.fend@emfend.at>
+---
+This was only tested on i.MX8MP. Removing the delay seems to work, and
+no issues happened in my tests, including the mem2mem test tool [1].
+The tests were run on top of the series "media: nxp: imx8-isi: fix
+various issues" [2], as the test tool otherwise reports the issues
+fixed there. But it is unclear whether the delay is required, for
+example on other SoCs or in cases the tests don't cover.
 
-However...
+As the frame rate increase is significant, it would be worth checking
+whether the delay is really needed. Can anyone confirm, or does anyone
+have more input?
 
-> Other DSI host drivers, such as nwl-dsi, call drm_bridge_add() in their
-> probe function, so a DRM_BRIDGE_ADDED is not emitted at all on hotplug, a=
-nd
-> DRM_MIPI_DSI_ATTACHED is the only emitted event.
+[1] https://github.com/emfend/isi-m2m-test
+[2] https://lore.kernel.org/r/20261222-imx8-isi-fixes-v1-0-37dda656b8e9@emfend.at
+---
+ drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c | 2 --
+ 1 file changed, 2 deletions(-)
 
-...drivers such as nwl-dsi will still need it.
+diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
+index 6aa760ce36053c63c4f48d337ba3d99ed1e1ce80..498c6e47838974ba3f19364d2aeeb38d924dea1e 100644
+--- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
++++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
+@@ -86,8 +86,6 @@ void mxc_isi_channel_m2m_start(struct mxc_isi_pipe *pipe)
+ 	val &= ~CHNL_MEM_RD_CTRL_READ_MEM;
+ 	mxc_isi_write(pipe, CHNL_MEM_RD_CTRL, val);
+ 
+-	fsleep(300);
+-
+ 	val |= CHNL_MEM_RD_CTRL_READ_MEM;
+ 	mxc_isi_write(pipe, CHNL_MEM_RD_CTRL, val);
+ }
 
-Maxime, would you like the _DSI_ATTACHED event to be removed, to be later
-introduced if/when needed by other drivers?
+---
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+change-id: 20261222-imx8-isi-m2m-start-delay-7775bdd0fc0e
 
-[0] https://sashiko.dev/#/patchset/20261125-drm-bridge-hotplug-v4-0-8227228=
-50492@bootlin.com?part=3D25
+Best regards,
+-- 
+Matthias Fend <matthias.fend@emfend.at>
 
-Luca
-
---
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
