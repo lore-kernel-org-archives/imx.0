@@ -1,52 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=116.203.77.234
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797927677;
-	b=UU7mkiDBNotX59Ul5IwuOoWZvwnxRpiGvggPeTucYoyXAk8sORQ7ojeBbxVwyUDygwxY
-	 W47uPtk38fsxdMgpCcVGzVEUOPekl4j92c/Wg8gdhEgx6rInS8avmcm4r/Q8ET2CfGqPG
-	 IJ0RRUMY/haWoyzmb+CJ/KhQhJLRcobDLD3fSZk5ZKjmKweOaEEJf8hWYWQ2s7SfKUZ8p
-	 VSAVdghkyCUmSMMKZjFS1ijc+Pyt6wceUofr9qGULaS/IH+8iV29njp2bU1j3ycTpZZAc
-	 gOf6YUmfOkiOk0vXNAm4a+vCrCswoSqF2H41SpQr4p8bHU+DJERziqjufD52kDeAVWw==
+	t=1797927709;
+	b=jAyvt0xSlVw9Y/xtP7jNZpBUDwsNAp4Ykg5Ut/kilIoT4gWvsxUKHWJTp/0EQDde5Cc5
+	 9pXMihTqtJDRJkhPT+79a0Oiu2z7tRSCk6CTmW3tW3xecTri58CIlG3wyeENq49tNnV1Y
+	 atfgmDo216mvElUHLuRYcxQwlSPPxmQ0k4vMoju9PlySfIFYmprJ0PQ0skdU/BdAcMXZz
+	 VlhKpHDhy2WZy1lKhCkJc8kVZl7sIiG5Kw2xOksCnvgdveRzK+HcCIWm+tyShVROck62/
+	 w0FbAcOqiuhQ6mNMYyDG4gqNX6Azw1byFkNW4y/O7a0VH/iNAXcw4peaI7hVDMf1Fpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797927677;
-	h=DMARC-Filter:From:DKIM-Signature:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Developer-Signature:X-Developer-Key;
-	bh=u8r2j5dUnRRV1DHlboUPmSPRioK6fuwl/uotc7xvtNI=;
-	b=hZejKMTVcooIPCa42IVgZmmMk7GKRcaS1dG2VTYUtMtrT1vLj/grUb9/iL5s6vYqKlFB
-	 a9B3XC1G25GedGLtTVbE64qH56zxdltg6TvY/o+tCherFwty9a05pZ7BI/Oa7I1D9tEU2
-	 5vRfwd6zzlvJX4iEDm94YoVlUCi/1KUd3UZBf5MIW2c4Ov28jKGNRd7n3p/nZsucVjJ+B
-	 YnG3yo2grddBFNMwdEJzDhLGJ9hKwK/AiSoMuobg96LwhxfLJY0jbR/249phUgoGv+21I
-	 9PUpHG7hiV/OuQ7XhUSUvuxqauUOG9D5Ag+UVpAxbriMi9aFikU4qtCRCwuP36HeZyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797927709;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=BAYi+csWS2syox6288cZnByx2SzWKSuIe90uqZgLFGo=;
+	b=zedbBp+YmYl8X+l8KGRgh6ZFFKVjN3ZppXisg4R7RUg4dqShVkFcjAwMKlUXwN180TNA
+	 /wQ0x+7P+iOeRNpS01S/kiub6wfhlBS+mCApnAwEXNFh87KQbNySHePBB0CIVZs4mNyqh
+	 egQrpQU+s50VlAJRbhM2lmY1VwtHyemtbJlpHMStsdQ4EGHrOxpGmy2CangbYosrHk9am
+	 sG6/qbHugzzmXzLMzGoeVpFTFl5E4mdftuldK62JuXT5cN2uPJg+xchtO0PYy+EU8myNX
+	 VmFxog4JAvivWVMcJkRNpqtDNGUaAH3wzLcRaEDW02nmATguhzRFZiGOO7hkmQGpZWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fris.de;
-	spf=pass smtp.mailfrom=fris.de;
-	dkim=pass header.d=fris.de header.i=@fris.de header.a=rsa-sha256 header.s=mail header.b=RK+UfFV1;
-	arc=none smtp.remote-ip=116.203.77.234
-Received: from mail.fris.de (mail.fris.de [116.203.77.234])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eA33UcmL;
+	arc=none smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F0DC606A333
-	for <imx@lists.linux.dev>; Tue, 22 Dec 2026 08:21:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F0DC606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BF8A606A31A
+	for <imx@lists.linux.dev>; Tue, 22 Dec 2026 08:21:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BF8A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fris.de header.i=@fris.de header.a=rsa-sha256 header.s=mail header.b=RK+UfFV1
-From: Frieder Schrempf <frieder@fris.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fris.de; s=mail;
-	t=1797927667;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=u8r2j5dUnRRV1DHlboUPmSPRioK6fuwl/uotc7xvtNI=;
-	b=RK+UfFV1L8BF74LU6n7J0Y2xkyv173xrmgDwya2q39oSletUUFJEOrPaHFA4v9640fnJBC
-	QSoI8PRTZ4kUA54mpVq4XMzwwFHchhAdjyUXtmXCr4IkAJ6mIZvJrQHEE0XfvjdjyQjDib
-	ewb9/ts1oJJyU6UnVuIJww7iVafJwjlA6AOWCJUgMc8LdxoCibybVN3VjdElb4BpkM0lgT
-	Jz8s+VGE6NJAUxJz6yZ+vG9in9yECHJOkHIIFS95yynuGY262z9fdJgNoLhnNRXRQMbEZy
-	q8rz78ccvOHpMtscBjpPGAcNGu55tK8d06qFwYXvbak9eTr8OA+BHC14P/RulQ==
-Date: Tue, 22 Dec 2026 09:20:41 +0100
-Subject: [PATCH] mmc: sdhci-esdhc-imx: Clear eMMC boot mode on uSDHC init
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eA33UcmL
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8dc85e3adb1so247235b3a.0
+        for <imx@lists.linux.dev>; Tue, 22 Dec 2026 00:21:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797927708; x=1798532508; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BAYi+csWS2syox6288cZnByx2SzWKSuIe90uqZgLFGo=;
+        b=eA33UcmLVc2H8V1GpccoMEYFJBYr5r8DUd+YKJhD84svvERRbMMIiaODW8H209U5M8
+         LgspzrHEX6FiCYwJyym9mFHhwG3YUvxFMzgFpWR7FP1dUOjmYwoS9TEfhb5nJXJ5DEd8
+         94lwXQVzL7mv7wMvTVbJqo4ng0cXz2X1MwYYiayZXverOlWEzmClbfnXjecwm9bB5p51
+         lhCHZjXZz03NwmeYt6K+GvnxjTO8Am2umPmxY+RXU7PCg8yWkZYCouDNJYpX2ZuDiyyL
+         V7Z+HsLC2oSXwr4t3B7xFYh5eEnTL/iVEDQsK+LNWb14X3n/4q/4ERFPMimPmroDAiYr
+         1F2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797927708; x=1798532508;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BAYi+csWS2syox6288cZnByx2SzWKSuIe90uqZgLFGo=;
+        b=xpYlZB23ray8Y3OqszUMFoxvvuS8tgnCh+tQARoD3FH1Z012sMmwz2yQsC4INzhpes
+         gFsUHjnMq1odpH8qCAoq/sHjJgSGqetNjFj1r/SaonYDf66A/14IhJaBs5ozoxUqZP9+
+         S5lrxGekUl7JrW0xX3Icfd98CDogV9vWygxoKz9duNyI9M3c7LSAdCD8lU+qJEFvWIVG
+         LinKghQqU+XkL7jprILGepf0c/KM9ApGGrS1YV+3o9ZN3hRMKGLQEbd3D+1Ff8SYfvES
+         bxoHBOtbIQwYHXmE9EcPpfX+AEhafsEHRBPqfsHYUpOc4fJa+kKR4nN84T4Fq7AqLaBZ
+         khTA==
+X-Forwarded-Encrypted: i=1; AL+hErHpwpy8ifgEakshbzxROq8xi9jekP0ByFwydyCSZEhwnsF/i/l76si5HkU9pA3jenvThQo=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGITfrsOjH4+Ro+1FJg5PDzO7Ubk7W7N0wC7OZHWgTdqaNdCVCu
+	vCRuB3hjZqQVDfZMRAGCK1Zg3BVvMcY0tzBwMVWz9bIJY7NY/VZLsaW2
+X-Gm-Gg: AZFdTZecYDdIKkjVfsPR8DKbbpXBGssSQtOby5R4thSJ7JUtb9rRaOdmPjnUkPEK4oS
+	ezu+lQ9b3Nr1wrhNw4iEHJvues0MR3pW/sNL5qp9vWaMksdzRGXM7zjnS2YitQQY3+MAXWVHnxa
+	HQT+E4trlwt0UQ5DrYQShpAIXz565RMrt613O1tZwPhzySi5w9/ox3hGTyYzpoLY/qrDN8Z7dad
+	AfFv7cv3m2JmwiscHFgw/yt70WvSUU01AJqR2IdboFphSlwVj9DBce57cpFl5LvBlKjlNtl2+gn
+	BoELGbeNCAsT7tgNuWLqEvTQxafTsVdbgzmpx4EgC798zeYtAuIEEmwtovAEb5qjrDauNxknaGl
+	BVwE7O/T78g28IMXioEqLT7os/MnI0vKAIDT+M4GsxTa7cfSdn4J9aui/wMorNrJNoRjhFlIMv8
+	4a1qwGSbq8JBfnDj3umenymoO86rJJL4Vob+FjyVsxMl0PMySXu5+Eonfz03XrqpGnNNg0yLR8b
+	xP6ccG4K7HJGF0UUF21YQ8U18UEviYBW4K1zXK1UHA+CNF/DitKq631YSUEHKh42afehmHhkSRD
+	PZvC51utiS/F/uhoYHJAz2v4AHA7QrQGzF8x9xNDpTgHb725eL92Uo5ONmuFkby7EwQD5L6TJke
+	m0Fv3aRZGHwhuUoHy3Lin3lV/J3825gUWzWv5
+X-Received: by 2002:a05:6a00:181b:b0:8f2:50bc:d27c with SMTP id d2e1a72fcca58-8f274daf8e5mr1257183b3a.54.1797927708266;
+        Tue, 22 Dec 2026 00:21:48 -0800 (PST)
+Received: from localhost.localdomain ([2a09:bac1:76a0:450::57b:76])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246273c8dsm7584514b3a.41.2026.12.22.00.21.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 00:21:47 -0800 (PST)
+From: Zhiqi Zhang <zhiqizhangg@gmail.com>
+To: Frank Li <Frank.li@nxp.com>,
+	Xu Yang <xu.yang_2@nxp.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>
+Cc: Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
+	imx@lists.linux.dev,
+	Zhiqi Zhang <zhiqizhangg@gmail.com>
+Subject: [PATCH] perf: imx9_perf: Check ida_alloc() result
+Date: Tue, 22 Dec 2026 08:21:38 +0000
+Message-ID: <20261222082138.2240-1-zhiqizhangg@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -56,99 +103,38 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-feature-esdhc-imx-clear-mmc-boot-v1-1-518f4fde4c45@kontron.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXNQQ6CMBBG4auQWTsJtAqJVzEuSvkLQyw1bSEkh
- Ltbdflt3jsoIQoS3auDIjZJEpaC5lKRncwygmUoJlWrtlFKsYPJawQjDZNl8TvbF0xk7y33IWT
- uOq1bZ/QV9Y1K5h3hZP8tHs+/09rPsPnbpfP8AMyhzAaEAAAA
-X-Change-ID: 20261222-feature-esdhc-imx-clear-mmc-boot-77336fa34e05
-To: Adrian Hunter <adrian.hunter@intel.com>, 
- Haibo Chen <haibo.chen@nxp.com>, Ulf Hansson <ulfh@kernel.org>, 
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Chris Ball <cjb@laptop.org>, 
- Shawn Guo <shawn.guo@linaro.org>
-Cc: linux-mmc@vger.kernel.org, imx@lists.linux.dev, s32@nxp.com, 
- linux-arm-kernel@lists.infradead.org, 
- Frieder Schrempf <frieder.schrempf@kontron.com>, stable@vger.kernel.org
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2803;
- i=frieder.schrempf@kontron.com; h=from:subject:message-id;
- bh=f+xQa1OnZDDY5IQs6s+P7bd5Yj9NgvvJF3cHTMjZFkU=;
- b=owGbwMvMwCWWWSatKlDTJMZ4Wi2JIVvL6OWVtNWOW07/1z9e+9w5buPvt/M5j9R8nXvdVqtNe
- MuLLV91O0pZGMS4GGTFFFmk+C1e25rF+sgfq46CmcPKBDKEgYtTACaycyrDP4UTt24yKZwUV//D
- eXTGC6Eb/+0+cspUsL5XME2cVxZ7ZQXDX5G4rb6eZ9W73n2S5Qxy+nvdS8xxpW1l+PRV5Teer16
- zmB0A
-X-Developer-Key: i=frieder.schrempf@kontron.com; a=openpgp;
- fpr=1A0F38EB3D365D4C1FC67B5A69761B25107C8216
+Content-Transfer-Encoding: 8bit
 
-From: Frieder Schrempf <frieder.schrempf@kontron.com>
+ida_alloc() returns a negative errno on failure. ddr_perf_probe()
+stores the result directly in pmu->id and keeps initializing the PMU.
 
-When the i.MX boot ROM tries an eMMC fast boot on a uSDHC and then falls
-back to another boot device, it leaves the eMMC boot mode enabled in the
-MMC_BOOT register. In boot mode the controller does not complete any
-command, so every command ends with "Timeout waiting for hardware cmd
-interrupt" and the eMMC is never detected. The software reset does not
-clear MMC_BOOT.
+If the allocation fails, the driver can create a name such as
+"imx9_ddr-12" and try to register a PMU without owning an ID. Check
+the allocation result before assigning pmu->id and return the error
+immediately, matching the pattern used by the i.MX8 DDR PMU driver.
 
-This happens for example on i.MX8MM boards with these boot fuses:
-
-  BT_FUSE_SEL        = 1    boot configuration from fuses
-  BOOT_CFG[14:12]    = 010  boot from MMC/eMMC
-  BOOT_CFG[11:10]    = 00   USDHC1
-  BOOT_CFG[7]        = 1    fast boot
-
-If the eMMC contains no valid boot image, the primary boot fails and the
-ROM falls back to the SD/MMC manufacture mode, which boots from the SD
-card on USDHC2. USDHC1 stays in boot mode, and unless the bootloader
-initializes the eMMC controller, Linux cannot use the eMMC. U-Boot
-clears MMC_BOOT in its uSDHC init since U-Boot commit f53225cce406
-("mmc: fsl: reset to normal boot mode when eMMC fast boot").
-
-Clear MMC_BOOT in sdhci_esdhc_imx_hwinit() together with the other
-register settings the ROM code leaves behind.
-
-Fixes: 95a2482a9baa ("mmc: sdhci-esdhc-imx: add basic imx6q usdhc support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Frieder Schrempf <frieder.schrempf@kontron.com>
+Fixes: 55691f99d417 ("drivers/perf: imx_ddr: Add support for NXP i.MX9 SoC DDRC PMU driver")
+Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
 ---
- drivers/mmc/host/sdhci-esdhc-imx.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+AI assistance: I found this bug. Codex changed the code; I reviewed the patch.
 
-diff --git a/drivers/mmc/host/sdhci-esdhc-imx.c b/drivers/mmc/host/sdhci-esdhc-imx.c
-index e972de42b4447..83f2e0b702b8a 100644
---- a/drivers/mmc/host/sdhci-esdhc-imx.c
-+++ b/drivers/mmc/host/sdhci-esdhc-imx.c
-@@ -51,6 +51,7 @@
- #define ESDHC_DEBUG_SEL_ADMA_STATE		5
- #define ESDHC_DEBUG_SEL_FIFO_STATE		6
- #define ESDHC_DEBUG_SEL_ASYNC_FIFO_STATE	7
-+#define ESDHC_MMC_BOOT			0xc4
- #define ESDHC_WTMK_LVL			0x44
- #define  ESDHC_WTMK_DEFAULT_VAL		0x10401040
- #define  ESDHC_WTMK_LVL_RD_WML_MASK	0x000000FF
-@@ -1612,6 +1613,15 @@ static void sdhci_esdhc_imx_hwinit(struct sdhci_host *host)
- 		/* disable DLL_CTRL delay line settings */
- 		writel(0x0, host->ioaddr + ESDHC_DLL_CTRL);
+ drivers/perf/fsl_imx9_ddr_perf.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/perf/fsl_imx9_ddr_perf.c b/drivers/perf/fsl_imx9_ddr_perf.c
+index 739c6567cd..2fc4d35009 100644
+--- a/drivers/perf/fsl_imx9_ddr_perf.c
++++ b/drivers/perf/fsl_imx9_ddr_perf.c
+@@ -797,7 +797,11 @@ static int ddr_perf_probe(struct platform_device *pdev)
  
-+		/*
-+		 * ROM code leaves the eMMC boot mode enabled after an eMMC
-+		 * fast boot attempt, e.g. when it falls back to another boot
-+		 * device. In boot mode the controller does not complete any
-+		 * command. The software reset does not clear this register,
-+		 * so clear it here.
-+		 */
-+		writel(0x0, host->ioaddr + ESDHC_MMC_BOOT);
+ 	platform_set_drvdata(pdev, pmu);
+ 
+-	pmu->id = ida_alloc(&ddr_ida, GFP_KERNEL);
++	ret = ida_alloc(&ddr_ida, GFP_KERNEL);
++	if (ret < 0)
++		return ret;
 +
- 		/*
- 		 * For the case of command with busy, if set the bit
- 		 * ESDHC_VEND_SPEC2_EN_BUSY_IRQ, USDHC will generate a
-
----
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
-change-id: 20261222-feature-esdhc-imx-clear-mmc-boot-77336fa34e05
-
-Best regards,
---  
-Frieder Schrempf <frieder.schrempf@kontron.com>
-
++	pmu->id = ret;
+ 	name = devm_kasprintf(&pdev->dev, GFP_KERNEL, DDR_PERF_DEV_NAME "%d", pmu->id);
+ 	if (!name) {
+ 		ret = -ENOMEM;
