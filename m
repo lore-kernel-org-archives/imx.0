@@ -1,147 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.7
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.4
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797920793;
-	b=BYpfVc2MGlQxg6y5XJGr41tPdcfEi1xr/DzxFFHDlmw+uHvXqlULKVI5RIShbOxPxp1r
-	 UtdeFcCrOc8+g8u7ANl5sHUCF9Y1MA2rDoHJIWrDr5qHGJe3UbG0CVSaCU5zRW5ATOxkf
-	 UVdeM2/NS2QrJHUB/eLl/JQwaviyv2eV+CzPo6orIhoXFYlPeMcHzwaum8OH8CIwVlbap
-	 NjlNguZCH8w3+DeG64sp9hMFvFrwU85QNCZuM8n+Qu07ivbrZACp/LrxIHOC58PhFv35Y
-	 IP19BmEBy5QXsIaXYKGwF/VeifxfuGe9UlMAdbOUf9Ru8khARTv05keYX3AJyB0l0aA==
+	t=1797921324;
+	b=OZRObx/D/D20waCxba/JXnoC0CFUOYsHIviNZfb31EiFALUDe0hKBs/1N1kIzdTUT5Lm
+	 K6Pf7SREbcDBbV/5d88r2+7OqY704LOQASQf7elK2Y3hTpXJvhoxmLdGw8h2v2615tyXn
+	 AUsmScDSuwzzbvGCDMt0DTQsBX0w9Lpmj1Zj4Y+YW/CWRTsEUlV1VrEQUluimMsZhtqC5
+	 sujqQRJtXuYE+VU2GvT5rxX+nZ5XZ29/Dv6SqXf3uS1pmme4kGElBMOTHp1DEBde5U1sn
+	 i4J7Hr5SeeN4f045yw5+gCrXE8mVCxnE2xyDgdQSZcUfbLi+9aStqvOCfqRXs3TqaNA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797920793;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797921324;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:Date:
+	 Message-Id:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ZEKhDFoLCPclJFF+efJxW9GlJ0IqH9BLma0CDgpiF1Q=;
-	b=KNNOYaW/2wbD/pMT8rDO22RuJLECx1oi/ptTumKkR3fA680atZII2y1cGDPUMJXxcC4M
-	 Nbv4rwpU7zgSL3YYtLadH6Tv041YL2DnkKT8K/6f9cy/juxuWsvaxp2APpbYtF0h5azau
-	 qZpTNMWAVqnE/JzKHfpBtIQkEckOWiOA9jLHFC5YIbZfmQE41G/n0gZ54wXt0xyZTvWZa
-	 chXRWG9WKgdVFX5ryeuUci0RVVnHQhsnRp5nosxtqHu6zSLzygp9YSgIqa3brCRXKIwht
-	 TUGhn0F5eaan2fg4sD61d8rkRm5TMCslv7/j75Y0PKF9vTlAyzA2iakOZvaxC+YLhNA==
+	bh=AHjfD24YnSXEPyXXs5TwZs9QLQDylH+r1+OZIMcCJFs=;
+	b=Gc8HvdcdS0RlMp/LiCSsSslSplLCeNQrIyrbe/yQMpLBonDbE3P0/VGFPjhZbAfpQvkO
+	 Z1eGq/zTpGXxq6WhoCc5GDAYZRBtFUPVLy0FAwIIUw6dIr9OjRZFjoS6WQ4pNEU8TPWaV
+	 iqzL/j6R9HolgRO2vtqkxT55aDkOLjYqvft5Cd4h7W7JA3lU7L6psKeafjCZiDvDSl6m5
+	 OhBpHtgIUhgjni04MFWzoOtqFskbxHAYiaSkdU1gaXo25piZgZvWQ6qY5wpE61KWxux8E
+	 APZjTDAxNVHj9wNZfxV0ZCoLnyyqd6Z1kBDDxGr5gZCAx/dpLRwjk9PN8bMbp6TVTIA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=Toti3QpW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.7
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011007.outbound.protection.outlook.com [40.107.130.7])
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b="qh/9rKm5";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.4
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013004.outbound.protection.outlook.com [40.107.159.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43C83606A333
-	for <imx@lists.linux.dev>; Tue, 22 Dec 2026 06:26:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43C83606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC416606A333
+	for <imx@lists.linux.dev>; Tue, 22 Dec 2026 06:35:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC416606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=Toti3QpW
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=qh/9rKm5
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=iCmF2d4v+SBxJuSBp9817WRnqMYe9liDuX+OI57RG9EWdeHZFwc7uEQiZbqi9t94cC9TJd0U99Qef5UJJgFESsA1kqGXG+iTmugEHcxPMUtI4Aya7my2w/8rFxMRuDqj/eKZlfLMlzyv/l3X5AMOI3TOW6ONmZ2B8lg7l8H1l+CgybRRukgDIIvZaqExydi59aPhN754GXtVwjJH/VHifqOBbxZDjt9OYbGaK4FXeFYFhXtLhEt2yzOa2qwjN+tTj2rQy+jrWAfrSFPP9aB11CS3ufNgF18o760GvomOVN9fh7ho8LSbI2+vv3wckZ4R1Q42DXbdmQp/KBdBWVN40A==
+ b=EonRpX+QxDRONAr8Im8ywHk5VrltJWPuY/fyItd1TSR92qu2CPR/VfIFmgf7kKGxZwC3ocMClnEJcZADzzoa+tGrF4hB32iOdkRIrI4GkVE2Lxz5yYvaYcN6+0JQj0FKD00nB24NbORGpkWWiD0LArFHxXlL5qaswJfC0wJLM+3lxoMEF46DQSyUeXwT68l8oLjWlW/WsFuh4Y3XIKXTfz70YPdRpHlWNRJ+NBYHfBeoImz9TtffkT9XdevWXTsJVJfwWh42hk+pkPE9DAKi8gl1Kufx2lpJ4hRU7Amln7yCcXjN0Ero+gnXH027K2jAox4GM02rzxCpaUV9Cy02VQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ZEKhDFoLCPclJFF+efJxW9GlJ0IqH9BLma0CDgpiF1Q=;
- b=OmShrqZm44PVws/iShXt5B9ht2JjcFi94tmZtoXfjnlMpxwIB2iiXuVzx6Izs6F+B1d4SwqAtvtv3o+6neJ4+M96HBBn5SMDuAdZYV1GLMf3h1WvM1cbV/172FFvGswKIZ8oks/i+uB3tIofbCvH6R9xrDs8xV48Ov7mD0PVXeHX2jYSO1h1jjatRCnLDXaArzCvIcIEotKwuSVjXzfBiSYnB/kRa75+vxp7uF5dpFnvhF6otnAjIoAO5vxhrHEvMHBK9QMJYiz76uIHBdNWTapfsG7txlYFUqdeCOw4/Ft4s5ey0+68MXaScPmnEtxSHtDdjhGmNqooBhG1N5RlcA==
+ bh=AHjfD24YnSXEPyXXs5TwZs9QLQDylH+r1+OZIMcCJFs=;
+ b=DhSIOYeIjNcS7+YyShXQQzDwtpsyxG+YrAE5sSN8i00ryLVpEBPS5m5nXo2178P4pslgzN98vumvGt/QULq9cS2WZ6c9QVKpl+4woAHoaSFmwVAU2NXjlYDh+q65S5y4l1izQhy2D6bvJff84o7weEh4Vwm4/qeZZS4K9xjPdmAqG/bbGWqLcKNG7GCwvvBRgGjXmNHnBRyFgB7HaeSPLdM3ybMoX6FzxYKx9VpI7uXCygPFMUx+R6MS287g6aWJnq2GIHd4YU6JC3z+xISAegYtynX1mNJGY0Eu4v8e9dTFrKltZJ2r6+WqHNBxKPAtqfkhPM0uYgDleUQkiiB61w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ZEKhDFoLCPclJFF+efJxW9GlJ0IqH9BLma0CDgpiF1Q=;
- b=Toti3QpWnMwaEgND5QP+Ntce/HqKtZLUyMg4qiFCOPFFVtpWVmctST4c4Sl49TJP1v/ODorTHpM3FL62rpcxsXmiNhE2c5WwbSOdRw2JjmEwN1Yr/OJbOp4rohpJkr2w2YLd80z+ucg/b+c25ix0C8k5jVE9WRhKdZ9Mz2Tpvmcpt10rQq4iXQO61MCepFUNRH/03d5/EisbQ81HHhiZPv1QCJ3xsgGLzU/xjiZiyVi8BB7p8fRrYy+FmshUaXKM6gJ56Qe4IgVk4W9kLpaOnLHtDNR/0xRg81pwpjL3GoD/5I9vG/ybELW34N8jFzkdhsoLN6RDGzdMZL6C6Y6CaA==
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com (2603:10a6:20b:4e6::17)
- by MI9PR04MB994741.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 22 Dec
- 2026 06:26:29 +0000
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680]) by AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680%5]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
- 06:26:29 +0000
-From: Wei Fang <wei.fang@nxp.com>
-To: Yaohan Li <shunsheng1218@gmail.com>, Frank Li <frank.li@nxp.com>, Shenwei
- Wang <shenwei.wang@nxp.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
- Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
- Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Richard Cochran
-	<richardcochran@gmail.com>
-CC: "imx@lists.linux.dev" <imx@lists.linux.dev>, "netdev@vger.kernel.org"
-	<netdev@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH net v5 2/3] net: fec: ptp: guard PTP register accesses
- when PTP clock is disabled
-Thread-Topic: [PATCH net v5 2/3] net: fec: ptp: guard PTP register accesses
- when PTP clock is disabled
-Thread-Index: AQHdkbeyAicebZ5SJ0qjwV8hq4hcVLdolvgw
-Date: Tue, 22 Dec 2026 06:26:29 +0000
-Message-ID:
- <AS4PR04MB933889F596EC2C41450FBD598858A@AS4PR04MB9338.eurprd04.prod.outlook.com>
-References: <20261222015624.1526804-1-shunsheng1218@gmail.com>
- <20261222015624.1526804-3-shunsheng1218@gmail.com>
-In-Reply-To: <20261222015624.1526804-3-shunsheng1218@gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-x-ms-traffictypediagnostic: AS4PR04MB9338:EE_|MI9PR04MB994741:EE_
-x-ms-publictraffictype: Email
-client-request-id: d4139af5-efff-4e36-905a-feca10469465
-request-id: e04d78db-3e0c-4df9-fa8d-08df5ff483cc
-x-ms-office365-filtering-correlation-id: e04d78db-3e0c-4df9-fa8d-08df5ff483cc
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|1800799024|19092799006|23010399003|376014|7416014|6133799003|38070700021|18002099003|22082099003|261009223027099003|10067099003|3023799007|261021123027099003|261021121427099003|261102123227099003|261022105027099003|261026121527099003|261022075727099003|261028144727099003|261026140227099003|5023799004|11063799006|56012099006|4143699003;
-x-microsoft-antispam-message-info:
- B/MpalAC034mmxF/LY8lPGp6NfIftrS828zf5EM+vJbkcxpUEcYyAARbi2QZ6slSKeMtbG1t6DmERGxHciMVae3FycHGMEd18oxEoaeEmRLIVl3kSYcGfH3/+Yu456ud+hzvtzszYWqUsPwGMlJRc4J02wAKaaaA0Kcp3P7flg2JRl2tahgGcS7uQtbrR9hqNY/PugOH9zagBeIKkV8lxfYqEg43NOgDakxAN2I/8tBnRl9yLhVGFwDWYpBIcAvZ3PoCnYBqny2kGezBgteK7wz1HqupjQ9cj//fu1qw9GnwBbqnoUL+myMLV717ptTWlCPKLi2kYvShTrT5j1q9wtZA62at8TEpntTN3BmNVKtnNIvi0ry6xxy6pw/L+fU6IpOG11CprRB1x6cmn59mq+VdJpm2cfVfLFAfnOePS/WZY7RcTeW6wz1Bz0shFqPhGyhD2+XTozHZvT6n7f+mTGuTVmPBcotZ6GJguaDV5PHzHMuprayl2l14pKsbUmwtr3nm6A5qDGYvZkAywoYk3Jx6FgZiCIISjJJ9WhmB9rtVkcTnhaJzCUOaxDqiofL00E0BP3dGHuOIHt9HNAJ1RIGpNJDg4N+JoCIkc1ANIVfdHd47wLXx79Sy8NxtRmPxtGARU9x1iqT8K4TfyeLeFwVVkqRVJ5KL1Kx7P86bMA/3SpZMYbZ0gbrcmsb22D9R/X2AQQ6R2YIgUQtq04eHxD11lNtEz9rI1Z38cHHQB/U=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(19092799006)(23010399003)(376014)(7416014)(6133799003)(38070700021)(18002099003)(22082099003)(261009223027099003)(10067099003)(3023799007)(261021123027099003)(261021121427099003)(261102123227099003)(261022105027099003)(261026121527099003)(261022075727099003)(261028144727099003)(261026140227099003)(5023799004)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?s2yPy9quL7lt95eIrIwJxAJXdJzmE694xTI5W2Ik+Ixbi89YUbq2lejOqoww?=
- =?us-ascii?Q?27RwN8D6QrgWCjwgqi4g8O9GT4jlDm5aNQ6QbbZAsMXTYg7qn+xdKkvlhIWw?=
- =?us-ascii?Q?2Lgq26YkI/x62tpmQYSQ/YnWVEOg7coEjISeINnki99DXAnXeyAr5U1WxSGR?=
- =?us-ascii?Q?u3MLkC/La6g1TJBQQ+DUH2r4MOS9tJDxjj3hBw7TrCF/tum+fCblBnjNohor?=
- =?us-ascii?Q?h9VtmLkEdO6sK5PhWyPe66Z5VC1iqOluYW85pRZ9e3SRN5u2pPVQyMhcA0NR?=
- =?us-ascii?Q?dgwhRHtcF19M6LWBRk2i+33EkHn4D9uX0owNcG9XZPVwfqij3gDncIgWGO0H?=
- =?us-ascii?Q?odjXwwgDdElWQ3OxEuj5MDxVimnOn3r3CVgs6tBfLximp1YM62rja3pzZBiK?=
- =?us-ascii?Q?NSVulcZwSKiFVMp450lsik6BOaTw9TcFYfPum32awkKaJ8dcOmR7N9mSy2Jm?=
- =?us-ascii?Q?XGeCFUhX2kfQCIYu/npZ5dxIAVZy5P8HiFzUVxDORkTkpUNJhf6R9DQRX1Ys?=
- =?us-ascii?Q?LRkFD9xsiB5ViuZ9x0vSOqH91yYRILJB/QqjlnJK9awNsiQdOfMwyy9kCrwp?=
- =?us-ascii?Q?la58t3DghHDeMD09+LEvAOMSQNIWd2MHIOQJkURpW8WgT4+u3VVkmdbeumDe?=
- =?us-ascii?Q?xHHUuRoU2bPSP/5Q2QkPy3IjCt5Uf5DvnpEosblD4EFTDfyKiRN++mjx3vZt?=
- =?us-ascii?Q?gHwNfjU5ClBvvgQ1nvTWUiVJZb+o3b48NKSrZITEDwz/ej+Ib9UPHu4XeUVO?=
- =?us-ascii?Q?UBPKvRn/8lMAY4hogPl8jyVzITTQYK+UVy5Emewtk21Zq4aKEKXXckVjRgOU?=
- =?us-ascii?Q?0mAGVzCOBRicfO43Ew1CCIlLNb4aG3C6i9NfohAKAa54PsU4g7xKP5WvcY8v?=
- =?us-ascii?Q?9IObbkTq+O1Jw9pa4MOKj7+zH8twisFv9Q9K7mlKVG9YZT3Oi6TlYdE0Larh?=
- =?us-ascii?Q?pyFTI/xlUcFbRv+ovIo5Fm7eZXG6xsPWROY5gVwCVkEjJ7xosZCUHFUMHb/M?=
- =?us-ascii?Q?SEi6oB8ftsBeQBqlXFUhcPvZSc/CBtUJtozOR91VHNRM+/taCWeezbyCA4pM?=
- =?us-ascii?Q?nngqlxKJuL9IeEiDkYidJgf5rhhtTnJcwxzrht5s4CmQxoIKvfjJ1gUsp4qS?=
- =?us-ascii?Q?sVJzaxBKRzm3lYuAcb681jXOEiXj417KuyOmQCwyQFHyEIdFQs5UNElIkFt+?=
- =?us-ascii?Q?lJ2obUBYnOhSKceqHtfYg/scDnYXaVnDFK2PtHho1SGXfHtHRMgPLTdJbMM0?=
- =?us-ascii?Q?zVuDdwJb/4c+XgdEv7Ys/DrV+GDneeOrzZ8AY1i8SEao2qzIkoApswuRhb5s?=
- =?us-ascii?Q?9rxLdhZAONdd8vQrb7WbHX21LGwXp6mFK3rqPPe2zsbjQqdVXANkFgRR9Oxn?=
- =?us-ascii?Q?u2Lb40XTP/KSlZHMfRO1uB9shGR4GIETN03chxUOX23qg9FU1qW0/inKnovR?=
- =?us-ascii?Q?kWsFuzNSuV2GBfKxk48W0BUe412ZJJKIt6XXSSt8qOPZZHe0tqWkOaq7HhxF?=
- =?us-ascii?Q?JloFg0Wp/8PeyLUen7ild54iW9CUcHEQH5MLBZ0ugjHlB4jhEZWehiVrz3KK?=
- =?us-ascii?Q?uBSWB/lKrYY4twVKIpj/ggolUkBmFMPKItMHIoOJJ5Z1lolC3BCLyzYfxWDq?=
- =?us-ascii?Q?Cnx1UsE1C/l1gusvAYJWIPhj0fObxi1LJj7+tH7BqN4QRc25OyGAvN+mjk7u?=
- =?us-ascii?Q?0kmgC83E/Jz/MjTR+pU+nCZENmV60wKxp6UzdagXdJI+E/Lu?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+ bh=AHjfD24YnSXEPyXXs5TwZs9QLQDylH+r1+OZIMcCJFs=;
+ b=qh/9rKm5uyI6ZzTAbQeAdjTr0cTr4PsA6h3rEjPIn8cFfIGf3WO6Lp2IqjRh4afVhG96lHH4hGPs4qHolexqxvrZMt7pVF5vZAtul/XfDs4FbaxhMfEwMtwRIJhZofaBRjxsMbh4Z7fcZBfenRG6GNatC9JQCCnmnGwPmBSkCBGzJ4yhqj9AV4aNlZ+4S0KGGmnb97fhVM7BigwfCVZoo8RPAfcAmc5CA3ex/If1qM2PBpI3XXBnu4rSjG8shsbZH0Q3FOdec7WRtbkN7iLDnp8NhI9ckzso8koDoTYYBKqBtTbse9JGUkY3zsz3A97xgi8tRhHx/PhBfirdsU9b8g==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from DB7PR04MB4698.eurprd04.prod.outlook.com (2603:10a6:10:1c::21)
+ by BESPR04MB12586.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 22 Dec
+ 2026 06:35:21 +0000
+Received: from DB7PR04MB4698.eurprd04.prod.outlook.com
+ ([fe80::c571:bdf2:afe7:c03c]) by DB7PR04MB4698.eurprd04.prod.outlook.com
+ ([fe80::c571:bdf2:afe7:c03c%7]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
+ 06:35:20 +0000
+From: Ming Qian <ming.qian@oss.nxp.com>
+Subject: [PATCH v2 0/8] media: amphion: Fix resume after VPU power loss
+Date: Tue, 22 Dec 2026 15:34:37 +0900
+Message-Id: <20261222-amphion-pm-v2-0-95b9b4f5eb58@oss.nxp.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAP4ZKmsC/02NQQ6CMBBFr0JmbUmnKhZW3sOwKGWUmkCbDhIM4
+ e4WjInLl7z//gJM0RFDlS0QaXLs/JBAHTKwnRkeJFybGJRUBSo8C9OHLjki9KIojcXWatSlgTQ
+ Ike5u3mO3+sv8ap5kx62wGZ3j0cf3/jbh5v3C+j88oZBCaXnCo2nkpaWrZ86HOeTW91Cv6/oBM
+ 42xObgAAAA=
+X-Change-ID: 20261215-amphion-pm-69ac1dc8189a
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Hans Verkuil <hverkuil@kernel.org>, 
+ Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ Frank Li <Frank.Li@nxp.com>, Zhou Peng <eagle.zhou@nxp.com>, 
+ linux-imx@nxp.com, imx@lists.linux.dev, linux-media@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Ming Qian <ming.qian@oss.nxp.com>
+X-Mailer: b4 0.15.2
+X-ClientProxiedBy: SI2P153CA0012.APCP153.PROD.OUTLOOK.COM
+ (2603:1096:4:140::15) To DB7PR04MB4698.eurprd04.prod.outlook.com
+ (2603:10a6:10:1c::21)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -151,95 +101,132 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: nxp.com
+X-MS-TrafficTypeDiagnostic: DB7PR04MB4698:EE_|BESPR04MB12586:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: a4258ccf-c63a-41d0-8914-b1b1f2f17f8a
+request-id: 5fa9718f-9270-4348-007f-08df5ff5c025
+X-MS-Office365-Filtering-Correlation-Id: 5fa9718f-9270-4348-007f-08df5ff5c025
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|19092799006|18002099003|10067099003|261009223027099003|261102123227099003|261021135927099003|261022075727099003|261021121427099003|261022105027099003|261028144727099003|261026140227099003|261026121527099003|261021123027099003|6133799003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	EuK+9Bj7h/aU1oq0k3LhXK9Ei21iTLzyrViENqVlnYeDYXtI+MUPz7qT69v+hLgXEA7I7RZ4CvcZTpwRgeHRQETk8ehfucMy25+ZX/tKARiyqCHe+6Dzd2sJ/nQIQ15HJqTIRIPLqo2kGxOjwfkc/z6XLEvxEbYBVHCCS4XHquC/VfQ/SSZkqRFdgVYmy2T+d1qmBY1d+OL79Dib2gtcBPYE0kKl5ygcMbs4EguD8jmanPyDbMZyGWnTwBCbfJR5yNxnZy6cmWAG3kN0AStfRld0f+t/84D7dsz4GnsiXcnjXDGf7VvhfbNO931V7j+Iyxipdic6FKrE6/Alv08rWqjD1lLkYZmMsNqMlUi/fd2kbZmkRYqKtnL5DR6eF8J8/ZIyncUyLO9EPncMFGM/WikOpj3iQVmalW93v5Kr1KGupEcTFI30PRGHlkWWyfK+l6mbBi2WQcnGkAfmEE6nM37zaADUtkRsMEq+hIx1UZte3BqE+16VpPUiscKQiS2Hz2Gaos4LeL5XZdGo75fZeo9Ms92JNVOlj1O7iCnO6dYAIHJXd+HfCS1+vXVwcxykbgbPGV13Zv4fNxP0QEivyzaAcSZkGlujps3fX2KjKkIHURCXA70TH0x4ohIBRHyt
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(19092799006)(18002099003)(10067099003)(261009223027099003)(261102123227099003)(261021135927099003)(261022075727099003)(261021121427099003)(261022105027099003)(261028144727099003)(261026140227099003)(261026121527099003)(261021123027099003)(6133799003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?Ri9yRml4aFVTQ1grNzYvOElEREJHQkc5OEc3VDBKZ0YrcWxRRlQ1VkRvM3Y5?=
+ =?utf-8?B?aUJMempzcTVra3djanByTkYzTEtnbEt2VW1KYzQ2NzE3WStaTkdJVmQzT3lr?=
+ =?utf-8?B?bHBoaDhUcU0wMTFHMHkrQXpBVG9DT1F3YjhaRGxBVVdMREhhOEx6M09menFY?=
+ =?utf-8?B?ZWRRQVl4dnRDclJLT1hXTkZKT3NEYXBWNDlqMlIxODNPR0Q0OUg2UWFaMEQz?=
+ =?utf-8?B?MnNOSDhSQzVkcDhZVmFHY1QwRFgrd0VBUHpacnJpSzBZamhwR2VIZUo2enlw?=
+ =?utf-8?B?cHZ2MzJsYUcvU2orT2lSZUxnM3V0TGRZRGFNWEFRRVdyM2xGT1lEaEI5ODdH?=
+ =?utf-8?B?eVBCaWYxTXhhZGVDVmJLQUpGOHNETDJFZ3lSckVPK0loWE95ZklyY1Z6V0Vy?=
+ =?utf-8?B?eHkrZFBKNENHeitXVHR4dkI3ZnZVWEp2ZmQ5cFNBNzczNGdFT3gxSGF5VkN2?=
+ =?utf-8?B?Qm5KQ2EyZXJpTjlGY3FCdVFiTGpwcjM0QUpja2FvN1VNQVdIYzg1VmdxR0VV?=
+ =?utf-8?B?SlBDenFLWXp3VTJWaFlDdjVXajFBYUtuSEszc3JCa0NpdGdBdk9ibEY1YnpQ?=
+ =?utf-8?B?bGRMWHJ4eDZLOThSYzdLcyswUHNFeXNGNEJtMncwTmNEeERobTE2aW0zMVh1?=
+ =?utf-8?B?MkM2QWc1eE12NkVMQVlhM2RwZW9SWVZlTWlBcGhXU2thZmw0WC9GN3o2UUJz?=
+ =?utf-8?B?V1phWWRNUmE2TVZaaXZVVW90Y2R5UWhiTElpNGp1ZjZwd2loTmtlTHV4eVJa?=
+ =?utf-8?B?TmJ1VDZpYU1HeGZlQUhDQUZPaDFDcVNjNjE0Nnphd3AxTktIc2RFb1ZEcGJ6?=
+ =?utf-8?B?NzZjb2tDdU4xK3dTUUNEbnQ1SVpQcDN1S0p1OEZMbHNxZHBUT1NXM1hlRWxY?=
+ =?utf-8?B?N05IU1l2V0haUUdtVWVZL21mV0FiNzFwbEdmV3FhYnNkZjZNN2dRUmYyZlFu?=
+ =?utf-8?B?RGc0aGUzblNpQmVrTzB1MTBoc3g0eGxqNnNvWktXNXlqcEZjNFd5djVLbTJW?=
+ =?utf-8?B?bUtoczczWXhpK21icUYvb3N0d1NiRktwc1U2NUpsVG5xTysyUHNMbk1GdUtF?=
+ =?utf-8?B?clJ6Y2FUZGJheDNjNHpwNUNlTERZaDY3ZlJjYWt2WWRVOXNocWhEY0hFM0k2?=
+ =?utf-8?B?bGM1bURpMGNtVWY4YjlpdldxWjF6YWl0ZVM0dWs3anNpc3ZCR1JDaXZhelFi?=
+ =?utf-8?B?S3VHcEIyWXZwREZpMHM2OGUrT3k1Skw0ZlhXVkRIL2pPc2hxN2dlV3NCRWRN?=
+ =?utf-8?B?Ti83ZUNTU05zaXlkUzNTam1CQktqdXc5eXJKZ0w1ek41cVBhWXlFWmt6Qk9G?=
+ =?utf-8?B?ZWpaUkhvKytUTjJRYkJ3Z0dnWTFCNEY2RHpoU0dJS3ZXNC9ub3dnM0E2NCsw?=
+ =?utf-8?B?elJ1eWNlemUwdU5PL2xIT2ovYjhsUENubk4yWmRRNjg3eGZvdXB5eVc0KzRR?=
+ =?utf-8?B?YjVLdysxV3huM3JVR093ejBZL1hiWGU5RGVGSWFlQ0VJTTJPbUgzV21ydzA5?=
+ =?utf-8?B?NnJHZVJxMWFaN1lXK1hxU1hadU4zdHVDTkdhZytlcStLWWJpQ2FjaUc1aEth?=
+ =?utf-8?B?V3pCSSswMzBZN0RWWURIMXJyaGY2cllweFJvcXBnQk56andKa01KT3BmU0pK?=
+ =?utf-8?B?aUJqNnMvTUJnaGFaWnJFMDl6eEJueDFGVk1ab0pLOHk2NFlnWDBRb3RKNHhw?=
+ =?utf-8?B?MmQ3cUJRazA0Szd1NHV3Nmh3bU8yZlpDTVl3aGpOdHhIYmdnaXlvbUlwZ3R5?=
+ =?utf-8?B?b1c3OERWZ2JoTVY3TEJ4anNkY1B4VjVkdjlFVXE5eG44dzV0ZUNrVDF2b0NZ?=
+ =?utf-8?B?UkI1T0krL2ZGaXBtSkNsRUI4VW1ycUU0VTREVTQ1dVRGRFV0SDd0am1XQ1pp?=
+ =?utf-8?B?K1o3TzJER2lxOUhGa0oxeVh4VEhRbkF1cmdzUWV2anlaanpmL1FwQXlqRksx?=
+ =?utf-8?B?c3FuLzlqVUJ3TlJlTHMwZWNrNkpzL2x1L1FmSFZFdnBFUzN4RXJNY3BvR0FB?=
+ =?utf-8?B?akg3SktickZsUHRkNlEvSHFpN0FvNmt3RUlDNkRsN2RUSjVXS3R2U0hiME5E?=
+ =?utf-8?B?TklVcHcrQisrYzNmUFpIZmZMNkJHNUJHRE10Y3ExdG5ucy92UlAxcS9id2xv?=
+ =?utf-8?B?WUh3NDlzZkNmd1lNcnZ5U0JHZmVyd0laT3N2L0lBV2lGNmY5aDFpVUI4NE1J?=
+ =?utf-8?B?RzIrTzcxUWNWcEtvOG9uSWpUeVpqNlVxcUcxSHpVVmk5eHlJVHpNeWY5dEoy?=
+ =?utf-8?B?bkpLc2laZGlYVHBHSk80Rys5TFpjNERNOEk0VXlzeFNkZ3R4WHFkMVdiajRB?=
+ =?utf-8?B?NnJ5YXhaelEzK0hwSHZ6Rk1sQU1EdHE1clZyTjltTUFvSnhmdzE4STE4UWJl?=
+ =?utf-8?Q?y/gVGqmPgcBx6kW3iGZUzgwpJXT+7CpPUyRtF?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5fa9718f-9270-4348-007f-08df5ff5c025
+X-MS-Exchange-CrossTenant-AuthSource: DB7PR04MB4698.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9338.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e04d78db-3e0c-4df9-fa8d-08df5ff483cc
-X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 06:26:29.7270
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 06:35:20.8405
  (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: tLVohenUDwtvlRKfKFITt20xjTHSTeyFm7b1AOCx8IYvedwZY2Z9/pnsyKLu35b30AJfQzkU0G1GhZwW6OVSqw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MI9PR04MB994741
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: MzVWc30VW1eCfRCTy/aquVpmSAXbUEXS3iktdZtvgFKWRWVXLFJ+m4tasCQ73UNT/9tSNRTTe9/YrW8X9kClHF/Xk+k2mRMC5NBE4vZnWJ8RXB4uZQdpwwb8HCDTKnV4
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BESPR04MB12586
 
-> When the interface is down, fec_enet_clk_enable() gates clk_ptp before
-> runtime PM gates clk_ipg and clk_ahb.  Accessing ENET/PTP registers while
-> these clocks are off can hang i.MX6SX and i.MX8MQ systems, as noted in
-> commit 91c0d987a978 ("net: fec: ptp: avoid register access when ipg clock
-> is disabled") and commit 6a4d7234ae9a ("net: fec: ptp: avoid register
-> access when ipg clock is disabled").
->=20
-> Five paths still access PTP registers without checking fep->ptp_clk_on:
-> fec_ptp_adjfine(), fec_ptp_enable_pps(), fec_ptp_pps_perout(),
-> fec_ptp_pps_disable(), and fec_pps_interrupt().
->=20
-> In addition, fec_stop() re-arms FEC_TCSR via fec_ptp_restore_state()
-> when PPS is enabled, and writing 0 to FEC_ECNTRL on
-> FEC_QUIRK_HAS_MULTI_QUEUES parts does not reset FEC_TCSR.  On dual-
-> FEC
-> SoCs sharing clk_ptp (such as i.MX6SX), closing one interface while the
-> other stays up leaves the shared PTP counter running, so an armed
-> FEC_TCSR can keep asserting the level-triggered PPS IRQ while
-> fec_pps_interrupt() returns IRQ_NONE.
->=20
-> Add fec_ptp_clock_off() and call it from fec_enet_clk_enable(ndev, false)
-> before disabling clk_ptp:
-> - Track local channel/cleanup state with fep->ptp_present.  Initialize it
->   before PHC publication, keep registration-error and stop transitions
->   synchronized, and reject new PPS/PEROUT enables after stop.  The flag
->   also keeps probe unwind MMIO-free after clk_ipg is disabled and prevent=
-s
->   fec_ptp_restore_state() from re-enabling PPS after fec_ptp_stop().
-> - Write FEC_T_TF_MASK and poll only FEC_T_TMODE_MASK to verify channel
->   disable across the 1588 clock domain (TIE updates immediately), clear
->   perout_enable and ptp_clk_on before gating clk_ptp while preserving the
->   requested PPS state for reopen/resume, and cancel perout_timer outside
->   the spinlock.
-> - Start perout_timer under tmreg_lock.  In both fec_ptp_stop() and the
->   ptp_clock_register() error path, call fec_ptp_stop_outputs() to close
->   channel admission, clear PPS/PEROUT state, and disarm FEC_TCSR under
->   tmreg_lock, then cancel perout_timer before unregistering the PHC (or
->   unwinding probe).  Keep ptp_clock pointer handling unchanged; broader
->   PHC/IRQ object lifetime remains separate.
->=20
-> Guard all five PTP paths under fep->tmreg_lock when !fep->ptp_clk_on:
-> - fec_ptp_adjfine(): return -EINVAL.
-> - fec_ptp_enable_pps(): reject PPS enable requests with -EOPNOTSUPP when
->   the PTP clock is disabled or the local PTP output state is inactive;
->   on disable while clock-off, clear fep->pps_enable and
->   fep->ptp_saved_state.pps_enable without MMIO and return 0, preserving
->   the existing PPS disable semantics.
-> - fec_ptp_pps_perout(): clear fep->perout_enable and return -EOPNOTSUPP
->   when !fep->ptp_clk_on or !fep->perout_enable (a concurrent disable can
->   clear perout_enable while pps_enable is also 0).
-> - fec_ptp_pps_disable(): cancel perout_timer, and if fep->perout_enable
->   was set, clear it and write FEC_TCSR only when fep->ptp_clk_on is set.
-> - fec_pps_interrupt(): return IRQ_NONE when !fep->ptp_clk_on and call
->   ptp_clock_event() after dropping fep->tmreg_lock.
->=20
-> This commit depends on the preceding tmreg_lock conversion ("net: fec:
-> ptp: replace ptp_clk_mutex with tmreg_lock"), which is also tagged for
-> stable backporting.
->=20
-> The initial fec_ptp_adjfine(), fec_ptp_enable_pps(), and
-> fec_ptp_pps_disable() issues were found by source inspection with
-> AI-assisted analysis.  Wei Fang pointed out fec_pps_interrupt() and
-> fec_ptp_pps_perout() and clarified the i.MX WoL stop-mode and FEC_TCSR
-> behavior, and Sashiko flagged the shared-clk_ptp level-IRQ, delayed
-> perout_timer, clock-off PPS disable, removal PEROUT cleanup, and TCSR
-> readback cases.
->=20
-> Fixes: 6605b730c061 ("FEC: Add time stamping code and a PTP hardware
-> clock")
-> Fixes: 278d24047891 ("net: fec: ptp: Enable PPS output based on ptp clock=
-")
-> Fixes: 4ad1ceec05e4 ("net: fec: Let fec_ptp have its own interrupt routin=
-e")
-> Fixes: 350749b909bf ("net: fec: Add support for periodic output signal of
-> PPS")
-> Fixes: c0a1f3d7e128 ("net: fec: do not allow enabling PPS and PEROUT
-> simultaneously")
+On an i.MX8QM MEK with full runtime power-off enabled for testing,
+opening the codec device caused a kernel panic: core selection read
+CPUWAIT before powering up the core. Once that read was fixed, the
+firmware could restart, but the decoder produced no frames because
+power loss had cleared the VPU hardware configuration. Runtime
+suspend normally leaves the VPU in low-power mode on i.MX8Q, where
+CPUWAIT remains accessible.
 
-Reviewed-by: Wei Fang <wei.fang@nxp.com>
+Require runtime PM and power cores before reading CPUWAIT during
+selection. Try idle hung cores only as a fallback, avoid waking
+suspended cores for debugfs reads, and remove the unused shutdown
+hook and its wakeup.
+
+Restore the VPU hardware setup on runtime resume and reuse the
+runtime PM callbacks for system sleep. The series leaves the power
+domain policy unchanged.
+
+---
+Changes in v2:
+- Split out the core candidate checks before moving runtime resume
+  ahead of the CPUWAIT read (patches 2 and 3).
+- Skip active cores with no free instance slots so idle hung cores
+  can be recovered (patch 4).
+- Handle BOOT_DONE and SNAPSHOT_DONE without queuing message work
+  (patch 7).
+- Reuse runtime PM callbacks for system sleep through
+  pm_runtime_force_suspend() and pm_runtime_force_resume() (patch 8).
+- Link to v1: https://patch.msgid.link/20261218-amphion-pm-v1-0-280413ab07de@oss.nxp.com
+
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Hans Verkuil <hverkuil@kernel.org>
+Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+Cc: Frank Li <Frank.Li@nxp.com>
+Cc: Zhou Peng <eagle.zhou@nxp.com>
+Cc: linux-imx@nxp.com
+Cc: imx@lists.linux.dev
+Cc: linux-media@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+
+---
+Ming Qian (8):
+      media: amphion: Require runtime PM
+      media: amphion: Extract core candidate check
+      media: amphion: Power cores before checking state
+      media: amphion: Try hung cores only as a fallback
+      media: amphion: Avoid waking cores for debugfs
+      media: amphion: Remove unused core shutdown hook
+      media: amphion: Skip work for completion IRQs
+      media: amphion: Restore VPU setup after power loss
+
+ drivers/media/platform/amphion/Kconfig    |   1 +
+ drivers/media/platform/amphion/vpu.h      |   1 +
+ drivers/media/platform/amphion/vpu_core.c | 153 +++++++++++++++++++-----------
+ drivers/media/platform/amphion/vpu_dbg.c  |  11 ++-
+ drivers/media/platform/amphion/vpu_drv.c  |   3 +
+ drivers/media/platform/amphion/vpu_msgs.c |  10 +-
+ drivers/media/platform/amphion/vpu_rpc.h  |  10 --
+ 7 files changed, 112 insertions(+), 77 deletions(-)
+---
+base-commit: 8fd1cd28e9f96e85d2381a046ba2519dbd46c606
+change-id: 20261215-amphion-pm-69ac1dc8189a
 
