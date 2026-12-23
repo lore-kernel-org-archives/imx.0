@@ -1,44 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.52.88
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797986950;
-	b=NRhKJ7L8J/W0yvcS5MCFjVVBuh3LeaPR/r3oPmpYRCBZg2+0XbMHtt7whIwErDuZZnoT
-	 HowDQxQo6sXXViR7AdDsfbBiGnGI9lbdVGD/nj4PRqHHu06ZwUoAZFnbTcPiCrUGKWdND
-	 FeybMF2oOemTcFhwUgDPXLuDmWyoPuy/oCBEPP+RFlDTXeSD+KcRXnbbEOR0c0sAc3D6o
-	 PbbKTdnLfE/lBiI/nctaS7Q8JrqIS/kHUu26+h4sUIcSiZ2NXZhfXgyahaKec7LbqFnZ3
-	 5SLawRwimf7RswdLmZE+H6F1BOu6guNJodOaaFFp28KqtYN4WRR0vkDAe/B38aYQgMA==
+	t=1797991013;
+	b=E4OthoxL1SDXsvkZ2ljAtIs1VZdLeoB9KERByLUY1T/keYxUfOtULfujz4waxx13LvLV
+	 9nAMCZYv7HPrLZ3tDF+YJzZWyKgCTB87SMyuVeDg1FkmowebcmGH2JO6QjP/MNdab/HaT
+	 lmaYydjA0uyMEw6vkP0RwpmxSzoFqLCU1z16EEfZEsiXwkfzdownc2P3UuOAm276P7XEQ
+	 7Kw3/O7sRucr2RgLqcypShisJDABXlXQC9Dty8lUOH/bzvIQJnuXUOK+48VVgHKoiSbtJ
+	 FHTgt6SbEfp3LlJiiRzrGejwF8zFNvGoZZ3W3u/b2sR3R+UX6RQ6bS1gXUUsQBia6mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797986950;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=Q7+U1wSN8EDEX6GNJPdde3IReJtcswL4GwGB87FncIY=;
-	b=sXv0UnGXJCu51AMg20cAfknStQJHO9TEkvoDingHxlX5ZHdaAq2inTPekolez1OsIBvs
-	 zcnDgUDZGB2iWpARqcFrI7h4tAKKXoEZWVyF3SVF4do1S3FUvNFwcmtPKhd7k4j4pQxeI
-	 3MUnfPxuwEexoDHDxRHvfCLwQx0Qqag3tzkOMBp5CM2sDzfY3kqhOmeDDzs9Ou5OwMnTh
-	 GYT0S8/e7PjudxUevzfHs6SbTdBY8jr3i+bTbkWiOtiCRppGkTt20Gg2JAFr0EThm33rC
-	 Udm8Ykt8r6weCqSFlccHsrLbZ/IKqbxveq/Ln/W3wttY+dwE3wQrOQDkHrpLMB0oxJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797991013;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=8XUvC6cmJIZgjqMXsT/PofVM4FAd1d/itLf84tAGz74=;
+	b=VkBvsqebXNyWmqto4r2SCbjSAHTQ5X45vFnfDmlBDl1aVngAyhD3UE33TyCFQ5TVJzLC
+	 V/4F+aUtcbrN+ASTF1OV9APi0s6lh4uLcvE3G5fWXkQzbBiVU0o9qBr5qY5fzCQ46Euvq
+	 ++qIvOkLTBLRAH/eXvjTtIOPVMb7O2nRLUmSHeMiY8DinQQ5kzTU5GWzqgP4zqn0bGaMr
+	 A5GDIRtO9H8SnxtqLRn16slxH9MXN++04RWBitJAt8nJTuXWt3bRX2t5yIIqiFPawlw4G
+	 hsu4Sg+4es6CBUq4u9ehXhGip7rHQ9YsP1lW4dY3gsU4x8lPxH7/DLD4TsiZnmMPHtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=DAdeOpX+;
-	arc=none smtp.remote-ip=160.236.52.88
-Received: from mail-m1602365288.xmail.ntesmail.com (mail-m1602365288.xmail.ntesmail.com [160.236.52.88])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z2xs6oYG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A6DC606A337
-	for <imx@lists.linux.dev>; Wed, 23 Dec 2026 00:49:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A6DC606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C3E4606A31A
+	for <imx@lists.linux.dev>; Wed, 23 Dec 2026 01:56:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=DAdeOpX+
-Received: from [172.16.12.48] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71e506c7b;
-	Wed, 23 Dec 2026 08:48:56 +0800 (GMT+08:00)
-Message-ID: <9faf03ba-ecc9-44f6-ab97-4d5e84e5fe09@rock-chips.com>
-Date: Wed, 23 Dec 2026 08:48:53 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z2xs6oYG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F58F1F000D9;
+	Wed, 23 Dec 2026 01:56:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797991013;
+	bh=8XUvC6cmJIZgjqMXsT/PofVM4FAd1d/itLf84tAGz74=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Z2xs6oYG9TQMSn2PZb7CiEnRoLPsuwFRZ5KKybv28Dp0CZCLCCq2HYU+CwsaCtJz9
+	 oaPc8UTziTOLpA2j4vLwkhgPPgSan9O1YjeUIIEZqfhK1IlNfZKved8OzGvTxs4+12
+	 tL0U9XdQ8FX7UHK28Pe2vG44nHOr/lqRFvgdd+tTx67iX+1hvEVaX6Vh3T2gCuh1qN
+	 dIuuWREMgXgkZJnrUhzItJ/anyEV4erye8a2sh5L6A4WrDlJZlaci92b9DH3I9oPcL
+	 ASrayzYZ3izGNSfGSi+nER1G4Pw/Rcyq8iHUIL94B1zu9X/iKkkYFt4AwPkZYoDQXA
+	 oaAwQZUZEibwg==
+Message-ID: <sashiko-outbox-285245@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v5 1/3] net: fec: ptp: replace ptp_clk_mutex with
+ tmreg_lock
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yaohan Li" <shunsheng1218@gmail.com>
+Cc: imx@lists.linux.dev, Frank.Li@kernel.org
+In-Reply-To: <20261222015624.1526804-2-shunsheng1218@gmail.com>
+References: <20261222015624.1526804-1-shunsheng1218@gmail.com>
+ <20261222015624.1526804-2-shunsheng1218@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -48,243 +61,58 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: shawn.lin@rock-chips.com, linux-scsi@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, linux-renesas-soc@vger.kernel.org,
- linux-rockchip@lists.infradead.org, imx@lists.linux.dev,
- devicetree@vger.kernel.org, clizzi@redhat.com, aruizrui@redhat.com,
- eballetb@redhat.com, echanude@redhat.com
-Subject: Re: [PATCH v14 11/15] ufs: pltfrm: Add a flags argument to
- ufshcd_pltfrm_init()
-To: Larisa Grigore <larisa.grigore@oss.nxp.com>,
- Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>,
- Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>,
- Adrian Hunter <adrian.hunter@intel.com>,
- Asutosh Das <quic_asutoshd@quicinc.com>, Can Guo <quic_cang@quicinc.com>,
- Pedro Sousa <pedrom.sousa@synopsys.com>,
- Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>,
- Ajay Neeli <ajay.neeli@amd.com>, Manivannan Sadhasivam <mani@kernel.org>,
- Peter Griffin <peter.griffin@linaro.org>,
- Krzysztof Kozlowski <krzk@kernel.org>, Peter Wang <peter.wang@mediatek.com>,
- Chaotian Jing <chaotian.jing@mediatek.com>,
- Stanley Jhu <chu.stanley@gmail.com>,
- Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
- Heiko Stuebner <heiko@sntech.de>, Orson Zhai <orsonzhai@gmail.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Chunyan Zhang <zhang.lyra@gmail.com>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- NXP S32 Linux Team <s32@nxp.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-References: <20261222-b4-ufs-s32n7-v14-0-3de35659645a@oss.nxp.com>
- <20261222-b4-ufs-s32n7-v14-11-3de35659645a@oss.nxp.com>
-From: Shawn Lin <shawn.lin@rock-chips.com>
-In-Reply-To: <20261222-b4-ufs-s32n7-v14-11-3de35659645a@oss.nxp.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2a05f65cb03a4kunm2e77598054b59
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSEMfVk0aGk4fTx4YGB4aGFYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	tNT01VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=DAdeOpX+agHkwe6ge7QnRAasB7SAtsihHGMBnY6mxhEzSCGu9PDI5ylt9KxHbTCx+YP/uM7HJo4UTMg9z0Cky7oqUvlzLCnh/NoRUe1sLqu3hP67Pfrciaxnh4sZdfkTuebKmAL4IhHE4bRb413QOcdYK7wiXtjE+UF/u8fB8SI=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=Q7+U1wSN8EDEX6GNJPdde3IReJtcswL4GwGB87FncIY=;
-	h=date:mime-version:subject:message-id:from;
+Date: Wed, 23 Dec 2026 01:56:52 +0000
 
-在 2026/12/22 星期二 19:34, Larisa Grigore 写道:
-> Add a flags argument to ufshcd_pltfrm_init() so that glue drivers can
-> request optional behavior from the common platform code without
-> affecting the other users of the helper.
-> 
-> No flags are defined yet, so all callers pass 0. No functional change.
-> 
-> Signed-off-by: Larisa Grigore <larisa.grigore@oss.nxp.com>
-> ---
->   drivers/ufs/host/cdns-pltfrm.c        | 2 +-
->   drivers/ufs/host/tc-dwc-g210-pltfrm.c | 2 +-
->   drivers/ufs/host/ufs-amd-versal2.c    | 2 +-
->   drivers/ufs/host/ufs-exynos.c         | 2 +-
->   drivers/ufs/host/ufs-hisi.c           | 2 +-
->   drivers/ufs/host/ufs-mediatek.c       | 2 +-
->   drivers/ufs/host/ufs-qcom.c           | 2 +-
->   drivers/ufs/host/ufs-renesas.c        | 2 +-
->   drivers/ufs/host/ufs-rockchip.c       | 2 +-
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] net: fec: ptp: dev_err() called under tmreg_lock in
+  fec_ptp_enable()
+--
 
-Acked-by: Shawn Lin <shawn.lin@rock-chips.com> # rockchip
+commit e84402056d595b047c42f2b3350c0d7e5f5d73ea
+Author: Yaohan Li <shunsheng1218@gmail.com>
 
->   drivers/ufs/host/ufs-sprd.c           | 2 +-
->   drivers/ufs/host/ufshcd-pltfrm.c      | 4 +++-
->   drivers/ufs/host/ufshcd-pltfrm.h      | 3 ++-
->   12 files changed, 15 insertions(+), 12 deletions(-)
-> 
-> diff --git a/drivers/ufs/host/cdns-pltfrm.c b/drivers/ufs/host/cdns-pltfrm.c
-> index 3ef62acb04fa..f6a19a5d7f14 100644
-> --- a/drivers/ufs/host/cdns-pltfrm.c
-> +++ b/drivers/ufs/host/cdns-pltfrm.c
-> @@ -292,7 +292,7 @@ static int cdns_ufs_pltfrm_probe(struct platform_device *pdev)
->   	vops = (struct ufs_hba_variant_ops *)of_id->data;
->   
->   	/* Perform generic probe */
-> -	err = ufshcd_pltfrm_init(pdev, vops);
-> +	err = ufshcd_pltfrm_init(pdev, vops, 0);
->   	if (err)
->   		dev_err(dev, "ufshcd_pltfrm_init() failed %d\n", err);
->   
-> diff --git a/drivers/ufs/host/tc-dwc-g210-pltfrm.c b/drivers/ufs/host/tc-dwc-g210-pltfrm.c
-> index 454ac88c357d..5ac1bc8ee7ce 100644
-> --- a/drivers/ufs/host/tc-dwc-g210-pltfrm.c
-> +++ b/drivers/ufs/host/tc-dwc-g210-pltfrm.c
-> @@ -62,7 +62,7 @@ static int tc_dwc_g210_pltfm_probe(struct platform_device *pdev)
->   	vops = (struct ufs_hba_variant_ops *)of_id->data;
->   
->   	/* Perform generic probe */
-> -	err = ufshcd_pltfrm_init(pdev, vops);
-> +	err = ufshcd_pltfrm_init(pdev, vops, 0);
->   	if (err)
->   		dev_err(dev, "ufshcd_pltfrm_init() failed %d\n", err);
->   
-> diff --git a/drivers/ufs/host/ufs-amd-versal2.c b/drivers/ufs/host/ufs-amd-versal2.c
-> index d9dc6716257d..03f5ded60d3e 100644
-> --- a/drivers/ufs/host/ufs-amd-versal2.c
-> +++ b/drivers/ufs/host/ufs-amd-versal2.c
-> @@ -385,7 +385,7 @@ static int ufs_versal2_probe(struct platform_device *pdev)
->   	int ret;
->   
->   	/* Perform generic probe */
-> -	ret = ufshcd_pltfrm_init(pdev, &ufs_versal2_hba_vops);
-> +	ret = ufshcd_pltfrm_init(pdev, &ufs_versal2_hba_vops, 0);
->   	if (ret)
->   		dev_err(dev, "ufshcd_pltfrm_init() failed %d\n", ret);
->   
-> diff --git a/drivers/ufs/host/ufs-exynos.c b/drivers/ufs/host/ufs-exynos.c
-> index 265e01467a9b..c96ebf12c218 100644
-> --- a/drivers/ufs/host/ufs-exynos.c
-> +++ b/drivers/ufs/host/ufs-exynos.c
-> @@ -2137,7 +2137,7 @@ static int exynos_ufs_probe(struct platform_device *pdev)
->   	if (drv_data && drv_data->vops)
->   		vops = drv_data->vops;
->   
-> -	err = ufshcd_pltfrm_init(pdev, vops);
-> +	err = ufshcd_pltfrm_init(pdev, vops, 0);
->   	if (err)
->   		dev_err(dev, "ufshcd_pltfrm_init() failed %d\n", err);
->   
-> diff --git a/drivers/ufs/host/ufs-hisi.c b/drivers/ufs/host/ufs-hisi.c
-> index 5217e2e294f8..8537602a594a 100644
-> --- a/drivers/ufs/host/ufs-hisi.c
-> +++ b/drivers/ufs/host/ufs-hisi.c
-> @@ -528,7 +528,7 @@ static int ufs_hisi_probe(struct platform_device *pdev)
->   
->   	of_id = of_match_node(ufs_hisi_of_match, pdev->dev.of_node);
->   
-> -	return ufshcd_pltfrm_init(pdev, of_id->data);
-> +	return ufshcd_pltfrm_init(pdev, of_id->data, 0);
->   }
->   
->   static void ufs_hisi_remove(struct platform_device *pdev)
-> diff --git a/drivers/ufs/host/ufs-mediatek.c b/drivers/ufs/host/ufs-mediatek.c
-> index 1a25fa0814d1..af3d61ae858d 100644
-> --- a/drivers/ufs/host/ufs-mediatek.c
-> +++ b/drivers/ufs/host/ufs-mediatek.c
-> @@ -2457,7 +2457,7 @@ static int ufs_mtk_probe(struct platform_device *pdev)
->   
->   skip_phy:
->   	/* perform generic probe */
-> -	err = ufshcd_pltfrm_init(pdev, &ufs_hba_mtk_vops);
-> +	err = ufshcd_pltfrm_init(pdev, &ufs_hba_mtk_vops, 0);
->   	if (err) {
->   		dev_err(dev, "probe failed %d\n", err);
->   		goto out;
-> diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
-> index 059be29f32c6..9e7785cffb76 100644
-> --- a/drivers/ufs/host/ufs-qcom.c
-> +++ b/drivers/ufs/host/ufs-qcom.c
-> @@ -2980,7 +2980,7 @@ static int ufs_qcom_probe(struct platform_device *pdev)
->   		vops = &ufs_hba_qcom_vops;
->   
->   	/* Perform generic probe */
-> -	err = ufshcd_pltfrm_init(pdev, vops);
-> +	err = ufshcd_pltfrm_init(pdev, vops, 0);
->   	if (err)
->   		return dev_err_probe(dev, err, "ufshcd_pltfrm_init() failed\n");
->   
-> diff --git a/drivers/ufs/host/ufs-renesas.c b/drivers/ufs/host/ufs-renesas.c
-> index e418c5878038..4267202185d8 100644
-> --- a/drivers/ufs/host/ufs-renesas.c
-> +++ b/drivers/ufs/host/ufs-renesas.c
-> @@ -535,7 +535,7 @@ MODULE_DEVICE_TABLE(of, ufs_renesas_of_match);
->   
->   static int ufs_renesas_probe(struct platform_device *pdev)
->   {
-> -	return ufshcd_pltfrm_init(pdev, &ufs_renesas_vops);
-> +	return ufshcd_pltfrm_init(pdev, &ufs_renesas_vops, 0);
->   }
->   
->   static void ufs_renesas_remove(struct platform_device *pdev)
-> diff --git a/drivers/ufs/host/ufs-rockchip.c b/drivers/ufs/host/ufs-rockchip.c
-> index a97d1523f016..20336d9a8d1f 100644
-> --- a/drivers/ufs/host/ufs-rockchip.c
-> +++ b/drivers/ufs/host/ufs-rockchip.c
-> @@ -254,7 +254,7 @@ static int ufs_rockchip_probe(struct platform_device *pdev)
->   	if (!vops)
->   		return dev_err_probe(dev, -ENODATA, "ufs_hba_variant_ops not defined.\n");
->   
-> -	err = ufshcd_pltfrm_init(pdev, vops);
-> +	err = ufshcd_pltfrm_init(pdev, vops, 0);
->   	if (err)
->   		return dev_err_probe(dev, err, "ufshcd_pltfrm_init failed\n");
->   
-> diff --git a/drivers/ufs/host/ufs-sprd.c b/drivers/ufs/host/ufs-sprd.c
-> index c812eb3e6b11..4ccba216fb03 100644
-> --- a/drivers/ufs/host/ufs-sprd.c
-> +++ b/drivers/ufs/host/ufs-sprd.c
-> @@ -423,7 +423,7 @@ static int ufs_sprd_probe(struct platform_device *pdev)
->   	const struct of_device_id *of_id;
->   
->   	of_id = of_match_node(ufs_sprd_of_match, dev->of_node);
-> -	err = ufshcd_pltfrm_init(pdev, of_id->data);
-> +	err = ufshcd_pltfrm_init(pdev, of_id->data, 0);
->   	if (err)
->   		dev_err(dev, "ufshcd_pltfrm_init() failed %d\n", err);
->   
-> diff --git a/drivers/ufs/host/ufshcd-pltfrm.c b/drivers/ufs/host/ufshcd-pltfrm.c
-> index c238f6073ad0..f8b2d64b6b4b 100644
-> --- a/drivers/ufs/host/ufshcd-pltfrm.c
-> +++ b/drivers/ufs/host/ufshcd-pltfrm.c
-> @@ -641,11 +641,13 @@ EXPORT_SYMBOL_GPL(ufshcd_init_host_params);
->    * ufshcd_pltfrm_init - probe routine of the driver
->    * @pdev: pointer to Platform device handle
->    * @vops: pointer to variant ops
-> + * @flags: bitmask of UFSHCD_PLTFRM_* flags
->    *
->    * Return: 0 on success, non-zero value on failure.
->    */
->   int ufshcd_pltfrm_init(struct platform_device *pdev,
-> -		       const struct ufs_hba_variant_ops *vops)
-> +		       const struct ufs_hba_variant_ops *vops,
-> +		       unsigned int flags)
->   {
->   	struct ufs_hba *hba;
->   	void __iomem *mmio_base;
-> diff --git a/drivers/ufs/host/ufshcd-pltfrm.h b/drivers/ufs/host/ufshcd-pltfrm.h
-> index 0a18a8aed94d..0dc48c8d89d5 100644
-> --- a/drivers/ufs/host/ufshcd-pltfrm.h
-> +++ b/drivers/ufs/host/ufshcd-pltfrm.h
-> @@ -31,7 +31,8 @@ int ufshcd_negotiate_pwr_params(const struct ufs_host_params *host_params,
->   void ufshcd_init_host_params(struct ufs_host_params *host_params);
->   void ufshcd_parse_gear_limits(struct ufs_hba *hba, struct ufs_host_params *host_params);
->   int ufshcd_pltfrm_init(struct platform_device *pdev,
-> -		       const struct ufs_hba_variant_ops *vops);
-> +		       const struct ufs_hba_variant_ops *vops,
-> +		       unsigned int flags);
->   void ufshcd_pltfrm_remove(struct platform_device *pdev);
->   int ufshcd_populate_vreg(struct device *dev, const char *name,
->   			 struct ufs_vreg **out_vreg, bool skip_current);
-> 
+net: fec: ptp: replace ptp_clk_mutex with tmreg_lock
 
+This commit removes fep->ptp_clk_mutex and uses fep->tmreg_lock to guard
+fep->ptp_clk_on instead, keeping clk_prepare_enable() and
+clk_disable_unprepare() outside the spinlock.
+
+> diff --git a/drivers/net/ethernet/freescale/fec_ptp.c b/drivers/net/ether=
+net/freescale/fec_ptp.c
+> index 0574a1a187020..2e634d3effddb 100644
+> --- a/drivers/net/ethernet/freescale/fec_ptp.c
+> +++ b/drivers/net/ethernet/freescale/fec_ptp.c
+
+[ ... ]
+
+> @@ -566,13 +561,12 @@ static int fec_ptp_enable(struct ptp_clock_info *pt=
+p,
+>  			start_time.tv_nsec =3D rq->perout.start.nsec;
+>  			perout_stime =3D timespec64_to_ns(&start_time);
+> =20
+> -			mutex_lock(&fep->ptp_clk_mutex);
+> +			spin_lock_irqsave(&fep->tmreg_lock, flags);
+>  			if (!fep->ptp_clk_on) {
+>  				dev_err(&fep->pdev->dev, "Error: PTP clock is closed!\n");
+> -				mutex_unlock(&fep->ptp_clk_mutex);
+> -				return -EOPNOTSUPP;
+> +				ret =3D -EOPNOTSUPP;
+> +				goto unlock;
+>  			}
+
+[Severity: Low]
+Can calling dev_err() while holding fep->tmreg_lock with interrupts
+disabled introduce unnecessary interrupt latency?
+
+Before this change, this error path ran under fep->ptp_clk_mutex with
+interrupts enabled.  Now a PTP_PEROUT_REQUEST ioctl while the clock is
+closed logs via dev_err() inside spin_lock_irqsave(), stalling local
+interrupts and fep->tmreg_lock callers during serial console output.
+
+Releasing fep->tmreg_lock before calling dev_err(), as
+fec_ptp_enable_pps() does, avoids holding the lock across console I/O.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222015624.1526=
+804-1-shunsheng1218@gmail.com?part=3D1
