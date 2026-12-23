@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798022514;
-	b=NJFqSdROU2I7+tsoObF9PmueLuJni3cpwPd4cgMXOwxXdxCP55/zQWErG6KAdWTWdldt
-	 Ltx6KpC4PKkgBfesBPZqC6fzGrwRWF9i1LBTxkpNVLsHZJZeJu2K5TACyhUBoMUwJkhfv
-	 80/UNdWDyIaekHhxW1o56RvikbJW6yXlaE37kC3tHtCGOXC/HIUn+Hui+kurmcplM0gy5
-	 zEvlwKILPKC9P36wCNfvgEW6U7XZUN1bCrXkRXLEK511RKF3IARTASdAZiW2AzTLrcTBR
-	 foKVYKrdQfqsCymaOtvvu5UN/mC255EmEFkwVRJRjH597AfcwsJ8lU1p1PTXSuZ8AbA==
+	b=F+t/IORHXSplW5X3izGnBDU/IzD08uYKOqEb5FpALRCAqIanaNDuKt5p+6SJwyVnWdjE
+	 6LCR1zOBKdsVkPPHjDcVHyQaXh9oxOCil+9hhRNNRp9s/tfR1f4hCyf04YJG6Uf1cDdzf
+	 /Mg5uVeiOTeMis5ZFNCP/912VM0XU+Dyy8ArRIG3aNhT/yMCXTVziar75s4R0mHu4jNet
+	 tDFDHD+ZeZACKTlEp5Ml+z6qOoum3IQZ4/AZQccOIo7cHzvaobuH2HQcs3KVrx7qhMQX2
+	 dVFgsU48ncZe7Wk/8MH/M3ITxN76I6rNm+q1x1ffYiG2Ft2t33qgRvVCln0PzicP7zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798022514;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=zKKe9kfqycUr8GJPgBbCsTjhhTe+UOuCbTr0dcf87gs=;
-	b=b/SQ4Zy5gSbcw2vOr0sM7WjPHzaiamFPzGu/RGoIDDYxw7AWz3PTs+l8p8M8A8yXKJYR
-	 JTvVFlGUNLn7FFPiDShYLFJxbDMD2nVQkTaWLG52o0ehsKLiPzInxnzebfvB3fEE7BQoc
-	 HOs6HphDuJ1MVbrSzyq++V/yN9iuAV6x6nx4Wkl8gevriCr/keZ9suYKoE03cQjR1M1zX
-	 7Ip7Dvj60QkLtj9aTeiKndvIoKIbZHCtVcttX8mLJQWi/pab8+xG1ix0EKJNZQoXkf4hx
-	 lnzks3qg2C/DvjgyutaX+G8fYcfbHKQew2nuNFdGlhAzS12xM8OZ+uNE0/l1eze0giw==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=KF05g4Q5qP5tPIvryIbwiTKZyrmfOuM7LnRLMUS+9Go=;
+	b=x0x1HfVJROT2TYg+Zoq42PCdAXyP7TUzNYnoEtPLdWi7g1kfd1EsqpmwxeLiUZ79OkAd
+	 gT3Y2xgPf/9xjsa4ojnU3Dsn8mYVCBK3hZIPhPlMWftHB6cbcgWi1ZkQUcjhU/j/1ADZl
+	 MmpESDfJwCLfSj+iu43IjGCtiGM69xYtzPpKRxDGQ42UuRI4W+ASUmQD3Js7AeN0woRsa
+	 M6MwMTTmTcwuajgiESASPe3iiD/v/U48r+Sj/D31G5Ar1q1bIv4PWD+IXUvJnlLv5G5Lt
+	 o0UWN7C+ubp9WVFLqIL/xFHGUhqG96lwkT0jni/DkH3K2lrR+TGeIsUln/Fw+yGjRtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=dolcini.it;
 	spf=pass smtp.mailfrom=dolcini.it;
-	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=TqYcDA2c;
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=zv2h9fxE;
 	arc=none smtp.remote-ip=217.194.8.81
 Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DC70606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DC8E606A333
 	for <imx@lists.linux.dev>; Wed, 23 Dec 2026 10:41:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DC70606A31A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DC8E606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=TqYcDA2c
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=zv2h9fxE
 Received: from francesco-nb.. (xcpe-178-82-167-143.dyn.res.sunrise.net [178.82.167.143])
-	by mail11.truemail.it (Postfix) with ESMTPA id 18AD220980;
+	by mail11.truemail.it (Postfix) with ESMTPA id D69BB213A8;
 	Wed, 23 Dec 2026 11:41:49 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
-	s=default; t=1798022509;
-	bh=zKKe9kfqycUr8GJPgBbCsTjhhTe+UOuCbTr0dcf87gs=; h=From:To:Subject;
-	b=TqYcDA2cjmjkuyiVT1r6qEfG/focyf+ooZop6Vc7GTqasfHTYKkuK71kqFuJ7SZUM
-	 2ctWEOvqtWVc7SQt7NSlvtd960/w8atbC2lbR8Iikc/P3WKY5iOs5cm+Ll6tfk7d57
-	 7WO0CQ1ze/uTsZb/hTk8sSOFsVcA4YRE+R+abgWo5WMKsVw336YRfocRWdAkmppkWC
-	 WJXmZ3iVM4W9FuEiSqTOxvtWr0SYnuFcXQub6YuJNRZqOopoH00C4WD4+ZTrkkzGVA
-	 zWHhhoQ6YY7sZQuQIN6yLKCP6yl7eoYV6T9YR523GhH+9iTZhKEQdxXvZCprV1PJ+a
-	 Tq2gEYXaIyHWQ==
+	s=default; t=1798022510;
+	bh=KF05g4Q5qP5tPIvryIbwiTKZyrmfOuM7LnRLMUS+9Go=; h=From:To:Subject;
+	b=zv2h9fxEQqAtOusMyYwRwXZAYUApfaTBGcRzV87zv7QLuFwWTIq8U1OWYIBE0rvxq
+	 sMDWlgXsmaZlLsiJJg3OqrEmHBUVom9w4+S55XkqW3Jjxv/ZwN88X3uHPR55rzNrRA
+	 jkuqA75xPrz8rtL9zMcbZEME7uAc3mx1MYYe+h1ZjlH9yJJuwors8vCv3/wqDht1vi
+	 A3TZWQc5RuCTs1cJ1ow5iZmZelybUkVN/H68fJEVrnM4LEhh5igwre7UFeJJh0lqGm
+	 7f3ISQOmcdjoK5jyQ2+LCS3snA1uPetIlfRJuwRApgCuOB6mcqfzYYZt/ef6fM4V/G
+	 u8OHidx63uyxA==
 From: Francesco Dolcini <francesco@dolcini.it>
 To: Francesco Dolcini <francesco.dolcini@toradex.com>,
 	Rob Herring <robh@kernel.org>,
@@ -60,10 +61,12 @@ Cc: linux-bsp@toradex.com,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	linux-gpio@vger.kernel.org
-Subject: [PATCH v1 0/3] arm64: dts: imx8x-colibri: configure pad compensation
-Date: Wed, 23 Dec 2026 11:41:36 +0100
-Message-ID: <20261223104142.130916-1-francesco@dolcini.it>
+Subject: [PATCH v1 1/3] dt-bindings: pinctrl: imx8qxp: add ENET and GPIORHB COMP_CTL pad macros
+Date: Wed, 23 Dec 2026 11:41:37 +0100
+Message-ID: <20261223104142.130916-2-francesco@dolcini.it>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261223104142.130916-1-francesco@dolcini.it>
+References: <20261223104142.130916-1-francesco@dolcini.it>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -77,32 +80,28 @@ Content-Transfer-Encoding: 8bit
 
 From: Francesco Dolcini <francesco.dolcini@toradex.com>
 
-On Colibri iMX8X the ENET0 and the ESAI0/SPDIF0 pads are tri-voltage
-I/O supplied with 3.3V. Their compensation control registers (ENETB0,
-ENETB1, GPIORHB) reset to 0x14b0, with PSW_OVR = 1 selecting 2.5V
-operation, while for 3.3V the i.MX 8QuadXPlus datasheet requires
-PSW_OVR = 0 and COMP = 0b000. Linux relies on U-Boot to set them.
+Add _PAD macros for the ENETB0, ENETB1 and GPIORHB compensation control
+pads, as pads-imx8qm.h does for its ENET ones, so that a devicetree can
+configure them by name in fsl,pins.
 
-Add the missing _PAD macros to the binding header and configure the
-registers in the Colibri iMX8X devicetree.
+Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
+---
+ include/dt-bindings/pinctrl/pads-imx8qxp.h | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Tested on a Colibri iMX8QXP on Iris carrier board:
-- the three registers read 0x14b0 after power-on reset, before U-Boot
-  touches any pad;
-- with ENETB0/ENETB1 forced back to 0x14b0 from U-Boot, Ethernet links
-  up but passes no traffic with the current devicetree, and works
-  with this series applied.
-
-Francesco Dolcini (3):
-  dt-bindings: pinctrl: imx8qxp: add ENET and GPIORHB COMP_CTL pad
-    macros
-  arm64: dts: imx8x-colibri: configure ENET0 pad compensation
-  arm64: dts: imx8x-colibri: configure LCDIF pad compensation
-
- arch/arm64/boot/dts/freescale/imx8x-colibri.dtsi | 11 ++++++++---
- include/dt-bindings/pinctrl/pads-imx8qxp.h       |  3 +++
- 2 files changed, 11 insertions(+), 3 deletions(-)
-
+diff --git a/include/dt-bindings/pinctrl/pads-imx8qxp.h b/include/dt-bindings/pinctrl/pads-imx8qxp.h
+index fbfee7ecf844..35474d15f93e 100644
+--- a/include/dt-bindings/pinctrl/pads-imx8qxp.h
++++ b/include/dt-bindings/pinctrl/pads-imx8qxp.h
+@@ -747,5 +747,8 @@
+ #define IMX8QXP_QSPI0B_SS1_B_LSIO_QSPI1A_SS1_B                     IMX8QXP_QSPI0B_SS1_B                  1
+ #define IMX8QXP_QSPI0B_SS1_B_LSIO_KPP0_ROW3                        IMX8QXP_QSPI0B_SS1_B                  2
+ #define IMX8QXP_QSPI0B_SS1_B_LSIO_GPIO3_IO24                       IMX8QXP_QSPI0B_SS1_B                  4
++#define IMX8QXP_COMP_CTL_GPIO_1V8_3V3_ENET_ENETB0_PAD              IMX8QXP_COMP_CTL_GPIO_1V8_3V3_ENET_ENETB0 0
++#define IMX8QXP_COMP_CTL_GPIO_1V8_3V3_ENET_ENETB1_PAD              IMX8QXP_COMP_CTL_GPIO_1V8_3V3_ENET_ENETB1 0
++#define IMX8QXP_COMP_CTL_GPIO_1V8_3V3_GPIORHB_PAD                  IMX8QXP_COMP_CTL_GPIO_1V8_3V3_GPIORHB     0
+ 
+ #endif /* _IMX8QXP_PADS_H */
 -- 
 2.47.3
 
