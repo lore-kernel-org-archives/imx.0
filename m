@@ -1,55 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798037412;
-	b=f4fLqGDHSve/pr6IeUwdA/HsLtnw8aQbdlEpij5rQr+hp3iu6Lm/OSlLqe+A/nnoVFYw
-	 k7f+v8BomgiK0VEaWOTYgPcilFdQGSIiOc4bn91h+ZDi3IHoLmVO1ayfyuSHUNAj73sFC
-	 43a7eqAlKy+ZubLxJ/3nFuQMaFbTpJtOimt7l9zMK0ycBcGvOBl4zHo68kv1lXpqizlrA
-	 SvTVrrXHDF64OEk7jbmIaftjrxDta4oo64mNgOjMlTPieLB3DZ48OZY/sQnzmHct0nYtP
-	 h8Ywq9s8Gbm8ekWUVahcSBtDcEBBWuDTPtRRpBGeNU7JHfEEYr8SLsOqUVEOns9JDkA==
+	t=1798044290;
+	b=j0KpHzeiXqTKEw63eqH0osvyzM/tLcaTBV8VT4HsJJjQa7QvyUphTjMxIJX/ZnR2bqQv
+	 8IYMW/98cjgOiLUxRXnCtxSe8eMd131FptatlQFzwAgnlKd+bI6kLf38eGQXwhciN7GsP
+	 OGXGKcI97NScjZGdqDMAqNCkyxqFkIiXRhdjCn23X2bvhlutwDRb5MtUGA2R57iB0wdCl
+	 xfoRzzC9lCsqUSL6cknXsjW5YVFrucCSX0DaoGSOXBV8Mg8e83VK9CCCznTmDFbPDs97o
+	 cjp6lElwz78Lk9cL7BayMwszbPNvKHDQvS52yRWjs85z/+WGcoWOwwGhISXEFY+AOhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798037412;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:To:
-	 From:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=l2X0fBfJGesZDuUQw5cCdLuMS9d2XHIacxc8Hiq8rZI=;
-	b=UkYbPtCfmVg67/Ep7ZdwKJjppkHLd7VmOnXJW1BxBeSerq7yThVsaeakf9TImhyMI9H4
-	 hNTatUp9rkP9wbCscp/+DsCHg30tGWm6L+YYAirjxXjStKkDhwYYH8woHXIO3vWKId7Lg
-	 cSq1IowyhMuDefiGuKv8o2jWM3Rl6CHxmpDYFsFwGjaqEX0hZlEwT0vyVWw7z3e6+H/Ae
-	 1uLoABB+RcTnvwKwSGNF+YyJi9WxqH6W4ysv3LdAw8erxU83CJnQyDPXlff3c9nWHY4br
-	 tRhP/PAy/Y17+yzm3d1HN9uJJ3z0O61LHb5yRBslHFuthIkYq8C4KL8TNKYb5zJgQyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798044290;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=82VV6EGHxfmeEPb5HZc7Uwz+U0/jqaSSZuaOhDxen3o=;
+	b=r1fhj/Jq2pPJYLC3JBsPluRevJ2GNCCH0BldPylvQwx72GFeN2kvi38LgZtryfx9FoED
+	 3QSgJw0fMOxssxu6PmqHDORaJ8J5eWh4YYbufVDLJcYB9d7ukKz7v+JGYAql+O8QNQzrO
+	 aTkZFiA3uXJnQhh2xxsloeJButLRKf4c9OAWXyVRrtT/kuXtH8n1bS3PEobxcbwgA2VIK
+	 8IC35d+6WvrEZCOiG6LnDqQAy5bNLb99TRT3dBhKx1uPIHShfr6zuhBroV4k+gIW2ttiG
+	 En2aXtkMSNLw5RiJiqhcGgqz25UT3q2LGN+WKgX11R8R0PUalXakXbXIEqb4etGstUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tiz4Y3Ah;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=pass header.from=dolcini.it;
+	spf=pass smtp.mailfrom=dolcini.it;
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=ikut7f22;
+	arc=none smtp.remote-ip=217.194.8.81
+Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A13E606A31F
-	for <imx@lists.linux.dev>; Wed, 23 Dec 2026 14:50:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A13E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C1A5606A31A
+	for <imx@lists.linux.dev>; Wed, 23 Dec 2026 16:44:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C1A5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tiz4Y3Ah
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id C0E27C0D609;
-	Wed, 23 Dec 2026 14:50:08 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 647376088F;
-	Wed, 23 Dec 2026 14:50:09 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7F425103C1A89;
-	Wed, 23 Dec 2026 15:49:52 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798037403; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=l2X0fBfJGesZDuUQw5cCdLuMS9d2XHIacxc8Hiq8rZI=;
-	b=tiz4Y3AhGfvKcck8nUQe66L44ySVYxcqTnFOT7Ne7Tnd/sGOuayhRSrUCCx675W7gSZA96
-	qgdg871L4OGP6+5jaQYV2JgeRcJiejvy/lYpbJRfy/N7FsLfpLyzbUcbrEOc64XY6ijHzV
-	kEa4lOs+QQ/S4Ucrzoww75uNU+yqfCsuGWAZb4V/W8oMGNi051phF3b7JnM9U65uRjjaW9
-	kFLMYB6jG78c/ehuTbyGu0mqj31h3TK1jZZFfZYsdHHPYlWEn7npKY9ZjS9sLQHw+2SCKZ
-	JO0zLU3YjfXJQP+q0z8NeTHR2MtJiWr4r+/orkHrAq4Q+SiW4dhT7eLkXFUNrQ==
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=ikut7f22
+Received: from francesco-nb.. (xcpe-178-82-167-143.dyn.res.sunrise.net [178.82.167.143])
+	by mail11.truemail.it (Postfix) with ESMTPA id 76B722056E;
+	Wed, 23 Dec 2026 17:44:46 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
+	s=default; t=1798044287;
+	bh=82VV6EGHxfmeEPb5HZc7Uwz+U0/jqaSSZuaOhDxen3o=; h=From:To:Subject;
+	b=ikut7f221Ri08dmfgEypYYTtCApV3WK3mXhmU9zC+I6s1eZV/DMRyEZVrSA/5CQK5
+	 /HLzgrwlruO/d6ZW+8bG0fu8K7QQQ2CLFhYse4nADATpt3oDK0CkHlzvoqFq3MjkIc
+	 MMf/GKSKR/zbIWj9ubVh+I/ZbqylNxY4/oeYmxyTf707e3hxjL847UwUlQiZxA+NNe
+	 Wxi/Fn1rCRC5K15pBntD905rNVVK4uQmqbYPmHanTLVZOFS028oARTJTwwj2f271FZ
+	 yDcK9REFvdhXZndGFfNzxus6u//KiZzR7ikH9x8V64mI7kpWs2YNSjZQLWnWlcpclO
+	 1qPR2/hawINtw==
+From: Francesco Dolcini <francesco@dolcini.it>
+To: Francesco Dolcini <francesco@dolcini.it>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Robert Foss <rfoss@kernel.org>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>
+Cc: Francesco Dolcini <francesco.dolcini@toradex.com>,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-bsp@toradex.com,
+	Conor Dooley <conor.dooley@microchip.com>
+Subject: [PATCH v3 1/4] dt-bindings: display: bridge: Add THine THC63LVD827
+Date: Wed, 23 Dec 2026 17:44:32 +0100
+Message-ID: <20261223164437.382072-2-francesco@dolcini.it>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261223164437.382072-1-francesco@dolcini.it>
+References: <20261223164437.382072-1-francesco@dolcini.it>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -58,164 +87,190 @@ List-Subscribe: <mailto:imx+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 23 Dec 2026 15:49:50 +0100
-Message-Id: <DNS7267YHYJA.1U3HXF8DSL13S@bootlin.com>
-Subject: Re: [PATCH v4 27/32] drm/atomic: add drm_atomic_shutdown_encoder()
-Cc: "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Thomas
- Zimmermann" <tzimmermann@suse.de>, "David Airlie" <airlied@gmail.com>,
- "Simona Vetter" <simona@ffwll.ch>, "Andrzej Hajda"
- <andrzej.hajda@intel.com>, "Neil Armstrong" <neil.armstrong@linaro.org>,
- "Robert Foss" <rfoss@kernel.org>, "Laurent Pinchart"
- <Laurent.pinchart@ideasonboard.com>, "Jonas Karlman" <jonas@kwiboo.se>,
- "Jernej Skrabec" <jernej.skrabec@gmail.com>, "Inki Dae"
- <inki.dae@samsung.com>, "Jagan Teki" <jagan@amarulasolutions.com>, "Marek
- Szyprowski" <m.szyprowski@samsung.com>, "Jessica Zhang"
- <jesszhan0024@gmail.com>, "Douglas Anderson" <dianders@chromium.org>,
- "Marek Vasut" <marex@denx.de>, "Stefan Agner" <stefan@agner.ch>, "Frank Li"
- <Frank.Li@nxp.com>, "Sascha Hauer" <s.hauer@pengutronix.de>, "Pengutronix
- Kernel Team" <kernel@pengutronix.de>, "Fabio Estevam" <festevam@gmail.com>,
- "Javier Martinez Canillas" <javierm@redhat.com>, "Dmitry Baryshkov"
- <dmitry.baryshkov@oss.qualcomm.com>, "Hui Pu" <Hui.Pu@gehealthcare.com>,
- "Ian Ray" <ian.ray@gehealthcare.com>, "Thomas Petazzoni"
- <thomas.petazzoni@bootlin.com>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>, <imx@lists.linux.dev>,
- <linux-arm-kernel@lists.infradead.org>
-To: "Maxime Ripard" <mripard@kernel.org>, "Luca Ceresoli"
- <luca.ceresoli@bootlin.com>
-From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-X-Mailer: aerc 0.22.0
-References: <20261125-drm-bridge-hotplug-v4-0-822722850492@bootlin.com>
- <20261125-drm-bridge-hotplug-v4-27-822722850492@bootlin.com>
- <aw7kBGM8u2XJX_qg@houat>
-In-Reply-To: <aw7kBGM8u2XJX_qg@houat>
-X-Last-TLS-Session-Version: TLSv1.3
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi Maxime,
+From: Francesco Dolcini <francesco.dolcini@toradex.com>
 
-On Tue Dec 1, 2026 at 4:19 PM CET, Maxime Ripard wrote:
-> On Wed, Nov 25, 2026 at 06:50:40PM +0100, Luca Ceresoli wrote:
->> To support bridge hotplug we need to stop the components of a card that =
-are
->> affected by the removal of a bridge: the connector, the encoder and
->> possibly the CRTC (unless it is still in use after the removal due to
->> cloning).
->>
->> drm_atomic_helper_shutdown() does it, but it disables the entire card,
->> including unrelated CRTCs for multi-CRTC cards. Moreover it is in the
->> drm_kms_helper module, which makes it unaccessible from the core code wh=
-ere
->> we need this.
->>
->> Add drm_atomic_shutdown_encoder() to drm_atomic code, doing what we need=
-.
->>
->> Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
->>
->> ---
->>
->> New patch in v3
->> ---
->>  drivers/gpu/drm/drm_atomic.c | 145 ++++++++++++++++++++++++++++++++++++=
-+++++++
->>  include/drm/drm_atomic.h     |   1 +
->>  2 files changed, 146 insertions(+)
->>
->> diff --git a/drivers/gpu/drm/drm_atomic.c b/drivers/gpu/drm/drm_atomic.c
->> index 096f85419b36..536813562f6f 100644
->> --- a/drivers/gpu/drm/drm_atomic.c
->> +++ b/drivers/gpu/drm/drm_atomic.c
->> @@ -2207,6 +2207,151 @@ int __drm_atomic_helper_set_config(struct drm_mo=
-de_set *set,
->>  }
->>  EXPORT_SYMBOL(__drm_atomic_helper_set_config);
->>
->> +static int drm_atomic_disable_encoder(struct drm_device *drm,
->> +				      struct drm_encoder *encoder,
->> +				      struct drm_modeset_acquire_ctx *ctx)
->> +{
->> +	struct drm_connector_list_iter conn_iter;
->> +	struct drm_connector *connector;
->> +	struct drm_crtc *crtc =3D NULL;
->> +	struct drm_atomic_commit *commit;
->> +	struct drm_crtc_state *crtc_state;
->> +	bool crtc_still_used =3D false;
->> +	int ret;
->> +
->> +	drm_connector_list_iter_begin(drm, &conn_iter);
->> +	drm_for_each_connector_iter(connector, &conn_iter) {
->> +		if (!connector->state ||
->> +		    connector->state->best_encoder !=3D encoder ||
->> +		    !connector->state->crtc)
->> +			continue;
->> +
->> +		crtc =3D connector->state->crtc;
->> +		break;
->> +	}
->> +	drm_connector_list_iter_end(&conn_iter);
->
-> You should use drm_atomic_get_connector_for_encoder.
+Add THine THC63LVD827 DPI to LVDS encoder.
 
-OK, replacing the above loop with:
+The THC63LVD827 is a simple DPI to LVDS encoder that can be configured
+with input pins.
 
-        connector =3D drm_atomic_get_connector_for_encoder_locked(encoder);
-        if (IS_ERR(connector))
-                return 0;
+Link: https://www.thine.co.jp/en/products/detail/THC63LVD827.html
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
+---
+v3: add Acked-by from Conor
+v2:
+ - use folded style for the description (Frank)
+ - document the power supplies
+---
+ .../display/bridge/thine,thc63lvd827.yaml     | 138 ++++++++++++++++++
+ MAINTAINERS                                   |   5 +
+ 2 files changed, 143 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/display/bridge/thine,thc63lvd827.yaml
 
-        if (!connector->state)
-                return 0;
+diff --git a/Documentation/devicetree/bindings/display/bridge/thine,thc63lvd827.yaml b/Documentation/devicetree/bindings/display/bridge/thine,thc63lvd827.yaml
+new file mode 100644
+index 000000000000..37d018eee813
+--- /dev/null
++++ b/Documentation/devicetree/bindings/display/bridge/thine,thc63lvd827.yaml
+@@ -0,0 +1,138 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/display/bridge/thine,thc63lvd827.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: THine THC63LVD827 DPI to LVDS encoder
++
++maintainers:
++  - Francesco Dolcini <francesco.dolcini@toradex.com>
++
++description: >
++  The THC63LVD827 converts a 24-bit parallel RGB interface plus HSYNC,
++  VSYNC and data-enable to single-link or dual-link LVDS.
++
++  The LVDS output data mapping is configured using the MAP and 6B/8B inputs,
++  that can be controlled by GPIOs.
++
++  The LVDS output link mode (single/dual) is configured using the MODE input.
++
++  The parallel interface pixel clock sample polarity is configurable with the
++  R/F input strap option.
++
++properties:
++  compatible:
++    const: thine,thc63lvd827
++
++  map-gpios:
++    maxItems: 1
++    description:
++      GPIO connected to the MAP input. A high level selects Mapping Mode 1
++      and a low level selects Mapping Mode 2.
++
++  mode-gpios:
++    maxItems: 1
++    description:
++      GPIO connected to the MODE input. A high level selects single-link
++      LVDS output and a low level selects dual-link LVDS output.
++
++  b6b8-gpios:
++    maxItems: 1
++    description:
++      GPIO connected to the 6B/8B input. A high level selects 6-bit (21-bit)
++      mode and a low level selects 8-bit (27-bit) mode.
++
++  powerdown-gpios:
++    maxItems: 1
++    description:
++      GPIO connected to the active-low /PDWN input. A high level selects
++      normal operation and a low level power down the chip.
++
++  vcc-supply:
++    description: Power supply for the digital circuitry (1.8V).
++
++  pllvcc-supply:
++    description: Power supply for the PLL circuitry (1.8V).
++
++  lvdsvcc-supply:
++    description: Power supply for the LVDS outputs (1.8V).
++
++  iovcc-supply:
++    description: Power supply for the IO inputs circuitry (1.8V, 2.5V or 3.3V).
++
++  ports:
++    $ref: /schemas/graph.yaml#/properties/ports
++
++    properties:
++      port@0:
++        $ref: /schemas/graph.yaml#/$defs/port-base
++        unevaluatedProperties: false
++        description: Parallel RGB input
++
++        properties:
++          endpoint:
++            $ref: /schemas/media/video-interfaces.yaml
++            unevaluatedProperties: false
++
++            properties:
++              pclk-sample:
++                description:
++                  Sample data on falling (0) or rising (1) edges of the pixel
++                  clock signal.
++                enum: [ 0, 1 ]
++                default: 0
++
++      port@1:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: LVDS output 1st link, used in single- and dual-link mode.
++
++      port@2:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Optional LVDS output 2nd link, for dual-link mode.
++
++    required:
++      - port@0
++      - port@1
++
++required:
++  - compatible
++  - ports
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++
++    lvds-encoder {
++        compatible = "thine,thc63lvd827";
++
++        map-gpios = <&gpio4 10 GPIO_ACTIVE_HIGH>;
++        mode-gpios = <&gpio4 11 GPIO_ACTIVE_HIGH>;
++        powerdown-gpios = <&gpio4 12 GPIO_ACTIVE_LOW>;
++
++        ports {
++            #address-cells = <1>;
++            #size-cells = <0>;
++
++            port@0 {
++                reg = <0>;
++
++                endpoint {
++                    pclk-sample = <1>;
++                    remote-endpoint = <&dpi_out>;
++                };
++            };
++
++            port@1 {
++                reg = <1>;
++
++                endpoint {
++                    remote-endpoint = <&lvds_display_in>;
++                };
++            };
++        };
++    };
++
++...
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 89e33ec33fda..20b9f5b32879 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -8982,6 +8982,11 @@ F:	Documentation/devicetree/bindings/display/rockchip/rockchip,dw-dp.yaml
+ F:	drivers/gpu/drm/bridge/synopsys/dw-dp.c
+ F:	include/drm/bridge/dw_dp.h
+ 
++DRM DRIVER FOR THINE THC63LVD827 DPI TO LVDS BRIDGE
++M:	Francesco Dolcini <francesco@dolcini.it>
++S:	Maintained
++F:	Documentation/devicetree/bindings/display/bridge/thine,thc63lvd827.yaml
++
+ DRM DRIVER FOR TI DLPC3433 MIPI DSI TO DMD BRIDGE
+ M:	Jagan Teki <jagan@amarulasolutions.com>
+ S:	Maintained
+-- 
+2.47.3
 
-        crtc =3D connector->state->crtc;
-
->> +	if (!crtc)
->> +		return 0;
->> +
->> +	commit =3D drm_atomic_commit_alloc(drm);
->> +	if (!commit)
->> +		return -ENOMEM;
->> +
->> +	commit->acquire_ctx =3D ctx;
->> +
->> +	crtc_state =3D drm_atomic_get_crtc_state(commit, crtc);
->> +	if (IS_ERR(crtc_state)) {
->> +		ret =3D PTR_ERR(crtc_state);
->> +		goto free;
->> +	}
->> +
->> +	drm_connector_list_iter_begin(drm, &conn_iter);
->> +	drm_for_each_connector_iter(connector, &conn_iter) {
->> +		struct drm_connector_state *conn_state;
->> +
->> +		if (!connector->state || connector->state->crtc !=3D crtc)
->> +			continue;
->> +
->> +		if (connector->state->best_encoder !=3D encoder) {
->> +			crtc_still_used =3D true;
->> +			continue;
->> +		}
->
-> To access connector->state, you need to hold
-> drm_mode_config.connection_mutex, how is it enforced here?
-
-drm_atomic_disable_encoder() is only to be called by
-drm_atomic_shutdown_encoder() (below in the same patch), which surrounds it
-by DRM_MODESET_LOCK_ALL_BEGIN/END(), which in turn calls
-drm_modeset_lock_all_ctx() -> drm_modeset_lock(...connection_mutex, ctx).
-
-The design is deliberately similar to drm_atomic_helper_shutdown() doing
-DRM_MODESET_LOCK_ALL_BEGIN/END around the call to
-drm_atomic_helper_disable_all.
-
-Is this OK?
-
-I'll add a drm_modeset_lock_assert_held() in drm_atomic_disable_encoder(),
-to be more future proof.
-
-Luca
-
---
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
