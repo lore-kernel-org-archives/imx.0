@@ -1,104 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798006658;
-	b=AR765bdldUNZ1sNZH+3ZnK+m1Fv1uEcR+MAlFDMZqE/L2dYZRSDN3sRrO011VL79d/D4
-	 LXCsDnby67G73zsETzPd3+KVE4WXSqNT1C5+9cyTijwzmyzhtd2zL2aBK6xZ5DwmhkccV
-	 3FCtMBRyZtJgtnWoa8aauU9ZkLZ6K29VI86gVesJBZdihzd3JtYPJ0Cl74yUzkAs/HK/k
-	 oM9XoV+bugx5L1PRob/gH+O9dAyEXUASnRZO1zk/uIL1+Vh6vy33JJb//GO/Rpug/mO7Q
-	 vFGgANT87xoN+4SlgIpMJ/QNWYy9oiRt/Xn6mLYlvxXf20alBoNZpbe/C08x+twmDbg==
+	t=1798007316;
+	b=YSkd/zLfinvChKrW6AnmuFVKsJbZa1qhfwqT+HW7tQq82aAQ87OuLhSZ2Bn8j8Cy/I+v
+	 mcfc7Jiq3G2Qf0k0GWN6hPkec/W3RRNxWjxB7XBqEhLR/rocyk+plN6yT3G/0OMqFfIT1
+	 tycWt/fEfwlAVH6vftfVbF8gN1MoOHzpDtuv8A8HTPffR45A6K8hG65aBqL97sYjWSH3j
+	 CaHHOOI7cjinUczsuSuJg1KkD8qPIVwl55LoUVJKvKuqG0gaq9hQfc0m/9QpeGhDOjA3+
+	 a3GJ1/Uac8J9jk9DK/GeaFAKZa8b70U/8WRyuOrFzc0Ei+8bI+IImQqy5Vz/48DxSWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798006658;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=EDTs9iMk1hghc5eOvgMA/rZNVTqwgsclVLAzSvb+b8E=;
-	b=fB8yoe1uNyAKCqscf4WYFlYchs95wGsm78FSkAYF7XtIxqsgob466W3QVljH4LN/GXnp
-	 +xxGIbvgRA064aiXgi26WQd2IU8+IBxxaLzG55zH7GDu1RFLl4HWiKYC/1BsGOcvbFo7l
-	 3/Tjh81uquDKqcT+vgifB/ciHLc/d3ett0jwXu54y7XS+uiqMr+utz1cc+aE8zwoNyW9n
-	 vgq+E4g6qso1CqKxEML25RGhbreNA7rP9X6LaQhhvXN/xOUH7pLfEG//Aq3kIhuoOczXQ
-	 hCcVmDN3u5YmRvPrTQNLGDe/j0FBnfobrpTbpH8G5ipXDRsc1/ncBukbsVAkc45coVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798007316;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=z+fwfCIQY5BUL7Ugm49gWBr8Iob3veaZjND8BoT3vKI=;
+	b=2KqOzOYr4a+U8qNyJwxN5/dRpix4/xianpbvvY38asIdQQHsf3L/xJbsghDWKb6hxvKx
+	 yZsb4v5ydXXv8NjS+6b58LFAbxJPv35s9DRljObHnTTxzOyfoZRHp2Z2DeGDV5SgW05IB
+	 p8csMSoOURXKcw2mXtC+BUOLAWn+qZPEkQcB9OeqXVJZVPMKZViRPqilD1EAGNkc/JPJq
+	 7i2+pRdu1N6BtC9PB7/gS8bKXvw69YhQK7mShMqam3HZ0WDiYVAkt7DjcRzsARju/4Nny
+	 1f/tTKx2mflqygm6FrrHFFad1zzS4h/WJOTz03B4SxvrNLjw+j0QPdtuE+Ikd8ns7tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BcJPuozb;
-	arc=none smtp.remote-ip=209.85.160.54
-Received: from mail-oa1-f54.google.com (mail-oa1-f54.google.com [209.85.160.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fNzwfB7w;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B545606A687
-	for <imx@lists.linux.dev>; Wed, 23 Dec 2026 06:17:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B545606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5DE7606A334
+	for <imx@lists.linux.dev>; Wed, 23 Dec 2026 06:28:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BcJPuozb
-Received: by mail-oa1-f54.google.com with SMTP id 586e51a60fabf-451a49abd8aso817912fac.3
-        for <imx@lists.linux.dev>; Tue, 22 Dec 2026 22:17:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798006656; x=1798611456; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=EDTs9iMk1hghc5eOvgMA/rZNVTqwgsclVLAzSvb+b8E=;
-        b=BcJPuozbbo6geOVeQDZgFpoJVpBkvdmP/ysaak7fnOF9amZQFyfCaK3WnXlsF8jxuz
-         kWUdTKsHDcimH15gm5jEYDl+6/oN7qjOExmqxvQzeDEDfEq3zczxVYs5IB6gsN7Bt/+m
-         MaE0xFfRL0vSj0OSDtRDirEkP0JAbvF/n0z59nqkhrusYmokaC9SKwGl+9WROaPCO11O
-         7b2x5KGK9YUdJ0AyUbN765MO29pMF1cIGkFfwbDFiKtlJdRXGFWDirm5XWiyW9ZtCRmg
-         ZTSCYZITRE8ODaXLTDJ9qLR8RjG18R+QqkSnsVS26pc235LjckcEbg1B2TmffLmFZSMi
-         fcxQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798006656; x=1798611456;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EDTs9iMk1hghc5eOvgMA/rZNVTqwgsclVLAzSvb+b8E=;
-        b=Glae8o9bRrz13lPJj6LfuBZJmopEfQkMKOFcQL9UNSTga0QkuztAbnZO6s9brx3mYR
-         xuxUK5atDzHk4cueSg9BNv8US6FqQXRXE4ikN5358944Djodk8e5PAkWrOcx8bCG8+T+
-         AVgIy6t0Bid0dub6VvOon9mzd2lomuqgeuuLyVGrfMieTMCSx0svDyEMvEOXja+YGXHw
-         Lw7D415yaHcv/3teTLIASZ21rfxMu6k6DzZ+4yVhGwsn9BL63KzO7X+/OhYd5iBNrntg
-         I+y+rx81esTXm/cr6FcXE70lxtK4nKQ3es9pHu6iyShxEGT9rI6bv4rAkjXyUP911Vzz
-         SmXQ==
-X-Forwarded-Encrypted: i=1; AL+hErFmPlko7Cv2ckM/pCeGhyFq+bMXh2yTk5UupV+kmcXcdhWBpVIBqJPAN0qUeCGZHs+uz68=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGBk1Gaf5BB4k77CmVREgJQqBMQJeJr6GRNENcrs8vu1xJAUfhr
-	LSWP93E8F3NQ9mk/WnaUAqL7QjtJ4hUniaUGomcVnXeLkKp7Kj7GE+jv
-X-Gm-Gg: AZFdTZd/iMrbGGRYgG2OQ2BpL+s722wxsOCdkBiEagsVOcMveUBz/pEJMOQkPWJ6ti9
-	k+7BZyv0lsa+17w5Gznyap1qO7h61ZztREOKDHiSPZsfL4Sd++wEqhSOrS4M1lES2rjGkigffbY
-	eVxp3FV56TbYJQWHNQPTksI3ph0w//2QnRf7/kTuCfRPVYGAVKom5p+BxrXgjTDS52Z26zOWBgw
-	y0WC2GwiSxJQv2RlXS9GUZ37V9QWOLtjQK4I5zoY7z/4jGIu493j91+O3AZ72mSIge3nkDuS327
-	FaN79+AUHTHwOiJ9/aXBskHfBae9VUy73oFLMH4qCg7hzpGVYtZ7B+PDDIhjYSJuJqHI21ROsXr
-	rd4wYlXDrf97Py2yIyEfeM1aGU7YALy42TY2XW/6vtXn1MiaeDKjEB5mM4XrP7IjzxawUIj+FhP
-	olVQQYkUfTne5/tZU/CVnNrBaAE4b/OHKtf2BysJULMWTs/i3WBr5CldNyuQkHALHsQv7FDBUY8
-	hWalsM9xEeC85Y9nyv9SVTNj4+bPGdvaPJXrRsd8Y/MwtEA/6XaOctKrLTeysiRGAfaza0ICmW3
-	h3Izf5rezpUiyf+OuKfQpbghByvR5nWyItCabLHbFvcMuy3WJp3fF5y5kLHpjp7RwYoKw+Ugr4Z
-	OUvExN2G9mSXT4BFnNFJ+y9LqepUNvjiwCaJQh71D2WOE1Bq++jZLs+/Cj6k2fu8lLUN2NNBXeJ
-	cTaXstHhheneTU
-X-Received: by 2002:a05:6870:160a:b0:4ad:827b:dcf5 with SMTP id 586e51a60fabf-51a76637b90mr3999080fac.10.1798006656558;
-        Tue, 22 Dec 2026 22:17:36 -0800 (PST)
-Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-5120b71c487sm11282617fac.15.2026.12.22.22.17.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 22:17:35 -0800 (PST)
-From: Yuho Choi <oss.patchbox@gmail.com>
-To: Ulf Hansson <ulfh@kernel.org>
-Cc: Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Shawn Guo <shawnguo@kernel.org>,
-	Lucas Stach <l.stach@pengutronix.de>,
-	linux-pm@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH 2/2] pmdomain: imx: gpcv2: Unregister the domain devices on errors
-Date: Wed, 23 Dec 2026 06:15:35 +0000
-Message-ID: <20261223061723.2810326-6-oss.patchbox@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261223061723.2810326-4-oss.patchbox@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fNzwfB7w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54E181F000D9;
+	Wed, 23 Dec 2026 06:28:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798007316;
+	bh=z+fwfCIQY5BUL7Ugm49gWBr8Iob3veaZjND8BoT3vKI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fNzwfB7woZH4I4o/G2+K5DA6JNcEikEL3k0ulJSi/LnM7f5TT/UdGb7YyVR0w0sul
+	 Ybkhwgf+MXwRHzwI8v2S3PK2EkSa+f+PTNcsk0kOb5o5ziq0NlZOsV8vfe5Z05WTYJ
+	 bmCpUq7q+K6yqtVvo+i7WncrKXcx+mjDdxOaiW4Lj1jW4j1b+/cSvKbSJWFfnzZjcz
+	 Cplw7h194EUq5ik//Rwlr2NsitljfsHvVP9N5JykF9e7sk7DL4SJeHMj5qP5H5nbAW
+	 ainojwexfBTpyBgDrfK+UwlMfBu261dNhFnm8kUm9u2PzsERGicCGjx50fJ6sefLE9
+	 cOZmWzFHSV4gg==
+Message-ID: <sashiko-outbox-285644@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] pmdomain: imx: gpcv2: Unregister the domain devices
+ on errors
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yuho Choi" <oss.patchbox@gmail.com>
+Cc: imx@lists.linux.dev, Frank.Li@kernel.org
+In-Reply-To: <20261223061723.2810326-6-oss.patchbox@gmail.com>
 References: <20261223061723.2810326-4-oss.patchbox@gmail.com>
+ <20261223061723.2810326-6-oss.patchbox@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -108,47 +61,115 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 23 Dec 2026 06:28:35 +0000
 
-imx_gpcv2_probe() adds a platform device for each child of the pgc node.
-When a later child fails, the devices that were already added stay
-registered and keep using the regmap that devm frees after the failed
-probe. Unregister them with a devm action.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] pmdomain: imx: self-deadlock in imx_gpcv2_unregister_domain()
+  rollback
+- [Medium] pmdomain: imx: UAF when imx_gpcv2_unregister_domain() hits
+  -EBUSY
+- [Medium] pmdomain: imx: resource leak in imx_pgc_domain_remove() on
+  rollback
+--
 
-Fixes: 03aa12629fc4 ("soc: imx: Add GPCv2 power gating driver")
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
----
- drivers/pmdomain/imx/gpcv2.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+commit f8bbbfa51471e36de1031562040e8b4bb0af171a
+Author: Yuho Choi <oss.patchbox@gmail.com>
 
-diff --git a/drivers/pmdomain/imx/gpcv2.c b/drivers/pmdomain/imx/gpcv2.c
-index f3b805fb11d6..b46074883ce7 100644
---- a/drivers/pmdomain/imx/gpcv2.c
-+++ b/drivers/pmdomain/imx/gpcv2.c
-@@ -1506,6 +1506,11 @@ static struct platform_driver imx_pgc_domain_driver = {
- };
- builtin_platform_driver(imx_pgc_domain_driver)
- 
-+static void imx_gpcv2_unregister_domain(void *pd_pdev)
-+{
-+	platform_device_unregister(pd_pdev);
-+}
-+
- static int imx_gpcv2_probe(struct platform_device *pdev)
- {
- 	const struct imx_pgc_domain_data *domain_data =
-@@ -1593,6 +1598,11 @@ static int imx_gpcv2_probe(struct platform_device *pdev)
- 			platform_device_put(pd_pdev);
- 			return ret;
- 		}
-+
-+		ret = devm_add_action_or_reset(dev, imx_gpcv2_unregister_domain,
-+					       pd_pdev);
-+		if (ret)
-+			return ret;
- 	}
- 
- 	return 0;
--- 
-2.56.1
+pmdomain: imx: gpcv2: Unregister the domain devices on errors
 
+This commit adds a devm action in imx_gpcv2_probe() to unregister already
+added PGC platform devices when probing fails.
+
+> diff --git a/drivers/pmdomain/imx/gpcv2.c b/drivers/pmdomain/imx/gpcv2.c
+> index f3b805fb11d68..b46074883ce75 100644
+> --- a/drivers/pmdomain/imx/gpcv2.c
+> +++ b/drivers/pmdomain/imx/gpcv2.c
+> @@ -1506,6 +1506,11 @@ static struct platform_driver imx_pgc_domain_drive=
+r =3D {
+>  };
+>  builtin_platform_driver(imx_pgc_domain_driver)
+> =20
+> +static void imx_gpcv2_unregister_domain(void *pd_pdev)
+> +{
+> +	platform_device_unregister(pd_pdev);
+> +}
+
+[Severity: Medium]
+Can calling platform_device_unregister() from probe rollback self-deadlock
+in wait_for_device_probe()?
+
+driver_probe_device() holds probe_count incremented across imx_gpcv2_probe()
+and its failed-probe devres_release_all() unwind.  Earlier iterations add
+child PGC devices that bind imx_pgc_domain_driver and make their managed
+fw_devlink consumers available.
+
+CPU0                              CPU1
+driver_probe_device(gpcv2)
+  atomic_inc(&probe_count)
+  imx_gpcv2_probe()
+    platform_device_add(pd_pdev)
+                                  really_probe(consumer)
+                                    device_links_check_suppliers()
+                                      /* link -> DL_STATE_CONSUMER_PROBE */
+    /* later child fails */
+  devres_release_all()
+    imx_gpcv2_unregister_domain()
+      platform_device_unregister()
+        ...
+        device_links_unbind_consumers()
+          wait_for_device_probe()
+            wait_event(probe_count =3D=3D 0)  <-- deadlocks
+
+Because CPU0 itself holds probe_count >=3D 1, wait_for_device_probe() blocks
+forever while holding the GPCv2 device lock (and also self-deadlocks on
+flush_work(&deferred_probe_work) if imx_gpcv2_probe() is running from
+deferred_probe_work).
+
+[ ... ]
+
+> @@ -1593,6 +1598,11 @@ static int imx_gpcv2_probe(struct platform_device =
+*pdev)
+>  			platform_device_put(pd_pdev);
+>  			return ret;
+>  		}
+> +
+> +		ret =3D devm_add_action_or_reset(dev, imx_gpcv2_unregister_domain,
+> +					       pd_pdev);
+> +		if (ret)
+> +			return ret;
+
+[Severity: Medium]
+Does reverse-order devres rollback trigger a use-after-free of
+struct imx_pgc_domain when pm_genpd_remove() returns -EBUSY?
+
+When a child domain precedes its parent in devicetree (such as pgc_gpu2d
+before pgc_gpumix in imx8mp.dtsi), reverse-order rollback unregisters the
+parent first.  If a consumer is still attached (for example under
+fw_devlink=3Doff), pm_genpd_remove() returns -EBUSY without unlinking it.
+
+imx_pgc_domain_remove() ignores the error, and
+platform_device_unregister() then frees pd_pdev->dev.platform_data
+(embedding domain->genpd).  Walking gpd_list or detaching the remaining
+consumer then dereferences the freed genpd.
+
+[Severity: Medium]
+Can back-to-back unregistration of a child and its parent domain leak
+clocks, regulators, and runtime PM references in imx_pgc_domain_remove()?
+
+When a parent domain starts off (as with pgc_gpumix on imx8mm, where
+bits.hskack is 0), attaching a later child domain in imx_gpcv2_probe()
+calls imx_pgc_power_up() on the parent.  That acquires runtime PM,
+regulator, and clock references while leaving domain->boot_on false.
+
+On probe failure, unregistering the child only queues power_off_work via
+genpd_dev_pm_detach().  Unregistering the parent immediately afterward
+cancels that work in pm_genpd_remove(), so imx_pgc_power_down() never runs.
+
+Because imx_pgc_domain_remove() only releases those resources when
+domain->boot_on is true, they leak and devres tearing down the enabled
+regulator triggers WARN_ON(regulator->enable_count) in _regulator_put().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223061723.2810=
+326-4-oss.patchbox@gmail.com?part=3D2
