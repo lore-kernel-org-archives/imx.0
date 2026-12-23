@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798035187;
-	b=T0oegirdOL0RoEcC2sK3qDlOBeC8H8yufFpWs1DrQ24flGyivySTYZC1Y6GfFd3lcIZH
-	 JV118+f+GkbFEaKi8h7jOfA5Eo1brlJfQ0k7EWaV1I7x+1svveWZD+tryUn143UIlfQF4
-	 Rutd5ac7cSoF/oQhb+eYoc7nilJN8bUuTaATs9jJCLfAryj0YTBlv98yktjYzGz2Og/iY
-	 sVviTtdWfGycjd6Vx+5W11g6cnU5mcgA0L2ieCyqawmKz6Tini+6/kKeLu7V/JnNYqgdM
-	 0bKWNoZ4PcZdc6kNK+K6VhIEV4ID+z/yhrr50dAPBuHbmaNTFVmf++ZZcwnzFETyebQ==
+	t=1798037412;
+	b=f4fLqGDHSve/pr6IeUwdA/HsLtnw8aQbdlEpij5rQr+hp3iu6Lm/OSlLqe+A/nnoVFYw
+	 k7f+v8BomgiK0VEaWOTYgPcilFdQGSIiOc4bn91h+ZDi3IHoLmVO1ayfyuSHUNAj73sFC
+	 43a7eqAlKy+ZubLxJ/3nFuQMaFbTpJtOimt7l9zMK0ycBcGvOBl4zHo68kv1lXpqizlrA
+	 SvTVrrXHDF64OEk7jbmIaftjrxDta4oo64mNgOjMlTPieLB3DZ48OZY/sQnzmHct0nYtP
+	 h8Ywq9s8Gbm8ekWUVahcSBtDcEBBWuDTPtRRpBGeNU7JHfEEYr8SLsOqUVEOns9JDkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798035187;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=40rdGzP7J89o+GNyB0OLXqB6nASGNNq1higDlOj8bwo=;
-	b=YAgFQDMkszGP4gFpgxva10PUbvvqNI9TpCOE7VEt0UxXnWOZXH8cy/V4SuOXeF2JFNuF
-	 xcjGWMlSxFpiwwgnxAoAF6eK6aZza5byuczh7gLs857XiJV2d+ZWaKSFPa/ZkigS3EOOI
-	 9v2xQ+LnfpDNh+RaTAk44pMtBSvF2p4YMR+btHgOCsTSk0fjCpk2haRSt3FP5zPwBkaxq
-	 f6UwXsWBMDc8xTzPweigy+9aYqnAkpHGmXvDyUWXjEqvXmADRV5n+2z9980gcdgHOdwoa
-	 yj9TRN5W3dTgifZI7tMwKsmJ6lBPf4tyktYIob63GEsrUF7f89uk6avy/UU2/WGwbwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798037412;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:To:
+	 From:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=l2X0fBfJGesZDuUQw5cCdLuMS9d2XHIacxc8Hiq8rZI=;
+	b=UkYbPtCfmVg67/Ep7ZdwKJjppkHLd7VmOnXJW1BxBeSerq7yThVsaeakf9TImhyMI9H4
+	 hNTatUp9rkP9wbCscp/+DsCHg30tGWm6L+YYAirjxXjStKkDhwYYH8woHXIO3vWKId7Lg
+	 cSq1IowyhMuDefiGuKv8o2jWM3Rl6CHxmpDYFsFwGjaqEX0hZlEwT0vyVWw7z3e6+H/Ae
+	 1uLoABB+RcTnvwKwSGNF+YyJi9WxqH6W4ysv3LdAw8erxU83CJnQyDPXlff3c9nWHY4br
+	 tRhP/PAy/Y17+yzm3d1HN9uJJ3z0O61LHb5yRBslHFuthIkYq8C4KL8TNKYb5zJgQyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZri3GVC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tiz4Y3Ah;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB68A606A31A;
-	Wed, 23 Dec 2026 14:13:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A13E606A31F
+	for <imx@lists.linux.dev>; Wed, 23 Dec 2026 14:50:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A13E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZri3GVC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CB5D1F000D9;
-	Wed, 23 Dec 2026 14:13:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798035187;
-	bh=40rdGzP7J89o+GNyB0OLXqB6nASGNNq1higDlOj8bwo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YZri3GVCoosw2h1rgBQG/MoLPK/CNKnluYd1ByCyVOHAD/6G4xx+Pn89O61JA33CK
-	 ZH8JXOaq4MoLEnHVm62gwuO54mY7XdADN6/oOO1QypRk+14qwgv7xI8dGBLpideOhN
-	 gZV4nClOenlplzeYjW1LmwQmVQ8bZi3l/6+LZmUJmbZ5Z9GlaonOFQMij8O9nYWS8A
-	 riap2KhKbteO27GDPUk7LxqBTq3cwCu7lYnLuaIzPd3bhciTsZvc4zd4Zu6WarYcxh
-	 f+5QY39TLtjrbe9hcmnqMAdsVVIeQzi1vwDLGHxuYM3ET0mnHQNkdXZk+JRpxsNgzM
-	 RPp3b71U6FLSQ==
-Date: Wed, 23 Dec 2026 19:42:59 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Pengpeng Hou <hppiscas@163.com>
-Cc: vkoul@kernel.org, neil.armstrong@linaro.org, Frank.Li@nxp.com, 
-	s.hauer@pengutronix.de, kernel@pengutronix.de, festevam@gmail.com, 
-	linux-phy@lists.infradead.org, imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] phy: freescale: imx8qm-hsio: select REGMAP_MMIO
-Message-ID: <ayvWpZ0CXhK59nij@debian>
-References: <20261130131057.80313-1-hppiscas@163.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tiz4Y3Ah
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id C0E27C0D609;
+	Wed, 23 Dec 2026 14:50:08 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 647376088F;
+	Wed, 23 Dec 2026 14:50:09 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7F425103C1A89;
+	Wed, 23 Dec 2026 15:49:52 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1798037403; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=l2X0fBfJGesZDuUQw5cCdLuMS9d2XHIacxc8Hiq8rZI=;
+	b=tiz4Y3AhGfvKcck8nUQe66L44ySVYxcqTnFOT7Ne7Tnd/sGOuayhRSrUCCx675W7gSZA96
+	qgdg871L4OGP6+5jaQYV2JgeRcJiejvy/lYpbJRfy/N7FsLfpLyzbUcbrEOc64XY6ijHzV
+	kEa4lOs+QQ/S4Ucrzoww75uNU+yqfCsuGWAZb4V/W8oMGNi051phF3b7JnM9U65uRjjaW9
+	kFLMYB6jG78c/ehuTbyGu0mqj31h3TK1jZZFfZYsdHHPYlWEn7npKY9ZjS9sLQHw+2SCKZ
+	JO0zLU3YjfXJQP+q0z8NeTHR2MtJiWr4r+/orkHrAq4Q+SiW4dhT7eLkXFUNrQ==
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -58,30 +58,164 @@ List-Subscribe: <mailto:imx+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261130131057.80313-1-hppiscas@163.com>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 23 Dec 2026 15:49:50 +0100
+Message-Id: <DNS7267YHYJA.1U3HXF8DSL13S@bootlin.com>
+Subject: Re: [PATCH v4 27/32] drm/atomic: add drm_atomic_shutdown_encoder()
+Cc: "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Thomas
+ Zimmermann" <tzimmermann@suse.de>, "David Airlie" <airlied@gmail.com>,
+ "Simona Vetter" <simona@ffwll.ch>, "Andrzej Hajda"
+ <andrzej.hajda@intel.com>, "Neil Armstrong" <neil.armstrong@linaro.org>,
+ "Robert Foss" <rfoss@kernel.org>, "Laurent Pinchart"
+ <Laurent.pinchart@ideasonboard.com>, "Jonas Karlman" <jonas@kwiboo.se>,
+ "Jernej Skrabec" <jernej.skrabec@gmail.com>, "Inki Dae"
+ <inki.dae@samsung.com>, "Jagan Teki" <jagan@amarulasolutions.com>, "Marek
+ Szyprowski" <m.szyprowski@samsung.com>, "Jessica Zhang"
+ <jesszhan0024@gmail.com>, "Douglas Anderson" <dianders@chromium.org>,
+ "Marek Vasut" <marex@denx.de>, "Stefan Agner" <stefan@agner.ch>, "Frank Li"
+ <Frank.Li@nxp.com>, "Sascha Hauer" <s.hauer@pengutronix.de>, "Pengutronix
+ Kernel Team" <kernel@pengutronix.de>, "Fabio Estevam" <festevam@gmail.com>,
+ "Javier Martinez Canillas" <javierm@redhat.com>, "Dmitry Baryshkov"
+ <dmitry.baryshkov@oss.qualcomm.com>, "Hui Pu" <Hui.Pu@gehealthcare.com>,
+ "Ian Ray" <ian.ray@gehealthcare.com>, "Thomas Petazzoni"
+ <thomas.petazzoni@bootlin.com>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>, <imx@lists.linux.dev>,
+ <linux-arm-kernel@lists.infradead.org>
+To: "Maxime Ripard" <mripard@kernel.org>, "Luca Ceresoli"
+ <luca.ceresoli@bootlin.com>
+From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
+X-Mailer: aerc 0.22.0
+References: <20261125-drm-bridge-hotplug-v4-0-822722850492@bootlin.com>
+ <20261125-drm-bridge-hotplug-v4-27-822722850492@bootlin.com>
+ <aw7kBGM8u2XJX_qg@houat>
+In-Reply-To: <aw7kBGM8u2XJX_qg@houat>
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Mon, Nov 30, 2026 at 09:10:57PM +0800, Pengpeng Hou wrote:
-> phy-fsl-imx8qm-hsio.c initializes an MMIO regmap using
-> devm_regmap_init_mmio(), but PHY_FSL_IMX8QM_HSIO does not select
-> REGMAP_MMIO. The driver can therefore be enabled without the
-> required register-transport implementation and fail to build.
-> 
-> Select REGMAP_MMIO so the backend is enabled at the linkage level
-> required by this consumer, rather than relying on another driver to
-> pull it in.
-> 
-> The issue was found by our static-analysis tool and manually reviewed.
-> 
-> Fixes: 82c56b6dd24f ("phy: freescale: imx8qm-hsio: Add i.MX8QM HSIO PHY driver support")
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+Hi Maxime,
 
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+On Tue Dec 1, 2026 at 4:19 PM CET, Maxime Ripard wrote:
+> On Wed, Nov 25, 2026 at 06:50:40PM +0100, Luca Ceresoli wrote:
+>> To support bridge hotplug we need to stop the components of a card that =
+are
+>> affected by the removal of a bridge: the connector, the encoder and
+>> possibly the CRTC (unless it is still in use after the removal due to
+>> cloning).
+>>
+>> drm_atomic_helper_shutdown() does it, but it disables the entire card,
+>> including unrelated CRTCs for multi-CRTC cards. Moreover it is in the
+>> drm_kms_helper module, which makes it unaccessible from the core code wh=
+ere
+>> we need this.
+>>
+>> Add drm_atomic_shutdown_encoder() to drm_atomic code, doing what we need=
+.
+>>
+>> Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+>>
+>> ---
+>>
+>> New patch in v3
+>> ---
+>>  drivers/gpu/drm/drm_atomic.c | 145 ++++++++++++++++++++++++++++++++++++=
++++++++
+>>  include/drm/drm_atomic.h     |   1 +
+>>  2 files changed, 146 insertions(+)
+>>
+>> diff --git a/drivers/gpu/drm/drm_atomic.c b/drivers/gpu/drm/drm_atomic.c
+>> index 096f85419b36..536813562f6f 100644
+>> --- a/drivers/gpu/drm/drm_atomic.c
+>> +++ b/drivers/gpu/drm/drm_atomic.c
+>> @@ -2207,6 +2207,151 @@ int __drm_atomic_helper_set_config(struct drm_mo=
+de_set *set,
+>>  }
+>>  EXPORT_SYMBOL(__drm_atomic_helper_set_config);
+>>
+>> +static int drm_atomic_disable_encoder(struct drm_device *drm,
+>> +				      struct drm_encoder *encoder,
+>> +				      struct drm_modeset_acquire_ctx *ctx)
+>> +{
+>> +	struct drm_connector_list_iter conn_iter;
+>> +	struct drm_connector *connector;
+>> +	struct drm_crtc *crtc =3D NULL;
+>> +	struct drm_atomic_commit *commit;
+>> +	struct drm_crtc_state *crtc_state;
+>> +	bool crtc_still_used =3D false;
+>> +	int ret;
+>> +
+>> +	drm_connector_list_iter_begin(drm, &conn_iter);
+>> +	drm_for_each_connector_iter(connector, &conn_iter) {
+>> +		if (!connector->state ||
+>> +		    connector->state->best_encoder !=3D encoder ||
+>> +		    !connector->state->crtc)
+>> +			continue;
+>> +
+>> +		crtc =3D connector->state->crtc;
+>> +		break;
+>> +	}
+>> +	drm_connector_list_iter_end(&conn_iter);
+>
+> You should use drm_atomic_get_connector_for_encoder.
 
-- Mani
+OK, replacing the above loop with:
 
--- 
-மணிவண்ணன் சதாசிவம்
+        connector =3D drm_atomic_get_connector_for_encoder_locked(encoder);
+        if (IS_ERR(connector))
+                return 0;
+
+        if (!connector->state)
+                return 0;
+
+        crtc =3D connector->state->crtc;
+
+>> +	if (!crtc)
+>> +		return 0;
+>> +
+>> +	commit =3D drm_atomic_commit_alloc(drm);
+>> +	if (!commit)
+>> +		return -ENOMEM;
+>> +
+>> +	commit->acquire_ctx =3D ctx;
+>> +
+>> +	crtc_state =3D drm_atomic_get_crtc_state(commit, crtc);
+>> +	if (IS_ERR(crtc_state)) {
+>> +		ret =3D PTR_ERR(crtc_state);
+>> +		goto free;
+>> +	}
+>> +
+>> +	drm_connector_list_iter_begin(drm, &conn_iter);
+>> +	drm_for_each_connector_iter(connector, &conn_iter) {
+>> +		struct drm_connector_state *conn_state;
+>> +
+>> +		if (!connector->state || connector->state->crtc !=3D crtc)
+>> +			continue;
+>> +
+>> +		if (connector->state->best_encoder !=3D encoder) {
+>> +			crtc_still_used =3D true;
+>> +			continue;
+>> +		}
+>
+> To access connector->state, you need to hold
+> drm_mode_config.connection_mutex, how is it enforced here?
+
+drm_atomic_disable_encoder() is only to be called by
+drm_atomic_shutdown_encoder() (below in the same patch), which surrounds it
+by DRM_MODESET_LOCK_ALL_BEGIN/END(), which in turn calls
+drm_modeset_lock_all_ctx() -> drm_modeset_lock(...connection_mutex, ctx).
+
+The design is deliberately similar to drm_atomic_helper_shutdown() doing
+DRM_MODESET_LOCK_ALL_BEGIN/END around the call to
+drm_atomic_helper_disable_all.
+
+Is this OK?
+
+I'll add a drm_modeset_lock_assert_held() in drm_atomic_disable_encoder(),
+to be more future proof.
+
+Luca
+
+--
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
