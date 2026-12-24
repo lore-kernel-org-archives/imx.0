@@ -1,59 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798110171;
-	b=rnU1akG+m6rfNqVkwwc0IE0cAEx0o9QB5M3c7aWAp7k8ZSv3s6Bg/0E0Li1EaERXakjU
-	 2MBni8akRLIKcr9d4DIOD8f6ePx+x8wMBrU1I4wt62PVBk+bp0/OnasjAoPbAqXneNtG1
-	 qj5GeDlexVMjMlz5z78gx3aSi1CqXCt3C4fVqKlruEapBho0wD2AsflPB42RiZBc84/g9
-	 UPbdmx190co/Rg2DN5VK7SFIJL87KsX65WhAPFYI34vxp7Z3cO6VOGCvWceA69Y4iOCJX
-	 fTAYauQNZepqmqd18aysrjrkgrGUAYDBQFJIbAP1hNlzvPj4seagc41mbOZJ/NmyGKw==
+	t=1798115407;
+	b=wOEvNLiFIKVhDPCaHPgDXuOAX6NaOPGyS8z/iI9dU9VTRwWTmAEQCl/tHESsGAUlAzXr
+	 K/awqQDmFaCr/MIbldu2mjBjtBU8vwb2NQXsLQU6X+oABmPTiVBuoKqFnyQN1So3GMqNB
+	 f4J6JzAdhsG4pCs6HLq0SeRvorb9DG+bPPbXUG5VUXfz97Q3W9yRSM0j2S5d5PubgiW6r
+	 Proyd9ElUC5LcvenmJym0SCaKNklC3WuOIb20GFCfmoD7P+urcyvCE6WJnwjpWnE0jm6p
+	 fGcw7L5mo1lvsSXLNNALIwv+AzE6ZrpluUCz9gTRSCj+BgkEAHAiZminaoRFrj2A2bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798110171;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZV9yRXuFJfarDPtS2fwYiyqYP47fb2dRaaKkBGndatY=;
-	b=w6NEef9wQG5L42uPnPSvifcC9L8jbZYLY8Z13+E7azfnjfqXq9Asp3+6r1RInT6h/Gr9
-	 pfyUF3ss2Nf2uqivios/g8v/kliPPUwTk8ViuLMcnX9KCl45JjevnLvRa7PKCm7aVQSx5
-	 RsstA4jdInjlcftROs7j6Xv1zV6DLUQ6VRCzgLVB5tlcETRo48CqOTPX8ZipY/BRDpN+Q
-	 WxHwtLiUQsBHHPrZ+mPSIMD7+yON9F8t/Zu0+rKksnip+0U3SPZW0IMVNg8+FnAXA3Mhd
-	 /vQ7dFD14beoHR+yvYsmHLw7+g8tfqqj2UG0JV+pDWpaPVYbgvwZXiVSvOEDs/oD8ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798115407;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Q7M0w/XWtMAX+I57gz9CCihB8N8a6tiUdeMj00EnDHA=;
+	b=PSEe2+L/zBLyA/25ZOxTiuBld9GY2n0BLbscWBLft4pDgnaBKoJ7bP4WpOJ3COfWxD6t
+	 CMu4SQE/vogqpr5RL+FlKf9sViPaXUDbiodkkMtVRpp8OMn5ZgDVpEmlQl5az6BTF9eXW
+	 G/j8uDqs/rchLPQBccOcMv7Ipau2GUDXg0iTjmgFTZ5II3aDKBNz5vEFS/fu2RZ3QzBd4
+	 dtjeg2Wm2PtXJ8bnM/wcMP6wIKSkpson7bZ1KyGfAw3dayYlD6Fx1pLCXQuyQx0rAszrd
+	 hFa1e1/snEifJWC8vuZeJ+6Xqr4X0cd192MleRI63+121XLYLHgH65tGLOxjR02HTtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AH6aALL8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oHDVfwdE;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58BC1606A31F;
-	Thu, 24 Dec 2026 11:02:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ED55606A31F
+	for <imx@lists.linux.dev>; Thu, 24 Dec 2026 12:30:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ED55606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AH6aALL8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F0971F000DA;
-	Thu, 24 Dec 2026 11:02:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798110171;
-	bh=ZV9yRXuFJfarDPtS2fwYiyqYP47fb2dRaaKkBGndatY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AH6aALL83c4BfLYtC+f3DxUZ7rPilF+HODYU7ZV2zT03PFEOFPYvBqPrIH32AI0jY
-	 Sipi7K12Nx2whp1WN4DjbujIijiDpzyfVZXaSknx9xzznyjcfJlVcVnZ7LBJbwY4Wh
-	 C7bD+eADXcomefp0Hf/rYuFbG3suExILKj3pjszhOTUMV9agXRllIgnTaQHXcDC6tq
-	 Rg0wO1dLZAkkAFLH9QRBwYqkY+0lZNLBwQI9msDfaKmXlq53RCoPcHM0CulUeLhfxe
-	 HuIIHujwJPp33exOhZMlKmpYqBJZylfLhAFLG/mhyN10TkyYMteS4Nzre3Z5CJ+3Vq
-	 twPaw46zcP/KA==
-Date: Thu, 24 Dec 2026 12:02:48 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Francesco Dolcini <francesco@dolcini.it>
-Cc: linux-kernel@vger.kernel.org, Fabio Estevam <festevam@gmail.com>, 
-	linux-bsp@toradex.com, imx@lists.linux.dev, Conor Dooley <conor+dt@kernel.org>, 
-	linux-arm-kernel@lists.infradead.org, Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org, 
-	Francesco Dolcini <francesco.dolcini@toradex.com>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	Frank Li <Frank.Li@nxp.com>, linux-gpio@vger.kernel.org, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Linus Walleij <linusw@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>
-Subject: Re: [PATCH v1 1/3] dt-bindings: pinctrl: imx8qxp: add ENET and
- GPIORHB COMP_CTL pad macros
-Message-ID: <20261224-spectral-wakeful-guan-fcaa1f@quoll>
-References: <20261223104142.130916-1-francesco@dolcini.it>
- <20261223104142.130916-2-francesco@dolcini.it>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oHDVfwdE
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4f1416dd8a2so930465f8f.3
+        for <imx@lists.linux.dev>; Thu, 24 Dec 2026 04:30:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798115406; x=1798720206; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Q7M0w/XWtMAX+I57gz9CCihB8N8a6tiUdeMj00EnDHA=;
+        b=oHDVfwdEgMvOSF+1ZMHp/vgqq0+xFVxIgI2gMwXINCFZDR0fQIje4HZmXeXv12HJJc
+         E0DSQpTqaFc7a9qNGd/o+oBiytM1fDHMlfE1d8YNGDMe7bJC71OU5z7Lkg7ihCwX9kon
+         xqxzuWbBPZ1AkZnTmu3f1KMrjzUf/dN0qVZtfOkY94PNDRcgT/ng2qJ7MYGF5i+tEhCZ
+         7KUAMnYq4AIxJJ2/x6yDeWsv45koWxMItOpXUfcZqlN/lRYsD9BYLpJBhxwe50jt3q6E
+         9r1JfoOkXoWhV0/Imqk9LpdHvTteP1AyGHA2wzYzeWxkXo3tDuvF5aC+MonQL02m0goT
+         K/ug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798115406; x=1798720206;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Q7M0w/XWtMAX+I57gz9CCihB8N8a6tiUdeMj00EnDHA=;
+        b=ZVyFhpoXBtBf8+T9UXoO8bHspMYHACgQiZJmidz9EuVI/dtATWSl0ftmCqz29pyEyu
+         IoOkw5u2n5Jul+AluezNt2Lwl58v4UQFsrZBhAjv73/EAyRtAcMKGE37GgvEatfa6GMx
+         SIHV88Blvn5/pM1xPWvqWOv1Up8BkWC41Al8xY6Y7h1tINHeMDAngBrUDYYy2digN0Z7
+         xsMrbeQ7bqgMKOIwIbba1gwmMAzIiyEtpWxNJ0bmGBomEgSeJtxhYdDmd21BJ5AljO0i
+         bK9k03GCC4KwnMIeMe7d2Iz8Qrj14ogaxBrPPI/7R3Es4Nvmhba+L9ffz20HRs/I/uS4
+         t48w==
+X-Forwarded-Encrypted: i=1; AL+hErEXZAddfLJ6JozVRGD+I9wpmpzK6VtNFqsJTPY7uUqNjnvF8hLe8XNtyKGI1Hk1V/wUNBo=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFkaFZy/W+KxsLCxSBEVLXNfY0rMukqjleZDWriUzpxRL1fcJgk
+	hOXWRKAcSmz8o5QZ7Lm+1LWuDXxeWdD835PNOrRnE+UQ69thlovJ8Ucl
+X-Gm-Gg: AZFdTZdmwJmF3AGqX8u6aHRMbmp5wTfUbRZKWyO4JLJuxsxSQ7OoZnQGFFNWcEtwdDh
+	rnYfvZmCM7tlh38aNnXo0fpMigeoUzhHHNgU5ZsZKfSA7aA3fWKNe78GI9SelFbXsUh74e02PeV
+	nONYc9tNOcD7UbSRK2R/+g+MaELG+13VhuXUM78Uljt7EhEopoz60/R4Ra7C0cSV586LDh74fOY
+	UsH+Re3cCZkewJt1DsD62ks8csXUzyNk2SzOb0nguDA/3WcFhEsxkNGJqdeknAVa71o8Gx7LVY3
+	Tfou5lC6E68K++0gWPxhJxXfs6iaHEufyBRCyo67CsuotaPBpbqCYUtnfppOLcuUioj6OwOgHe0
+	1S3FA/b1V/xIE3Xt+Buc7I9czgPCyFfo3LLpUkAA0cOfF79cb0tjT16XDBjE5mbAiFFu7s8lnft
+	lOrSLd1feQRXZjANNU1njpvkBhvdJJm/AFhvRY1BxIqNo8poKp2WPLoa7WyEhKAPzM8AkeDlagk
+	4paUBvGOovOUgkho6eXLH9YrM52+af92h1LzGV2KfVQdngHcpLA05dJZiyhpgc2pNQifUsKfj43
+	1i3judkod3WJZSK54UAM2PACT8XHIihtnw2U+EkaAfrrjQTKPTdrkPTZ
+X-Received: by 2002:a05:6000:652:b0:4ef:f2ca:97a0 with SMTP id ffacd0b85a97d-4f00e1d50f6mr13788478f8f.41.1798115405823;
+        Thu, 24 Dec 2026 04:30:05 -0800 (PST)
+Received: from deb05.proceq.com ([213.160.61.66])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f134464036sm15501991f8f.10.2026.12.24.04.30.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 04:30:04 -0800 (PST)
+From: Mehmet Fide <mehmet.fide@gmail.com>
+To: Andi Shyti <andi.shyti@kernel.org>,
+	Oleksij Rempel <o.rempel@pengutronix.de>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Stefan Eichenberger <stefan.eichenberger@toradex.com>,
+	Stefan Eichenberger <eichest@gmail.com>,
+	linux-i2c@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	mehmet.fide@screeningeagle.com
+Subject: Re: [PATCH] i2c: imx: keep the error of a failed read
+Date: Thu, 24 Dec 2026 13:30:03 +0100
+Message-ID: <20261224123003.221478-1-mehmet.fide@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <ayt8_a0UDoGJroBl@zenone.zhora.eu>
+References: <20261116125940.1368194-1-mehmet.fide@gmail.com> <ayt8_a0UDoGJroBl@zenone.zhora.eu>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -63,29 +107,15 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261223104142.130916-2-francesco@dolcini.it>
+Content-Transfer-Encoding: 8bit
 
+Hi Andi,
 
-On Wed, 23 Dec 2026 11:41:37 +0100, Francesco Dolcini wrote:
-> From: Francesco Dolcini <francesco.dolcini@toradex.com>
-> 
-> Add _PAD macros for the ENETB0, ENETB1 and GPIORHB compensation control
-> pads, as pads-imx8qm.h does for its ENET ones, so that a devicetree can
-> configure them by name in fsl,pins.
-> 
-> Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
-> ---
->  include/dt-bindings/pinctrl/pads-imx8qxp.h | 3 +++
->  1 file changed, 3 insertions(+)
-> 
+> this issue became visible only after b126097b0327 ("i2c: imx:
+> preserve error state in block data length handler"), as the error
+> state is now preserved and the next interrupt ends up in the
+> default case, hence your patch.
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Right, before b126097b0327 the state went to READ_CONTINUE. Thanks.
 
-Best regards,
-Krzysztof
-
-
-
-
+Mehmet
