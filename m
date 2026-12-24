@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798088288;
-	b=pcygDdfflDq+c3mE4qI03V8vmWWT524Ed43ghWDokCZk5fYC5axhfUkDeL3Op/05gyR2
-	 ZI9lCtU4pk/xHSHfpwtOsEeV/hZ0JOjm5md9StLrUwxj7eIYf9zHrLzUMVfLu6GJLlRuT
-	 RLv6txmywQCFwyiKJZe2VNSUCbpjt1X2qMt3OysvqfKw7nmxfxcQgvUK9qbDu0kQ+VZTy
-	 MTfH/7nAU+KKVJKziR5IaN8/xTsM8/pRqfdy7iSArzznFq+K6pezF06BJ8lZWTU85HzFq
-	 wGaDSKueT4qfYHHTFc/THNU9SSZzlSVEckfzL1G0R1CqOuSixFRaOp4LDqoDP7gWGCA==
+	t=1798088290;
+	b=3/wmYatLrwpgEb1e5cfwcem/wp3Bp/6OoMmHiAPuGbRxNXglpzrseJIkENXAL5h77GWK
+	 Y1BC+E4USNd9Bf9raLE43et0c/jYXeMJT3v0ptmivRI5GUetH7xCAKX4mrkJ6YAcbLzC0
+	 KayfHpwTnX1YdyjJzKNvKWxDM6ukdKUVQJ3ok5EPPFaWrKN7yUyJySpI1iXOk85gGHQUq
+	 iYzu3dXkWG2+LQi8VA3HQdqfkOUzpBX/z3sM5TJADC4NCdMwGRXePhWIuGjwtBHclnnmR
+	 0s+p52dE0bkXlPB7ycxuaXc2bmU7TzgdKT2hgPPuN17oDnBfF8tuZXsSBho/FDtZ9QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798088288;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798088290;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=dD0yqZkucb45UQWvcv48sSea+KEFRHmMQpIYdhtj04U=;
-	b=UNVewdZBI2Ad5fGCSmiy4rDSQ18FYnXvymms8lzk4c+lU2qZ9xFRab+dX9wNhqXLGKC6
-	 YsmgB4WWrDO0kmZo0Yvn0KrOgQIJYvXI3M8RLhUexeSPZp2f8Nxjc4SC6q1Q6DxE0uwdg
-	 qKFXCxmDq15h3//LLQ5rye/WAOyjIePjtMW2boMfvEai7mFBTphCij92674k67lUNz4JR
-	 a4oOgIOQGRjFFSQZXXnAWcsLr6sRRJ3yP2PmuJcZSM6nPlZlH68gufz4Ki9uqj5qsmybo
-	 dL4rS9hh13I8+MziR1kBS9eeYSFjGqlJFUuDuDx4nyRdg7yAo+npqkg4Y24iUHCtm4w==
+	bh=r8ZqxuXCovKI7uoXOCcnv31gdgMRteX+WKGyi5ZiEUM=;
+	b=PJIqQkCodQz/Cc6OJ0omhlTO+Xr3bf0PUb2vneQ0N6ovWtCS+uOdrXI+ZmQD1lO11Xa5
+	 4Fh4L3pbxSCZqLm+6siBZBxYupvVJw9lGNYagRz2czEEmuwgCQwVdUV1QjKztbX6pKb+m
+	 9fCiLlG4rHaAy8n2kSQh8QGQL4U5xpi7bVRxm31pQPddxn1m89yF0j4zEAxEwTvE/BdCO
+	 2WtfhlkzWlH3RbXHIwXhnsNbAz3mU8Etb9HAbSawbvTe3RpsU+dEAbttZlPMVMo2TOZTD
+	 dFTUsrOI4n8Zapkv5KI4sdxUN8dlo1Gebjg+oG9ZWascp79FjvR5XMBYNLOqKCXuthQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mlXVVjCW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LVvJ8AOT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B8C5606A31A;
-	Thu, 24 Dec 2026 04:58:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3194606A33A;
+	Thu, 24 Dec 2026 04:58:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mlXVVjCW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B09D91F000D9;
-	Thu, 24 Dec 2026 04:58:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LVvJ8AOT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDBD41F000D9;
+	Thu, 24 Dec 2026 04:58:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798088288;
-	bh=dD0yqZkucb45UQWvcv48sSea+KEFRHmMQpIYdhtj04U=;
+	s=k20260515; t=1798088289;
+	bh=r8ZqxuXCovKI7uoXOCcnv31gdgMRteX+WKGyi5ZiEUM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=mlXVVjCW3wWYqFwqN2GsdTIE+EP1eaA6mvhW1akwUs12NkngGDYdiWU6HGjY1uRwL
-	 jaQp376yiuC2S71812U0HcaLiGfFH7+E0wPFEXh+hi/oxx2bA03+sVNV0uM21z4IVp
-	 pcYjeD3ALZX/sJViRoGvsq2wFGkeCcKtWP7/t6tkI0/WH9xoPMMHMKj0V1IZxQ8Fkn
-	 gfgcg9czpeGkDSHxRPJYJxop85qFuKS3L3m4ZBGgCyb+6cixwH96c6Fr2GO9lJ8SZQ
-	 /R7vZW+baSbDe0qH4c2xcQF5IIHM6OCnGDl8VgDxPcXCzlZD1nH7JXntj59HNqFqhS
-	 YfpC5GCtbII3Q==
-Subject:
- Re: [PATCH net v5 1/3] net: fec: ptp: replace ptp_clk_mutex with tmreg_lock
+	b=LVvJ8AOTXkOvJgMUiWVEsmp3aXdYeIvcXp8oL6QveWfgazs+o66ZKS/voKQPorj3M
+	 FVse3fFLJmyE7QKKCENyhM9xGvV4FEz4iF5gxzW+FhTWQkejaVgJdf+g3ExTiKN6TH
+	 fEqqYCK3tiAKKcWMAzBKTZtoSvnqBmWF4PB0NwbfnPexCVRLifJf9ywlQQdlMnY7YP
+	 RJYd67ZsZOIFN1IklVjajPmnsu77SlsO1dxObN9B+ZraPklou0t4GpK5+136hDnUfd
+	 mR4bxY55Qh+aA6DnYEPhHBAUoouKHKDfADRQ7OS8po/NAhrw4X+qXEiyfWbjs8KZYc
+	 9mvvVYEsuxJxg==
+Subject: Re: [PATCH net v5 2/3] net: fec: ptp: guard PTP register accesses
+ when PTP clock is disabled
 From: netdev-bot+sashiko@kernel.org
 To: shunsheng1218@gmail.com
 Cc: wei.fang@nxp.com, frank.li@nxp.com, shenwei.wang@nxp.com,
  andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  kuba@kernel.org, pabeni@redhat.com, richardcochran@gmail.com,
  imx@lists.linux.dev, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 24 Dec 2026 04:58:07 +0000
-Message-ID: <179808828725.179043.13653388280271497029@kernel.org>
-In-Reply-To: <20261222015624.1526804-2-shunsheng1218@gmail.com>
-References: <20261222015624.1526804-2-shunsheng1218@gmail.com>
-X-sashiko-severity: Low
+Date: Thu, 24 Dec 2026 04:58:08 +0000
+Message-ID: <179808828851.179043.4255329153767639188@kernel.org>
+In-Reply-To: <20261222015624.1526804-3-shunsheng1218@gmail.com>
+References: <20261222015624.1526804-3-shunsheng1218@gmail.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: imx@lists.linux.dev
@@ -65,62 +65,264 @@ List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 (1) · Medium: 2 · Low: 0
 
-- [Low] net: fec: ptp: dev_err() called under tmreg_lock in
-  fec_ptp_enable()
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] fec_ptp_disarm_tcsr()
+  (drivers/net/ethernet/freescale/fec_ptp.c:115-124) polls in `do {…
+- [Medium] net: fec: ptp: fec_pps_interrupt() omits ptp_present guard in
+  probe unwind
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but PTP teardown
+  has use-after-free windows that the new lock-serialized stop path does…
 
 --
 
+net: fec: ptp: guard PTP register accesses when PTP clock is disabled
+
+This commit adds ptp_clk_on and ptp_present checks to the FEC PTP paths
+that access registers. It adds fec_ptp_clock_off(), which disarms the PPS
+compare channel before clk_ptp is gated, and fec_ptp_stop_outputs() for
+the stop path and the registration failure path. It also starts
+perout_timer under tmreg_lock and moves ptp_clock_event() outside
+tmreg_lock in fec_pps_interrupt().
+
+Link: https://lore.kernel.org/all/AS4PR04MB9338FA575C86EB22B071D85588572@AS4PR04MB9338.eurprd04.prod.outlook.com/
+Link: https://lore.kernel.org/all/sashiko-outbox-256326@kernel.org/
+Link: https://lore.kernel.org/all/AS4PR04MB93388C602C9956393B26A6BB88552@AS4PR04MB9338.eurprd04.prod.outlook.com/
+Link: https://lore.kernel.org/all/179684288104.3148.2757972105626924328@kernel.org/
+Link: https://lore.kernel.org/all/179723042794.3136.11401010496797351553@kernel.org/
+Link: https://lore.kernel.org/all/AS4PR04MB9338ADECB38BC89B9337DD2388502@AS4PR04MB9338.eurprd04.prod.outlook.com/
+Link: https://lore.kernel.org/all/AS4PR04MB9338186FE9722C04EA90955088592@AS4PR04MB9338.eurprd04.prod.outlook.com/
+
 > diff --git a/drivers/net/ethernet/freescale/fec_ptp.c b/drivers/net/ethernet/freescale/fec_ptp.c
+> index 2e634d3effddb..268715f764b0a 100644
 > --- a/drivers/net/ethernet/freescale/fec_ptp.c
 > +++ b/drivers/net/ethernet/freescale/fec_ptp.c
-> @@ -566,13 +561,12 @@ static int fec_ptp_enable(struct ptp_clock_info *ptp,
->  			start_time.tv_nsec = rq->perout.start.nsec;
->  			perout_stime = timespec64_to_ns(&start_time);
+> @@ -112,6 +112,34 @@ static u64 fec_ptp_read(struct cyclecounter *cc)
+>  	return readl(fep->hwp + FEC_ATIME);
+>  }
 >  
-> -			mutex_lock(&fep->ptp_clk_mutex);
-> +			spin_lock_irqsave(&fep->tmreg_lock, flags);
->  			if (!fep->ptp_clk_on) {
->  				dev_err(&fep->pdev->dev, "Error: PTP clock is closed!\n");
-> -				mutex_unlock(&fep->ptp_clk_mutex);
-> -				return -EOPNOTSUPP;
-> +				ret = -EOPNOTSUPP;
-> +				goto unlock;
->  			}
-> -			spin_lock_irqsave(&fep->tmreg_lock, flags);
+> +static void fec_ptp_disarm_tcsr(struct fec_enet_private *fep, uint channel)
+> +{
+> +	u32 val;
+> +
+> +	/* TMODE updates are synchronized to the 1588 clock domain. */
+> +	do {
+> +		writel(FEC_T_TF_MASK, fep->hwp + FEC_TCSR(channel));
+> +		val = readl(fep->hwp + FEC_TCSR(channel));
+> +	} while (val & FEC_T_TMODE_MASK);
+> +}
+
+[Severity: Medium]
+
+Can this loop spin forever with interrupts disabled?
+
+The loop has no timeout or retry limit, and every caller runs it under
+spin_lock_irqsave(&fep->tmreg_lock). The comment says TMODE updates are
+synchronized to the 1588 clock domain. That means the loop can only exit
+if that domain makes progress.
+
+Before this patch, a TMODE poll only ran when PPS was explicitly enabled.
+Now it also runs from these paths:
+
+- fec_ptp_clock_off(), on every fec_enet_clk_enable(ndev, false) where
+  ptp_clk_on && ptp_present: end of probe, open error unwind, close and
+  suspend. This happens whether or not PPS or PEROUT was ever used.
+- fec_ptp_stop_outputs(), on remove, probe unwind and
+  ptp_clock_register() failure.
+
+The WoL branch of fec_suspend() looks like the most exposed case:
+
+fec_suspend()
+    fec_stop()
+        fec_ptp_restore_state()       /* can re-arm PPS, TMODE != 0 */
+    fec_enet_stop_mode(fep, true)     /* asserts IPG_STOP */
+    fec_enet_clk_enable(ndev, false)
+        fec_ptp_clock_off()
+            fec_ptp_disarm_tcsr()     /* TCSR write + TMODE poll */
+
+Before this patch, nothing on this path touched ENET registers after
+stop mode was entered. If the 1588 synchronizer does not advance in
+that state, would the CPU hang here with local IRQs off and rtnl held?
+
+The commit message says the WoL stop-mode and FEC_TCSR behavior was
+clarified on the list. It does not say whether TMODE reads back as zero
+once IPG_STOP is asserted.
+
+The remove path has a similar window. fec_drv_remove() calls
+fec_ptp_stop() before unregister_netdev() and without rtnl. A
+concurrent fec_restart() from adjust_link could then rewrite
+ECNTRL/EN1588 outside tmreg_lock while this poll is running.
+
+Would a bounded poll, such as readl_poll_timeout_atomic() with a short
+timeout and a dev_warn() on expiry, be safer here? Alternatively, could
+the WoL suspend path disarm TCSR before fec_enet_stop_mode(fep, true)?
+
+> +
+> +static void fec_ptp_stop_outputs(struct fec_enet_private *fep)
+> +{
+> +	unsigned long flags;
+> +
+> +	/* Block new PPS/PEROUT enables before draining the timer. */
+> +	spin_lock_irqsave(&fep->tmreg_lock, flags);
+> +	fep->ptp_present = false;
+> +	fep->perout_enable = false;
+> +	fep->pps_enable = 0;
+> +	fep->ptp_saved_state.pps_enable = 0;
+> +	if (fep->ptp_clk_on)
+> +		fec_ptp_disarm_tcsr(fep, fep->pps_channel);
+> +	spin_unlock_irqrestore(&fep->tmreg_lock, flags);
+> +
+> +	hrtimer_cancel(&fep->perout_timer);
+> +}
+
+[ ... ]
+
+> @@ -847,16 +912,35 @@ void fec_ptp_restore_state(struct fec_enet_private *fep)
+
+[ ... ]
+
+>  void fec_ptp_stop(struct platform_device *pdev)
+>  {
+>  	struct net_device *ndev = platform_get_drvdata(pdev);
+>  	struct fec_enet_private *fep = netdev_priv(ndev);
 >  
->  			if (fep->pps_enable) {
->  				dev_err(&fep->pdev->dev, "PPS is running");
+> -	if (fep->pps_enable)
+> -		fec_ptp_enable_pps(fep, 0);
+> -
+>  	cancel_delayed_work_sync(&fep->time_keep);
+> -	hrtimer_cancel(&fep->perout_timer);
+> +	fec_ptp_stop_outputs(fep);
+>  	if (fep->ptp_clock)
+>  		ptp_clock_unregister(fep->ptp_clock);
+>  }
 
-[Severity: Low]
-This isn't a correctness bug, but does the !fep->ptp_clk_on error path
-in fec_ptp_enable() need to call dev_err() with fep->tmreg_lock held?
+[Severity: High]
 
-Before this change the "PTP clock is closed!" message was printed under
-fep->ptp_clk_mutex only, with local interrupts enabled. Now it is
-printed inside the spin_lock_irqsave(&fep->tmreg_lock, flags) section.
-On a system with a slow synchronous serial console, that can keep
-interrupts off on the local CPU for several milliseconds. Anyone else
-wanting tmreg_lock, such as fec_ptp_gettime(), fec_ptp_settime(),
-fec_time_keep() or fec_enet_clk_enable(), has to wait for it as well.
+This is a pre-existing issue and was not introduced by this patch. The
+PTP teardown still seems to have use-after-free windows that the new
+lock-serialized stop path does not close.
 
-The message is not ratelimited, and it is emitted each time a perout
-request is made while the PTP clock is off. That needs write access to
-the PTP device or its sysfs period file, so the impact is limited to a
-privileged error path.
+The commit message scopes this out ("Keep ptp_clock pointer handling
+unchanged; broader PHC/IRQ object lifetime remains separate"). There
+are three cases.
 
-Could this branch drop tmreg_lock first, then call dev_err() and return
--EOPNOTSUPP directly instead of using goto unlock? fec_ptp_enable_pps()
-already does it that way for its "PEROUT is running" case.
+First, fec_pps_interrupt() now reads pps_enable under tmreg_lock and
+delivers the event after dropping the lock:
 
-The "PPS is running", "PEROUT has been enabled" and start time checks
-further down already printed under tmreg_lock before this patch, so
-those could be left for a separate cleanup.
+unlock:
+	spin_unlock(&fep->tmreg_lock);
+
+	if (pps_enable) {
+		event.type = PTP_CLOCK_PPS;
+		ptp_clock_event(fep->ptp_clock, &event);
+	}
+
+When fec_ptp_stop_outputs() takes tmreg_lock, it does not wait for a
+handler that has already read pps_enable. There is also no
+synchronize_irq() before ptp_clock_unregister(), which calls
+pps_unregister_source() and does the final put_device().
+
+Could an in-flight PPS interrupt then call pps_event() on a freed
+pps_source? If ptp_clock_event() stayed inside tmreg_lock,
+fec_ptp_stop_outputs() would serialize against in-flight handlers for
+this case.
+
+Second, fec_ptp_stop() never clears fep->ptp_clock, and fec_drv_remove()
+calls it before the netdev is unregistered:
+
+fec_drv_remove()
+    fec_ptp_stop(pdev);
+    unregister_netdev(ndev);
+
+Until the netdev is gone, could an unprivileged ETHTOOL_GET_TS_INFO
+reach fec_enet_get_ts_info() and pass the check on the stale pointer?
+
+	if (fep->ptp_clock)
+		info->phc_index = ptp_clock_index(fep->ptp_clock);
+
+Third, the PPS IRQ is requested with devm_request_irq(..., ndev).
+fec_drv_remove() and the probe failure path both call free_netdev(ndev)
+before devres releases that IRQ. Would a late PPS interrupt then take
+tmreg_lock inside freed netdev memory?
+
+Would it make sense to synchronize or free the PPS IRQ after
+fec_ptp_stop_outputs() and before ptp_clock_unregister()? Clearing
+fep->ptp_clock after unregistering, and unregistering the netdev before
+stopping PTP (or otherwise ordering free_netdev() after the IRQ is
+released), would cover the other two cases.
+
+[ ... ]
+
+> @@ -687,9 +739,15 @@ static irqreturn_t fec_pps_interrupt(int irq, void *dev_id)
+>  {
+>  	struct net_device *ndev = dev_id;
+>  	struct fec_enet_private *fep = netdev_priv(ndev);
+> -	u32 val;
+>  	u8 channel = fep->pps_channel;
+>  	struct ptp_clock_event event;
+> +	irqreturn_t ret = IRQ_NONE;
+> +	bool pps_enable = false;
+> +	u32 val;
+> +
+> +	spin_lock(&fep->tmreg_lock);
+> +	if (!fep->ptp_clk_on)
+> +		goto unlock;
+>  
+>  	val = readl(fep->hwp + FEC_TCSR(channel));
+>  	if (val & FEC_T_TF_MASK) {
+
+[Severity: Medium]
+Should this check also test fep->ptp_present?
+
+The commit message says the flag "keeps probe unwind MMIO-free after
+clk_ipg is disabled". That holds for fec_ptp_clock_off(), but
+fec_pps_interrupt() only looks at ptp_clk_on, which is still true for
+most of the fec_probe() unwind:
+
+fec_probe()
+    failed_init:
+        fec_ptp_stop()
+            fec_ptp_stop_outputs()        /* ptp_present = false */
+    failed_regulator:
+        clk_disable_unprepare(fep->clk_ahb)
+    failed_clk_ahb:
+        clk_disable_unprepare(fep->clk_ipg)
+                                          /* PPS IRQ here */
+    failed_clk_ipg:
+        fec_enet_clk_enable(ndev, false)
+            fec_ptp_clock_off()           /* ptp_clk_on = false */
+
+A ptp_clock_register() failure ends up in the same state, since
+fec_ptp_init() calls fec_ptp_stop_outputs() and fec_probe() then jumps
+to failed_reset.
+
+The PPS IRQ comes from devm_request_irq(), so the handler stays
+registered until after fec_probe() returns, and nothing in the unwind
+calls synchronize_irq(). If the handler runs in the window above, it
+passes the ptp_clk_on check and does readl() on FEC_TCSR with clk_ipg
+and clk_ahb already off. Isn't that the same bus hang on i.MX6SX and
+i.MX8MQ that this patch is trying to prevent?
+
+The window is narrow. FEC_TCSR has been disarmed by then, so it takes a
+spurious interrupt or a delayed handler, for example with threadirqs or
+PREEMPT_RT, on a probe failure path.
+
+Would testing !fep->ptp_clk_on || !fep->ptp_present here be enough?
+fec_ptp_stop_outputs() clears ptp_present under tmreg_lock, so any
+handler that takes the lock afterwards would skip the register access.
+Or would you rather have the unwind path clear ptp_clk_on, or free the
+PPS IRQ, before clk_ahb and clk_ipg are disabled?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222015624.1526804-1-shunsheng1218%40gmail.com
