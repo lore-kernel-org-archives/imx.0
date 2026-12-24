@@ -1,55 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798090054;
-	b=IUtSJtEtUvSkWL/yed2gZJCnk6L+UjxSZATiFijkk8xhcnbcFZLDteIhqfcMPDl3RKXy
-	 ExR/VS20FeXNF8eDx7fshcN6pKDKVpmvCB4TKinb2ArLGbdw/8kKukjgaw6IosFptuNRn
-	 vFe6PKvTN8xryDZW0ib3VHP3r1mqUVXvX0I/y8KToPqVcT4VpOoatuxht0T0aqyKshgkt
-	 sy/hARv4zAQbCVraluOi7NCYxfMlfO8eQKR2ToyDnGlI6xrRhVW6r2uj7CiaO0+x2hthX
-	 I+r2vGEBOqjRvHX418j7dufyzWITZr1rg+tdaV6RBoJaZUC3xcQCdwFaiTtqGu4uvWA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798090054;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=flpYYoBQCeGUFE1eWOuFNhS65G3hNsNECl1wKd4Uov4=;
-	b=MJV+ljLfDWtTyQ1CQAT37uaiaMGoegjwCWGt7v9sdhEgSXrz7he9mlxnVp1qkRZ7XzCI
-	 RcYkprXdkdWx7mZI7aqFvNxLFlNhE5q6jr4KSVLkOeVNFEgMohK2dGsnlB1QW1pvQWaod
-	 QApOlCFG/eMMXA2VhMPJ0JkinhwzbPyU3GEENy9aHQJMVjxzcq6+gIcIr5AmR+J5X/G4b
-	 0HUaPS4Ckpe3vKKkxyA7ZCI1oln2wDLeE8TYZBZdwUJjsb3AU1fiKSHAKGbSI2c6Wt59k
-	 r57eI4EriG3/tvJg//O6fDqd1ZzgcKQxaQ9p29x/0e3JyC442sKKqG2pPLpYIHdlE2w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7ALXbEs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798091368;
+	b=vNEldr//0w80TfrxPy5nGTUqY4sHOy7B/aQqLBzkx+hv/agfA+ya0tNAsmIN1M3Zxtn2
+	 YPeCtTJeLfVPrnZ7ZMu7bIpHOHInV5CMECfZL24WYYeskbwm0Vwi65u6wv4oyFRa5H+zf
+	 jquu5XrSMU2q1Y6jI17U+INlG1/s+yD1b8+pWOoUwCkQ49LjddMvhk8h9+fl/jj0pGSMv
+	 I5KIU/59ATlcMi4k6PG7CYItjtZ+IWG5FXlB15gz8FWUJnsief+NQlcOfwSZz0vVa9fG+
+	 uUGHvoOs9lsiOki27YPCq8FY6jAgmmXjPVMbAucdXgg0/n4A7OynyWv+CeGZitV2WMA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798091368;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=vePLwV748aBM5NLTSo9leSXqkotzaP4mZmIhYzGC9KY=;
+	b=LjJc7N57PX/vQlq/MEraHSVszKN4UypoVMzRT4VlC31pYpxW09hR7xXB6ZsRdxNoye/l
+	 LXNsEZpOQlrJsrFBjtMHhRYAeAXjC/4NqPOj8BQkqHbj+aRoeat8593mYO4Er0JylNPTv
+	 Vnsv28IPWE4jjZVFhTFGWylCCelhnl8mqZZxJUPDwRalZ6hLDfdBG3f424eFTGpvfvTSW
+	 h+LA0bhmk2J/N+L4OghzberKR5i61dzVhctChFoLoSiuAQPepuTzQPbFNvD2JMQFVXWkQ
+	 v2u/O8SSlohiU0t3wzmR8CbWvFBNhWutGl9VCBQ/J7M7KS/5qtGfoEXjUEqCz/eUKJQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=k-tech.co.jp;
+	spf=pass smtp.mailfrom=k-tech.co.jp;
+	dkim=pass header.d=k-tech.co.jp header.i=@k-tech.co.jp header.a=rsa-sha256 header.s=google header.b="QZJA/F0J";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.43
+Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2A6D606A31A
-	for <imx@lists.linux.dev>; Thu, 24 Dec 2026 05:27:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B0BB606A31F
+	for <imx@lists.linux.dev>; Thu, 24 Dec 2026 05:49:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B0BB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=k-tech.co.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=k-tech.co.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7ALXbEs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A27F1F000D9;
-	Thu, 24 Dec 2026 05:27:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798090054;
-	bh=flpYYoBQCeGUFE1eWOuFNhS65G3hNsNECl1wKd4Uov4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=L7ALXbEs3rNBvtvx0z/ZhK4qcTMJP5A3RkitqfPSnKDvejh9CxmapH77PVgA7sG6P
-	 dg29q80Rte64DeDADK/wWT2vjOp/6p4ZyHmEmkNa0+W/hMrzch2P5yMPcVwjlEJ/Su
-	 MCv+FvJCRyQUHU7NEutVPJCEu+zGittfCfLzU6hd0Vof6KJrAwDjVCAGJU8VvKwIil
-	 evNTrEFjb+HVC4NeMWr0Iypv+2r66Zuu0f7raTif2oRCjAK1QB04HKCDG9nQ3ujYCO
-	 zvT7YEgtPcaFKTqoGQxm+DTof1KZjvX6dgtStHk0q5sc0SG6AIMvlguiN5BqxAxf71
-	 tmdW3mrY0ux0w==
-Message-ID: <sashiko-outbox-286895@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] spi: imx: Disable interrupts on PIO transfer timeout
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yuichiro Goto" <goto@k-tech.co.jp>
-Cc: imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261224051718.108597-1-goto@k-tech.co.jp>
-References: <20261224051718.108597-1-goto@k-tech.co.jp>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=k-tech.co.jp header.i=@k-tech.co.jp header.a=rsa-sha256 header.s=google header.b=QZJA/F0J
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c5c2755cafso1277781e87.1
+        for <imx@lists.linux.dev>; Wed, 23 Dec 2026 21:49:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798091366; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ZqEIRlWQu/3k7n8NZFrvyd8h5s7X9Il6+SZcLwXluqltRMB9YVSxdKdhDA5GoSnTBt
+         cbvG/RCNt/+0jC6g78jVCnMnYpSPaeDn6JobK9ruar2OPpf2Z7LCwHQRNUecHH4Q61Eb
+         /1aPSNI4YANp4sziXsmHb4UdlAWtmXIcDD9GJQt8ZkXbKw0SSDNVxdyrE3wzgSpKu4IG
+         rwGq3NEWuqpht0/8Qpzq4ynqR+XRD+83TYSnnsrMFHvy30OWzX60UUDhbprfqF5OX7i1
+         wg3Q4m3PPqaaeIdHArnI0yZkCjHwL4Eck1uLIQYbHtMfWa1uweJnClZSMgOBndHRuz4D
+         6X2A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=vePLwV748aBM5NLTSo9leSXqkotzaP4mZmIhYzGC9KY=;
+        fh=vzflEQSQkkfSFoO3FHPa85eZ9hpP7bsMrTxpnd/uGBc=;
+        b=aqhMAlvvPfbMXmNeR1dMEtIW7yfbRsXU9DdoggYpCEGMjN0mU500CezzPVm+zM2vJy
+         SVe1Ttt+2edTbsjUAFqClO2nCyQLlQAs0vorFVDl9Klf1PthDNiszoERewzVemJrZD0c
+         d4bDladXpPZNClhWVSXN5WHy48TDXg3mr1zPg8zLoIzfMvYTjqp/ezOlsKNY3tkP5gsY
+         X32GQGCGOPGAqD10rZUSmK2Y/DbB+3/JG+M5HLokiQu6d2pvbdnPAe2tAuVWxVeS2J1k
+         AgtNB70g8DrjfSDn6wGh4M1xwjSeOYAN7a5rNH8pX8mZMn4zpKmF4PXdutNyuaL/3IMf
+         fQgA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=k-tech.co.jp; s=google; t=1798091366; x=1798696166; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vePLwV748aBM5NLTSo9leSXqkotzaP4mZmIhYzGC9KY=;
+        b=QZJA/F0JJYglh4hkUsxyv0Z3vjw9VtE4Ry4AFOv2/Qp65U4hj7Mnox30DjQR2vC/5h
+         yLVUkkdrQO6OR7qiUpaPuIh6jZC07xf3gXU1Ur84l5Q6vljzrnESgsJ76likj7+Y31eb
+         diYnQNufZov1ElhoXQ65qXLruXAxeCDbyPx0CZiGCDl/x7jXuTwkP9H8vBD7wt4BChge
+         nPpwJ1SXKWNpChr90fU9FwhduOjFueG8P3aRWfFAWdUTVf2DO+XNsGraA36Hu135+4mv
+         ca8y1uLf+ddmNZskDIrMMzJvpPw/nzsAfoyJWqVD1UzcNeNhaNAuo7j5xZd9M5GA7GDR
+         371Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798091366; x=1798696166;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=vePLwV748aBM5NLTSo9leSXqkotzaP4mZmIhYzGC9KY=;
+        b=BLb6Y7KebdUXBzi0CUCw22+LE+z5T8x3BYyp+Q1WNPjQtrHN4P4sJGpfzPosttWHIp
+         zkIGvosZj09F8iqoGo4gz51b76lbKmPZT8Cw/IfRW+KBcwnLNT3oTfFACLesbkrw6fd6
+         F3vms9b+45m1UFzxka0m5mMlTv6Gl2UZatSj7xj5OWIhnzskzUO2alGfiKvBwAiAsxLp
+         xbiAp9e2lJalpC7Lr+pkToyNfsc7zibUwCgnrBBzMwyvyZWPIvarsGc1dgYEoK0NdKKk
+         rPKyzWpbi5WtkFLb9S2sha9ZINUxHsEm/GyoBg3Broi8uvCs5bR5PYg6dBzoTuFv2A3Z
+         FfGA==
+X-Forwarded-Encrypted: i=1; AL+hErGAc/N4YeuUl7ydXIM+nUprCkRcE97CN7G3dtHXg/Yk59xKoT3YCU8hJhwp6sltXySx/3s=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFf1nZykTftCLnRluO5PF8RB6yUs3DOCiIu7+L8jYsj85UDMLKn
+	fbiQYRzqijZ31EPe+exIatxncsneH+VRDat3O7s49ZxKV07HRkhMitbozUx8ML+uFErsTQhp5ND
+	Ozfg6Rgh/S8sbF1+hUw+PDUKGCElEjgZrzQcmJY+R6w==
+X-Gm-Gg: AZFdTZep5wURYsMH1aZRDVHHOCnqwXIwLzxp2oOKTk/A3gr3UkRxfSJKwd+kUthD7KA
+	YwrXQqe1l4gs5UqZs5H40aNaa/DW8szwzQJ1o05uCh4X/rY1dwpNIoxki6YbuAGd9VmWNXnwJVd
+	YotlSuRkA2T3EfPCQZDyBfEardOrIoR/k3/Pu0Cgyl9AMr0S/zjDxV8mO3G6YoN1m4ILCDZlPkp
+	PSBLLrUOc0YVNk/Ww/y4FAgWdTE+OaSrgZ5vmqRLiaaIRbl5qfonYBh/lrFwikHWAuf6psCI1I7
+	Rx+05XRJfZRG3zFgg1/fUp+QiCXYlNhtZF1WZpzbRptTXvC3vFLIdtXhkjR1YoRJt2l/3Fbm2Im
+	hzOZbIcEZXXUZwowHyuhJQD8aHGFhBm+i8FYJSwhJOCNS/Gj6RJXt/vE8BSZZRSUMHfEz7F+NP3
+	KpMuR9K7lWFvRUqg0=
+X-Received: by 2002:a05:6512:6d4:b0:5c5:ac4c:81bc with SMTP id
+ 2adb3069b0e04-5c5ac4c83a5mr1505359e87.11.1798091366135; Wed, 23 Dec 2026
+ 21:49:26 -0800 (PST)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -59,68 +104,29 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 05:27:33 +0000
+References: <20261224051718.108597-1-goto@k-tech.co.jp>
+In-Reply-To: <20261224051718.108597-1-goto@k-tech.co.jp>
+From: Yuichiro Goto <goto@k-tech.co.jp>
+Date: Thu, 24 Dec 2026 14:49:14 +0900
+X-Gm-Features: Aa3M54osyr3OgkpKtRgodMyNqjicraQ1D_I4cX0ScmgbItHfvL5E_t7KDcPr7VY
+Message-ID: <CAFn2DuEzcppFfNujJz+VyGkoPLiVRy6QAFW5gVP6KQ-tsiD=tw@mail.gmail.com>
+Subject: Re: [PATCH] spi: imx: Disable interrupts on PIO transfer timeout
+To: Mark Brown <broonie@kernel.org>
+Cc: Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+	Pengutronix Kernel Team <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, 
+	Christian Gmeiner <christian.gmeiner@gmail.com>, linux-spi@vger.kernel.org, 
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] spi: imx: unsynchronized intctrl(0) on PIO timeout leaves ISR
-  UAF open
---
+On Thu, Dec 24, 2026 at 2:17 PM Yuichiro Goto <goto@k-tech.co.jp> wrote:
+> Disable the interrupts when the transfer times out.
 
-commit fae713a80cc091d177e0350fe65631c7a22607d7
-Author: Yuichiro Goto <goto@k-tech.co.jp>
+The review from sashiko-bot is right: on SMP the handler may still be
+running when the timeout path returns, and it can also re-enable the
+interrupts. I will send a v2 that uses disable_irq()/enable_irq() around
+the cleanup.
 
-spi: imx: Disable interrupts on PIO transfer timeout
+Please do not apply this version.
 
-This commit disables SPI controller interrupts in spi_imx_pio_transfer()
-when a PIO transfer times out before resetting the controller.
-
-> diff --git a/drivers/spi/spi-imx.c b/drivers/spi/spi-imx.c
-> index 90d5b635c3822..0c2dc05f60bd3 100644
-> --- a/drivers/spi/spi-imx.c
-> +++ b/drivers/spi/spi-imx.c
-> @@ -2012,6 +2012,7 @@ static int spi_imx_pio_transfer(struct spi_device *=
-spi,
->  						transfer_timeout);
->  	if (!time_left) {
->  		dev_err(&spi->dev, "I/O Error in PIO\n");
-> +		spi_imx->devtype_data->intctrl(spi_imx, 0);
->  		spi_imx->devtype_data->reset(spi_imx);
->  		return -ETIMEDOUT;
->  	}
-
-[Severity: High]
-Can spi_imx_isr() still race with this timeout path and write to a freed
-rx_buf?
-
-Neither spi_imx_pio_transfer() nor spi_imx_isr() holds a lock, and the IRQ
-from spi_imx_probe() is not saved in struct spi_imx_data, so nothing disabl=
-es
-or synchronizes the IRQ on timeout.  On SMP, spi_imx_isr() can still run
-after intctrl(spi_imx, 0) while __spi_sync() frees ctlr->dummy_rx:
-
-CPU0                                    CPU1
-spi_imx_pio_transfer()
-  wait_for_completion_timeout() =3D=3D 0
-  dev_err(...)
-                                        spi_imx_isr()
-  intctrl(spi_imx, 0)
-  reset(spi_imx)
-  return -ETIMEDOUT
-__spi_sync()
-  kfree(ctlr->dummy_rx)
-                                          spi_imx->rx(spi_imx)
-                                            <-- use-after-free
-                                          intctrl(spi_imx, MXC_INT_RR)
-
-If the concurrent spi_imx_isr() sees count =3D=3D 0 and txfifo !=3D 0 after
-intctrl(spi_imx, 0) runs, it also calls intctrl(spi_imx, MXC_INT_RR) and
-re-enables receive interrupts with dangling buffer pointers.
-
-Saving the IRQ in struct spi_imx_data and bracketing intctrl(spi_imx, 0) and
-reset() with disable_irq()/enable_irq(), or serializing spi_imx_isr() and
-timeout cleanup with a spinlock, would close this race.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224051718.1085=
-97-1-goto@k-tech.co.jp?part=3D1
+Kind regards,
+Yuichiro Goto
