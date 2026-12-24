@@ -1,57 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798076421;
-	b=5fi5BK7K3LdvcKvwDnt1lwqCwnf72u/jU1A1MnsJx/JYznutZFjG4DuDVBdkDaywF5WT
-	 g32d62dRMAUO/ELKDr70qN2ARzLgxDz8/LL1T1vm+c7GQ5jp1Pjrf2mXB8Nm/XZJVJw/W
-	 YtD3j3UP8q3ZJim4pdYGCNYdgiaEPXMimhNS8LNHsY2lHZj0zhdDXXLpmEWxdrCWJLGFg
-	 ST9P/biiaHlB+NNaCWaxwsaVKR/PyqWTeF5B1qr2VEVvkpo95FQEJAH1mBqEfMlQoL6Nl
-	 fsmuh6UHY+Fe3PHv9pOAt04rfNb8jjnjMz3OKYTNq4gueKA6L3Lmc3zhP2Uk6ocL3cA==
+	t=1798080481;
+	b=fAx9BfrVPbpwvdeMt8vi0MvZ11YS3ZCReyhuXQ282i0yylL6nJKZBs3h8pHM3dfhrjHY
+	 YcYwrgomxHg9MxDgR5R3rfIRo156BkMWnTDtDD8m1TczvYtbtcZph4YVRvKq/m0oGTS6F
+	 +oMlzMBeExVI6tnC6HBO0QGoCeXwZKXMIYkiamtXW3Hy6QZKkRfuoRMweSLMLlBOoKY9y
+	 7/kdUuCPbZdCwkw8zlmhSfLMDfd0jOiqL517dXn5lDP/tNf27oKEe9xxBI7J/GR6hMwt+
+	 a/yPgLDkJ9O2s/WWI1gSe4YaLw8n0dC6QeYmGa24UWVIPjMtxrnVRWqzuFqv7G/+Fmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798076421;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=FFj7aiSNfSkjCV/oH+x/ddd2edpis25h5EprKeRksCw=;
-	b=tovsVmYLxTs0aDOP/fbA2tIJnqP6ijlzQgaO6cGV4NHeoVheMUkzdni3bHwwiOX7QxwU
-	 4aCZI968BY2Xg9ryiqNjV3cV3Y2lFOLpillVbAXFAFAomDi0UKfnJMPYwYvIOm8BhaAhy
-	 4D/8gVWwYyBvfB7La+CaF0eSLKQfdW30flFcCvA5KZJ2b4KUJsuVdVcuJ7M8IaGA+1dEV
-	 dk7Yy9n6NkjlCmn1ADhObVYpmKLq2cL3llJ3IBiG3CM5LAjUoPNbezp3EVGr8O5A1iaG0
-	 v7uj0m9+NOjA79u0xEQdJA7Z1KI6ErttOy55lVGi3mQhumsK/b6ES/JfwAuxcUhulxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798080481;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=pd4HzXk1X2lI/hFejYvU9nPgiViM1mtFwVilRx6xwd8=;
+	b=t6wRps7+llHc4hEiTr8MbUYD06NFu5PGe5szuYN3c7lDjJb3r4yiTIIQ+9R16iN2lr4m
+	 9wZdxFD2cTpNdlw/PuTNQbYQCCwXc8I25tHOjd8OWETmpzmYJTi4FpfOjY3OljGvefNwH
+	 FGOPsGhR4nQvMU6WTQEsd9IoaH2YVFyPXIAkYIBGnAIASr9T339nObyqikXzEU1yPQF9m
+	 BWC/u7U+hyc7ytznYZh2ZKNYsCfDr0HVYI8VZE9Pzs8VQvNpxRdwJz3ZwhBhU0GWJPYCs
+	 5KficaMwJd53J6ULHvsSWzarmK2Qhbcwq0MMeiVTAB++EEXu9kWFWMdIlHrnaWF9nFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QHAeBJ+9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vct0fn6m;
+	arc=none smtp.remote-ip=209.85.210.177
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03D4C606A31A;
-	Thu, 24 Dec 2026 01:40:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63DD1606A31A
+	for <imx@lists.linux.dev>; Thu, 24 Dec 2026 02:48:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63DD1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QHAeBJ+9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 757421F000D9;
-	Thu, 24 Dec 2026 01:40:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798076420;
-	bh=FFj7aiSNfSkjCV/oH+x/ddd2edpis25h5EprKeRksCw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QHAeBJ+9wutrhFpRIQPgGpG44J1Yz29K9E89zjeLk0a0e53TgVG3kvQJX5gSP9WtP
-	 2PU56hI6DaxLq7bdz3fuMyZ6Nv1qrmZ3/Z8htM3QiRLwoh5X/U8XEqJ7cxAehgriiO
-	 oOH8/fmHeGJP+FIgJ6/xiYzK7MM3ftleXpEsCtgZn3YiYpxbl9oSDjQ/lCxV0QbGCt
-	 zN/9/EkXSXwjD2y+r5Yc0LYkoYtY+SgK5xQN2xQJa8SsgB32qemyVcwc4S1QHG2A4o
-	 uE+jM0Gy4gtIpa8ZmPrO6NXF7GxHtUSpdKk7izAGUX7qhuKrKrUEMF6doHPmHFU1gt
-	 +DPEDl00l4v1A==
-Message-ID: <sashiko-outbox-286727@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 02/12] clocksource/drivers/timer-sp804: Release the
- clocks of unused timers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yuho Choi" <oss.patchbox@gmail.com>
-Cc: imx@lists.linux.dev, linux-arm-msm@vger.kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261224013057.3518964-16-oss.patchbox@gmail.com>
-References: <20261224013057.3518964-14-oss.patchbox@gmail.com>
- <20261224013057.3518964-16-oss.patchbox@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vct0fn6m
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8dfd7870927so1417022b3a.1
+        for <imx@lists.linux.dev>; Wed, 23 Dec 2026 18:48:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798080481; x=1798685281; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pd4HzXk1X2lI/hFejYvU9nPgiViM1mtFwVilRx6xwd8=;
+        b=Vct0fn6m1eraWmNseDkQl9yOLgTpzeZJEKKdWQFYLvJiIxnD8BeUdyfkOpumUcP+OG
+         o649NgaIYYvAzsVMKsXL8P7oHsjV4emvNsN7eGukiV2OAF44o4dtTBD6QGR7K5AItcQ9
+         0JwDLbfFKiBV5d9SocQykCrXmQlx0VOKiln3MpGfC6R7IEpX4IALgMxKRM/+WxWyztG8
+         j9fpQKk63Kv1Ln06oD82WVBmUMZs87dDpUSlVqddYdNEaMpKwsKPiRnSGTPffKBxhseG
+         AL5ae7vdbNJORXdNbO7zAoMfcNBMpV46pNvpv/sizrx59RJuGeChyFZeHThvsjTOMHMz
+         rlGA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798080481; x=1798685281;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pd4HzXk1X2lI/hFejYvU9nPgiViM1mtFwVilRx6xwd8=;
+        b=dtTHOAus6nkTJnsOLdhaJ803IvIZVeWEgbdQGD3xMQIwCwB36/yESXN4dC9FIqN3Vk
+         Z7qG6LTgXJ7/TiKAzgQae26SjXGe+8MBxV2yL/C/OZJ3kSAHriZXhrMrD0xjOa9SL+Bi
+         JEoBoiQMvxaVRxhhyHxbP3nNu4Gff2wtJmcrnho3Dz+p3u3zUDQxWVkyEavhv/sGhLy1
+         QGBQ4Ab4+p89+DPLrtoNIyPKQUhpuEgtHsaFgd/HzbQgHkaSKh5gM8ipS6PuTfRYKqvg
+         33EPn1DPYqF/bUsplBfj7m0ABsMDb6JcOzHkP49dGPgj4ib7UjWLEr5PQqVA3VOT4aC5
+         uKIQ==
+X-Forwarded-Encrypted: i=1; AL+hErHofTcyDfLfASd9ZRgHx5BZZxAK6YQ5poSjX+56Jj9b9bBjPQEqGTNh0/fd5lAfGDR89KE=@lists.linux.dev
+X-Gm-Message-State: AB4q+uF2EQzXMpT3kQDqO35T9q4JV2oz1uiMHOQJ5U0G6qaU7tqI1Ti8
+	VWU0WESzlTDvzizYsJ394BwtKkqkSOh3tuW2vGfxrSPdcLWedlbWDnX1
+X-Gm-Gg: AZFdTZesP35+FrBOMZRFAJqXSaZY2NtEYKFuF4feiG+twH5hCVbMxM4na+ydOh1aFsY
+	KHXkYiZu/BTsLNdoQBQFXphEeu/a9i3Mbl6ToMlzKu7QGw59kJY9kIR8S99IWHXSa8f0aE7fJPl
+	kgKtyLxJV0+vIZtnya1OEAA/KB7gounsN7E/fE6cIfXzliJmiIdMETU0KkAEevh57q+JTErjKt1
+	h+anTvqTWCvungOzqvihoRdFHcUCRJ2iAxtq9H5M3yGXByI4urPNkWQpVnHG07u7fC5gk5BCVqX
+	z30cKaEscnBzZNd0l2neGBlEaBuJZmKVtwzyCqJmH0s1A8JKQVN6BwaGzev9WOf+bofs7dpUaxw
+	XRLPG0G+dmtlOpdwNA0S3TWTIYEg1uNheHMfIvbjXRJr8lR1Ggt9SehjQaJk03ZWV+PwlGMLVaZ
+	kQqPrnr7Y+NgEXZv3Ihzw+xFQCqf5n/h0Zld3RR6ui+CQBQaUx6jdRu7SeEWu3rYls5dpn58t2K
+	vLw76ZFuH0wpIHTzziDRtQepH8XAecJf4HYqDLAtI8gHgoW2HsrKwk//w5wFWA6gXcvimyYBLfW
+	WYb5Bmb3YSmGjO7MesRw2j2otj6Hg1q26QU9IWjY4fjF7cpdqUesQQvIeUdLfqecYJzMYlRWqrd
+	cnQzLbfDHWN2/ceB4sz58yOs=
+X-Received: by 2002:a17:90b:1c91:b0:3b7:e5d3:2f29 with SMTP id 98e67ed59e1d1-3bbbb8e30d5mr6392610a91.58.1798080480534;
+        Wed, 23 Dec 2026 18:48:00 -0800 (PST)
+Received: from [127.0.0.1] ([2a09:bac1:76a0:450::57b:76])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb75416c47sm20908486a91.13.2026.12.23.18.47.53
+        (version=TLS1_2 cipher=ECDHE-ECDSA-CHACHA20-POLY1305 bits=256/256);
+        Wed, 23 Dec 2026 18:48:00 -0800 (PST)
+From: Zhiqi Zhang <zhiqizhangg@gmail.com>
+To: Frank Li <Frank.li@nxp.com>,
+	Xu Yang <xu.yang_2@nxp.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>
+Cc: Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
+	imx@lists.linux.dev,
+	Zhiqi Zhang <zhiqizhangg@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] perf: imx9_perf: Check ida_alloc() result
+Date: Thu, 24 Dec 2026 10:47:50 +0800
+Message-ID: <20261224024750.33264-1-zhiqizhangg@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -61,70 +104,48 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 01:40:20 +0000
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] clocksource/sp804: sp804_of_init() leaks sibling clk on
-  clkevt init error
-- [Low] clocksource/sp804: wrong Fixes tag 870e2928cf33 for
-  integrator_cp_of_init()
---
+ida_alloc() returns a negative errno on failure. ddr_perf_probe()
+stores the result directly in pmu->id and keeps initializing the PMU.
 
-commit 2e390dfc8dfd6d20daf3d7202fce374fe6570df8
-Author: Yuho Choi <oss.patchbox@gmail.com>
+If the allocation fails, the driver can create a name such as
+"imx9_ddr-12" and try to register a PMU without owning an ID. Check
+the allocation result before assigning pmu->id and return the error
+immediately, matching the pattern used by the i.MX8 DDR PMU driver.
 
-> clocksource/drivers/timer-sp804: Release the clocks of unused timers
->
-> Integrator/CP has three timers and the driver uses two. For the third one
-> integrator_cp_of_init() unmaps the registers but keeps the reference to
-> the clock. The same happens when a timer has no interrupt, here and in
-> sp804_of_init(). A failed clock lookup leaves the registers mapped.
->
-> Release both. When the clock cannot be enabled, sp804_get_clock_rate()
-> has already put it, so leave these paths alone.
+Fixes: 55691f99d417 ("drivers/perf: imx_ddr: Add support for NXP i.MX9 SoC DDRC PMU driver")
+Cc: stable@vger.kernel.org
+Reviewed-by: Xu Yang <xu.yang_2@nxp.com>
+Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
+---
+AI assistance: I found this bug. Codex changed the code; I reviewed the patch.
 
-[Severity: Medium]
-Does sp804_of_init() still leak the other clock when
-sp804_clockevents_init() fails on a 3-clock DT node?
+Changes in v2:
+- Add Cc: stable@vger.kernel.org as requested by Xu Yang.
+- Add Xu Yang's Reviewed-by tag.
+- No code changes.
 
-When of_clk_get_parent_count(np) =3D=3D 3, sp804_of_init() acquires distinct
-clk1 and clk2 references.  If sp804_clockevents_init() fails inside
-sp804_get_clock_rate(), only the clock passed to it is put, and jumping
-to err: leaks the sibling clock:
+v1: https://lore.kernel.org/all/20261222082138.2240-1-zhiqizhangg@gmail.com/
 
-drivers/clocksource/timer-sp804.c:sp804_of_init() {
-	...
-	if (irq_num =3D=3D 2) {
+ drivers/perf/fsl_imx9_ddr_perf.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-		ret =3D sp804_clockevents_init(timer2_base, irq, clk2, name);
-		if (ret)
-			goto err;
-	...
-	} else {
+diff --git a/drivers/perf/fsl_imx9_ddr_perf.c b/drivers/perf/fsl_imx9_ddr_perf.c
+index 739c6567cd..2fc4d35009 100644
+--- a/drivers/perf/fsl_imx9_ddr_perf.c
++++ b/drivers/perf/fsl_imx9_ddr_perf.c
+@@ -797,7 +797,11 @@ static int ddr_perf_probe(struct platform_device *pdev)
+ 
+ 	platform_set_drvdata(pdev, pmu);
+ 
+-	pmu->id = ida_alloc(&ddr_ida, GFP_KERNEL);
++	ret = ida_alloc(&ddr_ida, GFP_KERNEL);
++	if (ret < 0)
++		return ret;
++
++	pmu->id = ret;
+ 	name = devm_kasprintf(&pdev->dev, GFP_KERNEL, DDR_PERF_DEV_NAME "%d", pmu->id);
+ 	if (!name) {
+ 		ret = -ENOMEM;
 
-		ret =3D sp804_clockevents_init(timer1_base, irq, clk1, name);
-		if (ret)
-			goto err;
-	...
-}
-
-In both branches, the sibling clock reference (clk1 when irq_num =3D=3D 2,
-clk2 otherwise) is left leaked on failure.
-
-> Fixes: 870e2928cf33 ("ARM: integrator-cp: convert use CLKSRC_OF for timer=
- init")
-> Fixes: 7a0eca712118 ("ARM: timer-sp: convert to use CLKSRC_OF init")
-> Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
-
-[Severity: Low]
-Commit 870e2928cf33 ("ARM: integrator-cp: convert use CLKSRC_OF for timer
-init") did not call of_clk_get() in integrator_cp_of_init(), so none of
-the fixed leaks existed there.  Should this instead be:
-
-  Fixes: 9cf313805984 ("ARM: SP804: make Integrator/CP timer pick clock fro=
-m DT")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224013057.3518=
-964-14-oss.patchbox@gmail.com?part=3D2
