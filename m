@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798128212;
-	b=pTzc55hxBoJrEV3sRgeEdihftydSg6zUc3s6+BKzhDXUwa0btW3hZVo/HIXk+2fL3rU9
-	 5WYkuVLs6R5WlcqAAZ4htzYnxImtRpweYcagcCVA66pFK1QSxMdjrmIPc1tFMbELn+AXM
-	 ODayo0FHRqZOjkpBIrXM2axFmgpFCtKpic3xoZTOqJOrEoIXBKoZ0mp91oeCcq5TyXAap
-	 R9kUq31yjDY+x08tJ/ktWz+4sQLgR/01oKxdyn6AKFsqRGRgwDe+jPiaKp7iawtfdjx75
-	 rAz+XVk0b6IiPjkeLT03MtyIttk3PxrEHx6iA9diLeOEtFyppIy82ujrZ1iGCeOB6ng==
+	t=1798128322;
+	b=1AAWOGz7TIc2/YDXvaDVLcax6sv7HbC7C23VejzHiRHp2mDgJ5CphqDtbm5YgQ/z/bcA
+	 k05XGKpBi93g9dCSoCqDxgOUw9fYwP6M01SU4qxupee9jEHXLTsJCUfFUEJd9yK6tuaJI
+	 SeY+sskVeJ/DIKlhDESvF8ORBWg8g4zsDMlpyfAAFjhgSGILYi3dgDo+LmcMBro9iPMP9
+	 XTN0yjeiAzbxsyKmqxpNnD6wzKg034gskC2NKB9MvLIUdW59AbKqrjVGJT9wTNyNzahp+
+	 UGT6oGNSHnStk7mDt8bHRDF2VZ6Q4m1aFie/Aag6kyHuETTMK7xMO+lQNeC7gmoGdQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798128212;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798128322;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=a6AOgkIdkZH0jO1PogAPqFIjapnizXBOQz3+ZndEQ2o=;
-	b=wtMAX0YLpTEzyF8hVGTstcCoW73jj1lZ9dzAF33nK12WJlgv/4VQ7GDr9uSYsKZirE3c
-	 PSIgyqIk4LFLRcuxxnjvlnAV/BPiWSJ1oCvN5mb+PzhQtTMaG/XdpizFrtbx10C7E90nv
-	 6E7zvZjr6QarwPLmiGT1d1/hfQsj0reG+MRceMpRG3vkEjHQ3vIyBJ0vu1hZ2ZgHqHqlf
-	 RSrYcxYVxrLscYks8/9HwDZmfDqUIuShRObkAt0jFfl1dWbgeoX/vtRZCU5k/Xg1q+8tQ
-	 wGrIpuRnu2yMdGVypHC7Q0jd6VY0Cjvcp7D1fIhsehL9zYuIdul6WznleInU3vFRbYw==
+	bh=Xy4QnyL1f5uT2QZ7cfLF1i8pySJUbQI+cmBkTpR3irQ=;
+	b=Ct2/FgD9YM1e80ah7JAsEIstmJgz7X4HooYbHz+Pbd0J00gTcJhHRmHr/3catCD5iUSI
+	 cF1ZZcVGfkAZRGur9egeLcndwZn8ZZ/E1IOhTkAza+nwujPMAA948FpD5JkIAEishzioP
+	 yJADbxWFGLO6o/wxsxwqUGQrJmo4loatuB8DgbCnxunKzqy94erI3498LCSt0Kal6HENF
+	 fE3/foXU+nWFkaDbwDBo9EbFOZQ456J4tlbOElE2290wpKA9pqJ4fN2rOv9NW62sABHej
+	 Lwe1J5wqIYhMKqwf4Iy5WyZOOqmw9YWNEjUbxQgcUoVjmh2ykCairEUFXcip7CafXTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cu2ZU+bb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7RYTGhn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 093E9606A31F
-	for <imx@lists.linux.dev>; Thu, 24 Dec 2026 16:03:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DAA5606A31A
+	for <imx@lists.linux.dev>; Thu, 24 Dec 2026 16:05:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cu2ZU+bb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B67F81F000DA;
-	Thu, 24 Dec 2026 16:03:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7RYTGhn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B7871F000DA;
+	Thu, 24 Dec 2026 16:05:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798128211;
-	bh=a6AOgkIdkZH0jO1PogAPqFIjapnizXBOQz3+ZndEQ2o=;
+	s=k20260515; t=1798128321;
+	bh=Xy4QnyL1f5uT2QZ7cfLF1i8pySJUbQI+cmBkTpR3irQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Cu2ZU+bb3f+/NNmtq3Esr2cFXVyo7avDHPKd1qV8LE/BC7cM+CGbny16w31Y92N+S
-	 Iu+b+/7QDVgj0fTtSaV60NS/fBEY5O7/Rht5gloyXazLjSCcqGmS/9jx3qnDnF6hUf
-	 O/hAgfrNuByUaMp0vTwkJbo4lf3zG8gZQV5qaWqd2f0raQRvM5+3qvo2NuJ1X/4bCU
-	 Q81z+J+8PqhwMV64CP9PmbuA3YgAdEeDoAfWD9kEjJ+C3UBtM1fw94gar7yoS1aC5I
-	 1Zq4OD28GsMpG54TgoLXzf2jb+og/HHSC9KIoQZEJ2zUiFa5QtpbTWEfD56G45Q80l
-	 N1CiTXGB6KmNw==
-Message-ID: <sashiko-outbox-287488@kernel.org>
+	b=H7RYTGhnOTIrnYTAjT9xGbXAz4k67ajSnCIo6y7PI99EvJqmtVti+kcJA/YHLBkka
+	 ijZS8Y/fBPP941pak1R2TbXXFJeNFgoQ9TTbq7QFq5LtsRjmoVq5D0YZccODJFtHhT
+	 ppBaEFwbxiTMEkHs4VK9hmGnqhrhZifGC4wHN9z3sK+ExBjTE+tlSu64N4QzJluSNf
+	 7U9KzLsBiorKGCklXcjrRlQEt7rtyGAX+LcN8LH8Iv/EeNsy4Aghc291t8MX2+svUh
+	 WEqyqzaI5jRE7cssTwWWx3buFf0ayjfgIuZbU6hX6pmDrBsHA1reUlP/bWVfBwcaEU
+	 kwIKScrXNK82w==
+Message-ID: <sashiko-outbox-287491@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 2/2] i2c: imx: return -ENXIO at once when a DMA write
- is not acknowledged
+Subject: Re: [PATCH v6 1/2] i2c: imx: end a transfer under the lock of the
+ interrupt handler
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mehmet Fide" <mehmet.fide@gmail.com>
 Cc: imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261224153537.321345-3-mehmet.fide@gmail.com>
+In-Reply-To: <20261224153537.321345-2-mehmet.fide@gmail.com>
 References: <20261224153537.321345-1-mehmet.fide@gmail.com>
- <20261224153537.321345-3-mehmet.fide@gmail.com>
+ <20261224153537.321345-2-mehmet.fide@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
@@ -61,98 +61,114 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 16:03:31 +0000
+Date: Thu, 24 Dec 2026 16:05:19 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] i2c: imx: i2csr overwrite in i2c_imx_master_isr() can skip
-  DMA termination
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] i2c: imx: premature IMX_I2C_STATE_DONE in i2c_imx_start()
+  poisons i2csr
+- [Low] i2c: imx: i2c_imx_end_xfer() leaves I2CR_IIEN set, contradicting
+  stop comment
 --
 
-commit cb74b17e27da495b790be11263130bfff5f8f0a5
+commit acfd6d7bda6906220d6d163b5efaf7383d346623
 Author: Mehmet Fide <mehmet.fide@screeningeagle.com>
 
-i2c: imx: return -ENXIO at once when a DMA write is not acknowledged
+i2c: imx: end a transfer under the lock of the interrupt handler
 
-This commit wakes up i2c_imx_dma_wait() from i2c_imx_master_isr() when a DMA
-write sees I2SR_RXAK so it can terminate the transfer and return -ENXIO
-immediately instead of timing out.  It also checks I2SR_RXAK after the last
-DMA byte before sending the final byte by CPU.
+This commit adds an IMX_I2C_STATE_IDLE state and extends slave_lock in
+i2c_imx_isr() to cover i2c_imx_master_isr(), transitioning state in
+i2c_imx_start() and ending transfers in i2c_imx_stop() under slave_lock.
 
 > diff --git a/drivers/i2c/busses/i2c-imx.c b/drivers/i2c/busses/i2c-imx.c
-> index f7f7f33d92551..2918851ff8f47 100644
+> index fbfabceb29ac5..f7f7f33d92551 100644
 > --- a/drivers/i2c/busses/i2c-imx.c
 > +++ b/drivers/i2c/busses/i2c-imx.c
-> @@ -479,8 +479,13 @@ static int i2c_imx_dma_wait(struct imx_i2c_struct *i=
-2c_imx)
->  	int result =3D 0;
-> =20
->  	if (!wait_for_completion_timeout(&dma->cmd_complete,
-> -					 msecs_to_jiffies(DMA_TIMEOUT)))
-> +					 msecs_to_jiffies(DMA_TIMEOUT))) {
->  		result =3D -ETIMEDOUT;
-> +	} else if (dma->dma_transfer_dir =3D=3D DMA_MEM_TO_DEV) {
-> +		guard(spinlock_irqsave)(&i2c_imx->slave_lock);
-> +		if (i2c_imx->i2csr & I2SR_RXAK)
-> +			result =3D -ENXIO;
-> +	}
-> =20
->  	if (result)
->  		dmaengine_terminate_sync(dma->chan_using);
 
 [ ... ]
 
-> @@ -1151,6 +1157,9 @@ static irqreturn_t i2c_imx_master_isr(struct imx_i2=
-c_struct *i2c_imx, unsigned i
+> @@ -733,17 +734,21 @@ static int i2c_imx_start(struct imx_i2c_struct *i2c=
+_imx, bool atomic)
+>  		return result;
 > =20
->  	case IMX_I2C_STATE_DMA:
->  		i2c_imx->i2csr =3D status;
-> +		if ((status & I2SR_RXAK) && (ctl & I2CR_DMAEN) &&
-> +		    i2c_imx->dma->dma_transfer_dir =3D=3D DMA_MEM_TO_DEV)
-> +			complete(&i2c_imx->dma->cmd_complete);
->  		wake_up(&i2c_imx->queue);
->  		break;
+>  	temp |=3D I2CR_IIEN | I2CR_MTX | I2CR_TXAK;
+> -	if (atomic)
+> +	if (atomic) {
+>  		temp &=3D ~I2CR_IIEN; /* Disable interrupt */
+> +	} else {
+> +		scoped_guard(spinlock_irqsave, &i2c_imx->slave_lock)
+> +			i2c_imx->state =3D IMX_I2C_STATE_DONE;
+> +	}
+> =20
+>  	temp &=3D ~I2CR_DMAEN;
+>  	imx_i2c_write_reg(temp, i2c_imx, IMX_I2C_I2CR);
+>  	return result;
+>  }
 
 [Severity: Medium]
-Can a second interrupt overwrite i2c_imx->i2csr and cause i2c_imx_dma_wait()
-to skip dmaengine_terminate_sync() while dma->chan_tx is still active?
+Can setting i2c_imx->state to IMX_I2C_STATE_DONE here poison i2c_imx->i2csr
+before the first message starts?
 
-In multi-master mode with !i2c_imx->slave, losing arbitration while I2SR_RX=
-AK
-is set clears I2CR_MSTA but leaves I2CR_DMAEN enabled.  i2c_imx_isr() still
-calls i2c_imx_master_isr(), which completes cmd_complete without leaving
-IMX_I2C_STATE_DMA, so another master's interrupt can overwrite i2c_imx->i2c=
-sr:
+i2c_imx_xfer_common() clears i2c_imx->i2csr before calling i2c_imx_start().
+If an interrupt latches before I2CR_IIEN is set (for instance, arbitration
+loss after setting I2CR_MSTA), i2c_imx_master_isr() hits its default case
+for IMX_I2C_STATE_DONE and writes status with I2SR_IIF into i2c_imx->i2csr.
 
-CPU0                              CPU1 (<hardirq>)
-i2c_imx_dma_wait()
-  wait_for_completion_timeout()
-                                  i2c_imx_isr()
-                                    lock(&slave_lock)
-                                    i2c_imx_master_isr()
-                                      i2c_imx->i2csr =3D status (RXAK)
-                                      complete(&dma->cmd_complete)
-                                    unlock(&slave_lock)
-  [woken, before lock]
-                                  i2c_imx_isr()  /* bus addr match */
-                                    lock(&slave_lock)
-                                    i2c_imx_master_isr()
-                                      i2c_imx->i2csr =3D status (!RXAK)
-                                    unlock(&slave_lock)
-  lock(&slave_lock)
-  if (i2c_imx->i2csr & I2SR_RXAK) /* false, result stays 0 */
-  unlock(&slave_lock)
-  dma_unmap_single(...)           <-- unmaps active TX DMA buffer
+i2c_imx_dma_read() and i2c_imx_dma_write() then overwrite state with
+IMX_I2C_STATE_DMA without clearing i2c_imx->i2csr, so i2c_imx_trx_complete()
+returns before the address byte finishes and corrupts the transfer.
 
-Because result stays 0, i2c_imx_dma_wait() skips dmaengine_terminate_sync()
-and unmaps dma->dma_buf while dma->chan_tx still holds an active descriptor.
-Once i2c_transfer() returns, callers such as i2cdev_ioctl_rdwr() free
-msgs[i].buf, resulting in a DMA use-after-free.
+Leaving i2c_imx->state at IMX_I2C_STATE_IDLE here and clearing I2SR_IIF
+before enabling I2CR_IIEN would close this window.
 
-Recording the abort in a sticky flag or moving i2c_imx->state out of
-IMX_I2C_STATE_DMA before calling complete() would prevent a subsequent
-interrupt from hiding the error.
+> -static void i2c_imx_stop(struct imx_i2c_struct *i2c_imx, bool atomic)
+> +static void i2c_imx_end_xfer(struct imx_i2c_struct *i2c_imx)
+>  {
+> -	unsigned int temp =3D 0;
+> +	unsigned int temp;
+> =20
+>  	if (!i2c_imx->stopped) {
+>  		/* Stop I2C transaction */
+> @@ -755,6 +760,26 @@ static void i2c_imx_stop(struct imx_i2c_struct *i2c_=
+imx, bool atomic)
+>  			temp &=3D ~I2CR_DMAEN;
+>  		imx_i2c_write_reg(temp, i2c_imx, IMX_I2C_I2CR);
+>  	}
+> +	i2c_imx_clear_irq(i2c_imx, I2SR_IIF);
+> +	i2c_imx->state =3D IMX_I2C_STATE_IDLE;
+> +}
+> +
+> +static void i2c_imx_stop(struct imx_i2c_struct *i2c_imx, bool atomic)
+> +{
+> +	unsigned int temp =3D 0;
+> +
+> +	if (atomic) {
+> +		i2c_imx_end_xfer(i2c_imx);
+> +	} else {
+> +		/*
+> +		 * The interrupt handler runs under this lock: from here on it
+> +		 * finds no interrupt of this transfer and an idle controller.
+> +		 * An atomic transfer has its interrupt disabled and needs no
+> +		 * lock.
+> +		 */
+> +		scoped_guard(spinlock_irqsave, &i2c_imx->slave_lock)
+> +			i2c_imx_end_xfer(i2c_imx);
+> +	}
+
+[Severity: Low]
+Does i2c_imx_end_xfer() actually prevent further interrupts from this
+transfer while I2CR_IIEN remains set?
+
+i2c_imx_end_xfer() clears I2SR_IIF without clearing I2CR_IIEN, so
+interrupts remain enabled until i2c_imx_stop() disables the controller
+after i2c_imx_bus_busy().  If a timed-out transfer still has a byte
+shifting, its completion re-asserts I2SR_IIF and triggers i2c_imx_isr().
+
+When i2c_imx->slave is registered, i2c_imx_isr() also branches into
+i2c_imx_slave_handle() on !(ctl & I2CR_MSTA) before checking
+IMX_I2C_STATE_IDLE.  Clearing I2CR_IIEN in i2c_imx_end_xfer() would
+quiesce transfer interrupts and match the comment.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224153537.3213=
-45-1-mehmet.fide@gmail.com?part=3D2
+45-1-mehmet.fide@gmail.com?part=3D1
