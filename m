@@ -1,100 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798080481;
-	b=fAx9BfrVPbpwvdeMt8vi0MvZ11YS3ZCReyhuXQ282i0yylL6nJKZBs3h8pHM3dfhrjHY
-	 YcYwrgomxHg9MxDgR5R3rfIRo156BkMWnTDtDD8m1TczvYtbtcZph4YVRvKq/m0oGTS6F
-	 +oMlzMBeExVI6tnC6HBO0QGoCeXwZKXMIYkiamtXW3Hy6QZKkRfuoRMweSLMLlBOoKY9y
-	 7/kdUuCPbZdCwkw8zlmhSfLMDfd0jOiqL517dXn5lDP/tNf27oKEe9xxBI7J/GR6hMwt+
-	 a/yPgLDkJ9O2s/WWI1gSe4YaLw8n0dC6QeYmGa24UWVIPjMtxrnVRWqzuFqv7G/+Fmg==
+	t=1798088288;
+	b=pcygDdfflDq+c3mE4qI03V8vmWWT524Ed43ghWDokCZk5fYC5axhfUkDeL3Op/05gyR2
+	 ZI9lCtU4pk/xHSHfpwtOsEeV/hZ0JOjm5md9StLrUwxj7eIYf9zHrLzUMVfLu6GJLlRuT
+	 RLv6txmywQCFwyiKJZe2VNSUCbpjt1X2qMt3OysvqfKw7nmxfxcQgvUK9qbDu0kQ+VZTy
+	 MTfH/7nAU+KKVJKziR5IaN8/xTsM8/pRqfdy7iSArzznFq+K6pezF06BJ8lZWTU85HzFq
+	 wGaDSKueT4qfYHHTFc/THNU9SSZzlSVEckfzL1G0R1CqOuSixFRaOp4LDqoDP7gWGCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798080481;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=pd4HzXk1X2lI/hFejYvU9nPgiViM1mtFwVilRx6xwd8=;
-	b=t6wRps7+llHc4hEiTr8MbUYD06NFu5PGe5szuYN3c7lDjJb3r4yiTIIQ+9R16iN2lr4m
-	 9wZdxFD2cTpNdlw/PuTNQbYQCCwXc8I25tHOjd8OWETmpzmYJTi4FpfOjY3OljGvefNwH
-	 FGOPsGhR4nQvMU6WTQEsd9IoaH2YVFyPXIAkYIBGnAIASr9T339nObyqikXzEU1yPQF9m
-	 BWC/u7U+hyc7ytznYZh2ZKNYsCfDr0HVYI8VZE9Pzs8VQvNpxRdwJz3ZwhBhU0GWJPYCs
-	 5KficaMwJd53J6ULHvsSWzarmK2Qhbcwq0MMeiVTAB++EEXu9kWFWMdIlHrnaWF9nFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798088288;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=dD0yqZkucb45UQWvcv48sSea+KEFRHmMQpIYdhtj04U=;
+	b=UNVewdZBI2Ad5fGCSmiy4rDSQ18FYnXvymms8lzk4c+lU2qZ9xFRab+dX9wNhqXLGKC6
+	 YsmgB4WWrDO0kmZo0Yvn0KrOgQIJYvXI3M8RLhUexeSPZp2f8Nxjc4SC6q1Q6DxE0uwdg
+	 qKFXCxmDq15h3//LLQ5rye/WAOyjIePjtMW2boMfvEai7mFBTphCij92674k67lUNz4JR
+	 a4oOgIOQGRjFFSQZXXnAWcsLr6sRRJ3yP2PmuJcZSM6nPlZlH68gufz4Ki9uqj5qsmybo
+	 dL4rS9hh13I8+MziR1kBS9eeYSFjGqlJFUuDuDx4nyRdg7yAo+npqkg4Y24iUHCtm4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vct0fn6m;
-	arc=none smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mlXVVjCW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63DD1606A31A
-	for <imx@lists.linux.dev>; Thu, 24 Dec 2026 02:48:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63DD1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B8C5606A31A;
+	Thu, 24 Dec 2026 04:58:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vct0fn6m
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8dfd7870927so1417022b3a.1
-        for <imx@lists.linux.dev>; Wed, 23 Dec 2026 18:48:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798080481; x=1798685281; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pd4HzXk1X2lI/hFejYvU9nPgiViM1mtFwVilRx6xwd8=;
-        b=Vct0fn6m1eraWmNseDkQl9yOLgTpzeZJEKKdWQFYLvJiIxnD8BeUdyfkOpumUcP+OG
-         o649NgaIYYvAzsVMKsXL8P7oHsjV4emvNsN7eGukiV2OAF44o4dtTBD6QGR7K5AItcQ9
-         0JwDLbfFKiBV5d9SocQykCrXmQlx0VOKiln3MpGfC6R7IEpX4IALgMxKRM/+WxWyztG8
-         j9fpQKk63Kv1Ln06oD82WVBmUMZs87dDpUSlVqddYdNEaMpKwsKPiRnSGTPffKBxhseG
-         AL5ae7vdbNJORXdNbO7zAoMfcNBMpV46pNvpv/sizrx59RJuGeChyFZeHThvsjTOMHMz
-         rlGA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798080481; x=1798685281;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pd4HzXk1X2lI/hFejYvU9nPgiViM1mtFwVilRx6xwd8=;
-        b=dtTHOAus6nkTJnsOLdhaJ803IvIZVeWEgbdQGD3xMQIwCwB36/yESXN4dC9FIqN3Vk
-         Z7qG6LTgXJ7/TiKAzgQae26SjXGe+8MBxV2yL/C/OZJ3kSAHriZXhrMrD0xjOa9SL+Bi
-         JEoBoiQMvxaVRxhhyHxbP3nNu4Gff2wtJmcrnho3Dz+p3u3zUDQxWVkyEavhv/sGhLy1
-         QGBQ4Ab4+p89+DPLrtoNIyPKQUhpuEgtHsaFgd/HzbQgHkaSKh5gM8ipS6PuTfRYKqvg
-         33EPn1DPYqF/bUsplBfj7m0ABsMDb6JcOzHkP49dGPgj4ib7UjWLEr5PQqVA3VOT4aC5
-         uKIQ==
-X-Forwarded-Encrypted: i=1; AL+hErHofTcyDfLfASd9ZRgHx5BZZxAK6YQ5poSjX+56Jj9b9bBjPQEqGTNh0/fd5lAfGDR89KE=@lists.linux.dev
-X-Gm-Message-State: AB4q+uF2EQzXMpT3kQDqO35T9q4JV2oz1uiMHOQJ5U0G6qaU7tqI1Ti8
-	VWU0WESzlTDvzizYsJ394BwtKkqkSOh3tuW2vGfxrSPdcLWedlbWDnX1
-X-Gm-Gg: AZFdTZesP35+FrBOMZRFAJqXSaZY2NtEYKFuF4feiG+twH5hCVbMxM4na+ydOh1aFsY
-	KHXkYiZu/BTsLNdoQBQFXphEeu/a9i3Mbl6ToMlzKu7QGw59kJY9kIR8S99IWHXSa8f0aE7fJPl
-	kgKtyLxJV0+vIZtnya1OEAA/KB7gounsN7E/fE6cIfXzliJmiIdMETU0KkAEevh57q+JTErjKt1
-	h+anTvqTWCvungOzqvihoRdFHcUCRJ2iAxtq9H5M3yGXByI4urPNkWQpVnHG07u7fC5gk5BCVqX
-	z30cKaEscnBzZNd0l2neGBlEaBuJZmKVtwzyCqJmH0s1A8JKQVN6BwaGzev9WOf+bofs7dpUaxw
-	XRLPG0G+dmtlOpdwNA0S3TWTIYEg1uNheHMfIvbjXRJr8lR1Ggt9SehjQaJk03ZWV+PwlGMLVaZ
-	kQqPrnr7Y+NgEXZv3Ihzw+xFQCqf5n/h0Zld3RR6ui+CQBQaUx6jdRu7SeEWu3rYls5dpn58t2K
-	vLw76ZFuH0wpIHTzziDRtQepH8XAecJf4HYqDLAtI8gHgoW2HsrKwk//w5wFWA6gXcvimyYBLfW
-	WYb5Bmb3YSmGjO7MesRw2j2otj6Hg1q26QU9IWjY4fjF7cpdqUesQQvIeUdLfqecYJzMYlRWqrd
-	cnQzLbfDHWN2/ceB4sz58yOs=
-X-Received: by 2002:a17:90b:1c91:b0:3b7:e5d3:2f29 with SMTP id 98e67ed59e1d1-3bbbb8e30d5mr6392610a91.58.1798080480534;
-        Wed, 23 Dec 2026 18:48:00 -0800 (PST)
-Received: from [127.0.0.1] ([2a09:bac1:76a0:450::57b:76])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb75416c47sm20908486a91.13.2026.12.23.18.47.53
-        (version=TLS1_2 cipher=ECDHE-ECDSA-CHACHA20-POLY1305 bits=256/256);
-        Wed, 23 Dec 2026 18:48:00 -0800 (PST)
-From: Zhiqi Zhang <zhiqizhangg@gmail.com>
-To: Frank Li <Frank.li@nxp.com>,
-	Xu Yang <xu.yang_2@nxp.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>
-Cc: Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	imx@lists.linux.dev,
-	Zhiqi Zhang <zhiqizhangg@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] perf: imx9_perf: Check ida_alloc() result
-Date: Thu, 24 Dec 2026 10:47:50 +0800
-Message-ID: <20261224024750.33264-1-zhiqizhangg@gmail.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mlXVVjCW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B09D91F000D9;
+	Thu, 24 Dec 2026 04:58:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798088288;
+	bh=dD0yqZkucb45UQWvcv48sSea+KEFRHmMQpIYdhtj04U=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=mlXVVjCW3wWYqFwqN2GsdTIE+EP1eaA6mvhW1akwUs12NkngGDYdiWU6HGjY1uRwL
+	 jaQp376yiuC2S71812U0HcaLiGfFH7+E0wPFEXh+hi/oxx2bA03+sVNV0uM21z4IVp
+	 pcYjeD3ALZX/sJViRoGvsq2wFGkeCcKtWP7/t6tkI0/WH9xoPMMHMKj0V1IZxQ8Fkn
+	 gfgcg9czpeGkDSHxRPJYJxop85qFuKS3L3m4ZBGgCyb+6cixwH96c6Fr2GO9lJ8SZQ
+	 /R7vZW+baSbDe0qH4c2xcQF5IIHM6OCnGDl8VgDxPcXCzlZD1nH7JXntj59HNqFqhS
+	 YfpC5GCtbII3Q==
+Subject:
+ Re: [PATCH net v5 1/3] net: fec: ptp: replace ptp_clk_mutex with tmreg_lock
+From: netdev-bot+sashiko@kernel.org
+To: shunsheng1218@gmail.com
+Cc: wei.fang@nxp.com, frank.li@nxp.com, shenwei.wang@nxp.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, richardcochran@gmail.com,
+ imx@lists.linux.dev, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Thu, 24 Dec 2026 04:58:07 +0000
+Message-ID: <179808828725.179043.13653388280271497029@kernel.org>
+In-Reply-To: <20261222015624.1526804-2-shunsheng1218@gmail.com>
+References: <20261222015624.1526804-2-shunsheng1218@gmail.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -104,48 +64,63 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
 
-ida_alloc() returns a negative errno on failure. ddr_perf_probe()
-stores the result directly in pmu->id and keeps initializing the PMU.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-If the allocation fails, the driver can create a name such as
-"imx9_ddr-12" and try to register a PMU without owning an ID. Check
-the allocation result before assigning pmu->id and return the error
-immediately, matching the pattern used by the i.MX8 DDR PMU driver.
+Low priority / nit picks for your consideration:
 
-Fixes: 55691f99d417 ("drivers/perf: imx_ddr: Add support for NXP i.MX9 SoC DDRC PMU driver")
-Cc: stable@vger.kernel.org
-Reviewed-by: Xu Yang <xu.yang_2@nxp.com>
-Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
----
-AI assistance: I found this bug. Codex changed the code; I reviewed the patch.
+- [Low] net: fec: ptp: dev_err() called under tmreg_lock in
+  fec_ptp_enable()
 
-Changes in v2:
-- Add Cc: stable@vger.kernel.org as requested by Xu Yang.
-- Add Xu Yang's Reviewed-by tag.
-- No code changes.
+--
 
-v1: https://lore.kernel.org/all/20261222082138.2240-1-zhiqizhangg@gmail.com/
+> diff --git a/drivers/net/ethernet/freescale/fec_ptp.c b/drivers/net/ethernet/freescale/fec_ptp.c
+> --- a/drivers/net/ethernet/freescale/fec_ptp.c
+> +++ b/drivers/net/ethernet/freescale/fec_ptp.c
+> @@ -566,13 +561,12 @@ static int fec_ptp_enable(struct ptp_clock_info *ptp,
+>  			start_time.tv_nsec = rq->perout.start.nsec;
+>  			perout_stime = timespec64_to_ns(&start_time);
+>  
+> -			mutex_lock(&fep->ptp_clk_mutex);
+> +			spin_lock_irqsave(&fep->tmreg_lock, flags);
+>  			if (!fep->ptp_clk_on) {
+>  				dev_err(&fep->pdev->dev, "Error: PTP clock is closed!\n");
+> -				mutex_unlock(&fep->ptp_clk_mutex);
+> -				return -EOPNOTSUPP;
+> +				ret = -EOPNOTSUPP;
+> +				goto unlock;
+>  			}
+> -			spin_lock_irqsave(&fep->tmreg_lock, flags);
+>  
+>  			if (fep->pps_enable) {
+>  				dev_err(&fep->pdev->dev, "PPS is running");
 
- drivers/perf/fsl_imx9_ddr_perf.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+[Severity: Low]
+This isn't a correctness bug, but does the !fep->ptp_clk_on error path
+in fec_ptp_enable() need to call dev_err() with fep->tmreg_lock held?
 
-diff --git a/drivers/perf/fsl_imx9_ddr_perf.c b/drivers/perf/fsl_imx9_ddr_perf.c
-index 739c6567cd..2fc4d35009 100644
---- a/drivers/perf/fsl_imx9_ddr_perf.c
-+++ b/drivers/perf/fsl_imx9_ddr_perf.c
-@@ -797,7 +797,11 @@ static int ddr_perf_probe(struct platform_device *pdev)
- 
- 	platform_set_drvdata(pdev, pmu);
- 
--	pmu->id = ida_alloc(&ddr_ida, GFP_KERNEL);
-+	ret = ida_alloc(&ddr_ida, GFP_KERNEL);
-+	if (ret < 0)
-+		return ret;
-+
-+	pmu->id = ret;
- 	name = devm_kasprintf(&pdev->dev, GFP_KERNEL, DDR_PERF_DEV_NAME "%d", pmu->id);
- 	if (!name) {
- 		ret = -ENOMEM;
+Before this change the "PTP clock is closed!" message was printed under
+fep->ptp_clk_mutex only, with local interrupts enabled. Now it is
+printed inside the spin_lock_irqsave(&fep->tmreg_lock, flags) section.
+On a system with a slow synchronous serial console, that can keep
+interrupts off on the local CPU for several milliseconds. Anyone else
+wanting tmreg_lock, such as fec_ptp_gettime(), fec_ptp_settime(),
+fec_time_keep() or fec_enet_clk_enable(), has to wait for it as well.
 
+The message is not ratelimited, and it is emitted each time a perout
+request is made while the PTP clock is off. That needs write access to
+the PTP device or its sysfs period file, so the impact is limited to a
+privileged error path.
+
+Could this branch drop tmreg_lock first, then call dev_err() and return
+-EOPNOTSUPP directly instead of using goto unlock? fec_ptp_enable_pps()
+already does it that way for its "PEROUT is running" case.
+
+The "PPS is running", "PEROUT has been enabled" and start time checks
+further down already printed under tmreg_lock before this patch, so
+those could be left for a separate cleanup.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222015624.1526804-1-shunsheng1218%40gmail.com
