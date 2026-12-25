@@ -1,103 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798183126;
-	b=NT/KPehdVUNwBTnPv+0lGjquGmqkFGfLTW35U0VV0Ove8o9C4nRc2DfdcT6eaQMJ6175
-	 n2DRpLGEM2NvXSgH6HdRjVaQzM1oLdvWSDYhWXan/5jQibUdIC5X7xmp7EvH5EehvlZEL
-	 MQlBxuxIADL/HUd4FlsdL1u/2/vqQhbU8U4z3k6z3ysoal1c697TciTzG7HEK4jRQ5Q0F
-	 HYPiJzXcBsxbeAFdQoqDK76pYxGyFWCsmxp+8zAYW1H7ivn2wkFMPjCbHsObIUFu0TPU4
-	 aRHdPfaq/RQwPQVybWcIKQzRf5uYmC3WRbMpW1TsSDF6ufFzUr/sceScvL6Qif09eZg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798183126;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=DpLrSO1TjytR8T7glPGJh4Tkqa59VIbR9sNfDYQr+XM=;
-	b=UP5V6Xto0691MoRtHPpHD9zn6nioGvMPhvOWonboggVq2oZn4d4zVNUKqtOMUhucUS+c
-	 0peAPqkjOVH5FyXBvBfGzKsn9ZgOKYz/W5cyDAbcKrrQuwgPsIl+p97rdxpBVSoZy1p3b
-	 ItvSF+oH7Xnh7m8J0BRt5r87xb56lf0mfzqxg4KFzlk1yL2NMYi55KbJFrtFsx1oS9O+J
-	 T7IkTsNIEOtdD7Y/Hd0A3wD12JNolrdrBTqovCT4KeFTiLHKwqcKEUO0QvmXTMXVpEgj9
-	 8gnj1tKdnX6dLoR1QSY2jKs3vc2JPmkJFFtef0Bb1jnRdYENiB4jAo14iRetVTC51Hw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ya4aqfK5;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.7
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798186817;
+	b=clXdEjod7UHApMgJbipYXShrdevfaHmB8nR4vkeBKSNjQ7uMwe2OZXCAjU0G4/T/fENk
+	 bJwJEbaKzGa8eyvRDUkFTkQTF4+h9IpPgVrN1pUP9q0y25Bt7bB7D7etlp0IyfZiHYKFc
+	 KIO3f3VYDm+dxsYTtPZEs1YO9bK3scFz1hdFLchzPDM57Ft/17vFiWDkIxtbjwm0Kpp6e
+	 L1LxNHm1udR+3l1wNVA0EmqOUKYSFq3LMj/6Hnt3FIxf7Ugite1X3810fyezUoLNTAYMW
+	 eG6/lgoyU96ZwmLEqVxrOsVaWl3wArWV7cQa+uOJE+EmsrKSv9wE8gXU6r9cu/4ct+Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798186817;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:Date:
+	 Message-Id:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=4/Q1qtAaeNj0MzmIDXdCwdyG225DPabeSam7D44HEfE=;
+	b=o2iyMf+aDgPbBWYHlDgY5LqXm7AWMgC/sbCRhpII6TbulJFMHiE+c0QgARKvLOayE6bR
+	 lItA7wKQ1i8GUp6LcboBRdE70SnC0dtzCQR25cOssZdaetxwtUfT9ArbPQEqSLbOqFJ+R
+	 XcLtNQBXcSc8cbvXYucbG4I9R/LoKWTifqq2wghwnTpWy/bHe/S7RRq7TafRXdhYraWN4
+	 3IGHo8lpZQzpLhAqTpgMwEd64DL5m5x0lbPCtvghD8+aFkOWmTkSdT1u7Xs2Bzxyb5Q+d
+	 f1CulH3vhapuObxiG/5YO8uRPVPcNB+yD1PeCIcj/NNZ4tE+9HjJ3YwvMsrWoBXienw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b="ceRtDaL/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.7
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013007.outbound.protection.outlook.com [52.101.83.7])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79380606A33E
-	for <imx@lists.linux.dev>; Fri, 25 Dec 2026 07:18:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79380606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E11BD606A31F
+	for <imx@lists.linux.dev>; Fri, 25 Dec 2026 08:20:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E11BD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ya4aqfK5
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38adaf3b69aso3558608eec.0
-        for <imx@lists.linux.dev>; Thu, 24 Dec 2026 23:18:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798183124; x=1798787924; darn=lists.linux.dev;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=DpLrSO1TjytR8T7glPGJh4Tkqa59VIbR9sNfDYQr+XM=;
-        b=Ya4aqfK5RHPI7lMD81aAfmBnRNFwH1i8g78K3F5i8lCi9kaCfP6Xzj5PLsUhkhixdW
-         8QLw6s/mQcIiysaphOY1A5gl2Zr/zfyrptSBz7obj/wJZrNdBwWt2Y8wTqWmkwQ4PQGO
-         nryxijOIQnjnVAd5/kJFPW7BzQmIIqUIalpORXkrp5i08zSoADIIpP+ligW0nTynvrOU
-         0RNN6OT9JE2Po4XTu1wUIWRoBR9it8ffOIhpUCLVko9bExaFGyt4VaK0nhkPLQrys9nD
-         v6hQsJ8zzUj3W79M6JiIJrzj75WRs6V9fT3AS0OeKVhbKJRHArcn7HLCCearyRboNK/7
-         yaXQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798183124; x=1798787924;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DpLrSO1TjytR8T7glPGJh4Tkqa59VIbR9sNfDYQr+XM=;
-        b=JAjfJNxNCmwTG4pW6YHGaz/B7b4w6yQIExbFpiXZRafJEUgU3l5oyymVNqA4a/Y+R9
-         VJpCcFNucgDcTH9CE4JkI3nQhWE7j+ryvbNwTrrUqinBIoLrPsD5p9X73h7N2/gxJr1y
-         iocCkfC51IHy8jwPi/LBbAZST5Kwd1W6sguUFYdQwPckqE24bU8L2n81DY04wAX3DlZq
-         ZOynWg8O3lP9M6KLh5gBQn0S9M7SAUzub1jafex7kYQfPXixdhgu5N9xqyMTGxYKiA9F
-         sIxIsI8ClQlVtdHTVPPuvf/piNuYEwJyZRug7Z9yO6LzfarJlXgP2prb3KjWzhJuS96p
-         8qXw==
-X-Forwarded-Encrypted: i=1; AL+hErEhov7bkD0FsvuHxJEFP8DFKyMxfvwrwnuo5vhshJHrNc/g7AfDswDdQV+FOTBJUxvIN68=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFzmjfWi6eAY0GR9u2RGRaXI+c2i+QXPkyDvmJ3IAhpjPipPaU+
-	IamyCh+zjyE30BBCVHRJPZOrbQ3kMkdqnphbo5IdSXWFkmvSX1YOUaFg
-X-Gm-Gg: AZFdTZe74kSn6TXtNJE35rzcCdzraVX56+YxJMGmd7WOvLOs94susMmKDSFjmP2N7ZJ
-	b0fbzGW5alcmZRtHIunpAa8eKKUa3QH4rASEqQO+uwOBMROKLHHUwV3gQokpjK0/TpXdsFGBxIL
-	k0F2jo5ANtNj0FHPEp8pSU47e5y5CQfgSlB6njdTTOQ0bAbpyXcY+QZwRrpG1VEmA1goZFSybkX
-	y8zfA7rydlBQpkBsoPQwGCi8YPn+ESRR4+T5nq014rE0Qnt7V9j/TlFAsS93aAz2dWtFyrQFCAy
-	Yy3NPYbmgi7a7uDABoztduULi1dTqkST+HtcnSL4H9SGGyLXxrO67gq0v2XOIR8oCw6r1MPWesn
-	3SniKlGhpSWNVLZ2k8E+ekAu1VHe/awLHXL/D8syrtByOtWQH/rwAi6UeYBVzCcihUbanfsNW6l
-	YYHbBfRiyok/Z+sGjXVrBr52NdIFXuq0NJ3ZagJCh1WlxyUNEudAOvhlhG1GyWZdYdctK/kTKb3
-	0pwFJlxvwgXSdPBPc6FOq2iEs96+hg4eUkPViqPyKhSC4peeYmqqy4k/Ui2w6CwKR6G/ZZxDg8B
-	G7W83jEpWBWzwO4zgyXsIPG333diK1ojSYF1Yb1STbc6kgX7w0u8g7H6L8tTVO73d0287fH1njV
-	W2vCHUR41qwE7hAj6kJvaxW48D5IKL3phsPNvbzp7M/myexJgeMrP1Vje7Ab6ZfqK+Q==
-X-Received: by 2002:a05:693c:8848:b0:38d:1d8d:7c81 with SMTP id 5a478bee46e88-38d1d8d9352mr4423581eec.0.1798183124291;
-        Thu, 24 Dec 2026 23:18:44 -0800 (PST)
-Received: from [127.0.1.1] ([74.176.208.23])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d217346eesm12438174eec.2.2026.12.24.23.18.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 23:18:43 -0800 (PST)
-From: Yaohan Li <shunsheng1218@gmail.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: Wei Fang <wei.fang@nxp.com>, Frank Li <frank.li@nxp.com>,
- Shenwei Wang <shenwei.wang@nxp.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Richard Cochran <richardcochran@gmail.com>, imx@lists.linux.dev,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v5 2/3] net: fec: ptp: guard PTP register accesses
- when PTP clock is disabled
-Date: Fri, 25 Dec 2026 15:18:30 +0800
-Message-ID: <179818311077.1313681.9363268275570778317@gmail.com>
-In-Reply-To: <179808828851.179043.4255329153767639188@kernel.org>
-References: <20261222015624.1526804-1-shunsheng1218@gmail.com>
- <20261222015624.1526804-3-shunsheng1218@gmail.com>
- <179808828851.179043.4255329153767639188@kernel.org>
-Content-Type: text/plain; charset="us-ascii"
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ceRtDaL/
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=W1Hc9rDe20zTHaey88ZMBwwUr44jEp2YL4JqDAhEKTw5CBGMyI2hZTAhUAGCMXQwRBqYO5B5JtxfOPk8vgLIVVB8/hri+mgDpSCA3PVbw74oiAPDqmSs6cnR31di7dV7GAq84pb02/z7vVs1hD58KmYXRGL/slW8r6t3I+jRiOH/25iXuKZvbSqOysMgXWJYKfT6hoEx48LFfXbJPOniStQAeQqPc9Dw6R8Hp3cxFwevP08EP6Xela+vsYVqqMIjZmOwtZznXnY6AQEn1C9UtnUlqUsE8rGdyECO/6sOrQW9VVAszsLgl1GDJjYhzBxql5VFFZQoaBWUmy+PSA5ibg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4/Q1qtAaeNj0MzmIDXdCwdyG225DPabeSam7D44HEfE=;
+ b=VYjxuJdiYo7J2HWZo8i0iwa81xOH4CWwADze9XmPyFRwt1aL8xYsdjW0DEj4kK0u2S3AUkFUoYoZWh/7ijnjhnracOjpzyLlkRPd8VUT/CcP6DptZqTrYjvjzks5MOIQ6otvuGDH67P/+Qo7/OXLqpyOtJQzDRkvaPKeIH7yk5/fbnk1KsQJeMSDbaxGmiGkgi8AagsKXkcPoikyF2vBEVLJvbQI3bllvpEhJWmHHSyRr9ZP0mkqmp27I33xp+yy1XcBwYlkcZXHiA2jKiZ5PWI01tyGYPIho+Vya+dCfIDpvXjXZ1g12ivq2dg5ctyJTMsvx9MpdBEh7woupn6kIg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4/Q1qtAaeNj0MzmIDXdCwdyG225DPabeSam7D44HEfE=;
+ b=ceRtDaL/JCoYh7W78ftPkN83HsRz4kHZR5xHRkDIaSdZD9SxQz4AShTUXZOs6RQmAWgRIAu95p1ZUISBEPChtuir6q6rbev8fRoudJ0JjxK/Idz2FSxVuboMSkO52WNDJlP8uUVGH1eeuvsLSzNkj9GTb8V2mnJaoQsCXl5S//ESIvP8QIV3fCSQI/8SRD2trO+SXvgvWgVsiKcHuKWtSY3Hoiv3t0TlKn2AJOfKL/XiHnT41dQzV95WWNcyzSO5CY7MxnyyhI0E15kNF7BwObXr1YliMja4wCn6hPA8Je/K0wzj6RZ95cE4TfsCrw0IlmCNpyt/BJLnbAMqvaj/qA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from GVXPR04MB10021.eurprd04.prod.outlook.com
+ (2603:10a6:150:112::20) by AM0PR04MB6804.eurprd04.prod.outlook.com with HTTP
+ via P2P; Fri, 25 Dec 2026 08:20:13 +0000
+Received: from GVXPR04MB10021.eurprd04.prod.outlook.com
+ ([fe80::d247:853:3e16:1994]) by GVXPR04MB10021.eurprd04.prod.outlook.com
+ ([fe80::d247:853:3e16:1994%3]) with mapi id 15.21.0731.011; Fri, 25 Dec 2026
+ 08:20:13 +0000
+From: Chancel Liu <chancel.liu@oss.nxp.com>
+Subject: [PATCH 0/8] ASoC: Separate jack GPIO acquisition from card binding
+Date: Fri, 25 Dec 2026 17:19:55 +0900
+Message-Id: <20261225-for-next-v1-0-2fb051092f4e@nxp.com>
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIACsnLmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIyNT3bT8It281IoSXYNk07Qky6QUY4MUIyWg8oKi1LTMCrBR0bG1tQB
+ zeoAcWgAAAA==
+X-Change-ID: 20261225-for-next-0c5fb9bd30d2
+To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, 
+ Shengjiu Wang <shengjiu.wang@gmail.com>, Xiubo Li <Xiubo.Lee@gmail.com>, 
+ Fabio Estevam <festevam@gmail.com>, Nicolin Chen <nicoleotsuka@gmail.com>, 
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>
+Cc: linux-sound@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+ imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+ Chancel Liu <chancel.liu@nxp.com>
+X-Mailer: b4 0.14.3
+X-ClientProxiedBy: SE2P216CA0104.KORP216.PROD.OUTLOOK.COM
+ (2603:1096:101:2c4::8) To GVXPR04MB10021.eurprd04.prod.outlook.com
+ (2603:10a6:150:112::20)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -107,155 +104,125 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+X-MS-TrafficTypeDiagnostic: GVXPR04MB10021:EE_|AM0PR04MB6804:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: dad7e500-c299-4659-8f00-6dce4c198985
+request-id: 22ce6551-e408-4150-e780-08df625fe5c5
+X-MS-Office365-Filtering-Correlation-Id: 22ce6551-e408-4150-e780-08df625fe5c5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|261223233116899003|376014|7416014|19092799006|23010399003|366016|1800799024|56012099006|11063799006|6133799003|921020|18002099003|261026140227099003|261028144727099003|261021123027099003|261021121427099003|261022075727099003|261022105027099003|261102123227099003|261009223027099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	VhINOWyJSXOGXZD6ON+f1WhH1HR5ldMHqPuwmt+kTVXxVDekCj5Xtc+PEiO0GtE/QJBYBC1bU3lnfpkgMFkREcdg05pRSv81RwhB2ImRaQvBFFvebUYwcI3ezEJXXjLDPGrZNHK3BuYQLKQYhpx44ZSg82c/+y8uQtE37V0B0eUXzbQdAqcHjC4rFFydU3zUGGnmUHD7nKFCPOjivgIdV1XKZMICP8pTJX6qPrqMdM9RezpVTBU5cYK7ZUXqOY0SlbmLy5Vcw48YzPGIWf3pCpkVQtt6FxntFR+LQW+4YxuxpaTYMnhevi0t2BmOP4PA7pq1p657sxGRhYyKPX+Jgq4Br6rGQV0cbEyO1NJZDj/bv0inFTgIRix38xqGDYq/yztN8YZS5fh+XPpQ2wVwCCi9j/2dsVa4LBq4KYqkj9mUIc7v+90/qkeciXLrI5Y/1AihMaQ+XaOK0B2cTjy2hs5MXiHoTITVKYxIQwIkoSXgSFkCJr1P2CIf8/U5CaoWQkN0k9jfduCpfWwiCJiFMUcdp0oUy4T2bglN9JzsEYBUwQi/gwItLV8p4huzRAP4SpsFWrK+Cdsr6NGLeaIS30+cBiYas+o9E20a4AifXYnTBb+hIOX30Lcz9MbR07VmTK+rUIAsOo0UQ9gvlkfyZ8w5D5ozeXu9B6Q5i97hNbHEYrOu4BQAchKGyioB9i5aVOE9Qk4caT8BoF2sXMa0Dg==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(376014)(7416014)(19092799006)(23010399003)(366016)(1800799024)(56012099006)(11063799006)(6133799003)(921020)(18002099003)(261026140227099003)(261028144727099003)(261021123027099003)(261021121427099003)(261022075727099003)(261022105027099003)(261102123227099003)(261009223027099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?MTlpZnViRTlMZCthMVk5RmpqbEYyaUh2bzV2NVhtbUMwSHE2RUpUQkErQm9u?=
+ =?utf-8?B?SWJJdnNzVk5uMHgxeW5tNGR3Z3hyWVV1ck9EV0YwVkUwMGVuNmQydjd2OHBy?=
+ =?utf-8?B?eEt6NE1FcFBYM1dMN1pFYnpHczN3UFlyalp4ZDhZZnIvb0dLY0swVUw5Zk1Q?=
+ =?utf-8?B?THZINEVNZSttZFNIek10WXFLOHIxL3JnU04zK0NoSGJvK1owT3liYVNXTWhy?=
+ =?utf-8?B?S1lDbkgwUEtKTDU3UHpMRm9tM2pLMjNzcXJ0ZzJxM0ZMalZTcldleWNKNDJM?=
+ =?utf-8?B?bjUwbCszRkdpZndING8xbjlxYzF5cnBTeFRrNTBRUWFHN28xanJ6VTAvdjFL?=
+ =?utf-8?B?ZHNySU52WG1jczhlckJGTHhldVIrbElFY2k0WTZ2OWk0R21UWVpKSDZrOEs0?=
+ =?utf-8?B?KzlVejd5cHorK2F5QldZcDBOYllBZDF5ZlIzRU5uZ1lQd2JXWmxlcVoyaGZD?=
+ =?utf-8?B?N21qb0xURXhONUdEck5tMDZFTEZ3RzdYTldWM1FtalRBVVhYUlJQVlpEV3VM?=
+ =?utf-8?B?MjVSTFo1ZytiWEZPT1ZxTVpVaWhvUzEzcUZlQTNhT3J2cXZ0ZWp6VmRZTWJ3?=
+ =?utf-8?B?NkdsR3hnWE9neFhSaitmSHlOS25KMUVlcXNhTk44cmFybXZ2NTJVUlpRZWtC?=
+ =?utf-8?B?bTVKT0VVMjlhMXpiVkdnT3kvRXlCNDI4UHlJbnRkMUtrY01XR1d1ZlhHWURj?=
+ =?utf-8?B?cG1TZjk3TTJGTDI5ZUdUaVgrWWRWTVVGZjUrL0NYZFN0YlN5NFBWeXdlTHRW?=
+ =?utf-8?B?NXNLNkhiclUvdEF1SWE0K2xlMG1sSUEvbzdVTmZsU0wrN0htd3VvTEVCV0ZQ?=
+ =?utf-8?B?ZTFodU5OYndBL2dTc0pOenJZVGEwYURPOThCN2I1US9PdDlWdG12SHplT0c3?=
+ =?utf-8?B?QjY0QnMvWmJKRkM4Q0VEMHhnRFFTN0piRUdvNFZXM2NtMFpoWWkzL0l1RHZ4?=
+ =?utf-8?B?ckJZZVdNSlNNY0FwZzV2M3ZYaG1RUmNlN3hQR3plc09vTUZGSHNjcTV0clIr?=
+ =?utf-8?B?alBYSlFnN1dPZW5WaTAzNllyTkpoRktIckVEaWV3bzIvMW5uLzZYcEZaN2M0?=
+ =?utf-8?B?ZlBKclBGUXhuY0ZCUkw1U1A0Q0JaUE8zKzFocHJnME9mTVB0ZWd0SjdxeTBT?=
+ =?utf-8?B?K2lMOVVHL0tNc1RzbmtYV2J6U3l2bWtMRk53Y0owc3F3SGl4YUUreXZUdG5s?=
+ =?utf-8?B?NXJkNGZqeDJVUWFvV2IzdzE1anovNUkzVldacmNEYVNidUdQMFFaVE5YQmJK?=
+ =?utf-8?B?cGpsWmxHcGJjbkErSTFkdnZ3WmlhU0phZHozaXMrVzdDQzU2NTc5VnRDSFZS?=
+ =?utf-8?B?Y2IrL3RTOVc0dlJBRE5pN2V5d1dxTGJjdi9nMmtxa3MvWUhjdzVSbVUwSFdI?=
+ =?utf-8?B?OWdwenNkdEtCTnYxUXk0TTRLcnJuNFZtS0tTRUpDekFwOGgySVQ3aHVlTG4v?=
+ =?utf-8?B?S3RsdCtIbGNtTG43Q1kxNjhWR1RBaFg5UERvdWk3ZmhmYlRZTmxhT2tRWEZi?=
+ =?utf-8?B?QWp5OE9uRGNEWFZvSXlQYTJMamJKOURZZVdZSUNjbDZieDdXdTl5aVpWUWlV?=
+ =?utf-8?B?TW1rRVhudFFCMXVtY0NYZGhBL0g0c1J6QkE0TWJUSHdVamtjUEhPT1NaZXIv?=
+ =?utf-8?B?RlVpeGRkTERxRVNhVVlUMW5LZmloVzRGUXk0OW43eEM0NnVpbldMdThUQ0k0?=
+ =?utf-8?B?ZXY2czNzOUZpR3orcTFvNzd6UVIyQnhyS0ZGcFpNYUZGR0VjSW5OYmJIM2FY?=
+ =?utf-8?B?ajkzS3pyQkVLM3hGLzNJUDhpbUJlYnNINmVIeXljN0M3QzRJdnNsa1lkaEtG?=
+ =?utf-8?B?ZmdPbzkvK21xcm9KaFlPZ1lpenYxdUNBcmFvVFFNQVFLcC9xMW51d1QrdU5p?=
+ =?utf-8?B?dFA3WDFObkg4UmRvRDdCRjVMcFljeVdvblNnNlVpRG9LRWEwUTZSQ0ZqUWlL?=
+ =?utf-8?B?cmJRa3BvTUVtLzRBS3NCWHVzOG9UajBSSDNyaFFRdnFwUW9xNDlIejBBOGVj?=
+ =?utf-8?B?aElLU1BtbWVCQjBCbDVNZkdCUW1QSFI4SEhyYzdNQmsxSjFhelE5QzhlQVpn?=
+ =?utf-8?B?YU9teTFmZ3JzaWt4NVRuSXVJVFVVVUFKL1V5eC94YWJ6dGtxMVlGUGhxWVM3?=
+ =?utf-8?B?cjYwUTBqeENzTGhmM09jQ0VNL0N5b0Q0Q3dvZnN6ZjNROVovaU1MdDRTVTZO?=
+ =?utf-8?B?UFhvSkplK3RhTzRMYnVhUEVwOWVPRDVjQjVtVUN2QWphQldHWXpmVkhrVzh6?=
+ =?utf-8?B?RERJdnFCc2hRaDV5eDdsTGU4V0RCNllpNHRLVnoxOXpmWVpGeUU0ZjF3Tm1F?=
+ =?utf-8?B?ZEdBVERLR2xicmhFdHpQL3RRMUtuQStnektqb3U3TGtVRlppZXl2OGxoUnBQ?=
+ =?utf-8?Q?9OGg6qaHPIePt98jpP1Jar3rhVmA3uwRhNs9B?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 22ce6551-e408-4150-e780-08df625fe5c5
+X-MS-Exchange-CrossTenant-AuthSource: GVXPR04MB10021.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 25 Dec 2026 08:20:12.9010
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: UdRwAHaDmAE4dGTx6Z6qY3SA87WoJJMDhmg/+THRUfXfN60HiVp4YL0qXT0Bk902zC3vkGptWD6IViM1rSXNWRGwiPwnXqsR4f34zhXXAgPqAeatelURXY/ZMCJR2oaB
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0PR04MB6804
 
-Hi,
+Looking up a jack GPIO during ASoC card binding can defer the card
+internally while the machine device remains bound. When the GPIO
+provider becomes available, the driver core can retry deferred device
+probes, but that does not trigger a retry of the ASoC card.
 
-Thanks for the review.  Inline responses below, plus three hardware
-confirmation questions for Wei before sending v6.
+Acquire jack GPIOs before registering the card so provider deferral
+reaches the driver core. Keep ALSA jack creation and detection in the
+card bind callbacks, before ALSA card registration.
 
-On Thu, Dec 24, 2026 at 04:58:08AM +0000, netdev-bot+sashiko@kernel.org wrote:
-> > +static void fec_ptp_disarm_tcsr(struct fec_enet_private *fep, uint channel)
-> > +{
-> > +	u32 val;
-> > +
-> > +	/* TMODE updates are synchronized to the 1588 clock domain. */
-> > +	do {
-> > +		writel(FEC_T_TF_MASK, fep->hwp + FEC_TCSR(channel));
-> > +		val = readl(fep->hwp + FEC_TCSR(channel));
-> > +	} while (val & FEC_T_TMODE_MASK);
-> > +}
->
-> [Severity: Medium]
->
-> Can this loop spin forever with interrupts disabled?
-> [...]
-> The WoL branch of fec_suspend() looks like the most exposed case:
->
-> fec_suspend()
->     fec_stop()
->         fec_ptp_restore_state()       /* can re-arm PPS, TMODE != 0 */
->     fec_enet_stop_mode(fep, true)     /* asserts IPG_STOP */
->     fec_enet_clk_enable(ndev, false)
->         fec_ptp_clock_off()
->             fec_ptp_disarm_tcsr()     /* TCSR write + TMODE poll */
->
-> Before this patch, nothing on this path touched ENET registers after
-> stop mode was entered. If the 1588 synchronizer does not advance in
-> that state, would the CPU hang here with local IRQs off and rtnl held?
-> [...]
-> The remove path has a similar window. fec_drv_remove() calls
-> fec_ptp_stop() before unregister_netdev() and without rtnl. A
-> concurrent fec_restart() from adjust_link could then rewrite
-> ECNTRL/EN1588 outside tmreg_lock while this poll is running.
->
-> Would a bounded poll, such as readl_poll_timeout_atomic() with a short
-> timeout and a dev_warn() on expiry, be safer here? Alternatively, could
-> the WoL suspend path disarm TCSR before fec_enet_stop_mode(fep, true)?
+The card and the machine device also have different lifetimes. Keep
+the GPIO descriptors until the machine device unbinds, but stop the
+IRQ, PM notifier and delayed work before DAPM teardown, including
+on partial bind failure. This lets the same descriptors be reused
+when the card binds again, without touching the legacy jack GPIO
+devres records.
 
-I do not want to add a speculative timeout-and-dev_warn() path: during
-v3/v4 review Wei noted that TMODE synchronization normally settles in a
-few 1588 cycles and advised against adding dead timeout code, and
-continuing to gate clk_ptp with TCSR still armed would not be safe
-without defined error handling.
+Patch 1 adds an early card removal callback. Patch 2 balances GPIO IRQ
+wake references in the existing jack code, and patch 3 factors out the
+attach and detach helpers. Patches 4 and 5 convert the generic cards and
+fsl-asoc-card. Patch 6 fixes RPMsg reserved DMA memory lifetime before
+patch 7 converts the RPMsg jack. Patch 8 removes the unused simple-card
+jack initialization API.
 
-On the fec_drv_remove() vs adjust_link path, the source-level audit
-does not identify a direct software lock-order deadlock (fec_restart()
-and fec_stop() restore FEC_ECR_EN1588 without acquiring tmreg_lock in
-between and do not gate clk_ptp/clk_ipg/clk_ahb).  However,
-fec_restart() and fec_stop() re-enable FEC_ATIME_CTRL
-(FEC_T_CTRL_ENABLE) in fec_ptp_start_cyclecounter(), which acquires
-tmreg_lock, so completion of the TMODE synchronization also depends on
-hardware behavior during controller reconfiguration, which still needs
-confirmation.
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+---
+Chancel Liu (8):
+      ASoC: core: Add an early card removal callback
+      ASoC: jack: Balance IRQ wake references on GPIO teardown
+      ASoC: jack: Support detection on borrowed GPIO descriptors
+      ASoC: generic: Separate jack GPIO acquisition from card binding
+      ASoC: fsl-asoc-card: Defer machine probe for jack GPIO providers
+      ASoC: imx-rpmsg: Manage reserved DMA memory with devres
+      ASoC: imx-rpmsg: Acquire the headphone GPIO before card registration
+      ASoC: generic: Remove the unused jack initialization helper
 
-Because my simulated QEMU harness cannot verify physical i.MX
-cross-clock-domain behavior across these call sites, Wei, could you
-please confirm three hardware details before I send v6?
+ include/sound/simple_card_utils.h     |  15 ++--
+ include/sound/soc-jack.h              |  13 ++++
+ include/sound/soc.h                   |   2 +
+ sound/soc/fsl/fsl-asoc-card.c         | 106 +++++++++++++--------------
+ sound/soc/fsl/imx-rpmsg.c             |  37 ++++++----
+ sound/soc/generic/audio-graph-card.c  |  10 ++-
+ sound/soc/generic/audio-graph-card2.c |  10 ++-
+ sound/soc/generic/simple-card-utils.c | 110 +++++++++++++++-------------
+ sound/soc/generic/simple-card.c       |  24 +++----
+ sound/soc/soc-card.c                  |   7 ++
+ sound/soc/soc-jack.c                  | 132 ++++++++++++++++++++++++----------
+ 11 files changed, 286 insertions(+), 180 deletions(-)
+---
+base-commit: eaaf7f79bea5c7341e435014631eea2bdba91ee1
+change-id: 20261225-for-next-0c5fb9bd30d2
 
-1. In fec_suspend() with WoL enabled, fec_stop() sets FEC_ECR_SLEEP and
-   fec_enet_stop_mode(fep, true) asserts IPG_STOP before
-   fec_enet_clk_enable(ndev, false) runs.  While clk_ptp, clk_ipg, and
-   clk_ahb are still enabled at that point, does the 1588 clock-domain
-   synchronizer still complete a TMODE=0 write and read back 0?  Or
-   should the WoL suspend path disarm FEC_TCSR before
-   fec_enet_stop_mode(fep, true)?
-2. On the fec_ptp_init() ptp_clock_register() error path (and
-   fec_probe() failed_init before fec_restart() sets FEC_ECR_EN1588),
-   does FEC_TCSR TMODE synchronization require FEC_ECR_EN1588 in
-   FEC_ECNTRL, or only clk_ptp (and FEC_ATIME_CTRL enable)?
-3. During a concurrent controller reset/reconfiguration
-   (fec_ctrl_reset() -> fec_restart()/fec_stop() racing with
-   fec_ptp_stop() in fec_drv_remove()), does FEC_TCSR TMODE
-   synchronization depend on FEC_ATIME_CTRL (FEC_T_CTRL_ENABLE) being
-   re-initialized by fec_ptp_start_cyclecounter() (which takes
-   tmreg_lock), or does TMODE still clear to 0 while clk_ptp is on?
+Best regards,
+-- 
+Chancel Liu <chancel.liu@nxp.com>
 
-If all three hardware preconditions hold, I will keep the TMODE-only
-helper and document the confirmed preconditions; otherwise I will
-adjust the call-site ordering or serialization per your guidance before
-sending v6.
-
-> >  void fec_ptp_stop(struct platform_device *pdev)
-> >  {
-> >  	struct net_device *ndev = platform_get_drvdata(pdev);
-> >  	struct fec_enet_private *fep = netdev_priv(ndev);
-> >
-> >  	cancel_delayed_work_sync(&fep->time_keep);
-> > +	fec_ptp_stop_outputs(fep);
-> >  	if (fep->ptp_clock)
-> >  		ptp_clock_unregister(fep->ptp_clock);
-> >  }
->
-> [Severity: High]
->
-> This is a pre-existing issue and was not introduced by this patch. The
-> PTP teardown still seems to have use-after-free windows that the new
-> lock-serialized stop path does not close.
-
-This series addresses PTP channel state and clock-off register access.
-The broader PHC, IRQ and netdev lifetime synchronization remains a
-separate issue, as agreed in the previous review [1].
-
-[1] https://lore.kernel.org/all/AS4PR04MB9338186FE9722C04EA90955088592@AS4PR04MB9338.eurprd04.prod.outlook.com/
-
-> > +	spin_lock(&fep->tmreg_lock);
-> > +	if (!fep->ptp_clk_on)
-> > +		goto unlock;
-> >
-> >  	val = readl(fep->hwp + FEC_TCSR(channel));
->
-> [Severity: Medium]
-> Should this check also test fep->ptp_present?
-> [...]
-> Because fec_pps_interrupt() only looks at ptp_clk_on, which is still
-> true for most of the fec_probe() unwind [...] a PPS interrupt arriving
-> between disabling clk_ipg and fec_enet_clk_enable(ndev, false) reads
-> FEC_TCSR with clk_ipg and clk_ahb already off.
-
-Good catch -- this is legitimate.  In v6 I will check
-`if (!fep->ptp_clk_on || !fep->ptp_present) goto unlock;` in
-fec_pps_interrupt(), and initialize `fep->ptp_present = true` before
-devm_request_irq() (resetting it to false if devm_request_irq() fails)
-so there is no race between IRQ registration and ptp_present setup
-without adding a spinlock in fec_ptp_init().
-
-I will also include the two Low fixes in v6:
-- Patch 2/3: check fep->ptp_clk_on under fep->tmreg_lock on the
-  ppb == 0 early-return path in fec_ptp_adjfine() so
-  ptp_clock_adjtime() does not overwrite ptp->dialed_frequency while
-  the PTP clock is off (flagged on Dec 23 [2]).
-- Patch 1/3: drop fep->tmreg_lock before calling dev_err() on the
-  !fep->ptp_clk_on path in fec_ptp_enable() (flagged on Dec 24 [3]).
-
-Because patches 1/3 and 2/3 change C code, I will drop Wei's
-Reviewed-by from those two patches in v6 and retain it on unchanged
-patch 3/3.  I will hold v6 until Wei confirms the three hardware
-questions above.
-
-[2] https://lore.kernel.org/all/sashiko-outbox-285246@kernel.org/
-[3] https://lore.kernel.org/all/179808828725.179043.13653388280271497029@kernel.org/
-
-Thanks,
-Yaohan
-
-pw-bot: cr
