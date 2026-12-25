@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798187546;
-	b=CmiUduzxuN0hj5bOfujLMJoluEOU26WAPy3BzgG1WSll1pNxsqEUqEidDfb9m6IqJ5S8
-	 tOYBkuBtTyouY/DUnc7satxXsffLi5x27yfNaJMmJZKgmyPh6NXLNqt6pEbpoam46fCXT
-	 sP15BCCAERfhL7lK1ZVZtC+H0m+CJlzg9tlE2tQ5RvodmJmKTQ4ZZOfdZrfwQ3xdB/Hda
-	 Znl2YEjHT2Yd8zHLP5ZHksbPO9WmsgQy32C3bv2ch+B4WeaO5f8R11BjZZ1dzU1G5EgBo
-	 3TH2RxRdV7xxjqhOQI4gU7uEM5A9HNqN35fKajdBupuWPT1n+p+agVME+QDiNb5/ARA==
+	t=1798187576;
+	b=N2Njka/ZZceCtAwxGOu70vGzsjs3TB9IfyEuaxE84NxC4+kd6hNjfwrUnuN74GORM49f
+	 Oo+6BspnYJjxfrkrqAwNnCqqUhV2XFvBfutC95sKowD68lBNkavkyVSMLTU38ItqPng0w
+	 5cjoqmkFsagNwHUMjrsg2YKLSuNKqMTXfeSmd9ScYwEC6aPfP6w82HJMyn2v8vBVxd8XW
+	 HO8tE4+o3UZNiyUSNruyUzuLBWTHs7t0zVVwW46h6JQAUnUNglszmhhbAYbfWTx+UV6wu
+	 Eh2w/INbnKBatnml6uUS/iJJxpGfKJ5wWJUmzqZ/IvjbpAwnJuLWiu7qbDN4JpWOrCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798187546;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798187576;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ThAP6W63JNwhG5n/a9TTBy4to1Dm2D+zhOnFSr6fz6I=;
-	b=lPPACjpUcBSOJdjS6S7p61TJ5HgO8vorkvJMWzKY7mDBBtnuJg7ahQFYF3PLOt3lQwwD
-	 jfFGG4og7Yge/DXSLc9wfLAX3BzoHZkscvs7KlQ9XdWqrlw3uO8QQcKz0GJVVmLTI5J6H
-	 e4R0fve3QTN2d62rOGRNypHF6cdhbdoE4e28gey8UMhclzcFZyux4Sb9FKtMt6kDZEqGr
-	 CizdTKvdKGaA/U67WLQzSZYpdKIzJUJdi44tcLfxvB1UKJzwYoUYhju9Ou4xhhBnyll6w
-	 +ZMG1yS+pA1BhoqBo8o3bGVQfJztDUBvqUfQMNp8LO2RqQSXkdjtid1uc4B1U49hBiw==
+	bh=QOkhVVXvwvH5/gMze0+slC78EuW9DI6061ai2xAGCcw=;
+	b=wyqoxpxlDcGFh6Qqcxaw1Kbint7tuJoITGkuJhT/CtehY7K1/d3D4a7gGitD8arVeyg/
+	 r4uLV6oNVjER0KOHoItYlpkP7/CmgAMOEpFW1i3/kf99lCeV7EqIQ/9X4U47u7EpZu5MQ
+	 P3ZlYaJ9pVnVcfPqqxoNXu/nrDHQb3eKPYvlKjXce1XSEPyoSL8eMmBIwblB9kYQRCC/+
+	 qz9VM340ODLnzRXThhJ+6P5xwVyuZcuEN3XVPHNt+HTIjMG19dplLg27hMzg+xswD3fqF
+	 GO0D6lWxi8GELI1FwkWDyP5vPHd6OTu85s2v9+Z/ouAHUeESXYsHVqzerZQ5RtH9+rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GVEVFPd0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tq7K9tNx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F62D606A31A;
-	Fri, 25 Dec 2026 08:32:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4FC2606A31A;
+	Fri, 25 Dec 2026 08:32:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GVEVFPd0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B53761F000D9;
-	Fri, 25 Dec 2026 08:32:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tq7K9tNx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AF3A1F000D9;
+	Fri, 25 Dec 2026 08:32:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798187545;
-	bh=ThAP6W63JNwhG5n/a9TTBy4to1Dm2D+zhOnFSr6fz6I=;
+	s=k20260515; t=1798187576;
+	bh=QOkhVVXvwvH5/gMze0+slC78EuW9DI6061ai2xAGCcw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GVEVFPd0CEwLkVOoWCcfess7FXgfNPtSHVGfRLvJCCXE7c7uZz449h40AdyKiXISP
-	 9j2o4+m/j7QS0JMjaWzycHfLUtMK9sicvhmCQLDcQBBvGuEwJFZEWL9T+GFCsPVCzJ
-	 xS/e9YovgZfo093JgGwJvFMvtabg5CjyIDfFWN4eHxl3li0q+8JImUghXFfOYtTRNd
-	 twTuE5p+rM7t5xN5irlbjBP4A+Ca4NfLegzaXVg/ozBWU0fo+E5sVtBSB6463Ia8YU
-	 +oLyWKHD63RcH1g3I6XrPEe77C+6DmWhQpF8toLbSUH1IeXhs1jVilylT8d2ZmQoSG
-	 yPmeeOfkWYVzw==
-Message-ID: <sashiko-outbox-288070@kernel.org>
+	b=Tq7K9tNx/U/4GRe4UYC3398aaPGqGbepnJckV2d24KwbQ7WRcxjEADyEr4/DkOQvt
+	 HSWF3qkZJLYa9Ioh4/YmKXPfbRWlrKe5JwUm4GQjd40OmzpdGbuGKaEy3ocnu1OQQ5
+	 O2jpXRxzwC9dCTOHBeqwDwtPp2Uezg/NnvBOkB9vjK9ASWpTFPBshQodn6b9oK3+7J
+	 54aZx4hnnbedyCBHoFjFNkPZmUfp+yjmaCMDDQ6XEJmF/lshH7pgIoeeEfXcrzMFKD
+	 lE3CoTCpOnxumAIgnqXmM/VkbEQYdRkKiSm1B7XLdq17i7e47Ls3fVGVDbfp0+SOam
+	 DBC5ZBMm6u3lw==
+Message-ID: <sashiko-outbox-288071@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/8] ASoC: jack: Support detection on borrowed GPIO
- descriptors
+Subject: Re: [PATCH 1/8] ASoC: core: Add an early card removal callback
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Chancel Liu" <chancel.liu@oss.nxp.com>
 Cc: linux-sound@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261225-for-next-v1-3-2fb051092f4e@nxp.com>
+In-Reply-To: <20261225-for-next-v1-1-2fb051092f4e@nxp.com>
 References: <20261225-for-next-v1-0-2fb051092f4e@nxp.com>
- <20261225-for-next-v1-3-2fb051092f4e@nxp.com>
+ <20261225-for-next-v1-1-2fb051092f4e@nxp.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
@@ -61,66 +60,116 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 08:32:25 +0000
+Date: Fri, 25 Dec 2026 08:32:56 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ASoC: jack: snd_soc_jack_attach_gpio() requires setting private
-  desc field
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] ASoC: remove_pre() runs after snd_card_disconnect_sync()
+- [Low] ASoC: remove_pre() runs unguarded on deferred bind with
+  asymmetric locking
+- [Low] ASoC: remove_pre() returns int and bypasses soc-card.c wrapper
+  conventions
 --
 
-commit 9896419ca1d124904347218eca7b431b124eddc4
+commit 0b6a9bdc8c55d0db3e5e5119ea5064fc2ed901c9
 Author: Chancel Liu <chancel.liu@nxp.com>
 
-ASoC: jack: Support detection on borrowed GPIO descriptors
+ASoC: core: Add an early card removal callback
 
-This commit factors out snd_soc_jack_attach_gpio() and
-snd_soc_jack_detach_gpio() so callers can enable jack detection on a
-caller-owned GPIO descriptor, and reuses them in the existing
-GPIO-owning helpers.
+This commit adds a remove_pre() callback to struct snd_soc_card and invokes
+it in snd_soc_card_cleanup_resources() after snd_card_disconnect_sync() and
+before snd_soc_dapm_shutdown().
 
-> diff --git a/sound/soc/soc-jack.c b/sound/soc/soc-jack.c
-> index dede41f7a1198..b307574cab6d3 100644
-> --- a/sound/soc/soc-jack.c
-> +++ b/sound/soc/soc-jack.c
-
-[ ... ]
-
-> @@ -302,6 +320,70 @@ static void jack_devres_free_gpios(struct device *de=
-v, void *res)
->  	jack_free_gpios(tbl->jack, tbl->count, tbl->gpios);
->  }
-> =20
-> +/**
-> + * snd_soc_jack_attach_gpio - Start detection on a borrowed GPIO
-> + * @jack: ASoC jack
-> + * @gpio: GPIO with a descriptor already acquired by the caller
-> + *
-> + * The caller must zero-initialize @gpio before configuring it for the
-> + * first attachment and set gpio->desc to an already acquired descriptor.
-> + * The caller must serialize attach and detach calls for the same @gpio
-> + * and call both from sleepable context.
-> + *
-> + * After a successful attach, the caller must detach the GPIO before
-> + * tearing down the card's DAPM resources, including on bind failure.
-> + * The descriptor remains owned by the caller. The descriptor, @gpio
-> + * and @jack must remain valid until detach returns.
-> + */
-> +int snd_soc_jack_attach_gpio(struct snd_soc_jack *jack, struct snd_soc_j=
-ack_gpio *gpio)
+> diff --git a/include/sound/soc.h b/include/sound/soc.h
+> index b8703e4ee66bf..6ad333b9b6f66 100644
+> --- a/include/sound/soc.h
+> +++ b/include/sound/soc.h
+> @@ -969,6 +969,8 @@ struct snd_soc_card {
+>  	int (*probe)(struct snd_soc_card *card);
+>  	int (*late_probe)(struct snd_soc_card *card);
+>  	void (*fixup_controls)(struct snd_soc_card *card);
+> +	/* Before DAPM teardown, including after a failed bind. */
+> +	int (*remove_pre)(struct snd_soc_card *card);
+>  	int (*remove)(struct snd_soc_card *card);
 
 [Severity: Low]
-Should callers of snd_soc_jack_attach_gpio() be setting gpio->desc
-directly while it is marked private?
+Should remove_pre() return void instead of int?
 
-In include/sound/soc-jack.h, desc is in the /* private: */ section of
-struct snd_soc_jack_gpio and omitted from its kernel-doc comment, marking
-it subsystem-internal and hiding it from generated documentation.
+snd_soc_card_cleanup_resources() returns void and cannot abort teardown
+or propagate errors, so any negative return value is only logged and
+discarded.
 
-Moving desc out of the private section and documenting it, or passing
-struct gpio_desc *desc as a parameter to snd_soc_jack_attach_gpio(), would
-keep the public/private boundary consistent.
+If an int return is kept, calling it through a snd_soc_card_remove_pre()
+helper with soc_card_ret() would match the other struct snd_soc_card
+callbacks in sound/soc/soc-card.c and include card->name in error logs.
+
+> diff --git a/sound/soc/soc-card.c b/sound/soc/soc-card.c
+> index 5cb6d11ce60ca..4f2e8c30c8854 100644
+> --- a/sound/soc/soc-card.c
+> +++ b/sound/soc/soc-card.c
+> @@ -621,6 +621,13 @@ static void snd_soc_card_cleanup_resources(struct sn=
+d_soc_card *card)
+>  	if (card->snd_card)
+>  		snd_card_disconnect_sync(card->snd_card);
+> =20
+> +	if (card->remove_pre) {
+> +		int ret =3D card->remove_pre(card);
+> +
+> +		if (ret < 0)
+> +			dev_err(card->dev, "ASoC: remove_pre failed: %d\n", ret);
+> +	}
+> +
+>  	snd_soc_dapm_shutdown(card);
+
+[Severity: Medium]
+Can calling card->remove_pre() after snd_card_disconnect_sync() cause a
+use-after-free on jack->input_dev?
+
+snd_card_disconnect_sync() calls snd_jack_dev_disconnect(), which
+unregisters or frees jack->input_dev before setting it to NULL.
+
+Because card->remove_pre() has not yet stopped jack IRQs or canceled
+delayed work, a concurrent jack event can reach snd_jack_report() and
+call input_get_device(jack->input_dev) without jack->input_dev_lock:
+
+CPU0                              CPU1
+snd_soc_card_cleanup_resources()
+  snd_card_disconnect_sync()
+    snd_jack_dev_disconnect()
+      input_unregister_device(
+          jack->input_dev)
+                                  jack IRQ / work item
+                                    snd_soc_jack_report()
+                                      snd_jack_report()
+                                        input_get_device(
+                                            jack->input_dev)
+                                          <-- use-after-free
+      jack->input_dev =3D NULL
+  card->remove_pre(card)
+
+snd_card_disconnect_sync() also waits for all open /dev/snd/* file
+descriptors to close, leaving jack IRQs active on a disconnected card.
+Calling card->remove_pre() before snd_card_disconnect_sync() would
+quiesce jack event producers before disconnect begins.
+
+[Severity: Low]
+Can card->remove_pre() run before snd_card_new() or any probe callback,
+and with inconsistent locking?
+
+Unlike snd_card_disconnect_sync() and snd_soc_card_remove(),
+card->remove_pre() runs unconditionally.  If snd_soc_card_bind() fails
+early with -EPROBE_DEFER before snd_card_new(), card->remove_pre() is
+invoked on every rebind retry while card->snd_card is still NULL.
+
+The locking context also differs between callers: snd_soc_card_bind()
+holds both client_mutex and card->mutex across cleanup, whereas
+snd_soc_card_unbind() holds only client_mutex.  Callbacks cannot take
+card->mutex without deadlocking on bind failure, nor assume it is held.
+
+Guarding card->remove_pre() on card->snd_card and documenting the
+asymmetric locking and idempotency requirements in include/sound/soc.h
+would prevent spurious pre-probe calls and clarify the contract.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-for-next-v=
-1-0-2fb051092f4e@nxp.com?part=3D3
+1-0-2fb051092f4e@nxp.com?part=3D1
