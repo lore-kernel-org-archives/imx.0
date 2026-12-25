@@ -1,81 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.78.210
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798203191;
-	b=NBx7K+ANAY3E9s6Aa7qK3gPMgUjGrzuaNtc3Dl7LXP3RdzgGsLH/sUIt5HV8e+blhtB6
-	 jf4w37ILNd+4mVpNJcGrSKROfFPU1H45R34wRl1zE4foT6KpDIkr/YJIYP/UVE7fc3zxv
-	 0Gd7saC5QmlhcM+suzRYMWPq+mUHV4OGNIso6SVGQIsgpY+UCL/weZCNuWWoqZ0L9twKi
-	 xaw+2V00JGyr3DsSo3mnC8wi1hzFIt8f4J3AJgkCj04OeSS4+yUoU/Uf4q1CcFqWOJKne
-	 T4KeFJygxr3WGrK2cHMRTho5IELM92XolfscdKdBZ5GrcyIeMrnoJvC6b4MnHE/7z2w==
+	t=1798203855;
+	b=oHm3/EeG5wrIe59RKsYIw0Bhk4L5TYM1jjiKxfy7NU2YuPEA0NeNNqzGyoYOiuOXa0uE
+	 cqUuYSFXmJX4FbSBL+b5NO3fpeVexXPL/7rtHGpZ7alkcdeFJn0EVTBkcrq3PnlmveIIQ
+	 sB3IlUnV46hT0hTV2EihLg7XpC2d9VylEIMRfjo5RvqCiPB4NLdspr484L7p0FAYPbW60
+	 dyV0TUupsbEtv2K7oG4IB/16rbp7IrR3M12Gpfr62ai2uv849HaQpJS9/bHGGNDRtaIaQ
+	 OeGVNLL8P/sMzjHJUYwUit5nzgxjqtOLiD3W5oB8yHWB+TL3b1hQnZGrCGDJ0mX94wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798203191;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=fr278bwnVnROQGyiaulHFgE5kTxW9fRdBgmWVzUxByE=;
-	b=jrOnbCk0KXxixCyY7pC02OywafsWew1tIJo6NIjF87ZdAjX1LTOnAcxiRW6NN5UbCBMq
-	 eRIR/5QKEky9AzRZfB0E2yH5NFhLkFbNJ3illnD7OZRyvrbj5jeR+cUnQzclS7/WzCMhf
-	 9AOpG5yfTxLz08s4BuZc2KYbtjEPjfD5mFlh+f3aF+G69S+OOeP1zCB+stesNVaZ7tNot
-	 wPHQvl1nJlan516/SU5AeBlnYfdGxMMK+B9nufoaPl7SIbSMhVxWy7yEqVUWm0yjLWGIc
-	 YOSvE+H/Cim9WRCfzY7td3WYmbEKCzBAHIELMRRA/TFt6pDt0zj/0+GueekDHgBaPIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798203855;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=15XRYpwZognsr3QIeEaHoOp7SXEOtS4ySWjbSiDbpQ4=;
+	b=3DtKjD8OkRTa/dgibeT//guZ0PZaLDiszjPa36PLip+XUuWAS3znMIi1pS4k8Ce65dpp
+	 8ocjkYYrfcttNDu7ZCY5XYPvd5AdMQEsnOWXo7cBASsBmocVt4VLEzGOtpTnHOFWTYGZ8
+	 ZWN3A9HAXVSCBwjqFxArnCVwoyLf1eEVOjOhfdDRqtaph0BOKfSpgAOXfybLr31/UULMi
+	 fJcoVuKJwTK9P8zBwNeFvuM9stCaw3gf/ZUZ8fgqDFy/7KB/JaDpJzUImadnN/MNk/0QI
+	 s9+GwZJ+HD0P8AsIintoV4vM8K9Mpk5WZmVd2MYmQXYcHmfbGhPoVqofD8JO/gwRN9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=email.cz;
-	spf=pass smtp.mailfrom=email.cz;
-	dkim=pass header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=SPIOvQ6A;
-	arc=none smtp.remote-ip=77.75.78.210
-Received: from mxd.seznam.cz (mxd.seznam.cz [77.75.78.210])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WnkW67Pv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCE99606A321
-	for <imx@lists.linux.dev>; Fri, 25 Dec 2026 12:53:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCE99606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=email.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=email.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8251E606A31A;
+	Fri, 25 Dec 2026 13:04:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=SPIOvQ6A
-Received: from email.seznam.cz
-	by smtpc-mxd-6bbcf5698-nhqn5
-	(smtpc-mxd-6bbcf5698-nhqn5 [2a02:598:64:8a00::1000:a12])
-	id 0a646726f490d58c0aeae93e;
-	Fri, 25 Dec 2026 13:52:37 +0100 (CET)
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed; d=email.cz; s=szn1;
-	t=1798203157; bh=fr278bwnVnROQGyiaulHFgE5kTxW9fRdBgmWVzUxByE=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	b=SPIOvQ6AcHxbEuZGaxgRSDFspt0XerOweUqMHxjGmx+VkmU2l3KOz4wAeOvIxtCq3
-	 cASgmTKNEH5ZyCvtiEMxg0rXGHaNpsbcNqEuer1g7TcD4+zbRcQ/iHC/IhY+IqTHiK
-	 y/TGGq9Yc1qZStzZdJznVysua8TaB5rm8PY8Aeh4SUSzCkV9SBb5k5i92a+uEb565t
-	 ZeaCioSEwHpr2X3g/fq1w3N9NuYFYVDXKmUryRLUdBzPdD3zdIIhEVnBbhSJn7a6u/
-	 R6KFa+l1A2v/rgk1L/Vs2fTDuZKaSRbcT8oK6obUEVJZ6BdCRBlwRfKRBRlYpAUDWM
-	 bNHRyf3FHurkg==
-Received: from localhost.localdomain (184-143.ktuo.cz [82.144.143.184])
-	by smtpd-relay-5dfd47847-bx6cb (szn-email-smtpd/2.1.9) with ESMTPSA
-	id 540184c9-6ae6-4d07-8aa6-3c18aba700bd;
-	Fri, 25 Dec 2026 13:51:40 +0100
-From: Tomas Paukrt <tomaspaukrt@email.cz>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>
-Cc: Tomas Paukrt <tomaspaukrt@email.cz>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Radu Solea <radu.solea@nxp.com>,
-	Franck LENORMAND <franck.lenormand@nxp.com>,
-	Leonard Crestez <cdleonard@gmail.com>,
-	Marek Vasut <marex@denx.de>,
-	linux-crypto@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 2/6] crypto: mxs-dcp - Do not submit an empty bounce buffer
-Date: Fri, 25 Dec 2026 13:48:33 +0100
-Message-ID: <20261225124926.3025114-3-tomaspaukrt@email.cz>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261225124926.3025114-1-tomaspaukrt@email.cz>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WnkW67Pv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A86401F000D9;
+	Fri, 25 Dec 2026 13:04:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798203855;
+	bh=15XRYpwZognsr3QIeEaHoOp7SXEOtS4ySWjbSiDbpQ4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=WnkW67PvYcrgYC0mdWOAoaEZusDY+zPG0BjeBXPKuOMoLVi9O3Zmmo3mjB5lYEURs
+	 t53CaYqtpH09REPxwhFtgqst5+E4pSsSgwibsU/pX1mxJKv2g/7JrOgqWYOQxAU2lq
+	 sk/P2Pr/y7Ap9JRc2+kS5C5UEe3ZLBrgCd+DbmR6BIukVMnyuP22DV/PdWuhho19vf
+	 VQsV2qoA9lcyY6sqb51bpYtjGD/FTyExh6WP7Catrb/G/SokwAaBeLTLka0nvZHqn1
+	 hl8gim8WY4EKIgZk5Qze9xcVQC6qw8l+y4cV6AhQNyCG1WJ76hhKn2MXWyXhs4C87y
+	 PKaZCmzsIWbNw==
+Message-ID: <sashiko-outbox-288260@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 4/6] crypto: mxs-dcp - Do not map the bounce buffers
+ for each transfer
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Tomas Paukrt" <tomaspaukrt@email.cz>, "Herbert Xu" <herbert@gondor.apana.org.au>, "David
+ S. Miller" <davem@davemloft.net>
+Cc: "Eric Biggers" <ebiggers@kernel.org>, "Frank Li" <Frank.Li@nxp.com>, "Sascha
+ Hauer" <s.hauer@pengutronix.de>, "Pengutronix Kernel Team" <kernel@pengutronix.de>, "Fabio
+ Estevam" <festevam@gmail.com>, "Radu Solea" <radu.solea@nxp.com>, "Franck
+ LENORMAND" <franck.lenormand@nxp.com>, "Leonard Crestez" <cdleonard@gmail.com>, "Marek
+ Vasut" <marex@denx.de>, linux-crypto@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
+In-Reply-To: <20261225124926.3025114-5-tomaspaukrt@email.cz>
 References: <20261225124926.3025114-1-tomaspaukrt@email.cz>
+ <20261225124926.3025114-5-tomaspaukrt@email.cz>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -85,45 +66,73 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 25 Dec 2026 13:04:14 +0000
 
-The data of an AES request is copied to the bounce buffer, which is
-submitted when it is full, at the last entry of the scatterlist or when
-the length of the request has been reached. If the length of a request
-is a multiple of the size of the bounce buffer and the data ends at the
-end of a scatterlist entry that is not the last one, the full buffer is
-submitted first and then the empty buffer once more for the next entry.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] crypto: mxs-dcp: coherent aes_in_buf causes unbuffered stalls
+  on ARCH_MXS
+--
 
-The transfer of zero length sets last_out_len to zero. The CBC
-completion path then subtracts AES_BLOCK_SIZE from this unsigned value
-when updating the IV, so the IV is copied from in front of the bounce
-buffer and the request returns a wrong output IV.
+commit 9beaa88443a55dee99664746bc6447225a7fb932
+Author: Tomas Paukrt <tomaspaukrt@email.cz>
 
-Submit the bounce buffer only if it contains data.
+crypto: mxs-dcp - Do not map the bounce buffers for each transfer
 
-Fixes: fadd7a6e616b ("crypto: mxs-dcp - Fix AES issues")
-Cc: stable@vger.kernel.org
-Signed-off-by: Tomas Paukrt <tomaspaukrt@email.cz>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
----
- drivers/crypto/mxs-dcp.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This commit allocates the DCP descriptors, key buffer, and AES input bounce
+buffer as coherent DMA memory, and allocates the AES output bounce buffer
+once as non-coherent DMA memory synchronized per transfer.
 
-diff --git a/drivers/crypto/mxs-dcp.c b/drivers/crypto/mxs-dcp.c
-index ac021eccf051..d1d32a83056a 100644
---- a/drivers/crypto/mxs-dcp.c
-+++ b/drivers/crypto/mxs-dcp.c
-@@ -339,8 +339,8 @@ static int mxs_dcp_aes_block_crypt(struct crypto_async_request *arq)
- 			 * If we filled the buffer or this is the last SG,
- 			 * submit the buffer.
- 			 */
--			if (actx->fill == out_off || sg_is_last(src) ||
--			    limit_hit) {
-+			if (actx->fill && (actx->fill == out_off ||
-+					   sg_is_last(src) || limit_hit)) {
- 				ret = mxs_dcp_run_aes(actx, req, init);
- 				if (ret)
- 					return ret;
--- 
-2.43.0
+> diff --git a/drivers/crypto/mxs-dcp.c b/drivers/crypto/mxs-dcp.c
+> index 18587da454e1c..0e9eb81ac8a3d 100644
+> --- a/drivers/crypto/mxs-dcp.c
+> +++ b/drivers/crypto/mxs-dcp.c
 
+[ ... ]
+
+> @@ -708,13 +692,21 @@ static int mxs_dcp_probe(struct platform_device *pd=
+ev)
+>  		return ret;
+> =20
+>  	/* Allocate coherent helper block. */
+> -	sdcp->coh =3D devm_kzalloc(dev, sizeof(*sdcp->coh) + DCP_ALIGNMENT,
+> -				   GFP_KERNEL);
+> +	sdcp->coh =3D dmam_alloc_coherent(dev, sizeof(*sdcp->coh),
+> +					&sdcp->coh_phys, GFP_KERNEL);
+>  	if (!sdcp->coh)
+>  		return -ENOMEM;
+> =20
+> -	/* Re-align the structure so it fits the DCP constraints. */
+> -	sdcp->coh =3D PTR_ALIGN(sdcp->coh, DCP_ALIGNMENT);
+> +	/* The output buffer is synchronized for each transfer. */
+> +	sdcp->aes_out_buf =3D dma_alloc_noncoherent(dev, DCP_BUF_SZ,
+> +						  &sdcp->aes_out_phys,
+> +						  DMA_FROM_DEVICE, GFP_KERNEL);
+> +	if (!sdcp->aes_out_buf)
+> +		return -ENOMEM;
+
+[Severity: Medium]
+Does allocating aes_in_buf as coherent DMA memory regress performance on
+ARCH_MXS?
+
+On ARMv5 ARCH_MXS (i.MX23 and i.MX28, CPU_ARM926T),
+CONFIG_ARM_DMA_MEM_BUFFERABLE is unconditionally disabled, so
+pgprot_dmacoherent() maps coherent memory as L_PTE_MT_UNCACHED
+(non-cacheable and non-bufferable).
+
+Every store in memcpy(in_buf + actx->fill, src_buf, clen) in
+mxs_dcp_aes_block_crypt() then bypasses both the D-cache and write buffer,
+stalling the CPU on each SDRAM write, whereas streaming DMA_TO_DEVICE on
+ARM926EJ-S cleans dirty cache lines in bursts via arm926_dma_clean_range().
+
+On all platforms, CBC decryption in mxs_dcp_aes_block_crypt() also reads the
+last 16-byte ciphertext block for IV chaining back from uncached coherent
+in_buf.
+
+Allocating aes_in_buf as non-coherent DMA memory and calling
+dma_sync_single_for_device() for actx->fill bytes would avoid full-page
+cache cleans without regressing ARCH_MXS.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225124926.3025=
+114-1-tomaspaukrt@email.cz?part=3D4
