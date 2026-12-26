@@ -1,58 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798307095;
-	b=sN4gvN99U0tiAWm//wXm4Xkw2icGeCqKwQfSJb5nuT6lN679+PISrBRYdkNam0cuPItg
-	 1H/fI+tV1QrMoREQMHGCF3ec4B/cokBM+ep8qJ6FdwSC1QCO+aTcJk4URCoOb4JBJU2bf
-	 wUeRZ4LSRr8D45qgH96+cIBVYmk/upLOlAPTLTzPeUjOoJ1pdkN1riU98UnqrLmMTi0Wv
-	 S41c9wzjREQGxg3FK/xgK+1uEdYR/52xgEISmsncRfdcO2XzZgFqfFG3ljTxTCvT/J2tD
-	 6WyFMgA5aZ6uMZCYsI7bY7AshsKJFPZI+jKKKHWjMfNEk8sI0bpFYEyeiygjK+wHqGA==
+	t=1798311540;
+	b=IcD9yYO81gMqSHO64Npcfev7/Q440frl7yqrktkgN+hbMOokQlNF2xLuZ0yt6MrvK3Ag
+	 xutdXP/CJM4fdzKLU/z9QPuOCfHzm01AflduUByHV8OmG3K54lN2O5tAqiSrmBrCsRq7p
+	 eMykfwHV7/Ksfpvf266C5/61HL5upWRqyNL2BQSp01xQtBFFhyIs26GxD0N0s/YrtAWAt
+	 Tnhv2Dywuadu0kHn/k1owhObUk4sjJ6Qrwo22RtRMg2g/yqcxlkFzvP/h3OMJsDgQPknN
+	 YKeLYpgEuR08qfKfDvKFdPFgwJrEFdvYzv6dsSexGBK3eozqHD67i+yNs3g5rPU+EFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798307095;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=JzrKuvZo9h+16QN/y1rm6lqkZ61+Xi5q0cZYtzZxH1Q=;
-	b=QffMvEWfz1NzmkHz9Prq6qV+IxW8pKLw+zyQLhg2afpYQ7HA12mij7r+laYS+TP6T1WB
-	 oQKRAMXiv3IUgcpDg66wNTqb0NJPD6pGBGajMHgTqaq8jjR8yFs4gcye8RzIBaza1u6zV
-	 SntCjj+9tKjDk8lVX73EI6jaN2Q4R2VlJ0bflxGu8dpaaHDAlVluxNY+7uIkkwUdALhNU
-	 jWnjFnkMfe0z0eE+MOSOiUl1CW/y2gwUiYlgcPrvXltV3QCf5PJB4MLTHXaQwBuGVAnxw
-	 IXOY2EmumgWAoU5AADpJ/tW+sLwjG2wK2cKThZewumLv8qC7sty2DQM2S2STcmIYCwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798311540;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=KPyTBTx0/OJRNWvVcTzyDGAp4GpAjz83fchwkRVIwXc=;
+	b=IuiGqiHiHjYr5OlmJ1TvneWb30GXgNqUi9ys0y+XP6voELevAWtoKQwpj1tEFKPRqwMY
+	 q4kT6nCxuY3h3vfAOIQAseKrsECYkSyLusHFtDoDDP7IDVgVDaZjtLN5T3hT5HXwmo1RY
+	 RUOSYCxKHqqzyHF2cf3YO/HakWOrGZzSTrbmf0q/QYM2Kkjyht9VuSc8bgUAbWfK6mbjz
+	 aogqvSOJOt/kq/iIyhPnd7zwnuldfMR+sT70pkEmI/LzICvvjthTQf3b57aKitvGE9Gcd
+	 TPiTrLS/y1cdhzkbWsEHpjHgkphlIVxafHInpMo56/Hj9YMXYUWCx1C2ncb20DMwIIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fCeidkm7;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rX33hoUY;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CD8E606A31F;
-	Sat, 26 Dec 2026 17:44:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CD8E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A8E2606A320
+	for <imx@lists.linux.dev>; Sat, 26 Dec 2026 18:58:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A8E2606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fCeidkm7
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 2B0F74E41AD1;
-	Sat, 26 Dec 2026 17:44:51 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id D900A608A6;
-	Sat, 26 Dec 2026 17:44:50 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 349E01155006C;
-	Sat, 26 Dec 2026 18:44:45 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798307089; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=JzrKuvZo9h+16QN/y1rm6lqkZ61+Xi5q0cZYtzZxH1Q=;
-	b=fCeidkm7fIM7mlgBvYF8jOvMOxz167yKJnFKA24+SLc2Btv6Okf6KxgYX12PiT41EksLZd
-	wkYmvei3tMencA8EVCEGPX+aPqNF8Y0nCEFKPAha2F83525/bghh5VNSE0oP9ojVqNU1WU
-	j3D07NfJuObBQc2a6NBoyi7jhgbcse0EODnVG5VXALHSY4FO5z2OMeOXQnmZKRFM0LBfiA
-	eE8nhbAdCIGvuwBO8T9YyMSticeB7UJi6CRqjCIcsWdU2gXIVn+G8OLF7kJmvuMQ0rLGwn
-	MN8TyWRqpahOyJ96D7qQ7NLlGq9/MwVKCmGCjamArxIDjIjl6ZaxFWWdorvpog==
-Message-ID: <89723e4c-6a61-4532-b3ee-90c7803175b6@bootlin.com>
-Date: Sat, 26 Dec 2026 18:44:44 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rX33hoUY
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4ed62c3bb67so2446965f8f.3
+        for <imx@lists.linux.dev>; Sat, 26 Dec 2026 10:58:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798311538; x=1798916338; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KPyTBTx0/OJRNWvVcTzyDGAp4GpAjz83fchwkRVIwXc=;
+        b=rX33hoUYOX+6yOvtNu1LB2CUTeivJluQ+K9B1uIOlcyg6Cs1cytxDDCBewHTCtl/fu
+         ZlQ4kmZQJlmNqsMorO+nnrZeWmKnrJp7aS9HNf8f2KdUvcTvYUEvlDsyJ4T4oPHVAihn
+         eDWWpXiLew1QDetiF23XXTt0NBwU1kY9uHgprkzuof0NQO/svezzxX2MWXk/IAEO7bWJ
+         nDPm7X0UJrijhmDOGqXAb2W9YJQW0KEPf8JJ+bHAfjvHtS9/xcfIVxcH1v90JIcFgAx4
+         PkVJjNygxnovZNVAxfG7xpZpqn7vj2143ZpN5igDqif3u0LgV4qfA1ThgMyCgIa0Y26Y
+         DU1A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798311538; x=1798916338;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KPyTBTx0/OJRNWvVcTzyDGAp4GpAjz83fchwkRVIwXc=;
+        b=vpxXD8yjSEQ1UeOze5l+w/STUaKVZsBldEZc5ikIf19zAzTixzUS+c9pA7NOKEWKIt
+         wIOLJYIGOuoPlsRU/mFpPfVHjn6a5vWxTCRVf9rbAPotlJUZw81V9lw4U3OkHLzu5oxf
+         5IICDfQSreHZjXirUgrp/Vz3nL3M92k6jyru/m5PMoe03KaE0GWM96LXIvdez4oLclEa
+         0//jcTzLGcUr0gnS6x+9K0065Qun+64DF2azRCUm+Tbl6+x8zNteWIqQmt3LxMNayzwA
+         tEH15ipb+vC19+WcZdOL1zwtkYWpE5yMLaKVlCbMn/ok9DMPZgVscAp+144xOSZn5eoK
+         saog==
+X-Forwarded-Encrypted: i=1; AL+hErEZ+V4dWSzIEq5G/bCEJ7FxrgtpoA5qkJXPxmaG2ZfHfSu+eH8PeO2uksL16ubzSSo3wqc=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHIAoe2g3asrUPES2yZ5uuz0AZv+uvDboBkAQlM6xjT5tWrI5Kn
+	UbWQliLbnKElQ247nTPLmCwDOvZa1WhAc0loeRTIZ88/UcEZoyLLNez9
+X-Gm-Gg: AZFdTZcU83UutVDsiap5qTVup30NJ9E4617ezaCWbcGQVdwU2s7axsXdUNPkpyz1qXp
+	2hbW3117B64Uwew0xWtiQ/noWq0WyebEEkUwKdcpZdTcG+CHLCGyVRuY+UWNq9N83j8W/sOF0Hy
+	ClAhWEPCyMeA6t8IoiWUXbdw0m67fv/Snl8mbTHZwJkNMU3YG+egLdtaLNEkpfIVW8AAl7CJWqm
+	tuHMIM5EO6uZIUXg5V4b/4xzn88kXk//atbs/TnDyBDlZnu24qtz13FB+DNKAjK4HZnGBt9Thvb
+	jen/9kDYVPmYI20B4oQFwikSDQKKE1ZqOuq2hWUNaKuelSVlC5TbwKL9GOcvMGdF4hpIlN30nP1
+	ZybMRD2XiRuAenaZUZihMLAJuAyvNYpUJ/ivL7VgSZb9xuXt3swTYq38HuzPlYm8CmC59BoEPM/
+	l/vc1luj+9sF6AU+MwqgkWv+qsCRArp/TzY5WxLIp77SbEngUtJAK4rhNasPOQO8KS7beP4vD8F
+	3eG7TufVab9NP34xHvIth2LG9JG1cgQAhsCQSZFS28nvMNLMlBbSSdhkHa5ouYH+XFi4Tkcs+DQ
+	trSnBYAuSwc+TxeaKTyPPJPpQsxilcaVna3kW/v/GVzScQMpqB9cmYGY
+X-Received: by 2002:a05:600c:a086:b0:4bd:c0fe:1d5d with SMTP id 5b1f17b1804b1-4bdcf8b06f4mr258036985e9.20.1798311538271;
+        Sat, 26 Dec 2026 10:58:58 -0800 (PST)
+Received: from deb05.proceq.com ([213.160.61.66])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef1efc1999sm52854443f8f.53.2026.12.26.10.58.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 10:58:57 -0800 (PST)
+From: Mehmet Fide <mehmet.fide@gmail.com>
+To: Andi Shyti <andi.shyti@kernel.org>,
+	Oleksij Rempel <o.rempel@pengutronix.de>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Stefan Eichenberger <eichest@gmail.com>,
+	Wolfram Sang <wsa@kernel.org>,
+	linux-i2c@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	mehmet.fide@screeningeagle.com
+Subject: Re: [PATCH v8 2/2] i2c: imx: return -ENXIO at once when a DMA write is not acknowledged
+Date: Sat, 26 Dec 2026 19:58:56 +0100
+Message-ID: <20261226185856.1602498-1-mehmet.fide@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <sashiko-outbox-289093@kernel.org>
+References: <20261226162231.1483233-1-mehmet.fide@gmail.com> <20261226162231.1483233-3-mehmet.fide@gmail.com> <sashiko-outbox-289093@kernel.org>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -62,108 +108,12 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/2] dmaengine: change dmaengine_get_unmap_data() first
- arg to dma_chan
-To: sashiko-reviews@lists.linux.dev, Frank.Li@oss.nxp.com,
- "open list:DMA GENERIC OFFLOAD ENGINE SUBSYSTEM"
- <dmaengine@vger.kernel.org>, "open list:NTB DRIVER CORE"
- <ntb@lists.linux.dev>
-Cc: imx@lists.linux.dev, vkoul@kernel.org, Frank.Li@kernel.org,
- Andrew Lunn <andrew@lunn.ch>, Gregory Clement <gregory.clement@bootlin.com>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-References: <20261015155118.3063149-1-Frank.Li@oss.nxp.com>
- <sashiko-outbox-173122@kernel.org>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <sashiko-outbox-173122@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-Hi,
+> Can this check read a stale dma->dma_transfer_dir from an earlier DMA
+> write during a DMA read?
 
-On 10/15/26 18:01, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential issue(s) to consider:
-> - [High] dmaengine: Mismatched DMA device used for mapping and unmapping
-> - [High] dmaengine: NULL pointer dereference in dmaengine_get_dma_device() during mv_xor probe
-> --
-> 
-> commit 811fe2fcd19af9f3eb46610a12e2d1dc77b628e0
-> Author: Frank Li <Frank.Li@nxp.com>
-> 
-> dmaengine: change dmaengine_get_unmap_data() first arg to dma_chan
-> 
-> This commit modifies dmaengine_get_unmap_data() to accept a dma_chan
-> instead of a device pointer, automatically resolving the correct DMA device
-> for the channel. It updates various callers in the crypto, NTB, and DMA
-> test subsystems to match this new signature.
-> 
-> Link: https://lore.kernel.org/dmaengine/20260923-dmaengine_prep_dma_pq-v2-0-32ed65b8a9b4@nxp.com/
-> Link: https://lore.kernel.org/imx/b40fa0d7-fbd0-4ee8-b99c-781d08c18838@intel.com/T/#t
-> 
->> diff --git a/crypto/async_tx/async_memcpy.c b/crypto/async_tx/async_memcpy.c
->> --- a/crypto/async_tx/async_memcpy.c
->> +++ b/crypto/async_tx/async_memcpy.c
->> @@ -39,8 +39,8 @@
->>  	struct dma_async_tx_descriptor *tx = NULL;
->>  	struct dmaengine_unmap_data *unmap = NULL;
->>  
->> -	if (device)
->> -		unmap = dmaengine_get_unmap_data(device->dev, 2, GFP_NOWAIT);
->> +	if (chan)
->> +		unmap = dmaengine_get_unmap_data(chan, 2, GFP_NOWAIT);
-> 
-> [Severity: High]
-> Will this create a DMA API mapping mismatch for systems with per-channel IOMMUs?
-> 
-> The updated dmaengine_get_unmap_data() now sets unmap->dev using
-> dmaengine_get_dma_device(chan). If the channel supports a per-channel IOMMU,
-> this correctly resolves to the channel's specific device.
-> 
-> However, the memory mapping calls later in async_memcpy() still use the parent
-> device:
-> 
-> unmap->addr[0] = dma_map_page(device->dev, src, src_offset, len,
->                               DMA_TO_DEVICE);
-> 
-> When the operation finishes, dmaengine_unmap() will attempt to unmap the
-> memory from unmap->dev (the child IOMMU device), while it was mapped to
-> device->dev (the parent device). This asymmetry can cause stranded IOMMU
-> mappings and invalid unmap page faults.
-> 
-> A similar mismatch appears in drivers/ntb/ntb_transport.c in
-> ntb_async_rx_submit(), which maps using device->dev instead of resolving
-> through the channel.
-> 
-> [ ... ]
-> 
->> diff --git a/drivers/dma/mv_xor.c b/drivers/dma/mv_xor.c
->> --- a/drivers/dma/mv_xor.c
->> +++ b/drivers/dma/mv_xor.c
->> @@ -789,7 +789,7 @@
->>  		goto out;
->>  	}
->>  
->> -	unmap = dmaengine_get_unmap_data(dma_chan->device->dev, 2, GFP_KERNEL);
->> +	unmap = dmaengine_get_unmap_data(dma_chan, 2, GFP_KERNEL);
-> 
-> [Severity: High]
-> Does this introduce a NULL pointer dereference during device probe?
-> 
-> In the mv_xor driver, mv_chan_memcpy_self_test() is called during driver
-> initialization via mv_xor_channel_add(). This happens before the channel
-> is fully registered with the DMA core.
+Yes, between the dummy read and the assignment in i2c_imx_dma_read(). v9
+tests I2CR_MTX instead.
 
-Sashiko is right. This patch has reached net-next now through the various merges
-that are ongoing, and I can see in my CI setup that Marvell Armada 385 (Turris Omnia) and
-Marvell Armada 3720 (Espressobin) devices now fail to boot, stuck at "Starting Kernel...". 
-
-I've bisected the issue down to this exact patch, and sashiko saw it before me :)
-
-The patch seems correct, the problem is that the Marvell DMA driver does some selftests
-at startup before registration.
-
-I'll try to send a fix in the coming days,
-
-Maxime
+Mehmet
