@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798302156;
-	b=TBN6sS5a+sXIvwZgjhQbCMlJ6M8hw8c8UafiLuVONNyJZ9cr5X0/Zze1907Hg39KKqf6
-	 xTFsBWkQEaMWuM9VVYA9hhmYgNSLLaZHTY1X1xK38GFM8ssT2ByP246xxBKJ7gRNQu8P6
-	 11Bqey4yQGXm3tRC4rPIe8wl+DCELuC2jDh2vUOtz6B/sbeINRPXRuGXrhfoxIwxcupl7
-	 B8XhNJJr2vPdyDTWHaKjOMwMYRE4j0dKlBXPfbVO6VJRuxIC+ksqxhbHNJL8nSsqhL5pF
-	 fLFT3j7E58u1to1AYONn19h7FNS7G1n4o1vdMUtlAN080sKYURSFFQMuZcWCJWuKQgA==
+	t=1798302158;
+	b=jqOp7MuF9HC8vd78yaWvexhzktbdut0XW9gkDnG9z0k1ekeRjqboU/UeJb8CNS71bSKY
+	 GKXN1ezxprpvxHJlLvFn0eYO+kgsKdyi60eSKW6dRK9jZJVglvMGSXc3Hh7ypqHD8kjeS
+	 aYnKkcD/BpA7V9d9lvBPiFODbmU7v99AD5OUbUqy0HCbXtdjEOXRgE1mwjJr/bcUYMxPp
+	 RL7LNReGFTmjAOvxiosQjkvP5yc9ym6D/dR2fN1/bJflI3hlRwvd+yli4V32/zjAjR41A
+	 d+7AHH1SXkG35ZQvTP3tYs3xWBZgAVooTYdyj2XQYwCTWEToNe5tb4zSznX0H7h+PmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798302156;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798302158;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=SZZRNenUkpul6yftS6q456elq/aAxwrrA+Tcj+iEzu8=;
-	b=Erqx0d5wVNZ22G9YRum7s3wRZ2JzqEbnCMkJXhgPNUvYGesBzIjXjBRPBzXz0nlr/GWp
-	 4nuPLd/n/i8bsvEhJXMXqJX7pfGZfg+WwT8rflo5BCsvIjXRUnf8nBEqUGMa2vj8ddu29
-	 gHJAHnPq26n//uPqfDYDbXQtq15nfpXgNpK1cG6P43v0oT30K56Gs1E7UDkAbB9XSnYvy
-	 r5VLkuT+Yy62PbermNI5SchLMuR0T9aN3KVvjDxLueteo1s8cLVNgYKEJlYB4JG6AVZ2x
-	 Vh94gS/2V6N70oXzlLAU5vIXM8ikz24GsGB8EmOh/lgSh3nA8N5zrdoy2lHFakajooA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=uboekqwtuk1AcWh76UFxR1+Edu79NP/BdIRD0uCxwTs=;
+	b=HVO09v9TUNrddenw0KzrUWe3b0BkXsjqPlXD8C5oWoXys3PMX89xGdfSiuQjxkKpCvBL
+	 ubGxjTedO0OnTvQoi9C0OeYVdkiOZS5ncnM05LcKhz8KDGCGVMhCXKvvUToJgUOKMdFlV
+	 qirhiVmemZdKNspKN3atgG9u6WeitfxMbtJydb2c12EwYokKurZNpiJIDAc2iPCP5N+op
+	 zmQcKR2vZgf4xIiFuU6hp16/nA47bQ1c6Jl2Vmme+o91FqRrMtjcYTQPF5lRgNXrCGMer
+	 c3/usrYv5idUMOGjGsuhhELRdULdW0k8CxrCudFIGsMhR2K5KS/leBL4xD9gnFWA/fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ab7Z+6FI;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RszZNVHD;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FF71606A31F
-	for <imx@lists.linux.dev>; Sat, 26 Dec 2026 16:22:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FF71606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D404A606A32C
+	for <imx@lists.linux.dev>; Sat, 26 Dec 2026 16:22:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D404A606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ab7Z+6FI
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so37611255e9.3
-        for <imx@lists.linux.dev>; Sat, 26 Dec 2026 08:22:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RszZNVHD
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bdb24bdafbso28930455e9.0
+        for <imx@lists.linux.dev>; Sat, 26 Dec 2026 08:22:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798302154; x=1798906954; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SZZRNenUkpul6yftS6q456elq/aAxwrrA+Tcj+iEzu8=;
-        b=Ab7Z+6FI2GLWWluSpNb+T1HNzK32mwGAHid8OguSy3HscFtl2b/vx6K2MufiLm5Yg3
-         LNyKP6Q9A04uF17ZoKwzKQvw1h5VkNDuaOkrhXF/A4HXgN1+grguvqjl7Kwy9YKHne3M
-         E75JSPZzxhvveV2Ulg7NVOwcHI1d3E1alj1nt3VThEh7MQmcP/bqilhN82rZVViiy1/J
-         1vUdz8rjHy5aQBQUi3fi1CyaoC8SC7vZNzeQ9Wn5noYOnoQD1LrjY31zSMViNM0Tnguw
-         V/jph2GosH9JEErtqYwGg67aNipsFVHC0jb3D5ac/SiNB+p7MTxM3XFzhBF34bxZm+zE
-         MaQw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798302154; x=1798906954;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798302156; x=1798906956; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=SZZRNenUkpul6yftS6q456elq/aAxwrrA+Tcj+iEzu8=;
-        b=mqRJvEY9viZVGmGkpVYneA4FWDJ8N4vA+W+dXNdmY27mkgCgfodDEbJ2WKL4JgWOwk
-         Sl+MSskDEgfyen5XpL47gibXLlSxLzx5WrJQm3494iEKbCrkJvZR+yKErEzW2hADwycl
-         iallXk4DIG6Xgw+GxBhdr+E8xNb8cJ4Ho5WHJ3DZudbwdFP1rj6HP0phf6yp3xrrOQ9+
-         fi8lA+q8OgnsFfgEt6DmqZD1EDl9oXk9NuNM2Uop8dKecZv8H9S3bLjZHDbH1k40nqHA
-         L0yVfd6mv+q2REBkw45MPfpplECrgoKi6VmL2WXObKHW0HpMuvWEAj1/rF9g5MJWfprJ
-         04Sg==
-X-Forwarded-Encrypted: i=1; AL+hErH5euaKqHCLWrUwcZbYXeVdmG6fpO1E+9E9CJ3wc/5RmWj/7DzCM2hi+GbkzNvr0jtd8Xo=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFaNFsOC6iW9c5/U1V3UDtFdxrbnGj2CCyM2WrSZClKoR7i0/g0
-	c3NeejJCNNhoKZpiNPSKadKUCV8jYGmFUAH5OPdaTI4G37COYYogkH5D
-X-Gm-Gg: AZFdTZdhx32JVBHWKxtw99l1aoxIZ8ljj++QaktEZdic8sbDHdzv44JvmgvTkcDoNtV
-	IkA5TfMmSH5aCV4Lis9oT72kKIqemiehRE065P9NsLMU6UZHsC9rKlKvGcPJvSZx6jz+G5/f8Zt
-	nyL2PqCFGcka0i840DL1EmuEV0sbLvKX0hl5DNItBzgA+ByK8mEHXLpC3EgCu0eEKXsFPHfbOKV
-	Aahh2Udn315Dhu50dHvam4TFFvOXmhKg24RVFPd1mkSbNPHxaxflg87gXkbOQsF5tjs7VGg6OE0
-	+SWF9tCP6xpGFnrSbuoA5Jocf5uQBYJ9++Nzvf7yC9+NgTlvhqXGNHMj5sdHlhH+f3GS2fJFucn
-	vixYdtF2CyS30qDCgnEzOPwuIxPqjE/Ty8yD3JhRi69jtH765sL6QP9Ha6EQ4kUdGg3gomiiKIP
-	otia/+3ws0Ky+2T03mnkrCvfd2wwYVshKUCMME56hu2jfUuBO30f4herEgXkF0UOwo1NWT3ihMJ
-	OvwvWW70oXvEoAwd8y1laIwQ86oQs/3l/UEBIGB5fW8z7kQqDE0gklU42JmhjzXEwVL0M1CuE9g
-	LoI3CHuJJKty6lr0PsRcfsJmyUzrSHLHXu4J8zpqkGUrr0nTD/5UrXzf
-X-Received: by 2002:a05:600c:c106:b0:4bd:bb06:c60a with SMTP id 5b1f17b1804b1-4bdcf8b93bemr180913675e9.7.1798302154281;
-        Sat, 26 Dec 2026 08:22:34 -0800 (PST)
+        bh=uboekqwtuk1AcWh76UFxR1+Edu79NP/BdIRD0uCxwTs=;
+        b=RszZNVHDjcS5BLmTiLuLI6954lUoGKdEucjeBVjzm2ewFYO8UFwcJlNbmk4mBPa5GJ
+         Kaw1MG1Qr0Lgnqj8gb8wZk+cIPFV76oOQgMwIDlR2iUYiKAvXTqw+dU12lAflLEP2MqH
+         i3wHoOjHLLzCmIKRgFDKDAuflcKc4piL/bGKKMLatuIluDnzGdcQF3SFfD65SCbi22aG
+         oG1/ntzoq19u96Fc0UMIflGDdKy+AK5e46sJeTY70uuHUap7rh56n/yEOQ8fLrAzzO0c
+         24W8pHXPneU4Cx7Wt6jxvzuE29qMlVTnCpgzTuhYj4eh1ta8rsaHO45Zeza6HjcGRZT5
+         TeOw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798302156; x=1798906956;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uboekqwtuk1AcWh76UFxR1+Edu79NP/BdIRD0uCxwTs=;
+        b=s1CIckKT/e2/Z0oNdh3OIaHlzIckV5zXxFcXCbXKWeZQShug7fenDcsyK+rlHz8TmT
+         5V5n77Oz1fPhXpj8NA5S7WKUd4SAZ8JSbAzQCPqN+DtJ5pSG2SBi6Mx7RJDWIZckpUds
+         MV5dq5evv09NTuq0HZELLE9aH5GqcK1xMzUZ34xOM6XL9Xd85m2XA2hTiq9eXvl6UuBE
+         QseVNogLTQ+zptsrjQAxQEv6lMrQoaMRw9R6Io19JUBip8OD1Yw8X450N22R4JPq7CnD
+         1nLJYCV+sHZldJj2Dx9xM1arzCK4AsH2skYx/cjIdZpeMrwudWTfFqkk2QylPbyuGjnx
+         NizQ==
+X-Forwarded-Encrypted: i=1; AL+hErHx9ADV7837Iu1pYXVqiZMb2mapGB9g3bPpww1LSxMv7GIP6zXCzX06yyT6PBIsZ+c7tYo=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEE6/ZMgIZioyYse5uM+2KwpBSwxhotixOHrFPdZaZIEHxPBql7
+	ql1Ed3ZJUl5x+N+anz+0IYPGSi3gpk1ulRXSc5OaqFvF2RYjLvdzYFxW
+X-Gm-Gg: AZFdTZcIOKcslrFOpbXGoViPtv9AxIeMv6lNPstE1brr4IcCVL+qEDR8uAlITatevCz
+	8L6AHKz4MiISys2Clo0ibQbxhFEuO0TdXMAGhsLOKwa+TWRZ7SypIbCv0cyOqMdfHqee/s/fikX
+	ojq+2yIrcdIDjFaSBJXjHVsK5zxKfKZgVAL/id7l/JsnrkJ2aWHdQ8cihk1sf8vNA7v1H1Yd++x
+	qoRZZcykI3kgmyyDPChxqG9Zo+zyAj1ifOGtXrsBnMlT1wy9gtXIxx+EcNYhectfNN8Z75Phg4b
+	r0fdAuT9eLiFsG087yylfB58V11ePUhXf5ti2LrRPG0H07uygT4D17Q4vcfHPcZWSd2/FYIrptS
+	pwm95YXL0k3pICkbIj0SFjpA9kS8KHwFVCCANQMqb2NV0hYr31tmiUjcWfr7iA4Qji+1gVR/spi
+	aUTiJ4jeNTVui4FVp9af4WGp+cdLuyKInu5J4EFrNTYin8KkjLSBxJpeHFgrDKbxvv0T6GcdmTE
+	+AZHX0P6Jbv9l/tAINEeE1ZsP9weGCHPgL8ViJ1kwzm4S9F+rDTDCNYIIhu7sMTA7eaznEHKl6e
+	qXbyUY3DfG535Y2ZanaBvN3Ux9pR754E+mG2Xrt/1zUypSajfBMpBcEPGw==
+X-Received: by 2002:a05:600c:3e19:b0:4bd:b783:56d8 with SMTP id 5b1f17b1804b1-4bdcf8b913bmr234067085e9.26.1798302156199;
+        Sat, 26 Dec 2026 08:22:36 -0800 (PST)
 Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f6307sm604486795e9.13.2026.12.26.08.22.32
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f6307sm604486795e9.13.2026.12.26.08.22.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 08:22:32 -0800 (PST)
+        Sat, 26 Dec 2026 08:22:34 -0800 (PST)
 From: Mehmet Fide <mehmet.fide@gmail.com>
 To: Andi Shyti <andi.shyti@kernel.org>,
 	Oleksij Rempel <o.rempel@pengutronix.de>
@@ -92,10 +93,12 @@ Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
 	mehmet.fide@screeningeagle.com
-Subject: [PATCH v8 0/2] i2c: imx: fixes for a DMA write that is not acknowledged
-Date: Sat, 26 Dec 2026 17:22:29 +0100
-Message-ID: <20261226162231.1483233-1-mehmet.fide@gmail.com>
+Subject: [PATCH v8 1/2] i2c: imx: end a transfer under the lock of the interrupt handler
+Date: Sat, 26 Dec 2026 17:22:30 +0100
+Message-ID: <20261226162231.1483233-2-mehmet.fide@gmail.com>
 X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261226162231.1483233-1-mehmet.fide@gmail.com>
+References: <20261226162231.1483233-1-mehmet.fide@gmail.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -109,56 +112,137 @@ Content-Transfer-Encoding: 8bit
 
 From: Mehmet Fide <mehmet.fide@screeningeagle.com>
 
-Patch 2 makes a NACKed DMA write fail with -ENXIO at once instead of
--ETIMEDOUT after DMA_TIMEOUT. Patch 1 ends a transfer under the lock of
-the interrupt handler, so that a late handler cannot end the DMA wait of
-the next transfer.
+An interrupt handler that runs late, as a thread or on another CPU, can
+set i2c_imx->i2csr after the next transfer has cleared it. That transfer
+then finds IIF set and returns before its byte is sent.
 
-Tested on a Colibri VF50 with PREEMPT_RT and with lockdep.
+End a transfer under the handler's lock, with the interrupt disabled and
+cleared and the controller marked idle, so that a late handler does
+nothing.
 
-Changes in v8:
-- 1/2: disable the interrupt in i2c_imx_end_xfer(), Fixes tag (Sashiko)
+Fixes: aa11e38ce6fe ("i2c: iMX/MXC support")
+Cc: stable@vger.kernel.org # v6.13+
+Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
+---
+ drivers/i2c/busses/i2c-imx.c | 60 ++++++++++++++++++++++++++----------
+ 1 file changed, 43 insertions(+), 17 deletions(-)
 
-Changes in v7:
-- 1/2: start leaves the state idle and clears I2SR_IIF (Sashiko)
-- 2/2: keep the NACK in the state instead of i2csr (Sashiko)
-
-Changes in v6:
-- 1/2: handler lock instead of synchronize_irq() (Sashiko)
-- 2/2: read i2csr under that lock (Sashiko), Reviewed-by dropped
-
-Changes in v5:
-- 1/2: new, synchronize_irq() in i2c_imx_stop() (Sashiko)
-- 2/2: was 4/4; 1/4 to 3/4 are in i2c/i2c-fixes
-
-Changes in v4:
-- 4/4: end the wait only while I2CR_DMAEN is set (Sashiko)
-- 2/4: no Cc stable (Frank)
-
-Changes in v3:
-- 2/3 split into 2/4 and 3/4 (Frank)
-
-Changes in v2:
-- 2/3: new, unmap the buffer of a terminated transfer (Sashiko)
-- 3/3: check the acknowledge of the last DMA byte (Sashiko)
-
-v7: https://lore.kernel.org/linux-i2c/20261225104133.1249134-1-mehmet.fide@gmail.com/
-v6: https://lore.kernel.org/linux-i2c/20261224153537.321345-1-mehmet.fide@gmail.com/
-v5: https://lore.kernel.org/linux-i2c/20261215182952.2883404-1-mehmet.fide@gmail.com/
-v4: https://lore.kernel.org/linux-i2c/20261208181036.1795541-1-mehmet.fide@gmail.com/
-v3: https://lore.kernel.org/linux-i2c/20261207172344.3616028-1-mehmet.fide@gmail.com/
-v2: https://lore.kernel.org/linux-i2c/20261119134225.265242-1-mehmet.fide@gmail.com/
-v1: https://lore.kernel.org/linux-i2c/20261113073250.1037215-1-mehmet.fide@gmail.com/
-
-Mehmet Fide (2):
-  i2c: imx: end a transfer under the lock of the interrupt handler
-  i2c: imx: return -ENXIO at once when a DMA write is not acknowledged
-
- drivers/i2c/busses/i2c-imx.c | 80 +++++++++++++++++++++++++++---------
- 1 file changed, 60 insertions(+), 20 deletions(-)
-
-
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+diff --git a/drivers/i2c/busses/i2c-imx.c b/drivers/i2c/busses/i2c-imx.c
+index fbfabceb29ac..d541c4e4f7cb 100644
+--- a/drivers/i2c/busses/i2c-imx.c
++++ b/drivers/i2c/busses/i2c-imx.c
+@@ -225,6 +225,7 @@ struct imx_i2c_dma {
+ };
+ 
+ enum imx_i2c_state {
++	IMX_I2C_STATE_IDLE,
+ 	IMX_I2C_STATE_DONE,
+ 	IMX_I2C_STATE_FAILED,
+ 	IMX_I2C_STATE_WRITE,
+@@ -262,7 +263,7 @@ struct imx_i2c_struct {
+ 
+ 	bool			multi_master;
+ 
+-	/* For checking slave events. */
++	/* For slave events, the interrupt handler and the end of a transfer. */
+ 	spinlock_t     slave_lock;
+ 	struct hrtimer slave_timer;
+ };
+@@ -737,23 +738,46 @@ static int i2c_imx_start(struct imx_i2c_struct *i2c_imx, bool atomic)
+ 		temp &= ~I2CR_IIEN; /* Disable interrupt */
+ 
+ 	temp &= ~I2CR_DMAEN;
++	i2c_imx_clear_irq(i2c_imx, I2SR_IIF);
+ 	imx_i2c_write_reg(temp, i2c_imx, IMX_I2C_I2CR);
+ 	return result;
+ }
+ 
+-static void i2c_imx_stop(struct imx_i2c_struct *i2c_imx, bool atomic)
++static void i2c_imx_end_xfer(struct imx_i2c_struct *i2c_imx)
+ {
+-	unsigned int temp = 0;
++	unsigned int temp;
+ 
++	temp = imx_i2c_read_reg(i2c_imx, IMX_I2C_I2CR);
+ 	if (!i2c_imx->stopped) {
+ 		/* Stop I2C transaction */
+-		temp = imx_i2c_read_reg(i2c_imx, IMX_I2C_I2CR);
+ 		if (!(temp & I2CR_MSTA))
+ 			i2c_imx->stopped = 1;
+ 		temp &= ~(I2CR_MSTA | I2CR_MTX);
+ 		if (i2c_imx->dma)
+ 			temp &= ~I2CR_DMAEN;
+-		imx_i2c_write_reg(temp, i2c_imx, IMX_I2C_I2CR);
++	}
++	temp &= ~I2CR_IIEN;
++	imx_i2c_write_reg(temp, i2c_imx, IMX_I2C_I2CR);
++	i2c_imx_clear_irq(i2c_imx, I2SR_IIF);
++	i2c_imx->state = IMX_I2C_STATE_IDLE;
++}
++
++static void i2c_imx_stop(struct imx_i2c_struct *i2c_imx, bool atomic)
++{
++	unsigned int temp = 0;
++
++	if (atomic) {
++		i2c_imx_end_xfer(i2c_imx);
++	} else {
++		/*
++		 * The interrupt handler runs under this lock: from here on it
++		 * finds the interrupt of this transfer disabled and cleared
++		 * and an idle controller. i2c_imx_slave_init() enables the
++		 * interrupt again for a registered slave. An atomic transfer
++		 * has its interrupt disabled and needs no lock.
++		 */
++		scoped_guard(spinlock_irqsave, &i2c_imx->slave_lock)
++			i2c_imx_end_xfer(i2c_imx);
+ 	}
+ 	if (is_imx1_i2c(i2c_imx)) {
+ 		/*
+@@ -1121,6 +1145,9 @@ static irqreturn_t i2c_imx_master_isr(struct imx_i2c_struct *i2c_imx, unsigned i
+ 	 * the ISR, SMBus devices may timeout, leading to a bus error.
+ 	 */
+ 	switch (i2c_imx->state) {
++	case IMX_I2C_STATE_IDLE:
++		break;
++
+ 	case IMX_I2C_STATE_DMA:
+ 		i2c_imx->i2csr = status;
+ 		wake_up(&i2c_imx->queue);
+@@ -1172,22 +1199,21 @@ static irqreturn_t i2c_imx_isr(int irq, void *dev_id)
+ 	struct imx_i2c_struct *i2c_imx = dev_id;
+ 	unsigned int ctl, status;
+ 
+-	scoped_guard(spinlock_irqsave, &i2c_imx->slave_lock) {
+-		status = imx_i2c_read_reg(i2c_imx, IMX_I2C_I2SR);
+-		ctl = imx_i2c_read_reg(i2c_imx, IMX_I2C_I2CR);
++	guard(spinlock_irqsave)(&i2c_imx->slave_lock);
+ 
+-		if (!(status & I2SR_IIF))
+-			return IRQ_NONE;
++	status = imx_i2c_read_reg(i2c_imx, IMX_I2C_I2SR);
++	ctl = imx_i2c_read_reg(i2c_imx, IMX_I2C_I2CR);
+ 
+-		i2c_imx_clear_irq(i2c_imx, I2SR_IIF);
++	if (!(status & I2SR_IIF))
++		return IRQ_NONE;
+ 
+-		if (i2c_imx->slave) {
+-			if (!(ctl & I2CR_MSTA))
+-				return i2c_imx_slave_handle(i2c_imx,
+-							    status, ctl);
++	i2c_imx_clear_irq(i2c_imx, I2SR_IIF);
+ 
+-			i2c_imx_slave_finish_op(i2c_imx);
+-		}
++	if (i2c_imx->slave) {
++		if (!(ctl & I2CR_MSTA))
++			return i2c_imx_slave_handle(i2c_imx, status, ctl);
++
++		i2c_imx_slave_finish_op(i2c_imx);
+ 	}
+ 
+ 	return i2c_imx_master_isr(i2c_imx, status);
 -- 
 2.56.0
 
