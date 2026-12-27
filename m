@@ -1,104 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798311540;
-	b=IcD9yYO81gMqSHO64Npcfev7/Q440frl7yqrktkgN+hbMOokQlNF2xLuZ0yt6MrvK3Ag
-	 xutdXP/CJM4fdzKLU/z9QPuOCfHzm01AflduUByHV8OmG3K54lN2O5tAqiSrmBrCsRq7p
-	 eMykfwHV7/Ksfpvf266C5/61HL5upWRqyNL2BQSp01xQtBFFhyIs26GxD0N0s/YrtAWAt
-	 Tnhv2Dywuadu0kHn/k1owhObUk4sjJ6Qrwo22RtRMg2g/yqcxlkFzvP/h3OMJsDgQPknN
-	 YKeLYpgEuR08qfKfDvKFdPFgwJrEFdvYzv6dsSexGBK3eozqHD67i+yNs3g5rPU+EFA==
+	t=1798380685;
+	b=CXEAKMc3Pbj5c0Ie6qMh4BTEOg+juqr37DopTBiAgfm3tr+PNjZ/vsv7OE8bAYfe7c5W
+	 Gbrryc+oTaaQ6l6PJtfh99lJvmy6GgmuJKh4oUE5hJy9+PuvgEokgiXwXGaahaPJCPqXv
+	 N70p2mnPCy0K+8y+UuD4qxNhIbp8KMtY0ZMncot8MiWiu2GzW2qHQJJOdivIoSZjNqxIl
+	 DwUGJle0qasOur8wbQtC22NRIm68htGYrjXfBaF3FgDaeb/3EV1Q5VVAf0bBJvFsBmotB
+	 SV8Ow4XyaBfvKXzFkTft0/NCHyHpVJFKRe2f8DKxd33P/p3Gu/yhI8x++cjoRji/xJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798311540;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=KPyTBTx0/OJRNWvVcTzyDGAp4GpAjz83fchwkRVIwXc=;
-	b=IuiGqiHiHjYr5OlmJ1TvneWb30GXgNqUi9ys0y+XP6voELevAWtoKQwpj1tEFKPRqwMY
-	 q4kT6nCxuY3h3vfAOIQAseKrsECYkSyLusHFtDoDDP7IDVgVDaZjtLN5T3hT5HXwmo1RY
-	 RUOSYCxKHqqzyHF2cf3YO/HakWOrGZzSTrbmf0q/QYM2Kkjyht9VuSc8bgUAbWfK6mbjz
-	 aogqvSOJOt/kq/iIyhPnd7zwnuldfMR+sT70pkEmI/LzICvvjthTQf3b57aKitvGE9Gcd
-	 TPiTrLS/y1cdhzkbWsEHpjHgkphlIVxafHInpMo56/Hj9YMXYUWCx1C2ncb20DMwIIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798380685;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type;
+	bh=fLEgqUdBIbE6apXhN4VqEkFS8VStDyMuQeMUC/4mkBI=;
+	b=ON7DNS+PurMidc5vt+sDbq1NkMMo5Y8Lx4/n/N94crJ9xkQ1b92AHaMHIoQIeI3r4dZU
+	 5vwgM4f9dcuvtgF56V0v9K3TjDLntJelFhwb7TQTLuIyw3lWqMF1KUfZPnQ/IlzGNFmDF
+	 NWAg39TIB1RrnLRW+mBvNIOW9RTr7rQBIMJ/3nN03spK1vgOkvGLXQhdnrs7Fzm0qS7+N
+	 ckRAQkZaa6UG3l6X2UmVxFTKA0+tjAanMkV/DTbz5RKnUbLNTewLUstQNSvutOFK8N1fs
+	 zOF38Nmp0+JUA9c4xIrmZxcYkdc9OTT9W84p6BYUdm8xsZSx8/lLTlgX2tzUQccSCJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rX33hoUY;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=w3reV6tx;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A8E2606A320
-	for <imx@lists.linux.dev>; Sat, 26 Dec 2026 18:58:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A8E2606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07E34606A31A;
+	Sun, 27 Dec 2026 14:11:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07E34606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rX33hoUY
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4ed62c3bb67so2446965f8f.3
-        for <imx@lists.linux.dev>; Sat, 26 Dec 2026 10:58:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798311538; x=1798916338; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KPyTBTx0/OJRNWvVcTzyDGAp4GpAjz83fchwkRVIwXc=;
-        b=rX33hoUYOX+6yOvtNu1LB2CUTeivJluQ+K9B1uIOlcyg6Cs1cytxDDCBewHTCtl/fu
-         ZlQ4kmZQJlmNqsMorO+nnrZeWmKnrJp7aS9HNf8f2KdUvcTvYUEvlDsyJ4T4oPHVAihn
-         eDWWpXiLew1QDetiF23XXTt0NBwU1kY9uHgprkzuof0NQO/svezzxX2MWXk/IAEO7bWJ
-         nDPm7X0UJrijhmDOGqXAb2W9YJQW0KEPf8JJ+bHAfjvHtS9/xcfIVxcH1v90JIcFgAx4
-         PkVJjNygxnovZNVAxfG7xpZpqn7vj2143ZpN5igDqif3u0LgV4qfA1ThgMyCgIa0Y26Y
-         DU1A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798311538; x=1798916338;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KPyTBTx0/OJRNWvVcTzyDGAp4GpAjz83fchwkRVIwXc=;
-        b=vpxXD8yjSEQ1UeOze5l+w/STUaKVZsBldEZc5ikIf19zAzTixzUS+c9pA7NOKEWKIt
-         wIOLJYIGOuoPlsRU/mFpPfVHjn6a5vWxTCRVf9rbAPotlJUZw81V9lw4U3OkHLzu5oxf
-         5IICDfQSreHZjXirUgrp/Vz3nL3M92k6jyru/m5PMoe03KaE0GWM96LXIvdez4oLclEa
-         0//jcTzLGcUr0gnS6x+9K0065Qun+64DF2azRCUm+Tbl6+x8zNteWIqQmt3LxMNayzwA
-         tEH15ipb+vC19+WcZdOL1zwtkYWpE5yMLaKVlCbMn/ok9DMPZgVscAp+144xOSZn5eoK
-         saog==
-X-Forwarded-Encrypted: i=1; AL+hErEZ+V4dWSzIEq5G/bCEJ7FxrgtpoA5qkJXPxmaG2ZfHfSu+eH8PeO2uksL16ubzSSo3wqc=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHIAoe2g3asrUPES2yZ5uuz0AZv+uvDboBkAQlM6xjT5tWrI5Kn
-	UbWQliLbnKElQ247nTPLmCwDOvZa1WhAc0loeRTIZ88/UcEZoyLLNez9
-X-Gm-Gg: AZFdTZcU83UutVDsiap5qTVup30NJ9E4617ezaCWbcGQVdwU2s7axsXdUNPkpyz1qXp
-	2hbW3117B64Uwew0xWtiQ/noWq0WyebEEkUwKdcpZdTcG+CHLCGyVRuY+UWNq9N83j8W/sOF0Hy
-	ClAhWEPCyMeA6t8IoiWUXbdw0m67fv/Snl8mbTHZwJkNMU3YG+egLdtaLNEkpfIVW8AAl7CJWqm
-	tuHMIM5EO6uZIUXg5V4b/4xzn88kXk//atbs/TnDyBDlZnu24qtz13FB+DNKAjK4HZnGBt9Thvb
-	jen/9kDYVPmYI20B4oQFwikSDQKKE1ZqOuq2hWUNaKuelSVlC5TbwKL9GOcvMGdF4hpIlN30nP1
-	ZybMRD2XiRuAenaZUZihMLAJuAyvNYpUJ/ivL7VgSZb9xuXt3swTYq38HuzPlYm8CmC59BoEPM/
-	l/vc1luj+9sF6AU+MwqgkWv+qsCRArp/TzY5WxLIp77SbEngUtJAK4rhNasPOQO8KS7beP4vD8F
-	3eG7TufVab9NP34xHvIth2LG9JG1cgQAhsCQSZFS28nvMNLMlBbSSdhkHa5ouYH+XFi4Tkcs+DQ
-	trSnBYAuSwc+TxeaKTyPPJPpQsxilcaVna3kW/v/GVzScQMpqB9cmYGY
-X-Received: by 2002:a05:600c:a086:b0:4bd:c0fe:1d5d with SMTP id 5b1f17b1804b1-4bdcf8b06f4mr258036985e9.20.1798311538271;
-        Sat, 26 Dec 2026 10:58:58 -0800 (PST)
-Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef1efc1999sm52854443f8f.53.2026.12.26.10.58.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 10:58:57 -0800 (PST)
-From: Mehmet Fide <mehmet.fide@gmail.com>
-To: Andi Shyti <andi.shyti@kernel.org>,
-	Oleksij Rempel <o.rempel@pengutronix.de>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Stefan Eichenberger <eichest@gmail.com>,
-	Wolfram Sang <wsa@kernel.org>,
-	linux-i2c@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	mehmet.fide@screeningeagle.com
-Subject: Re: [PATCH v8 2/2] i2c: imx: return -ENXIO at once when a DMA write is not acknowledged
-Date: Sat, 26 Dec 2026 19:58:56 +0100
-Message-ID: <20261226185856.1602498-1-mehmet.fide@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <sashiko-outbox-289093@kernel.org>
-References: <20261226162231.1483233-1-mehmet.fide@gmail.com> <20261226162231.1483233-3-mehmet.fide@gmail.com> <sashiko-outbox-289093@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=w3reV6tx
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=fLEgqUdBIbE6apXhN4VqEkFS8VStDyMuQeMUC/4mkBI=; b=w3reV6txK5jMQIG5qf+LtZ0mhs
+	C8UEOXirooaoX4+0y1yDHOnzkUwi/WB1R+D7oqV0silhQs/1O3KOERv5TFGr+tkQzRkP3WnAGblPZ
+	51X/Mm9IDtMg8F3sYzNta7+X9KtcPI/C0eV+EZIDDQOpjFSJSPkmwSSf4cr9JoQhNUC9pWUlbOMln
+	wCWwoF8RTvZP358TgDiU8nQQf6ZrkSBNBdTfcQeJxpUscovNiKP+rdC1j0m86hvzcpmT1TLyyFAR9
+	OUeFFDPClGDHNFUg+VT0a+4wBopuJFbBheBNXQmR6H473A0Gt/LROFzjQ5z5E9Q1ystyQySQYLh3Z
+	bdxLAQJQ==;
+From: Heiko Stuebner <heiko@sntech.de>
+To: Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, Yuho Choi <oss.patchbox@gmail.com>
+Cc: Patrice Chotard <patrice.chotard@foss.st.com>,
+ Krzysztof Kozlowski <krzk@kernel.org>,
+ Peter Griffin <peter.griffin@linaro.org>,
+ Alim Akhtar <alim.akhtar@samsung.com>, Frank Li <Frank.Li@nxp.com>,
+ Sascha Hauer <s.hauer@pengutronix.de>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Fabio Estevam <festevam@gmail.com>, Linus Walleij <linusw@kernel.org>,
+ Alexander Kochetkov <al.kochet@gmail.com>,
+ Srinivas Kandagatla <srini@kernel.org>, Vineet Gupta <vgupta@kernel.org>,
+ linux-snps-arc@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ linux-samsung-soc@vger.kernel.org, imx@lists.linux.dev,
+ linux-arm-msm@vger.kernel.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Yuho Choi <oss.patchbox@gmail.com>
+Subject:
+ Re: [PATCH 08/12] clocksource/drivers/rockchip: Put the clocks on init errors
+Date: Sun, 27 Dec 2026 15:11:14 +0100
+Message-ID: <1S74tKlRRVijnVZfIPHHLQ@sntech.de>
+In-Reply-To: <20261224013057.3518964-22-oss.patchbox@gmail.com>
+References:
+ <20261224013057.3518964-14-oss.patchbox@gmail.com>
+ <20261224013057.3518964-22-oss.patchbox@gmail.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -108,12 +75,30 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-> Can this check read a stale dma->dma_transfer_dir from an earlier DMA
-> write during a DMA read?
+Am Donnerstag, 24. Dezember 2026, 02:30:24 Mitteleurop=C3=A4ische Normalzei=
+t schrieb Yuho Choi:
+> The error path of rk_timer_probe() and rk_timer_cleanup() disable the two
+> clocks of the timer but do not put them.
+>=20
+> Put them as well.
+>=20
+> Fixes: 468b8c4cf396 ("clockevents: rockchip: Add rockchip timer for rk328=
+8")
+> Fixes: 5e0a39d0f727 ("clocksource/drivers/rockchip_timer: Implement clock=
+source timer")
+> Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
 
-Yes, between the dummy read and the assignment in i2c_imx_dma_read(). v9
-tests I2CR_MTX instead.
+Reviewed-by: Heiko Stuebner <heiko@sntech.de>
 
-Mehmet
+Though I guess in a real world scenario, this won't matter much.
+
+If the clocksource does not come up because the clock controller failed,
+the system will have way huger problems and not do anything at all.
+
+
+Heiko
+
+
