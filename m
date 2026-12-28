@@ -1,77 +1,134 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=161.97.139.27
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798486680;
-	b=iNYfyUmG0vEms8u86I0by/sebqexuYo0jrXC0Qebjryi33ycwrE2AcPioXTxcBgD79qU
-	 jz4pFhPECLC6YzA4etxm9+aDqX/a9qsyP21h7ZhlHsuzPyKK+Vcgyz5AP9jiHTwKTUDuX
-	 E+8ydLf09YeykQ4rEBT1odWelzSm2aJSa20a7sID9fI8hKXOO7HqXWvqLsPjwnvUqCWpc
-	 9NQts9HWiFb20JtkyH9mzSkyHAwrE77DpK7w0rC/lYq3dx7qdVKmCrL+HwfO2codbZ4sZ
-	 4fKJGzMSQXJjUrLo3dn8D6bBL3zZpxEvyQkjbAEwdqVdLwwCDu20ZD9P+EY4XkNnEbw==
+	t=1798498403;
+	b=vi7uiJaTgqPP7DuKcjBJO+lCuCgX5N/FxV3Fs8NgE+wYppuDGm0/MVwl2uHkNJGVtCO/
+	 bSegcUw6+oVHoqDiwGCK0jNeZK4pVRJo2M8EAbDpIioinVkjPPcnPtJK7TCLCAoTJfGLl
+	 rh05PINe7t9ZDt76oiamQbVO/456W8g8sfuVO06mzXSkVViFNQwQdI/uKIBxdkReIo7CJ
+	 cmWCLIdJC2d/U2FPD/QshtsDkr3kfqWvogEwTmq3IojO7kH3oH81XfUKsZuEia+x2VNrT
+	 Zu+YA+6Wldq248rNa5GamloUsLsma8Erup9y6Kl0dlQ6B8PM3UHJsCODgH6JVcE8Fng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798486680;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=AyK2WyFaaiQpPpamxZLGPKml+fjDJJO+pGISBAFNLCo=;
-	b=IJpmKHbkmKBAtExgjQER3Aso/vEzLxD/ST1IGZ3jVbWeT7P6uU4eLpYM5y9WZFK7EwhF
-	 6ObrDDLWB/QA3g9zqST4RlZhzSQm9vxp+oI4Zub4cgSkXf56VLETloeDbxlBqONgx6fdh
-	 mfo0mbUqciqrTFdRhznh1gJ6uk5XUGxjYid5fS5jCAbJWePzbPqAsQdzSoIT4V/uEQ0Ys
-	 I6r4oyko4qa2OdFjrpi9ExQ6Ui96JNim1ei9xn8a7KIUn9zQQIDd4c1qeRD13iZO5XS0f
-	 EpVVe8oRs1I4Xl/XgbW7Jhzxw1TaVr7TXCJIYow8NS8hM9corsc04kIQwFxIa+tl3hA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798498403;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Type:MIME-Version:Content-Transfer-Encoding;
+	bh=puCsvY6a+n/rBIwNZKHSGOB0BjHaNBARHhR2kQQUVKE=;
+	b=yUVYxbQDsNBngcBk+6ZKrqsybUm61/ITJVNHBeUlWyXyq7jHRZrFGtqs9Xt3ZdPMy40T
+	 SA073hcUUNB6h/EvEGrU/LyjQP8UJULWqTlb9eLWQFIqCyZ1W5cW/oiAIqWf4aA/GzYlH
+	 CFpDhuNCH+soNYXZi7OhXQZhZH8OB0XAmPG6N4BFcKL2tJ4/aHKBG+7e1XUbgRSqO5VJa
+	 3lJ2HVavy/hy05DHR3/ruCIeEtsf9SMWNBe3Vb7DPuw4QsBo3GoGcyeuuFHjU3zcawQO9
+	 h80br7DQQ9RzYCXmej+4Blc/Ys07Y00iZBcyC47O12vA2OtM1iTK+1TANeseftv7P2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=WhKPP2z8;
-	arc=none smtp.remote-ip=161.97.139.27
-Received: from mail2.andi.de1.cc (vmd64148.contaboserver.net [161.97.139.27])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yKxJNhT6;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2C66606A684
-	for <imx@lists.linux.dev>; Mon, 28 Dec 2026 19:37:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2C66606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7B6C606A69A
+	for <imx@lists.linux.dev>; Mon, 28 Dec 2026 22:53:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7B6C606A69A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=WhKPP2z8
-Received: from mail.andi.de1.cc ([2a02:c205:3004:2154::1])
-	by mail2.andi.de1.cc with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <andreas@kemnade.info>)
-	id 1xiGXd-00000005RhE-2kiA
-	for imx@lists.linux.dev;
-	Mon, 28 Dec 2026 20:37:57 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=AyK2WyFaaiQpPpamxZLGPKml+fjDJJO+pGISBAFNLCo=; t=1798486677; x=1799696277; 
-	b=WhKPP2z8GZ2g7XTDacoSAutvC5hs8mJ6SavELMUtyoiWupGSwtLosyh+w65IqZdW6QfYTcopJgv
-	GW5G9IpfLY521fcNdYfG5MhniQcOFfaquCZq2R1fgSunLlfFCucqYrRlgbCGc+QQAPocz2VdADx9t
-	pVgzXVL41thuhab/Gckfaqzrh7/IIwW7PgkXyB+487lVLFg8OVtlBcx7teEJJ9B2vXOHHDOUNS+JD
-	zBo8OBgUNoGvGQBFrtuYD2/g3E3mrEejdeYHUo60oGD1qpbdiDSFKIcf1+ZxasFrRnhy1uiy9Ei8V
-	yO7L0VTEtEd/cXvGe1DH/mbcWIAY/xi7LmSw==;
-Date: Mon, 28 Dec 2026 20:36:29 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Luka Panio <lukapanio@gmail.com>
-Cc: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>, Jingoo
- Han <jingoohan1@gmail.com>, Pavel Machek <pavel@kernel.org>, Griffin
- Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Helge
- Deller <deller@gmx.de>, Frank Li <Frank.Li@nxp.com>, Sascha Hauer
- <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>,
- Fabio Estevam <festevam@gmail.com>, Russell King <linux@armlinux.org.uk>,
- junjie.cao@linux.dev, dri-devel@lists.freedesktop.org,
- linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-fbdev@vger.kernel.org,
- imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2 2/4] video: backlight: Add Awinic AW99703
-Message-ID: <20261228203629.32880cc8@kemnade.info>
-In-Reply-To: <20261228173355.56119-1-lukapanio@gmail.com>
-References: <20261202-bl-aw99703-upstr-v2-0-cc41570c0404@kemnade.info>
-	<20261202-bl-aw99703-upstr-v2-2-cc41570c0404@kemnade.info>
-	<179681574315.43862.5332645907446183833@kernel.org>
-	<20261216153239.4107a2ef@kemnade.info>
-	<20261228173355.56119-1-lukapanio@gmail.com>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yKxJNhT6
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b589050416so3906211c88.0
+        for <imx@lists.linux.dev>; Mon, 28 Dec 2026 14:53:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798498402; x=1799103202; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=puCsvY6a+n/rBIwNZKHSGOB0BjHaNBARHhR2kQQUVKE=;
+        b=yKxJNhT6hgBH5nRf+IEDkMwZoUuWF5CNh8U8Hf/5YLCiuY4leS5PHK9diwLFtgoYPv
+         mt+ZeAidS5AxJtBGaBeHoQ5BjZosqlOmhXx72zbBJ24/OQcdqIBU4JXy0MrP4rqash1R
+         ppOW84rqbdXwt++OTz03oqBmRYM4qRTwi2hMDYJITKwl0zmBdpTZl9d9cjeeY31k3mCa
+         0a7cwbMPvCvT+uNoqobnrmogMelkletW/GOZgLNr8osPBW4i4wyD/Rgb+XmnJt5+43lH
+         s+ShHWLX7C8jzBooVUUlTD2PC5hm+QTKeBQ1Gt9sp8BDlSgJCmDYui/yxIKY7mJGcYOM
+         uvSA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798498402; x=1799103202;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=puCsvY6a+n/rBIwNZKHSGOB0BjHaNBARHhR2kQQUVKE=;
+        b=qk7JMRiJKJ5C1nUaw/lZzdf7MGgeXMb/wBE9GYvBKB/6GJV7lU9D6OLNteHKYPx2+1
+         xNE/vsOBIF7E5o7o7uCcj4u+nkdyi60EKUJXg81toabkBWc+jWrw66GeODEGx8+2nWJ3
+         PQ9hHVRvDgPcNBXqHFZGvpJC0HsySBJI40HzcyEi7+MqJSPJr48dFSEFEbirhe2V929W
+         2FJWpVfHayf/j+vIwa8OLSlRjwiK7GMP5/M8ViiduGMY3yVVyjZ41eBv7igGRmMae+cV
+         yinq91YKnd4Tk05I/DtRZDhDcY5zOIbYD/0qwsBSyUyMZHjLUbs/ieBiLKfMUJgadVnQ
+         1akA==
+X-Forwarded-Encrypted: i=1; AL+hErEc6CAeRxCGM6atSLDN4ZBWMmVSOSExjB0dyCTCn8Xg26BGoHkIHkwoVFwyuCfRxyQoKfw=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHIv0aNdKQSjLhUkqAMJPEB0O6ucIV00SUpO6L2VLE2hspU/8Gj
+	EBFSBHeGa6Kgiw4m8qffFM2Pd3NpiLoyEEeSf1WWRP8Ydimw/LR2wYOG
+X-Gm-Gg: AZFdTZc25zsKLGQ+Sg3GG6fgHzwXxLs2PjHUjoWgcgf3D0T5evT9CcQKQGYWa4h5aca
+	VOqXCfoapgEnNUjotnmsUbbIB+UCgMAGcdD6hqapNtO98IxFlADGNEKa3xUFp7kq6ktC5eAXdRx
+	IkkU4C3IXJ4hx2ypkP1sEDyzsM6CjjxfpFXM5muQumbvOzZon3tjN/Zf0gXVLD/67ux1Lv6hYD9
+	ToxmFbh0FSGYkesFMbM1YajDyMbbBRmr+JRN4R5i9ZLtASf1BO3GsrsHzI7m2oqp7HSNMDxex76
+	eZqVX3XjSnRbAJYKneN5b/0qL74hGgty++MD7fa936pqdJnsJ2Xd+ZS81IwWkz1MKZCPk7IMLXn
+	nZ8RS3j16GzfFuW/Cbn8QYJpcFaZw5mO4eI9x10bOckYQZWJxtPx5dgpFHcZKipjS6Wn3gPxEvs
+	Dv7FyfGhh5GEHKs2KfIK7c3odwUxTUSgalzjjXdQ+jKr4VTXZR9r9r2tjx5ZActbgDVlsjcWFC2
+	R365ClG5YQbGFjZ0qD7IW5wlvl9yO7q3/H+dIm/+aF8BxeTTCJyJrzVgmZ2Vm8pvHwmvgebomwL
+	wZ9VNp55wivXiCuLwop7jGRPYDkSncFLz90FcsPLnvzcAQVx5p6bpZhAmAxPENXTAAegLD/kTtl
+	8pB5/gMreMaTAWad8iRuCCaesjiSbrgkr81nHM3mOOxGXMFGmA9iQriO3r6UVxqwArVqQSiZ2L5
+	hg
+X-Received: by 2002:a05:701a:8155:20b0:1b7:7abc:76f9 with SMTP id a92af1059eb24-1c9b6b6c45cmr20033720c88.12.1798498401709;
+        Mon, 28 Dec 2026 14:53:21 -0800 (PST)
+Received: from localhost.localdomain ([177.37.182.76])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm85607251c88.7.2026.12.28.14.53.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 14:53:21 -0800 (PST)
+From: =?UTF-8?q?Paulo=20Jos=C3=A9=20Rolim=20Braga=20Filho?= <paulojjj@gmail.com>
+To: Brian Masney <bmasney@redhat.com>,
+	Ulf Hansson <ulfh@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Georgi Djakov <djakov@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>,
+	Artur =?utf-8?q?=C5=9Awigo=C5=84?= <a.swigon@samsung.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Hans de Goede <johannes.goede@oss.qualcomm.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Saravana Kannan <saravanak@kernel.org>
+Cc: linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-arm-msm@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org,
+	Alexandre Mergnat <amergnat@baylibre.com>,
+	Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Xuyang Dong <dongxuyang@eswincomputing.com>,
+	linux-sunxi@lists.linux.dev
+Subject: Re: [PATCH v4 1/9] clk: implement sync_state support
+Date: Mon, 28 Dec 2026 19:53:08 -0300
+Message-ID: <20261228225308.14967-1-paulojjj@gmail.com>
+X-Mailer: git-send-email 2.54.1
+In-Reply-To: <20261206-clk-sync-state-v4-1-5990a685ecc6@redhat.com>
+References: <20261206-clk-sync-state-v4-0-5990a685ecc6@redhat.com> <20261206-clk-sync-state-v4-1-5990a685ecc6@redhat.com>
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -81,47 +138,47 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Mon, 28 Dec 2026 18:33:55 +0100
-Luka Panio <lukapanio@gmail.com> wrote:
+Hi Brian,
 
-> On Wed, 16 Dec 2026 15:32:39 +0100, Andreas Kemnade wrote:
-> > hmm, it is defined in patch 1. I cannot reproduce it. Did something on your
-> > end mess up with the parallel submission of two drivers for the same chip?
-> >
-> > In general before doing anything else, do your review comments indicate that
-> > you are fine with having two separate drivers for AW99703/6? Looking at the
-> > diffstat for adding AW99703 support to the AW99706 deos not look like much
-> > similarity.  
-> 
-> Some context for Lee, since the two series were never linked on this
-> thread: I posted a separate AW99703 driver in October [1], and Daniel
+On Sun, 06 Dec 2026 20:49:34 -0500, Brian Masney wrote:
+> - The sync_state callback will be invoked for each clk provider once all
+>   consumers have probed.
 
-And you are replying on a separate AW99703 driver, I wrote in parallel.
+Thank you for this series. It fixes a boot hang that I can force on my
+Radxa Cubie A7Z (Allwinner A733, sunxi-ng clock driver).
 
-I have put /* backlight aw99703 at 0x36 */
-in the dts hoping that that will help me get notified if someone submits
-a driver. But no tool picks up that.
+earlycon does not hold the clock of its UART. If the UART driver has not
+probed when the unused clocks are disabled, that clock goes off while
+earlycon is still printing, and the board hangs. To force this, I kept
+8250_dw from probing with initcall_blacklist=dw8250_platform_driver_init
+and booted with "earlycon keep_bootcon":
 
-> asked for it to be folded into aw99706 instead [2]. The result is v2 of
-> "backlight: aw99706: Add Awinic AW99703 support" [3], which Andreas
-> tested on the Kobo Clara 2e and gave his Tested-by for. Both series add
-> the same compatible and the same awinic,aw99703.yaml.
-> 
-> Andreas is right that the register maps indeed have little in common, which is
-> why most of the AW99703 part is per-chip data. What the two chips share
-> is the rest: probe, HWEN and supply handling, DT parsing, the brightness
-> write and the enable logic, and the fixes that go with them (the chip ID
-> read before HWEN, the initial state fix Andreas sent).
-> 
-One bit to enable, two brightness registers (with a different bit count on both
-chips), one gpio to enable, probably a lot of chips share that.
+  without the series:                      hangs (1 boot)
+  without the series, clk_ignore_unused:   boots (1 boot)
+  with the series:                         boots (3 boots)
 
-> Lee, Daniel: please tell which way  you want it, and Andreas and I will settle on one series.
-> 
-Yes, in the end it is you doing big part of the maintenance work there... 
+With the series, the clocks of the main clock controller are kept, as
+the log shows:
 
-Regards,
-Andreas
+  sun60i-a733-ccu 2002000.clock-controller: sync_state() pending due to 2500000.serial
+
+In a normal boot, one clk_summary capture of each kernel shows the same
+hardware state with and without the series, so I saw no unused clock
+left on by it. The only differences are mmc0, bus-mmc0 and their parent
+ahb-store, which go on and off at run time with the SD card.
+
+The kernel is v7.4 plus Allwinner patches from the lists (the A733 clock
+driver among them, now in mainline) and local ones, one of which adds
+the CPU PLL clocks to the clock code. Both kernels have the same patches
+and configuration, apart from this series. CONFIG_INTERCONNECT is off,
+and I did not check the power domain part beyond booting.
+
+The whole series was applied, but this tag is only for the clock path:
+patch 1 here, and also patches 4 and 5 if you want to add it there.
+
+Tested-by: Paulo José Rolim Braga Filho <paulojjj@gmail.com> # Radxa Cubie A7Z
+
+Best regards,
+Paulo
