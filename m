@@ -1,63 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798499147;
-	b=hu36z7EYL2beuVqtn1LtL1WYsowp/Yey3/94lsrlhZHXXvakfnoBWFczbjDW3Yb+ObcQ
-	 OOZSaa475YGclGusan5URK3aVkeAPEgPEwa+8LE31pn2XbVYwA3w/CgTW3EYD35v4uEeY
-	 TpERDm/mP848iqn0lFfu9P2E2ss3NukOGguSRoVRf+uwqefaFSZZjUFJWdC+ByxmmVefi
-	 2NZQXOulLHi1vxtuOe1XqBEfr9dXKoUzfcf72vYTYDOHvrJZbb/7YsP11NWAoofYGriNN
-	 z4AclhPBbuytILkX1nobk7NYLC8G3z8TZoL0lNeSZxdFyjLUJiq2qBDZA09OPKjIhJg==
+	t=1798504505;
+	b=2Xa4tY9bMvVZpbuYInjqzu4fGIVvgM+UysIiKoDSBe6LVef6kqdhqHNtJDP5Iq7kw9zS
+	 og5hUs72vC6ToTesXD4pVrlp+x6JbFcXbIF1GUGpvII37D+ghaTZHvNqxTYlOqmuqA6Q/
+	 7iMSffjcOV9MuIjxE88YnjD/DyaTOEhE0xWSdyvbm0auGKFUStHLjaWk/CrgrKaWLf3sr
+	 4bUvonr72MGRHWW4C9DLvDpodCCVDK1karKq6Fvoqwp0rvb4+j94UHlGg/tnwqdi8sMNH
+	 zhh6TKQcxqWA9DDpn6E8ZB7t7ojwMLIAsbWS0vtaja1NH3VZNh8tErje7KDanvNVUsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798499147;
-	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
-	 Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=+mEmr5JchYH3bxFltObG/VWBsfOg3fnVBdiV0yM5R5w=;
-	b=Hx/HLxLpmDD3bjcKg3f1xlZ0NTd55tk3GkzWlFVm/e/ztJ1Wl2Wx5lLdb6hhIKAOOwBB
-	 WpQ3yC/dNXt+qJRG+OlML7+HrhSM20wj8OUIz/dK+Z2DyqY6yV8547d4kZtSqNI2DfbZl
-	 y0cGzBcftCZ8W373cVJ2K4eQprZE1ttfrr2lff32h3RiH/82J+vEWOPKjDXPuHOI3DIBs
-	 jInXaBaq7MCp7I2Wv5Bvdt0AFFGRug0KgUf/XjgY1MqCImhZf+ohHUCeRUQmNNDaj+FMT
-	 uXharbypRLdfg0C+CXyuzBy9w45V586JQhr+CsvAgQFsAM3rRu5eJZL4jrMkxJG5FUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798504505;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=FG8fL7ZiD5h/dlfN0eM0YzsDvr9gWw3jApkgVmeu8aQ=;
+	b=ZuIOq/KihyQLc7dXzHH3Q/VeDLbHQ91QdvLvdsWreLYhn5ZYJNaaeKBC1MgbCyRSDnoZ
+	 tgUaxnWCho0NZKJrrfZTHsw6LKi19RT8+Q373hiMhJX9YMXRlcx9VsufRLf9W2/cJP3I3
+	 HB7Xpgnh0OZ5Q5T3FPDhLpTa/j+8p1+vMFK7xn3cn/Oxy8jDQyWVqZm49CQW+0EtaN+DM
+	 O6YNBeRLqJP46tJu+Hjapc555UenhjgB3SXXNMhbhcUDv/qYKzdDNIKMbs0IhC1CY68/m
+	 wvhjifHPQoiQ+I6tpV0Q/AXM7RhHjHEEVuxXPaikas9rMd+A/y0Cth097JEtke//qfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hSxD4S41;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=2KdwbsEV;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FF4C606A684;
-	Mon, 28 Dec 2026 23:05:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83981606A683
+	for <imx@lists.linux.dev>; Tue, 29 Dec 2026 00:35:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83981606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hSxD4S41
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0E011F00936;
-	Mon, 28 Dec 2026 23:05:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798499147;
-	bh=+mEmr5JchYH3bxFltObG/VWBsfOg3fnVBdiV0yM5R5w=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=hSxD4S4178eF5dmDnimD4uXVDylwdLXzRBRw5ja+AEu6Nx5+fdKci6L4c//9bbBNC
-	 TEJ63vItIw8viI4U5wn1ccZiUVB7bVZLJnBP12nc8BuBIN2tzmhE94XVecZRT1lfGm
-	 z8kaKVoezTqFEZyehkrg7PhnDJCzlzwjp2OwcNwGD9NKoXqElXqJLoCzv9RGG7T6s9
-	 weDWbmctFzrRjtTGzrVdLeSjT9GeyMkFzc5XAwf8NuQqwfCiWHqgJlsJITYJVc5J5n
-	 Vk4/ZJKY8z1/EaPQrLwYZZ64HlhzlFbFAIBirrsRjvezC6xEIxyvyNh66Ub88+rnZ5
-	 7Fkk27us2bQqg==
-Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id C6222436368B;
-	Mon, 28 Dec 2026 23:05:44 +0000 (GMT)
-From: Mark Brown <broonie@kernel.org>
-To: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org, 
- Stefan Ghetu <stefan.ghetu@nxp.com>
-Cc: Shengjiu Wang <shengjiu.wang@nxp.com>, 
- Daniel Baluta <daniel.baluta@nxp.com>, imx@lists.linux.dev, 
- LnxRevLi@nxp.com
-In-Reply-To: <20261220114857.420512-1-stefan.ghetu@nxp.com>
-References: <20261220114857.420512-1-stefan.ghetu@nxp.com>
-Subject: Re: [PATCH v2] ASoC: simple-card-utils: honour the port number of
- a single endpoint
-Message-Id: <179841289907.962067.18343238044190631609.b4-ty@b4>
-Date: Sun, 27 Dec 2026 23:08:19 +0000
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=2KdwbsEV
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 4B598C12D6C;
+	Tue, 29 Dec 2026 00:35:02 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id D4367608A6;
+	Tue, 29 Dec 2026 00:35:02 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9D27111550051;
+	Tue, 29 Dec 2026 01:34:59 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1798504502; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=FG8fL7ZiD5h/dlfN0eM0YzsDvr9gWw3jApkgVmeu8aQ=;
+	b=2KdwbsEVuR4SC4e5SQzwh3B6VIgoVpdqGJEv3T2Qk0y3xm7kzbbBYigWU4dDvzqdPE2q30
+	ziKHhqcMxIbfMOVB0tqBVZDZ6Oz/LrbZZbZ6DNa5+3Q2ZufwASJ40MxqUNXEWFHihmazOI
+	skpIZmknAE/4zPcksfakGc6rJuJTKkvsCz7ubbxSq0cb1a434OhP1JAdptXhFYXwFHrj2U
+	BgAl6Mj8/TebsYRF9hwP1yaPUQxE2mWuXyCh720wMMBCzADB1ZecmtQgqYann6ziUpbeHE
+	z+N6XhOCfwBu0pTZbddq1PrGpqNjDA8tR+cydIdN4NWc54HW145KMU588R+FaA==
+Date: Tue, 29 Dec 2026 01:34:59 +0100
+From: Alexandre Belloni <alexandre.belloni@bootlin.com>
+To: Cong Nguyen <congnt264@gmail.com>
+Cc: Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, linux-rtc@vger.kernel.org,
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] rtc: mxc_v2: fix clk enable-count underflow warning in
+ remove()
+Message-ID: <179850444193.2685085.290342511370898065.b4-ty@b4>
+References: <20260914132505.2356970-1-congnt264@gmail.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -67,46 +70,30 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1154; i=broonie@kernel.org;
- h=from:subject:message-id; bh=PVmZ8lPgd+Asn7I2F2HjEY4t2VEYVkpAq3hcjkYHOPI=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKNXntoFlh/UE5svJx36zi3YXfH6hOJT5589a+rloooZ
- 7y/QpS9o5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABOZ5czIMLlAOCu/4sr68Bnb
- HPQnapyaZfFiuu4eJ9dTjzi/aBpGrWf4n+G8SzbR1sXK5FRJOsPrySltOaYr+P+84bZROLDv4qI
- ANgA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20260914132505.2356970-1-congnt264@gmail.com>
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Sun, 20 Dec 2026 13:48:56 +0200, Stefan Ghetu wrote:
-> ASoC: simple-card-utils: honour the port number of a single endpoint
+On Mon, 14 Sep 2026 20:25:05 +0700, Cong Nguyen wrote:
+> After probe, pdata->clk is left prepared but disabled -- every RTC
+> callback enables/disables it transiently around register access.
+> mxc_rtc_remove() calls clk_disable_unprepare(), which disables it
+> again and hits clk_core_disable()'s "already disabled" WARN().
+> 
+> Use plain clk_unprepare() instead, matching the probe-failure paths
+> which already do this correctly.
+> 
+> [...]
 
-Applied to
+Applied, thanks!
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+[1/1] rtc: mxc_v2: fix clk enable-count underflow warning in remove()
+      https://git.kernel.org/abelloni/c/17d76ce69b70
 
-Thanks!
+Best regards,
 
-[1/1] ASoC: simple-card-utils: honour the port number of a single endpoint
-      https://git.kernel.org/broonie/sound/c/75883ea83344
-
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
-
+-- 
+Alexandre Belloni, co-owner and COO, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
