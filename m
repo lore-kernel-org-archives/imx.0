@@ -1,57 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798644728;
-	b=JeTOff4h8mWqsCMpuDHtJDUxaCQYDS9QEVea2fc9OMxqK8x/NvbP8Ia2GKPt5M/z1XUp
-	 rKG1RjzczwIuhwNECFVmIxd2WKIIK8snmFwb835TGfX3w+t8cAL34Gcv2dWn5sGhLGddx
-	 XeK58nckasai5mjQveJCqi/2srk1YLsxSo6m1GD5YkW6Id3Fxabeq/zcAsgcihYwrSOY5
-	 OVi16o4//0bN+dZEFbEVv5ru54D19KgWYRHJnlIANX28xg/xBWccrzVWVuX0OLM3yhihN
-	 LorNbycMGMep6+vpY0O+Dwzby6qUGsh07uN/ADh414rDTBBji+1uJ/STcZ8An7f0Wyg==
+	t=1798644914;
+	b=41I5P/z0Mmfn90yMuXW7noZMS6R5bDAvBgwvXqg3mZQbXgD1yFhZ1aXAJ2YQyfML26wj
+	 6/jk2547J9jBUVkfNjzzQsR7V2x8t/XjR9mNE9ObOAALj07dPyf9v/rBGy0JJ9yguY5eq
+	 /dW+PTvQWBoCYRVUBIxvvQDCRc6flOY0zhHcDuBgHIQezAR8Qh4/Lu33N0e5i0o5yA5bJ
+	 FA5mPFfhTgSOsvJi7Evpl4HfsQas6Y5PMtEx9wj8HpQFzEn2R+XTdy+TRPp15kgxYfbd3
+	 AGL7eMRtKY9pEbNA1PHOYdyY1PHRsUbfLB6Yl4sHPCMXQLCx/Qnjn/3HKmGcdK5Kfcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798644728;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=v4dqr9LougiO6CCr+qpsQz74x2ZOOFvRi85ZTH7DW5c=;
-	b=V1QMlcp+MHJMKW7yaj+/V2cYH1OhJqqJdJEp9KKAUVHuod8zMuJW9LVOTlnquR8u3kwH
-	 ZNvZx8ex0Qqn4eaTYujutLGQjF7AdY808wIu7GhuAbbivtPptn2lRijXGa8QIrjzcU7Su
-	 a5AUbgTfoDcockr/glK8ELLcDHvez4jPfHU4ED9t5QKGc3vGi+g8WmNnFKW6hr8vZ85f8
-	 7Y9XZhCbMHsqeC16F5rnWZ2eZm5nrU2p5PUAEzdqfj8GHEi8m3q2eMyOviioHqBw8W1ry
-	 Hf4pHp9O7JOGbV4EP7I0DVbE5lUhxg3mR3X8S6BHvLzRJUX2Jm3dhTkqwclr6SBPEeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798644914;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=r/nVWyo7ugMJa4iZKEcTRZfnjHQJn1ZewCKcjxKzh5o=;
+	b=4AdEQ2g2NsRNFbz1yfbG2zr56PirmxgXiUpSWPSUNFBq8xNqX/4imjUxrjpjD/SS0mBj
+	 XwkxOMAyDjLvT4q/d+UBZT5Dy1z+O7JFEreJTvdk+fwJ4bTWkILs54DSpujwCailxe5qR
+	 49tAiyCIlpbiq6Kk0blnKnDiHuyCcH9OSbptJadmROomwEBVvabPOLKZyYacZhZtJf21g
+	 Yh+iXgQ8rZMRnc7w61DnpDcnxGe7GBopWA1/EW9zMLpJ+ukNvJK0cKTLDx0W6lZbc4mUh
+	 wHYzDqpe3ntPn6g9+FmViDxcOaYtT9Vdf1b/P8ImmdlnI9CaDGm2keacvEVAlry9HhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oUzvtXIu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Osaz4qk0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2E55606A31F;
-	Wed, 30 Dec 2026 15:32:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA3D606A31F;
+	Wed, 30 Dec 2026 15:35:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oUzvtXIu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EFB81F000D9;
-	Wed, 30 Dec 2026 15:32:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Osaz4qk0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 941641F000DE;
+	Wed, 30 Dec 2026 15:35:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798644727;
-	bh=v4dqr9LougiO6CCr+qpsQz74x2ZOOFvRi85ZTH7DW5c=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oUzvtXIuxiycnsDVwttsMcqIpt6iCGGoRal7gQF5uqdyFC4SM9IJVs916dRCfBgZh
-	 fYetIc+ePYgxvOcJADw+Ney3HfvtEHkto9CtZFViPveGy0Obx/2r/tA4mBq7WXXBiw
-	 fk4Dxq8V7Tt3ISl2XylrPIVQIrqAt0OfkTFJNBni1d9x3CcZY9kELALj5Bb0Sxi/Uf
-	 1nuGrgEi542BYUb7C2SXbTnn7o/SR2jnRvtxzGTfawPysk39XQOo3NPSmwsuDDlapo
-	 6fdXHcZf3ccjtvrgGqBnNroXcUJ+CBT5cOihjF0ZjcSpsRKKnG4LE95et1laL+9R45
-	 y+dJwT9Sib4uA==
-Message-ID: <sashiko-outbox-292988@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] remoteproc: imx_rproc: always use non-blocking
- mailboxes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Francesco Valla" <francesco@valla.it>
-Cc: imx@lists.linux.dev, linux-remoteproc@vger.kernel.org, Frank.Li@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261230-imx-mailbox-byvalue-v1-2-91fa9742d547@valla.it>
-References: <20261230-imx-mailbox-byvalue-v1-0-91fa9742d547@valla.it>
- <20261230-imx-mailbox-byvalue-v1-2-91fa9742d547@valla.it>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798644914;
+	bh=r/nVWyo7ugMJa4iZKEcTRZfnjHQJn1ZewCKcjxKzh5o=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Osaz4qk0B5No0B+lSQM+KjtfpIcVEWpDGmtUFKr3ynrQa8zL4l1Q1MhALgCfIZLt7
+	 UXWDxm3mVayL6yGzP3yd5xv4NKwdqDU3pnpzUJ3l17QRwo8cGYTvh+a3WuyYrgY541
+	 WBqNjuqBNSb+Ub5tIW0/Qxjk6xFMjdLe+lVffztwEU6rhb1iMrbCvcjfY+0pPklOS6
+	 JvhL3X0NSFL0gbSY98GfhY6QS8YTS0Us0LmZeprzQaD/5KFFEF11H//sESpiq9hYcY
+	 RYhyAaxI7NcbqOGeE9lnkGwrpRfhYPqtOUt7WjYS7fqfJKZj3JBrghaSs0zufoH5OT
+	 s7Awk3PAIS03A==
+Date: Wed, 30 Dec 2026 07:35:12 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Marek Vasut <marex@nabladev.com>
+Cc: netdev@vger.kernel.org, "Christophe Leroy (CS GROUP)"
+ <chleroy@kernel.org>, "David S. Miller" <davem@davemloft.net>, Andrew Lunn
+ <andrew@lunn.ch>, Clark Wang <xiaoning.wang@nxp.com>, Claudiu Manoil
+ <claudiu.manoil@nxp.com>, Conor Dooley <conor+dt@kernel.org>, Eric Dumazet
+ <edumazet@kernel.org>, Frank Li <Frank.Li@nxp.com>, Krzysztof Kozlowski
+ <krzk+dt@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring
+ <robh@kernel.org>, UNGLinuxDriver@microchip.com, Vladimir Oltean
+ <olteanv@gmail.com>, Wei Fang <wei.fang@nxp.com>,
+ devicetree@vger.kernel.org, imx@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org
+Subject: Re: [net-next,PATCH v2 1/3] dt-bindings: net: dsa: Document
+ optional MDIO clock
+Message-ID: <20261230073512.5be05b96@kernel.org>
+In-Reply-To: <20261230145707.213850-1-marex@nabladev.com>
+References: <20261230145707.213850-1-marex@nabladev.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -61,134 +67,25 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 15:32:06 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] remoteproc: imx_rproc: non-blocking kicks can overflow mailbox
-  TX queue
-- [Medium] remoteproc: imx_rproc: dropping sys_off reset can stall
-  i.MX7ULP reboot
-- [Low] remoteproc: imx_rproc: unreachable error check in
-  imx_rproc_kick_tx_done()
---
+On Wed, 30 Dec 2026 15:56:59 +0100 Marek Vasut wrote:
+> Document optional MDIO reference clock and clock-frequency property
+> which allows configuring of the MDIO bus MDC clock from DT.
 
-commit 6fb1c6f47002f871622e7343d3b86cc34990d038
-Author: Francesco Valla <francesco@valla.it>
+tree's closed, unfortunately, and a cover letter please.
 
-remoteproc: imx_rproc: always use non-blocking mailboxes
+## Form letter - net-next-closed
 
-This patch switches the imx_rproc mailbox client to non-blocking mode
-unconditionally, adds a tx_done callback to log kick failures, and
-removes the i.MX7ULP sys-off prepare handler that previously reopened
-the mailbox in non-blocking mode.
+net-next pull request for v7.5 has already been merged, and therefore
+the net-next tree is closed for new drivers, features, code refactoring
+and optimizations. We are currently accepting bug fixes only.
 
-> diff --git a/drivers/remoteproc/imx_rproc.c b/drivers/remoteproc/imx_rpro=
-c.c
-> index 6668390826ee6..d00dcdc850d29 100644
-> --- a/drivers/remoteproc/imx_rproc.c
-> +++ b/drivers/remoteproc/imx_rproc.c
+Please repost when net-next reopens after January 4th.
 
-[ ... ]
+See: https://www.kernel.org/doc/html/next/process/maintainer-netdev.html#development-cycle
+-- 
+pw-bot: defer
+pv-bot: closed
 
-> @@ -728,13 +727,21 @@ static void imx_rproc_kick(struct rproc *rproc, int=
- vqid)
->  	 */
->  	err =3D mbox_send_message(priv->tx_ch, imx_mu_to_message(vqid << 16));
->  	if (err < 0)
-> -		dev_err(priv->dev, "%s: failed (%d, err:%d)\n",
-> -			__func__, vqid, err);
-> +		dev_err_ratelimited(priv->dev,
-> +				    "failed to send kick for vqid %d: %d\n",
-> +				    vqid, err);
-> +}
-> +
-> +static void imx_rproc_kick_tx_done(struct mbox_client *cl, void *msg, in=
-t ret)
-> +{
-> +	if (ret)
-> +		dev_err_ratelimited(cl->dev, "failed to kick vqid %u: %d\n",
-> +				    imx_mu_from_message(msg) >> 16, ret);
->  }
-
-[Severity: Low]
-Will imx_rproc_kick_tx_done() ever be called with a non-zero ret?
-
-With cl->tx_block set to false, mbox_send_message() never hits the
--ETIME timeout path in tx_tick(), and imx-mailbox only ever calls
-mbox_chan_txdone() with 0.  This makes the error check dead code while
-dropping the 100 ms timeout reporting when the remote core stalls.
-
-[ ... ]
-
-> @@ -918,10 +925,10 @@ static int imx_rproc_xtr_mbox_init(struct rproc *rp=
-roc, bool tx_block)
-> =20
->  	cl =3D &priv->cl;
->  	cl->dev =3D dev;
-> -	cl->tx_block =3D tx_block;
-> -	cl->tx_tout =3D 100;
-> +	cl->tx_block =3D false;
->  	cl->knows_txdone =3D false;
->  	cl->rx_callback =3D imx_rproc_rx_callback;
-> +	cl->tx_done =3D imx_rproc_kick_tx_done;
-
-[Severity: High]
-Can non-blocking kicks overflow priv->tx_ch's 20-entry mailbox TX queue
-and drop notifications for other virtqueues?
-
-All virtqueues share a single depth-1 IMX_MU_TYPE_TX channel whose TX
-completion runs in the threaded handler imx_mu_isr_th().  A burst of
-more than MBOX_TX_QUEUE_LEN (20) kicks from virtio_rpmsg_bus or
-virtio_can fills chan->msg_data[] before it drains.
-
-Once full, add_to_rbuf() returns -ENOBUFS while rproc_virtio_notify()
-still returns true, so a kick for another virtqueue (such as rvq buffer
-replenishment) is silently lost and that virtqueue can stall.
-
-Each overflow also triggers an un-ratelimited dev_err() in
-mbox_send_message() ("Try increasing MBOX_TX_QUEUE_LEN"), bypassing the
-dev_err_ratelimited() added in imx_rproc_kick().  Coalescing pending
-kicks per vqid before submitting to priv->tx_ch would prevent this.
-
-[ ... ]
-
-> @@ -1247,22 +1254,6 @@ static int imx_rproc_detect_mode(struct imx_rproc =
-*priv)
->  	return priv->ops->detect_mode(priv->rproc);
->  }
-> =20
-> -static int imx_rproc_sys_off_handler(struct sys_off_data *data)
-> -{
-> -	struct rproc *rproc =3D data->cb_data;
-> -	int ret;
-> -
-> -	imx_rproc_free_mbox(rproc);
-> -
-> -	ret =3D imx_rproc_xtr_mbox_init(rproc, false);
-> -	if (ret) {
-> -		dev_err(&rproc->dev, "Failed to request non-blocking mbox\n");
-> -		return NOTIFY_BAD;
-> -	}
-> -
-> -	return NOTIFY_DONE;
-> -}
-> -
-
-[Severity: Medium]
-Does removing imx_rproc_sys_off_handler() risk stalling poweroff and
-reboot on i.MX7ULP when a prior kick is still in flight?
-
-Previously, imx_rproc_sys_off_handler() closed and reopened the mailbox
-in the prepare phase, resetting chan->active_req to MBOX_NO_MSG.  Without
-it, an earlier non-blocking kick can leave chan->active_req non-idle when
-machine_power_off() or machine_restart() disables IRQs and stops CPUs.
-
-Once IRQs are disabled and secondary CPUs are stopped, imx_mu_isr_th()
-cannot run to clear chan->active_req.  When the atomic sys-off handler
-calls imx_rproc_kick() -> mbox_send_message() -> msg_submit(), it skips
-send_data(), so the kick never reaches the MU and the system hangs.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-imx-mailbo=
-x-byvalue-v1-0-91fa9742d547@valla.it?part=3D2
