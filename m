@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798630619;
-	b=moob3CgrQtYczjPG/TkAtsT6TdcK7frIwT0TinGUKP4MrMa4R6Ye7v+fm8IvAkManm2K
-	 wqZg/hggdaDc8DsM5tW1yOe+KvAhqL7kFQFM9/To6yJKt8ax9YgmuLvEvCqbxPVFP/qK9
-	 R6THRO78/TSAhVso7IKnPQD4tqpQZj3JN+1QLI5/h/5hZg9xxx6XiwNAJeiYVcz6bCz8x
-	 yPa6IiwIJhpM8mXcnhTVvITc7dJmk7JmWR8OwiCUo2d+gOC82HhIYR3uHpLYJda6Khrsf
-	 TgDStXmtceULtrNPO0yJ3K8ylr/78sF87EGv6vKi2B359G5X6C87VCWH0xIF+fPLwHw==
+	t=1798630621;
+	b=QJFuWTRGWrYeU5J6nWy+R25QrdNpRrduBEVGxhXP8WIeBgMe94B8yZ7f9i5Ch2OwQvyF
+	 TXTqG26SP+36Hcc2IrfKJc1gL1dmTNaMpkOa0MY3YoKZetr4JDzEVdwyxYN17ctPc11qs
+	 DBwEFqGRuQKbZQhj4PcvKsUDp8XxodMtFqonBZa7N8WGUirQ/YiV7H/MjBpSwDKMzptTz
+	 fxjeNgfoKR+yqtS1cZC/q76QVkHeNUUXrKkZguPOEyXPtcMQtZmMqWKiQvnzovUPeB0vv
+	 FlTD9CXqKZj2I5raXvxVW3MddalNSTUFLmDB7MoWi22coIT5Y8q1Z66JZGQgnVQRx+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798630619;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798630621;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fvrUfP8JunZzuziY7nBUEwqkeACwYaWtBAJ/evzXjAE=;
-	b=LggpBNHAah7tZ4j2VpOHsoYtuA/rWMrUcDczm4cwsJhbmQM+BCfUd3/deiReCtGF63eZ
-	 3QUedRR4RODxbpXOza9EMCOuU0gxCxsDNTka4o28mkJFUb8uqipcefAhE/sYKSgiHHnI0
-	 VzyE5gCkRZF9Is4FTHNzRGizt8aL2OLH5/O6uMuwtmwjjQYIWTIMEM/IoZJIzIUIqYZFR
-	 FRegvwcih6Gt4Ug/ncaRpNty5tquL94veLH0K2HQKtC4kSunA8UMti2yyVkPUtX10kmVq
-	 xypejxrD67cE4yP6ZE5H9YoEigkbnmBB7+QnMdo+HyRFDuFhHoJQtdevZm3OEgtpcaw==
+	bh=O6tWmOOrN0nYN1P2g041gm63hq/IoHzxzRlmyhmsfio=;
+	b=VPWDbAYpVkUu6NrOgzFX/xo96eFAZ2KmafysuDkBmcjwNyDfRdBX7VWFjd9842h2SXXm
+	 zrUXAWA+/msHFBdvG+1ulir4b6g/FBjSXwjI1VTPWCV0kmOSxuBBhrkRiC1sW3mJrNZsE
+	 UtNWYqAV3njp5cRbfq1mDbnwf3WvOu03ZVgLk2Jvxj6Cycz6U7kzx8+Oiwf3t1K6deafn
+	 TWBKSj7vacfIuWMwXN2b0kHTjrxbnI2GxSONC2OCmAyrHdSPE3jlSYDCEx8Cs18mGHDHp
+	 MZVyPD4MRFGzz0eighSoDdCPkS/LCzxAStUnup0L3egI3dGpdgkqTrlxXZr81owNUeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cYsqoEaq;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aXxFWG48;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9A90606A686
-	for <imx@lists.linux.dev>; Wed, 30 Dec 2026 11:36:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9A90606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A2F9606A6A9
+	for <imx@lists.linux.dev>; Wed, 30 Dec 2026 11:37:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A2F9606A6A9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cYsqoEaq
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4ef5f92842eso5138925f8f.3
-        for <imx@lists.linux.dev>; Wed, 30 Dec 2026 03:36:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aXxFWG48
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4f1416dd8a2so3262949f8f.3
+        for <imx@lists.linux.dev>; Wed, 30 Dec 2026 03:37:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798630617; x=1799235417; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1798630619; x=1799235419; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fvrUfP8JunZzuziY7nBUEwqkeACwYaWtBAJ/evzXjAE=;
-        b=cYsqoEaqBbQsTGfUm7yr+Lohfcp4ciB6S5YIjkVsLrIv91RT14uj/QYfIj+Pa7oAHf
-         e9pIqlGpRWPJ6Uovxmi2Au/BzYF2cO7uoxo4rcI6K3YQxTO96cPSSID9P+/RSIL7jLQ3
-         oWdWVZZRwWFzFct1k2b0sw+uRBhoIZavqQrtSoWbRb8soreQ405mjvlsA8o9BeTD+XPM
-         5TEPqkbbpDd45IsORcK3SoRJ8HvUrm/dBF7GocHI5VucWnJZMb7ashMIT1orDVpvf7Wd
-         DiMHEMxW9IK9te19f4nZ0uw622ZiyEW+/orM3VgrxU5WXl6Sp7s9flJMSaR6VBY1gRBW
-         NlDw==
+        bh=O6tWmOOrN0nYN1P2g041gm63hq/IoHzxzRlmyhmsfio=;
+        b=aXxFWG484yV/fvKG9ftg9W3spIs1LTHHuuUzRRiOY4oxay+oiXNjoWwyIJ0iN8QSPF
+         NEVi+IfsLrU1c4dUypx8ImHdjVLC0DNGBC+m+gYa43QvfA5Su9vJxKis2f4S+7JjsbjI
+         9PMw/HpQKelkjYL5Z1ifgs/jxzh/UEuqvJR08T0OHPv/hJKEUh97R526GeTgVygNvzEm
+         Y1Dvf+2X69eGjxcWtQcDBI++g+u4nCuUoIObbefq6GcyRq8KBddZNjCLnPNO8txw5Wet
+         MfLgLG0m18jPl68h4tiqQRjDirTAiyuDD3avWs8edFPEJVBOFXW26IHdZbO6dFglhal/
+         /9PQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798630617; x=1799235417;
+        d=1e100.net; s=20260707; t=1798630619; x=1799235419;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fvrUfP8JunZzuziY7nBUEwqkeACwYaWtBAJ/evzXjAE=;
-        b=lLKcVodxr2XM90EmDiq0Tm/3yRqyFb6IOdUy7+th5jlH9Hb6AhhhO+8CVttIkOytW2
-         mgtjvFh7Dp7v2X8UcxxneF0a6voD/aW1EU1D5smJ+mqypHAFXkdmSivZSdAUUlKoc3oi
-         IKL5yH8jXYdBlqk6z/LZbrbaBcZk6oZ3KMTCfanXdNn9AwZ7AU0xAQmWSZJp/lE72Vx8
-         LCim/rcpI0G5R5pLjLIpXY2gP/Hag10o6kxV0qfuvCGKCt6MuWlBmt2/ivrDaruYzgP/
-         v2RgQt2aO55ORiaaPEBBX5onEHVEhU+RhV06Cdx85/MyNE6X8MOpmNs5gCa82M6IuvdR
-         FXrA==
-X-Forwarded-Encrypted: i=1; AL+hErFxWn/3GSUIhbZze4xSOfmXp4zJPvgUeaoBlIdNPOm0WBk8I93kbh/bTbj7Gmbzc93hQv4=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEDxJxv5tU+kCvA6VgBI+K9H4muAPh2FSMGWxQyzy97zM7jwyxd
-	VRsIo3m8bZ1myrmsuMVCAmBMCSfOI+a6kpv5akB+fklK+v6fyyOnKo+l
-X-Gm-Gg: AZFdTZfOuQhTtMY1CjJxbATHww6LkeAZN6TjNNm1ck6NdtcXpVkRaghkdDq+/q9uTmV
-	vlGvzf/L9tJTDrIQvQx95ZGn+L7bqsoVDlpsv4WPHECbTdezETfKU8KxAnOly4LEMgAzW2OPSBi
-	5WK3xomKGdnSIzW764JVD2c93ZhNysnBRz+jdG3w4VgkWd7Vx/Baf3KClw58uiG4IYyyjTxS5Uq
-	QkunIKvqOASf7/NtkP+Thf+b6VttPYUbOFFHATHJYt63Okpu81rLN0mm0DJrNp5Aq/DRaO/fiqd
-	wsBf69Ncuofw9sTaE5pIiZ7c5z0x3vRD5EhWnLbELzRExZXD1VgmUJUte3GkA8vCtOVUbyPZj08
-	TX2rQP6+uObsJPrjxl2WL30jmvkMfjLlfP7rAMXxkXVEt3yBvNJ50O4XPb2XOzkECPEPPuxBt2A
-	gK8jJlhlof2iRUoaZnjNhauP/l2E9tkV0Z/5rjhdWtgyWIRnus3J8JoHtTA6afKmnVSTsLBtuJ+
-	N1Pt4kXTYeGUuXwy63o63tGXb5LHBuMsxiqFTc41c8xAzFjnHyCoWBxye2NSJL8VOnTIgnuKxej
-	28+vbRxfRgB1MQywxqiAwoFQJc9tlj8kP8oGrdvfaFUe7nBasPa6Z2y46aDrvhgZqwsTUGAxF70
-	09g3jMa8KWYDXXlVU7V2VDJutlRuwckKIbiRfFqmgTCj1oTKgznECHBTrKvisdEvkkcxULGpv
-X-Received: by 2002:a05:6000:25c8:b0:4f1:6f40:960a with SMTP id ffacd0b85a97d-4f16f409753mr12665460f8f.6.1798630617218;
-        Wed, 30 Dec 2026 03:36:57 -0800 (PST)
+        bh=O6tWmOOrN0nYN1P2g041gm63hq/IoHzxzRlmyhmsfio=;
+        b=0pZSpTptHe++I99/SS+zCoUAbHKF6KVm27I0KdZdkNsJwvfvbLhecnjc9QXfTz02Xz
+         oTsBMwUHxI3RTiLlzGHRhKA6E+WvYznMOZMl4nUyVkDtvmm1F71L3zlFqsfT++MdaM2m
+         nNx0a4jStSFa32NddJhty5HZA0+Lez3VHpjXstoHAg9h31DrBgkPlG9roflY01EeE7D4
+         25olYNZklejTQ40IyApvyVM8EUQ8jl++t30bShNqAPZlO0EDN6VxzsupwtpHdxlI/mG9
+         r/Ml/et2o6ar2uHlExrQLLFbpYsZgVpNpyVXMhxQCsfGg1lWgZMow1sG3gwVPHONbVL7
+         dcJA==
+X-Forwarded-Encrypted: i=1; AL+hErFCQLbG/xP78FOCsVQW132TBDPvRuAjVSQfQI0xUAljerVUMVzYXAUZy9n5SG9ohOCQw0E=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEQx5XPIVVFmFdotxdIPCRpBYUSrAxEIKEtAVCaOLYLlXTaPgb7
+	mvYhBBXtxIbPPwvJG0vyMwt+g53v9Wh7hrxilhv/z2CcZNuuOfh5WMwZPZdidT3wDJw=
+X-Gm-Gg: AZFdTZcyQBke18/k9mRwUZgixAuCVgRBgN5IDpmDZ+XsuT5td6MfnU2pLQ06ytVEngc
+	HvoKFjMxQxgOUn4MW5+j0xoBvQXfjeoVKAIxSsIfIBvuaKh4YBABbz8e7NtWuhTWnbhtItRBbDu
+	kLnZShCQl88EHokESoDY1MVPigJPy27Fr/wa9PenXg+HDHTUYdZMR7FEsyfnow8gvPzoSvlkcNO
+	q1v/0ASMqhqv7+kH92FWM6kCwECXZdtc5gKRrVzUXPgbI6uFtt4+ymkWfe2765wbh2CXkqEUzfU
+	Z8ICVvJyooOr5tHvaaqE/3rXBp13qSvRPsN0rgi11CKsl5RFiUZM/KCe8SKZuv4hp2NzYmQ8XXC
+	TxiU/VY2AcxigG0As9WgYEwnCNnEZG0/SpHIXhmv1wjFsgYqvcKjtgXZKyPKQsXM/cBiKjkX8d4
+	mzT6F8zxzh5rdYLfOY1STgB/2ma57sNMQcvyY2lVFVPVFUswnxSBmI8OOhysLQzcrOjZOxt+ShA
+	GpR6mWE2j97YFsaeYREkZT7v0djhjsOuuHSLKe6khMYnLNPfKUWrUkmUCcF8EeKUf9OxxLTYE69
+	xm0qZ5P3nckmzx07kpQ89rMZeQQX4s319rWGF96Gci4z+v+cwPveZwi9fRR5L7c/RLYPAjbc1d+
+	6tLb7tKLU+T47Ix3aD25cxdns8D6cmQS6mJaeLq3iEyXrYnMIP84=
+X-Received: by 2002:a5d:5345:0:b0:4ef:8e1d:4cda with SMTP id ffacd0b85a97d-4f00e1e65efmr28198256f8f.51.1798630618775;
+        Wed, 30 Dec 2026 03:36:58 -0800 (PST)
 Received: from citron.bnl.ovh ([2001:861:44c1:870::1])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13c5eb94asm43038996f8f.43.2026.12.30.03.36.56
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13c5eb94asm43038996f8f.43.2026.12.30.03.36.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 03:36:56 -0800 (PST)
+        Wed, 30 Dec 2026 03:36:57 -0800 (PST)
 From: Benoit DE RANCOURT <b2rancourt@gmail.com>
 To: Hans Verkuil <hverkuil@kernel.org>,
 	Mauro Carvalho Chehab <mchehab@kernel.org>,
@@ -88,9 +88,9 @@ Cc: linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Dave Stevenson <dave.stevenson@raspberrypi.com>,
 	imx@lists.linux.dev
-Subject: [PATCH 1/3] media: tc358743: Limit the FIFO trigger level to one line
-Date: Wed, 30 Dec 2026 12:36:52 +0100
-Message-ID: <20261230113654.1816893-2-b2rancourt@gmail.com>
+Subject: [PATCH 2/3] media: synopsys: dw-mipi-csi2rx: Use the active number of data lanes
+Date: Wed, 30 Dec 2026 12:36:53 +0100
+Message-ID: <20261230113654.1816893-3-b2rancourt@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230113654.1816893-1-b2rancourt@gmail.com>
 References: <20261230113654.1816893-1-b2rancourt@gmail.com>
@@ -105,79 +105,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since the FIFO trigger level was raised to 374, the bridge loses one line
-per frame at 640x480 in UYVY. FIFOCTL counts 32-bit words, and a line of
-640 UYVY pixels is only 320 words long.
+The driver configures the receiver and the PHY for all the data lanes
+described in the device tree. A source may use fewer of them: the
+TC358743 HDMI bridge picks the number of lanes from the video timings, and
+reports it through the .get_mbus_config() pad operation. When the numbers
+differ, no frame is received.
 
-With a receiver that counts lines to delimit the frames, such as the
-RK3568 VICAP, the picture then scrolls by one line per frame. On a
-Raspberry Pi Zero 2 W, the last line of the picture is not updated.
+Get the number of lanes in use with v4l2_get_active_data_lanes(). It
+returns the number of wired lanes for the sources that do not report it,
+so nothing changes for them.
 
-The limit was measured at 972 Mbps per lane by changing the level while
-streaming. The picture is stable with a level equal to the line length,
-and breaks with one more word:
+On i.MX93 and i.MX95, wait for the stop state of the lanes in use only, as
+a source may leave the other ones unpowered.
 
-  640x480  UYVY   320 good, 321 bad
-  800x600  UYVY   400 good, 401 bad
-  832x624  UYVY   416 good, 417 bad
-  640x480  RGB24  480 good, 481 bad
+Tested on an RK3566 with a TC358743 wired with two lanes. At 1280x720p60,
+the bridge uses a single lane: no frame was received, and capture now
+works. 1920x1080p50, which uses both lanes, works as well. The i.MX part
+is only compile-tested.
 
-Cap the level at the length of one line. As this depends on the timings and
-on the media bus format, program it with the rest of the CSI-2
-transmitter configuration, which is redone when either changes. The level
-is unchanged for UYVY lines of 748 pixels or more, and for RGB24 lines of
-499 pixels or more.
-
-Fixes: 86addd25314a ("media: tc358743: Increase FIFO trigger level to 374")
-Cc: stable@vger.kernel.org
+Fixes: 355a11004066 ("media: synopsys: add driver for the designware mipi csi-2 receiver")
 Signed-off-by: Benoit DE RANCOURT <b2rancourt@gmail.com>
 ---
- drivers/media/i2c/tc358743.c | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ drivers/media/platform/synopsys/dw-mipi-csi2rx.c | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/media/i2c/tc358743.c b/drivers/media/i2c/tc358743.c
-index a3adb0898..8c33212c0 100644
---- a/drivers/media/i2c/tc358743.c
-+++ b/drivers/media/i2c/tc358743.c
-@@ -812,6 +812,20 @@ static unsigned tc358743_num_csi_lanes_needed(struct v4l2_subdev *sd)
- 	return DIV_ROUND_UP(bps, bps_pr_lane);
- }
+diff --git a/drivers/media/platform/synopsys/dw-mipi-csi2rx.c b/drivers/media/platform/synopsys/dw-mipi-csi2rx.c
+index 745a180a1..6f877e1a6 100644
+--- a/drivers/media/platform/synopsys/dw-mipi-csi2rx.c
++++ b/drivers/media/platform/synopsys/dw-mipi-csi2rx.c
+@@ -118,6 +118,7 @@ struct dw_mipi_csi2rx_device {
  
-+static u16 tc358743_fifo_level(struct v4l2_subdev *sd)
-+{
-+	struct tc358743_state *state = to_state(sd);
-+	u32 bits_pr_pixel =
-+		(state->mbus_fmt_code == MEDIA_BUS_FMT_UYVY8_1X16) ? 16 : 24;
-+
-+	/*
-+	 * FIFOCTL counts 32-bit words. The bridge loses one line per frame
-+	 * when the trigger level is larger than a line.
-+	 */
-+	return min(state->pdata.fifo_level,
-+		   state->timings.bt.width * bits_pr_pixel / 32);
-+}
-+
- static void tc358743_set_csi(struct v4l2_subdev *sd)
+ 	enum v4l2_mbus_type bus_type;
+ 	u32 lanes_num;
++	u32 active_lanes;
+ 	u64 enabled_streams;
+ 
+ 	const struct dw_mipi_csi2rx_drvdata *drvdata;
+@@ -372,12 +373,12 @@ static int dw_mipi_csi2rx_start(struct dw_mipi_csi2rx_device *csi2)
  {
- 	struct tc358743_state *state = to_state(sd);
-@@ -824,6 +838,8 @@ static void tc358743_set_csi(struct v4l2_subdev *sd)
+ 	struct media_pad *source_pad;
+ 	union phy_configure_opts opts;
+-	u32 lanes = csi2->lanes_num;
+ 	u32 control = 0;
+ 	s64 link_freq;
++	int lanes;
+ 	int ret;
  
- 	tc358743_reset(sd, MASK_CTXRST);
+-	if (lanes < 1 || lanes > 4)
++	if (csi2->lanes_num < 1 || csi2->lanes_num > 4)
+ 		return -EINVAL;
  
-+	i2c_wr16(sd, FIFOCTL, tc358743_fifo_level(sd));
+ 	source_pad = media_pad_remote_pad_unique(
+@@ -385,6 +386,13 @@ static int dw_mipi_csi2rx_start(struct dw_mipi_csi2rx_device *csi2)
+ 	if (IS_ERR(source_pad))
+ 		return PTR_ERR(source_pad);
+ 
++	/* The source may use fewer lanes than are wired. */
++	lanes = v4l2_get_active_data_lanes(source_pad, csi2->lanes_num);
++	if (lanes < 0)
++		return lanes;
 +
- 	if (lanes < 1)
- 		i2c_wr32(sd, CLW_CNTRL, MASK_CLW_LANEDISABLE);
- 	if (lanes < 1)
-@@ -964,8 +980,6 @@ static void tc358743_initial_setup(struct v4l2_subdev *sd)
- #endif
- 	tc358743_sleep_mode(sd, false);
++	csi2->active_lanes = lanes;
++
+ 	/* set mult and div to 0, thus completely rely on V4L2_CID_LINK_FREQ */
+ 	link_freq = v4l2_get_link_freq(source_pad, 0, 0);
+ 	if (link_freq < 0)
+@@ -919,7 +927,8 @@ static int imx93_csi2rx_wait_for_phy_stopstate(struct dw_mipi_csi2rx_device *csi
+ 	u32 val;
+ 	int ret;
  
--	i2c_wr16(sd, FIFOCTL, pdata->fifo_level);
--
- 	tc358743_set_ref_clk(sd);
+-	stopstate_mask = DPHY_STOPSTATE_CLK_LANE | GENMASK(csi2->lanes_num - 1, 0);
++	stopstate_mask = DPHY_STOPSTATE_CLK_LANE |
++			 GENMASK(csi2->active_lanes - 1, 0);
  
- 	i2c_wr8_and_or(sd, DDC_CTL, ~MASK_DDC5V_MODE,
+ 	ret = read_poll_timeout(dw_mipi_csi2rx_read, val,
+ 				(val & stopstate_mask) == stopstate_mask,
 -- 
 2.98.0
 
