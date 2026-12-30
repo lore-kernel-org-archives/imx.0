@@ -1,52 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798648778;
-	b=bsIkD9cGysOyJqYqa5wTavFiTfTjmzpbo0tjRuDE4q/kiRooM8NPQmKld/hp3xU2J/tZ
-	 Fe1N/OGp07S3Jsed1oP1cMRGHTI0/glXSA47V9DORzJTuX2jVLtR7+RLxZrRrNioKUQ7F
-	 F+UkExnTodsUhgtFsYfL+HvIDe+GGVZlwS0rcMAPvnHO+sX28EphWUhUcOY5MsbohYxh+
-	 RKS+8XXrRd4jVmDuOdEdEya+3WigCEU/iEGFJTeYjGk/W/biLVVL07cg243BjuT9Iq+GS
-	 fiogUfanuAASk+ITy9r9argadf+jyjxQhmlN/nCSIkb8LynR62PHcXqkDq35NwVeUQg==
+	t=1798649244;
+	b=vs+B6ZZlv0Shq62Jl+hDOWSLHOyoW+RKs+I4YuU+jNfavdsTQvbTV2m0nbwz17HZn7TS
+	 f55MYVkTCi0imMMNSCpADhC6VCzfkVi6sWMlyXRyIRUUt8iP1BT4JtCb2TSBuurkIDZ5+
+	 0wdQXyhLLIExqT3vlKfiyys33SfA/Bf6P+7pcZMkyEWaSZJIR+iCMsqPaq/6SM21Hxo4S
+	 IQjSE78PrTf6cjuCoCqdllYF39nOybxOKb1ahvy4IFjRM52VcKy1wb7nGjTnHbgO8QbR8
+	 srvSYxgbqkDsCWhnNgT0atfw6BjQXZJ6X9au1thhMyuTrNBV/NNR0mQ1Rb+iJfbjmww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798648778;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=A5UNmocZfKP/fcT4sqXTX42qkzu9iqwMzpeQ3WWk71E=;
-	b=KIiVe535EsouBmqLXqI+EqS/byf/sSKlAuo55+Nulrb7YT9aCM3LHg613voZ1REEF7yR
-	 GkhhVH3+WETfThfowYEXMVzZHNw/fZsI8wLLN3M5zy+ZGCHNxP/rJm9e7Wi4TSQ/Y+GuC
-	 vveXTNmnRqtG6hAH7JepcWzPbdR6FcW8eex99KhXfNWvqb0jAF7WnBAfpzfRiLzgq3DQl
-	 zMmdTsLpHunJEve4WJjsB968h2hSH2g25RuvquGlduzmAz1uita2iP1/rZrDr3SsjvfGG
-	 FHpHlxjrQwOMa04YipyQmc82MvNtbtOpJO0NQgjFZo4gpfkE5b20yFlnaQWsJcA39JA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798649244;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=VruOI/ajVHHj9FYHzJvL8YDGj/cU5o6Qho2mjLNhKQc=;
+	b=vIpFJ80U2GT+ukAOUoHd9yl2+WBiCWuh7C+Ia5zJnc813eYn9OP1A86No3Q6/y3+DJ7R
+	 RBfuzuZlMX+uQrb1uxJEmQTfU3pnE29+ezD6ePXFxqmZ8f9/6qS92fPSK/bSgbPyNzPbY
+	 5mi7wqwuxg5Qg/ssbEpunwE1Mp0oHpFr2Q0HF3oBQQFDtDHC9msDQU71Xd76pUFt0CSQG
+	 dLSF3UZ6Xxnoc51ndX0TM1j6U8ZxAUfQK9B/WK/JHfdiKklwxMt3BqA6+wgcbwffdAdBJ
+	 46+X6ZTqZLdx7rmtB/R5SntPDqsEi15IKT4UIKPxM5Buo8og/CfFWnH36khpMrsTC1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nabladev.com;
-	spf=pass smtp.mailfrom=nabladev.com;
-	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=c0r3201t;
-	arc=none smtp.remote-ip=178.251.229.89
-Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Zw5Kw2IC;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (unknown [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A840E606A683
-	for <imx@lists.linux.dev>; Wed, 30 Dec 2026 16:39:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A840E606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72C80606A683
+	for <imx@lists.linux.dev>; Wed, 30 Dec 2026 16:47:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72C80606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=c0r3201t
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6021010C6BA;
-	Wed, 30 Dec 2026 17:39:27 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1798648771;
-	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=A5UNmocZfKP/fcT4sqXTX42qkzu9iqwMzpeQ3WWk71E=;
-	b=c0r3201t1OPdWPC+peTu1YjTvhkgzIlSiJZCL6anJTl8ZKENDF3CePufmPx8jv7IcQaYhD
-	hMgofI9qXqYqrANx2PlrZ7z0WEcz8PlfA2khWTNZ5cAjNDbl1otGrWT4P3SaAKzNp1AzBS
-	Nj3LTqAgmH+BofSkZEJ5IMT4vmaXFq/iheeAFVOLd/ewouYrZ/5tYVEDPCLV/qu+EpDt2D
-	tMHbNi+m1J9VWgWQBKPolj8zSWwbCfX3+68JbBZqBqsLCY5VfyWCURxXk2YYJqB/fdnBDP
-	zS0wkIcpWf0/mO293Shun0onHx5R+ejrQdGp7pNs33zdk5rlH2QemWNCOvwN7A==
-Message-ID: <c146c8d1-12d0-43f6-a903-5c1e573898f8@nabladev.com>
-Date: Wed, 30 Dec 2026 17:39:26 +0100
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Zw5Kw2IC
+Received: from killaraus.ideasonboard.com (81-175-209-152.bb.dnainternet.fi [81.175.209.152])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 0075FC25;
+	Wed, 30 Dec 2026 17:44:11 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1798649052;
+	bh=B3To83khTLUIE0foSAoATvVAWP49biYksEv6OsXuXJo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Zw5Kw2IC2F2m2Mf0yhlE8AvZ07F8gYamzxKCZkOkmbm9dbHEi/wmEfYhoxcgBJ2eQ
+	 bNRHTykriblhvwm7D7gQPVtHhwGewdd1nVnwfcQR54TDsDKTMiZ5aAklhKFXbgQCZl
+	 80UkVptO+wTHQZcF4LXUKwrDQ+gAk7GmoNtwHWT0=
+Date: Wed, 30 Dec 2026 18:47:10 +0200
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
+Cc: Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Christian Hemp <c.hemp@phytec.de>,
+	Guoniu Zhou <guoniu.zhou@nxp.com>, Jacopo Mondi <jacopo@jmondi.org>,
+	Dong Aisheng <aisheng.dong@nxp.com>,
+	Stefan Riedmueller <s.riedmueller@phytec.de>,
+	linux-media@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] media: imx8-isi: Fix chroma DMA addresses for discard
+ buffers
+Message-ID: <20261230164710.GA274457@killaraus.ideasonboard.com>
+References: <20261215-isi_discard_buffer-v1-1-afb861e19c20@oss.nxp.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -56,56 +70,132 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [net-next,PATCH v2 1/3] dt-bindings: net: dsa: Document optional
- MDIO clock
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: netdev@vger.kernel.org, "Christophe Leroy (CS GROUP)"
- <chleroy@kernel.org>, "David S. Miller" <davem@davemloft.net>,
- Clark Wang <xiaoning.wang@nxp.com>, Claudiu Manoil <claudiu.manoil@nxp.com>,
- Conor Dooley <conor+dt@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
- Frank Li <Frank.Li@nxp.com>, Jakub Kicinski <kuba@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Rob Herring <robh@kernel.org>, UNGLinuxDriver@microchip.com,
- Vladimir Oltean <olteanv@gmail.com>, Wei Fang <wei.fang@nxp.com>,
- devicetree@vger.kernel.org, imx@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org
-References: <20261230145707.213850-1-marex@nabladev.com>
- <113e9340-f8ca-44fd-b437-87e74b9380d5@lunn.ch>
-Content-Language: en-US
-From: Marek Vasut <marex@nabladev.com>
-In-Reply-To: <113e9340-f8ca-44fd-b437-87e74b9380d5@lunn.ch>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261215-isi_discard_buffer-v1-1-afb861e19c20@oss.nxp.com>
 
-On 12/30/26 5:05 PM, Andrew Lunn wrote:
->> +  clocks:
->> +    items:
->> +      - description: MDIO reference clock.
->> +
->> +  clock-names:
->> +    items:
->> +      - const: ref
->> +
->> +  clock-frequency:
->> +    description: MDIO MDC output frequency.
->> +
+Hello Zhou,
+
+On Tue, Dec 15, 2026 at 03:42:12PM +0800, Guoniu Zhou wrote:
+> The driver allocates and initializes discard buffers at stream-on
+> for use when no vb2 buffer is available.
 > 
-> mdio.yaml has:
+> For formats such as NV12, where multiple color planes share a single
+> memory plane, the discard path initializes only the luma DMA address.
+> This leaves the chroma DMA address unset, potentially causing the ISI
+> to write chroma data outside the discard buffer and corrupt memory.
 > 
->    clock-frequency:
->      description:
->        Desired MDIO bus clock frequency in Hz. Values greater than IEEE 802.3
->        defined 2.5MHz should only be used when all devices on the bus support
->        the given clock speed.
+> Reuse the existing chroma DMA address calculation for both vb2 and
+> discard buffers.
 > 
-> Why is that not sufficient?
+> Fixes: cf21f328fcaf ("media: nxp: Add i.MX8 ISI driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
+> ---
+>  .../media/platform/nxp/imx8-isi/imx8-isi-video.c   | 48 ++++++++++++++--------
+>  1 file changed, 30 insertions(+), 18 deletions(-)
+> 
+> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
+> index af91bd65b2c1..439a16d9eaa7 100644
+> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
+> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
+> @@ -767,9 +767,30 @@ static void mxc_isi_video_free_discard_buffers(struct mxc_isi_video *video)
+>  	}
+>  }
+>  
+> +static void
+> +mxc_isi_video_fill_contiguous_chroma_dma_addrs(const struct mxc_isi_format_info *info,
 
-It is, I missed that.
+That's a very long function name.
 
-> Maybe add clocks and clock-names to mdio.yaml? They are generic
-> properties which other MDIO bus drivers might need in the future.
-I will do so in V3.
+> +					       const struct v4l2_pix_format_mplane *pix,
+> +					       dma_addr_t dma_addrs[3])
+> +{
+> +	unsigned int size;
+> +	unsigned int i;
+> +
+> +	if (info->color_planes == info->mem_planes)
+> +		return;
+> +
+> +	/* In a single memory plane, the chroma planes follow luma. */
+> +	size = pix->plane_fmt[0].bytesperline * pix->height;
+> +	for (i = 1; i < info->color_planes; ++i) {
+> +		unsigned int vsub = i > 1 ? info->vsub : 1;
+> +
+> +		dma_addrs[i] = dma_addrs[i - 1] + size / vsub;
+> +	}
+> +}
+> +
+>  static int mxc_isi_video_alloc_discard_buffers(struct mxc_isi_video *video)
+>  {
+> -	unsigned int i, j;
+> +	dma_addr_t dma_addrs[3] = { 0 };
+> +	unsigned int i;
+>  
+>  	/* Allocate memory for each plane. */
+>  	for (i = 0; i < video->pix.num_planes; i++) {
+> @@ -783,19 +804,22 @@ static int mxc_isi_video_alloc_discard_buffers(struct mxc_isi_video *video)
+>  			return -ENOMEM;
+>  		}
+>  
+> +		dma_addrs[i] = buf->dma;
+> +
+>  		dev_dbg(video->pipe->isi->dev,
+>  			"discard buffer plane %u: %zu bytes @%pad (CPU address %p)\n",
+>  			i, buf->size, &buf->dma, buf->addr);
+>  	}
+>  
+> -	/* Fill the DMA addresses in the discard buffers. */
+> +	mxc_isi_video_fill_contiguous_chroma_dma_addrs(video->fmtinfo,
+> +						       &video->pix, dma_addrs);
+> +
+> +	/* All discard buffers share the same memory. */
+>  	for (i = 0; i < ARRAY_SIZE(video->buf_discard); ++i) {
+>  		struct mxc_isi_buffer *buf = &video->buf_discard[i];
+>  
+>  		buf->discard = true;
+> -
+> -		for (j = 0; j < video->pix.num_planes; ++j)
+> -			buf->dma_addrs[j] = video->discard_buffer[j].dma;
+> +		memcpy(buf->dma_addrs, dma_addrs, sizeof(dma_addrs));
 
-Thank you !
+As the data will be discarded, we could set all dma_addrs to point to
+the beginning of the buffer. That would allow decreasing the amount of
+memory we allocate for discard buffers. The only thing I'm not sure
+about is how the hardware will deal with concurrent DMA transactions
+targetting the same addresses. Can that cause a significant slow down or
+any other bad side effects ?
+
+>  	}
+>  
+>  	return 0;
+> @@ -946,19 +970,7 @@ void mxc_isi_video_buffer_init(struct vb2_buffer *vb2, dma_addr_t dma_addrs[3],
+>  	for (i = 0; i < info->mem_planes; ++i)
+>  		dma_addrs[i] = vb2_dma_contig_plane_dma_addr(vb2, i);
+>  
+> -	/*
+> -	 * For single-planar pixel formats with multiple color planes, split
+> -	 * the buffer into color planes.
+> -	 */
+> -	if (info->color_planes != info->mem_planes) {
+> -		unsigned int size = pix->plane_fmt[0].bytesperline * pix->height;
+> -
+> -		for (i = 1; i < info->color_planes; ++i) {
+> -			unsigned int vsub = i > 1 ? info->vsub : 1;
+> -
+> -			dma_addrs[i] = dma_addrs[i - 1] + size / vsub;
+> -		}
+> -	}
+> +	mxc_isi_video_fill_contiguous_chroma_dma_addrs(info, pix, dma_addrs);
+>  }
+>  
+>  int mxc_isi_video_buffer_prepare(struct mxc_isi_dev *isi, struct vb2_buffer *vb2,
+> 
+> ---
+> base-commit: fd568e1139cc43b39fad1108463d1f7681d82ce2
+> change-id: 20261215-isi_discard_buffer-61ba310a3766
+
+-- 
+Regards,
+
+Laurent Pinchart
