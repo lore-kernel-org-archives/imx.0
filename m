@@ -1,66 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798649244;
-	b=vs+B6ZZlv0Shq62Jl+hDOWSLHOyoW+RKs+I4YuU+jNfavdsTQvbTV2m0nbwz17HZn7TS
-	 f55MYVkTCi0imMMNSCpADhC6VCzfkVi6sWMlyXRyIRUUt8iP1BT4JtCb2TSBuurkIDZ5+
-	 0wdQXyhLLIExqT3vlKfiyys33SfA/Bf6P+7pcZMkyEWaSZJIR+iCMsqPaq/6SM21Hxo4S
-	 IQjSE78PrTf6cjuCoCqdllYF39nOybxOKb1ahvy4IFjRM52VcKy1wb7nGjTnHbgO8QbR8
-	 srvSYxgbqkDsCWhnNgT0atfw6BjQXZJ6X9au1thhMyuTrNBV/NNR0mQ1Rb+iJfbjmww==
+	t=1798649571;
+	b=DqfFe2rO5947We3UZYSGwr1C+B98EuSeyMLpooEEx/YxLFwNO1svB5sbicALe9RwA4TA
+	 NOSpuCTf7p8xgcdxT0VtCnZh8sYPE0kSFMGiENfHkwRVsXYb6VEoDp2HBJMxNujjyGekx
+	 +VPCE2fghMjrw9uRlfww1GjunfvzhL1cAuH1GjFBTXkCi8FZtbG8Cr/E1mOvwpdZ3E+2k
+	 MkRXsgj7MVnpLdhI+XpaaEuecFcgQsvE0OY1nNk7WvCLf7z1aF5FSOYsBY0qKD1VoJdHi
+	 VEyX532B95qK005mLFRRmJX1fs1/YqkwEFIUBxwRriS7sygOsCjYqICgNDsgza6i2tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798649244;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=VruOI/ajVHHj9FYHzJvL8YDGj/cU5o6Qho2mjLNhKQc=;
-	b=vIpFJ80U2GT+ukAOUoHd9yl2+WBiCWuh7C+Ia5zJnc813eYn9OP1A86No3Q6/y3+DJ7R
-	 RBfuzuZlMX+uQrb1uxJEmQTfU3pnE29+ezD6ePXFxqmZ8f9/6qS92fPSK/bSgbPyNzPbY
-	 5mi7wqwuxg5Qg/ssbEpunwE1Mp0oHpFr2Q0HF3oBQQFDtDHC9msDQU71Xd76pUFt0CSQG
-	 dLSF3UZ6Xxnoc51ndX0TM1j6U8ZxAUfQK9B/WK/JHfdiKklwxMt3BqA6+wgcbwffdAdBJ
-	 46+X6ZTqZLdx7rmtB/R5SntPDqsEi15IKT4UIKPxM5Buo8og/CfFWnH36khpMrsTC1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798649571;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=6dr7+0UuTS307wg0prnnXHWBYD41FlGOhwlGRB2+i1s=;
+	b=OPvcFHD9hVrKGeTp6ZttT9fGZ+70ARXVsuVr+Yg4QBvXu0egNSdWZcMD7SPLdLrWAJvI
+	 lVuhtZwIdfbGXwhXxAVh1+zDJ5M+avrxTO4sn2UGghI0e2B9ATCo7R/is3C+c6ViJfJPM
+	 OmXlEY19CFvH/MStaMlAwwq10VfwNUtEssXWqNclHkjVkkRikArvtYdj1LsNW4W/5yVnQ
+	 wqxM0/jW2LqQ5HTz3P3xOwfdAHnxGhhuxKL+/zTEBTdJa3d8nWidLdfQinhEJpwjzjCzF
+	 okW2fqV+XWhMrrTK6ib20FhQBb7rtfEGqCa5Uu0eebECmKwGs0fVaTF5PFPteZv8FPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Zw5Kw2IC;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (unknown [213.167.242.64])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sWZP+Rxg;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72C80606A683
-	for <imx@lists.linux.dev>; Wed, 30 Dec 2026 16:47:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72C80606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74CBF606A68B
+	for <imx@lists.linux.dev>; Wed, 30 Dec 2026 16:52:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74CBF606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Zw5Kw2IC
-Received: from killaraus.ideasonboard.com (81-175-209-152.bb.dnainternet.fi [81.175.209.152])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 0075FC25;
-	Wed, 30 Dec 2026 17:44:11 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1798649052;
-	bh=B3To83khTLUIE0foSAoATvVAWP49biYksEv6OsXuXJo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Zw5Kw2IC2F2m2Mf0yhlE8AvZ07F8gYamzxKCZkOkmbm9dbHEi/wmEfYhoxcgBJ2eQ
-	 bNRHTykriblhvwm7D7gQPVtHhwGewdd1nVnwfcQR54TDsDKTMiZ5aAklhKFXbgQCZl
-	 80UkVptO+wTHQZcF4LXUKwrDQ+gAk7GmoNtwHWT0=
-Date: Wed, 30 Dec 2026 18:47:10 +0200
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
-Cc: Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sWZP+Rxg
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bdb779be7fso48656235e9.1
+        for <imx@lists.linux.dev>; Wed, 30 Dec 2026 08:52:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798649570; x=1799254370; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6dr7+0UuTS307wg0prnnXHWBYD41FlGOhwlGRB2+i1s=;
+        b=sWZP+RxgYq5sRWUlgnt/JtE6BoI3IYb4HxEB3D+dLZKEx4QU+ENqnrsQflhxD10I/c
+         5eA4l0cjnTAEtvlTRW/ceDLe2IrLPxUVSZUaFDi4wQWgbqXyyBb1CymmYZu5RWVFLwF6
+         af2OpJaXhoLiVobX7g39GLQS0vTJg++t+0QcpmBAgSsSkxf7hiriwgRGlOucyo7+szd5
+         5mvmQqjx7dmsKBaSOyYSvdFYHmYr522WsXxCNnkHAPDfQwRS/Eq330ib36QHlPzVpXkV
+         hpuLYBbWw6vkGA2cLSSV4XaS3sGWXI3inPiPy66by2ijtZ1veYuL9n4RR2que0hMaKpe
+         nFGA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798649570; x=1799254370;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6dr7+0UuTS307wg0prnnXHWBYD41FlGOhwlGRB2+i1s=;
+        b=uQBTTFefoGUmP6Y8xVz9Is7dwmR/GNM1BEZbwpwJROTjClEjqTSrW+8qOdshgQ6hJ1
+         /tvnVWfVn/iv33L015Cs/NeYRoWqz2ksgxZZt4EFMbnHypva0jN8a959ffU2B4bqWbXR
+         qLFQ9C1omn8sxP+gaNK2UXH70gGrQJKKnU2XsgxX5iOUuDbAU7/rDVk2dsOLSq7fsb+1
+         V7Q+eLC2jyjna1kfnqjTyxfpjRkV6heTqMdme0AeSlm6o7Hlk39eF2ZElQFTWe+8d0CE
+         J8r8ygHeJ5t5Zxfr20AfSWdVv+oYVgqcLc5H1RChBdetT+ssefjeZblYy4qSHrbqDmw3
+         41SA==
+X-Forwarded-Encrypted: i=1; AL+hErGEBxoRpEiF/e6w6Qhpr4XgW2gZGpLXXFONmII9dnYPguNut6EFg8wOM9gtUtvXgd+5mR8=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGh6a60da0iMefOgDwU+4/xyQoTm7NiPqRP2GjyF9J2SAaFBTLU
+	UdZq5f/KTtIOPlhlPCm6b7ab+R6EbW79naTfEYRVQUdY7FcjocRaqRLz
+X-Gm-Gg: AZFdTZeCEXI7ojqjmC9qycVjOtWQVVchr7u8QbllGlWD/UhLwEru9o29VHBssgmBjPM
+	9V9GL9bWhiiA5HKK3u1UAmLBhTGGVkuqn/m8SF3myCZKyiDkmwmS+in1s0y7Zs+mcHx7+Z9C7wG
+	i1vanzYLByn07NSChsYbmxnu/3R+lTKx+f/dhptZhvr9V1c6o2YOtQUfoLbzuW4YhGzACiQItqr
+	6uyO92kh4WwGxCgoyDlxxgm1OqeeTv7ZYiS9eTE7vchiuwgh5f40yUHvzjz4QgtLDokxbQ5yT/d
+	YQDYIl14ZWNomGOYSunKc5X3FfU0yp0UwFaDeAdCW1KuQgU831Slb1Ut6vlXUFwkKEvWtwsaNYi
+	lgFXKBSpPikJjphGJkmixDouOVaLMGN16Pvu/HdzvW/4lGXgiSdYtLrFyPpmDV76poDdrMzYVJy
+	VADbgZwwf1ma5qOTVwV/L8F0Wr5p5g3MxjmQGKGWDSRxqG659pGVvUj3MCbnGwFXXn7buTAZPVE
+	D+avzPWxBOq+UwW77ZH2kKnTbf2hYAk1wbY0XqWR/IcobfgcVlpmeTTmttf32UV7GXMQu7x4B8z
+	xUABcA9XGoe3KoWqtFvUIJP81Ns/VrVo2NcA+YCiRXzt7Wm2vAnxw+1ZqYPQFojjusyAlDKR9Pi
+	yK3tnQ2VmOxbOLAgydiXL9u4ITiOy3SW05dB1glUtLvuPIvPdgLDB8J1bWqyJ0LmeKToij6HWxd
+	o8r5QHOsRu7cCp
+X-Received: by 2002:a05:600c:3492:b0:4a2:677:ad8e with SMTP id 5b1f17b1804b1-4bdcf8e56famr428273415e9.34.1798649569630;
+        Wed, 30 Dec 2026 08:52:49 -0800 (PST)
+Received: from bojack.localdomain ([185.2.144.28])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2a0125d5sm496283455e9.0.2026.12.30.08.52.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 08:52:49 -0800 (PST)
+From: Stefano Radaelli <stefano.radaelli21@gmail.com>
+X-Google-Original-From: Stefano Radaelli <stefano.r@variscite.com>
+To: Frank Li <Frank.Li@nxp.com>,
+	linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Cc: pierluigi.p@variscite.com,
+	Stefano Radaelli <stefano.r@variscite.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
 	Sascha Hauer <s.hauer@pengutronix.de>,
 	Pengutronix Kernel Team <kernel@pengutronix.de>,
 	Fabio Estevam <festevam@gmail.com>,
-	Christian Hemp <c.hemp@phytec.de>,
-	Guoniu Zhou <guoniu.zhou@nxp.com>, Jacopo Mondi <jacopo@jmondi.org>,
-	Dong Aisheng <aisheng.dong@nxp.com>,
-	Stefan Riedmueller <s.riedmueller@phytec.de>,
-	linux-media@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] media: imx8-isi: Fix chroma DMA addresses for discard
- buffers
-Message-ID: <20261230164710.GA274457@killaraus.ideasonboard.com>
-References: <20261215-isi_discard_buffer-v1-1-afb861e19c20@oss.nxp.com>
+	Daniel Baluta <daniel.baluta@nxp.com>,
+	Joseph Guo <qijian.guo@nxp.com>,
+	Francesco Dolcini <francesco.dolcini@toradex.com>,
+	Josua Mayer <josua@solid-run.com>,
+	Ernest Van Hoecke <ernest.vanhoecke@toradex.com>,
+	Maud Spierings <maudspierings@gocontroll.com>,
+	Benjamin Hahn <B.Hahn@phytec.de>,
+	Mehmet Fide <mehmet.fide@screeningeagle.com>,
+	Markus Niebel <Markus.Niebel@ew.tq-group.com>,
+	Shawn Guo <shawnguo@kernel.org>
+Subject: [PATCH v1 0/3] arm64: dts: Add Variscite DART-MX952 and Sonata support
+Date: Wed, 30 Dec 2026 17:51:46 +0100
+Message-ID: <cover.1798555375.git.stefano.r@variscite.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -70,132 +117,42 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261215-isi_discard_buffer-v1-1-afb861e19c20@oss.nxp.com>
+Content-Transfer-Encoding: 8bit
 
-Hello Zhou,
+Hi all,
 
-On Tue, Dec 15, 2026 at 03:42:12PM +0800, Guoniu Zhou wrote:
-> The driver allocates and initializes discard buffers at stream-on
-> for use when no vb2 buffer is available.
-> 
-> For formats such as NV12, where multiple color planes share a single
-> memory plane, the discard path initializes only the luma DMA address.
-> This leaves the chroma DMA address unset, potentially causing the ISI
-> to write chroma data outside the discard buffer and corrupt memory.
-> 
-> Reuse the existing chroma DMA address calculation for both vb2 and
-> discard buffers.
-> 
-> Fixes: cf21f328fcaf ("media: nxp: Add i.MX8 ISI driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
-> ---
->  .../media/platform/nxp/imx8-isi/imx8-isi-video.c   | 48 ++++++++++++++--------
->  1 file changed, 30 insertions(+), 18 deletions(-)
-> 
-> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-> index af91bd65b2c1..439a16d9eaa7 100644
-> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-> @@ -767,9 +767,30 @@ static void mxc_isi_video_free_discard_buffers(struct mxc_isi_video *video)
->  	}
->  }
->  
-> +static void
-> +mxc_isi_video_fill_contiguous_chroma_dma_addrs(const struct mxc_isi_format_info *info,
+This series adds device tree support for the Variscite DART-MX952 SoM on
+the Sonata carrier board. The common DTSI describes the hardware on the
+SoM, and the Sonata DTS describes the carrier wiring and peripherals.
+The series also adds a Sonata variant for the Cortex-M7.
 
-That's a very long function name.
+Patch 3 uses the remoteproc binding and driver updates for
+memory-region-names (ebb21cc5d1c0 and 8396089f91fa). Both Sonata DTBs
+build with W=1 on the base below with those prerequisites applied.
 
-> +					       const struct v4l2_pix_format_mplane *pix,
-> +					       dma_addr_t dma_addrs[3])
-> +{
-> +	unsigned int size;
-> +	unsigned int i;
-> +
-> +	if (info->color_planes == info->mem_planes)
-> +		return;
-> +
-> +	/* In a single memory plane, the chroma planes follow luma. */
-> +	size = pix->plane_fmt[0].bytesperline * pix->height;
-> +	for (i = 1; i < info->color_planes; ++i) {
-> +		unsigned int vsub = i > 1 ? info->vsub : 1;
-> +
-> +		dma_addrs[i] = dma_addrs[i - 1] + size / vsub;
-> +	}
-> +}
-> +
->  static int mxc_isi_video_alloc_discard_buffers(struct mxc_isi_video *video)
->  {
-> -	unsigned int i, j;
-> +	dma_addr_t dma_addrs[3] = { 0 };
-> +	unsigned int i;
->  
->  	/* Allocate memory for each plane. */
->  	for (i = 0; i < video->pix.num_planes; i++) {
-> @@ -783,19 +804,22 @@ static int mxc_isi_video_alloc_discard_buffers(struct mxc_isi_video *video)
->  			return -ENOMEM;
->  		}
->  
-> +		dma_addrs[i] = buf->dma;
-> +
->  		dev_dbg(video->pipe->isi->dev,
->  			"discard buffer plane %u: %zu bytes @%pad (CPU address %p)\n",
->  			i, buf->size, &buf->dma, buf->addr);
->  	}
->  
-> -	/* Fill the DMA addresses in the discard buffers. */
-> +	mxc_isi_video_fill_contiguous_chroma_dma_addrs(video->fmtinfo,
-> +						       &video->pix, dma_addrs);
-> +
-> +	/* All discard buffers share the same memory. */
->  	for (i = 0; i < ARRAY_SIZE(video->buf_discard); ++i) {
->  		struct mxc_isi_buffer *buf = &video->buf_discard[i];
->  
->  		buf->discard = true;
-> -
-> -		for (j = 0; j < video->pix.num_planes; ++j)
-> -			buf->dma_addrs[j] = video->discard_buffer[j].dma;
-> +		memcpy(buf->dma_addrs, dma_addrs, sizeof(dma_addrs));
+Thanks for reviewing, and happy New Year!
 
-As the data will be discarded, we could set all dma_addrs to point to
-the beginning of the buffer. That would allow decreasing the amount of
-memory we allocate for discard buffers. The only thing I'm not sure
-about is how the hardware will deal with concurrent DMA transactions
-targetting the same addresses. Can that cause a significant slow down or
-any other bad side effects ?
+Stefano Radaelli (3):
+  dt-bindings: arm: fsl: add Variscite DART-MX952 Boards
+  arm64: dts: freescale: Add support for Variscite DART-MX952
+  arm64: dts: imx952-var-dart: Add support for Variscite Sonata board
 
->  	}
->  
->  	return 0;
-> @@ -946,19 +970,7 @@ void mxc_isi_video_buffer_init(struct vb2_buffer *vb2, dma_addr_t dma_addrs[3],
->  	for (i = 0; i < info->mem_planes; ++i)
->  		dma_addrs[i] = vb2_dma_contig_plane_dma_addr(vb2, i);
->  
-> -	/*
-> -	 * For single-planar pixel formats with multiple color planes, split
-> -	 * the buffer into color planes.
-> -	 */
-> -	if (info->color_planes != info->mem_planes) {
-> -		unsigned int size = pix->plane_fmt[0].bytesperline * pix->height;
-> -
-> -		for (i = 1; i < info->color_planes; ++i) {
-> -			unsigned int vsub = i > 1 ? info->vsub : 1;
-> -
-> -			dma_addrs[i] = dma_addrs[i - 1] + size / vsub;
-> -		}
-> -	}
-> +	mxc_isi_video_fill_contiguous_chroma_dma_addrs(info, pix, dma_addrs);
->  }
->  
->  int mxc_isi_video_buffer_prepare(struct mxc_isi_dev *isi, struct vb2_buffer *vb2,
-> 
-> ---
-> base-commit: fd568e1139cc43b39fad1108463d1f7681d82ce2
-> change-id: 20261215-isi_discard_buffer-61ba310a3766
+ .../devicetree/bindings/arm/fsl.yaml          |   6 +
+ arch/arm64/boot/dts/freescale/Makefile        |   3 +
+ .../dts/freescale/imx952-var-dart-m7.dtsi     |  68 +++
+ .../freescale/imx952-var-dart-sonata-m7.dts   |  71 +++
+ .../dts/freescale/imx952-var-dart-sonata.dts  | 467 ++++++++++++++++++
+ .../boot/dts/freescale/imx952-var-dart.dtsi   | 337 +++++++++++++
+ 6 files changed, 952 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/freescale/imx952-var-dart-m7.dtsi
+ create mode 100644 arch/arm64/boot/dts/freescale/imx952-var-dart-sonata-m7.dts
+ create mode 100644 arch/arm64/boot/dts/freescale/imx952-var-dart-sonata.dts
+ create mode 100644 arch/arm64/boot/dts/freescale/imx952-var-dart.dtsi
 
+
+base-commit: bb478272f99552bec6527344074eaa6811bdda1c
+prerequisite-patch-id: 143f641804a1dbce61e7b35f686e07709b133544
+prerequisite-patch-id: 05af0abb0c658f1a502d11505e71c2110d26c414
 -- 
-Regards,
+2.47.3
 
-Laurent Pinchart
