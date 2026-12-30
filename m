@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798649571;
-	b=DqfFe2rO5947We3UZYSGwr1C+B98EuSeyMLpooEEx/YxLFwNO1svB5sbicALe9RwA4TA
-	 NOSpuCTf7p8xgcdxT0VtCnZh8sYPE0kSFMGiENfHkwRVsXYb6VEoDp2HBJMxNujjyGekx
-	 +VPCE2fghMjrw9uRlfww1GjunfvzhL1cAuH1GjFBTXkCi8FZtbG8Cr/E1mOvwpdZ3E+2k
-	 MkRXsgj7MVnpLdhI+XpaaEuecFcgQsvE0OY1nNk7WvCLf7z1aF5FSOYsBY0qKD1VoJdHi
-	 VEyX532B95qK005mLFRRmJX1fs1/YqkwEFIUBxwRriS7sygOsCjYqICgNDsgza6i2tg==
+	t=1798649574;
+	b=F7GyPqB9kuwQf0L5i6/6rVrUa0aC+mNyUvlX5u7HfeMnlJfa9cbgh73+t1Fr2fSy1P6x
+	 lL7EXkHHF4WnY+eZ1db37ZT8X+ezcFiS2dPJ2khPGNUt+SrqNNysAG7MHkC4tka/9oA3P
+	 dxsFOiqPCr8FFSr8U+BbUs6lS6IkUJ84m8J39qvKEUyyo+bbZ3tUJ7s3DPbnPVjZd4FvT
+	 sZICisopZWf1WCIZQy6/mQVcdDTwvzXmWxnu6sqO7StsB8ziU/VHCxk3Q7IRfBUeM54Zt
+	 raVIff9eWnYvUrHg9nr8cC9bmh3jkpBoanFXlDg6HkC2VFAlwJhFzw+aogp3g/W4QFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798649571;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798649574;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=6dr7+0UuTS307wg0prnnXHWBYD41FlGOhwlGRB2+i1s=;
-	b=OPvcFHD9hVrKGeTp6ZttT9fGZ+70ARXVsuVr+Yg4QBvXu0egNSdWZcMD7SPLdLrWAJvI
-	 lVuhtZwIdfbGXwhXxAVh1+zDJ5M+avrxTO4sn2UGghI0e2B9ATCo7R/is3C+c6ViJfJPM
-	 OmXlEY19CFvH/MStaMlAwwq10VfwNUtEssXWqNclHkjVkkRikArvtYdj1LsNW4W/5yVnQ
-	 wqxM0/jW2LqQ5HTz3P3xOwfdAHnxGhhuxKL+/zTEBTdJa3d8nWidLdfQinhEJpwjzjCzF
-	 okW2fqV+XWhMrrTK6ib20FhQBb7rtfEGqCa5Uu0eebECmKwGs0fVaTF5PFPteZv8FPw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=spvJejrIO5aLc1vOalOXwh3V0/dZTWMZIGrPDxxcwyg=;
+	b=ouSHB00pU2u8FX+W3fiORM7XMYrenHNotEuyIUb2uqmfbKgoLzsY6DLqXKDxkYz+1WcB
+	 ygt3q4VxfUWU1lxavwvgfmUMwOh2oNxS2AWcqlrH9hhkQwD6e6GgnqMsVQ/3iMpxc+jQf
+	 Lxn+MDkexQyZgeRe0UCBR5xmYqiM7DBxdlu0dCXvTqTCM5g7CHf6yDl1sa8wJEpuQIpcg
+	 nFRwnrg2evezhKEx04LCsoGXL4h5djANMZTo+OTOCZZPru2yFutmEk2uW4lJ/mqHWae02
+	 JAqILO0Pw8/uBUoDIdKAFtYfV0D0MPwnG2ae5AOXvk7lSVM9/CoKf7wuKD86moAw9fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sWZP+Rxg;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="hT/pdbW4";
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74CBF606A68B
-	for <imx@lists.linux.dev>; Wed, 30 Dec 2026 16:52:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74CBF606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AEC5606A68F
+	for <imx@lists.linux.dev>; Wed, 30 Dec 2026 16:52:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AEC5606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sWZP+Rxg
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bdb779be7fso48656235e9.1
-        for <imx@lists.linux.dev>; Wed, 30 Dec 2026 08:52:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hT/pdbW4
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so66899275e9.0
+        for <imx@lists.linux.dev>; Wed, 30 Dec 2026 08:52:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798649570; x=1799254370; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6dr7+0UuTS307wg0prnnXHWBYD41FlGOhwlGRB2+i1s=;
-        b=sWZP+RxgYq5sRWUlgnt/JtE6BoI3IYb4HxEB3D+dLZKEx4QU+ENqnrsQflhxD10I/c
-         5eA4l0cjnTAEtvlTRW/ceDLe2IrLPxUVSZUaFDi4wQWgbqXyyBb1CymmYZu5RWVFLwF6
-         af2OpJaXhoLiVobX7g39GLQS0vTJg++t+0QcpmBAgSsSkxf7hiriwgRGlOucyo7+szd5
-         5mvmQqjx7dmsKBaSOyYSvdFYHmYr522WsXxCNnkHAPDfQwRS/Eq330ib36QHlPzVpXkV
-         hpuLYBbWw6vkGA2cLSSV4XaS3sGWXI3inPiPy66by2ijtZ1veYuL9n4RR2que0hMaKpe
-         nFGA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798649570; x=1799254370;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798649572; x=1799254372; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6dr7+0UuTS307wg0prnnXHWBYD41FlGOhwlGRB2+i1s=;
-        b=uQBTTFefoGUmP6Y8xVz9Is7dwmR/GNM1BEZbwpwJROTjClEjqTSrW+8qOdshgQ6hJ1
-         /tvnVWfVn/iv33L015Cs/NeYRoWqz2ksgxZZt4EFMbnHypva0jN8a959ffU2B4bqWbXR
-         qLFQ9C1omn8sxP+gaNK2UXH70gGrQJKKnU2XsgxX5iOUuDbAU7/rDVk2dsOLSq7fsb+1
-         V7Q+eLC2jyjna1kfnqjTyxfpjRkV6heTqMdme0AeSlm6o7Hlk39eF2ZElQFTWe+8d0CE
-         J8r8ygHeJ5t5Zxfr20AfSWdVv+oYVgqcLc5H1RChBdetT+ssefjeZblYy4qSHrbqDmw3
-         41SA==
-X-Forwarded-Encrypted: i=1; AL+hErGEBxoRpEiF/e6w6Qhpr4XgW2gZGpLXXFONmII9dnYPguNut6EFg8wOM9gtUtvXgd+5mR8=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGh6a60da0iMefOgDwU+4/xyQoTm7NiPqRP2GjyF9J2SAaFBTLU
-	UdZq5f/KTtIOPlhlPCm6b7ab+R6EbW79naTfEYRVQUdY7FcjocRaqRLz
-X-Gm-Gg: AZFdTZeCEXI7ojqjmC9qycVjOtWQVVchr7u8QbllGlWD/UhLwEru9o29VHBssgmBjPM
-	9V9GL9bWhiiA5HKK3u1UAmLBhTGGVkuqn/m8SF3myCZKyiDkmwmS+in1s0y7Zs+mcHx7+Z9C7wG
-	i1vanzYLByn07NSChsYbmxnu/3R+lTKx+f/dhptZhvr9V1c6o2YOtQUfoLbzuW4YhGzACiQItqr
-	6uyO92kh4WwGxCgoyDlxxgm1OqeeTv7ZYiS9eTE7vchiuwgh5f40yUHvzjz4QgtLDokxbQ5yT/d
-	YQDYIl14ZWNomGOYSunKc5X3FfU0yp0UwFaDeAdCW1KuQgU831Slb1Ut6vlXUFwkKEvWtwsaNYi
-	lgFXKBSpPikJjphGJkmixDouOVaLMGN16Pvu/HdzvW/4lGXgiSdYtLrFyPpmDV76poDdrMzYVJy
-	VADbgZwwf1ma5qOTVwV/L8F0Wr5p5g3MxjmQGKGWDSRxqG659pGVvUj3MCbnGwFXXn7buTAZPVE
-	D+avzPWxBOq+UwW77ZH2kKnTbf2hYAk1wbY0XqWR/IcobfgcVlpmeTTmttf32UV7GXMQu7x4B8z
-	xUABcA9XGoe3KoWqtFvUIJP81Ns/VrVo2NcA+YCiRXzt7Wm2vAnxw+1ZqYPQFojjusyAlDKR9Pi
-	yK3tnQ2VmOxbOLAgydiXL9u4ITiOy3SW05dB1glUtLvuPIvPdgLDB8J1bWqyJ0LmeKToij6HWxd
-	o8r5QHOsRu7cCp
-X-Received: by 2002:a05:600c:3492:b0:4a2:677:ad8e with SMTP id 5b1f17b1804b1-4bdcf8e56famr428273415e9.34.1798649569630;
-        Wed, 30 Dec 2026 08:52:49 -0800 (PST)
+        bh=spvJejrIO5aLc1vOalOXwh3V0/dZTWMZIGrPDxxcwyg=;
+        b=hT/pdbW4GBjB8SDEBM39vmZdhuEiiukx0chD9jo+XbMFOJKuGooBrp5EfwCxmYAEdP
+         aj+Ml5glI8N7VLjCfSV1kesMJbkx03zYS3lBvdsyaV+YUz39oj5wFAj6K4UPU57LwwVi
+         eiVIX6/uEyQ06NbFAPrmIneTmJfKANh9uIUFPYdI2rSZ/I1KqBJLA+Jd0ZacaZF9XVC/
+         NYUEvr3fcOqWDBoJaxgDrtkAHGH0h7Nr0wdzH+wyd+aF6oz9zlhxcTEQQ6wKDtCyjRoW
+         cIsjwnkaXGxCZZkFrRdW60EbUatxect0qW4fJAra/70a5Dp8gO1cwrsHYkc90d7L/qx7
+         G2Eg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798649572; x=1799254372;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=spvJejrIO5aLc1vOalOXwh3V0/dZTWMZIGrPDxxcwyg=;
+        b=I8PJMdOjnuLZh+/ezJAUKXv7hskjpR1tL8EAeI37LwbZ55LmsKyrsikRGkxlosIAkA
+         5BFcPiJd6axsOAr9gO1de59F1Os2aF7gBwwrOh7jjxGzXUJ/nDNtfeOUjd/HI+pu+5Bj
+         hk4fkAt/XQHpoUXbCbg6RGj33TOvTct0tXHK6knVz+MN72JMyBO8XosZ6OlJ6T4GDx0o
+         MIVkVpwazpd2zyplCvFn0BX7OuPhKaoKvsxayUQh537A9ekMCxFsMIKVTVWx4RtDDvYx
+         g/qtBY5wH/uwClWoJisC3cdQ8fxH3st2ygsnHCn5GsIFFFNf2WImiRlCWH6711EETyxn
+         Xfbw==
+X-Forwarded-Encrypted: i=1; AL+hErEl82Dn/0bgzok9Q+mHkahgMO4yefyR3dRV+zkjhBr+K/tUfSE+8u9lVHspAE9Q5B+29Uk=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGmMCSnTuFWqsifwozbMkN2ouGj6WBwpdFpmbbaj/VdhoAUR87I
+	X2O78KMMAJHi8fYT0ucww4v0Xhe7VXjzPvKnmaMoShFJv/nAnKHSyW0M
+X-Gm-Gg: AZFdTZf0O75AaL4+8b0qgyii6pjkpLEJmC1fddJuJhtkAsKj1RQG7pSndLmWPQ65o3V
+	5s6Yw9IN8PDImkYoTewChmaEwTNtQZ9TTab7tJA5qTZMWoqImBANvB+TCC+97mTEwrG6sWWO7K5
+	MfVbWLexDw0nFWAGl51rPpZM2No8aGR13arwQfm/cVA+R/dfUSfNqGfe3zq3Bzl1xeH0jfpmRWw
+	ShW72ShB05Qh0d+VvDep3rL/rUU7IRR6HcMF7TXWlxNsZYg8+tZPj4LRPLqh4NuEurhP4A4UZoT
+	lKcAaseg/jSw3CebfHgAKNeWivZ1GRiQgaXfAXe7QsqTzZjpMaviaZskAZ+0o4RlYDH1MUMtqL2
+	+To6iJ7cdNivdEm9rnwws/vv0dMtBTc5gA60YM/fuP0t6fncA4gKbiLc+xPGvZ9P8wwfitSkOqg
+	r8vT0vHBzeI13QnEXQSh2Kg1L4a0mZkgLQuBW4oK9S6sX78fiEBOQ5PmO4fsIRlUWVEZomSdy2P
+	zczdSopuQVLZfxe7tEZcVIeC1CtFtgJA5IapSkb5lWXxEnAveDePMHjzC/bA6UUkkgwltTryoGC
+	a4kPyQOcQldakYOlH85LAd4sbIb5h0PR/jzH1AWNH2zRSi2NK+KUJXu+3FyjrTDIqrqMCmK8rob
+	o+LWrTAo8rVSZJWl4aHH+70QzejB4Y0FaKPC4tgDkTZAIe0PKzyn3Ladudkhhn0bmGkKri7FTAa
+	u9QImcy9xwaFyG
+X-Received: by 2002:a05:600c:3110:b0:4bf:3cb3:c8e9 with SMTP id 5b1f17b1804b1-4bf3cc1a675mr111357545e9.11.1798649571501;
+        Wed, 30 Dec 2026 08:52:51 -0800 (PST)
 Received: from bojack.localdomain ([185.2.144.28])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2a0125d5sm496283455e9.0.2026.12.30.08.52.45
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2a0125d5sm496283455e9.0.2026.12.30.08.52.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 08:52:49 -0800 (PST)
+        Wed, 30 Dec 2026 08:52:51 -0800 (PST)
 From: Stefano Radaelli <stefano.radaelli21@gmail.com>
 X-Google-Original-From: Stefano Radaelli <stefano.r@variscite.com>
 To: Frank Li <Frank.Li@nxp.com>,
@@ -104,10 +105,12 @@ Cc: pierluigi.p@variscite.com,
 	Mehmet Fide <mehmet.fide@screeningeagle.com>,
 	Markus Niebel <Markus.Niebel@ew.tq-group.com>,
 	Shawn Guo <shawnguo@kernel.org>
-Subject: [PATCH v1 0/3] arm64: dts: Add Variscite DART-MX952 and Sonata support
-Date: Wed, 30 Dec 2026 17:51:46 +0100
-Message-ID: <cover.1798555375.git.stefano.r@variscite.com>
+Subject: [PATCH v1 1/3] dt-bindings: arm: fsl: add Variscite DART-MX952 Boards
+Date: Wed, 30 Dec 2026 17:51:47 +0100
+Message-ID: <1318483a3819683b111d61c80915edcaaf81cd1d.1798555375.git.stefano.r@variscite.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <cover.1798555375.git.stefano.r@variscite.com>
+References: <cover.1798555375.git.stefano.r@variscite.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -119,40 +122,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi all,
+From: Stefano Radaelli <stefano.r@variscite.com>
 
-This series adds device tree support for the Variscite DART-MX952 SoM on
-the Sonata carrier board. The common DTSI describes the hardware on the
-SoM, and the Sonata DTS describes the carrier wiring and peripherals.
-The series also adds a Sonata variant for the Cortex-M7.
+Add DT compatible strings for the Variscite DART-MX952 SoM and the
+Sonata carrier board.
 
-Patch 3 uses the remoteproc binding and driver updates for
-memory-region-names (ebb21cc5d1c0 and 8396089f91fa). Both Sonata DTBs
-build with W=1 on the base below with those prerequisites applied.
+Link: https://variscite.com/system-on-module-som/i-mx-9/i-mx-952/dart-mx952
+Link: https://variscite.com/carrier-boards/sonata-board/
+Signed-off-by: Stefano Radaelli <stefano.r@variscite.com>
+---
+ Documentation/devicetree/bindings/arm/fsl.yaml | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Thanks for reviewing, and happy New Year!
-
-Stefano Radaelli (3):
-  dt-bindings: arm: fsl: add Variscite DART-MX952 Boards
-  arm64: dts: freescale: Add support for Variscite DART-MX952
-  arm64: dts: imx952-var-dart: Add support for Variscite Sonata board
-
- .../devicetree/bindings/arm/fsl.yaml          |   6 +
- arch/arm64/boot/dts/freescale/Makefile        |   3 +
- .../dts/freescale/imx952-var-dart-m7.dtsi     |  68 +++
- .../freescale/imx952-var-dart-sonata-m7.dts   |  71 +++
- .../dts/freescale/imx952-var-dart-sonata.dts  | 467 ++++++++++++++++++
- .../boot/dts/freescale/imx952-var-dart.dtsi   | 337 +++++++++++++
- 6 files changed, 952 insertions(+)
- create mode 100644 arch/arm64/boot/dts/freescale/imx952-var-dart-m7.dtsi
- create mode 100644 arch/arm64/boot/dts/freescale/imx952-var-dart-sonata-m7.dts
- create mode 100644 arch/arm64/boot/dts/freescale/imx952-var-dart-sonata.dts
- create mode 100644 arch/arm64/boot/dts/freescale/imx952-var-dart.dtsi
-
-
-base-commit: bb478272f99552bec6527344074eaa6811bdda1c
-prerequisite-patch-id: 143f641804a1dbce61e7b35f686e07709b133544
-prerequisite-patch-id: 05af0abb0c658f1a502d11505e71c2110d26c414
+diff --git a/Documentation/devicetree/bindings/arm/fsl.yaml b/Documentation/devicetree/bindings/arm/fsl.yaml
+index ec0ef6d1f772..179a25a8028e 100644
+--- a/Documentation/devicetree/bindings/arm/fsl.yaml
++++ b/Documentation/devicetree/bindings/arm/fsl.yaml
+@@ -1686,6 +1686,12 @@ properties:
+           - const: variscite,var-dart-mx95 # Variscite DART-MX95 SOM
+           - const: fsl,imx95
+ 
++      - description: Variscite DART-MX952 based Boards
++        items:
++          - const: variscite,var-dart-mx952-sonata # Variscite DART-MX952 SOM on Sonata Development Board
++          - const: variscite,var-dart-mx952 # Variscite DART-MX952 SOM
++          - const: fsl,imx952
++
+       - description: i.MXRT1050 based Boards
+         items:
+           - enum:
 -- 
 2.47.3
 
