@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798672910;
-	b=UlctDr4NrP2tFx7AzxGpJhQmtSZwAiE6CM8T/K296ID8VgVpQEafvXGaCW6LAJ6nHtvP
-	 nYPGF1QMUswOt4fy1Qd0XtPi6hgFW1Rr92AjuV39hdC9JmSDB6OR3XsFZ2mLPqFaKe42/
-	 WA3WvfM5QN8saiH1sd9u83JSygmTMDP3DP5kvtvPEpvp3NL1/SceGGho4PJBJM/W/AMNL
-	 BuJ31JUIz2tJtZIpxos3+t3rk1f1Cj6MKrH1gInfK0q5MyFLRNMF8XtolNU2TJvDuK5l+
-	 Zq93BG3lYNsPma69zDIMnXCq/9OlSAHZAQaytX2zke0Lo9dT2raMxv1q5BvSC6eD7Ww==
+	t=1798672937;
+	b=UTaLw5UPguvhFRzkbm/qmP+6nnj26agQt1qInYHwrm97AlUAb6YCmv+pM/3sqBsJBD+U
+	 wJaDAsFfW8/uINW0Th24d7Sir9EsmoQdSjQET6tSVbH5TmuzVpRfZqQsmf9ZiZypbshEs
+	 HDnUU+0ll4xJ2UgUg+e00DCR8bObo0RrB8R5O5vN30UehtQNKShQVoDi6DB5KgCVH2p9D
+	 /F+RQKwK/6A30WAFJeN3LuMBIl6/tI3k/YMFTFiOPc6KY7Tc7BhIha1PKLBylc9LR0bbV
+	 qsuBkei7VdSH+tDIJJf5Scp+ojlJo+U3vtHU5GcYqPHeRySq/u6KwyHfFCLbqCbpxsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798672910;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798672937;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-Last-TLS-Session-Version;
-	bh=7LTUwXcF/yHWt88rDVkdlA9ixJRCsXOTDmc0fLhWEyQ=;
-	b=5bb3DuRMANX3kOju0r3hwWVn8QPrAM09Tf/sPxYtGSd9jXd0My1owb/C1zNwr11jT35w
-	 zpihE8TvQiAw4GmOchFNkgm1UdY8o80IsTVkyqtwQCtypVHQPt8+lLtAe3uv+AVS2s637
-	 NUe1vy5iJtbNHu0y8FwYpLYRCuJqzl42sIbANFxWlojcbHk0bqfKgSiSB1/FZfuoV4VVF
-	 bAteHG4HP8kfzUEiypdU9U9jDEtoSP/nA8Lcxf/0Mg+j+PlViOz0N4kmCZ4+MwhhlomkH
-	 img4SrE0BUXhXPa0+OaJnoYvj3xY36AmcNSKAltYk+EOHJ12FKFwH3V0CPd83RtfCQg==
+	bh=9ZQpCHQ9btAO/dXPv0pEtryXFATnW6y15+03vxJvfbc=;
+	b=XiHayS88wG0zZnMPGzt/AjlvV3VFJgnAtzMyDDB73hz5Ut3aGkYnDO07j8CGsT4KX6WD
+	 Uk+KReD99g5gXYz1/7aacwiV8QE46iRV/+PjgYpfOxNMyrjlNIafMeZxl7FerySRijVeZ
+	 i3XGUwPb2A4Ul3bK/BwFv9Z4Noevcf5yAp0PaCq2DpKYTxj88GnZcHua+HA78kZ2cnJo1
+	 FWCS1CVlE57nJs8x/c5dXPVeot7i2epVW7xEaBGlFVIcbw9Aq8+P9OMTTQSXalgeBg9BR
+	 e1H+GyqtO0edAtcAGYGzurWWpBwTjZBj/Q8i3psiKjQXbzX50hUSpZxrplI2sizeisg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nabladev.com;
 	spf=pass smtp.mailfrom=nabladev.com;
-	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b="RcuvFVm/";
+	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=bHzzuASu;
 	arc=none smtp.remote-ip=178.251.229.89
 Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F104606A683
-	for <imx@lists.linux.dev>; Wed, 30 Dec 2026 23:21:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F104606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FA2F606A31F
+	for <imx@lists.linux.dev>; Wed, 30 Dec 2026 23:22:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FA2F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=RcuvFVm/
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D8476102997;
-	Thu, 31 Dec 2026 00:21:39 +0100 (CET)
+	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=bHzzuASu
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 04A2E108AA0;
+	Thu, 31 Dec 2026 00:22:08 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1798672903; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding; bh=7LTUwXcF/yHWt88rDVkdlA9ixJRCsXOTDmc0fLhWEyQ=;
-	b=RcuvFVm/MoW4k/90hBgf4RQKcdKo9cw78NQLcuxBG4l7Xv+Y/RUff/H5UbusUlESvL90m1
-	gBFWZrIxld+KzLJN+4hUz+94wc2+/NjQXH+pHnv3lAr4mA3zAZ/vKreVBOVaGtQ3Aed7//
-	utC5qnCYPO8eh6CxsgX52tE3NE6OvqhUjkzjeTl5I7jHixIEzMkHqN8BUAmhJpwXYnVpVA
-	ai6L1p1QvC3grastd5mUdK0lgpxJvszn09l9pqlKvQsUpG3iR0U7i6PpS1wz/CtSx5sB0h
-	rdZT6jJd9CEwbjbi8TaMUV7iPVq4ZykKoSS9y3oc0Y2nVZCJ9Q/RK7LIwUlX3g==
+	s=dkim; t=1798672931; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=9ZQpCHQ9btAO/dXPv0pEtryXFATnW6y15+03vxJvfbc=;
+	b=bHzzuASuFqhOZpIppSl1s0AUF6TV1EBBaV+CWlRJSUBRS1h8jY3iWyCOHfSesRNEA8sLSn
+	A1qBlfQwqU/WBCPdbCeBENxh4qYO7PDSiv26vYMuI03CYLyqv1srsTWfJQvicLP8Q/NLBt
+	POPfqVKDHfuyOpELnNQozteylbsLSU8fd5DPAX61SIPfeQrJjlVKvqQCZADo5495NVwSkw
+	nPBMltbgMiq9kRrirzTb+cRwqneqp014ytKzhJNh5GXQr8ihWl25oGZbNM8+MMKVWo0gSj
+	d1BcAWx2iOnMFR92MNj8RK9OBty3f8DkpA0RU0XBZjjYp2QB1AvHlItYwpeP5Q==
 From: Marek Vasut <marex@nabladev.com>
 To: linux-arm-kernel@lists.infradead.org
 Cc: Marek Vasut <marex@nabladev.com>,
@@ -55,9 +55,9 @@ Cc: Marek Vasut <marex@nabladev.com>,
 	Sascha Hauer <s.hauer@pengutronix.de>,
 	devicetree@vger.kernel.org,
 	imx@lists.linux.dev
-Subject: [PATCH] arm64: dts: imx8mn: Add missing PMIC pinctrl-names on ifm VHIP4 EvalBoard
-Date: Thu, 31 Dec 2026 00:21:26 +0100
-Message-ID: <20261230232135.376914-1-marex@nabladev.com>
+Subject: [PATCH] arm64: dts: imx8mn: Disable RTC pull resistor on ifm VHIP4 EvalBoard v2
+Date: Thu, 31 Dec 2026 00:21:49 +0100
+Message-ID: <20261230232205.376943-1-marex@nabladev.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
@@ -71,7 +71,8 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 
-Add missing pinctrl-names into PMIC node.
+The ifm VHIP4 EvalBoard v2 is populated with on-board pull resistor for
+the RTC nINT signal. Disable unnecessary in-SoC pull resistor.
 
 Fixes: 5eb7405db99b ("arm64: dts: imx8mn: Add ifm VHIP4 EvalBoard v1 and v2")
 Signed-off-by: Marek Vasut <marex@nabladev.com>
@@ -87,20 +88,21 @@ Cc: devicetree@vger.kernel.org
 Cc: imx@lists.linux.dev
 Cc: linux-arm-kernel@lists.infradead.org
 ---
- arch/arm64/boot/dts/freescale/imx8mn-vhip4-evalboard-common.dtsi | 1 +
- 1 file changed, 1 insertion(+)
+ arch/arm64/boot/dts/freescale/imx8mn-vhip4-evalboard-v2.dts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/arm64/boot/dts/freescale/imx8mn-vhip4-evalboard-common.dtsi b/arch/arm64/boot/dts/freescale/imx8mn-vhip4-evalboard-common.dtsi
-index 9ef2bdefd1dbb..d3e77e924c10b 100644
---- a/arch/arm64/boot/dts/freescale/imx8mn-vhip4-evalboard-common.dtsi
-+++ b/arch/arm64/boot/dts/freescale/imx8mn-vhip4-evalboard-common.dtsi
-@@ -163,6 +163,7 @@ &i2c3 {
- 	ifm_pmic: pmic@4b {
- 		compatible = "rohm,bd71847";
- 		reg = <0x4b>;
-+		pinctrl-names = "default";
- 		pinctrl-0 = <&pinctrl_pmic>;
- 		rohm,reset-snvs-powered;
+diff --git a/arch/arm64/boot/dts/freescale/imx8mn-vhip4-evalboard-v2.dts b/arch/arm64/boot/dts/freescale/imx8mn-vhip4-evalboard-v2.dts
+index ddfab6e2795c9..49f9b8398cad9 100644
+--- a/arch/arm64/boot/dts/freescale/imx8mn-vhip4-evalboard-v2.dts
++++ b/arch/arm64/boot/dts/freescale/imx8mn-vhip4-evalboard-v2.dts
+@@ -211,7 +211,7 @@ MX8MN_IOMUXC_I2C2_SDA_GPIO5_IO17		0x1d6
+ 
+ 	pinctrl_rtc: rtc-grp {
+ 		fsl,pins = <
+-			MX8MN_IOMUXC_SPDIF_EXT_CLK_GPIO5_IO5		0x116
++			MX8MN_IOMUXC_SPDIF_EXT_CLK_GPIO5_IO5		0x16
+ 		>;
+ 	};
  
 -- 
 2.53.0
