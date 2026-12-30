@@ -1,62 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798644914;
-	b=41I5P/z0Mmfn90yMuXW7noZMS6R5bDAvBgwvXqg3mZQbXgD1yFhZ1aXAJ2YQyfML26wj
-	 6/jk2547J9jBUVkfNjzzQsR7V2x8t/XjR9mNE9ObOAALj07dPyf9v/rBGy0JJ9yguY5eq
-	 /dW+PTvQWBoCYRVUBIxvvQDCRc6flOY0zhHcDuBgHIQezAR8Qh4/Lu33N0e5i0o5yA5bJ
-	 FA5mPFfhTgSOsvJi7Evpl4HfsQas6Y5PMtEx9wj8HpQFzEn2R+XTdy+TRPp15kgxYfbd3
-	 AGL7eMRtKY9pEbNA1PHOYdyY1PHRsUbfLB6Yl4sHPCMXQLCx/Qnjn/3HKmGcdK5Kfcg==
+	t=1798646756;
+	b=OHyTnHb2vk5cT3sJzdFyeZfUmAa6h+PnVKFcERH+ae349mR2pQy+QufZaiXO1ftv/F3V
+	 JueKqfXRWCtUf9tpNjav+xTk7/rFLhU4Ia/fOHN4J3SLn6klWo8NrZdKUfJVpkQxw9Iw/
+	 4zOlCAj2nxHP6czAzrDnLWBqQqIiaucQYos7I1FRvFmw15H3I6dGNt39T9dYwj84jUSC4
+	 dp29JIYvDM2lS6lvkMZ9NOZNIn8qw5eK5cJWv037CEUyPGFjSLO0QKGwzky9mKWRLW2PM
+	 BycwBawC40ccl/zlUAQUbxoeIrYIBDrFGy/f52JGVFtGTFzYXR238cL6rp2x6e2ieag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798644914;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=r/nVWyo7ugMJa4iZKEcTRZfnjHQJn1ZewCKcjxKzh5o=;
-	b=4AdEQ2g2NsRNFbz1yfbG2zr56PirmxgXiUpSWPSUNFBq8xNqX/4imjUxrjpjD/SS0mBj
-	 XwkxOMAyDjLvT4q/d+UBZT5Dy1z+O7JFEreJTvdk+fwJ4bTWkILs54DSpujwCailxe5qR
-	 49tAiyCIlpbiq6Kk0blnKnDiHuyCcH9OSbptJadmROomwEBVvabPOLKZyYacZhZtJf21g
-	 Yh+iXgQ8rZMRnc7w61DnpDcnxGe7GBopWA1/EW9zMLpJ+ukNvJK0cKTLDx0W6lZbc4mUh
-	 wHYzDqpe3ntPn6g9+FmViDxcOaYtT9Vdf1b/P8ImmdlnI9CaDGm2keacvEVAlry9HhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798646756;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=rnKl3t2JisSecgJZD9fAM/MDWw2BG0XR+wTM1GokT8k=;
+	b=GxffSQJuzOnNxwwbH2X4N0dtYXG5AjiJ2eWhg9HiEJd//9y7pIG5f8WMsRNWYH7aLQWi
+	 G/0YBHuZOqtO/WVXKMJ7ZrCjJiX5svISsHg0CAJ/toflu1IIhuqVJiJ6s1y99L5rxLvU/
+	 Cu4mLhvO1vZ+cDfAknJHoY3w7IThW3PyKhCRWErbfywJQ/RqFy0kznNnZMAO6xR0fKDNA
+	 6DXpHa1y/S/W7ZKs/yRtqdLWWthoFDOvLMMByKf9eLHIhOsiyQGBq+z3ASOWuGpH7A6sV
+	 V+PPLfdQ7f9nZTyv3v0WtuvTBZ7YQY8IHwCFUq/4JFMA11IT2k3pasx4CDOB6X4ythA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Osaz4qk0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=XrKLJ2ce;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA3D606A31F;
-	Wed, 30 Dec 2026 15:35:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44DBC606A68D;
+	Wed, 30 Dec 2026 16:05:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44DBC606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Osaz4qk0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 941641F000DE;
-	Wed, 30 Dec 2026 15:35:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798644914;
-	bh=r/nVWyo7ugMJa4iZKEcTRZfnjHQJn1ZewCKcjxKzh5o=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Osaz4qk0B5No0B+lSQM+KjtfpIcVEWpDGmtUFKr3ynrQa8zL4l1Q1MhALgCfIZLt7
-	 UXWDxm3mVayL6yGzP3yd5xv4NKwdqDU3pnpzUJ3l17QRwo8cGYTvh+a3WuyYrgY541
-	 WBqNjuqBNSb+Ub5tIW0/Qxjk6xFMjdLe+lVffztwEU6rhb1iMrbCvcjfY+0pPklOS6
-	 JvhL3X0NSFL0gbSY98GfhY6QS8YTS0Us0LmZeprzQaD/5KFFEF11H//sESpiq9hYcY
-	 RYhyAaxI7NcbqOGeE9lnkGwrpRfhYPqtOUt7WjYS7fqfJKZj3JBrghaSs0zufoH5OT
-	 s7Awk3PAIS03A==
-Date: Wed, 30 Dec 2026 07:35:12 -0800
-From: Jakub Kicinski <kuba@kernel.org>
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=XrKLJ2ce
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=rnKl3t2JisSecgJZD9fAM/MDWw2BG0XR+wTM1GokT8k=; b=XrKLJ2cerhPmRYru9t5SmLnzAq
+	1NLwPipyQfS9odnGndLllDVYcB5zDoU0EG5ZEPTvstUgXOC+k1M7KmLPlZUt7fOvGYKmrjZSM5WwR
+	y/2cO6/PJGAmTWA+vzkbRO6uyu63ybTYMlm63cDrhs3GIJ4+Grd1a0Q/yAvBrT3p92Ag=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xiwBF-007chK-Tp; Wed, 30 Dec 2026 17:05:37 +0100
+Date: Wed, 30 Dec 2026 17:05:37 +0100
+From: Andrew Lunn <andrew@lunn.ch>
 To: Marek Vasut <marex@nabladev.com>
-Cc: netdev@vger.kernel.org, "Christophe Leroy (CS GROUP)"
- <chleroy@kernel.org>, "David S. Miller" <davem@davemloft.net>, Andrew Lunn
- <andrew@lunn.ch>, Clark Wang <xiaoning.wang@nxp.com>, Claudiu Manoil
- <claudiu.manoil@nxp.com>, Conor Dooley <conor+dt@kernel.org>, Eric Dumazet
- <edumazet@kernel.org>, Frank Li <Frank.Li@nxp.com>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring
- <robh@kernel.org>, UNGLinuxDriver@microchip.com, Vladimir Oltean
- <olteanv@gmail.com>, Wei Fang <wei.fang@nxp.com>,
- devicetree@vger.kernel.org, imx@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org
-Subject: Re: [net-next,PATCH v2 1/3] dt-bindings: net: dsa: Document
- optional MDIO clock
-Message-ID: <20261230073512.5be05b96@kernel.org>
-In-Reply-To: <20261230145707.213850-1-marex@nabladev.com>
+Cc: netdev@vger.kernel.org,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Clark Wang <xiaoning.wang@nxp.com>,
+	Claudiu Manoil <claudiu.manoil@nxp.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>,
+	UNGLinuxDriver@microchip.com, Vladimir Oltean <olteanv@gmail.com>,
+	Wei Fang <wei.fang@nxp.com>, devicetree@vger.kernel.org,
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	linuxppc-dev@lists.ozlabs.org
+Subject: Re: [net-next,PATCH v2 1/3] dt-bindings: net: dsa: Document optional
+ MDIO clock
+Message-ID: <113e9340-f8ca-44fd-b437-87e74b9380d5@lunn.ch>
 References: <20261230145707.213850-1-marex@nabladev.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
@@ -67,25 +74,33 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261230145707.213850-1-marex@nabladev.com>
 
-On Wed, 30 Dec 2026 15:56:59 +0100 Marek Vasut wrote:
-> Document optional MDIO reference clock and clock-frequency property
-> which allows configuring of the MDIO bus MDC clock from DT.
+> +  clocks:
+> +    items:
+> +      - description: MDIO reference clock.
+> +
+> +  clock-names:
+> +    items:
+> +      - const: ref
+> +
+> +  clock-frequency:
+> +    description: MDIO MDC output frequency.
+> +
 
-tree's closed, unfortunately, and a cover letter please.
+mdio.yaml has:
 
-## Form letter - net-next-closed
+  clock-frequency:
+    description:
+      Desired MDIO bus clock frequency in Hz. Values greater than IEEE 802.3
+      defined 2.5MHz should only be used when all devices on the bus support
+      the given clock speed.
 
-net-next pull request for v7.5 has already been merged, and therefore
-the net-next tree is closed for new drivers, features, code refactoring
-and optimizations. We are currently accepting bug fixes only.
+Why is that not sufficient?
 
-Please repost when net-next reopens after January 4th.
+Maybe add clocks and clock-names to mdio.yaml? They are generic
+properties which other MDIO bus drivers might need in the future.
 
-See: https://www.kernel.org/doc/html/next/process/maintainer-netdev.html#development-cycle
--- 
-pw-bot: defer
-pv-bot: closed
-
+      Andrew
