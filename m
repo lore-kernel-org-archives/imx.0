@@ -1,95 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.33
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798624626;
-	b=PALxmmVrYxpwhM+iv+rfOEf9Gqsq6ou1ZIwiholGEqBxFn+wAjL+KNERQeLT464lp2Sm
-	 y7XN4Xc69436u7Ww2QNKBqDYln+GdQ/EXGo1pdtDCpdISCOrUE7d/DF0ioW3oQPL9GV9F
-	 npSqlRgZojcm5DEgJUSWn4JTMGxpGh36bR+Ym0/vkfoQIyo4cXPJ0QQ6DRPa61wHRv/N9
-	 mO/Io9h/jWuwQxqm3uFfmwhkyezjtb04Mkw2mzpI9HBFYS2MvvhZR8UWBgF7aWC+MbZWN
-	 V9XqXP5xD6DGmiILItpFxjpZ5hEGbR/RPNEcSe7xMf5n/GjIY9/TsTxtlh+77TBySRA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798624626;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SharedMailbox-RoutingAgent-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ZGKylJloMXMep9KnG4NCafXo9a0DKKLOgQlppUIhwIE=;
-	b=fS+Xhf42Pv9phV0m04VyW3zMUGRL0B08WYRh6h4HrIgDT7uou1j9FHwufHMBD2D9O36L
-	 wjE47zmP2XP0B00/K7NBlJENdEl68DCkT3oW1Mv5E8Fwf6HdJLbjDg684LGKiw5O25F8x
-	 RO47whsa0TrBInXaeUlrusjtO4g/QFgB2Rp6YxskYvIo5WsopTkU7vkv2xRA/ALC0nKn0
-	 Wd1bYQ506zl09p+j9+aSMGP2Teky6naYZV9DoQqNADjTbPaIBj9vCQ1dktcx9cNLHAXID
-	 HVNJbeF8ayJ/1wYam/yF+Y0mBdChbi9/1QRBL4HYaPuRmQPgTSPkZaV2DMFqO/bCn1w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=niWs2HpN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.33
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012033.outbound.protection.outlook.com [52.101.66.33])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798630618;
+	b=H/PsP8keP+/N7a1rsS276YZTBeWsj5h8DnIknAeb+IeNS4uTNy5+njno/zeXzYLibsCg
+	 LYMDdKLLGUTlOApPDOGIH/dPnUA8YjcZRoYxkPS5O4tfs6xcNi+jgLaxIFE22VWqWAMXx
+	 rdeZgAVr+5CvmNK1tMnzOZzEKJnV37pEPebUe4nbGfWa7x29NiQXnCUffQml3HKM0qKK+
+	 56X/2ZwX8oPxOiawoPXcoP/Z+z9H3gE9PdHRZJHmLLL7pA9VsRmn4h47g1tKeJW5eMfGt
+	 T/mWx0QQwrwVYk3CJGTNaq4F1mFiVVspawTWC/fxGuC617Q1Tt76fMwWZGZhRxRQRAg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798630618;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=3YYLTTKLHfWUxkptYISmIf/IuKFDhyNF222nVrn/9/Y=;
+	b=vxGmfZ4q3HkXH6bSF/fgXVw9qkjZW3L6wdEYGtV7OM3pks22FGP6FRi3cAK/CRw1L4VY
+	 JXXC4EuDsGSgyeI6qt0IlgGhERXKtLwuqOcosN5/ZJIGeM+cmtUvgqG/MsabsAON3XF9G
+	 d3WLz8BoYzBDMGNVj2O/F/4w1wBdIK3odeTRwRHmGVuCjYPsEblujpq7zZdzr16oWObde
+	 Plx7u8xDmZ6PzzS9wSXilxWmGfyzu/emdodA4ry6uPkvUv3YcInr8hCZtwiFd4t/qfV9Q
+	 7mxcWBZFFntsm76wz1T6dzNaOqfcZdv7DAEf4vt0FjNujZueahETtUtzAAK6XJ8qRdQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FchHs0JF;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5EE7606A335;
-	Wed, 30 Dec 2026 09:57:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5EE7606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 229EA606A335
+	for <imx@lists.linux.dev>; Wed, 30 Dec 2026 11:36:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 229EA606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=niWs2HpN
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sXecDIDufHcc8hKCkjvqAf/fi7TqmQKSd0xuTF7w8IjfSBdw0xI/j0mGxe8YKqRqbYNyCCPdBEIOo4RKF9DOD1Pxx55IMligpxH/CxGIaLXmbZCo7B1/pj4g7062FVH/eXIK1KqqZ3lhfulfNf/yKHyH3uCcjDS4+bL6E+i5Ha8suWu5ZEc1qFrI0hKZINHguS62b3gSyXcxTz+q0RtvhpD6I8Kwwj7Ewcjo05cgxbFMxGUFvqTn3g2JGTXLy3EivKK50e3lnp0lIscB3qaMpoDjrG2jc60rddO/9Zr3s78o2GOv7Ns5c1diL+q18JJ73CAS1BAYSY9D2Lew+t1Fpg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ZGKylJloMXMep9KnG4NCafXo9a0DKKLOgQlppUIhwIE=;
- b=VYIqLUzXDeeeV8r4yMwEgZTRUFXm/v+zWLOqXt7xwgfvD4J/b2Lko8rlNNb96C2OAf9fnnwMSRuaCJmbHIKxLfwIaVik8fr+RaNB8fSd4JOTyDeRdI9gim9BlUuj9jHkchhicZdyRc78Yr5bbLYPb9/OhdPz+wRMyskcyHm8fr3I6ZmSCYz54dtgBUeEx1c7XA2/FSu3/lMAkFBZHTJo6MVl1W7DUC+ucrDSFSPVK75Qw+KsftDYI9+en9bttYsMoSw3wzh3VlMn0wYgFmCQhTUCVvnSR6Px5YJNv8Z6+vqhwInKXRKqU/6iM9jF+q0XXtaRlgpnkikyJWDCBk6V0w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ZGKylJloMXMep9KnG4NCafXo9a0DKKLOgQlppUIhwIE=;
- b=niWs2HpNrGBy+6SAqeDDxVDymdsNO+c4dhWRbHHkCVJNFDg/m8hFGGPKtoeNucmGSBdWSTIMo8P3+WLSFyfqB6ZqpXhcV77ER09uRB70M8Swk438GqaiApfZdjULiyn837YbhBEnZ4yBYux6kTT8sr5RfAlMo9wCEv9G0WQb7yDLpaTXnu+LkowF9pcyGCscdyAsk03m4UbAvUdwlaXes9ANlor2i2jn47vGESkvTfG+e5gKH6MXnj1EC1JUOJIn07AHfvVcDVkB0tLGmSywJgi+7/oQGKuFUd134zeVqer6mm8s4hMxeLRZq8bThmSOHMdhaqMF/xVIzYlpBsUszw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from AM9PR04MB8353.eurprd04.prod.outlook.com (2603:10a6:20b:3ef::22)
- by AMBPR04MB217899.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 30 Dec
- 2026 09:57:02 +0000
-Received: from AM9PR04MB8353.eurprd04.prod.outlook.com
- ([fe80::46ae:f774:f04c:a1bc]) by AM9PR04MB8353.eurprd04.prod.outlook.com
- ([fe80::46ae:f774:f04c:a1bc%6]) with mapi id 15.21.0779.007; Wed, 30 Dec 2026
- 09:57:02 +0000
-Message-ID: <f61663b6-1691-43bb-9b4c-15253d2875f8@oss.nxp.com>
-Date: Wed, 30 Dec 2026 17:56:56 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/8] ASoC: generic: Separate jack GPIO acquisition from
- card binding
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-sound@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
-References: <20261225-for-next-v1-0-2fb051092f4e@nxp.com>
- <20261225-for-next-v1-4-2fb051092f4e@nxp.com>
- <sashiko-outbox-288073@kernel.org>
-Content-Language: en-US
-From: Chancel Liu <chancel.liu@oss.nxp.com>
-In-Reply-To: <sashiko-outbox-288073@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SG2PR01CA0196.apcprd01.prod.exchangelabs.com
- (2603:1096:4:189::23) To AM9PR04MB8353.eurprd04.prod.outlook.com
- (2603:10a6:20b:3ef::22)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FchHs0JF
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4f10ba7c8e8so4582642f8f.0
+        for <imx@lists.linux.dev>; Wed, 30 Dec 2026 03:36:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798630616; x=1799235416; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3YYLTTKLHfWUxkptYISmIf/IuKFDhyNF222nVrn/9/Y=;
+        b=FchHs0JFdrvRQXCMf0YPxv491bF8K4ODhVzqQGOrrqLnW56ZPpPGXySCyFqKYcLlQ/
+         CNf686Q90gCZ31ElqK8XZENFcS+AKMn99syTlacdhcQpxrxRZvjFJH07dl1lCaSvax4a
+         7Fh1ZBUAWswfn1jBEwTB8w+s4bRCcTyAm7k9G7Mv6EF+/lXp2XuP+a3ikIQXZoa2NnbL
+         wl+wsAGloONVO0yDhrb1ThOCtsBkYdLzWHEweKFztOJ0XNBol/WSR9Cu01d0mHyiUyLr
+         3XcswMO5+Sni2VKZywg2oH9BoFejSgmY1MyHGC5uBENRvKMlUxQcj2Uptnt/+GyoDnUV
+         08cQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798630616; x=1799235416;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3YYLTTKLHfWUxkptYISmIf/IuKFDhyNF222nVrn/9/Y=;
+        b=0UDIm4VxwvceFr72lNIW6sLg2AEiOdMrHiIpTnkeCS2EKhF8vtPiTbbaI4uKznTPkv
+         lhiMZ/ugvZ3Sjc4Ac+jgRnDowCjftKKvkUapio0P6DuyMbvxpZzaLX1iHO9lVSvyak5z
+         nWg7RdQuBLmkKzkHcoHX8ynZB2+aTb4dxry8mWCmYkV24Hp6CHVE+QKvVcRtvzQ0olAg
+         Iihkw/J7a5ut4FHOiCfijWKKscrWNL1lpKQDqXAnp8+jXLCvjh4jNi1dRKvZ9Unz0ncK
+         aFo2XTRgfN87y3SOkbndLpplKaolj7kthLN2VdoBTpTwBeWJdit6guY/1iYw8Cx4wEjX
+         Z/VQ==
+X-Forwarded-Encrypted: i=1; AL+hErHSgqRX+egfQ3olyBmnD9xAqVV6WYqAw9mvVvcTjPnkAtZTA8vh3N69h/raSF1ZdF1nqBQ=@lists.linux.dev
+X-Gm-Message-State: AB4q+uF+jlflTZWtHv/dd6cvTecKCRwqRlVGSjm3ft5KhnRTZNQ8i+KW
+	Ty5hHgCQtjdyjYqx7ChvBMOcKj34w5xEVNXDLOqWUBj0pP5QUFTl2SVt
+X-Gm-Gg: AZFdTZeKYzeZLvLsxwCGPFXiyW2z1ZdAwZiTNH+h9qjJDfrqNGC0Dro2G5Hop2jbkzf
+	IvRRHkFw7Itq2EdKpepGZlek1SY2bpseLZXCH9cEstmSTei/AH0ibQD1O5qQMFIy0FhLhsCuVXs
+	YuU0zeFfHP+gillq+oUQpXcutdBi85J5h/a4NK5lTE1QGHYoRxaiyQQIlIEImpVXEOJGES0dUGp
+	QrHn0n9A4ovtunsiNxcHy7nZr1iyvXDDfEOpuZOHicKHwlk56wlr+YH1WWHY0r1efVhEfe/nJoW
+	oJgNapGKiObyaWbuLQXuHZbPCHZRDIWFP6u5NJYoywQSVIyTGfQbUHTidQLqpvY/DCMd/R4Qoz1
+	T7C1wdpR+yOMxn1qFgFZ8h/X3FOLHZBWhULiRbLhgyc/JBMhAQh/VoNBF4psed13s63SUnMLxvL
+	wm+oPndDHHKLSdARR3U9YvBC8xL2mKJoWeipxaBXfVzcaxVCLUanat3LPVmTmS1h8wdwtXhh+6Z
+	fUmGjhEFC6Uk9uHGP4jaPIcCnv8te3c8lSRgu0dNuML3PPJMsdIIBdE9CSfLO7dkwmVav2qMlPl
+	zJTMesmRJXRlCYJPjWFIufGoxQNOT3apajXW+fLwhweu4+vOsGzn9xgv9Fi2Olm+4G1TCYd6QXM
+	ASXxyy8asgAVmtzEVSa8dxcJJBtXgBLlzKgLv53nZYzBib2fsjmM=
+X-Received: by 2002:a5d:588d:0:b0:4ef:c756:a418 with SMTP id ffacd0b85a97d-4effe8ba4a6mr40318132f8f.19.1798630616354;
+        Wed, 30 Dec 2026 03:36:56 -0800 (PST)
+Received: from citron.bnl.ovh ([2001:861:44c1:870::1])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13c5eb94asm43038996f8f.43.2026.12.30.03.36.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 03:36:55 -0800 (PST)
+From: Benoit DE RANCOURT <b2rancourt@gmail.com>
+To: Hans Verkuil <hverkuil@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Michael Riesch <michael.riesch@collabora.com>,
+	"Bryan O'Donoghue" <bod@kernel.org>
+Cc: linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Dave Stevenson <dave.stevenson@raspberrypi.com>,
+	imx@lists.linux.dev
+Subject: [PATCH 0/3] media: Fix HDMI capture with the TC358743 and dw-mipi-csi2rx
+Date: Wed, 30 Dec 2026 12:36:51 +0100
+Message-ID: <20261230113654.1816893-1-b2rancourt@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -99,135 +100,55 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-TrafficTypeDiagnostic: AM9PR04MB8353:EE_|AMBPR04MB217899:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: b9dc5c44-c773-4dd5-bfa1-58d83de31494
-request-id: 7282967b-ca63-4ef6-0770-08df665b407c
-X-MS-Office365-Filtering-Correlation-Id: 7282967b-ca63-4ef6-0770-08df665b407c
-X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|19092799006|1800799024|376014|261223233116899003|22082099003|18002099003|10067099003|261022105027099003|261026121527099003|261026140227099003|261009223027099003|261028144727099003|261102130727099003|11063799006|4143699003|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	4Nv/ECReQ39fEtmDqfSvMbQTAREdTqbvLWhJlY1T2Rl1l5zkiqo/Xu9Awgf3lHWjgmrWxDzZ3BHuFpkueeBTo1WBcfmGKEavoL+/aTPOGvlAF/V74RQZsVVJAUkp9VQqq/hHW9bgOW9+z8MJnsd4KfHAN2ERmRUic7ZS0qrNY3P87NbElfPecGpNewZ0cnwSuIE8SOHfOp4CWGtANQXYxWUFVu0MA++/OsxcDPq/MBucz2W07ARupGa5WLRRvYa1GXWqWhYGSYsL3tWDHk4punTUMoQZ7HVuCTSPvvQM5Dx1gSgQEOrg6u5Q5C0+vqSZUbEQdS7K4VgjOZFm1WkFK6hL/kfYk4bseL6MaY+JjEsXX+T5cjWsCSqIyngfuHZdYVuYhBXgYG0iSbgnUNQEIVTwuBsmZ1ihoWKmwxSpGKH/R/23qud8l3Ocz65SQ0f5WCeX2ZQuERiZgXJ3slUkPXURuhxDzMIwc8QvEDnHKl9PxekBrxaYBm4rRHPnc+cKLGNdSiFsVA41TdC1TfX8lg55/xVaTpxm5bed9m3/Z1RnZO3m0OIguUkyvzo0AbsOluw2tzdCac6aL5LVGg83mYKqa1okID+LUiEpjvMifiF+fewVkGdb+M4E5FdFMHKGUNXJl2PqGGwELnD91Lj44GhsqAI8DUMrLtlhyb0EZEc=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(19092799006)(1800799024)(376014)(261223233116899003)(22082099003)(18002099003)(10067099003)(261022105027099003)(261026121527099003)(261026140227099003)(261009223027099003)(261028144727099003)(261102130727099003)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?eVF5R0IzenVXRVFEMlVPZnpyM0dLZlZncDh2Z2hKU1E0S0JRWDh0NFh0U1RZ?=
- =?utf-8?B?VHZlOWtKQ2tLOGJVZjhFUWxRYWVJQTkvdkliZGs1UGQzVjBXQ3VGbnM1M293?=
- =?utf-8?B?RXJGOUp3Q1dBTjI4YjE0ZS9KOFY4am1OcllTd0RTOWxEV2Z3Y3cxdmZweWJH?=
- =?utf-8?B?aEpJSlg0bytoUGYxNFAxNExXNkRPbmg1cWQwQ3ZXdXhjZjZrK280b2czRUli?=
- =?utf-8?B?SEU0YVVHcWJOb1JxdmpVRzhYSUNtQVpjV2oxMGFTL0xvWGdnL1BZaDlLMzFL?=
- =?utf-8?B?dUZYMEZ6T0lqQU1FMWd0Vlo2RVF0ME5lSmVuTVh0aklQVjBXNi9GUk9xSlpW?=
- =?utf-8?B?VFVqblhnRVlqOTRSNkJoOHlpNDI2R3lnTXZoejBoZmF2VExaTm5oWEZaK3Rp?=
- =?utf-8?B?RXEzOCs5VCsxMGxZNm53MTk1RldPTEVTcGtpZysrWHhUVjU1NlpUL2pYVVNY?=
- =?utf-8?B?c05kT2VmRVUranVFMmhDSjFLVHZ2UE42Vk1ORzkwZmhOM0pxK2JUdERIa1VD?=
- =?utf-8?B?NHFoRWRFaGRDZkRhQUllRFEvdUsrMEZlU3p2TXFlendoZ0tyV0U0VmgzbGs3?=
- =?utf-8?B?OHJ4bnFDNTV6ZXplSkRBeE5EV2dJUkdlQXVtTTJBUUpQQytTd055enlJdXRh?=
- =?utf-8?B?MFdPMzBacXpTeUtTdklSM0xIYTBJb2Zvb3NhOTZ4WUlFbHNuOUlLaWJuQnZn?=
- =?utf-8?B?Y2Q0VXp4Y05tZG0rTTl4cWpndUI5RUFiYlFmYnk5Q21SL1JUNUlQQkE2S1Zj?=
- =?utf-8?B?eHZLWUtkdnZrN2oxYWpTNnR2a3ZkaGJQWG1mcWQ4S1FNZGNoSzNsYm1ONTBq?=
- =?utf-8?B?dGdZcVlXd2FNVjVTSWZpL2lGeXJIMHd2VGk3R21BOTJMMWlQRDVxdGhCaVBT?=
- =?utf-8?B?WW4vRDRNbTBGSjgyU1VoMkw3N0ZLdERIMnVrYWNOZlRDU2Q5RnAveTkweEpz?=
- =?utf-8?B?TDdUSmliMzlubDQzNGhLWnhrZkU3MHBNbnE4V3hDVHlobUM3cGdIakZkZEhj?=
- =?utf-8?B?alYzUnFmSU54OGVyUUFXS3dZWE1IRGJPR1R1NWpUeGhYOEwyWXdkWUpvUTNz?=
- =?utf-8?B?QVB4REY2cGFXVUJhSTFvOG4xM3NtQzBqa3lyT1JVOTgvWUc5T2w4dFpvSStW?=
- =?utf-8?B?UWQ1UWJTK0hTMEZPdVVUTTRBVWZLRGV2VFdDNXhvNTBrVXdtclY4dGduZXJn?=
- =?utf-8?B?RUZzZ1gyRXcyUHRDMElFT1VuZHI1bnh3ZGxBZ2hVVzNFem1kaFB5bUVBeG56?=
- =?utf-8?B?Z0ZHNU90S0VaVDRQY3A3T1E4NnpjKzVLZGJwZnkvcDl0QitTQjRFSzBkWjlL?=
- =?utf-8?B?Z1U4ZVV5a1VwSzA0ZU0xcVNIZ0gyTklaZEpmNjVqSjFUSUp2VmFhdDdTbE44?=
- =?utf-8?B?SEhLQjVES3JmS0d3TmFvemJCdENIaXNBV2VQSnVWNVVqVTk5bzRZMzVweWd5?=
- =?utf-8?B?QnFhL2FDMGw5aHV4RnI2bGtCS0hKeHpGNmgwSHl6NTVwakplK1BtWVBuRFZk?=
- =?utf-8?B?QTlMc3JLU2pGWUdvUStJMWN4SEU5dGxtbVRlaS9xcWI5NXBJQnk1YURCQUJv?=
- =?utf-8?B?QW5FWWtMaXNZWEZ5dTMwcjN1RENGeW5QNTBoSTFZTlZtdXN6WmlmVk5QVVhB?=
- =?utf-8?B?aEZsTURCRHl2cUJoRjNrQTMwRFh3QmxqSkFLalJUQ2YvM3ptYWtQK3Q1cDhw?=
- =?utf-8?B?aUdkZ1V2YitFVmoya1QzZThnVm1wMGxhZWQ5emE5b296TXJVK2lqd0FJWDJI?=
- =?utf-8?B?UVBEYm5PeG5sb0xRdDJqSXd1ZmMyN2QySWZHSE1lRVNRaTZUbmFJTmVrQXYx?=
- =?utf-8?B?TVROZWJsNGhxNExtVWlnWG1vZHFSRDduMDlwY3liTUV3SVlqZHhYTmU3N1cr?=
- =?utf-8?B?eFYzNFhpeWk1ZjZJbkJEd1hxSmVTc2NTNll3SERzaEpQZSt2N3lqeVJDNlZv?=
- =?utf-8?B?aEFCZHNSbGF6c3I4c1V6eXNGNHpSRGxLV0l4bnpYTDRIRm9YOXVBTUVOc2lV?=
- =?utf-8?B?YjlOR1lCQ1NFblFoTXArWFhBUlVpQkREZnkySDNESUdIY2RTWUoydUJlek5M?=
- =?utf-8?B?eHlpem1FMHZ1eUdHU3VzQjl1c08vQmVKcm9yUnQxTkx1eFFZVjZyVC9iMHFM?=
- =?utf-8?B?TEF5d1hPVmppMHRrRFVrVitMaS9VTGtoeFFsemdHeXNtK0FuZndpbW9Ydjhq?=
- =?utf-8?B?aU1LME4rT1k0TWlkSjNVaVUxemZYclhyWUc4SnFWZkZUM2ZQOFVvcWdTdDdz?=
- =?utf-8?B?MXZlN3dsMTczNXBNNEJFVXBOdGZMdGtqUENDR2Q1R1ZaUTFWYTAvN2NPRVR5?=
- =?utf-8?B?eGZFcnFJUUJ0eENoT1NreWl5VzA5b3cya3VxTDVpMXh0WGFxdGVDZz09?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7282967b-ca63-4ef6-0770-08df665b407c
-X-MS-Exchange-CrossTenant-AuthSource: AM9PR04MB8353.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 09:57:02.2304
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: btlGX418yzDOvpA3Cq88EkDP8oJo9JKFJodqwxMfs9Vr+QnJIzpfSWy91zyOzOtDSIKYb4tgBPcYCdvO3yDhrw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMBPR04MB217899
+Content-Transfer-Encoding: 8bit
 
-On 12/25/2026 4:33 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] ASoC: generic: double dev_err_probe() overwrites jack GPIO
->   deferral reason
-> --
-> 
-> commit b84ebfa26ab1d772bdc14b8e20a93e2dab3aa864
-> Author: Chancel Liu <chancel.liu@nxp.com>
-> 
-> ASoC: generic: Separate jack GPIO acquisition from card binding
-> 
-> This commit moves optional headphone and microphone jack GPIO acquisition
-> into machine probe via simple_util_get_jack_gpio(), and splits jack
-> attachment and detachment into card probe and remove_pre hooks.
-> 
->> diff --git a/sound/soc/generic/simple-card-utils.c b/sound/soc/generic/simple-card-utils.c
->> index 17ef467039a72..2235bf05f7a5c 100644
->> --- a/sound/soc/generic/simple-card-utils.c
->> +++ b/sound/soc/generic/simple-card-utils.c
->> @@ -833,13 +833,79 @@ int simple_util_init_jack(struct snd_soc_card *card,
->>  }
->>  EXPORT_SYMBOL_GPL(simple_util_init_jack);
->>  
->> -void simple_util_remove_jack(struct simple_util_jack *sjack)
->> +int simple_util_get_jack_gpio(struct device *dev, struct simple_util_jack *sjack,
->> +			      bool is_hp, const char *prefix)
->>  {
->> +	const char *name = is_hp ? "Headphone detection" : "Mic detection";
->> +	struct gpio_desc *desc;
->> +	char prop[128];
->> +	int ret;
->> +
->> +	if (sjack->gpio.desc)
->> +		return 0;
->> +
->> +	snprintf(prop, sizeof(prop), "%s%s", prefix ?: "",
->> +		 is_hp ? "hp-det" : "mic-det");
->> +	desc = devm_gpiod_get_optional(dev, prop, GPIOD_IN);
->> +	if (IS_ERR(desc))
->> +		return dev_err_probe(dev, PTR_ERR(desc), "Failed to get %s GPIO\n", prop);
->> +	if (!desc)
->> +		return 0;
->> +
->> +	ret = gpiod_to_irq(desc);
->> +	if (ret < 0) {
->> +		if (ret == -EPROBE_DEFER) {
->> +			ret = dev_err_probe(dev, ret, "Failed to map %s GPIO to IRQ\n", prop);
-> 
-> [Severity: Low]
-> Does the err: path in the callers overwrite the deferred probe reason
-> recorded here?
-> 
-> audio_graph_parse_of(), audio_graph2_parse_of(), and simple_parse_of() all
-> jump to err: on failure and call dev_err_probe(dev, ret, "parse error\n").
-> On -EPROBE_DEFER that replaces the GPIO or IRQ reason in devices_deferred,
-> and on other non-ENOMEM errors it logs a second dev_err() message.
-> 
+This series fixes three problems found when capturing HDMI with a Toshiba
+TC358743 bridge on a Rockchip RK3566, through the dw-mipi-csi2rx and rkcif
+drivers:
 
-Agreed. I'll preserve the specific deferred-probe reason.
+- the bridge loses one line per frame at low resolutions (patch 1);
+- no frame is received when the bridge uses fewer data lanes than are
+  wired, as with 1280x720p60 in UYVY, for which it uses only one of the two
+  wired lanes (patch 2);
+- streaming does not start, as the receiver cannot get the link frequency
+  (patch 3).
 
-Regards,
-Chancel Liu
+The patches do not depend on each other to build, but patch 3 is needed to
+see the effect of patch 2 with this bridge.
+
+Hardware: BigTreeTech CB2 (RK3566) with a Geekworm X630 HDMI to CSI-2
+board, two data lanes at 972 Mbps per lane.
+
+Tested on this base (7.4.0-rc1) with an out-of-tree device tree, and with
+local fixes for two rkcif problems on the RK3568: the width of packed YUV422
+and the vertical alignment of the first frame. At 640x480, 800x600, 1024x768
+and 1280x720 at 60 Hz, and at 1920x1080 at 50 Hz, the captured frames match
+the source pattern. Removing any one of the patches brings its fault back.
+The scrolling fixed by patch 1 was also checked with the unmodified rkcif
+driver.
+
+With the same changes on Linux 7.4, all 36 modes offered by the source PC,
+from 640x480 to 1920x1080p50, gave a picture identical to the source
+pattern. The fault fixed by patch 1 was also seen on a Raspberry Pi Zero 2 W
+with the Raspberry Pi 6.12 kernel.
+
+Not tested: i.MX93 and i.MX95, which share the code changed by patch 2,
+links at 594 Mbps per lane, and links with more than two lanes.
+
+This work was done with AI coding assistants: Claude Opus 5.6 and
+GPT-6.3-Astra.
+
+Benoit DE RANCOURT (3):
+  media: tc358743: Limit the FIFO trigger level to one line
+  media: synopsys: dw-mipi-csi2rx: Use the active number of data lanes
+  media: tc358743: Report the link frequency
+
+ drivers/media/i2c/tc358743.c                  | 20 +++++++++++++++++--
+ .../media/platform/synopsys/dw-mipi-csi2rx.c  | 15 +++++++++++---
+ 2 files changed, 30 insertions(+), 5 deletions(-)
+
+
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+-- 
+2.98.0
 
