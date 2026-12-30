@@ -1,67 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798652930;
-	b=c8d7b9BNFT2O5f+EK9K7sHsQbKWpJFWahVv6Lu8cSANc1BjxsN1aDY3kdLcD69FMrh6l
-	 NRft3s6U44k1SIFDb8iTHiloulOw26bJyet9H2sWJByVYbXIQE7QNHe3z07fF0WOr+pPF
-	 SLx0kWm5quawhfExCC9lND3+i1ZbPssAQPGQpxiB+pzmC9h2lp476Brb/D5NKhWykv28j
-	 uMCyb+z4nlNroxpEUwHgbOUzv3+715ob8EsSqV2HpWOaoBwx+Yek2WR5SMtg/c/ZgsSsC
-	 202AJwv1PfYWy2gjNiaZPafh0XZQ91nY4M6P4c5lb8cG+TAy+V78WHOgKlq+i6btQqQ==
+	t=1798665777;
+	b=b+AmAKZbQnZca33RbwQ6JbJqgB4BLNxhUAbOnTSp3zB1OCLOdgSSKAbbVGYgiw5a81om
+	 NUyw2u2eWplhwb9tISA+n2MLWNwLrLcb4o67eLDBaDRv5fM5HqXY4IZNwDyytygfryXF5
+	 HQjhgTJZUC/MwsO1bPOo8qXyuWBfLoFfX90JoBGfSzLK9Ue87IUnQVO46+dm3MfiiFBHF
+	 9J8q3hRsPBL56eWTDj67iT/NPNTY8dIQszlkE8WwMxw/I1HO6eH+psUBqIR2z/nmlwU1G
+	 GVHIn2287U048pofVui2UA8zyukRF+vDLAczJ/vqv2J8WHNYP/QaruIuxINdc9mnn8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798652930;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=YfxySuiSIisd8lGQfLNf1WPHCd29ZXx9Lf4Qzx1zPHo=;
-	b=L5Q2trvV8hlf1VDHWZdbnRjwLUFEJHqxLrucOR/ZuB1/+qjJEm5wqyzWCDfWPN35I5S9
-	 em00sZDpAGHcG8RXmeFvB20WH/gA0qbUW+9M51GQNCqby/zuQw3vHUB/6h6GZ+2hTn00e
-	 B6Iq/NNzQD+MvArtzABFzMCQKgWjbJchWP/FkY9/YkmSP+lvwMzlPSrjJZ5/8BzQ4bZHt
-	 cv2lVE6P8vaR8acH9tSu3isnJKua3a2MengdWw6fM+oA29LUsEFeGcVEsEXi7V7DYSD4l
-	 5EihG8jFWnOMVwrXw8s4u0VCqZ2BSGtTjGQwHqCjLwuqUYe3mybneUDDxdRMUdEI3cg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798665777;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=FO7wV1Gw37ez7OkKccdPVNVFcsJogWnSSVxbgyBAiIs=;
+	b=jSlljl8Yc0tM7IQJS6Y5+eDUcKsUENuQuS9Pjm7uagQX71LjnldpvNk/4snTmD3xn3Fi
+	 b62in8J1hKNikJnjSQWGRnMTKc4p4hQ4EMK+Yh6+iNfLUjn2YcAckljmKyj25C3ILeBFo
+	 vhPK3plSspR+9wumQc/dEXag9HQc7lDWJRlPedkFdtItwPRixB9XoY8Gpuy8YQuyoNON8
+	 mjsUPYuP3Q/WpBuvzNKed8UNPorjM+aXXQmfuYxFMft69Qvvqy0uOAv3FuMHebD0O+2w4
+	 mRPzwdPM55DL9pJcxLEHmP27J0n5bShgL7MrzX/bw3HSO6lQ6S4i7Iffi5zyfIOW8oA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=j7W3TDWe;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (unknown [213.167.242.64])
+	dmarc=pass header.from=nabladev.com;
+	spf=pass smtp.mailfrom=nabladev.com;
+	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=IljsY1Kw;
+	arc=none smtp.remote-ip=178.251.229.89
+Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41CA2606A698
-	for <imx@lists.linux.dev>; Wed, 30 Dec 2026 17:48:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41CA2606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DCE8606A683
+	for <imx@lists.linux.dev>; Wed, 30 Dec 2026 21:22:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DCE8606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=j7W3TDWe
-Received: from killaraus.ideasonboard.com (81-175-209-152.bb.dnainternet.fi [81.175.209.152])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 260ADFBE;
-	Wed, 30 Dec 2026 18:45:39 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1798652739;
-	bh=Oj7k2FdqI1RD3i0tS1ncF0OOxI6L3faM25E8IfOn5iA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=j7W3TDWeYguNY/diOZy9anMypB7ZTsbDvGp09LvN27681XOPHYIQrbjfClCw4Plf5
-	 +iAFmvTyno6uj6SqwV0E6Lf2vTBc0eXhmR/0pnFr0E6p9TYFkpaI1pG3IMQ1ic+WVf
-	 eg4mm3hmaxYqOzg4pdiWsUsNX3IQ/3KUW8HZSTXI=
-Date: Wed, 30 Dec 2026 19:48:37 +0200
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
-Cc: Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=IljsY1Kw
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0E1C310D189;
+	Wed, 30 Dec 2026 22:22:48 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
+	s=dkim; t=1798665770; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=FO7wV1Gw37ez7OkKccdPVNVFcsJogWnSSVxbgyBAiIs=;
+	b=IljsY1KwE6Yj5Z8K34J7D97O8xG73ss+QebtIUJhwlw6KNPCeikuPjfYRmkeefeSVEocfu
+	y/+/qXZaCVWP59sOlXmHRrwonHgON6+KKF/xNyqPujAITmoI1ua2Ozl5ljXpRMf4hh2VDf
+	UJv+M8Hu7uacJFhxs411rzP3lzvHOplTM6dW0gPK1X8eBJsSKczj9fxUuY1PbYej0kZIjF
+	zVG/6A3SF8yLIMm3OtQYBJe0ukXapRZgrkdqEGrg+zLyo7U/0Kx8K9Ks77Bts/FivoF9G2
+	+ChZWv+852wCxx8EzwAn4AY9G5QsYaIYkAn3veOM9HX4kosCttVGmLFItxjw1Q==
+From: Marek Vasut <marex@nabladev.com>
+To: linux-arm-kernel@lists.infradead.org
+Cc: Marek Vasut <marex@nabladev.com>,
+	Conor Dooley <conor+dt@kernel.org>,
 	Fabio Estevam <festevam@gmail.com>,
-	Christian Hemp <c.hemp@phytec.de>,
-	Guoniu Zhou <guoniu.zhou@nxp.com>, Jacopo Mondi <jacopo@jmondi.org>,
-	Dong Aisheng <aisheng.dong@nxp.com>,
-	Stefan Riedmueller <s.riedmueller@phytec.de>,
-	linux-media@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] media: imx8-isi: Fix chroma DMA addresses for discard
- buffers
-Message-ID: <20261230174837.GB274457@killaraus.ideasonboard.com>
-References: <20261215-isi_discard_buffer-v1-1-afb861e19c20@oss.nxp.com>
- <20261230164710.GA274457@killaraus.ideasonboard.com>
+	Frank Li <Frank.Li@nxp.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev
+Subject: [PATCH] arm64: dts: imx8mn: Fix LED pinctrl name on ifm VHIP4 EvalBoard
+Date: Wed, 30 Dec 2026 22:22:19 +0100
+Message-ID: <20261230212246.346447-1-marex@nabladev.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -71,145 +68,43 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261230164710.GA274457@killaraus.ideasonboard.com>
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Wed, Dec 30, 2026 at 06:47:11PM +0200, Laurent Pinchart wrote:
-> Hello Zhou,
-> 
-> On Tue, Dec 15, 2026 at 03:42:12PM +0800, Guoniu Zhou wrote:
-> > The driver allocates and initializes discard buffers at stream-on
-> > for use when no vb2 buffer is available.
-> > 
-> > For formats such as NV12, where multiple color planes share a single
-> > memory plane, the discard path initializes only the luma DMA address.
-> > This leaves the chroma DMA address unset, potentially causing the ISI
-> > to write chroma data outside the discard buffer and corrupt memory.
-> > 
-> > Reuse the existing chroma DMA address calculation for both vb2 and
-> > discard buffers.
-> > 
-> > Fixes: cf21f328fcaf ("media: nxp: Add i.MX8 ISI driver")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
-> > ---
-> >  .../media/platform/nxp/imx8-isi/imx8-isi-video.c   | 48 ++++++++++++++--------
-> >  1 file changed, 30 insertions(+), 18 deletions(-)
-> > 
-> > diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-> > index af91bd65b2c1..439a16d9eaa7 100644
-> > --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-> > +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-> > @@ -767,9 +767,30 @@ static void mxc_isi_video_free_discard_buffers(struct mxc_isi_video *video)
-> >  	}
-> >  }
-> >  
-> > +static void
-> > +mxc_isi_video_fill_contiguous_chroma_dma_addrs(const struct mxc_isi_format_info *info,
-> 
-> That's a very long function name.
-> 
-> > +					       const struct v4l2_pix_format_mplane *pix,
-> > +					       dma_addr_t dma_addrs[3])
-> > +{
-> > +	unsigned int size;
-> > +	unsigned int i;
-> > +
-> > +	if (info->color_planes == info->mem_planes)
-> > +		return;
-> > +
-> > +	/* In a single memory plane, the chroma planes follow luma. */
-> > +	size = pix->plane_fmt[0].bytesperline * pix->height;
-> > +	for (i = 1; i < info->color_planes; ++i) {
-> > +		unsigned int vsub = i > 1 ? info->vsub : 1;
-> > +
-> > +		dma_addrs[i] = dma_addrs[i - 1] + size / vsub;
-> > +	}
-> > +}
-> > +
-> >  static int mxc_isi_video_alloc_discard_buffers(struct mxc_isi_video *video)
-> >  {
-> > -	unsigned int i, j;
-> > +	dma_addr_t dma_addrs[3] = { 0 };
-> > +	unsigned int i;
-> >  
-> >  	/* Allocate memory for each plane. */
-> >  	for (i = 0; i < video->pix.num_planes; i++) {
-> > @@ -783,19 +804,22 @@ static int mxc_isi_video_alloc_discard_buffers(struct mxc_isi_video *video)
-> >  			return -ENOMEM;
-> >  		}
-> >  
-> > +		dma_addrs[i] = buf->dma;
-> > +
-> >  		dev_dbg(video->pipe->isi->dev,
-> >  			"discard buffer plane %u: %zu bytes @%pad (CPU address %p)\n",
-> >  			i, buf->size, &buf->dma, buf->addr);
-> >  	}
-> >  
-> > -	/* Fill the DMA addresses in the discard buffers. */
-> > +	mxc_isi_video_fill_contiguous_chroma_dma_addrs(video->fmtinfo,
-> > +						       &video->pix, dma_addrs);
-> > +
-> > +	/* All discard buffers share the same memory. */
-> >  	for (i = 0; i < ARRAY_SIZE(video->buf_discard); ++i) {
-> >  		struct mxc_isi_buffer *buf = &video->buf_discard[i];
-> >  
-> >  		buf->discard = true;
-> > -
-> > -		for (j = 0; j < video->pix.num_planes; ++j)
-> > -			buf->dma_addrs[j] = video->discard_buffer[j].dma;
-> > +		memcpy(buf->dma_addrs, dma_addrs, sizeof(dma_addrs));
-> 
-> As the data will be discarded, we could set all dma_addrs to point to
-> the beginning of the buffer. That would allow decreasing the amount of
-> memory we allocate for discard buffers. The only thing I'm not sure
-> about is how the hardware will deal with concurrent DMA transactions
-> targetting the same addresses. Can that cause a significant slow down or
-> any other bad side effects ?
+The pinctrl-names of the /led node contain superfluous "extended" entry,
+even though there is only one pinctrl-N property in the node. Drop the
+superfluous "extended" entry from pinctrl-names.
 
-As that can be handled in a separate patch (it's an optimization
-compared to the existing code, not a regression introduced in this
-patch), I'll rename the mxc_isi_video_fill_contiguous_chroma_dma_addrs()
-function to mxc_isi_video_compute_chroma_addrs() and merge this.
+Fixes: 5eb7405db99b ("arm64: dts: imx8mn: Add ifm VHIP4 EvalBoard v1 and v2")
+Signed-off-by: Marek Vasut <marex@nabladev.com>
+---
+Cc: Conor Dooley <conor+dt@kernel.org>
+Cc: Fabio Estevam <festevam@gmail.com>
+Cc: Frank Li <Frank.Li@nxp.com>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>
+Cc: Rob Herring <robh@kernel.org>
+Cc: Sascha Hauer <s.hauer@pengutronix.de>
+Cc: devicetree@vger.kernel.org
+Cc: imx@lists.linux.dev
+Cc: linux-arm-kernel@lists.infradead.org
+---
+ .../arm64/boot/dts/freescale/imx8mn-vhip4-evalboard-common.dtsi | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-
-Note that I haven't been able to test this change as it requires a
-non-raw sensor, and I'm currently lacking one I can easily connect to my
-i.MX8 development boards. I hope to fix that at some point in the not
-too distant future.
-
-> >  	}
-> >  
-> >  	return 0;
-> > @@ -946,19 +970,7 @@ void mxc_isi_video_buffer_init(struct vb2_buffer *vb2, dma_addr_t dma_addrs[3],
-> >  	for (i = 0; i < info->mem_planes; ++i)
-> >  		dma_addrs[i] = vb2_dma_contig_plane_dma_addr(vb2, i);
-> >  
-> > -	/*
-> > -	 * For single-planar pixel formats with multiple color planes, split
-> > -	 * the buffer into color planes.
-> > -	 */
-> > -	if (info->color_planes != info->mem_planes) {
-> > -		unsigned int size = pix->plane_fmt[0].bytesperline * pix->height;
-> > -
-> > -		for (i = 1; i < info->color_planes; ++i) {
-> > -			unsigned int vsub = i > 1 ? info->vsub : 1;
-> > -
-> > -			dma_addrs[i] = dma_addrs[i - 1] + size / vsub;
-> > -		}
-> > -	}
-> > +	mxc_isi_video_fill_contiguous_chroma_dma_addrs(info, pix, dma_addrs);
-> >  }
-> >  
-> >  int mxc_isi_video_buffer_prepare(struct mxc_isi_dev *isi, struct vb2_buffer *vb2,
-> > 
-> > ---
-> > base-commit: fd568e1139cc43b39fad1108463d1f7681d82ce2
-> > change-id: 20261215-isi_discard_buffer-61ba310a3766
-
+diff --git a/arch/arm64/boot/dts/freescale/imx8mn-vhip4-evalboard-common.dtsi b/arch/arm64/boot/dts/freescale/imx8mn-vhip4-evalboard-common.dtsi
+index d420ab398b22e..5cb7f0af29c17 100644
+--- a/arch/arm64/boot/dts/freescale/imx8mn-vhip4-evalboard-common.dtsi
++++ b/arch/arm64/boot/dts/freescale/imx8mn-vhip4-evalboard-common.dtsi
+@@ -61,7 +61,7 @@ button-3 {
+ 	ifm_led: led {
+ 		compatible = "gpio-leds";
+ 		pinctrl-0 = <&pinctrl_gpio_led>;
+-		pinctrl-names = "default", "extended";
++		pinctrl-names = "default";
+ 
+ 		led-0 {
+ 			function = LED_FUNCTION_STATUS;
 -- 
-Regards,
+2.53.0
 
-Laurent Pinchart
