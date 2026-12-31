@@ -1,63 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798713278;
-	b=dBiW5vi/EjEtsX4B+eROUwgtEfjdlsuwbmN7bPGi3jPaFA3UzOfg26rAIcvHeM1odQhW
-	 IAeAo8cVJy+J9P54wCrpvYYhktc+EqV92Wu5qTofzECyg+dSHGZtPgAGOdhlkK3BeB+C8
-	 BfKQhRgvNTLsCwp24wBQFpmZDipOxOM9RHlPb1pNGfK/DgD4LMpfE5bDaEthWv5IWxFky
-	 Fn7bDcgBK7uNZU9JugKlcnJSkHf5YWGNAPbeg/5nRze0Rzh+X4htX3mFcppE86LJHHRjk
-	 /FHf8xzbSJ+UJeym97wLJglkTifpmM1eSUgN5Pi1GHzS7FqW40PixIXIvb9k9rofMDw==
+	t=1798719143;
+	b=j8DurCew0r9amsrb0nQULXKJdocr1vfCANCpxdoCSf1C2tc0p9PZxKHIoV1C/ZRP6K/y
+	 QywGYY65oGnVp+jR1zN7YksUI8+Wd6S8AEjSP6zniCDKtloBCiJhWCnoYKYJO1rtGoZId
+	 4EsgVPFyys0b8Y2No9v61WrKXrifJN4vvz++UMUMgtL/jxyEI4dlvvPvhzt/3pTlUzzuY
+	 uVNSFnQVGhtsuaq+yr3q7ndbwp2Q6Ijh1Ws0bqQc4KF7bXeaAm7AroB1Hao1gu7vlXwn0
+	 SKxxzmskbU1ToFn04l59CtYFfO1uLNL+025G9nESzkjEO/vSqzefs/W0JivOQgDXA3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798713278;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798719143;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=CrwIHZT9yfdVmmfUtceYkDa5zfBVZlEnlN3vAhsx7vA=;
-	b=orP+5YDfikgMk1XSLLmYUmS0PWfht7njr4CZ5VgEpMLTweyon8q49u3C1i3ZL2MWD6AS
-	 PYoBPO+cPqtiWjR8foTuimtVgvlIguwavGq8P6A1ZZsGiIiL3OgW6dRXVjvom8RfPAMqb
-	 dMxrX9YDzCcohCo5zhIyOiAgQk6DIs3yrCZKgMhhg7ntnl0JaUWK8PjCQPYePALRJk/ii
-	 YbqCIahWKp6RBmFy4fhEWyshL1kB2xl5vloK9e5wk4BuObhn0kvkBXj8F9JjErjJKPXBo
-	 EKsFS8Zxs1iVEOI+wfAcqNN4xeLWEwnQpPwkuy0jAboC56/SLeg1RYAlGr2qrKDy33g==
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=5qMOL6QCeyOHK8+nj3imu4d7MtcppPZLrEEKRl9MP64=;
+	b=rIGZNsOetYU22jU8Cnx+24jpQIkhRK7yZEh2PuL+pDUb+mqoVQqOWgiaT2oze5DPZPiP
+	 IWlPfGfYwogH/uPNcO2DBgow3LPUYYujKt6EUozwErQP4VLdIYAN6sfZ8wsVtrrhz+OKu
+	 RAROo4dF/4uF67rN0DXjrqVAQGZ6Lhp3fTvjd3NGUMxTeieYHUCo1OVfvyeWINRj9MNOm
+	 wkUZfDObQaWgluExdjxv9XZmgkT0+Jvojsl8Qygi8UHvNGiAKQj6eui6mKye3rSMqDTP9
+	 HkvS3M0fWTUMIkvQD5Nal5e0PLArzpC6ExX/pBcYnSZE29garx8ZKYRHsMLs6M/k2Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lg9GpoT4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E13Butlo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17591606A683;
-	Thu, 31 Dec 2026 10:34:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71EFD606A31F;
+	Thu, 31 Dec 2026 12:12:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lg9GpoT4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF1671F000DA;
-	Thu, 31 Dec 2026 10:34:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E13Butlo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFBEA1F000DD;
+	Thu, 31 Dec 2026 12:12:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798713277;
-	bh=CrwIHZT9yfdVmmfUtceYkDa5zfBVZlEnlN3vAhsx7vA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lg9GpoT4X8LUMNgWvod0N2kstQF+A4+3np/LHYG5BkmU1bEoYxipih07T9Z+pMoa2
-	 rCqhAUswkhTgyK2GqIstBvWz02Dvg/WzYqWQJ8MHvyCx+Mno9c8/A67f7z+z8qp76k
-	 Kl/w36zz9SPpY/2ayjaMqDqlZMTuwe0owufmmt4CxMFP1pArNbqLqz8EkicwtXIYYF
-	 vH2EY47ZQ9dSyTV39DMGajyXbCnag9EP1OSn4mI2I4gWicWoAefEk8GsxfgA73km0U
-	 58cZP7mwsr2cRRalFgPW3VLBEcQes6hC/XPRyPbCtHRc5VvWL0FP3PdyySKmp8znJa
-	 3/cZvYyFk55Bg==
-Date: Thu, 31 Dec 2026 11:34:34 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Stefano Radaelli <stefano.radaelli21@gmail.com>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	pierluigi.p@variscite.com, Rob Herring <robh@kernel.org>, 
-	Markus Niebel <Markus.Niebel@ew.tq-group.com>, Mehmet Fide <mehmet.fide@screeningeagle.com>, 
-	Conor Dooley <conor+dt@kernel.org>, Francesco Dolcini <francesco.dolcini@toradex.com>, 
-	Maud Spierings <maudspierings@gocontroll.com>, Sascha Hauer <s.hauer@pengutronix.de>, imx@lists.linux.dev, 
-	Josua Mayer <josua@solid-run.com>, devicetree@vger.kernel.org, Shawn Guo <shawnguo@kernel.org>, 
-	Daniel Baluta <daniel.baluta@nxp.com>, Stefano Radaelli <stefano.r@variscite.com>, 
-	linux-arm-kernel@lists.infradead.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Frank Li <Frank.Li@nxp.com>, linux-kernel@vger.kernel.org, 
-	Ernest Van Hoecke <ernest.vanhoecke@toradex.com>, Fabio Estevam <festevam@gmail.com>, 
-	Joseph Guo <qijian.guo@nxp.com>, Benjamin Hahn <B.Hahn@phytec.de>
-Subject: Re: [PATCH v1 1/3] dt-bindings: arm: fsl: add Variscite DART-MX952
- Boards
-Message-ID: <20261231-delicate-cornflower-wolf-fe664d@quoll>
-References: <cover.1798555375.git.stefano.r@variscite.com>
- <1318483a3819683b111d61c80915edcaaf81cd1d.1798555375.git.stefano.r@variscite.com>
+	s=k20260515; t=1798719143;
+	bh=5qMOL6QCeyOHK8+nj3imu4d7MtcppPZLrEEKRl9MP64=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=E13ButloPJTgI4LDfOt2gumFvEM2d+VLViW4sDAsQKIPsuOnMu8VrqBI7QDlf/A9e
+	 5XKa1JjMJxFTB5SHD19MLKtz70AYwyu4S2X9Xtu7ZqyP3+9Cc2MKQdWySuNPfL6Pbr
+	 bGmv1APoKVj8XSLplqss3ZBcnvOSnOMrTms45FwP7tD5c68Uie4UGlya+EdgZdKOSq
+	 iAj+5yFJYN/li9VEI2oFkdvG8lfuX8hXuqD/YsEqg+9wBYlF4CW+PMpAJ0HTTRiTTy
+	 ToxlxaBKC02ghJLsavXvg9a5xmxVvqrOKgHVoAJUGhfSnewFh4PY7nz3gXBmFosGP8
+	 dKLSA4eacBrsg==
+Date: Thu, 31 Dec 2026 12:12:12 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
+Cc: maoyixie.tju@gmail.com, David Lechner <dlechner@baylibre.com>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>, imx@lists.linux.dev, Cai
+ Huoqing <cai.huoqing@linux.dev>, Sascha Hauer <s.hauer@pengutronix.de>,
+ Frank Li <Frank.Li@nxp.com>, Haibo Chen <haibo.chen@nxp.com>,
+ linux-arm-kernel@lists.infradead.org, linux-iio@vger.kernel.org, Fabio
+ Estevam <festevam@gmail.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>
+Subject: Re: [PATCH] iio: adc: imx8qxp-adc: clamp the FIFO count in
+ imx8qxp_adc_isr()
+Message-ID: <20261231121212.4ec537f8@jic23-hlaptop>
+In-Reply-To: <20261231-imx8qxp-adc-fifo-count-v1-1-ca11d576d67d@gmail.com>
+References: <20261231-imx8qxp-adc-fifo-count-v1-1-ca11d576d67d@gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -67,30 +65,53 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <1318483a3819683b111d61c80915edcaaf81cd1d.1798555375.git.stefano.r@variscite.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
+On Thu, 31 Dec 2026 14:41:20 +0800
+Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org> wrote:
 
-On Wed, 30 Dec 2026 17:51:47 +0100, Stefano Radaelli wrote:
-> From: Stefano Radaelli <stefano.r@variscite.com>
+> From: Maoyi Xie <maoyixie.tju@gmail.com>
 > 
-> Add DT compatible strings for the Variscite DART-MX952 SoM and the
-> Sonata carrier board.
+> imx8qxp_adc_isr() reads the 5-bit FCOUNT field of the FCTRL register
+> and stores that many RESFIFO entries in adc->fifo[]. The array has
+> IMX8QXP_ADC_MAX_FIFO_SIZE (16) entries and is the last member of the
+> private data, so a count of 17 to 31 writes up to 60 bytes past it.
+> This needs an ADC that reports more than 16 entries.
 > 
-> Link: https://variscite.com/system-on-module-som/i-mx-9/i-mx-952/dart-mx952
-> Link: https://variscite.com/carrier-boards/sonata-board/
-> Signed-off-by: Stefano Radaelli <stefano.r@variscite.com>
+> Clamp the count to the size of adc->fifo.
+> 
+> Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
+Sashiko is assuming that there are devices that have large fifos, but given
+the naming of the define, I'm going to assume that's not true.
+
+So applied.
+
 > ---
->  Documentation/devicetree/bindings/arm/fsl.yaml | 6 ++++++
->  1 file changed, 6 insertions(+)
+> Found with a CodeQL-based static analysis tool and compile-tested only
+> with W=1.
 > 
-
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-
-Best regards,
-Krzysztof
-
-
-
+> I used an LLM to help write the harness and this patch.
+> ---
+>  drivers/iio/adc/imx8qxp-adc.c | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/drivers/iio/adc/imx8qxp-adc.c b/drivers/iio/adc/imx8qxp-adc.c
+> index d7cc9774359e..b5ef5cc6a87c 100644
+> --- a/drivers/iio/adc/imx8qxp-adc.c
+> +++ b/drivers/iio/adc/imx8qxp-adc.c
+> @@ -269,6 +269,7 @@ static irqreturn_t imx8qxp_adc_isr(int irq, void *dev_id)
+>  
+>  	fifo_count = FIELD_GET(IMX8QXP_ADC_FCTRL_FCOUNT_MASK,
+>  			       readl(adc->regs + IMX8QXP_ADR_ADC_FCTRL));
+> +	fifo_count = min(fifo_count, ARRAY_SIZE(adc->fifo));
+>  
+>  	for (i = 0; i < fifo_count; i++)
+>  		adc->fifo[i] = FIELD_GET(IMX8QXP_ADC_RESFIFO_VAL_MASK,
+> 
+> ---
+> base-commit: d0ac0ed03397698072d7b3b146b75cef734b70f9
+> change-id: 20261231-imx8qxp-adc-fifo-count-68cf0f9340a6
+> 
+> Best regards,
 
