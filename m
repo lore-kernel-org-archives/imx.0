@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798699282;
-	b=c7cZIIbsne5jMaW6WugTjuwg7dkiA+n/cqHaMB/K51REWvVY/nlS7Dtd/srJHtyu1mQE
-	 GC/NDtQ6feR36BI4hMOc+Mbrrh3IWpqqC81R3UYinKJExrYtKFmqi03AFVOLFVo08AiEZ
-	 DHoxmFsKm2581XrMlRHMpM35R71ZpjXIVK1h8cigQl4lzNbZk9ak0E4CkAvlA9/twgPB/
-	 FN+o2kqwy+5/HqCjUtRnsJNyvqz2VN+O/uzQ81hBEYEbPpT5bUd+Bt8UjbxrOajglepgU
-	 Y8Vr54zoEORid8st4N/h0TFF0x9ZV+4bMKiqSVYlFw+EugnSoUFcV6Q8+D2eq/eBuog==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798699282;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HxktEtYlnjvssJkD/XISmVbe011jouEK7cz9IxYUfZk=;
-	b=pjBlciRtXWbZKJVLhO9JRga/VnU/RZgUY1J0SovY4S/56vBJ7DduQryAhsz4Luemb1no
-	 koGDCnSzXw68lV6OPBB4awbHaqX+VQYKLQF4t7nhFihqcymWpA63L2KJglL2XDhoOTf1W
-	 Iu+ZWl84ncsNl8vfQnx48nBkF9E3/KDskXwocIH14IKxrX4YLalfiwaKEuX5Y5i1Iddf1
-	 0FsTDw8Ri+zDhff1RMub3eB7mPReNew64I9RwjNi78YNnCfQHL81e3OoB/hv7/e4TBQSc
-	 iOAdROaUCGjyn5sHsid90DJG7fijG7eOuisqFh6vEuNnydGKvsQ1zRpfLLXVEuQ44rg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Erhh0aq8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798699705;
+	b=WpDEp/V03D4dItF1DlKoC4dRSAQ3MPoigyZdmwT91n9DdEZBTtSyZG3u2glELyKd/pAs
+	 ABjB3NybkniHuC6FQTCntoXAVZVaEqKkSGeNPZK49SZfjS8Z40t5fElgPOlkEiRS3GZ5r
+	 3kg7V0hzbfdg8a2WubiaLYPeBD+d8JsZ97dGkwMC08/DTFgtdL45m5g1YTdItsRFhzKkE
+	 YCRes3MsWDVg1RiJcvFz8lfMN4afaiKDdFa4ocrpQewgJ69swWFgItzB+Hi2rtIcDu9sy
+	 fki2hCckZzTExf/Gr6e8mkmg2ipQW6Lw0CvigJeFjUb2Wp5XqZ3Zuy8iUlvoewPsEjw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798699705;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=2mORgCJm/9m8kaoImkiZMyYMhOWWsg7AvE+X7lB0qZU=;
+	b=PlX0uahMIoeCJASm8G2oF1SZSfEHVaIDMfkFzZctUGO34Z4SAPuMkY4A7qnh0k5Cg3Kc
+	 +D5e5yL04hcRD12s675CDH6P5Kj2x/QtdUuKcF+gbeVtZgB3JloSRPQFlTzv/Pn/JjwIb
+	 w9FcvQDAweWjB3un6OLs4E/LBaCnLNep/48vTuO8T7qVpyjda7mh6A37o/IGRmGnSGxyw
+	 3NZLO5N3jBNNEAyXAvGWQXrMD7xEd4uj5UwJSH5hAIfjQ7fiquoOO6ciueBU+DDR6HbsH
+	 ijim3LesC8VbAah2halNuNOgJj9RDy5WdOylqRVxMSVq3rGtXhnHUE0jvq/KI4SMDkQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gt8tuG11;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C248606A31F;
-	Thu, 31 Dec 2026 06:41:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 610F1606A68F
+	for <imx@lists.linux.dev>; Thu, 31 Dec 2026 06:48:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Erhh0aq8
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798699281;
-	b=Ip/ASg9qouzfX9cLySouGDQy5OudFMyi3Bqr6lAYK/A+qXpOAgj3JaG+s/KXwu/NjwuA
-	 kSHtEePoL/fIU/QSjDgVWnAQDrblqIUUoUinlIePBwiFh1lqQ4odnu8geIkWSXknluD6w
-	 Dhfypnvf1cw85HdcSTyS2JkUxAfdEe5HTqpmXVXodQs7J6wpzjPhRJjfbskpM7B0qmFhS
-	 bX2icwNI6qNXR7YDYr8lwTodBNMI00hKp/+NGWWF4ECLeUtAaxoRo2Oy61Cn+gfRK/s1e
-	 CdplKCASLKS68l9/qCELYknltR7FeIkqUBYSI1k6F1ffkhcFx88qmR523pmVJ9eS69g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798699281;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HxktEtYlnjvssJkD/XISmVbe011jouEK7cz9IxYUfZk=;
-	b=DqgO+HzKWNvBpwWeHK6lJDTCqx5YwsLzEW3UTr/XP0wKcY/LFI2JKokBYyEKMCmrpz12
-	 mZ/eyJIvnokaryKHJoKzujYwSBW/svhhiTPOoGvKxgrowBXbKASYuzQxzAPzHDHKMIcem
-	 28VoTtjW8pfzy28/ONHp8g/OT79GZGhGfmKjgEvuPBqkCkT/KTf5OAE4Rw7pGf5VRWCIN
-	 zhSToi5y13LalTyuK8YQuYhOw7d8UvyZzdpYG8a5DQ4JpyuE3/hDF4S/Kw0cdolJdJkTI
-	 vHrz3IQS8ABITnBNY97HxSW3o9AVumDfCz6ZtBVICFB3oFHGux0tFxhHh5sRoGQEIBA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6964C1F000DA;
-	Thu, 31 Dec 2026 06:41:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gt8tuG11
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 212751F000DA;
+	Thu, 31 Dec 2026 06:48:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798699281;
-	bh=HxktEtYlnjvssJkD/XISmVbe011jouEK7cz9IxYUfZk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Erhh0aq80r8OB0SwilxOn70tOCZwjpF682tVxdpt3hFnmUoAa8QISwy0PmvaRq112
-	 6O/dEZaKEwsbJAWdT3llTT1OHoHwOjd9eahuAyRn9ASznu5CcvKfVbBHwnKQYgvELx
-	 3mhkH6q/NE59xdaCLP9Edcbl/W/yNdbd5s9D3PXrf1Y0d1Qhf6GBQttto17TLXHxFX
-	 IsEy9zn+TSBcDwRmSldJ6Uw7OTedRJIVxwXipwia4wOyqDD9z/hOtzhPmTqgSqZzwV
-	 zHChuS+LL7oT7O78gPo2WCFb9mKJrKcfT3Cgu+ae9/u/rwApBw2RxSTsIfzoFri/9u
-	 Ku8yIeOh3RJ/w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B9B1958D9F;
-	Thu, 31 Dec 2026 06:41:20 +0000 (UTC)
-From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
-Date: Thu, 31 Dec 2026 14:41:20 +0800
-Subject: [PATCH] iio: adc: imx8qxp-adc: clamp the FIFO count in
+	s=k20260515; t=1798699705;
+	bh=2mORgCJm/9m8kaoImkiZMyYMhOWWsg7AvE+X7lB0qZU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Gt8tuG11vwQ3V/p9BCPbXYUyuA2HMMN0WhImYNBG0Q+rrsly7IbpzgXYwk54ykdFi
+	 wFeoJBZdpXV9AWnW1YMpqHztTl3gvKvBGKoLskQGLpfQC6gDtRLX3vbz+UdJRflZWS
+	 JUbpNu9syCYnsjnNce2FJDdrOySfVEeSnhYxrB6S8ViD9yx3I/NM2xIgEa+r9VVh10
+	 pfbkcjiGgRK3/4PQyV5MHOtynIapCUaqQl+x/32JS/bnrjv5nNrduYADxfHo3EKDT8
+	 4ga0xU0JD3vnQh0pS8EJB87AGtS89ASCpZowPCcVZlsyzsMTn4nzDq7CE0yYdrA9h3
+	 WtM2Mb1Iz57Pw==
+Message-ID: <sashiko-outbox-293646@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] iio: adc: imx8qxp-adc: clamp the FIFO count in
  imx8qxp_adc_isr()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Maoyi Xie" <maoyixie.tju@gmail.com>
+Cc: imx@lists.linux.dev, Frank.Li@kernel.org
+In-Reply-To: <20261231-imx8qxp-adc-fifo-count-v1-1-ca11d576d67d@gmail.com>
+References: <20261231-imx8qxp-adc-fifo-count-v1-1-ca11d576d67d@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -83,74 +60,81 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-imx8qxp-adc-fifo-count-v1-1-ca11d576d67d@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAA/5NWsC/3WMQQ7CIBBFr9LM2kmAGlK9inEBdLBjIlRoG5Kmd
- xd07fL9vP92yJSYMly7HRJtnDmGCvLUgZtMeBDyWBmUUFqqXiK/yvAuM5rRoWcf0cU1LKgH54W
- /9GdhNNTznMhz+YZv9x/n1T7JLa3WDGsyoU0muKlNf7rNguP4AC8HxTKoAAAA
-X-Change-ID: 20261231-imx8qxp-adc-fifo-count-68cf0f9340a6
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, imx@lists.linux.dev, 
- Maoyi Xie <maoyixie.tju@gmail.com>, Cai Huoqing <cai.huoqing@linux.dev>, 
- Sascha Hauer <s.hauer@pengutronix.de>, Frank Li <Frank.Li@nxp.com>, 
- Haibo Chen <haibo.chen@nxp.com>, linux-arm-kernel@lists.infradead.org, 
- linux-iio@vger.kernel.org, Fabio Estevam <festevam@gmail.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798699280; l=1370;
- i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
- bh=OxANk40rx6Xp2IqVXX5qg6xHm4fi/+wZwIRmju/FJtk=;
- b=hxvyggFBU95qvhBkhnkhmDWs3SRDCMdFfPYAbJY0Y1JdT40YDYcOzj/fEZdAUtTz0W19E5hkr
- Yc3rA8jTK++Cf1Je+6tVwFThWRAkr98i16g9bxC3q/bp/huArTutjPF
-X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
- pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
-X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
- auth_id=1755
-X-Original-From: Maoyi Xie <maoyixie.tju@gmail.com>
-Reply-To: maoyixie.tju@gmail.com
-Content-Transfer-Encoding: 7bit
+Date: Thu, 31 Dec 2026 06:48:24 +0000
 
-From: Maoyi Xie <maoyixie.tju@gmail.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] iio: imx8qxp-adc: clamping fifo_count leaves FIFO undrained
+  in ISR
+- [Low] iio: imx8qxp-adc: missing Fixes trailer for commit 0fc3562a993c
+--
 
-imx8qxp_adc_isr() reads the 5-bit FCOUNT field of the FCTRL register
-and stores that many RESFIFO entries in adc->fifo[]. The array has
-IMX8QXP_ADC_MAX_FIFO_SIZE (16) entries and is the last member of the
-private data, so a count of 17 to 31 writes up to 60 bytes past it.
-This needs an ADC that reports more than 16 entries.
+commit 1b73c2e775d18f8fd2d239f753edfea89bac6ef6
+Author: Maoyi Xie <maoyixie.tju@gmail.com>
 
-Clamp the count to the size of adc->fifo.
+> iio: adc: imx8qxp-adc: clamp the FIFO count in imx8qxp_adc_isr()
+>
+> imx8qxp_adc_isr() reads the 5-bit FCOUNT field of the FCTRL register
+> and stores that many RESFIFO entries in adc->fifo[]. The array has
+> IMX8QXP_ADC_MAX_FIFO_SIZE (16) entries and is the last member of the
+> private data, so a count of 17 to 31 writes up to 60 bytes past it.
+> This needs an ADC that reports more than 16 entries.
+>
+> Clamp the count to the size of adc->fifo.
+>
+> Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
 
-Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
----
-Found with a CodeQL-based static analysis tool and compile-tested only
-with W=1.
+[Severity: Low]
+This fixes the unbounded adc->fifo[] write introduced by commit
+0fc3562a993c ("iio: imx8qxp-adc: fix irq flood when call
+imx8qxp_adc_read_raw()").  Should it include:
 
-I used an LLM to help write the harness and this patch.
----
- drivers/iio/adc/imx8qxp-adc.c | 1 +
- 1 file changed, 1 insertion(+)
+  Fixes: 0fc3562a993c ("iio: imx8qxp-adc: fix irq flood when call imx8qxp_a=
+dc_read_raw()")
 
-diff --git a/drivers/iio/adc/imx8qxp-adc.c b/drivers/iio/adc/imx8qxp-adc.c
-index d7cc9774359e..b5ef5cc6a87c 100644
---- a/drivers/iio/adc/imx8qxp-adc.c
-+++ b/drivers/iio/adc/imx8qxp-adc.c
-@@ -269,6 +269,7 @@ static irqreturn_t imx8qxp_adc_isr(int irq, void *dev_id)
- 
- 	fifo_count = FIELD_GET(IMX8QXP_ADC_FCTRL_FCOUNT_MASK,
- 			       readl(adc->regs + IMX8QXP_ADR_ADC_FCTRL));
-+	fifo_count = min(fifo_count, ARRAY_SIZE(adc->fifo));
- 
- 	for (i = 0; i < fifo_count; i++)
- 		adc->fifo[i] = FIELD_GET(IMX8QXP_ADC_RESFIFO_VAL_MASK,
+> diff --git a/drivers/iio/adc/imx8qxp-adc.c b/drivers/iio/adc/imx8qxp-adc.c
+> index d7cc9774359e3..b5ef5cc6a87c8 100644
+> --- a/drivers/iio/adc/imx8qxp-adc.c
+> +++ b/drivers/iio/adc/imx8qxp-adc.c
+> @@ -269,6 +269,7 @@ static irqreturn_t imx8qxp_adc_isr(int irq, void *dev=
+_id)
+> =20
+>  	fifo_count =3D FIELD_GET(IMX8QXP_ADC_FCTRL_FCOUNT_MASK,
+>  			       readl(adc->regs + IMX8QXP_ADR_ADC_FCTRL));
+> +	fifo_count =3D min(fifo_count, ARRAY_SIZE(adc->fifo));
+> =20
+>  	for (i =3D 0; i < fifo_count; i++)
+>  		adc->fifo[i] =3D FIELD_GET(IMX8QXP_ADC_RESFIFO_VAL_MASK,
 
----
-base-commit: d0ac0ed03397698072d7b3b146b75cef734b70f9
-change-id: 20261231-imx8qxp-adc-fifo-count-68cf0f9340a6
+[Severity: Medium]
+Does clamping fifo_count before the loop leave unread entries in the
+hardware FIFO when FCOUNT is 17 to 31?
 
-Best regards,
--- 
-Maoyi Xie <maoyixie.tju@gmail.com>
+imx8qxp_adc_fifo_config() sets the FIFO watermark to 1 (FWMARK =3D 0) with
+the watermark interrupt enabled, and the ADC interrupt is level-triggered
+high.  Stopping after 16 RESFIFO reads leaves the interrupt asserted
+after complete(&adc->completion) wakes imx8qxp_adc_read_raw():
 
+CPU0                              CPU1
+imx8qxp_adc_read_raw()
+  wait_for_completion...()
+                                  imx8qxp_adc_isr()
+                                    reads 16 of N entries
+                                    complete(&adc->completion)
+  pm_runtime_put_sync_autosuspend()
+                                  imx8qxp_adc_isr()  <-- IRQ re-enters
+                                    adc->fifo[0] =3D ...  <-- data race
+  *val =3D adc->fifo[0]
+                                    complete(&adc->completion)
 
+The re-entered ISR races with imx8qxp_adc_read_raw() on adc->fifo[0],
+posts a spurious second completion, and can issue MMIO reads while
+pm_runtime_put_sync_autosuspend() gates adc->clk and adc->ipg_clk.
+
+Draining all fifo_count entries from IMX8QXP_ADR_ADC_RESFIFO while only
+storing into adc->fifo[i] when i < ARRAY_SIZE(adc->fifo) would keep the
+FIFO empty in one pass.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231-imx8qxp-ad=
+c-fifo-count-v1-1-ca11d576d67d@gmail.com?part=3D1
