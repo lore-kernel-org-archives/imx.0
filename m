@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798779656;
-	b=ux9+OP20edMpLg8aP9DGMlA0PxtBPxk06l9liqYd6aGmLMraKugvrN6PLM66AYkP/QBi
-	 kkDWRVw6IX1jAYy+MqgJEFPRA4ihSB9nVerKQ/WrOXcskEz1bBdCniy6IRlF0Lo/mbnfL
-	 R6mAQNvi1XMfqv5hEzu2T7VusvvkXFBxFn4fentpksZkcu56QbycBAvI2YXrtR4/FMhOu
-	 AHuRw8peeKIl1LTbQ8E0rv+e4zQqP2RbgP0voMdrteIe6Wqi0HfNHQIRptMaQ5DvnQuEt
-	 pRKlJq/7oMD7LTbIa1Iji8Xez/yDkcYz4luzq/kGF4z2+2yneEYr+rBHCHg+GZPZujQ==
+	t=1798779657;
+	b=BryVL4mGch0Fg29HcR0MGok+vXHfYiY76Cm+Ii76bHm7bSPvhVdzM7PAqe0yo3/68oWz
+	 K4MvBJRnLM1b0fXx2j+UqReYqkBoA9fL8StQTTwp3z9ZUfMRKjkAur7f7n2OkrGpfkfTz
+	 agpRnUs+JJQO5OJ/bjJlcbjKxObTQqFbQZySowqujYRvWqiSr0Uy9kuudrNGI2NdvyMPi
+	 TA6REi9EVbSsxTIByGOLCiEIyR6hm0RaksfjzCxeOGlf6U7LF6Wof21Gj2etDBZ79kl5s
+	 OnAkZ/ZPPRhTq6fxj3M38KgPMPT6M4CAzoUwMg1icfwq5tp6oGUXQrKrGAPis2TvfqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798779656;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798779657;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=07ViOs/jYwrMrfITsi3cNiayNZcT88qVnuOvtLZ0am4=;
-	b=LJg6bxSwAN0uQO5SqVFCPKHnxWOeokDWInV17vvBBpGoOqOCwzQOtm3prMiWoN/FB28o
-	 qPgjfKeUgu4Fwykwvj2yKRQrCv7itBtbgMxoWWKFxOEj5wSDQBlxZZefKtCqWgw05fJTC
-	 me6fNwrOg536VJ+BgZ8Qj6dYoE9tlczhVZ1NLxae0rboxDcfax81d6qOhTdKNDpK8RLuq
-	 SejcBxOHQy95RizfU8VwCgI3shEUD2H4+gExr06cF4pyw6tpkY0vhlg4QHWniL3VbfyYs
-	 MOyWDj8AX4qu7cHNhiLOAi1veKtqZZgCzRRHT4QIZ0p2Et0PPCRfDIo8a5eml+nu5bg==
+	bh=WxmK/sRk63Em/uNMa7cM8PJcV+rrxGmX8UCXKAYFaNk=;
+	b=mF5V9D/cB5tcJbO+Bd7MaBKhVWhRuHF8bzpL2MfnC4Av85TOf1Vna2IDwPRVkMlF9HV4
+	 c/R6pu1qlGiS05RDgH4gST+ANpYsXR0auQ7Y87YsnkcoGCGpKxfUXCuRApK6LK2aiyl7U
+	 IS7iUhj802069YtmWXxRTsP2SMdF/aZ3UHlts7yroRKhDqqCT94kz9KVDMZA+mHOCxvAg
+	 emjZaL4e+kB+y1Jg0aUvnXNHWUVR0dupuoApJWQh0RRoYpsn53DQMc/prEPq1OGwC5ap5
+	 YYzY8udhAs87tEyPH2EgD6ZrMDo0gLdWu5YZd3XqKU9sf4S2OmLZVuRyvghztPECYQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PcFazUV/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DTEbW1L+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 952AC606A68B;
-	Fri,  1 Jan 2027 05:00:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D68B5606A68C;
+	Fri,  1 Jan 2027 05:00:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PcFazUV/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B86A1F000C4;
-	Fri,  1 Jan 2027 05:00:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DTEbW1L+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6A6C1F000C4;
+	Fri,  1 Jan 2027 05:00:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798779656;
-	bh=07ViOs/jYwrMrfITsi3cNiayNZcT88qVnuOvtLZ0am4=;
+	s=k20260515; t=1798779657;
+	bh=WxmK/sRk63Em/uNMa7cM8PJcV+rrxGmX8UCXKAYFaNk=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=PcFazUV/VkpOMPNu3FVC1HWqbQOmUiB7+WVnXprMW7lFgunhCWY0TavXMoBGHEqGS
-	 2VyrTt69Y9uCZB46fDHChIyibTIYG4GfIRxJDt5Qo6S8KCy4ig7V47N/IkaBID7OF6
-	 xI3tAj3Tb1Pe3YRgNi581PAAx4MkQGyJDpXeV+odapzY5U2EUCbijPNvYyOcI81BoI
-	 5IYpsEnBeriIieVWu/8KAip8pD/41AwHuB+Pgcx01bY40+tgI9b5yS7Le90GF4YDJR
-	 9o0HRlBimr7lbDZZEgeFkmIkDEn387Veo2BduOuQOZGNs5wx+4nssfqGo4mktc31oK
-	 +3ZrXAyQVVD7g==
-Subject: Re: [PATCH net 03/11] net: enetc: advertise ndo_xdp_xmit() only with
- an XDP program attached
+	b=DTEbW1L+c8PO6rtfYcDZVWQGoy2I6sgiauQ5/x/n+kh/CBMX6Znr9obKfONtczhP3
+	 vYV6V/RRdcxqW9AOwBNAazcmLI7sFMia1VWyiWzpj0MwBKXw7wJxwTBOuinrF8qFFM
+	 4UC/FBaI5mGCNJFffO4MwhX4hjnYBq3EITyRadFXS5U7aw2NaVPjGi085AFaSbnqfO
+	 sr004nIq6KAJC8FOFtReV5l/MbA2PET6RE5URMtXwZfYsFbABcvYSks81N6aijaLXc
+	 E+xd9o+b2VaUsLU3zzoISMdICx1j4LzaIpuO7GcRWq0rGQ4D+b7OceJv0yVhLtinqL
+	 BiotWb4HZTwWQ==
+Subject:
+ Re: [PATCH net 04/11] net: enetc: scrub tx_swbd when unwinding a TX frame
 From: netdev-bot+sashiko@kernel.org
 To: wei.fang@oss.nxp.com
 Cc: claudiu.manoil@nxp.com, vladimir.oltean@nxp.com, xiaoning.wang@nxp.com,
@@ -49,11 +49,11 @@ Cc: claudiu.manoil@nxp.com, vladimir.oltean@nxp.com, xiaoning.wang@nxp.com,
  kuba@kernel.org, pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net,
  hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me, wei.fang@nxp.com,
  imx@lists.linux.dev, netdev@vger.kernel.org, bpf@vger.kernel.org
-Date: Fri, 01 Jan 2027 05:00:54 +0000
-Message-ID: <179877965490.2435140.682709222118411781@kernel.org>
-In-Reply-To: <20261229020022.2017011-4-wei.fang@oss.nxp.com>
-References: <20261229020022.2017011-4-wei.fang@oss.nxp.com>
-X-sashiko-severity: High
+Date: Fri, 01 Jan 2027 05:00:56 +0000
+Message-ID: <179877965634.2435140.6973620366966606222@kernel.org>
+In-Reply-To: <20261229020022.2017011-5-wei.fang@oss.nxp.com>
+References: <20261229020022.2017011-5-wei.fang@oss.nxp.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: imx@lists.linux.dev
@@ -66,315 +66,282 @@ List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 2 (1) · Medium: 0 (2) · Low: 2 (1)
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The patch assumes that an attached XDP program means the XDP TX
-  rings are reserved, but hardware-offloaded MQPRIO can hand those rings…
-- [High] The one-step timestamp worker enetc_tx_onestep_tstamp() can
-  still transmit stack packets on an XDP TX ring after a program is…
-- [Low] The commit message justifies the new synchronize_net() in
-  enetc_setup_xdp_prog() with a precedent that does not exist.
-- [Low] The commit message tells users who redirect to an ENETC port to
-  attach an XDP program, even a trivial XDP_PASS one, to restore…
+- [Low] The commit message names a DMA mapping failure as the only
+  trigger for stale tx_swbd state ("a DMA mapping failure leaves stale…
+- [Low] The commit message says enetc_lso_hw_offload() is switched to
+  enetc_unwind_tx_frame() "so that it also benefits" from the scrub.
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the XDP TX
-  rings are still shared without a lock between XDP_TX and…
-- [Medium] This problem wasn't introduced by this patch, but a failed XDP
-  link detach leaks a program reference in ENETC.
-- [Medium] This problem wasn't introduced by this patch, but on ENETC
-  revision 1 a TX ring that fails to drain can be restarted with stale…
-- [Low] This problem wasn't introduced by this patch, but the
-  xdp_features selftest misreports drivers that advertise NDO_XMIT only…
+- [High] This problem wasn't introduced by this patch, but at this commit
+  enetc_free_tx_frame() does not free the page owned by an XDP_TX…
+- [High] This problem wasn't introduced by this patch, but the one-step
+  PTP Sync TX path never releases ENETC_TX_ONESTEP_TSTAMP_IN_PROGRESS…
+- [High] This problem wasn't introduced by this patch, but
+  priv->tx_onestep_tstamp is scheduled from NAPI in…
+- [High] This problem wasn't introduced by this patch, but enetc_stop()
+  does not wait for in-flight ndo_start_xmit() callers.
+- [Low] This problem wasn't introduced by this patch, but the kernel-doc
+  of enetc_unwind_tx_frame() does not match its contract.
 
 --
 
-net: enetc: advertise ndo_xdp_xmit() only with an XDP program attached
+net: enetc: scrub tx_swbd when unwinding a TX frame
 
-This commit advertises NETDEV_XDP_ACT_NDO_XMIT and NETDEV_XDP_ACT_NDO_XMIT_SG
-on ENETC only while an XDP program is attached, so that enetc_xdp_xmit() does
-not use TX rings that belong to the network stack. On program removal the
-redirect target flags are cleared, followed by an RCU grace period, before the
-XDP TX rings are handed back to the stack.
+This commit zeroes each tx_swbd in enetc_free_tx_frame(), so that unwinding a
+TX frame no longer leaves stale is_eof and is_dma_page state for later frames
+to inherit. It also converts the enetc_lso_hw_offload() error path to use
+enetc_unwind_tx_frame() instead of an open-coded loop.
 
-> On program removal, the redirect target flags are cleared before
-> enetc_reconfigure() hands the XDP TX rings back to the stack, followed
-> by an RCU grace period. If the interface is running, enetc_stop()
-> provides it.
-
-[ ... ]
-
-> removed and the interface reopened, which would let it transmit on a TX
-> ring now owned by the stack. So wait for a grace period after clearing
-> the redirect target flags in that case too, like virtio_net does.
+> enetc_unwind_tx_frame() does not do that, so a DMA mapping failure
+> leaves stale state in the swbds of the unwound frame.
+>
+> This matters for software TSO, where a frame spans several segments
+> and enetc_map_tx_tso_data() sets is_eof on the last data BD of each
+> segment, but never touches is_dma_page. If mapping fails in a later
+> segment, the slots of earlier segments keep is_eof = 1 and possibly
+> is_dma_page = 1 (left over from a previous frag BD).
 
 [Severity: Low]
-This isn't a bug in the code, but is the virtio_net reference accurate?
+Is a DMA mapping failure the only trigger here? In
+drivers/net/ethernet/freescale/enetc/enetc.c, enetc_map_tx_tso_buffs() also
+unwinds when every mapping succeeded, if one TSO segment needs more than
+priv->max_frags data BDs:
 
-virtnet_xdp_set() in drivers/net/virtio_net.c appears to use the opposite
-order. It clears rq->xdp_prog, waits for a grace period, and only later clears
-the redirect target flags, with no grace period after that:
+	if (unlikely(bd_data_num >= priv->max_frags && data_len))
+		goto err_chained_bd;
 
-	if (!prog) {
-		for (i = 0; i < vi->max_queue_pairs; i++) {
-			rcu_assign_pointer(vi->rq[i].xdp_prog, prog);
-			...
-		}
-		synchronize_net();
-	}
-	...
-	} else {
-		xdp_features_clear_redirect_target(dev);
-		vi->xdp_enabled = false;
-	}
+Earlier segments of the same skb already have is_eof = 1 at that point.
+ENETC_MAX_SKB_FRAGS is 13, which is below MAX_SKB_FRAGS, so a segment built
+from 14 or more small fragments can get there.
 
-Could the "like virtio_net does" part be dropped or corrected?
+The code change does cover this path. Could the commit message mention it, so
+that the is_eof half of the problem isn't read as depending only on DMA
+mapping errors?
 
-[ ... ]
-
-> This changes behaviour for users who redirect to an ENETC port without
-> an XDP program attached to it: they now need to attach one (even a
-> trivial XDP_PASS program) in order to reserve the XDP TX rings. This is
-> the same requirement as for other drivers with dedicated XDP TX rings.
+> Scrub the swbd in enetc_free_tx_frame(), like enetc_clean_tx_ring()
+> does. Also make enetc_lso_hw_offload() use enetc_unwind_tx_frame()
+> instead of its own copy of the same loop, so that it also benefits.
 
 [Severity: Low]
-Should this paragraph also mention that attaching a program is not always
-possible?
+Is the "so that it also benefits" part accurate? The loop removed from
+enetc_lso_hw_offload() in drivers/net/ethernet/freescale/enetc/enetc.c already
+called enetc_free_tx_frame() for every BD:
 
-enetc_setup_xdp_prog() in enetc.c returns -EBUSY when an offloaded mqprio or
-taprio configuration leaves fewer than num_possible_cpus() TX rings free:
+	do {
+		tx_swbd = &tx_ring->tx_swbd[i];
+		enetc_free_tx_frame(tx_ring, tx_swbd);
+		...
+	} while (--count);
 
-	if (priv->min_num_stack_tx_queues + num_xdp_tx_queues >
-	    priv->num_tx_rings) {
+The memset() was added in enetc_free_tx_frame(), so the LSO error path would
+have been scrubbed without this hunk.
 
-For example, with 8 TX rings and 2 CPUs, an 8-queue mqprio or taprio makes
-even an XDP_PASS attach fail.
+LSO was added by 69797ff888d3, well after the commit in the Fixes: tag, so
+there are trees with software TSO but no LSO.
 
-On such a port, redirecting to ENETC is no longer available at all until the
-qdisc configuration is reduced. Could the changelog state that limit?
+Could the LSO change be described as a cleanup, or split into its own patch,
+so that backporters know it isn't needed for the fix?
 
 > diff --git a/drivers/net/ethernet/freescale/enetc/enetc.c b/drivers/net/ethernet/freescale/enetc/enetc.c
-> index c6b654ca2ff4c..b9e083ac4b840 100644
+> index b9e083ac4b840..d84860c9ff9f8 100644
 > --- a/drivers/net/ethernet/freescale/enetc/enetc.c
 > +++ b/drivers/net/ethernet/freescale/enetc/enetc.c
+> @@ -166,13 +166,15 @@ static void enetc_free_tx_frame(struct enetc_bdr *tx_ring,
+>  	if (tx_swbd->dma)
+>  		enetc_unmap_tx_buff(tx_ring, tx_swbd);
+>  
+> -	if (xdp_frame) {
+> +	if (xdp_frame)
+>  		xdp_return_frame(tx_swbd->xdp_frame);
+> -		tx_swbd->xdp_frame = NULL;
+> -	} else if (skb) {
+> +	else if (skb)
+>  		dev_kfree_skb_any(skb);
 
-[ ... ]
+[Severity: High]
+This is a pre-existing issue, but can a one-step PTP Sync frame that fails or
+is torn down leave ENETC_TX_ONESTEP_TSTAMP_IN_PROGRESS set forever?
 
-> @@ -3428,12 +3429,33 @@ static int enetc_setup_xdp_prog(struct net_device *ndev, struct bpf_prog *prog,
+enetc_start_xmit() in drivers/net/ethernet/freescale/enetc/enetc.c takes the
+bit before any step that can fail:
 
-[ ... ]
-
->  	/* The buffer layout is changing, so we need to drain the old
->  	 * RX buffers and seed new ones.
->  	 */
-> -	return enetc_reconfigure(priv, extended, enetc_reconfigure_xdp_cb, prog);
-> +	err = enetc_reconfigure(priv, extended, enetc_reconfigure_xdp_cb, prog);
-
-[Severity: Medium]
-This is a pre-existing issue, not introduced by this patch, but can a failed
-XDP link detach leak the driver's bpf_prog reference here?
-
-On a running interface, enetc_reconfigure() in enetc.c can fail to allocate
-the replacement rings and return before the callback runs:
-
-	tx_res = enetc_alloc_tx_resources(priv);
-	if (IS_ERR(tx_res)) {
-		err = PTR_ERR(tx_res);
-		goto out;
+	if (test_and_set_bit_lock(ENETC_TX_ONESTEP_TSTAMP_IN_PROGRESS,
+				  &priv->flags)) {
+		skb_queue_tail(&priv->tx_skbs, skb);
+		return NETDEV_TX_OK;
 	}
 
-In that case enetc_reconfigure_xdp_cb() never reaches bpf_prog_put(old_prog),
-and priv->xdp_prog stays set.
+The only clear_bit_unlock() is in the enetc_tx_onestep_tstamp() worker, which
+is scheduled only from enetc_clean_tx_ring() when a one-step skb completes.
 
-dev_xdp_detach_link() in net/core/dev.c only warns about the error and still
-clears the core's attachment state:
+These exits appear to leave the bit set:
 
-	WARN_ON(dev_xdp_install(dev, mode, bpf_op, NULL, 0, NULL));
-	dev_xdp_set_link(dev, mode, NULL);
+  - the DMA mapping error in enetc_map_tx_buffs(), which goes through
+    enetc_unwind_tx_frame() and then drop_packet_err
+  - skb_checksum_help() or skb_linearize() failure
+  - the NETDEV_TX_BUSY return, which the worker also ignores when it calls
+    enetc_start_xmit() directly
+  - ring teardown, when the pending skb is freed here in
+    enetc_free_tx_frame()
 
-The program then keeps running after its link is released.
+After any of these, wouldn't every later one-step Sync packet be parked on
+priv->tx_skbs, reported as NETDEV_TX_OK and never transmitted?
 
-At device removal, dev_xdp_uninstall() skips the mode because dev_xdp_prog()
-returns NULL. Is the reference then lost, unless another program change
-succeeds first?
+An interface down/up doesn't seem to recover it either.
+enetc_tx_onestep_tstamp_init() doesn't clear the bit, and it calls
+skb_queue_head_init() without purging the queue, so are the skbs left on
+priv->tx_skbs leaked as well?
 
-[Severity: Medium]
-This is a pre-existing issue, not introduced by this patch, but what happens
-on ENETC revision 1 if a TX ring is still busy when enetc_reconfigure() stops
-the interface?
-
-enetc_wait_txbdr() in enetc.c only logs a timeout:
-
-	if (delay >= timeout)
-		netdev_warn(tx_ring->ndev, "timeout for tx ring #%d clear\n",
-			    idx);
-
-enetc_reconfigure() then frees the pending frames and installs a new
-descriptor ring without checking whether the drain succeeded.
-
-enetc_setup_txbdr() programs the new base address, but on revision 1 it keeps
-unequal hardware indices:
-
-	tx_ring->next_to_use = enetc_txbdr_rd(hw, idx, ENETC_TBPIR);
-	tx_ring->next_to_clean = enetc_txbdr_rd(hw, idx, ENETC_TBCIR);
-
-	if (tx_ring->next_to_use != tx_ring->next_to_clean &&
-	    !is_enetc_rev1(si)) {
-
-The code doesn't show how the hardware behaves in this state. If it resumes
-from those indices when the ring is re-enabled, could it process entries in
-the new ring that software never filled in?
-
+> -		tx_swbd->skb = NULL;
+> -	}
 > +
-> +	/* Advertise ndo_xdp_xmit() support only while XDP TX rings are
-> +	 * reserved, i.e. while an XDP program is attached.
+> +	/* Like enetc_clean_tx_ring(), scrub the swbd so that no
+> +	 * stale state is inherited when it is reused during xmit.
 > +	 */
-> +	if (priv->xdp_prog)
-> +		xdp_features_set_redirect_target(ndev, true);
+> +	memset(tx_swbd, 0, sizeof(*tx_swbd));
 
 [Severity: High]
-Is priv->xdp_prog enough to know that the XDP TX rings stay reserved?
+This isn't a bug introduced by this patch, but does enetc_free_tx_frame() in
+drivers/net/ethernet/freescale/enetc/enetc.c leak the page owned by a pending
+XDP_TX tx_swbd at this point in the series?
 
-With CONFIG_FSL_ENETC_QOS disabled, it looks like an offloaded mqprio can hand
-them back to the stack while the redirect target flags remain set.
+For an is_xdp_tx swbd, both xdp_frame and skb are NULL, so only the DMA unmap
+runs. The memset() then clears tx_swbd->page, the last software reference to
+the page.
 
-In that configuration enetc.h stubs out the capability query:
+This is reached for XDP_TX buffers still in the ring when enetc_close() or
+enetc_reconfigure() calls:
 
-	#define enetc_qos_query_caps(ndev, type_data) -EOPNOTSUPP
+enetc_free_rxtx_rings()
+  enetc_free_tx_ring()
+    enetc_free_tx_frame()
 
-qdisc_offload_query_caps() in net/sched/sch_api.c ignores the return value, so
-caps->validate_queue_counts stays false. mqprio_parse_opt() in
-net/sched/sch_mqprio.c then skips the check against real_num_tx_queues for
-hardware offload, because it passes:
+The increment from enetc_clean_rx_ring_xdp() isn't undone either:
 
-	!qopt->hw || caps->validate_queue_counts,
+	rx_ring->xdp.xdp_tx_in_flight += xdp_tx_bd_cnt;
 
-enetc_setup_tc_mqprio() in enetc.c applies the requested total without looking
-at priv->xdp_prog or enetc_num_stack_tx_queues():
+Can the elevated count then throttle or block later RX refill, which is gated
+by this check?
 
-	err = netif_set_real_num_tx_queues(ndev, num_stack_tx_queues);
+	if (cleaned_cnt > rx_ring->xdp.xdp_tx_in_flight)
 
-For example, with 8 TX rings and 2 CPUs, attaching a program reduces
-real_num_tx_queues to 6. An 8-queue offloaded mqprio then raises it back to 8.
-
-Can enetc_start_xmit() and enetc_xdp_xmit() then use rings 6 and 7
-concurrently, corrupting next_to_use and tx_swbd[] as described in the commit
-message?
-
-[Severity: High]
-Can the one-step timestamp worker still transmit stack packets on an XDP TX
-ring after this point? The worker code predates this patch, but it seems to
-leave open the race the commit message describes as closed.
-
-When a one-step Sync packet is already in flight, enetc_start_xmit() in
-enetc.c parks the next one with its original queue_mapping:
-
-	skb_queue_tail(&priv->tx_skbs, skb);
-	return NETDEV_TX_OK;
-
-enetc_clean_tx_ring() schedules the worker when the previous Sync completes,
-and enetc_tx_onestep_tstamp() then transmits directly:
-
-	skb = skb_dequeue(&priv->tx_skbs);
-	if (skb)
-		enetc_start_xmit(skb, priv->ndev);
-
-Neither enetc_stop() nor enetc_reconfigure() cancels this work or purges
-priv->tx_skbs. If a program is attached while the work is pending, this
-sequence looks possible:
-
-enetc_setup_xdp_prog()
-  enetc_reconfigure()
-    enetc_stop()
-    enetc_reconfigure_xdp_cb()     reserves the XDP TX rings
-    enetc_start()
-  xdp_features_set_redirect_target()
-
-CPU1                               CPU2
-enetc_tx_onestep_tstamp()          enetc_xdp_xmit()
-  enetc_start_xmit()                 priv->xdp_tx_ring[smp_processor_id()]
-    priv->tx_ring[skb->queue_mapping]
-
-The worker holds netif_tx_lock_bh(), but enetc_xdp_xmit() takes no TX queue
-lock. Could both then produce on the same ring?
-
-The worker doesn't check ENETC_TX_DOWN either. Can it also write to rings that
-enetc_reconfigure() or enetc_close() is draining or has already released?
-
-Would it make sense to cancel the work and purge priv->tx_skbs in the stop
-path?
+This is resolved later in the series by "net: enetc: fix leak of pending
+XDP_TX frames when going down", which adds an is_xdp_tx branch that frees the
+page and decrements the counter, so no change seems to be needed here.
 
 [Severity: High]
-This is a pre-existing issue, not introduced by this patch, but are the XDP TX
-rings still shared without a lock between XDP_TX and ndo_xdp_xmit() while a
-program is attached?
+This is a pre-existing issue, but can the priv->tx_onestep_tstamp work run
+while these swbds are being scrubbed, or after they are freed?
 
-In enetc.c, enetc_clean_rx_ring_xdp() selects the ring by RX ring index:
+enetc_clean_tx_ring() in drivers/net/ethernet/freescale/enetc/enetc.c
+schedules the work from NAPI. It doesn't appear to be cancelled or flushed in
+enetc_stop(), enetc_close(), enetc_reconfigure() or enetc_pf_remove().
 
-	tx_ring = priv->xdp_tx_ring[rx_ring->index];
+If a second Sync skb is waiting on priv->tx_skbs when the interface goes down:
 
-while enetc_xdp_xmit() selects it by current CPU:
+CPU1                                    CPU2
+enetc_clean_tx_ring()
+  schedule_work(&priv->tx_onestep_tstamp)
+                                        enetc_close()
+                                          enetc_stop()
+                                          enetc_free_rxtx_rings()
+                                          enetc_assign_tx_resources(priv, NULL)
+enetc_tx_onestep_tstamp()
+  skb_dequeue(&priv->tx_skbs)
+  enetc_start_xmit()
+    enetc_map_tx_buffs()
+      writes through tx_ring->tx_swbd
 
-	tx_ring = priv->xdp_tx_ring[smp_processor_id()];
+The worker holds the TX lock but teardown does not, and enetc_start_xmit()
+checks neither ENETC_TX_DOWN nor the queue stopped state. Could this
+dereference a NULL or freed tx_swbd?
 
-The RX ring to CPU association is only a hint set in enetc_setup_irqs():
+On PF removal, free_netdev() in enetc_pf_remove()
+(drivers/net/ethernet/freescale/enetc/enetc_pf.c) also frees the
+enetc_ndev_priv containing the work_struct. Can work that is still pending
+then touch freed memory?
 
-	irq_set_affinity_hint(irq, get_cpu_mask(i % num_online_cpus()));
+Would cancel_work_sync(&priv->tx_onestep_tstamp), after NAPI is disabled and
+before the rings are cleaned, address this?
 
-Userspace can override that hint, and threaded NAPI doesn't follow it.
+[Severity: High]
+This isn't a bug introduced by this patch, but can enetc_free_tx_frame() run
+from teardown and from ndo_start_xmit() on the same tx_swbd at the same time?
 
-If CPU 1 polls RX ring 0 and the program returns XDP_TX while CPU 0 flushes
-redirected frames to the same port, can both call enetc_xdp_tx() on
-xdp_tx_ring[0] and corrupt next_to_use, tx_swbd[] and the descriptors?
+enetc_stop() in drivers/net/ethernet/freescale/enetc/enetc.c does:
 
-> +
-> +	return err;
+	if (ndev->netdev_ops->ndo_xdp_xmit)
+		synchronize_net();
+
+	netif_tx_stop_all_queues(ndev);
+
+The grace period comes before the queues are stopped, and
+netif_tx_stop_all_queues() doesn't wait for transmitters that are already
+running. enetc_start_xmit() doesn't test ENETC_TX_DOWN, so a transmit can
+start after synchronize_net() and still be running when enetc_reconfigure()
+cleans the rings:
+
+CPU1                                    CPU2
+enetc_start_xmit()                      enetc_reconfigure()
+                                          enetc_stop()
+                                          enetc_free_rxtx_rings()
+  enetc_unwind_tx_frame()                   enetc_free_tx_ring()
+    enetc_free_tx_frame()                     enetc_free_tx_frame()
+
+Xmit runs under the TX queue lock and teardown under RTNL. Can both sides see
+tx_swbd->dma set and unmap the same buffer twice? Could the transmit also
+write to the old tx_swbd and BD ring after enetc_assign_tx_resources() has
+freed them?
+
+enetc_reconfigure() is reachable on a running interface from
+enetc_setup_xdp_prog(), and from enetc_hwtstamp_set() when RX timestamping is
+toggled.
+
+Would netif_tx_disable(), or stopping the queues before synchronize_net(),
+close this window for the stack xmit path?
+
 >  }
 
 [ ... ]
 
-> diff --git a/drivers/net/ethernet/freescale/enetc/enetc_pf_common.c b/drivers/net/ethernet/freescale/enetc/enetc_pf_common.c
-> index b032b586f07b4..c58c420e9d34d 100644
-> --- a/drivers/net/ethernet/freescale/enetc/enetc_pf_common.c
-> +++ b/drivers/net/ethernet/freescale/enetc/enetc_pf_common.c
-> @@ -264,9 +264,11 @@ void enetc_pf_netdev_setup(struct enetc_si *si, struct net_device *ndev,
->  	if (!is_enetc_rev1(si))
->  		goto end;
+> @@ -906,13 +907,7 @@ static int enetc_lso_hw_offload(struct enetc_bdr *tx_ring, struct sk_buff *skb)
+>  	return count;
 >  
-> +	/* NETDEV_XDP_ACT_NDO_XMIT is set only while an XDP program is
-> +	 * attached, see enetc_setup_xdp_prog().
-> +	 */
->  	ndev->xdp_features = NETDEV_XDP_ACT_BASIC | NETDEV_XDP_ACT_REDIRECT |
-> -			     NETDEV_XDP_ACT_NDO_XMIT | NETDEV_XDP_ACT_RX_SG |
-> -			     NETDEV_XDP_ACT_NDO_XMIT_SG;
-> +			     NETDEV_XDP_ACT_RX_SG;
+>  dma_err:
+> -	do {
+> -		tx_swbd = &tx_ring->tx_swbd[i];
+> -		enetc_free_tx_frame(tx_ring, tx_swbd);
+> -		if (i == 0)
+> -			i = tx_ring->bd_count;
+> -		i--;
+> -	} while (--count);
+> +	enetc_unwind_tx_frame(tx_ring, count, i);
 
 [Severity: Low]
-This is a pre-existing issue in the selftest, not introduced by this patch,
-but will tools/testing/selftests/bpf/xdp_features.c now misreport ENETC, as it
-already does for other drivers that set this flag on attach?
+This is a pre-existing issue, but could the kernel-doc of
+enetc_unwind_tx_frame() in drivers/net/ethernet/freescale/enetc/enetc.c be
+updated to match how it is called?
 
-tester_run() reads the advertised features before it starts the test:
+ * @count: Number of Tx buffer descriptors which need to be unmapped
+ * @i: Index of the last successfully mapped Tx buffer descriptor
 
-	err = send_and_recv_msg(sockfd, CMD_GET_XDP_CAP, &advertised_feature,
-				sizeof(advertised_feature));
-	...
-	err = send_and_recv_msg(sockfd, CMD_START, NULL, 0);
+Callers pass the full range of prepared BDs, including header and extension
+BDs that have no streaming DMA mapping. In enetc_lso_hw_offload(), if the
+first mapping in enetc_lso_map_data() fails, count is 2 and i is the index of
+the extension BD, and neither BD has tx_swbd->dma set.
 
-while dut_run() calls dut_attach_xdp_prog() only when it handles CMD_START.
+The code handles this correctly, but the kernel-doc also doesn't mention that
+every visited swbd is now zeroed.
 
-With an ENETC port as the device under test and no program attached
-beforehand, can the XDP_NDO_XMIT test print DETECTED together with
-NOT ADVERTISED even though the driver behaves correctly?
+>  
+>  	return 0;
+>  }
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229020022.2017011-1-wei.fang%40oss.nxp.com
