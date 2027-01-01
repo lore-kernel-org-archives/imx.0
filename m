@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798779659;
-	b=gxTJeSxO/STeDdaREvlJJ3t2QV5xhzD9Acy8d9RpsNiddLerY2zrQ4MPu6HihNxiftxz
-	 PvwwRy8J3XSnuowebE/kMyvZPGUQxsRuI4AG2wbhnLtVQsGJ+g3HDRrZM1QetU5NFagS1
-	 GLgWpUrK4uxDOv/7F97y2VuUeWkixokCU1zvxHwjfIieR5hz/gFvWUpqLCY2PoZ+M4mJ3
-	 l7OsFWtw2CDQ3T5uuuy0r4B4UoOXhO0nTTJ5kDsdqqja+13LUwTWt2BzkNaLInPNtNmru
-	 ri6uefM7GAW/KlyrSO17HPV9AcOKCVkLaExfHYYPN2u+FyqND+5ZAeDvcoHaQDGJNNw==
+	t=1798779661;
+	b=OEBFtmL+NB/r76XhnF6+lT2W4/DaOEuV8B1hRPHxhIu+Gdug+lSdxoEWT3apOof+F9bL
+	 1yI0HORugNgl0oVaMot1tK2WL3GWWFzp/SuaiT2gbCEUGLJgDdDcG/SuxgkDNKHNmbDVp
+	 tHsbW8CeSDzpK8Be6vlo2TA89kgUXgODFfLYW/iVil80C5RoFOA1qTOwKuPLP/BDnXr3V
+	 Du9fBn0kHEtO7d0fQhHG9Ne5/Q+qELbu+uDQ9WOE7d2p/gtviQTutuET/lQIX8ydLuiy6
+	 M2zcW+/Ap1VMYa1YJajzxdqpkKFEALjMiGm0yBHRCwfuM4vQ9n7x6NF+aMFjiJk6qVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798779659;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798779661;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=vIF6S9mBRNN7B6HC6i9afySGIMvysPkxU3F7lGwVwr4=;
-	b=1KkT2nwKB6amq9Lu4MsrkSPx/Yn1xpxbOcd+LKT1kgIvV9OMuo/2o2lfM1GJbJ85JtMC
-	 m98noS0e8ScZl7g1o7KNZl9ZpWN63z3f7G/k84v54BK1xEI7kDT5tpE0UgKDTPU4b0ZxZ
-	 g7iR43jUf0cGzmwhBKyVSpetx1oPh/YlsvnCgN1V64W3pc8bcqwLacxb+/WYxEUcX0TVs
-	 QW3LYY46upyBWcIycfmg7tTpL0WEUTUqNmlUSl0EeAuOdjvCKO83WT3gsS5ViWM6j3fGU
-	 tPynrVxnG7M4l7uoJDG/wUkDok3J1H4/s43T79LFbJ16x2M0r7RswyVIUw9t/vRBCQA==
+	bh=S06nxbonVo5vLQ6DR2xgqKunAkNUEnJ+s1SWVfzoBsI=;
+	b=lVXVV+H1jblfqSOSKlSIccz2YhieJ/y/D2KCKv25+2f4bduysr//Cvqq8Owkdp1tYfg2
+	 wR8uBZFAO6pFp3N1kbHq96+Dig7OX0MZMt8PRS63A58+1qhOfDua7SvtVRtLvXddldjMJ
+	 DcmPPk1BrYgh5fqh0APnxwcuOLjUMra1AJ0M9IeBXCksLvuFQu4WevK5uGzxmlVRo42Vd
+	 VP+JC1RLixXEoK+yCegMpMfKie3qT1uEtdP7T1WmYPiS6M33bWLYmT+oAL51XNmC40aqo
+	 1Y1CbX3e5nikdemtaJ1slr08QISPbF+WVgADmgRKUmG9WL2WP/T7ny7WBsUKXrhZDFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IDtZhA1/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PC8AZhER;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEE61606A688;
-	Fri,  1 Jan 2027 05:00:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08B7A606A68F;
+	Fri,  1 Jan 2027 05:01:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IDtZhA1/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 370EB1F000D0;
-	Fri,  1 Jan 2027 05:00:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PC8AZhER
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B42661F000CA;
+	Fri,  1 Jan 2027 05:00:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798779659;
-	bh=vIF6S9mBRNN7B6HC6i9afySGIMvysPkxU3F7lGwVwr4=;
+	s=k20260515; t=1798779660;
+	bh=S06nxbonVo5vLQ6DR2xgqKunAkNUEnJ+s1SWVfzoBsI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=IDtZhA1/bX0bHW2eUkIKoZfRr9KuL23g3z/oOfOek2wV6bDWqu35abJvqpumFXoxI
-	 33V7zq37QyARxxR1khTtbbS/iUXHPzeyql2704h+2bRo5PgamvK96kFHtzK7E8LjlA
-	 DEraF91CyTcd8CTTids4ow7cLz7icbCb7AJcLvx/32OBx0JQsebvQ+En+v7waK/aOP
-	 QoYeqdU9GyP3NXjTbxD5Xw7mhRlqK5+7RaGagL9NAt0cYnpzTcgM1aTIlMPwTtgC7Z
-	 HehWmxjmffbT8Z9t1USYNffEtp3EuMTKOlGCbvd0FB+BvpdT8pqJt98CZEvts1PJPN
-	 GP7s74cL4P5kw==
-Subject: Re: [PATCH net 05/11] net: enetc: fix leak of pending XDP_TX frames
- when going down
+	b=PC8AZhER8wJPLfC7SeN8lk8q55Wb1RHzHSmfWJAgnQodWCdNLC3JG4Nc07xa5e9rt
+	 /I4DqDcf61L45cImKZnShb/h/MGBHz055ZahvQnrou/EsV0OzAsDkgoq6MeTSprVGM
+	 Vb1vf9ItGXNAvgb3b89jHWS12VHQE9+3vnX5iUwks3eJsqdHsXEcWJigZ3TtZh8fUl
+	 KQuFgT9fMu+IikfWbVzVI/JNZEthVmbE59vfzKkWpvKGSij+Qh7cfVSd74IHJyEdFw
+	 C2pTrXBjSEyQvG22qgcS/d7Kg01fApQ23/Cfo66mcIj7xnZqkfR/0YS0lD6TOJO8TC
+	 ex4BVhCqlaNLw==
+Subject: Re: [PATCH net 06/11] net: enetc: ensure enetc_xdp_xmit() calls
+ enetc_update_tx_ring_tail()
 From: netdev-bot+sashiko@kernel.org
 To: wei.fang@oss.nxp.com
 Cc: claudiu.manoil@nxp.com, vladimir.oltean@nxp.com, xiaoning.wang@nxp.com,
@@ -49,10 +49,10 @@ Cc: claudiu.manoil@nxp.com, vladimir.oltean@nxp.com, xiaoning.wang@nxp.com,
  kuba@kernel.org, pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net,
  hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me, wei.fang@nxp.com,
  imx@lists.linux.dev, netdev@vger.kernel.org, bpf@vger.kernel.org
-Date: Fri, 01 Jan 2027 05:00:57 +0000
-Message-ID: <179877965778.2435140.12086164115585760129@kernel.org>
-In-Reply-To: <20261229020022.2017011-6-wei.fang@oss.nxp.com>
-References: <20261229020022.2017011-6-wei.fang@oss.nxp.com>
+Date: Fri, 01 Jan 2027 05:00:59 +0000
+Message-ID: <179877965933.2435140.10416005564514928534@kernel.org>
+In-Reply-To: <20261229020022.2017011-7-wei.fang@oss.nxp.com>
+References: <20261229020022.2017011-7-wei.fang@oss.nxp.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -66,10 +66,10 @@ List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (3) · Medium: 2 · Low: 1
+Critical: 0 · High: 0 (1) · Medium: 2 (1) · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,248 +77,200 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The commit message's root cause does not match the current
-  enetc_stop() in drivers/net/ethernet/freescale/enetc/enetc.c.
-- [Medium] enetc_free_tx_frame() in
-  drivers/net/ethernet/freescale/enetc/enetc.c now calls __free_page()…
-- [Low] The commit message overstates the impact.
+- [Medium] The new doorbell condition in enetc_xdp_xmit(), `(flags &
+  XDP_XMIT_FLUSH) || (k && k < num_frames)`, still rings no doorbell…
+- [Medium] In enetc_xdp_xmit(), a call with XDP_XMIT_FLUSH that finds
+  ENETC_TX_DOWN set or the carrier down sets err = -ENETDOWN and jumps…
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but on ENETC v1
-  (LS1028A) TX frames still pending at teardown leave the hardware ring…
-- [High] This problem wasn't introduced by this patch, but at the target
-  commit enetc_unmap_tx_buff() in…
-- [High] This problem wasn't introduced by this patch, but XDP_TX and
-  ndo_xdp_xmit() can enqueue to the same XDP TX ring from two CPUs with…
+- [High] This problem wasn't introduced by this patch, but the XDP TX
+  rings have two producers with no common lock.
+- [Medium] This problem wasn't introduced by this patch, but
+  bq_xmit_all() in kernel/bpf/devmap.c loses the XDP_XMIT_FLUSH request…
 
 --
 
-net: enetc: fix leak of pending XDP_TX frames when going down
+net: enetc: ensure enetc_xdp_xmit() calls enetc_update_tx_ring_tail()
 
-This commit makes enetc_free_tx_frame() handle XDP_TX buffers that are still
-pending when the TX rings are torn down. It frees the page and decrements
-xdp_tx_in_flight on the matching RX ring, so that the RX ring no longer waits
-for buffers that will not be returned.
-
-> enetc_stop() calls enetc_disable_tx_bdrs() and this abruptly breaks the
-> natural flow where enetc_recycle_xdp_tx_buff() returns XDP_TX buffers to
-> the RX ring.
->
-> There are two problems. One is that frames remain stuck in the TX ring,
-
-[Severity: Medium]
-Does this description match the current enetc_stop() in
-drivers/net/ethernet/freescale/enetc/enetc.c? The TX rings are now drained
-before they are disabled, with NAPI still enabled:
-
-enetc_stop() {
-	set_bit(ENETC_TX_DOWN, &priv->flags);
-	...
-	enetc_disable_rx_bdrs(priv);
-
-	enetc_wait_bdrs(priv);
-
-	enetc_disable_tx_bdrs(priv);
-
-	for (i = 0; i < priv->bdr_int_num; i++) {
-		...
-		disable_irq(irq);
-		napi_synchronize(&priv->int_vector[i]->napi);
-		napi_disable(&priv->int_vector[i]->napi);
-	}
-	...
-}
-
-This ordering comes from commit 0a93f2ca4be6 ("net: enetc: disable Tx BD rings
-after they are empty") and commit 6b58fadd44aa ("net: enetc: disable NAPI
-after all rings are disabled"). The latter describes the same xdp_tx_in_flight
-leak and addresses it by reordering.
-
-The leak still looks reachable, but through two cases the changelog does not
-mention:
-
-- the hardware has completed the BDs, but the TX completion interrupt is still
-  coalesced, so enetc_clean_tx_ring() has not reaped them by the time
-  disable_irq() and napi_disable() run
-
-- enetc_wait_txbdr() times out with the ring still busy
-
-Could the changelog describe these cases against the existing
-wait-then-disable ordering?
-
-> We concentrate only on the latter here. The RX ring refuses to refill
-> itself because xdp_tx_in_flight is high, but after we bring up the
-> interface again, in reality we have no buffers. So all ingress traffic
-> will be dropped.
-
-[Severity: Low]
-This isn't a bug in the code, but is it accurate that there are no buffers
-after the interface comes back up?
-
-enetc_setup_rxbdr() in drivers/net/ethernet/freescale/enetc/enetc.c refills
-the whole RX ring on every bring-up, without looking at xdp_tx_in_flight:
-
-	enetc_refill_rx_ring(rx_ring, enetc_bd_unused(rx_ring));
-
-The stale counter only matters later, in enetc_clean_rx_ring_xdp():
-
-	if (cleaned_cnt > rx_ring->xdp.xdp_tx_in_flight)
-		enetc_refill_rx_ring(rx_ring, enetc_bd_unused(rx_ring) -
-				     rx_ring->xdp.xdp_tx_in_flight);
-
-So N leaked buffers leave N descriptors permanently empty, and RX stalls
-completely only once N reaches about bd_count - 1 (2047 by default). That
-would normally take several down/up or reconfigure cycles to accumulate.
-
-Could the changelog describe the impact as cumulative?
+This commit changes the doorbell condition in enetc_xdp_xmit() so that the TX
+ring tail is updated on an explicit flush, or when only part of a non-flush
+batch was queued. It also removes xdp_tx_frm_cnt, which always equals k once
+the loop exits.
 
 > diff --git a/drivers/net/ethernet/freescale/enetc/enetc.c b/drivers/net/ethernet/freescale/enetc/enetc.c
-> index d84860c9ff9f8..43d07d43c973e 100644
+> index 43d07d43c973e..60480ae0d7799 100644
 > --- a/drivers/net/ethernet/freescale/enetc/enetc.c
 > +++ b/drivers/net/ethernet/freescale/enetc/enetc.c
-> @@ -166,10 +166,18 @@ static void enetc_free_tx_frame(struct enetc_bdr *tx_ring,
->  	if (tx_swbd->dma)
->  		enetc_unmap_tx_buff(tx_ring, tx_swbd);
+> @@ -1874,8 +1874,8 @@ int enetc_xdp_xmit(struct net_device *ndev, int num_frames,
+>  	struct enetc_ndev_priv *priv = netdev_priv(ndev);
+>  	struct skb_shared_info *shinfo;
+>  	struct enetc_bdr *tx_ring;
+> -	int xdp_tx_bd_cnt, i, k;
+> -	int xdp_tx_frm_cnt = 0;
+> +	int xdp_tx_bd_cnt;
+> +	int i, k = 0;
+>  	int err = 0;
+>  
+>  	tx_ring = priv->xdp_tx_ring[smp_processor_id()];
 
 [Severity: High]
-This is a pre-existing issue, but can this unmap discard CPU writes made to
-the other half of the page?
+This is a pre-existing issue, but can two producers end up using the same XDP
+TX ring at the same time here?
 
-For a pending XDP_TX buffer, enetc_unmap_tx_buff() in
-drivers/net/ethernet/freescale/enetc/enetc.c unmaps the full page as
-DMA_BIDIRECTIONAL, without DMA_ATTR_SKIP_CPU_SYNC:
+enetc_xdp_xmit() picks the ring by current CPU, while the XDP_TX case in
+enetc_clean_rx_ring_xdp() picks it by RX ring index:
 
-	dma_unmap_page(tx_ring->dev, tx_swbd->dma,
-		       tx_swbd->is_xdp_tx ? PAGE_SIZE : tx_swbd->len,
-		       tx_swbd->dir);
-
-enetc_flip_rx_buff() may already have given the other half to the network
-stack or to a redirect target. With swiotlb, for example,
-__swiotlb_tbl_unmap_single() then copies the whole bounce buffer back over it.
-
-enetc_flip_rx_buff(), enetc_recycle_xdp_tx_buff() and enetc_free_rx_ring() use
-the same pattern.
-
-The later patch in this series, "net: enetc: skip CPU sync when unmapping RX
-pages", converts all four sites to DMA_ATTR_SKIP_CPU_SYNC, so no change seems
-to be needed in this patch.
-
->
-> -	if (xdp_frame)
-> +	if (tx_swbd->is_xdp_tx) {
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can is_xdp_tx and page be lost
-before this branch gets to look at them?
-
-In drivers/net/ethernet/freescale/enetc/enetc.c, XDP_TX and ndo_xdp_xmit() can
-pick the same XDP TX ring from two different CPUs:
-
-enetc_clean_rx_ring_xdp()
 	tx_ring = priv->xdp_tx_ring[rx_ring->index];
 
+These are only exclusive if RX ring N is always polled on CPU N. The driver
+sets an initial affinity with irq_set_affinity_hint() in enetc_setup_irqs(),
+but userspace can change it, and threaded NAPI can run on another CPU.
+
+On PREEMPT_RT without CONFIG_PREEMPT_RT_NEEDS_BH_LOCK, two NAPI contexts can
+also interleave on one CPU with the default affinity.
+
+For example, with RX ring 0 polled on CPU 1:
+
+CPU0
 enetc_xdp_xmit()
-	tx_ring = priv->xdp_tx_ring[smp_processor_id()];
+   enetc_xdp_tx(xdp_tx_ring[0])
 
-Both then call enetc_xdp_tx(), which updates the producer state with no lock:
+CPU1
+enetc_clean_rx_ring_xdp()
+   enetc_xdp_tx(xdp_tx_ring[0])
 
-	i = tx_ring->next_to_use;
-	... fill tx_swbd[] and the TX BDs ...
-	tx_ring->next_to_use = i;
+Both can read the same tx_ring->next_to_use, fill the same descriptor and
+tx_swbd slots, and then store their own next_to_use. enetc_lock_mdio() only
+takes enetc_mdio_lock for reading, and only when enetc_has_err050089 is
+enabled, so it doesn't serialize them.
 
-If the NAPI for RX ring k runs on a CPU other than k while CPU k handles a
-redirect to this port, one producer can overwrite the slots of the other.
-enetc_setup_irqs() only sets an affinity hint, so this placement is possible.
+Would this leak the DMA mapping and the page or xdp_frame of the overwritten
+tx_swbd entry, and could next_to_use and the hardware producer index move
+backwards? If the lost entry was an XDP_TX one, it looks like
+rx_ring->xdp.xdp_tx_in_flight is never decremented for it either.
 
-When an XDP_TX tx_swbd is overwritten this way, neither
-enetc_recycle_xdp_tx_buff() nor this new branch can free the page or decrement
-xdp_tx_in_flight, so the leak would survive a down/up cycle. A stale
-next_to_use written back by the slower producer could also move the producer
-index backwards.
+The commit "net: enetc: consistently track dropped frames in
+enetc_xdp_xmit()" in this series acknowledges that both paths can use the
+same ring concurrently and leaves serialization to a separate patch, but no
+patch in the series adds it. Could both producers take a per-ring lock, for
+example __netif_tx_lock() on the matching queue?
 
-The earlier patch "net: enetc: consistently track dropped frames in
-enetc_xdp_xmit()" says that both paths can use the same TX ring concurrently
-and leaves serialization to a separate patch, but there is none by the end of
-this series. Is that planned as a follow-up?
-
-> +		struct enetc_ndev_priv *priv = netdev_priv(tx_ring->ndev);
-> +		struct enetc_bdr *rx_ring;
-> +
-> +		rx_ring = enetc_rx_ring_from_xdp_tx_ring(priv, tx_ring);
-> +		rx_ring->xdp.xdp_tx_in_flight--;
-> +		__free_page(tx_swbd->page);
+> @@ -1910,22 +1910,20 @@ int enetc_xdp_xmit(struct net_device *ndev, int num_frames,
+>  						    &xdp_redirect_arr[i]);
+>  			break;
+>  		}
+> -
+> -		xdp_tx_frm_cnt++;
+>  	}
+>  
+> -	if (unlikely((flags & XDP_XMIT_FLUSH) || k != xdp_tx_frm_cnt))
+> +	if (unlikely((flags & XDP_XMIT_FLUSH) || (k && k < num_frames)))
+>  		enetc_update_tx_ring_tail(tx_ring);
 
 [Severity: Medium]
-Can the hardware still be reading this page when enetc_free_tx_frame() frees
-it?
+Why is k == 0 excluded from the non-flush case? When a call without
+XDP_XMIT_FLUSH breaks on its first frame, this still doesn't ring the
+doorbell, even though earlier batches may have left descriptors pending.
 
-If the TX ring does not drain within about 120 ms, enetc_wait_txbdr() in
-drivers/net/ethernet/freescale/enetc/enetc.c only logs a warning while
-TBSR[BUSY] is still set:
+devmap submits each full bulk queue without the flush flag:
 
-	if (delay >= timeout)
-		netdev_warn(tx_ring->ndev, "timeout for tx ring #%d clear\n",
-			    idx);
+kernel/bpf/devmap.c:bq_enqueue() {
+    ...
+	if (unlikely(bq->count == DEV_MAP_BULK_SIZE))
+		bq_xmit_all(bq, 0);
+    ...
+}
 
-enetc_stop() then calls enetc_disable_tx_bdrs(), without polling BUSY again or
-resetting the ring. enetc_close() and enetc_reconfigure() go on to free the
-buffers through enetc_free_rxtx_rings().
+If enetc_xdp_xmit() accepts all of those frames, k == num_frames and
+tx_ring->next_to_use advances without a tail write. If the next non-flush
+batch then fails on frame 0, the earlier descriptors remain invisible to the
+hardware.
 
-If TX DMA is still working on one of those BDs, could it read a page that has
-been unmapped, freed and possibly reallocated, and either transmit unrelated
-memory or raise an SMMU fault?
+Frame 0 can fail because enetc_xdp_tx() finds too few free descriptors,
+because of a DMA mapping error, or because nr_frags + 1 is greater than
+ENETC_MAX_SKB_FRAGS.
 
-Before this patch the XDP_TX page was unmapped but leaked, so nobody else
-could reuse it. The skb and xdp_frame branches already free buffers in this
-state.
+The flush from __dev_flush() normally bounds the delay, but that flush may
+not reach the doorbell in the cases described in the next two comments. If
+the ring is full of unannounced descriptors at that point, later non-flush
+calls would also break at k == 0 and could not restart it.
 
-It isn't clear from the driver whether the hardware can still fetch a buffer
-once the ring enable bit is cleared. Is there a guarantee that it cannot?
+Would testing k < num_frames without the k && term work here, at the cost of
+an occasional redundant tail write? Otherwise, could the commit message
+explain why k == 0 is excluded?
 
-[Severity: High]
-This is a pre-existing issue, but what happens on ENETC v1 (LS1028A) to the
-hardware descriptors of frames that are still pending at teardown?
+[Severity: Medium]
+This is a pre-existing issue, but can the XDP_XMIT_FLUSH request be lost
+before it reaches this check?
 
-enetc_free_tx_ring() in drivers/net/ethernet/freescale/enetc/enetc.c frees the
-buffers and clears the software tx_swbd entries, but leaves the hardware BDs
-and the PI/CI registers alone. enetc_setup_txbdr() then resets the indices
-only on later revisions:
+If a program attached to the devmap entry drops every frame of the final
+bulk, bq_xmit_all() skips ndo_xdp_xmit():
 
-	if (tx_ring->next_to_use != tx_ring->next_to_clean &&
-	    !is_enetc_rev1(si)) {
-		tx_ring->next_to_use = 0;
-		tx_ring->next_to_clean = 0;
-		enetc_txbdr_wr(hw, idx, ENETC_TBPIR, 0);
-		enetc_txbdr_wr(hw, idx, ENETC_TBCIR, 0);
+kernel/bpf/devmap.c:bq_xmit_all() {
+    ...
+	if (bq->xdp_prog) {
+		to_send = dev_map_bpf_prog_run(bq->xdp_prog, bq->q, cnt, dev, bq->dev_rx);
+		if (!to_send)
+			goto out;
+	}
+    ...
+}
+
+__dev_flush() then unlinks the queue without retrying. Any batch that
+enetc_xdp_xmit() accepted in full earlier in the same NAPI poll with
+flags == 0 would stay unannounced until a later doorbell on the same ring.
+
+The root cause is in the devmap core, so could this affect any driver that
+defers its doorbell until XDP_XMIT_FLUSH?
+
+>  
+>  	enetc_unlock_mdio();
+>  
+>  out:
+
+[Severity: Medium]
+The commit message says:
+
+    Ring the doorbell on an explicit flush even if no frames were queued
+    in this call, so descriptors from earlier batches reach the hardware.
+
+Does this hold for the -ENETDOWN exit at the top of enetc_xdp_xmit()? It
+jumps to this label, past the only enetc_update_tx_ring_tail() call in the
+function, regardless of XDP_XMIT_FLUSH:
+
+	if (unlikely(test_bit(ENETC_TX_DOWN, &priv->flags) ||
+		     !netif_carrier_ok(ndev))) {
+		err = -ENETDOWN;
+		goto out;
 	}
 
-So if enetc_wait_txbdr() timed out with PI != CI, a v1 ring is re-enabled with
-the CI..PI range still marked as pending. On a normal reopen, that range
-points into a new, zeroed BD ring.
+The link can drop, or enetc_stop() can set ENETC_TX_DOWN, between an accepted
+flags == 0 batch and the flush call in the same NAPI poll:
 
-The error path in enetc_reconfigure() reuses the old BD ring instead:
+bq_enqueue()
+   bq_xmit_all(bq, 0)
+      enetc_xdp_xmit()          <- frames queued, no tail write
 
-enetc_reconfigure()
-  enetc_stop()
-  enetc_free_rxtx_rings()
-  enetc_reconfigure_xdp_cb()
-    netif_set_real_num_tx_queues()    <- returns an error
-  out_restart:
-  enetc_setup_bdrs()
-  enetc_start()
+                                <- carrier lost or ENETC_TX_DOWN set
 
-There the old descriptors still hold the DMA addresses of freed buffers. With
-this patch those include XDP_TX pages, which were previously leaked and so
-could not be reused.
+__dev_flush()
+   bq_xmit_all(bq, XDP_XMIT_FLUSH)
+      enetc_xdp_xmit()          <- returns -ENETDOWN, no tail write
 
-Can the NIC then read and transmit reallocated memory, trigger an SMMU fault,
-or leave the TX ring stuck?
+__dev_flush() unlinks the queue regardless of the result, so the flush isn't
+repeated. The accepted xdp_frames then stay DMA-mapped until a later doorbell
+on that ring.
 
-The changelog defers the stuck frames problem, and this code is unchanged at
-the end of the series. Is there a plan to handle the pending range on v1?
+Recovery doesn't seem to publish them either. enetc_pl_mac_link_up() doesn't
+write the ring tails. The coalescing update in enetc_ethtool.c calls
+enetc_stop() and then enetc_start() without freeing or re-initialising the
+rings, and enetc_enable_txbdr() only sets the enable bit.
 
-> +	} else if (xdp_frame) {
->  		xdp_return_frame(tx_swbd->xdp_frame);
+Could the carrier-down case honour the flush before returning? For
+ENETC_TX_DOWN, would the pending descriptors need to be published or
+reclaimed in the stop/start path instead?
+
+> -	atomic_long_add(xdp_tx_frm_cnt, &tx_ring->stats.xdp_tx);
 
 [ ... ]
 
