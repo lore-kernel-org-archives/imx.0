@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798779655;
-	b=Oflz1mhEewU/jXy9lZG9ptEa4wXeIJE7g0Q9N8m25a9e8l9rrew6TGl7WRY6izbhd5sa
-	 cE3gnC5vnwrVMq0DUHPh9zY4kQdvpqHtDGBKAv961itYtD1i35Syh8LBWPP1GZPp2JKRX
-	 +HUKBCaw3zYSaiUJ68xLlpNMFGJJKzONS3QRRQm3wFwKZvHE/l4BQO1emmYghjCXgGIoe
-	 vIolnGb32TZgljNJMrdW/8Zx1eYUxQMHnje+kKKoJMGsWdODUCp6/zBMml1BfVrhxev0n
-	 qnigkWRSg9n1aJRyOQFu324PXD7jbE2N1wajSnB/0o8OzgxxMAzey8b+lBixWpWJepA==
+	t=1798779656;
+	b=ux9+OP20edMpLg8aP9DGMlA0PxtBPxk06l9liqYd6aGmLMraKugvrN6PLM66AYkP/QBi
+	 kkDWRVw6IX1jAYy+MqgJEFPRA4ihSB9nVerKQ/WrOXcskEz1bBdCniy6IRlF0Lo/mbnfL
+	 R6mAQNvi1XMfqv5hEzu2T7VusvvkXFBxFn4fentpksZkcu56QbycBAvI2YXrtR4/FMhOu
+	 AHuRw8peeKIl1LTbQ8E0rv+e4zQqP2RbgP0voMdrteIe6Wqi0HfNHQIRptMaQ5DvnQuEt
+	 pRKlJq/7oMD7LTbIa1Iji8Xez/yDkcYz4luzq/kGF4z2+2yneEYr+rBHCHg+GZPZujQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798779655;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798779656;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=N407Wl+sigxePdBe79x6thuBYCnrvyHKkddQyexG80M=;
-	b=5k0pXLFgBLDNl2cyak5Vz071+VGXbBTEvzd/HbWbkGkCGO1UaaKwzDgENuUClMhQwHMW
-	 BAij9SU6ehHgoUI5d44ob2l+GEMTjxuDzwMjYHj4g6CWdKQyv8FqZ3mt2pmZ/oSM3FB16
-	 b2Cj9S9I0eb1u1JZMvBVlsb4BRKVqAPvPpx32mL+9gBtVY5TXFM8cJKv6TxbYcHy3oLxY
-	 pdT//17pMn2Pxu93D9FpgNi087Cqj5k+VqsgPAjGTIBwRVVz6o0uuFK4gh7LV2KCwhFjv
-	 8YuYUL3r6qng9/PLXl+n5I7adp758fHCPFByycmey6N0Qhy5Iaj1jPYdbQZ3r1KpJSw==
+	bh=07ViOs/jYwrMrfITsi3cNiayNZcT88qVnuOvtLZ0am4=;
+	b=LJg6bxSwAN0uQO5SqVFCPKHnxWOeokDWInV17vvBBpGoOqOCwzQOtm3prMiWoN/FB28o
+	 qPgjfKeUgu4Fwykwvj2yKRQrCv7itBtbgMxoWWKFxOEj5wSDQBlxZZefKtCqWgw05fJTC
+	 me6fNwrOg536VJ+BgZ8Qj6dYoE9tlczhVZ1NLxae0rboxDcfax81d6qOhTdKNDpK8RLuq
+	 SejcBxOHQy95RizfU8VwCgI3shEUD2H4+gExr06cF4pyw6tpkY0vhlg4QHWniL3VbfyYs
+	 MOyWDj8AX4qu7cHNhiLOAi1veKtqZZgCzRRHT4QIZ0p2Et0PPCRfDIo8a5eml+nu5bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4df2MSw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PcFazUV/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D376606A684;
-	Fri,  1 Jan 2027 05:00:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 952AC606A68B;
+	Fri,  1 Jan 2027 05:00:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4df2MSw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C19451F000C4;
-	Fri,  1 Jan 2027 05:00:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PcFazUV/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B86A1F000C4;
+	Fri,  1 Jan 2027 05:00:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798779654;
-	bh=N407Wl+sigxePdBe79x6thuBYCnrvyHKkddQyexG80M=;
+	s=k20260515; t=1798779656;
+	bh=07ViOs/jYwrMrfITsi3cNiayNZcT88qVnuOvtLZ0am4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=c4df2MSwfoKxFh16qpoWctQamHEBRcrV2NZDsRDSal8LRafu+WSJHGBEtLTIchPUo
-	 psw8oQrLBiEH00DCLPYU2+37MVXxCc4raPCn4aC5aG7ixHVtqP9K4ZMq/TjgIfYAHI
-	 ZfX5ckXiXz3rdJcl+URZBPRBj1xZPrdyoozne6Yv8mfHH/Hr4EbKTb3Fm8CAs5CIEU
-	 mEVMpffzOc0BetLwqfeIRZv7YM8DdEu2uvAaEFCoyu86oRKJNDhjOexgHjQjPmefZz
-	 C7oOPA7xadK9cZyAN5qE4FhsNMvXLTLgJ5YQWnX/tdqjKsFbSUKGk0YFx3hkA3hnMz
-	 1kaZqHKTUZ4AQ==
-Subject: Re: [PATCH net 02/11] net: enetc: consistently track dropped frames
- in enetc_xdp_xmit()
+	b=PcFazUV/VkpOMPNu3FVC1HWqbQOmUiB7+WVnXprMW7lFgunhCWY0TavXMoBGHEqGS
+	 2VyrTt69Y9uCZB46fDHChIyibTIYG4GfIRxJDt5Qo6S8KCy4ig7V47N/IkaBID7OF6
+	 xI3tAj3Tb1Pe3YRgNi581PAAx4MkQGyJDpXeV+odapzY5U2EUCbijPNvYyOcI81BoI
+	 5IYpsEnBeriIieVWu/8KAip8pD/41AwHuB+Pgcx01bY40+tgI9b5yS7Le90GF4YDJR
+	 9o0HRlBimr7lbDZZEgeFkmIkDEn387Veo2BduOuQOZGNs5wx+4nssfqGo4mktc31oK
+	 +3ZrXAyQVVD7g==
+Subject: Re: [PATCH net 03/11] net: enetc: advertise ndo_xdp_xmit() only with
+ an XDP program attached
 From: netdev-bot+sashiko@kernel.org
 To: wei.fang@oss.nxp.com
 Cc: claudiu.manoil@nxp.com, vladimir.oltean@nxp.com, xiaoning.wang@nxp.com,
@@ -49,11 +49,11 @@ Cc: claudiu.manoil@nxp.com, vladimir.oltean@nxp.com, xiaoning.wang@nxp.com,
  kuba@kernel.org, pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net,
  hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me, wei.fang@nxp.com,
  imx@lists.linux.dev, netdev@vger.kernel.org, bpf@vger.kernel.org
-Date: Fri, 01 Jan 2027 05:00:53 +0000
-Message-ID: <179877965335.2435140.1948060659447207343@kernel.org>
-In-Reply-To: <20261229020022.2017011-3-wei.fang@oss.nxp.com>
-References: <20261229020022.2017011-3-wei.fang@oss.nxp.com>
-X-sashiko-severity: Medium
+Date: Fri, 01 Jan 2027 05:00:54 +0000
+Message-ID: <179877965490.2435140.682709222118411781@kernel.org>
+In-Reply-To: <20261229020022.2017011-4-wei.fang@oss.nxp.com>
+References: <20261229020022.2017011-4-wei.fang@oss.nxp.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: imx@lists.linux.dev
@@ -69,7 +69,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (1) · Medium: 2 (1) · Low: 2
+Critical: 0 · High: 2 (1) · Medium: 0 (2) · Low: 2 (1)
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,212 +77,304 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The ENETC_TX_DOWN / no-carrier exit in enetc_xdp_xmit()
-  ignores XDP_XMIT_FLUSH and jumps past enetc_update_tx_ring_tail().
-- [Medium] net: enetc: per-frame atomic_long_inc() on xdp_tx_drops in
-  NAPI loop
-- [Low] enetc_get_ethtool_stats() now stores the signed long returned by
-  atomic_long_read() directly into the u64 data[] array for xdp_tx and…
-- [Low] net: enetc: unconditional zero-add atomic_long_add() in
-  enetc_xdp_xmit()
+- [High] The patch assumes that an attached XDP program means the XDP TX
+  rings are reserved, but hardware-offloaded MQPRIO can hand those rings…
+- [High] The one-step timestamp worker enetc_tx_onestep_tstamp() can
+  still transmit stack packets on an XDP TX ring after a program is…
+- [Low] The commit message justifies the new synchronize_net() in
+  enetc_setup_xdp_prog() with a precedent that does not exist.
+- [Low] The commit message tells users who redirect to an ENETC port to
+  attach an XDP program, even a trivial XDP_PASS one, to restore…
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  enetc_xdp_xmit() and the XDP_TX path in enetc_clean_rx_ring_xdp() can…
-- [Medium] This problem wasn't introduced by this patch, but in
-  enetc_xdp_xmit() the condition `k != xdp_tx_frm_cnt`, meant to ring…
+- [High] This problem wasn't introduced by this patch, but the XDP TX
+  rings are still shared without a lock between XDP_TX and…
+- [Medium] This problem wasn't introduced by this patch, but a failed XDP
+  link detach leaks a program reference in ENETC.
+- [Medium] This problem wasn't introduced by this patch, but on ENETC
+  revision 1 a TX ring that fails to drain can be restarted with stale…
+- [Low] This problem wasn't introduced by this patch, but the
+  xdp_features selftest misreports drivers that advertise NDO_XMIT only…
 
 --
 
-net: enetc: consistently track dropped frames in enetc_xdp_xmit()
+net: enetc: advertise ndo_xdp_xmit() only with an XDP program attached
 
-This commit makes enetc_xdp_xmit() add all frames it does not enqueue to the
-xdp_tx_drops ethtool counter, including frames rejected while the interface
-is down. It also converts xdp_tx and xdp_tx_drops to atomic_long_t, because
-XDP_TX and enetc_xdp_xmit() can update the same TX ring's counters
-concurrently.
+This commit advertises NETDEV_XDP_ACT_NDO_XMIT and NETDEV_XDP_ACT_NDO_XMIT_SG
+on ENETC only while an XDP program is attached, so that enetc_xdp_xmit() does
+not use TX rings that belong to the network stack. On program removal the
+redirect target flags are cleared, followed by an RCU grace period, before the
+XDP TX rings are handed back to the stack.
+
+> On program removal, the redirect target flags are cleared before
+> enetc_reconfigure() hands the XDP TX rings back to the stack, followed
+> by an RCU grace period. If the interface is running, enetc_stop()
+> provides it.
+
+[ ... ]
+
+> removed and the interface reopened, which would let it transmit on a TX
+> ring now owned by the stack. So wait for a grace period after clearing
+> the redirect target flags in that case too, like virtio_net does.
+
+[Severity: Low]
+This isn't a bug in the code, but is the virtio_net reference accurate?
+
+virtnet_xdp_set() in drivers/net/virtio_net.c appears to use the opposite
+order. It clears rq->xdp_prog, waits for a grace period, and only later clears
+the redirect target flags, with no grace period after that:
+
+	if (!prog) {
+		for (i = 0; i < vi->max_queue_pairs; i++) {
+			rcu_assign_pointer(vi->rq[i].xdp_prog, prog);
+			...
+		}
+		synchronize_net();
+	}
+	...
+	} else {
+		xdp_features_clear_redirect_target(dev);
+		vi->xdp_enabled = false;
+	}
+
+Could the "like virtio_net does" part be dropped or corrected?
+
+[ ... ]
+
+> This changes behaviour for users who redirect to an ENETC port without
+> an XDP program attached to it: they now need to attach one (even a
+> trivial XDP_PASS program) in order to reserve the XDP TX rings. This is
+> the same requirement as for other drivers with dedicated XDP TX rings.
+
+[Severity: Low]
+Should this paragraph also mention that attaching a program is not always
+possible?
+
+enetc_setup_xdp_prog() in enetc.c returns -EBUSY when an offloaded mqprio or
+taprio configuration leaves fewer than num_possible_cpus() TX rings free:
+
+	if (priv->min_num_stack_tx_queues + num_xdp_tx_queues >
+	    priv->num_tx_rings) {
+
+For example, with 8 TX rings and 2 CPUs, an 8-queue mqprio or taprio makes
+even an XDP_PASS attach fail.
+
+On such a port, redirecting to ENETC is no longer available at all until the
+qdisc configuration is reduced. Could the changelog state that limit?
 
 > diff --git a/drivers/net/ethernet/freescale/enetc/enetc.c b/drivers/net/ethernet/freescale/enetc/enetc.c
-> index d3f97c5d6887c..c6b654ca2ff4c 100644
+> index c6b654ca2ff4c..b9e083ac4b840 100644
 > --- a/drivers/net/ethernet/freescale/enetc/enetc.c
 > +++ b/drivers/net/ethernet/freescale/enetc/enetc.c
-> @@ -1873,15 +1873,18 @@ int enetc_xdp_xmit(struct net_device *ndev, int num_frames,
->  	struct enetc_bdr *tx_ring;
->  	int xdp_tx_bd_cnt, i, k;
->  	int xdp_tx_frm_cnt = 0;
-> +	int err = 0;
+
+[ ... ]
+
+> @@ -3428,12 +3429,33 @@ static int enetc_setup_xdp_prog(struct net_device *ndev, struct bpf_prog *prog,
+
+[ ... ]
+
+>  	/* The buffer layout is changing, so we need to drain the old
+>  	 * RX buffers and seed new ones.
+>  	 */
+> -	return enetc_reconfigure(priv, extended, enetc_reconfigure_xdp_cb, prog);
+> +	err = enetc_reconfigure(priv, extended, enetc_reconfigure_xdp_cb, prog);
+
+[Severity: Medium]
+This is a pre-existing issue, not introduced by this patch, but can a failed
+XDP link detach leak the driver's bpf_prog reference here?
+
+On a running interface, enetc_reconfigure() in enetc.c can fail to allocate
+the replacement rings and return before the callback runs:
+
+	tx_res = enetc_alloc_tx_resources(priv);
+	if (IS_ERR(tx_res)) {
+		err = PTR_ERR(tx_res);
+		goto out;
+	}
+
+In that case enetc_reconfigure_xdp_cb() never reaches bpf_prog_put(old_prog),
+and priv->xdp_prog stays set.
+
+dev_xdp_detach_link() in net/core/dev.c only warns about the error and still
+clears the core's attachment state:
+
+	WARN_ON(dev_xdp_install(dev, mode, bpf_op, NULL, 0, NULL));
+	dev_xdp_set_link(dev, mode, NULL);
+
+The program then keeps running after its link is released.
+
+At device removal, dev_xdp_uninstall() skips the mode because dev_xdp_prog()
+returns NULL. Is the reference then lost, unless another program change
+succeeds first?
+
+[Severity: Medium]
+This is a pre-existing issue, not introduced by this patch, but what happens
+on ENETC revision 1 if a TX ring is still busy when enetc_reconfigure() stops
+the interface?
+
+enetc_wait_txbdr() in enetc.c only logs a timeout:
+
+	if (delay >= timeout)
+		netdev_warn(tx_ring->ndev, "timeout for tx ring #%d clear\n",
+			    idx);
+
+enetc_reconfigure() then frees the pending frames and installs a new
+descriptor ring without checking whether the drain succeeded.
+
+enetc_setup_txbdr() programs the new base address, but on revision 1 it keeps
+unequal hardware indices:
+
+	tx_ring->next_to_use = enetc_txbdr_rd(hw, idx, ENETC_TBPIR);
+	tx_ring->next_to_clean = enetc_txbdr_rd(hw, idx, ENETC_TBCIR);
+
+	if (tx_ring->next_to_use != tx_ring->next_to_clean &&
+	    !is_enetc_rev1(si)) {
+
+The code doesn't show how the hardware behaves in this state. If it resumes
+from those indices when the ring is re-enabled, could it process entries in
+the new ring that software never filled in?
+
 > +
-> +	tx_ring = priv->xdp_tx_ring[smp_processor_id()];
+> +	/* Advertise ndo_xdp_xmit() support only while XDP TX rings are
+> +	 * reserved, i.e. while an XDP program is attached.
+> +	 */
+> +	if (priv->xdp_prog)
+> +		xdp_features_set_redirect_target(ndev, true);
 
 [Severity: High]
-This isn't a bug introduced by this patch, but can enetc_xdp_xmit() and the
-XDP_TX path in enetc_clean_rx_ring_xdp() corrupt the state of a shared TX
-ring when they run on different CPUs?
+Is priv->xdp_prog enough to know that the XDP TX rings stay reserved?
 
-enetc_xdp_xmit() picks the ring by CPU, while XDP_TX picks it by RX ring
-index:
+With CONFIG_FSL_ENETC_QOS disabled, it looks like an offloaded mqprio can hand
+them back to the stack while the redirect target flags remain set.
 
-drivers/net/ethernet/freescale/enetc/enetc.c:enetc_clean_rx_ring_xdp() {
-    ...
-		case XDP_TX:
-			tx_ring = priv->xdp_tx_ring[rx_ring->index];
-    ...
-}
+In that configuration enetc.h stubs out the capability query:
 
-If the NAPI for RX ring N runs on a CPU other than N, while another device's
-NAPI on CPU N redirects frames to this port, both paths can be inside
-enetc_xdp_tx() for ring N at the same time:
+	#define enetc_qos_query_caps(ndev, type_data) -EOPNOTSUPP
 
-CPU A (XDP_TX, RX ring N)          CPU N (enetc_xdp_xmit)
-enetc_xdp_tx()                     enetc_xdp_tx()
-  i = tx_ring->next_to_use;          i = tx_ring->next_to_use;
-  fill tx_swbd[i], BD i              fill tx_swbd[i], BD i
-  tx_ring->next_to_use = i;          tx_ring->next_to_use = i;
+qdisc_offload_query_caps() in net/sched/sch_api.c ignores the return value, so
+caps->validate_queue_counts stays false. mqprio_parse_opt() in
+net/sched/sch_mqprio.c then skips the check against real_num_tx_queues for
+hardware offload, because it passes:
 
-One frame's tx_swbd[] entry would then be overwritten, leaking its page or
-xdp_frame and its DMA mapping. If the lost entry was an XDP_TX one,
-xdp_tx_in_flight would never be decremented for it.
+	!qopt->hw || caps->validate_queue_counts,
 
-enetc_lock_mdio() doesn't exclude this. It is a read_lock(), and is only
-taken when the enetc_has_err050089 static key is enabled.
+enetc_setup_tc_mqprio() in enetc.c applies the requested total without looking
+at priv->xdp_prog or enetc_num_stack_tx_queues():
 
-The commit message says "Leave TX ring serialization to a separate patch",
-but no patch in this series seems to add it. Is that planned as a follow-up?
+	err = netif_set_real_num_tx_queues(ndev, num_stack_tx_queues);
 
->  
->  	if (unlikely(test_bit(ENETC_TX_DOWN, &priv->flags) ||
-> -		     !netif_carrier_ok(ndev)))
-> -		return -ENETDOWN;
-> +		     !netif_carrier_ok(ndev))) {
-> +		err = -ENETDOWN;
-> +		goto out;
-> +	}
+For example, with 8 TX rings and 2 CPUs, attaching a program reduces
+real_num_tx_queues to 6. An 8-queue offloaded mqprio then raises it back to 8.
 
-[Severity: Low]
-This is minor, but does enetc_xdp_xmit() need to do this
-atomic_long_add() when xdp_tx_frm_cnt is 0?
+Can enetc_start_xmit() and enetc_xdp_xmit() then use rings 6 and 7
+concurrently, corrupting next_to_use and tx_swbd[] as described in the commit
+message?
 
-That is always the case when the -ENETDOWN path jumps to out, and also
-when the first frame has too many frags, fails DMA mapping or finds the
-TX ring full. Each such call then does an atomic add of 0 to
-stats.xdp_tx, followed by the add to stats.xdp_tx_drops that is actually
-needed. The compiler can't drop the zero add, and before this patch the
--ENETDOWN path returned without touching any counter.
+[Severity: High]
+Can the one-step timestamp worker still transmit stack packets on an XDP TX
+ring after this point? The worker code predates this patch, but it seems to
+leave open the race the commit message describes as closed.
 
-The xdp_tx update in enetc_clean_rx_ring_xdp() is already guarded by
-if (xdp_tx_frm_cnt). Could the same check be used here? The add still
-looks unconditional at the end of the series, where the count becomes k.
+When a one-step Sync packet is already in flight, enetc_start_xmit() in
+enetc.c parks the next one with its original queue_mapping:
 
-[Severity: Medium]
-Can frames queued by an earlier call be reported as transmitted but never
-sent when this exit in enetc_xdp_xmit() is taken with XDP_XMIT_FLUSH set?
+	skb_queue_tail(&priv->tx_skbs, skb);
+	return NETDEV_TX_OK;
 
-The goto skips enetc_update_tx_ring_tail(), and only the current call's
-num_frames are added to xdp_tx_drops. Consider more than DEV_MAP_BULK_SIZE
-frames redirected in one NAPI poll:
+enetc_clean_tx_ring() schedules the worker when the previous Sync completes,
+and enetc_tx_onestep_tstamp() then transmits directly:
 
-bq_enqueue()
-  bq_xmit_all(bq, 0)
-    enetc_xdp_xmit()        flags == 0, next_to_use advances, frames are
-                            added to xdp_tx, no doorbell
+	skb = skb_dequeue(&priv->tx_skbs);
+	if (skb)
+		enetc_start_xmit(skb, priv->ndev);
 
-                            enetc_stop() sets ENETC_TX_DOWN, or the
-                            carrier is lost
+Neither enetc_stop() nor enetc_reconfigure() cancels this work or purges
+priv->tx_skbs. If a program is attached while the work is pending, this
+sequence looks possible:
 
-xdp_do_flush()
-  bq_xmit_all(bq, XDP_XMIT_FLUSH)
-    enetc_xdp_xmit()        goto out, no doorbell
+enetc_setup_xdp_prog()
+  enetc_reconfigure()
+    enetc_stop()
+    enetc_reconfigure_xdp_cb()     reserves the XDP TX rings
+    enetc_start()
+  xdp_features_set_redirect_target()
 
-In the enetc_stop() case, enetc_free_tx_ring() later unmaps and frees the
-earlier frames without incrementing xdp_tx_drops, so they stay counted in
-xdp_tx.
+CPU1                               CPU2
+enetc_tx_onestep_tstamp()          enetc_xdp_xmit()
+  enetc_start_xmit()                 priv->xdp_tx_ring[smp_processor_id()]
+    priv->tx_ring[skb->queue_mapping]
 
-If only the carrier was lost, the descriptors and their DMA mappings stay in
-the ring until a later doorbell, and the frames are then sent late.
+The worker holds netif_tx_lock_bh(), but enetc_xdp_xmit() takes no TX queue
+lock. Could both then produce on the same ring?
 
-Should this path still ring the doorbell on XDP_XMIT_FLUSH while the TX rings
-are enabled, or otherwise account for the earlier frames?
+The worker doesn't check ENETC_TX_DOWN either. Can it also write to rings that
+enetc_reconfigure() or enetc_close() is draining or has already released?
 
-[ ... ]
+Would it make sense to cancel the work and purge priv->tx_skbs in the stop
+path?
 
-> @@ -1912,11 +1914,15 @@ int enetc_xdp_xmit(struct net_device *ndev, int num_frames,
->  	if (unlikely((flags & XDP_XMIT_FLUSH) || k != xdp_tx_frm_cnt))
->  		enetc_update_tx_ring_tail(tx_ring);
+[Severity: High]
+This is a pre-existing issue, not introduced by this patch, but are the XDP TX
+rings still shared without a lock between XDP_TX and ndo_xdp_xmit() while a
+program is attached?
 
-[Severity: Medium]
-Could the xdp_tx_drops updates in enetc_clean_rx_ring_xdp() be batched
-the same way this patch batches xdp_tx?
+In enetc.c, enetc_clean_rx_ring_xdp() selects the ring by RX ring index:
 
-The patch moves the xdp_tx update out of the NAPI loop into a single
-atomic_long_add() after it, but both XDP_TX drop paths, the
-ENETC_TX_DOWN check and the enetc_xdp_tx() failure, still do an
-atomic_long_inc(&tx_ring->stats.xdp_tx_drops) for every frame. These
-were plain increments before this patch.
+	tx_ring = priv->xdp_tx_ring[rx_ring->index];
 
-When the TX ring is full, enetc_xdp_tx() can fail for most frames in a
-poll, so this can add up to work_limit atomic operations per call. That
-extra cost comes when the ring is already overloaded, and
-enetc_xdp_xmit() on another CPU may be updating the same counters.
+while enetc_xdp_xmit() selects it by current CPU:
 
-tx_ring is always priv->xdp_tx_ring[rx_ring->index] here, so it doesn't
-change during the poll. Would it work to count the drops in a local
-variable next to xdp_tx_frm_cnt, and add them once after the loop if the
-count is non-zero? The check matters because tx_ring is only assigned in
-the XDP_TX case.
+	tx_ring = priv->xdp_tx_ring[smp_processor_id()];
 
-[Severity: Medium]
-This is a pre-existing issue, but can k != xdp_tx_frm_cnt ever be true here
-in enetc_xdp_xmit()?
+The RX ring to CPU association is only a hint set in enetc_setup_irqs():
 
-Both counters advance once per successful iteration, and every break comes
-before xdp_tx_frm_cnt++, so they are always equal when the loop ends.
+	irq_set_affinity_hint(irq, get_cpu_mask(i % num_online_cpus()));
 
-If a call without XDP_XMIT_FLUSH queues some frames and then breaks out, for
-example because the ring is full or a DMA mapping fails, next_to_use has
-advanced but the hardware producer index is not written. The queued frames
-are still returned as sent and added to stats.xdp_tx.
+Userspace can override that hint, and threaded NAPI doesn't follow it.
 
-The final flush may not cover this either, since bq_xmit_all() in
-kernel/bpf/devmap.c skips the driver when the devmap program drops every
-remaining frame:
+If CPU 1 polls RX ring 0 and the program returns XDP_TX while CPU 0 flushes
+redirected frames to the same port, can both call enetc_xdp_tx() on
+xdp_tx_ring[0] and corrupt next_to_use, tx_swbd[] and the descriptors?
 
-		if (!to_send)
-			goto out;
-
-This appears to be fixed later in the series by "net: enetc: ensure
-enetc_xdp_xmit() calls enetc_update_tx_ring_tail()".
+> +
+> +	return err;
+>  }
 
 [ ... ]
 
-> diff --git a/drivers/net/ethernet/freescale/enetc/enetc_ethtool.c b/drivers/net/ethernet/freescale/enetc/enetc_ethtool.c
-> index e9d385fd09294..0b26ade8ba80a 100644
-> --- a/drivers/net/ethernet/freescale/enetc/enetc_ethtool.c
-> +++ b/drivers/net/ethernet/freescale/enetc/enetc_ethtool.c
-> @@ -407,8 +407,8 @@ static void enetc_get_ethtool_stats(struct net_device *ndev,
+> diff --git a/drivers/net/ethernet/freescale/enetc/enetc_pf_common.c b/drivers/net/ethernet/freescale/enetc/enetc_pf_common.c
+> index b032b586f07b4..c58c420e9d34d 100644
+> --- a/drivers/net/ethernet/freescale/enetc/enetc_pf_common.c
+> +++ b/drivers/net/ethernet/freescale/enetc/enetc_pf_common.c
+> @@ -264,9 +264,11 @@ void enetc_pf_netdev_setup(struct enetc_si *si, struct net_device *ndev,
+>  	if (!is_enetc_rev1(si))
+>  		goto end;
 >  
->  	for (i = 0; i < priv->num_tx_rings; i++) {
->  		data[o++] = priv->tx_ring[i]->stats.packets;
-> -		data[o++] = priv->tx_ring[i]->stats.xdp_tx;
-> -		data[o++] = priv->tx_ring[i]->stats.xdp_tx_drops;
-> +		data[o++] = atomic_long_read(&priv->tx_ring[i]->stats.xdp_tx);
-> +		data[o++] = atomic_long_read(&priv->tx_ring[i]->stats.xdp_tx_drops);
+> +	/* NETDEV_XDP_ACT_NDO_XMIT is set only while an XDP program is
+> +	 * attached, see enetc_setup_xdp_prog().
+> +	 */
+>  	ndev->xdp_features = NETDEV_XDP_ACT_BASIC | NETDEV_XDP_ACT_REDIRECT |
+> -			     NETDEV_XDP_ACT_NDO_XMIT | NETDEV_XDP_ACT_RX_SG |
+> -			     NETDEV_XDP_ACT_NDO_XMIT_SG;
+> +			     NETDEV_XDP_ACT_RX_SG;
 
 [Severity: Low]
-Will these two values be sign-extended in enetc_get_ethtool_stats() on
-32-bit builds?
+This is a pre-existing issue in the selftest, not introduced by this patch,
+but will tools/testing/selftests/bpf/xdp_features.c now misreport ENETC, as it
+already does for other drivers that set this flag on attach?
 
-atomic_long_read() returns a signed long, and data[] is u64. Without
-CONFIG_64BIT, once either counter reaches 2^31, ethtool -S would report
-0xFFFFFFFF8xxxxxxx instead of the real count, until the 32-bit counter wraps.
+tester_run() reads the advertised features before it starts the test:
 
-The previous unsigned long fields were zero-extended, as packets and win_drop
-in the same loop still are. 64-bit kernels are not affected.
+	err = send_and_recv_msg(sockfd, CMD_GET_XDP_CAP, &advertised_feature,
+				sizeof(advertised_feature));
+	...
+	err = send_and_recv_msg(sockfd, CMD_START, NULL, 0);
 
-Would casting both reads to (unsigned long) restore the earlier behaviour?
+while dut_run() calls dut_attach_xdp_prog() only when it handles CMD_START.
 
->  		data[o++] = priv->tx_ring[i]->stats.win_drop;
->  	}
->
+With an ENETC port as the device under test and no program attached
+beforehand, can the XDP_NDO_XMIT test print DETECTED together with
+NOT ADVERTISED even though the driver behaves correctly?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229020022.2017011-1-wei.fang%40oss.nxp.com
