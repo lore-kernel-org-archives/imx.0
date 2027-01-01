@@ -1,56 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.6.4.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798791373;
-	b=OV+Bbf3MeuJyJIaHRDLqzagcakNT3/83bXkzRTvkDyKGiGT7A3ltbUHa29UBZiT9pnIz
-	 utjp/Y0Cz8Ek2raEBiBLFwLAfHAJWBlLOQ5NjeIZTPu3Kn1sIVJkWUfOAaSjvsJjDjcIt
-	 lgIO3E4bVj8vzGYXjIwbdwjvnBftH0PXmIrAjPiAWLi4Pq3dC1Wrrx+nevsZuPPxmjV0+
-	 7uyigXTz5+yPEAY8h06navFzRiM8FDmBh0C3W5B4dwLg0HhB/wo8ai0KxrLTXK61xhAWQ
-	 iIr72qjRoAHPhYeMyztH7XaoKZUd5DHyhziDjxxq3KueEn5bRN5i6W96qBMI6OPnJ5Q==
+	t=1798818544;
+	b=bZmP/mpAi4Cf4JjSqrDdJOrnWbCnvwyI4EQfnC6JK5I5p5qbXpAbrBA2GquKYEwcUDJN
+	 8fc63BN/WNLI6fb/o1j0T6psIQjVsUznBxF/2PmTOJlJcSp0OzfU89NnWlx1l5GIwvBGL
+	 OjxtnrcUta/kag0y7+sk0smI53n8OHcgcxvmAObirq0HMAKYoa08erNGBOmpYtcUq5Qcc
+	 2gbVjDscmcF0XoeyZvgpTMHiI81o02iTwjsJFt9KSiRUKEyxuMotOuTRWFqXhQ0bMBWIW
+	 U528zdHaGTpdIh14W10usA5jI93ABh0vhWrOhXb24iPy7IfOAdcZejp5oRTnxpkeGNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798791373;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ZXZak8Fn43I84VpAxQ+W34OHkOkc4ADd6fuctGunqBA=;
-	b=Io7yE3mSVlGCWk/J8ugWpa/HDgKmuKUrmwpEshXJU2MJc2WuQ/c6P3KuY70M1DAEm6bz
-	 QMP3C/RfVVFa0PXlHA5bKPx38MpZ9leLq2/+/XqoNeE+CzvUS9aqJhKimZQjqxWRaaImS
-	 IusC+/yPdjCAGfygL39dvXi7hvsJd1gzkOtPf3VuCd11SQez9A7s2IrselJimncFLmZGG
-	 HOmg5/SHL61SLUCbmQ5GNRqvrJfdLGYg0eSF6ers+YvB8DWXPK4KsoIFOQPHmrF/VoMZz
-	 Ghm8GqArgLq9ZzVNYGv5KkHOjQdaxclkC7M5hSxWie3csJaKiWdj3RKzrtFw/nVWKyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798818544;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=6kuYMIxyVG4cBAaH+rD08Eh7IVDKD2jXLSfifJwlMX0=;
+	b=SqMqFWnT625tQlO6ZHJo9YB8T3JMXVdiYjbxsH5RMNnpk6k5nlsF7SQgB5K4UGIn/9F0
+	 CdttCF0pAmGuAnoakxrP0itRrseyrO6ARLF23VYhfEqeGL2ea4xX9/RC2fbv7PcxOZzcz
+	 as4RrKDRCAMpzARP1f4h/cxyGj6bkTDc3BJEGY540Jw2gpqfOKC7WQUV27TbbWzMFZIgI
+	 y3DnguOOp+9eC5nSbGDg18FNLKkCAaaRNm9/UoFepxoCa0nW+OMCc/I35gi1bQg2rhOdB
+	 2PQAbEf9pNftblldlx4tppsJJjgi1QdLmsS9/tP+ilQndCYZO1nYQCKU9V8+Q90cSow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MvW+7Njp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A05B606A31F
-	for <imx@lists.linux.dev>; Fri,  1 Jan 2027 08:16:13 +0000 (UTC)
+	dmarc=pass header.from=mails.tsinghua.edu.cn;
+	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=i5S0lcGU;
+	arc=none smtp.remote-ip=101.6.4.71
+Received: from tsinghua.edu.cn (smtp47.tsinghua.edu.cn [101.6.4.71])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 37CD4606A683
+	for <imx@lists.linux.dev>; Fri,  1 Jan 2027 15:49:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37CD4606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MvW+7Njp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 197631F000CA;
-	Fri,  1 Jan 2027 08:16:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798791373;
-	bh=ZXZak8Fn43I84VpAxQ+W34OHkOkc4ADd6fuctGunqBA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MvW+7NjpJZgm6qHfnML0PqnWpIwx7KyhKzpGglXrRmIfn3mlsnBorVhZ1/doIVFQ7
-	 vV5XlZy8tQP7Eqsu2tJtQWctxsl+HYPjvG3WZi4zkY8tIxHIIV9bEXtRI7thayPGt2
-	 oNBRSPbhO+heqIS1fIwquwQ9zK+69jFXq/TofeDFMySVQaekQGKUQfYYIQWAeDnNgE
-	 OJ3DI3CQlEOAO2rlcTg8yxD5niSBiX05Niub/+Vx7gh5WNih829R8u4IgwZ9SXUHNd
-	 tdGbt45IIunT1H0j4NJ0XG6u+t8LuMBQAMdstiu5SC31S/BZBm68m82QGKixgg10/8
-	 1lVyzKOPFD1jw==
-Message-ID: <sashiko-outbox-294560@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] iio: adc: imx8qxp: handle runtime resume errors
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jiawen Liu" <liu1298662399@gmail.com>
-Cc: imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20270101074555.110-3-liu1298662399@gmail.com>
-References: <20270101074555.110-1-liu1298662399@gmail.com>
- <20270101074555.110-3-liu1298662399@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=i5S0lcGU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Date:Message-ID:MIME-Version:Content-Type:
+	Content-Transfer-Encoding; bh=6kuYMIxyVG4cBAaH+rD08Eh7IVDKD2jXLS
+	fifJwlMX0=; b=i5S0lcGUNO8TJb++f2jmLq0PpHcNa8p/vwl0IM39YiKb6oroTo
+	zTRuxWa8WVgQWiR1ggDP7Un3IASW1q/L3qzqzanTcAVFjm8MKP1hBAAo/GlfSc2Q
+	jRLrCvRMqLmeylDawXWSfgl615heLQaH6hpjlBsuNkFmAWdlNjMMwPk5M=
+Received: from localhost.localdomain (unknown [59.66.217.214])
+	by web1 (Coremail) with UTF8SMTPA id yAQGZQAHjbjiyjdrvW1kAA--.62709S2;
+	Fri, 01 Jan 2027 23:48:50 +0800 (CST)
+From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
+To: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>
+Cc: Zhang Rui <rui.zhang@intel.com>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Frank Li <Frank.Li@oss.nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Andrzej Pietrasiewicz <andrzejtp2010@gmail.com>,
+	Amit Kucheria <amitk@kernel.org>,
+	Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>,
+	linux-pm@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [BUG] thermal/drivers/imx: tz->lock deadlock when disabling alarm IRQ in imx_change_mode()
+Date: Fri,  1 Jan 2027 23:48:49 +0800
+Message-ID: <20270101154849.6278-1-wang-p23@mails.tsinghua.edu.cn>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -60,181 +70,76 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 08:16:12 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:yAQGZQAHjbjiyjdrvW1kAA--.62709S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7Kw4fCFW3Wr1fuF1rtF1DKFg_yoW8tw1Dp3
+	y3W3sayrWkXFsru3W8Cr48GFWqqr4jkay8Xr18Gw1fWw4Yk34fXFyFyF48tFy0kry3Ja12
+	yFy5tr9YyF1DAaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBEb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Ar0_tr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwV
+	C2z280aVCY1x0267AKxVW0oVCq3wAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x0
+	82IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUtVWrXw
+	Av7VC2z280aVAFwI0_Gr0_Cr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48J
+	M4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14v26r1q6r43MxkIecxEwVAFwVW5Ww
+	CF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j
+	6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64
+	vIr41lIxAIcVC0I7IYx2IY67AKxVW8JVW5JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr1j
+	6F4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIx
+	AIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x07b7sjbUUUUU
+	=
+X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAQETCWs204CAZQACsz
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] iio: adc: imx8qxp: probe error path races with runtime
-  autosuspend
-- [Medium] iio: adc: imx8qxp: race in imx8qxp_adc_remove() can skip
-  resource teardown
---
+Hi maintainers,
 
-commit 8c8b6b1e6b4ded71fe1ab1af8ecc13bb7b3f8ea5
-Author: Jiawen Liu <liu1298662399@gmail.com>
+A static concurrency/deadlock analysis tool flagged a potential deadlock
+in drivers/thermal/imx_thermal.c (inspected on mainline commit
+ec4bfec84a86), which we confirmed by manual inspection and reproduced in
+QEMU. Because coordinating alarm IRQ synchronization touches hardirq,
+threaded IRQ, mode changes, runtime PM, system suspend, and driver
+removal without physical i.MX hardware available for testing, we are
+reporting the issue first for your guidance.
 
-iio: adc: imx8qxp: handle runtime resume errors
+Root Cause & Locking Cycle
+--------------------------
+Since commit 7f4957be0d5b ("thermal: Use mode helpers in drivers"),
+thermal_zone_device_set_mode() holds tz->lock across the driver's
+.change_mode callback (reachable via sysfs mode_store() and
+imx_thermal_suspend() -> thermal_zone_device_disable()).
 
-This commit checks pm_runtime_resume_and_get() errors in the i.MX8QXP ADC
-driver before register access and teardown, and moves runtime PM setup
-ahead of iio_device_register().
+When switching to THERMAL_DEVICE_DISABLED, imx_change_mode() calls
+disable_irq(data->irq), which waits in synchronize_irq(data->irq) for
+any active threaded handler to complete. Concurrently,
+imx_thermal_alarm_irq_thread() calls thermal_zone_device_update(),
+which acquires tz->lock:
 
-> diff --git a/drivers/iio/adc/imx8qxp-adc.c b/drivers/iio/adc/imx8qxp-adc.c
-> index d7cc9774359e3..ef4920abff460 100644
-> --- a/drivers/iio/adc/imx8qxp-adc.c
-> +++ b/drivers/iio/adc/imx8qxp-adc.c
+  thermal_zone_device_set_mode() [holds tz->lock]
+    -> imx_change_mode(THERMAL_DEVICE_DISABLED)
+      -> disable_irq(data->irq)
+        -> synchronize_irq(data->irq) [waits for IRQ thread]
 
-[ ... ]
+  imx_thermal_alarm_irq_thread() [threaded IRQ]
+    -> thermal_zone_device_update(data->tz, ...)
+      -> guard(thermal_zone)(tz) [blocks on tz->lock]
 
-> @@ -375,26 +381,34 @@ static int imx8qxp_adc_probe(struct platform_device=
- *pdev)
-> =20
->  	imx8qxp_adc_reset(adc);
-> =20
-> +	ret =3D pm_runtime_set_active(dev);
-> +	if (ret)
-> +		goto error_adc_disable;
-> +	pm_runtime_set_autosuspend_delay(dev, 50);
-> +	pm_runtime_use_autosuspend(dev);
-> +	pm_runtime_enable(dev);
-> +	pm_enabled =3D true;
-> +
->  	ret =3D iio_device_register(indio_dev);
->  	if (ret) {
-> -		imx8qxp_adc_disable(adc);
->  		dev_err(dev, "Couldn't register the device.\n");
-> -		goto error_ipg_clk_disable;
-> +		goto error_pm_disable;
->  	}
-> =20
-> -	pm_runtime_set_active(dev);
-> -	pm_runtime_set_autosuspend_delay(dev, 50);
-> -	pm_runtime_use_autosuspend(dev);
-> -	pm_runtime_enable(dev);
-> -
->  	return 0;
-> =20
-> +error_pm_disable:
-> +	pm_runtime_disable(dev);
-> +error_adc_disable:
-> +	imx8qxp_adc_disable(adc);
->  error_ipg_clk_disable:
->  	clk_disable_unprepare(adc->ipg_clk);
->  error_adc_clk_disable:
->  	clk_disable_unprepare(adc->clk);
->  error_regulator_disable:
->  	regulator_disable(adc->vref);
-> +	if (pm_enabled)
-> +		pm_runtime_set_suspended(dev);
-> =20
->  	return ret;
->  }
+Controlled QEMU Observation
+---------------------------
+In a 5-vCPU x86_64 SMP QEMU VM (CONFIG_PROVE_LOCKING=y) on ec4bfec84a86,
+an out-of-tree module raced thermal_zone_device_disable() against
+imx_thermal_alarm_irq_thread(). Both tasks blocked in mutual wait across
+our 4.5s watchdog window and produced blocked-task stack traces. No
+physical NXP i.MX hardware was tested.
 
-[Severity: Medium]
-Can error_pm_disable perform unpowered MMIO access and double-disable the
-clocks and adc->vref if runtime autosuspend runs before
-iio_device_register() fails?
+Design Question
+---------------
+Would the maintainers prefer switching imx_change_mode() to
+disable_irq_nosync() with a lock serializing data->irq_enabled against
+the primary hardirq handler imx_thermal_alarm_irq() (plus explicit
+synchronize_irq() / disable_irq() outside tz->lock in suspend and
+remove), or a different IRQ/PM lifecycle split?
 
-The driver core does not hold a runtime PM usage count on dev during
-probe, so usage_count is zero when pm_runtime_enable(dev) runs.
-__iio_device_register() publishes debugfs direct_reg_access before later
-fallible steps such as sysfs and cdev registration:
+Best regards,
+Pei Wang
 
-CPU0                              CPU1
-imx8qxp_adc_probe()
-  pm_runtime_enable(dev)
-  iio_device_register()
-    iio_device_register_debugfs()
-                                  imx8qxp_adc_reg_access()
-                                    pm_runtime_resume_and_get(dev)
-                                    pm_runtime_put_sync_autosuspend(dev)
-                                  ... 50 ms autosuspend timer fires ...
-                                  imx8qxp_adc_runtime_suspend()
-                                    imx8qxp_adc_disable(adc)
-                                    clk_disable_unprepare(...)
-                                    regulator_disable(adc->vref)
-    ... later step fails ...
-error_pm_disable:
-  pm_runtime_disable(dev)
-  imx8qxp_adc_disable(adc)        <-- unclocked/unpowered MMIO access
-  clk_disable_unprepare(...)      <-- double disable
-  regulator_disable(adc->vref)    <-- double disable
-
-pm_runtime_disable(dev) does not resume a suspended device, so falling
-through into imx8qxp_adc_disable() accesses MMIO with the clocks gated and
-the SCU power domain off (triggering a bus access error on i.MX8QXP) and
-then disables both clocks and adc->vref a second time.
-
-Holding pm_runtime_get_noresume(dev) across iio_device_register() (or
-gating the teardown on !pm_runtime_status_suspended(dev) after
-pm_runtime_disable()) would avoid this.
-
-> @@ -404,19 +418,25 @@ static void imx8qxp_adc_remove(struct platform_devi=
-ce *pdev)
->  	struct iio_dev *indio_dev =3D platform_get_drvdata(pdev);
->  	struct imx8qxp_adc *adc =3D iio_priv(indio_dev);
->  	struct device *dev =3D adc->dev;
-> +	int ret;
-> =20
-> -	pm_runtime_get_sync(dev);
-> +	ret =3D pm_runtime_resume_and_get(dev);
-> +	if (ret < 0)
-> +		dev_warn(dev, "Failed to resume ADC for removal: %d\n", ret);
-> =20
->  	iio_device_unregister(indio_dev);
-> =20
-> -	imx8qxp_adc_disable(adc);
-> +	if (ret >=3D 0) {
-> +		imx8qxp_adc_disable(adc);
-> =20
-> -	clk_disable_unprepare(adc->clk);
-> -	clk_disable_unprepare(adc->ipg_clk);
-> -	regulator_disable(adc->vref);
-> +		clk_disable_unprepare(adc->clk);
-> +		clk_disable_unprepare(adc->ipg_clk);
-> +		regulator_disable(adc->vref);
-> +	}
-> =20
->  	pm_runtime_disable(dev);
-> -	pm_runtime_put_noidle(dev);
-> +	if (ret >=3D 0)
-> +		pm_runtime_put_noidle(dev);
->  }
-
-[Severity: Medium]
-Can imx8qxp_adc_remove() leak the clock and adc->vref enable counts if a
-concurrent reader resumes the device after the initial
-pm_runtime_resume_and_get() fails?
-
-When rpm_resume() fails, it restores RPM_SUSPENDED without setting
-runtime_error, so runtime PM remains enabled while iio_device_unregister()
-drains concurrent sysfs and debugfs readers:
-
-CPU0                              CPU1
-imx8qxp_adc_remove()
-  pm_runtime_resume_and_get(dev)
-    ... transient error -> ret < 0
-  iio_device_unregister(indio_dev)
-                                  imx8qxp_adc_read_raw()
-                                    pm_runtime_resume_and_get(dev) -> 0
-                                    pm_runtime_put_sync_autosuspend(dev)
-  if (ret >=3D 0)                   <-- false; skips teardown
-  pm_runtime_disable(dev)         <-- cancels pending autosuspend timer
-
-If the transient error clears, the concurrent reader leaves dev active
-with a pending 50 ms autosuspend timer.  Because teardown is gated on the
-stale ret from before iio_device_unregister(), imx8qxp_adc_remove() skips
-disabling the ADC, clocks, and adc->vref.
-
-pm_runtime_disable() then cancels the autosuspend timer in
-__pm_runtime_barrier(), so imx8qxp_adc_runtime_suspend() never runs.
-Devres teardown hits WARN_ON(regulator->enable_count) in _regulator_put()
-and leaves the clocks enabled.
-
-Unregistering the IIO device first, calling pm_runtime_disable(dev), and
-running the teardown when !pm_runtime_status_suspended(dev) would close
-this window.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101074555.110-=
-1-liu1298662399@gmail.com?part=3D2
