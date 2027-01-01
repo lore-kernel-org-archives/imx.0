@@ -1,101 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798790153;
-	b=OKQenOO+t6XmPHEhP5F2cmK/Ewya37cGfmbjRf2z+AJoOUVfCbnMRirR75e0RZ9xJG8P
-	 DH6XxjYkOWaoqBJBcEc8UaZnFwbQtEh4PV8FFVPQuxaiXblepZTVPkR1hQjh3ryq1kdLy
-	 Ym/Dm2N3J8FpQd4Adde3lnv19eengQCcrP62l/nkbOfd6AKAo7K45hWecSCfiptSFgWyz
-	 3zFsxPlbKB8mqX6NR9/3dMSUV3YmmItzwVrKhxtvdJM92+VYIsnKxCQESGQ1RH0UP4lPr
-	 AJpODH2Nmhk83tc+4mLmcGVtJaUm3RS68rI7fxF+VkSIiKkJi5IwPk8jV/ByPbjy2zQ==
+	t=1798791319;
+	b=uAthkdbDKGMtr2+rg2Fh/bmqwkOP2slhX3GVf7GNNEZ4SpeE5vGxdrgEtdG2EtgQh19W
+	 hlOTofG4J3sXqzqno7raoK/XPJSeziZlLbUITogn7oIgJUpS/akmAlPxcLPH3ZudZyrBa
+	 XNEpMRAcQ5y3QwrH/WQc7jOT73hNnn90Xv/MboX9osFnMLBpPx2Zf9Sda1hvFae1BdObb
+	 TlwzID1z8Nyro0VBqwHHcS58MLRQV3Xi99CFwYglWy1udALj8Dd/s7Sght722M1VRdHAm
+	 MCWC6lTAt6Fuv/0l4kFI66FDhVlusxSXmKKXZ2sHHVl5GPkfMgXohKR1WCvmOvVKBEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798790153;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=8NZvHgKetZzry6wYA2SfEV4QlR365mWswui+WH9xcOE=;
-	b=PtGWVg4IvAE/6JHpy4v62IIOugSuRLlcORbkmyy1OKFxahdcEg2u0adexixRCsxsKt+J
-	 RF7e6k0HSlyeQAf26XwB/tEMIcMOSc7D+UZFzHvJBhYP2L4MiY1oAhryYoW1oFQO1wHe5
-	 uHK6o5dJ6oNrkqjCF0zLlwwJzeTeYv0QPHsmvQKyCcnsGUJ1PYDnvQqsYTDwe3RQLOs/b
-	 i9uAwH826zNAkE3CSufWG8iCg4p7RygWn0VQeWt8Gawmj7WbTzVWvBI6KBRh8dfkjiTfz
-	 DqhZ4FCr67i2UwCrukNOfCdFVg2XFYX+B03K4jQkR6oxHtPAXFVseeO+5R88tYEAA+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798791319;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=wDeyZldigQuRWMUV5AMN9Km71jmATcbHiBop1/pHPZw=;
+	b=3CSriEyszhjXwWfWPsuMpCRlz33OlEq1ik98puxxpVTF8zVo0xJL0qZNti4PLHhMPbED
+	 IsarAn48rN7dM1iTJEmlB97YmqKZE50QKzSZNufWxcMv5Xuo1mxID+d3/8QXJJfnQswTU
+	 xTm/GLP6M7G5lmqlWjn3aMGe9Yo1IFE03ScC3il9ZXvkUYBCJvWu9EKtujAaWR73SFhaf
+	 JL6xzXUiJBAMKR9mpOiUXfhujaOIkIdFt/1w6DZTOVc8hST7Al35J19DPzdV5mF4XPDaO
+	 eNlcs6Vb4bHRp3n1ApP39jtDZpYRKKFbOAhbpINN8QNC3S+kX0P5VqeEGsY1FOhTO8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JCT8f3yQ;
-	arc=none smtp.remote-ip=209.85.208.170
-Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XHP9UKrj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7304D606A31F
-	for <imx@lists.linux.dev>; Fri,  1 Jan 2027 07:55:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7304D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34BC1606A31F
+	for <imx@lists.linux.dev>; Fri,  1 Jan 2027 08:15:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JCT8f3yQ
-Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3c3d6b90f8eso44710831fa.2
-        for <imx@lists.linux.dev>; Thu, 31 Dec 2026 23:55:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798790152; x=1799394952; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8NZvHgKetZzry6wYA2SfEV4QlR365mWswui+WH9xcOE=;
-        b=JCT8f3yQr8nP3RW3Nvm45ZxGs1x6E81/zQeuUOsiOpdCYcHInaUYrSFhRkwBN8M8Ld
-         cKWnX4+N0JYTXU4OzkrWMxubnEb005u6CZDRoCm5dNinMmuwyvOlc3WHIXsVJH4AgU6z
-         /LNiC9p8uNgPYdb1cZv0avDaxeyUk+54g272RQLoEV7XZZS8sGBSNFfgaVCBNpGYcrFs
-         bhDTMBA/PvQKx/QGmzi3EiC+ljoxyz8xcsn32QOJt0hByCbXjgHL3pn03yiAGEdzUC/M
-         YVrYPc7hOnBoLqlMgaSjyy9NjHyoFR40U2hzfK/CNNWZUiI81cxeG482DrquE0DV3m4j
-         A8Xg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798790152; x=1799394952;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8NZvHgKetZzry6wYA2SfEV4QlR365mWswui+WH9xcOE=;
-        b=St60lUgGaEeQfMQBBv6x3XuAU9z4gMDTEcFXw4Ftcxvr/r1FyS/7U8lQqaiatdlzC3
-         sGp1rIDJkvdaZPviZ70YI9c+NqXlFf/k9aHRhNivqcPz4p320P2qYMftWaWsiFJ1nDkw
-         P+e7D9cGTU9RQm4x/ifRwYT7zkw85v6+3UJa8eAcZFfbgsTmwcQpUZLY1Rjld5ebN9im
-         ksUWg321UEVHUQQXUs+Pu91D1tNCSa4K6AotyH49OJZBOjc1u54lJFNsQ9l/L5/+xpUS
-         B/gOiVjFZmebQLGWzWi3lv1rD4oXpKnOeq3/DwF0rfYgH6T87fb9FeWOWpIMIrn1C6oV
-         IPLQ==
-X-Forwarded-Encrypted: i=1; AL+hErFOoIK7+ySbeb+23PGdC6N/bhkm75HJDH3cNM7zJMeUcYrFE/p100kaFoAdrtURnsaoQZM=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFPOGj60aQUK0dAifx603OgBDyPMl/VScXLnQYk3S6mrL1iHgmD
-	U/01hRIlVERIMbBqlvBoIVEmsxfxzE8ed68qKa56GfXtlYp/XdMK/giT
-X-Gm-Gg: AZFdTZelwIJ+xm8yKgW3npWXUeWnYSG20VzbeNYO9UXoV3EaqfnrVE1PUnof53bS67B
-	49ts3oW/2DXhi/Jr9ayQod7lgd5mss8Bn8MCeheCygpKdFVeFmi33AfEeQ6SfRgdN3PrPcmlcNt
-	nOj3UFfwhp28yW7zSG+4drQLatLLfRHKU1nEzVxu3B3QZy1ieVZheR0CEM8DDCwm8UL3gph3zN1
-	sQVRpS3fuPzrAqg7X8p5OiL5k17CH9FGkdoxnYWVM0JRlVrUNdurLBAigjv5Lq8nU6EQOS1kL4a
-	cTODsZoYJyn03zvTGzsYS+5/SmkFG/+4I3ul4qkwMZ2g3Pw2W2RUfZyvBakxRV0FzFgA9pVLg24
-	xD4g4huXcRJf/Drd7hxrfKK2c68G0IQlwO5DzNFs5pMQsqGpz3nybtw86q1J215LRzFMqcHpHS1
-	NTuhWg51yvfPAIJ8W92bs1PKNpw0Ncih3kJ/hVsmB1BFhUYwXkgJGZqs7y690WQAlfSx8XlyHBb
-	KvUTFA85lFmBsut2IUASSuvzBZoRZPq8efrWWMRHNsjl5j4z2vVQi00pVwuJAlf7nODgTkIiqMi
-	y1UMB9e0iqFRSgdOUrXJvGZXjoJDTOrkwQ/3rQJnkkQKy+ucQCg=
-X-Received: by 2002:a2e:be05:0:b0:3b0:2d2f:19bf with SMTP id 38308e7fff4ca-3c254333274mr67765421fa.21.1798790151499;
-        Thu, 31 Dec 2026 23:55:51 -0800 (PST)
-Received: from [127.0.1.1] ([5.195.0.145])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2026.12.31.23.55.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 23:55:50 -0800 (PST)
-From: Jiawen Liu <liu1298662399@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: Haibo Chen <haibo.chen@nxp.com>,
-	Cai Huoqing <cai.huoqing@linux.dev>,
-	David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	linux-iio@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH 2/2] iio: adc: imx8qxp: handle runtime resume errors
-Date: Fri,  1 Jan 2027 11:45:55 +0400
-Message-Id: <20270101074555.110-3-liu1298662399@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20270101074555.110-1-liu1298662399@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XHP9UKrj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2AA61F000C4;
+	Fri,  1 Jan 2027 08:15:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798791319;
+	bh=wDeyZldigQuRWMUV5AMN9Km71jmATcbHiBop1/pHPZw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XHP9UKrjK29p5dxc8BrfV95nCj5ul8l/zkQq6Wr+E9PyqeTZw6f0TYVlKCJVnewqM
+	 sEBrNk6hcDjqxp4TrnxJhBfnJnZ7FG7EHbjC5zkz2qrxA9Wo51EmYPTJNgy1bhQ5q6
+	 oUPJYjk/QkArU0/Fjgtgnk0ZnyfywY9hYJ2INQ8PHuVRWbD4OuzN6G4x/ez6j8oKyF
+	 5CRcABhD+kttWQEUQitwl7sSSDAettIHxswHaGiftbnES8vl4bNfypLt8kmu0QgydE
+	 AJHfez5+/xbYWj0wQLcjdsqyuMkPrnntp3nCGkQI7ZKHpW72GOS0KZchnXI2JvzDro
+	 5YHXrhRLMH7ng==
+Message-ID: <sashiko-outbox-294559@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] iio: adc: imx93: handle runtime resume errors
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jiawen Liu" <liu1298662399@gmail.com>
+Cc: imx@lists.linux.dev, Frank.Li@kernel.org
+In-Reply-To: <20270101074555.110-2-liu1298662399@gmail.com>
 References: <20270101074555.110-1-liu1298662399@gmail.com>
+ <20270101074555.110-2-liu1298662399@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -105,135 +60,166 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 01 Jan 2027 08:15:18 +0000
 
-An SCU clock error can make i.MX8QXP ADC runtime resume fail.
-Raw and debugfs reads still access registers, while remove accesses
-them and tears down resources after the failed resume.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] iio: adc: imx93: imx93_adc_remove() leaks clock and vref when
+  resume fails
+- [Medium] iio: adc: imx93: probe error path double-disables clock/vref
+  after autosuspend
+--
 
-Return resume errors before register access, and avoid a second
-powered-resource teardown in remove. Enable runtime PM before IIO
-registration; clear the active-child state if registration fails
-after shutdown.
+commit 8763d09fbe4a504655fcfc7fdf07f7b54a7b6a3a
+Author: Jiawen Liu <liu1298662399@gmail.com>
 
-AI helped review and draft the changes. QEMU exercised read, debugfs,
-probe and remove faults without an ADC.
+iio: adc: imx93: handle runtime resume errors
 
-Fixes: 1e23dcaa1a9f ("iio: imx8qxp-adc: Add driver support for NXP IMX8QXP ADC")
-Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
----
+This commit enables runtime PM before iio_device_register() in
+imx93_adc_probe(), aborts raw reads when pm_runtime_resume_and_get() fails,
+and skips powered-resource teardown in imx93_adc_remove() when resume fails.
 
-diff --git a/drivers/iio/adc/imx8qxp-adc.c b/drivers/iio/adc/imx8qxp-adc.c
-index d7cc9774359e..ef4920abff46 100644
---- a/drivers/iio/adc/imx8qxp-adc.c
-+++ b/drivers/iio/adc/imx8qxp-adc.c
-@@ -209,7 +209,9 @@ static int imx8qxp_adc_read_raw(struct iio_dev *indio_dev,
- 
- 	switch (mask) {
- 	case IIO_CHAN_INFO_RAW:
--		pm_runtime_get_sync(dev);
-+		ret = pm_runtime_resume_and_get(dev);
-+		if (ret < 0)
-+			return ret;
- 
- 		mutex_lock(&adc->lock);
- 		reinit_completion(&adc->completion);
-@@ -285,11 +287,14 @@ static int imx8qxp_adc_reg_access(struct iio_dev *indio_dev, unsigned int reg,
- {
- 	struct imx8qxp_adc *adc = iio_priv(indio_dev);
- 	struct device *dev = adc->dev;
-+	int ret;
- 
- 	if (!readval || reg % 4 || reg > IMX8QXP_ADR_ADC_TST)
- 		return -EINVAL;
- 
--	pm_runtime_get_sync(dev);
-+	ret = pm_runtime_resume_and_get(dev);
-+	if (ret < 0)
-+		return ret;
- 
- 	*readval = readl(adc->regs + reg);
- 
-@@ -308,6 +313,7 @@ static int imx8qxp_adc_probe(struct platform_device *pdev)
- 	struct imx8qxp_adc *adc;
- 	struct iio_dev *indio_dev;
- 	struct device *dev = &pdev->dev;
-+	bool pm_enabled = false;
- 	int irq;
- 	int ret;
- 
-@@ -375,26 +381,34 @@ static int imx8qxp_adc_probe(struct platform_device *pdev)
- 
- 	imx8qxp_adc_reset(adc);
- 
-+	ret = pm_runtime_set_active(dev);
-+	if (ret)
-+		goto error_adc_disable;
-+	pm_runtime_set_autosuspend_delay(dev, 50);
-+	pm_runtime_use_autosuspend(dev);
-+	pm_runtime_enable(dev);
-+	pm_enabled = true;
-+
- 	ret = iio_device_register(indio_dev);
- 	if (ret) {
--		imx8qxp_adc_disable(adc);
- 		dev_err(dev, "Couldn't register the device.\n");
--		goto error_ipg_clk_disable;
-+		goto error_pm_disable;
- 	}
- 
--	pm_runtime_set_active(dev);
--	pm_runtime_set_autosuspend_delay(dev, 50);
--	pm_runtime_use_autosuspend(dev);
--	pm_runtime_enable(dev);
--
- 	return 0;
- 
-+error_pm_disable:
-+	pm_runtime_disable(dev);
-+error_adc_disable:
-+	imx8qxp_adc_disable(adc);
- error_ipg_clk_disable:
- 	clk_disable_unprepare(adc->ipg_clk);
- error_adc_clk_disable:
- 	clk_disable_unprepare(adc->clk);
- error_regulator_disable:
- 	regulator_disable(adc->vref);
-+	if (pm_enabled)
-+		pm_runtime_set_suspended(dev);
- 
- 	return ret;
- }
-@@ -404,19 +418,25 @@ static void imx8qxp_adc_remove(struct platform_device *pdev)
- 	struct iio_dev *indio_dev = platform_get_drvdata(pdev);
- 	struct imx8qxp_adc *adc = iio_priv(indio_dev);
- 	struct device *dev = adc->dev;
-+	int ret;
- 
--	pm_runtime_get_sync(dev);
-+	ret = pm_runtime_resume_and_get(dev);
-+	if (ret < 0)
-+		dev_warn(dev, "Failed to resume ADC for removal: %d\n", ret);
- 
- 	iio_device_unregister(indio_dev);
- 
--	imx8qxp_adc_disable(adc);
-+	if (ret >= 0) {
-+		imx8qxp_adc_disable(adc);
- 
--	clk_disable_unprepare(adc->clk);
--	clk_disable_unprepare(adc->ipg_clk);
--	regulator_disable(adc->vref);
-+		clk_disable_unprepare(adc->clk);
-+		clk_disable_unprepare(adc->ipg_clk);
-+		regulator_disable(adc->vref);
-+	}
- 
- 	pm_runtime_disable(dev);
--	pm_runtime_put_noidle(dev);
-+	if (ret >= 0)
-+		pm_runtime_put_noidle(dev);
- }
- 
- static int imx8qxp_adc_runtime_suspend(struct device *dev)
+> diff --git a/drivers/iio/adc/imx93_adc.c b/drivers/iio/adc/imx93_adc.c
+> index 1ced0c59609c1..e231da42129e2 100644
+> --- a/drivers/iio/adc/imx93_adc.c
+> +++ b/drivers/iio/adc/imx93_adc.c
 
+[ ... ]
+
+> @@ -379,20 +383,25 @@ static int imx93_adc_probe(struct platform_device *=
+pdev)
+> =20
+>  	imx93_adc_config_ad_clk(adc);
+> =20
+> +	ret =3D pm_runtime_set_active(dev);
+> +	if (ret)
+> +		goto error_adc_power_down;
+> +	pm_active =3D true;
+> +	pm_runtime_set_autosuspend_delay(dev, 50);
+> +	pm_runtime_use_autosuspend(dev);
+> +	pm_runtime_enable(dev);
+> +
+>  	ret =3D iio_device_register(indio_dev);
+>  	if (ret) {
+>  		dev_err_probe(dev, ret,
+>  			      "Failed to register this iio device.\n");
+> -		goto error_adc_power_down;
+> +		goto error_pm_disable;
+>  	}
+> =20
+> -	pm_runtime_set_active(dev);
+> -	pm_runtime_set_autosuspend_delay(dev, 50);
+> -	pm_runtime_use_autosuspend(dev);
+> -	pm_runtime_enable(dev);
+> -
+>  	return 0;
+> =20
+> +error_pm_disable:
+> +	pm_runtime_disable(dev);
+>  error_adc_power_down:
+>  	imx93_adc_power_down(adc);
+>  error_free_adc_irq:
+> @@ -401,6 +410,8 @@ static int imx93_adc_probe(struct platform_device *pd=
+ev)
+>  	clk_disable_unprepare(adc->ipg_clk);
+>  error_regulator_disable:
+>  	regulator_disable(adc->vref);
+> +	if (pm_active)
+> +		pm_runtime_set_suspended(dev);
+> =20
+>  	return ret;
+>  }
+
+[Severity: Medium]
+Can error_pm_disable double-disable adc->ipg_clk and adc->vref if the device
+autosuspends while iio_device_register() fails?
+
+pm_runtime_enable(dev) runs with usage_count at zero, and device_add() insi=
+de
+iio_device_register() publishes the IIO sysfs attributes before later
+fallible steps such as bus_add_device():
+
+CPU0                              CPU1
+imx93_adc_probe()
+  pm_runtime_enable(dev)
+  iio_device_register()
+    device_add_attrs()
+                                  imx93_adc_read_raw()
+                                    pm_runtime_resume_and_get(dev)
+                                    pm_runtime_put_sync_autosuspend(dev)
+    bus_add_device() -> error
+                                  /* 50 ms autosuspend timer */
+                                  imx93_adc_runtime_suspend()
+  pm_runtime_disable(dev)
+  imx93_adc_power_down(adc)       <-- unclocked MMIO, double disable
+
+Once imx93_adc_runtime_suspend() has run, error_pm_disable falls through in=
+to
+unclocked register accesses in imx93_adc_power_down() and unbalanced disabl=
+es
+of adc->ipg_clk and adc->vref.  Holding pm_runtime_get_noresume(dev) across
+iio_device_register() (or checking !pm_runtime_status_suspended(dev) after
+pm_runtime_disable(dev)) would prevent this.
+
+> @@ -410,18 +421,25 @@ static void imx93_adc_remove(struct platform_device=
+ *pdev)
+>  	struct iio_dev *indio_dev =3D platform_get_drvdata(pdev);
+>  	struct imx93_adc *adc =3D iio_priv(indio_dev);
+>  	struct device *dev =3D adc->dev;
+> +	int ret;
+> =20
+>  	/* adc power down need clock on */
+> -	pm_runtime_get_sync(dev);
+> +	ret =3D pm_runtime_resume_and_get(dev);
+> +	if (ret < 0)
+> +		dev_warn(dev, "Failed to resume ADC for removal: %d\n", ret);
+> =20
+>  	pm_runtime_disable(dev);
+> -	pm_runtime_put_noidle(dev);
+> +	if (ret >=3D 0)
+> +		pm_runtime_put_noidle(dev);
+> =20
+>  	iio_device_unregister(indio_dev);
+> -	imx93_adc_power_down(adc);
+> +	if (ret >=3D 0)
+> +		imx93_adc_power_down(adc);
+>  	free_irq(adc->irq, adc);
+> -	clk_disable_unprepare(adc->ipg_clk);
+> -	regulator_disable(adc->vref);
+> +	if (ret >=3D 0) {
+> +		clk_disable_unprepare(adc->ipg_clk);
+> +		regulator_disable(adc->vref);
+> +	}
+>  }
+
+[Severity: Medium]
+Can gating teardown on ret >=3D 0 leave the ADC powered on and leak adc->ip=
+g_clk
+and adc->vref?
+
+Because iio_device_unregister() runs after pm_runtime_disable() and a failed
+resume leaves runtime PM enabled, a concurrent reader can resume the device
+between pm_runtime_resume_and_get() and pm_runtime_disable():
+
+CPU0                              CPU1
+imx93_adc_remove()
+  pm_runtime_resume_and_get(dev)
+    -> transient error (ret < 0)
+                                  imx93_adc_read_raw()
+                                    pm_runtime_resume_and_get(dev) -> 0
+  pm_runtime_disable(dev)
+                                    pm_runtime_put_sync_autosuspend(dev)
+  iio_device_unregister()
+  if (ret >=3D 0)                   <-- false: skips teardown while active
+
+The ADC then stays active, the clock and regulator enable counts leak, and
+_regulator_put() triggers WARN_ON(regulator->enable_count) on unbind.
+Calling iio_device_unregister(indio_dev) first, then pm_runtime_disable(dev=
+),
+and gating the teardown on !pm_runtime_status_suspended(dev) avoids both th=
+is
+race and waking an already-suspended ADC just to power it back down.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101074555.110-=
+1-liu1298662399@gmail.com?part=3D1
