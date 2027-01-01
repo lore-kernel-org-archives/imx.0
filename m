@@ -1,66 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.6.4.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798818544;
-	b=bZmP/mpAi4Cf4JjSqrDdJOrnWbCnvwyI4EQfnC6JK5I5p5qbXpAbrBA2GquKYEwcUDJN
-	 8fc63BN/WNLI6fb/o1j0T6psIQjVsUznBxF/2PmTOJlJcSp0OzfU89NnWlx1l5GIwvBGL
-	 OjxtnrcUta/kag0y7+sk0smI53n8OHcgcxvmAObirq0HMAKYoa08erNGBOmpYtcUq5Qcc
-	 2gbVjDscmcF0XoeyZvgpTMHiI81o02iTwjsJFt9KSiRUKEyxuMotOuTRWFqXhQ0bMBWIW
-	 U528zdHaGTpdIh14W10usA5jI93ABh0vhWrOhXb24iPy7IfOAdcZejp5oRTnxpkeGNg==
+	t=1798818704;
+	b=o+AKNdzupmx0E1j8WGvYJg7gBuR5e7DC5W2HJ9UnOblJLRVGHBXkQ1jR/NbKlDNuqZyz
+	 1bH51dzahfiBtnEI4pvWnKw4YX/YxJbPAwfzbL8frH4i8w+l+vGiAh/8IfC0Bbw4Qoi3b
+	 Va0YxCAhFmBc9Mp/iW8SiBnMqP96BRW5+8SK9qlmM+Ukhvrc3D9yi5xvG0MHQ51zFiZTd
+	 94lntu876O+NfDaqF4su0FW3zE8wgLbR+XwHZwLlb9mzU1OZY7DfEZY9JEL2mLpD2Dj66
+	 bLOxwMdb2+61XYQdr21sptei00TDi2+3/syfeJeLJqqc7b1x9r/Q6rPJySgvzpUEQ2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798818544;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=6kuYMIxyVG4cBAaH+rD08Eh7IVDKD2jXLSfifJwlMX0=;
-	b=SqMqFWnT625tQlO6ZHJo9YB8T3JMXVdiYjbxsH5RMNnpk6k5nlsF7SQgB5K4UGIn/9F0
-	 CdttCF0pAmGuAnoakxrP0itRrseyrO6ARLF23VYhfEqeGL2ea4xX9/RC2fbv7PcxOZzcz
-	 as4RrKDRCAMpzARP1f4h/cxyGj6bkTDc3BJEGY540Jw2gpqfOKC7WQUV27TbbWzMFZIgI
-	 y3DnguOOp+9eC5nSbGDg18FNLKkCAaaRNm9/UoFepxoCa0nW+OMCc/I35gi1bQg2rhOdB
-	 2PQAbEf9pNftblldlx4tppsJJjgi1QdLmsS9/tP+ilQndCYZO1nYQCKU9V8+Q90cSow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798818704;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=mFE6mlvnmZ8RhowOJ1hzbHtBKIgfz/EJ9FD1HBDDOqA=;
+	b=lMk1uWMdJev/KDkHMb9v9BNUMyou0pvLeRtDTVEz+I5Uwrvy2yGfGNTSbgEd4q0kQMx6
+	 0fXQtxaaqwmla6ALphDZjCxTgWsr/Glv4g+EyYK3+GnKdSHbsQbffczXe03M3x9brp0zB
+	 Y4GBwpq0ziGhz16qGiMsV/FeaiMPki5Sqfym+ilZvDqjb9B9+FTaiZr8/exsawE6ZFK1/
+	 NX9qJRpgHIw5O5aKANr6Y83zspfTdIu+hn/Wlq4ohIbc6qwNGjq5xDEokxJjkyDqguV/8
+	 5EBEBM6/zyQOCbh9e1VhDVBcTKNkia7ivxHWBN80mWW9o20nc4hxqBwYmilC+kpfrkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mails.tsinghua.edu.cn;
-	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=i5S0lcGU;
-	arc=none smtp.remote-ip=101.6.4.71
-Received: from tsinghua.edu.cn (smtp47.tsinghua.edu.cn [101.6.4.71])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 37CD4606A683
-	for <imx@lists.linux.dev>; Fri,  1 Jan 2027 15:49:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37CD4606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
+	dmarc=pass header.from=nabladev.com;
+	spf=pass smtp.mailfrom=nabladev.com;
+	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=i5PeN4Ee;
+	arc=none smtp.remote-ip=178.251.229.89
+Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B579606A683
+	for <imx@lists.linux.dev>; Fri,  1 Jan 2027 15:51:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B579606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=i5S0lcGU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:MIME-Version:Content-Type:
-	Content-Transfer-Encoding; bh=6kuYMIxyVG4cBAaH+rD08Eh7IVDKD2jXLS
-	fifJwlMX0=; b=i5S0lcGUNO8TJb++f2jmLq0PpHcNa8p/vwl0IM39YiKb6oroTo
-	zTRuxWa8WVgQWiR1ggDP7Un3IASW1q/L3qzqzanTcAVFjm8MKP1hBAAo/GlfSc2Q
-	jRLrCvRMqLmeylDawXWSfgl615heLQaH6hpjlBsuNkFmAWdlNjMMwPk5M=
-Received: from localhost.localdomain (unknown [59.66.217.214])
-	by web1 (Coremail) with UTF8SMTPA id yAQGZQAHjbjiyjdrvW1kAA--.62709S2;
-	Fri, 01 Jan 2027 23:48:50 +0800 (CST)
-From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
-To: "Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>
-Cc: Zhang Rui <rui.zhang@intel.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Frank Li <Frank.Li@oss.nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Andrzej Pietrasiewicz <andrzejtp2010@gmail.com>,
-	Amit Kucheria <amitk@kernel.org>,
-	Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>,
-	linux-pm@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [BUG] thermal/drivers/imx: tz->lock deadlock when disabling alarm IRQ in imx_change_mode()
-Date: Fri,  1 Jan 2027 23:48:49 +0800
-Message-ID: <20270101154849.6278-1-wang-p23@mails.tsinghua.edu.cn>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=i5PeN4Ee
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CA75B102138;
+	Fri, 01 Jan 2027 16:51:33 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
+	s=dkim; t=1798818697;
+	h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=mFE6mlvnmZ8RhowOJ1hzbHtBKIgfz/EJ9FD1HBDDOqA=;
+	b=i5PeN4Een0HwmCLccNjGoOBHrTFPT6h/HEtimSTuzD3Rb1OuXjyzJoA6/w7qnJ2WunBl5i
+	RQdn9X9yCwi5js/PcR1Zp0ENRnctSZXaFuTJLJCm9HvmkhDiZhakhBbQ28mIZObRHWacZl
+	EJvnAiTn/pgyqTBc6xFzFnZFNhw1CMJbtg/8TgqxffLp6tAk/JJzpsEQepg1ihJ1qQ16Jh
+	ZBCQdCCS7RJKD6dOx6zyXKH25ZVPCCBAJT/jFNnNJbASrSTLsKZ+9Qmi7KdLkQhV7Mn+y1
+	raY/E1+IQdC2g+TigXY9MNlQHjn7T7T+kD9qwrQpZyUhUBRpug1PcPwL1ZgLlQ==
+Message-ID: <f2a319dd-2abc-484c-95e6-7bd990c16f8c@nabladev.com>
+Date: Fri, 1 Jan 2027 16:49:10 +0100
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -70,76 +56,51 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:yAQGZQAHjbjiyjdrvW1kAA--.62709S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7Kw4fCFW3Wr1fuF1rtF1DKFg_yoW8tw1Dp3
-	y3W3sayrWkXFsru3W8Cr48GFWqqr4jkay8Xr18Gw1fWw4Yk34fXFyFyF48tFy0kry3Ja12
-	yFy5tr9YyF1DAaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBEb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Ar0_tr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwV
-	C2z280aVCY1x0267AKxVW0oVCq3wAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x0
-	82IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUtVWrXw
-	Av7VC2z280aVAFwI0_Gr0_Cr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48J
-	M4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14v26r1q6r43MxkIecxEwVAFwVW5Ww
-	CF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j
-	6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64
-	vIr41lIxAIcVC0I7IYx2IY67AKxVW8JVW5JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr1j
-	6F4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIx
-	AIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x07b7sjbUUUUU
-	=
-X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAQETCWs204CAZQACsz
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 1/2] dt-bindings: arm: fsl: Document Data Modul i.MX95
+ eDM SBC
+To: Frank.Li@oss.nxp.com, linux-arm-kernel@lists.infradead.org
+Cc: Frank Li <Frank.Li@nxp.com>,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+ Aswath Govindraju <a-govindraju@ti.com>, Conor Dooley <conor+dt@kernel.org>,
+ Fabio Estevam <festevam@gmail.com>, Krzysztof Kozlowski
+ <krzk+dt@kernel.org>, Marc Kleine-Budde <mkl@pengutronix.de>,
+ Rob Herring <robh@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+ devicetree@vger.kernel.org, imx@lists.linux.dev, linux-can@vger.kernel.org,
+ linux-kernel@vger.kernel.org, =?UTF-8?B?QsO2cmdlIFN0csO8bXBmZWw=?=
+ <BStruempfel@data-modul.com>
+References: <20261114001844.30606-1-marex@nabladev.com>
+ <179512483160.1917481.11561106751476748634.b4-ty@b4>
+Content-Language: en-US
+From: Marek Vasut <marex@nabladev.com>
+In-Reply-To: <179512483160.1917481.11561106751476748634.b4-ty@b4>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi maintainers,
+On 11/19/26 10:48 PM, Frank.Li@oss.nxp.com wrote:
 
-A static concurrency/deadlock analysis tool flagged a potential deadlock
-in drivers/thermal/imx_thermal.c (inspected on mainline commit
-ec4bfec84a86), which we confirmed by manual inspection and reproduced in
-QEMU. Because coordinating alarm IRQ synchronization touches hardirq,
-threaded IRQ, mode changes, runtime PM, system suspend, and driver
-removal without physical i.MX hardware available for testing, we are
-reporting the issue first for your guidance.
+Hello Frank,
 
-Root Cause & Locking Cycle
---------------------------
-Since commit 7f4957be0d5b ("thermal: Use mode helpers in drivers"),
-thermal_zone_device_set_mode() holds tz->lock across the driver's
-.change_mode callback (reachable via sysfs mode_store() and
-imx_thermal_suspend() -> thermal_zone_device_disable()).
+> On Sat, 14 Nov 2026 01:18:25 +0100, Marek Vasut wrote:
+>> Document Data Modul i.MX95 eDM SBC board. This is an evaluation
+>> board for various custom display units. Currently supported are
+>> serial console, ethernet, eMMC, SD, SPI NOR, USB host and PCIe.
+> 
+> Applied, thanks!
+> 
+> [1/2] dt-bindings: arm: fsl: Document Data Modul i.MX95 eDM SBC
+>        commit: cf999fbdafefe98a1959f60e6dd5b047c1fe9714
 
-When switching to THERMAL_DEVICE_DISABLED, imx_change_mode() calls
-disable_irq(data->irq), which waits in synchronize_irq(data->irq) for
-any active threaded handler to complete. Concurrently,
-imx_thermal_alarm_irq_thread() calls thermal_zone_device_update(),
-which acquires tz->lock:
+This commit does not seem to exist anywhere ?
 
-  thermal_zone_device_set_mode() [holds tz->lock]
-    -> imx_change_mode(THERMAL_DEVICE_DISABLED)
-      -> disable_irq(data->irq)
-        -> synchronize_irq(data->irq) [waits for IRQ thread]
+> [2/2] arm64: dts: imx95: Add support for Data Modul i.MX95 eDM SBC
+>        (no commit info)
+> 
+> Fix typo Modul
 
-  imx_thermal_alarm_irq_thread() [threaded IRQ]
-    -> thermal_zone_device_update(data->tz, ...)
-      -> guard(thermal_zone)(tz) [blocks on tz->lock]
+The name of the company is Data Modul , this is NOT a typo.
 
-Controlled QEMU Observation
----------------------------
-In a 5-vCPU x86_64 SMP QEMU VM (CONFIG_PROVE_LOCKING=y) on ec4bfec84a86,
-an out-of-tree module raced thermal_zone_device_disable() against
-imx_thermal_alarm_irq_thread(). Both tasks blocked in mutual wait across
-our 4.5s watchdog window and produced blocked-task stack traces. No
-physical NXP i.MX hardware was tested.
+https://www.data-modul.com
 
-Design Question
----------------
-Would the maintainers prefer switching imx_change_mode() to
-disable_irq_nosync() with a lock serializing data->irq_enabled against
-the primary hardirq handler imx_thermal_alarm_irq() (plus explicit
-synchronize_irq() / disable_irq() outside tz->lock in suspend and
-remove), or a different IRQ/PM lifecycle split?
-
-Best regards,
-Pei Wang
-
+Can this still be corrected ?
