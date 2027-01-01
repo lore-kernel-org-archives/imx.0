@@ -1,34 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798782388;
-	b=UO5ckfoOsbDa+MFcSiLbgl9b34u4fXorOCh6ZGm6mdViAvXbTyVEPw/o4yvhbCFS06OI
-	 SuRXqXsyqHh0Lchk6A2dRxTyM0QTACAGxCtwPcyjeRAQp/cIg1k2acJbJokj8K5dFV8uS
-	 EWTzAxTStKQ5nqo61+02Q+VU+tC12WIeHuUqHAtz5qHDJI4ZHWItFbOLVEFVYnO3rOuBY
-	 GXKO2ojwQ3u2bYa3KGnFBohBvL1VEozDRrL4PZ9iOZ7/p5K1rS5oe2F1vP38MnAbx5EqO
-	 PuUEBnoI5FQrMfOOsIwx862M2XIp63XxZORvIM2nhMHttrftZNsxZH1ggbDw5QzDh7w==
+	t=1798790127;
+	b=ZVIhXKdkz1P5HDiSpE29FBrWcR57gzYzRxx3QWBPDpzFy39HOFf6od+MQKoBfx7KJ0Tv
+	 y8Fhm83LPotaBoS17oAm7anXIBqzyNxdxjHDlzVphsGRJlULuTHg+3KOxnzdbv7muy0Qm
+	 sR7kI8xYM1CS4hV52HPN8Sw94C/UOWB8IvVOG0/jLjkdunEQxKHq5yREnSAXTGwNSNvG/
+	 2NNyuuFOcEb7cgCotuJZarkk2loIp/lmC4PH+0BJCCEJ6lTNNgu2v3ux2hL3Hu8yM5roO
+	 crSgyR32Dy6toaHtfoYvAKcIG0hGGMSTj3gO5N+0o4nHE/LGQYd0G/9VOpKXT9+yI4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798782388;
-	h=Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798790127;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=dXF5JkBuEIG4/YnIui4EnpwRzFXijlbiHsFAHbEyYDg=;
-	b=J5mWwhXRIatpAwLzIMblkBqcPQiRHiwmftlga2kBOmbazD1Kq/d44wKmAGtLAvB+2kiM
-	 C10CRbzmjdsL59DYYDwo+q1eiHQ0itYFU7WFJWw4KKGPkRNgafSkqICjwv0wJ0yUADijp
-	 9p6l2n3KMneHFo32tf5BdJyvDKy9XNsq5vz3j7v68Im/S/Pufs+xRXWLLJF6Pbzal7tvk
-	 6QgIqozFkaE1aKDG+zHcbXTJ9u4mv8gpa2nLD1CfEilOB0SZTwkxQSnCcrXS2MT8zX32V
-	 WiAVLSLyEvfJVWMIJZC06W1DXunagot2gSa4VUc36RDkQzyA8d1RIPzJjaMvF4noMuQ==
+	bh=NIBukxOebQYAlHh5/x8PRhEIosu5TprHLA9IO5jhZVM=;
+	b=Xu31hO5Tswe5Hbt02hgm5GJRqYjshwadpAtK4wFVJXH0OWqMvrppqm91CrvDmkO+wgPK
+	 EjIg5nxEO7RLBehH27jxVJvmwobBEPPXo2Wv/Yky6rd4yQL3kYcA24b/RFGk4uuCLr19p
+	 qLCExbLX5PLzpyYORbGjFaoH1V2ldFn4hlhhfMRJorkcIIOnvsy/KsIOv6IDdNA4gVhIx
+	 /yxrtlAdICQXgK0Az1m/a9VJfAzQ2bjGU2RMrWsyXDkFwgpwBNRpYXvk05QcVngsGpXbx
+	 Dy1GQkBbiqev7OcfxU5N1ZZthrX0LnycaFEtJrA8s4D2pp2kdG99P09sMJgozDslneA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h3T12Y4x;
+	arc=none smtp.remote-ip=209.85.208.175
+Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EB3A606A31F;
-	Fri,  1 Jan 2027 05:46:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15EBC1F000C4;
-	Fri,  1 Jan 2027 05:46:25 +0000 (UTC)
-Message-ID: <9479ee04-9c5e-4e2e-aebd-94c6f9907517@linux-m68k.org>
-Date: Fri, 1 Jan 2027 15:46:23 +1000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADAA5606A31F
+	for <imx@lists.linux.dev>; Fri,  1 Jan 2027 07:55:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADAA5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h3T12Y4x
+Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3c353f7919fso51356441fa.1
+        for <imx@lists.linux.dev>; Thu, 31 Dec 2026 23:55:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798790125; x=1799394925; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NIBukxOebQYAlHh5/x8PRhEIosu5TprHLA9IO5jhZVM=;
+        b=h3T12Y4xSXaNeqXhG4BB1Snwpt5N0Te7alcl8/Ggx1NfQQ1mpDcnB0ccKhXpCnpaeW
+         4Y/RfgxdJB1PurigBZ72fJLRnvwE1Cf52l1fB7zKut3cfhs8AfrOuQyW+RnIaM4IE9NN
+         MHBMt73NAc35jBymkqhJfuH3UrJWqtvWJDki32KE+ORGFd2wbcEeMIYF7auZMCgFDfU1
+         C6dUEjZN0yI7uRRiEsy1doWt5yCejLfSf9ilOoJzOUHpO845tNTZVmYEPJ5XutE8qPX2
+         cm9eqhf1ksPT4FBImSkZNdn0ny3xn6adpV+npnksCH6hMVPosfxxp0yoMshwMtD2aKgr
+         mqog==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798790125; x=1799394925;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NIBukxOebQYAlHh5/x8PRhEIosu5TprHLA9IO5jhZVM=;
+        b=uIZtYMPkeCTJd66Q9eJWLeLkSZZxe9k/Gyv65oHbnnxmGXcubaSLM6k61nwIcJ+lJF
+         XrVLl9kNdooDuZMXgpCThuSqnKa2zsO1/pfvPDsnCcwpvb0pC/ocaFBh24vs0rnC1g20
+         ZR+zo8k105lRpgRbu2/rqRQj9OdAoF35VI2JKmvmJhAHUGuEjzrptkustL527tFKUA0v
+         oxKapLVOr50rt0Rcuc6gEWLz/Pmm/N/LDAV4AXhxG6zHE459UT6x8MAq+R/oY4i/bKjH
+         WWDJVy7Maw3GirKh2gec7h4VfZSB5AtuMkAUO6jk4+BdxuWvLm3vv9x5eE40LTjDrDS7
+         /J5A==
+X-Forwarded-Encrypted: i=1; AL+hErHUAqCFI9gord/blkg3KoXe0tYdPDWmlIcRn5VwCV1n+l17HJCn7MSGr6lXepT+qDh8+BE=@lists.linux.dev
+X-Gm-Message-State: AB4q+uG1w/kceBXsEMauv60mCNxTPqBwqg55mvDtR+D2S5kKG8rBo0dG
+	Jy6SekKCC5+jsdMlrL5J+VNwq5aM1yetL+N1GI08tvi6gHypCxvMFwOY
+X-Gm-Gg: AZFdTZcFUERAWRgQ2WDprS+UAu5fDz7sKnllKedkLYc6EA9VAH075rbs1l33zoS/gP+
+	z8i8s1TuSFauk+dg9eLyyAP620G7bF8SxqFxVYGr9gpXBZk0B+9Y2cizuHdQCBId5/BoLeeNVV0
+	IY5sAtX5Ziyl/eq1rhjpCnkhtMNLtRb2fIrDTiWJlwnXe51+Y70cRQK11/CSVM4bNKKVe29k5re
+	ZBBdWL2xktsJqE8eoDmoJMwsldR5AhZSDhlAb65Zb8jhKn2U3UY4BDCwqQC8EgAbweymqu9yL7a
+	Y26AYOahFLtq4Mi8gC0SFZ21o0VldbLCaIxR+28kY+WCpZv2ILkyUo9ub8InN32r5KHtpTAU3MI
+	2bQFPP/3SNBBObfoz6+ScsvG5sc08UkAqTsjUdJWf5PF7tUjnQX62q+pE/9FMkr5CGk3rLZxIQs
+	Jr6naK0bkjlsZCdn31EDt7ajpu3IEAJtOUoEB3YRh/qkVKXyCjMJAxcdstRrhunSDlivYw+s8OT
+	tU4qwvRTHpGkv8vViK1ug9K10PYf7JFDTr7RkgBzVUbzweigBdfJxdofJ8bZcZUZBHVDKe8qOVY
+	T19Y339pYvfwRG4nd/jLTPdApbV0ydU+tOG2ceOYn9ioOU53v3bpjsUritWwdqwb+9ODs2v9WA=
+	=
+X-Received: by 2002:a2e:bea5:0:b0:3c5:42c0:101a with SMTP id 38308e7fff4ca-3c542c011a6mr58488701fa.12.1798790124827;
+        Thu, 31 Dec 2026 23:55:24 -0800 (PST)
+Received: from [127.0.1.1] ([5.195.0.145])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2026.12.31.23.55.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 23:55:24 -0800 (PST)
+From: Jiawen Liu <liu1298662399@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: Haibo Chen <haibo.chen@nxp.com>,
+	Cai Huoqing <cai.huoqing@linux.dev>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	linux-iio@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH 0/2] iio: adc: handle failed runtime resume in NXP ADC drivers
+Date: Fri,  1 Jan 2027 11:45:53 +0400
+Message-Id: <20270101074555.110-1-liu1298662399@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -38,99 +103,15 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 00/11] m68k: mcf54415: fix ColdFire edma-related issues
-To: Angelo Dureghello <angelo@kernel-space.org>,
- Geert Uytterhoeven <geert@linux-m68k.org>, Vinod Koul <vkoul@kernel.org>,
- Frank Li <Frank.Li@kernel.org>, Frank Li <Frank.Li@nxp.com>
-Cc: linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org,
- dmaengine@vger.kernel.org, imx@lists.linux.dev,
- Sashiko AI Review <sashiko-bot@kernel.org>
-References: <20261208-wip-ks-stmark2-dma-fix-v2-0-0256b3500e53@kernel-space.org>
-Content-Language: en-US
-From: Greg Ungerer <gerg@linux-m68k.org>
-In-Reply-To: <20261208-wip-ks-stmark2-dma-fix-v2-0-0256b3500e53@kernel-space.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Angelo,
+A failed runtime resume can leave the i.MX93 and i.MX8QXP ADC drivers
+accessing registers before resume completes. The patches stop those
+reads, fix remove cleanup and enable runtime PM before IIO registration.
 
-On 9/12/26 06:35, Angelo Dureghello wrote:
-> Fix a group of Freescale ColdFire edma-related issues.
-> 
-> This patchset has been driven from the following error:
-> 
-> [ 5.520000] fsl-dspi fsl-dspi.0: DMA tx timeout
-> [ 5.520000] fsl-dspi fsl-dspi.0: DMA transfer failed
-> 
-> A sequence of issues was causing it:
-> - ColdFire mcf54415 dma support has been disabled since couldn't work
->   properly, due to the default ACR registers setup to have a fully
->   cacheable (non-coherent) DDR memory,
-> - as a consequence, fsl-dspi and other drivers using mcf-edma driver are
->   not working anymore (error above, and other similar),
-> - additionally, some other issues preventing edma driver to work has
->   been fixed (some reported by Sashiko, except for the last patch of the
->   serie).
->  
-> Together, some minor adjustments in the architecture (m68k) area has been
-> done for the proper "edma fix" purpose. 
-> 
-> Important note:
-> this patchset has been developed over (and depends from) the patch:
-> Greg Ungerer <gerg@linux-m68k.org>
-> m68k: coldfire: fix non-standard readX()/writeX() functions
-> 
-> Link: https://lore.kernel.org/all/20260907134037.1855408-4-gerg@linux-m68k.org/
-> Signed-off-by: Angelo Dureghello <angelo@kernel-space.org>
-> 
-> ---
-> Changes in v2:
-> - Split clock enable and id_table setup in 2 commits (now 7 and 8/11).
-> - Improve commit description in patch 10/11.
-> - Link to v1: https://patch.msgid.link/20261201-wip-ks-stmark2-dma-fix-v1-0-99748ff19937@kernel-space.org
-
-The ColdFire architecture parts (patches 1 through 6) look good to me,
-I see no issues. I am happy to apply those to m68knommu/for-next when
-this merge window closes.
-
-I am not so sure what route the dma specific changes take though.
-
-Regards
-Greg
-
-
-> ---
-> Angelo Dureghello (11):
->       m68k: add DMA global pool config
->       m68k: add DMA global pool setup
->       m68k: mcf54415: add defines for DMA global pool
->       m68k: mcf54415: add DMA global pool initialization
->       m68K: mcf54415: rename mcf edma clock name
->       m68k: mcf54415: align device name with clock name
->       dmaengine: mcf-edma: add platform device id_table
->       dmaengine: mcf-edma: enable module clock
->       dmaengine: mcf-edma: fix wrong BIT() usage on u64
->       dmaengine: mcf-edma: fix wrong error handling
->       dmaengine: fsl-edma: fix missing big-endian swap
-> 
->  arch/m68k/Kconfig.cpu            | 14 ++++++++++++++
->  arch/m68k/coldfire/Makefile      |  2 ++
->  arch/m68k/coldfire/device.c      |  2 +-
->  arch/m68k/coldfire/dma.c         | 30 ++++++++++++++++++++++++++++++
->  arch/m68k/coldfire/head.S        |  5 +++++
->  arch/m68k/coldfire/m5441x.c      | 11 +++++++++--
->  arch/m68k/include/asm/m54xxacr.h | 21 +++++++++++++++++----
->  arch/m68k/mm/kmap.c              |  5 +++++
->  drivers/dma/fsl-edma-common.h    |  6 +++---
->  drivers/dma/mcf-edma-main.c      | 39 ++++++++++++++++++++++-----------------
->  10 files changed, 108 insertions(+), 27 deletions(-)
-> ---
-> base-commit: 36d2d9084e75ecb2a4412766151856fab7a7686d
-> change-id: 20261201-wip-ks-stmark2-dma-fix-24a5931bf6d2
-> 
-> Best regards,
-> --  
-> Angelo Dureghello <angelo@kernel-space.org>
-> 
+AI helped review and draft the changes. QEMU injected resume errors and
+an IIO registration error at the call boundary; no ADC or SCU/SCMI
+firmware was emulated.
+---
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
 
