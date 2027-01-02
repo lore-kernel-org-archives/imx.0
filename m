@@ -1,52 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798818704;
-	b=o+AKNdzupmx0E1j8WGvYJg7gBuR5e7DC5W2HJ9UnOblJLRVGHBXkQ1jR/NbKlDNuqZyz
-	 1bH51dzahfiBtnEI4pvWnKw4YX/YxJbPAwfzbL8frH4i8w+l+vGiAh/8IfC0Bbw4Qoi3b
-	 Va0YxCAhFmBc9Mp/iW8SiBnMqP96BRW5+8SK9qlmM+Ukhvrc3D9yi5xvG0MHQ51zFiZTd
-	 94lntu876O+NfDaqF4su0FW3zE8wgLbR+XwHZwLlb9mzU1OZY7DfEZY9JEL2mLpD2Dj66
-	 bLOxwMdb2+61XYQdr21sptei00TDi2+3/syfeJeLJqqc7b1x9r/Q6rPJySgvzpUEQ2A==
+	t=1798894944;
+	b=mvi7O7XI7xOVO1NK7zMNi5YA6COJUkBlRdOZl6TRMlkD8qiCViH7XQYD5fr/4NqiH/mI
+	 2bE9C8XxQvUU1yj1SjEaJsu1DDSFeX5nWzBZLYCplyU4O1xhCxvDXQoUAIMwAcOv/oaKE
+	 hN3uvuhok10yiHTdSP4zF3ZEGeRAQBevzkJIClU6xWmNETDTkULcbSC+pZOGEhstwEe1G
+	 oxFjyHye4B/BXK1Xpz4X0I3ZciSaFFXAxlF82LKQbuhzaGSBkQJaE3kit2s1a1Gwske8k
+	 j2Bq7bF5pwXGbicNY64g+BN9BEcCC1/6T43GvgIGmLPC7OjYiYMhQpHaiymCOeKHncw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798818704;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=mFE6mlvnmZ8RhowOJ1hzbHtBKIgfz/EJ9FD1HBDDOqA=;
-	b=lMk1uWMdJev/KDkHMb9v9BNUMyou0pvLeRtDTVEz+I5Uwrvy2yGfGNTSbgEd4q0kQMx6
-	 0fXQtxaaqwmla6ALphDZjCxTgWsr/Glv4g+EyYK3+GnKdSHbsQbffczXe03M3x9brp0zB
-	 Y4GBwpq0ziGhz16qGiMsV/FeaiMPki5Sqfym+ilZvDqjb9B9+FTaiZr8/exsawE6ZFK1/
-	 NX9qJRpgHIw5O5aKANr6Y83zspfTdIu+hn/Wlq4ohIbc6qwNGjq5xDEokxJjkyDqguV/8
-	 5EBEBM6/zyQOCbh9e1VhDVBcTKNkia7ivxHWBN80mWW9o20nc4hxqBwYmilC+kpfrkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798894944;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=h2cJYoF+2LppMRu+LlQu6oVJqpkyO2Kg3Vynfoc8FJo=;
+	b=lgUcGt39WmKmcS8zr43CeVwVLojuLWGSmvyW2uUVizVVuJ8NWSF7YLYDs7mCAVA88DK5
+	 HdsTIiEJ+Y4vNUx/BGiTzkh1K35vseT5eac16SWE322JcNbz4/k2kd5Z8mrw+uQFVitRg
+	 WxcnDGeIZuDj71cNuBVAEP62p2/iNym3LTHYvqdmLmW0A/CmPaUU99/LtDfkc1OOOG5Op
+	 Zyqy/1APcdTSNpby4O5C5XElY/ooDGI3s2Hr+zQA9Cmm1QE55W6z3/sEZG1h4LkspJ6iV
+	 KowAIetiqc3TGRQOCqr+0zBxJf2DWQ14aAHn/2vXEh1/K1r9mtV+EuPb5WPV2uk+ziw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nabladev.com;
-	spf=pass smtp.mailfrom=nabladev.com;
-	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=i5PeN4Ee;
-	arc=none smtp.remote-ip=178.251.229.89
-Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vs5F0Scg;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B579606A683
-	for <imx@lists.linux.dev>; Fri,  1 Jan 2027 15:51:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B579606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B8DD606A31F
+	for <imx@lists.linux.dev>; Sat,  2 Jan 2027 13:02:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B8DD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=i5PeN4Ee
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CA75B102138;
-	Fri, 01 Jan 2027 16:51:33 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1798818697;
-	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=mFE6mlvnmZ8RhowOJ1hzbHtBKIgfz/EJ9FD1HBDDOqA=;
-	b=i5PeN4Een0HwmCLccNjGoOBHrTFPT6h/HEtimSTuzD3Rb1OuXjyzJoA6/w7qnJ2WunBl5i
-	RQdn9X9yCwi5js/PcR1Zp0ENRnctSZXaFuTJLJCm9HvmkhDiZhakhBbQ28mIZObRHWacZl
-	EJvnAiTn/pgyqTBc6xFzFnZFNhw1CMJbtg/8TgqxffLp6tAk/JJzpsEQepg1ihJ1qQ16Jh
-	ZBCQdCCS7RJKD6dOx6zyXKH25ZVPCCBAJT/jFNnNJbASrSTLsKZ+9Qmi7KdLkQhV7Mn+y1
-	raY/E1+IQdC2g+TigXY9MNlQHjn7T7T+kD9qwrQpZyUhUBRpug1PcPwL1ZgLlQ==
-Message-ID: <f2a319dd-2abc-484c-95e6-7bd990c16f8c@nabladev.com>
-Date: Fri, 1 Jan 2027 16:49:10 +0100
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vs5F0Scg
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id EB1841A0334;
+	Sat,  2 Jan 2027 13:02:22 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id BEE2F608CC;
+	Sat,  2 Jan 2027 13:02:22 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1A7F91155006C;
+	Sat, 02 Jan 2027 14:02:18 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1798894942; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=h2cJYoF+2LppMRu+LlQu6oVJqpkyO2Kg3Vynfoc8FJo=;
+	b=vs5F0ScgetwPjRv+7SdjVlZTQKWXU1suqvPFdL0WhKEo+dn5Q2Hd+5t65nm3Em1f0X1M3V
+	JXMoCqylESOtJk+sCOyQqRRipm6VVpLREIai5AC3CMsbDS6fWmKxTBE/XKmSZVWM4jK3sE
+	XA3pkI6kh9IOLz2+KKvE7yOsN0s88fPJGO0u6qyY+WWwNqY59NGuHsl4G2TpjX9vbFEOw1
+	s5/z8DAJ89BWFwQABLb+hSmHzRUWSwgYPCKyreEAwIWi+EV+3VILeI2VwLZs5IwBA8q5wW
+	vX3TL8qwsNWyyzXIIy/d17mWGYXarHE3ZwOWq3VhUDIuHlnw/YN0FRgCnbxyFQ==
+Date: Sat, 2 Jan 2027 14:02:18 +0100
+From: Alexandre Belloni <alexandre.belloni@bootlin.com>
+To: Matthias Brugger <mbrugger@suse.com>,
+	Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>,
+	Ciprian Costea <ciprianmarian.costea@oss.nxp.com>
+Cc: NXP S32 Linux Team <s32@nxp.com>, linux-arm-kernel@lists.infradead.org,
+	linux-rtc@vger.kernel.org, imx@lists.linux.dev,
+	Enric Balletbo <eballetb@redhat.com>
+Subject: Re: [PATCH] rtc: s32g: switch to devm_device_init_wakeup
+Message-ID: <179889490501.3079238.8132154307426390403.b4-ty@b4>
+References: <20261210103006.2030397-1-ciprianmarian.costea@oss.nxp.com>
 X-Mailing-List: imx@lists.linux.dev
 List-Id: <imx.lists.linux.dev>
 List-Post: <mailto:imx@lists.linux.dev>
@@ -56,51 +69,23 @@ List-Unsubscribe: <mailto:imx+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:imx+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 1/2] dt-bindings: arm: fsl: Document Data Modul i.MX95
- eDM SBC
-To: Frank.Li@oss.nxp.com, linux-arm-kernel@lists.infradead.org
-Cc: Frank Li <Frank.Li@nxp.com>,
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
- Aswath Govindraju <a-govindraju@ti.com>, Conor Dooley <conor+dt@kernel.org>,
- Fabio Estevam <festevam@gmail.com>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Marc Kleine-Budde <mkl@pengutronix.de>,
- Rob Herring <robh@kernel.org>, Vinod Koul <vkoul@kernel.org>,
- devicetree@vger.kernel.org, imx@lists.linux.dev, linux-can@vger.kernel.org,
- linux-kernel@vger.kernel.org, =?UTF-8?B?QsO2cmdlIFN0csO8bXBmZWw=?=
- <BStruempfel@data-modul.com>
-References: <20261114001844.30606-1-marex@nabladev.com>
- <179512483160.1917481.11561106751476748634.b4-ty@b4>
-Content-Language: en-US
-From: Marek Vasut <marex@nabladev.com>
-In-Reply-To: <179512483160.1917481.11561106751476748634.b4-ty@b4>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210103006.2030397-1-ciprianmarian.costea@oss.nxp.com>
 X-Last-TLS-Session-Version: TLSv1.3
 
-On 11/19/26 10:48 PM, Frank.Li@oss.nxp.com wrote:
+On Thu, 10 Dec 2026 11:30:06 +0100, Ciprian Costea wrote:
+> Switch to devres managed version devm_device_init_wakeup() to avoid a
+> possible memory leak as wakeup is never disabled.
 
-Hello Frank,
+Applied, thanks!
 
-> On Sat, 14 Nov 2026 01:18:25 +0100, Marek Vasut wrote:
->> Document Data Modul i.MX95 eDM SBC board. This is an evaluation
->> board for various custom display units. Currently supported are
->> serial console, ethernet, eMMC, SD, SPI NOR, USB host and PCIe.
-> 
-> Applied, thanks!
-> 
-> [1/2] dt-bindings: arm: fsl: Document Data Modul i.MX95 eDM SBC
->        commit: cf999fbdafefe98a1959f60e6dd5b047c1fe9714
+[1/1] rtc: s32g: switch to devm_device_init_wakeup
+      https://git.kernel.org/abelloni/c/d1cd6ff0fa5c
 
-This commit does not seem to exist anywhere ?
+Best regards,
 
-> [2/2] arm64: dts: imx95: Add support for Data Modul i.MX95 eDM SBC
->        (no commit info)
-> 
-> Fix typo Modul
-
-The name of the company is Data Modul , this is NOT a typo.
-
-https://www.data-modul.com
-
-Can this still be corrected ?
+-- 
+Alexandre Belloni, co-owner and COO, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
